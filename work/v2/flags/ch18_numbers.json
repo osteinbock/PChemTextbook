@@ -1,0 +1,29 @@
+{
+  "checker": "numbers",
+  "section": "18",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "work/v2/prompts/checkers.md": "4210bccad23f3099e835cfb08e96574dad7c8f3e0da508fe9189f5e94482fc31",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05ea895c4a9f28b9b6c352079a2ba70cecf7224e4d1c921854",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "spec/formatting.md": "cac7f46d71128147999ee9be698ff968e8bcbb2cd57bd2ce297b814ad2c87421",
+    "work/v2/decisions.md": "874794a355cf865b76eceb97b4adb52d38e10b275c2a0e48c22bdde6d037f087",
+    "process_diary_v2.md": "9ff7d27fe122d49d6733b7cf14d3821cdfce23e9fe5243d390e26f36bd62474a"
+  },
+  "summary": "All four scripts (compute/ch18/ch18_01-04.py) rerun with python -I in a scratch copy of sandboxes/v2c18 (compute + registry): exit 0; compute/out/ch18_0[1-4].tex and all six figure CSVs byte-identical to the sandbox. Against v1.0: compute output differs only by the two added keys s184-he-2s-cm-text = 6421 and s184-he-2p-cm-text = 2048; ch18_02_zeff.csv differs only by the one appended row; script diffs are exactly the two additions the changelog lists. Regression (compare.py): 40 differences, 0 untraced. Rechecked by hand: 6421/8065.54 = 0.796 eV and 2048/8065.54 = 0.254 eV (prose pairs consistent, D25 ungrouped); new CSV row 27/16 = 1.6875, -(27/16)^2 = -2.8477 matches s182-var-Eh and the long description; PC-611 ratio |H12|/(3E1) = 1.801/3 = 0.600 matches s181-c3b-gap 0.60; PC-167 3.4%/0.35% = 9.7, printed as about 10 (s182-f2-ratio, same key as ch18_02.tex:395); PC-169 3d5 4s1 has six unpaired, 3d4 4s2 four; s184-n-vec 36 = 6x6 unchanged. No hand-typed value in any added or changed line (only pure counts, quantum numbers and 2x2). The two conceptual items and their answers carry no numbers. No value change, so no ripple to other chapters.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "compute/ch18/ch18_02.py",
+      "line": 277,
+      "quote": "\"1.6875 (variational minimum, filled circle)\",-2.8477,-2.9034",
+      "problem": "The marked row (PC-837) puts text into the numeric column 'Orbital charge Zeff' and sits after 2.20, out of order; a reader who loads the CSV to plot or sort it gets a non-numeric value in that column. The values themselves are right.",
+      "rule": "spec/figures_and_accessibility.md (figure data tables)",
+      "suggested_fix": "Optional: keep 1.6875 numeric and carry the label in a fourth column (for example 'Marker', empty except 'variational minimum, filled circle'), or leave as is if other v2 CSVs mark points this way.",
+      "confidence": "low"
+    }
+  ]
+}

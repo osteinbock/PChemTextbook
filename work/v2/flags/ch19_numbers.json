@@ -1,0 +1,39 @@
+{
+  "checker": "numbers",
+  "section": "Chapter 19 (version 2, sandbox sandboxes/v2c19)",
+  "rule_hashes": {
+    "work/v2/prompts/checkers.md": "4210bccad23f3099e835cfb08e96574dad7c8f3e0da508fe9189f5e94482fc31",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05ea895c4a9f28b9b6c352079a2ba70cecf7224e4d1c921854",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "spec/formatting.md": "cac7f46d71128147999ee9be698ff968e8bcbb2cd57bd2ce297b814ad2c87421",
+    "work/v2/decisions.md": "874794a355cf865b76eceb97b4adb52d38e10b275c2a0e48c22bdde6d037f087"
+  },
+  "summary": "Numbers checker, 2026-11-22. All four compute scripts rerun in a scratch copy (scratchpad n19, sandbox registry): compute/out/ch19_0[1-4].tex and all seven figure CSVs byte-identical to the sandbox's. Regression (compare.py, chapter 19, this changelog): 58 differences, 0 untraced; the 20 changed values, 2 alt texts and 2 new keys match the changelog's list. All 651 \\val keys used in ch19 sources are defined; no changed key is used outside Chapter 19. Problem-solution pairs: 40 items, 40 solutions, same order in all four sections (both new concept items have keys); no hand-typed item numbers. No hand-typed values in the diff. Checked by hand: C19.2 (0.0671/25 = 0.002684 eV pm^-2; x 1.602e5 = 429.98 -> 430 N/m; 25% below 575.1), P19.9 overlap (factors 7.09 and 2.28 agree with full precision 7.086 and 2.276), P19.10 quadratic (A, B, C, discriminant 0.046949, root 0.21668, roots -0.9649 and -0.6906 by both routes, fall 0.0743, rise 0.2000; agrees with reviewer B64), Example 19.2 Your turn (full precision from printed S, j, k: 3.603 -> 3.60 eV; -1.61, 5.2, 2.07 unchanged), P19.25 NaCl (sqrt(80.07) = 8.948; 5.446/8.948 = 0.6086 -> 0.609; c_Cl^2 0.804; E+- -10.04, -1.09 unchanged), P19.27 LiF (-1.440/0.1564 = -9.207 eV; 9.207 - 1.991 = 7.216), hc = 1.2398e-4 eV cm and 1239.8 eV nm (correct units now), kT at 298 K = 0.0257 eV and De/NAkT = 185 at 298 or 298.15 K, Fig. 19.3 CSV point (105.7 pm, -2.79 eV) equals the plotted marker, Fig. 19.8 alt text (CO 2.07% lowest, LiF 83.7%). No errors. Two suggestions on guard digits.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c19/src/ch19_02_solutions.tex",
+      "line": 7,
+      "quote": "$S=\\val{s192-p1a-exp}\\times\\val{s192-p1a-poly}=\\val{s192-p1a-S}$ (0.2464 x 3.055 = 0.7528); (1+S)/(1-S) = 1.7528/0.2472",
+      "problem": "The new guard digit of S at 74.14 pm is off by one: S at full precision is 0.75267 (reviewer B64 gives 0.7526713), so 0.7527 and 1 - S = 0.2473, not 0.7528 and 0.2472. The 8 comes from multiplying the printed exp (0.2464, from 0.246350) and polynomial (3.055, from 3.05527). The factor 7.09 is right either way; only the shown guard digits are not.",
+      "rule": "formatting.md §7 (D24: carried at full precision, rounded once; a printed value is never fed back)",
+      "suggested_fix": "In ch19_02.py P1, either print exp and the polynomial with one more digit (0.24635, 3.0553), whose product gives 0.7527, or take S, 1 + S and 1 - S from the full-precision value; keep the factor key.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c19/src/ch19_02.tex",
+      "line": 339,
+      "quote": "$V_--E_\\mathrm{1s}=\\SI{\\val{s192-yt-Vm-ev}}{\\electronvolt}$ (3.60)",
+      "problem": "The traced PC-031 change is correct (3.603 eV from the printed integrals), but the Example right above shows every step rounded to four decimals in E_h. A student who repeats it that way at 3.00 a_0 gets V- - E_1s = 0.1325 E_h and 0.1325 x 27.211 = 3.61 eV, the v1 answer, and sees a mismatch in the last digit. The other Your-turn answers agree either way.",
+      "rule": "checker_numbers.md (solutions answer with the same numbers)",
+      "suggested_fix": "None required; if wanted, the answer can add the value in E_h at five decimals (0.13241 E_h) so the 3.60 is traceable.",
+      "confidence": "low"
+    }
+  ]
+}

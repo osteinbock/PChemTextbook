@@ -1,0 +1,107 @@
+{
+  "checker": "build",
+  "section": "2.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ecabea3a881ab6fd",
+    "spec/voice_textbook.md": "fec03f5e23eabbab",
+    "spec/style_guide.md": "4043b8b91f005e24",
+    "spec/formatting.md": "a5af4e4284eaffbf",
+    "spec/notation.md": "43ce6f2116fa8776",
+    "spec/figures_and_accessibility.md": "2eb7eabf8b5cb67f",
+    "agents/README.md": "b4d155234c3c8a21",
+    "agents/checker_build.md": "7b23026ec769b098",
+    "agents/flag_schema.json": "a51b3932c182f81b"
+  },
+  "build_results": {
+    "date": "2026-11-11",
+    "build_figures": "build_figures.ps1 exit 0; compute/ch02/ch02_02.py run directly also exit 0 and prints: running case w1 -1238.9 w2 -1445.3 wrev -1717.4 J; ch02_02_work_area.{pdf,svg,csv} written (SVG: 31 <text> elements, text kept as text)",
+    "print": "build_print.ps1: three lualatex runs and makeindex succeeded; book_print.log has no Overfull, Underfull, undefined-reference or missing-character lines; veraPDF: 'PASS ...\\book_print.pdf ua2'",
+    "print_figure_alt": "PDF structure-tree /Alt of the figure (xref 1617, 1073 characters) = alt text followed by long description, as specified",
+    "section_pdf_pages": "Section 2.2 body: PDF pages 7-9 (printed folios 5-7; page 7 also carries the Chapter 2 opener); exercises E2.1-P2.2: PDF pages 9-10 (folios 7-8); solutions: PDF page 16 (folio 14). book_print.pdf has 18 pages",
+    "html": "build_html.ps1: LaTeXML 'Conversion complete: No obvious problems'; 7 warnings 'imageprocessing:imagesize No image processing module found for image sizing' (whole book, harmless); postprocess_html.py: 33 pages, each h1: 1, leftovers: 0",
+    "section_html_page": "html/Ch2.S2.html (exercises: Ch2.Sx2.html; solutions: Chx1.Sx2.html)",
+    "axe": "axe-core 4.14 via tools/axe/HOW_TO_AUDIT.md on all 33 HTML pages, 320 px and 1000 px, details closed and open: 132 runs, 0 violations, 0 pages wider than 320 px",
+    "html_320px_detail": "Ch2.S2.html at 320 px: no math element wider than 300 px; only scroll container is the CSV table (div.table-scroll, tabindex=0, 333 px inside 283 px); figure SVG loads (280x322), alt present, long description and 12-row CSV table with header cells in 'Long description and data'; CSV link returns 200; lang en-US; heading order h1 > h2 > h3 with no skipped levels; 169 math elements, all with alttext",
+    "figure_look": "Rendered PDF (300 dpi) and SVG (browser): no overlapping labels; isotherm garnet solid, external pressure steel blue dashed (palette series 1 and 2 with their dash patterns); fills gold and gold tint, bounded by the lines, so nothing depends on color alone"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "error",
+      "file": "design_samples/book_test/compute/ch02/ch02_02.py",
+      "line": 305,
+      "quote": "exceeds the work of a one-step ({sig(-w2 / 1e3)} kJ) and a two-step expansion \"\n    f\"({sig(-w1 / 1e3)} kJ).",
+      "problem": "The alt text swaps the two irreversible values: it tells screen-reader users the one-step expansion gives 1.45 kJ and the two-step 1.24 kJ, while the figure, caption, long description and text give one step 1.24 kJ and two steps 1.45 kJ (w1 = -1238.9 J, w2 = -1445.3 J in the script's printout).",
+      "evidence": "compute/out/ch02_02.tex line 120 and the PDF /Alt both read 'exceeds the work of a one-step (1.45 kJ) and a two-step expansion (1.24 kJ).'; HTML Ch2.S2.html <img alt> reads the same; rendered figure panel (a) 'one step -w = 1.24 kJ', panel (b) 'two steps -w = 1.45 kJ'.",
+      "rule": "figures_and_accessibility.md §5 (alt text states the figure's message)",
+      "suggested_fix": "Swap the two arguments: one-step ({sig(-w1 / 1e3)} kJ) and a two-step expansion ({sig(-w2 / 1e3)} kJ).",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "design_samples/book_test/compute/ch02/ch02_02.py",
+      "line": 307,
+      "quote": "Two stacked panels share a horizontal axis, volume from 8 to 28 L; ... The lighter strip between each staircase and the isotherm is the work that the irreversible path gives up.",
+      "problem": "The long description is 181 words, above the 50-150 word range. It also repeats the alt text's message and the caption's legend.",
+      "evidence": "Word count of the generated value w22-fig-long (compute/out/ch02_02.tex line 121): 181 words (PowerShell split on whitespace).",
+      "rule": "figures_and_accessibility.md §5 (long description: prose, 50-150 words)",
+      "suggested_fix": "Shorten it by about 35 words, for example by dropping 'It falls from the initial state i, ... to the final state f, ...' down to the coordinates only, or by merging the panel (a) and (b) sentences; keep the axes, ranges and the three work values.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "design_samples/book_test/compute/ch02/ch02_02.py",
+      "line": 288,
+      "quote": "ax.set_ylabel(\"Pressure/bar\")",
+      "problem": "The vertical axis label lacks the quantity symbol, unlike the horizontal one ('Volume, V/L'); the rule asks for the name and the symbol in quantity-calculus form.",
+      "evidence": "Rendered figure (PDF page 8 and ch02_02_work_area.pdf at 300 dpi): both panels labeled 'Pressure/bar'.",
+      "rule": "figures_and_accessibility.md §3 (Axes: \"Pressure, p/bar\")",
+      "suggested_fix": "ax.set_ylabel(r\"Pressure, $p$/bar\")",
+      "confidence": "high"
+    },
+    {
+      "id": "B4",
+      "category": "numbers",
+      "severity": "error",
+      "file": "design_samples/book_test/src/ch02_02.tex",
+      "line": 226,
+      "quote": "Figure~\\ref{fig-ch02-work-area} one step delivers 68\\% of the reversible work and",
+      "problem": "Outside the build role, but it reaches screen-reader users: the percentage is typed by hand and disagrees with the computed value 72 (w22-w1-pct) that the long description reads out ('72 percent of the reversible work'); 1.24/1.72 = 72%.",
+      "evidence": "HTML Ch2.S2.html text: 'one step delivers 68% of the reversible work and two steps 84%'; PDF page 9; compute/out/ch02_02.tex line 23: \\opchemsetval{w22-w1-pct}{72}.",
+      "rule": "CLAUDE.md hard rule 1 (never type a number by hand)",
+      "suggested_fix": "one step delivers \\val{w22-w1-pct}\\% of the reversible work",
+      "confidence": "high"
+    },
+    {
+      "id": "B5",
+      "category": "us-english",
+      "severity": "error",
+      "file": "design_samples/book_test/src/ch02_02.tex",
+      "line": 51,
+      "quote": "With pressures in bar and volumes in litres,",
+      "problem": "Outside the build role, noticed in the rendered HTML: British spelling 'litres'.",
+      "evidence": "HTML Ch2.S2.html text: 'With pressures in bar and volumes in litres, Eq. 2.2 gives the work in liter-bar'.",
+      "rule": "CLAUDE.md hard rule 9; style_guide.md §7a",
+      "suggested_fix": "liters",
+      "confidence": "high"
+    },
+    {
+      "id": "B6",
+      "category": "notation",
+      "severity": "should-fix",
+      "file": "design_samples/book_test/src/ch02_02.tex",
+      "line": 233,
+      "quote": "$P_\\mathrm{ex}\\ge P$",
+      "problem": "Outside the build role, noticed in the rendered PDF (page 9): pressure is written as capital P here and lowercase p everywhere else; screen readers also announce a different symbol.",
+      "evidence": "PDF page 9, right column: 'P_ex ≥ P at every stage'.",
+      "rule": "notation.md §3 (p, pressure)",
+      "suggested_fix": "$p_\\mathrm{ex}\\ge p$",
+      "confidence": "high"
+    }
+  ]
+}

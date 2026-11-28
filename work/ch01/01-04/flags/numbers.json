@@ -1,0 +1,149 @@
+{
+  "checker": "numbers",
+  "section": "1.4",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "f4f9cc230ec55510a25be4941ad36ca0acdb0c62fbcdf52f90bac1056961cf81",
+    "spec/style_guide.md": "db4f4ae36a09c17ba14e892d9197079d46d05f334bd395b15a91e782a5f0d396",
+    "spec/formatting.md": "006a8a4968794bdffbe0e966f376123f807ae0300829a23365e72a6803da90df",
+    "spec/notation.md": "9ceeb7b8f877c03f3a2c5215f470220325a59c0164554cac176612fe30753337",
+    "spec/figures_and_accessibility.md": "c18dccfb66ff54adb4b1b6a59642974c128fbd1accced0657a11b57a22ec88d2",
+    "work/ch01/01-04/packet.md": "f2d067d0f47aa85dafea6ed916f3c3937faa48b7bbaf50571d6bc0e5416d83dc",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_numbers.md": "8c4424b43e9d5a13994bd40177ac9f124cceb39339e5df25a81149754eefcc6d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb"
+  },
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "error",
+      "file": "sandboxes/s14/src/ch01_04.tex",
+      "line": 94,
+      "quote": "(Section~\\ref{sec-ch01-real}) is \\SI{\\val{s14-n2-TB-meas}}{\\kelvin}. Accordingly, the van der Waals equation captures the change of sign of $B$ but places it \\val{s14-n2-TB-pct}\\% too high.",
+      "problem": "Prints 328 K for the measured Boyle temperature of nitrogen and 30% for the van der Waals overestimate. The 328 K comes from interpolating B(T) linearly between the stored 300 K and 350 K isotherms (measured_B_and_TB in compute/ch01/ch01_04.py), which puts it about 3 K too high: the known registry finding gives 324.8 K from NIST on a 1 K grid, and the section's own fit method on a 1 K NIST grid gives 325.8 K (B = -0.124 cm3/mol at 325 K, +0.034 at 326 K). Against 324.8 K the percentage becomes 31%, not 30%. The text also says the value comes from Section 1.3, which may print a different number.",
+      "rule": "agents/checker_numbers.md (each registry-derived value supported by its source); CLAUDE.md hard rule 1",
+      "suggested_fix": "Derive T_B from data that resolve the zero crossing, for example NIST isotherms on a 1 K grid near T_B added to the registry with their URLs, or a value agreed with Section 1.3. Do not interpolate across 50 K. Recompute s14-n2-TB-meas (about 325) and s14-n2-TB-pct (31), and make Section 1.3 and 1.4 print the same number.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "error",
+      "file": "sandboxes/s14/src/ch01_04_exercises.tex",
+      "line": 27,
+      "quote": "Calculate the van der Waals Boyle temperature and compare it with the value \\SI{\\val{s14-p1-TBmeas}}{\\kelvin} obtained from measured data.",
+      "problem": "This is the same 50 K interpolation problem as N1, for argon. P1 and its solution (ch01_04_solutions.tex line 51) print 408 K (408.46). The known registry finding gives 405.6 K from NIST on a 1 K grid, and the section's own 2-10 bar fit on a 1 K grid crosses zero near 407.5 K. Either way 408 K is too high. The 25% in s14-p1-pct stays 25% with 405.6 K (509/405.6 = 1.254).",
+      "rule": "agents/checker_numbers.md; CLAUDE.md hard rule 1",
+      "suggested_fix": "Use the same corrected method as N1 for s14-p1-TBmeas (about 406 K). Check that s14-p1-pct still reads 25.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s14/src/ch01_04.tex",
+      "line": 65,
+      "quote": "raises the first term to \\SI{\\val{s14-qe-rep}}{\\bar}, and the attractions subtract $a/\\Vm^2=\\SI{\\val{s14-qe-att}}{\\bar}$, so $p=\\SI{\\val{s14-qe-p}}{\\bar}$.",
+      "problem": "The printed values are 54.6 bar - 14.6 bar = 39.9 bar. A student doing the subtraction gets 40.0 bar. The rounded intermediates (54.56, 14.63) do not reproduce the printed result.",
+      "rule": "style_guide.md §4 (computed results rounded in code to what the inputs justify); formatting.md §7",
+      "suggested_fix": "Print the two terms with one more digit (54.56 and 14.63 bar), or round p from the rounded terms so that the line adds up.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s14/src/ch01_04_solutions.tex",
+      "line": 9,
+      "quote": "$RT/(\\Vm-b)=\\SI{\\val{s14-e1-RT}}{\\litre\\bar\\per\\mole}/\\SI{\\val{s14-e1-free}}{\\litre\\per\\mole}$ ${}=\\SI{\\val{s14-e1-rep}}{\\bar}$ and $a/\\Vm^2=\\SI{\\val{s14-e1-att}}{\\bar}$, so $p=\\SI{\\val{s14-e1-p}}{\\bar}$.",
+      "problem": "The E1 solution prints 121 bar - 36.8 bar = 83.7 bar, but 121 - 36.8 = 84.2. The repulsive term is 120.5 bar, rounded to 121 at three significant figures, so the printed steps are off by 0.5 bar against the printed answer.",
+      "rule": "formatting.md §10 (the solution's steps carry every number from the script and must agree with the answer)",
+      "suggested_fix": "Print s14-e1-rep as 120.5 (and s14-e1-att as 36.84) so that the subtraction gives 83.7.",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s14/src/ch01_04.tex",
+      "line": 213,
+      "quote": "the van der Waals constants obtained from them with Eq.~\\ref{eq-ch01-vdw-ab} and $R=\\SI{\\val{s14-R-lbar}}{\\litre\\bar\\per\\kelvin\\per\\mole}$; these are the values used throughout this section.",
+      "problem": "The a and b columns of Table 1.x cannot be reproduced from the printed T_c, p_c and R = 0.08314. The script uses the full R = 0.0831446 and unrounded registry T_c. From the printed inputs: He a = 0.035 (printed 0.034), He b = 0.0237 (printed 0.0236), H2 b = 0.0265 (printed 0.0266), CO2 a = 3.656 (printed 3.657), NH3 a = 4.222 (printed 4.221), H2O a = 5.534 (printed 5.535). The He and H2 mismatches come from printing T_c with one decimal (5.2 for 5.1953 K, 33.1 for 33.145 K). He a also has only two significant figures (0.034).",
+      "rule": "style_guide.md §4, formatting.md §7 (significant figures; the text never re-rounds by hand)",
+      "suggested_fix": "Print R as 0.083145 L bar K-1 mol-1. Print T_c with enough digits for He and H2 (for example two decimals in the column, 5.20 and 33.15), or a with three significant figures (0.0345 for He). Then the table reproduces from its own entries.",
+      "confidence": "high"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s14/src/ch01_04.tex",
+      "line": 376,
+      "quote": "nitrogen, argon and methane, and these three gases agree to within \\val{s14-cs-spread-simple}\\% at every pressure.",
+      "problem": "The script computes the largest spread among N2, Ar and CH4 at T_r = 1.2 as 2.3% (printed by the script as 'simple 2.3%'). Rounding it to 2 makes \"within 2%\" false: at least one pressure differs by more than 2%. \"Up to 8%\" for carbon dioxide (7.7%) rounds in the safe direction.",
+      "rule": "style_guide.md §4 (numbers carry the claim at their stated precision)",
+      "suggested_fix": "Print s14-cs-spread-simple with one decimal (2.3), or round it up for a \"within\" statement (3).",
+      "confidence": "high"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s14/compute/ch01/ch01_04.py",
+      "line": 429,
+      "quote": "f\"The horizontal axis shows reduced pressure from 0 to 6 and the vertical axis the \" f\"compression factor Z from 0.4 to 1.12; ... plotted at reduced pressures 0.5 to 6.0. ... Z falls from about 0.9 ... and then rises to about 0.8.",
+      "problem": "The Figure 1.x (corresponding states) long description has numbers typed into string literals, not computed from the data or the axis variables: 0 to 6 (the axis runs to 6.3), 0.4 to 1.12, 0.5 to 6.0, about 0.9 and about 0.8. The values happen to be right (first points Z = 0.899-0.904, last points at T_r = 1.2 Z = 0.792-0.812), but they will not follow a change in the data or the axes. The alt text (s14-f2-alt) also types 1.2 and 2.0 by hand.",
+      "rule": "CLAUDE.md hard rule 1; figures_and_accessibility.md §5 (numbers in a long description come from the compute script)",
+      "suggested_fix": "Build these numbers from ax limits, the pr grid and cs_data (first and last Z at T_r = 1.2), as the isotherm figure's long description already does with XMIN, XMAX and YMAX.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s14/src/ch01_04_solutions.tex",
+      "line": 23,
+      "quote": "$3b=\\SI{\\val{s14-e3-3b}}{\\litre\\per\\mole}$",
+      "problem": "E3 prints 3b = 0.1113 L/mol, four significant figures, from b = 0.0371 L/mol printed with three. The ratio 1.52 is fine.",
+      "rule": "formatting.md §7 (significant figures follow from the inputs)",
+      "suggested_fix": "Print s14-e3-3b with three significant figures (0.111), or print b with four (0.03710).",
+      "confidence": "medium"
+    },
+    {
+      "id": "N9",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s14/src/ch01_04_solutions.tex",
+      "line": 46,
+      "quote": "$B=b-a/RT=\\SI{\\val{s14-p1-Bvdw}}{\\centi\\metre\\cubed\\per\\mole}$",
+      "problem": "From the printed b = 0.0322 and a/RT = 0.0546 L/mol, the student gets -0.0224 L/mol = -22.4 cm3/mol, but the solution prints -22 (two significant figures). The inputs justify three, and three would match the student's arithmetic.",
+      "rule": "formatting.md §7",
+      "suggested_fix": "Print s14-p1-Bvdw with three significant figures (-22.4).",
+      "confidence": "medium"
+    },
+    {
+      "id": "N10",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s14/src/ch01_04_solutions.tex",
+      "line": 75,
+      "quote": "$ZRT=\\SI{\\val{s14-p3-ZRT}}{\\litre\\bar\\per\\mole}$",
+      "problem": "From the printed Z = 0.573, R = 0.08314 and T = 228.7 K, ZRT is 10.90 L bar/mol, but the solution prints 10.89 because it uses the unrounded Z = 0.5726. The final density (8.45 mol/L) is not affected.",
+      "rule": "formatting.md §10 (solution steps agree with the printed numbers)",
+      "suggested_fix": "Compute s14-p3-ZRT from the printed Z, or print Z as 0.5726 in the problem and solution.",
+      "confidence": "low"
+    },
+    {
+      "id": "N11",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s14/registry/data.json",
+      "quote": "species.{N2,Ar,CH4,CO2}.isotherms_Tr_1.2_2.0",
+      "problem": "The writer's four new registry entries match NIST WebBook SRD 69 exactly: 96 rows re-fetched from the stored URLs, p and rho identical to 8 digits, T and p grids equal to 1.2 and 2.0 T_c and multiples of 0.5 p_c. However, the sandbox data.json lacks five fields that book/registry/data.json has: materials.dry_air.gamma.printed, species.CO2.isotherm_320K.phase_note, species.N2.isotherm_300K.phase_note, species.CH4.isotherm_300K.phase_note and standards.T_triple_water.note. The sandbox copy probably predates the registry metadata fixes. Copying the sandbox file over book/ would delete them.",
+      "rule": "CLAUDE.md (registry entries carry their sources and notes)",
+      "suggested_fix": "At merge, add only the four isotherms_Tr_1.2_2.0 entries to book/registry/data.json; do not copy the whole sandbox file.",
+      "confidence": "high"
+    }
+  ]
+}

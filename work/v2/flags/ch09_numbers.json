@@ -1,0 +1,95 @@
+{
+  "checker": "numbers",
+  "section": "Chapter 9 (version 2 edit, sandbox sandboxes/v2c09)",
+  "rule_hashes": {
+    "work/v2/prompts/checkers.md": "4210bccad23f3099e835cfb08e96574dad7c8f3e0da508fe9189f5e94482fc31",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05ea895c4a9f28b9b6c352079a2ba70cecf7224e4d1c921854",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "spec/formatting.md": "cac7f46d71128147999ee9be698ff968e8bcbb2cd57bd2ce297b814ad2c87421",
+    "work/v2/decisions.md": "874794a355cf865b76eceb97b4adb52d38e10b275c2a0e48c22bdde6d037f087",
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756"
+  },
+  "checks_run": [
+    "Regression: compare.py against work/v2/regression/v1, Chapter 09 with the changelog: 58 differences, 0 untraced.",
+    "ch09_01.py, ch09_02.py, ch09_03.py rerun in a scratch copy of the sandbox's compute/ and registry/: compute/out/ch09_0{1,2,3}.tex and figures/ch09_02_harned.csv, ch09_03_nerve.csv are byte-identical to the sandbox; the figure SVGs differ only in matplotlib's hash IDs.",
+    "Every \\val key in src/ch09*.tex exists in compute/out (the new key s93-p2-pumpd included); no hand-typed decimal values in the changed text.",
+    "Registry: the sandbox differs from v1.0 only in history.daniell-cell-1836 (statement, source, checked, note; no numbers), and that entry is identical in book/registry/data.json.",
+    "Recomputed by hand from the registry inputs: s91-p1-pct 2.770 -> 2.8; s92-yt-lnK -94.27 -> -94.3; s92-cc-E 0.33950; s92-e7-q -28.451 -> -28.5; s92-p1-gb 0.87552 -> 0.876; s92-p1-deva 0.893 -> 0.9; s92-p1-sqa/sqb 0.07071/0.1414 and 0.510 x root = 0.0361/0.0721; s93-p2: 44.87 - 32.55 = 12.32, 12.32/2.577 = 4.781, exp(-4.78) = 8.4e-3; the two pH-slope sign fixes (33.7/(-0.553) = -60.94, 165.7/(-2.859) = -57.96, directions consistent, part (b) of P9.13 still correct with the magnitude); the new Harned CSV tangent column (passes through 0.22234 V at 298.15 K, slope -0.646 mV/K, same line as plotted, 272-345 K); exp(0.1/0.025693) = 49 and 1 mV = 4%.",
+    "Problem numbering: no hand-typed P9.n or C9.n anywhere in src/; all references go through \\ref, so the shift from the two new conceptual items is safe. The two conceptual items and their answers carry no numbers."
+  ],
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c09/src/ch09_02_solutions.tex",
+      "line": 39,
+      "quote": "which, with $\\Delta_\\mathrm{r}G^\\circ=-\\val{s92-cc-gsum-abs}\\times10^{3}\\ \\mathrm{J\\,mol^{-1}}$ and $F=\\SI{\\val{s92-F}}{\\coulomb\\per\\mole}$, gives \\SI{\\val{s92-cc-E}}{\\volt}",
+      "problem": "The shown step reads 65.5e3/(2 x 96485) = 0.3395 V, but those printed numbers give 0.33943, so 0.3394 V. The new four-decimal result (D24/PC-031) does not follow from the inputs printed in the same sentence. This mismatch is not among the cases in questions/ch09.md item 2.",
+      "rule": "formatting.md §7 (precision rule D24; more digits where a calculation needs them, and the text says so)",
+      "suggested_fix": "Print the Gibbs-energy sum used in this step with two decimals (-65.51 kJ/mol, i.e. 65.51e3 J/mol; the unrounded sum is -65.513), which gives 0.33950 V. Alternatively, derive E directly as the weighted average, which the next sentence already shows.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c09/src/ch09_02_solutions.tex",
+      "line": 89,
+      "quote": "$q=T\\Delta_\\mathrm{r}S^\\circ$ ${}=\\SI{\\val{s92-T}}{\\kelvin}$ ${}\\times(\\SI{\\val{s92-e7-dS}}{\\joule\\per\\kelvin\\per\\mole})$ ${}=\\SI{\\val{s92-e7-q}}{\\kilo\\joule\\per\\mole}$",
+      "problem": "The displayed product 298.15 K x (-95.4 J/(K mol)) gives -28.44 kJ/mol, so -28.4, but the step prints -28.5 (from the unrounded -95.424). The editor lists this in questions/ch09.md item 2 with the default \"accept\". In C9.4 (the four-figure root) and C9.8 (44.87), however, the same chapter gives the shown step a guard digit so the arithmetic checks.",
+      "rule": "formatting.md §7 (D24); §10 (a solution shows the steps with every number from the script)",
+      "suggested_fix": "As in C9.4, carry one guard digit in the shown step, Delta_r S = -95.42 J/(K mol) (or 298.15 K x (-95.42 J/(K mol)) = -28.5 kJ/mol). Otherwise revert to v1's 28.4, which the printed factors give. This is the editor-in-chief's call (question 2).",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c09/src/ch09_03_solutions.tex",
+      "line": 115,
+      "quote": "$RT\\ln Q'\\le-(\\val{s93-p2-pumpd}-\\val{s93-p2-atp310})\\ \\mathrm{kJ\\,mol^{-1}}$",
+      "problem": "Part (d) subtracts 44.87 kJ/mol, a number that appears nowhere earlier. Part (b) shows 39.51 + 5.34 kJ/mol (= 44.85), printed as 44.9, and (c) and (d) both cite 44.9. A reader cannot see where 44.87 comes from, and it disagrees with the visible sum of (b).",
+      "rule": "formatting.md §7 (D24: more digits where a calculation needs them, and the text says so)",
+      "suggested_fix": "In (b), give the unrounded value once, for example \"= 44.9 kJ/mol (44.87 kJ/mol before rounding, the value used in (d))\". Or say in (d) that the unrounded pump energy, 44.87 kJ/mol, is used.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c09/src/ch09_02_solutions.tex",
+      "line": 98,
+      "quote": "$\\gamma_\\pm=\\mathrm{e}^{-\\val{s92-p1-lnb}}/\\val{s92-p1-bb}$ ${}=\\val{s92-p1-gb}$ ... about \\val{s92-p1-deva}\\% below the value from the cell",
+      "problem": "Both are visible-step mismatches created by the D24 change in C9.4. (1) The shown e^(-4.0450)/0.0200 gives 0.87549, so 0.875, but the step prints 0.876 (from the unrounded ln 4.04495; the true value 0.87552 is a near-tie). (2) The shown 0.920 and 0.929 give a deviation of 0.97%, so \"about 1%\", but the text prints \"about 0.9%\" (unrounded 0.89%). Each is within the precision of the inputs.",
+      "rule": "formatting.md §7 (D24)",
+      "suggested_fix": "Either accept this as D24's last-digit trade-off (as in question 2) or print the two cell gammas to four figures (0.9286, 0.8755) so that both steps check. If the deviation is kept, \"about 1%\" is what the printed numbers support.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c09/src/ch09_02.tex",
+      "line": 330,
+      "quote": "$\\ln K=\\val{s92-yt-lnK}$, and $K\\approx\\val{s92-yt-Km}\\times10^{\\val{s92-yt-Ke}}$, to one figure, because the two-decimal potential of the iron(II) couple allows no more",
+      "problem": "The change -94.2 -> -94.3 rests on a third decimal of E (-1.211 V) that the two-decimal Fe2+/Fe potential does not support (the text itself says so). A reader working from the printed -1.21 V gets -94.2. Half a unit in E(Fe2+/Fe) moves ln K by 0.39, so neither tenth is significant.",
+      "rule": "formatting.md §7 (significant figures follow from the inputs)",
+      "suggested_fix": "Print ln K as -94 (the precision the two-decimal potential allows, consistent with K to one figure). Or accept -94.3 as the D24 value.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "work/v2/changelog/ch09.md",
+      "line": 35,
+      "quote": "\"165.7 mV/2.860 = 57.96 mV per pH unit\" → \"165.7 mV/(−2.860) = −57.96 mV per pH unit\"",
+      "problem": "The book prints 2.859 (s92-ip-dpH = 6.864 - 4.005), not 2.860. Only the changelog row is wrong; the source is correct.",
+      "rule": "common.md rule 2 (the changelog says what was changed)",
+      "suggested_fix": "Write 2.859 in the changelog row.",
+      "confidence": "high"
+    }
+  ]
+}

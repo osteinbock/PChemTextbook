@@ -1,0 +1,438 @@
+% Capítulo 18, sección 18.2 El helio: dos electrones (traducción al español, 2026-11-24; de book/src/ch18_02.tex, commit 0130b9a0).
+% Cada número llega por \val{s182-...} desde compute/ch18/ch18_02.py.
+\section{El helio: dos electrones}\label{sec-ch18-helium}
+\keyidea{En el helio, cada electrón oculta al otro parte de la carga nuclear; una carga efectiva
+reducida acerca la energía al valor experimental, y un apantallamiento parcial sitúa el 2s del litio
+por debajo de su 2p.}
+Arrancar los dos electrones de un átomo de helio cuesta \SI{\val{s182-exp-eV1}}{\electronvolt}, la
+suma de sus dos energías de ionización. Si los electrones no se repelieran, cada uno estaría tan
+fuertemente unido como el único electrón del $\mathrm{He^+}$, y el átomo los retendría con
+\SI{\val{s182-norep-eV}}{\electronvolt}. Así, la repulsión entre solo dos electrones cuesta
+\SI{\val{s182-repworth-eV}}{\electronvolt}, más de un tercio de todo lo que mantiene unido el átomo.
+No se conoce ninguna solución exacta que incluya este término, pero los dos métodos de la
+sección~\ref{sec-ch18-approx} permiten estimar la energía.
+
+La teoría de perturbaciones de primer orden añade la repulsión promedio a la estimación hecha sin
+ella. El principio variacional va más allá y deja que los orbitales ajusten su tamaño para bajar la
+energía total. Su estimación se desvía un \val{s182-dev-var}\,\% de la energía medida, y los
+orbitales que encuentra muestran que cada electrón oculta al otro parte del núcleo. Aplicado al
+litio, el mismo apantallamiento parcial explica por qué su nivel 2s queda por debajo de su 2p.
+
+\subsection{Un término que no se deja separar}
+
+Un átomo de helio consta de un núcleo de carga $Ze$, con $Z=\val{s182-Z}$, y de dos electrones.
+Mantenemos fijo el núcleo, como para el hidrógeno en la sección~\ref{sec-ch17-hydrogen}. La energía
+tiene entonces cinco partes: la energía cinética de cada electrón, la atracción de cada electrón por
+el núcleo y la repulsión entre los dos electrones. El hamiltoniano las reúne,
+\begin{align}
+  \hat{H}&=-\frac{\hbar^2}{2m_\mathrm{e}}(\nabla_1^2+\nabla_2^2)-\frac{Ze^2}{4\pi\varepsilon_0r_1}\nonumber\\
+  &\quad{}-\frac{Ze^2}{4\pi\varepsilon_0r_2}+\frac{e^2}{4\pi\varepsilon_0r_{12}},
+  \label{eq-ch18-hel-hamiltonian}
+\end{align}
+donde $\nabla_1^2$ actúa sobre el electrón 1 y $\nabla_2^2$ sobre el electrón 2, $r_1$ y $r_2$ son
+las distancias de los electrones al núcleo, y $r_{12}$ es la distancia entre ellos.
+
+Sin el último término, $\hat{H}$ sería la suma de dos hamiltonianos hidrogenoides, uno para cada
+electrón. La ecuación de Schrödinger se separaría entonces en una ecuación por electrón, con una
+función de onda que es el producto de dos funciones y una energía que es la suma de sus dos
+energías, como en la separación de variables de la sección~\ref{sec-ch15-tunneling}. Un segundo
+electrón impide esta separación, como señaló la sección~\ref{sec-ch18-approx}, y la
+ecuación~\ref{eq-ch18-hel-hamiltonian} muestra qué término tiene la culpa. Su último término
+contiene $r_{12}$, que depende a la vez de las posiciones de ambos electrones y, por eso, liga el
+movimiento de cada electrón al del otro.
+
+No se conoce ninguna solución del problema del helio en forma cerrada, y lo mismo vale para todo
+átomo con más de un electrón. La mecánica clásica tiene la misma dificultad, ya que tres cuerpos que
+se atraen entre sí, como el Sol, la Tierra y la Luna, tampoco tienen una solución general en forma
+cerrada. En consecuencia, para toda la química más allá del hidrógeno, las aproximaciones no son una
+comodidad, sino el único camino hacia la energía.
+
+La energía medida del átomo es el objetivo de toda aproximación. Arrancar el primer electrón cuesta
+la primera energía de ionización, \SI{\val{s182-ie1}}{\electronvolt}, y deja $\mathrm{He^+}$;
+arrancar el segundo cuesta la segunda energía de ionización, \SI{\val{s182-ie2}}{\electronvolt}.
+Juntas, separan el átomo en un núcleo desnudo y dos electrones en reposo muy alejados. Este es el
+cero de energía que la sección~\ref{sec-ch17-hydrogen} usa para el hidrógeno, y el estado
+fundamental del helio queda, por tanto, en
+\begin{align*}
+  E_\mathrm{exp}&=-(\SI{\val{s182-ie1}}{\electronvolt}+\SI{\val{s182-ie2}}{\electronvolt})\\
+  &=\SI{-\val{s182-Eexp-eV3}}{\electronvolt}=-\val{s182-Eexp}\,E_\mathrm{h},
+\end{align*}
+donde el hartree es $E_\mathrm{h}=\SI{\val{s182-Eh-eV}}{\electronvolt}$
+(sección~\ref{sec-ch17-hydrogen}). La energía medida incluye el movimiento del núcleo, que la
+cambia en aproximadamente un \val{s182-mu-pct}\,\%. Eso es mucho menos que cualquiera de las
+diferencias que se discuten más abajo, así que comparamos la energía medida directamente con las
+energías calculadas para un núcleo fijo.
+
+\subsection{Cada electrón en su propio orbital}
+
+Como la repulsión es el término que impide una solución exacta, un primer paso es suprimirla y ver
+cuánto importa. Cada electrón se mueve entonces en el campo del núcleo desnudo como si el otro no
+estuviera. El estado fundamental exacto de este átomo sin repulsión es el producto de dos orbitales
+1s hidrogenoides de carga $Z$ (sección~\ref{sec-ch17-hydrogen}),
+\begin{equation}
+  \psi(1,{}2)=\psi_\mathrm{1s}(1)\,\psi_\mathrm{1s}(2),
+  \label{eq-ch18-hel-orbital}
+\end{equation}
+donde la etiqueta 1 representa las tres coordenadas del electrón 1, y la etiqueta 2, las del
+electrón 2. Los dos electrones pueden compartir el orbital 1s porque sus espines son opuestos, la
+regla de la química general, y la sección~\ref{sec-ch18-pauli} explica por qué.
+
+La forma de producto tiene un significado sencillo para el lugar donde se encuentran los dos
+electrones. Su cuadrado,
+$|\psi(1,{}2)|^2=|\psi_\mathrm{1s}(1)|^2\,|\psi_\mathrm{1s}(2)|^2$, da la densidad de probabilidad de
+encontrar los electrones en dos posiciones como el producto de dos densidades separadas. El lugar
+donde se encuentra un electrón no depende entonces del lugar donde está el otro, igual que el
+resultado de un dado no depende de la tirada de otro. La \term{aproximación orbital} escribe la
+función de onda de un átomo como un producto de este tipo de orbitales de un electrón, aun cuando
+los electrones sí se repelen. Es la base de las configuraciones electrónicas de la química, como
+$1\mathrm{s}^{2}$ para el helio y $1\mathrm{s}^{2}\,2\mathrm{s}^{1}$ para el litio.
+
+Cada electrón en un orbital 1s hidrogenoide tiene la energía $-Z^2E_\mathrm{h}/2$
+(sección~\ref{sec-ch17-hydrogen}), así que los dos juntos tienen
+\[
+  E^{(0)}=2\times\left(-\frac{Z^2E_\mathrm{h}}{2}\right)=-Z^2E_\mathrm{h}.
+\]
+Para el helio esto es $-\val{s182-norep-Eh}\,E_\mathrm{h}$, es decir,
+\SI{-\val{s182-tab-norep-eV}}{\electronvolt}. La estimación queda muy por debajo de la energía
+medida, y necesitamos una medida de la discrepancia para esta estimación y para todas las siguientes.
+
+\begin{mathnote}
+La desviación porcentual de una estimación respecto del valor experimental es
+$100\times(E_\mathrm{calc}-E_\mathrm{exp})/|E_\mathrm{exp}|$, el error como fracción del valor
+medido, que juzga una aproximación por su error, como en la sección~\ref{sec-ch00-estimates}.
+Dividir por la magnitud $|E_\mathrm{exp}|$ conserva el signo de la diferencia. Para energías
+negativas, una desviación positiva significa que la estimación queda por encima de la energía
+medida, más cerca de cero, y retiene los electrones con demasiada poca fuerza. Una desviación
+negativa significa que queda por debajo y los retiene con demasiada fuerza.
+\end{mathnote}
+
+Sin la repulsión, la desviación es
+\begin{eqchain*}
+  &100\times\frac{-\val{s182-norep-Eh}-(-\val{s182-Eexp})}{\val{s182-Eexp}}\eqbreak
+  &\quad{}=100\times\frac{-\val{s182-norep-Eh}+\val{s182-Eexp}}{\val{s182-Eexp}}\eqbreak
+  &\quad{}=-\val{s182-dev-norep}\%,
+\end{eqchain*}
+así que el átomo resulta unido con demasiada fuerza. La diferencia es la de
+\SI{\val{s182-repworth-eV}}{\electronvolt} del primer párrafo. Por eso el helio es una prueba
+difícil para los dos métodos de la sección~\ref{sec-ch18-approx}: el término que deben aproximar es
+grande.
+
+\subsection{La repulsión como perturbación}
+
+El resto de esta sección se apoya sobre todo en dos resultados de la sección~\ref{sec-ch18-approx},
+que repetimos aquí para quien haya dejado su lectura para más tarde. En primer orden, un término
+pequeño añadido al hamiltoniano desplaza un nivel no degenerado en el promedio de ese término sobre la
+función de onda no perturbada, y la energía de cualquier función de prueba es igual o superior a la
+verdadera energía del estado fundamental.
+
+La teoría de perturbaciones toma la parte hidrogenoide de la ecuación~\ref{eq-ch18-hel-hamiltonian}
+como hamiltoniano no perturbado, $\hat{H}^{(0)}$. Su estado fundamental es el producto de orbitales
+de la ecuación~\ref{eq-ch18-hel-orbital}, con la energía $E^{(0)}=-Z^2E_\mathrm{h}$, y la repulsión
+$\hat{H}^{(1)}=e^2/(4\pi\varepsilon_0r_{12})$ es la perturbación. La corrección de primer orden es
+entonces la repulsión promedio entre dos electrones que ocupan, cada uno, un orbital 1s de carga $Z$, y
+calcularla requiere una integral de un tipo que aún no hemos visto.
+
+\begin{mathnote}
+Para una partícula, la densidad de probabilidad $|\psi|^2$ (sección~\ref{sec-ch14-born}) pondera cada
+posición. Un promedio suma las contribuciones de todas las posiciones en una integral sobre tres
+coordenadas (sección~\ref{sec-ch14-operators}), una suma de contribuciones pequeñas como en la
+sección~\ref{sec-ch00-calculus}. Con dos electrones cuenta cada par de posiciones, una para cada
+electrón, ponderado por $|\psi_\mathrm{1s}(1)|^2|\psi_\mathrm{1s}(2)|^2$, la densidad de
+probabilidad de encontrar el electrón 1 en la primera y el electrón 2 en la segunda. La repulsión
+promedio suma $e^2/(4\pi\varepsilon_0r_{12})$ sobre todos esos pares, lo que la convierte en una
+integral sobre seis coordenadas, tres para cada electrón.
+\end{mathnote}
+
+En este promedio, cada par de posiciones cercanas cuenta más que un par alejado, porque $1/r_{12}$
+crece a medida que los dos electrones se acercan. Para dos electrones en orbitales 1s de carga $Z$,
+un cálculo estándar que no reproducimos da
+\begin{equation}
+  \left\langle\frac{e^2}{4\pi\varepsilon_0r_{12}}\right\rangle=\frac{5}{8}ZE_\mathrm{h}.
+  \label{eq-ch18-hel-repulsion}
+\end{equation}
+El miembro derecho tiene unidades de energía, como debe ser (sección~\ref{sec-ch00-units}), porque
+$E_\mathrm{h}=e^2/(4\pi\varepsilon_0a_0)$ es la repulsión entre dos electrones separados por un
+radio de Bohr. Visto así, los dos electrones tienen en promedio la misma energía de repulsión que dos
+cargas puntuales separadas por una distancia $8a_0/(5Z)$. Para el helio, esa distancia es
+$\val{s182-rep-dist}\,a_0$, comparable al tamaño del propio orbital. La repulsión promedio en el
+helio es $\frac{5}{8}\times\val{s182-Z}\,E_\mathrm{h}=\val{s182-rep-Eh}\,E_\mathrm{h}$, es decir,
+\SI{\val{s182-rep-eV}}{\electronvolt}, y la estimación de primer orden de la energía es
+\begin{eqchain*}
+  E^{(0)}+E^{(1)}&=-\val{s182-norep-Eh}\,E_\mathrm{h}+\val{s182-rep-Eh}\,E_\mathrm{h}\eqbreak
+  &=-\val{s182-fo-Eh}\,E_\mathrm{h}.
+\end{eqchain*}
+
+Su desviación respecto del valor experimental es
+\[
+  100\times\frac{-\val{s182-fo-Eh}+\val{s182-Eexp}}{\val{s182-Eexp}}={+\val{s182-dev-fo}}\%,
+\]
+así que el primer orden se equivoca en el sentido contrario y retiene los electrones con demasiada poca
+fuerza. El signo de este error no es casual. La energía de primer orden es el promedio del
+hamiltoniano completo, $\langle\hat{H}^{(0)}\rangle+\langle\hat{H}^{(1)}\rangle$, sobre la función
+no perturbada y, por tanto, una energía de prueba del tipo que, según muestra la
+sección~\ref{sec-ch18-approx}, nunca puede quedar por debajo de la energía verdadera. El tamaño del
+error tiene otra causa. Una perturbación de \SI{\val{s182-rep-eV}}{\electronvolt} deja un error de
+solo un \val{s182-dev-fo}\,\%, porque el error de una energía es de segundo orden en el error de la
+función (sección~\ref{sec-ch18-approx}), y los orbitales 1s de carga $Z$ son una primera conjetura
+razonable de los orbitales del helio.
+
+Conviene notar que la repulsión promedio en los orbitales sin cambiar,
+\SI{\val{s182-rep-eV}}{\electronvolt}, supera a los \SI{\val{s182-repworth-eV}}{\electronvolt} en que
+la repulsión eleva la energía medida por encima de la estimación hecha sin ella. En el átomo real,
+los electrones se ajustan el uno al otro y evitan parte de la repulsión, y la diferencia entre los
+dos números es exactamente el error del primer orden.
+
+Aquí se encuentran los dos métodos, y un cálculo variacional cuyas funciones de prueba incluyan la
+no perturbada no puede dar un resultado peor que el primer orden. La corrección de segundo orden que
+menciona la sección~\ref{sec-ch18-approx} también bajaría la estimación, porque para un estado
+fundamental esa corrección nunca es positiva. Sin embargo, requiere una suma sobre todos los estados
+excitados del átomo no perturbado, y el principio variacional ofrece un camino más corto.
+
+\subsection{Cada electrón ve menos de dos protones}
+
+Los orbitales no perturbados son los de un electrón solo con el núcleo. En el átomo, cada electrón
+pasa parte de su tiempo entre el núcleo y el otro electrón. El otro electrón debería sentir entonces
+menos que la carga completa y extenderse más lejos que un orbital 1s de carga $Z$. El principio
+variacional permite poner a prueba esta imagen.
+
+Mantenemos como función de prueba el producto de orbitales de la ecuación~\ref{eq-ch18-hel-orbital},
+pero sustituimos la carga $Z$ de cada orbital, $\mathrm{e}^{-Zr/a_0}$, por un parámetro ajustable,
+$Z_\mathrm{eff}$, de modo que cada orbital pasa a ser $\mathrm{e}^{-Z_\mathrm{eff}r/a_0}$. La
+verdadera carga nuclear, $Z=\val{s182-Z}$, se mantiene en el hamiltoniano de la
+ecuación~\ref{eq-ch18-hel-hamiltonian}; solo cambian los orbitales. El valor de $Z_\mathrm{eff}$ que
+da la energía más baja es la \term{carga nuclear efectiva}, la carga que cada electrón se comporta
+como si sintiera.
+
+Podemos obtener los tres promedios de la energía de prueba a partir del tamaño de los orbitales,
+$a=a_0/Z_\mathrm{eff}$ (sección~\ref{sec-ch17-orbitals}). La energía cinética media de un electrón
+en $\mathrm{e}^{-r/a}$ es $\hbar^2/(2m_\mathrm{e}a^2)$, y su atracción media,
+$-Ze^2/(4\pi\varepsilon_0a)$ (sección~\ref{sec-ch17-hydrogen}), donde $Z$ es la verdadera carga
+nuclear. Con $a=a_0/Z_\mathrm{eff}$ y
+$E_\mathrm{h}=\hbar^2/(m_\mathrm{e}a_0^2)$ ${}=e^2/(4\pi\varepsilon_0a_0)$, cada electrón tiene la
+energía cinética $Z_\mathrm{eff}^2E_\mathrm{h}/2$ y la atracción $-ZZ_\mathrm{eff}E_\mathrm{h}$, así
+que los dos juntos tienen $Z_\mathrm{eff}^2E_\mathrm{h}$ y $-2ZZ_\mathrm{eff}E_\mathrm{h}$. La
+energía cinética crece como el inverso del cuadrado del tamaño, igual que la energía de una
+partícula en una caja crece como el inverso del cuadrado de la longitud de la caja
+(sección~\ref{sec-ch15-box}). La atracción crece como $Z$ dividida por el tamaño, y la repulsión
+(la ecuación~\ref{eq-ch18-hel-repulsion} con $Z_\mathrm{eff}$ en lugar de $Z$), solo como el inverso
+del tamaño. Su suma es la energía de prueba
+\begin{eqchain}
+  E(Z_\mathrm{eff})&=Z_\mathrm{eff}^2E_\mathrm{h}-2ZZ_\mathrm{eff}E_\mathrm{h}\eqbreak
+  &\quad{}+\frac{5}{8}Z_\mathrm{eff}E_\mathrm{h}.
+  \label{eq-ch18-hel-energy}
+\end{eqchain}
+Para $Z_\mathrm{eff}=Z$, los orbitales son los no perturbados, y la
+ecuación~\ref{eq-ch18-hel-energy} reproduce la energía de primer orden,
+$(-Z^2+\frac{5}{8}Z)E_\mathrm{h}$.
+
+\begin{example}{La carga nuclear que cada electrón del helio parece sentir}
+\label{ex-ch18-hel-zeff}
+Halle la carga nuclear efectiva que minimiza la energía de prueba del helio,
+ecuación~\ref{eq-ch18-hel-energy}, y compare la energía más baja con el valor experimental.
+
+\step{Método} Iguale a cero la derivada de $E(Z_\mathrm{eff})$ respecto de $Z_\mathrm{eff}$, como en
+la “Nota de matemáticas” sobre mínimos de la sección~\ref{sec-ch18-approx}, despeje $Z_\mathrm{eff}$ e
+introduzca el resultado en la ecuación~\ref{eq-ch18-hel-energy}.
+
+\step{Resolución} Derivando cada término con la regla de la potencia se obtiene
+\[
+  \frac{\mathrm{d}E}{\mathrm{d}Z_\mathrm{eff}}
+  =\left(2Z_\mathrm{eff}-2Z+\frac{5}{8}\right)E_\mathrm{h}=0,
+\]
+de modo que $2Z_\mathrm{eff}=2Z-\frac{5}{8}$ y, dividiendo ambos miembros entre 2,
+\begin{equation}
+  Z_\mathrm{eff}=Z-\frac{5}{16}.
+  \label{eq-ch18-hel-zeff}
+\end{equation}
+Para el helio, $Z_\mathrm{eff}=\val{s182-Z}-\frac{5}{16}$ ${}=\val{s182-zeff-frac}$
+${}=\val{s182-zeff-dec}$. La segunda derivada, $2E_\mathrm{h}$, es positiva, así que se trata de un
+mínimo. En el mínimo, los dos últimos términos de la ecuación~\ref{eq-ch18-hel-energy} se combinan
+en $-2Z_\mathrm{eff}(Z-\frac{5}{16})E_\mathrm{h}$ ${}=-2Z_\mathrm{eff}^2E_\mathrm{h}$, y con el
+primer término la energía es
+\begin{align*}
+  E&=(Z_\mathrm{eff}^2-2Z_\mathrm{eff}^2)E_\mathrm{h}=-Z_\mathrm{eff}^2E_\mathrm{h}\\
+  &=-\left(\val{s182-zeff-frac}\right)^2E_\mathrm{h}\\
+  &=-\val{s182-var-exact}\,E_\mathrm{h}=-\val{s182-var-Eh}\,E_\mathrm{h},
+\end{align*}
+es decir, \SI{-\val{s182-tab-var-eV}}{\electronvolt}. Su desviación respecto del valor medido,
+$-\val{s182-Eexp}\,E_\mathrm{h}$, es
+$100\times(-\val{s182-var-Eh}+\val{s182-Eexp})/\val{s182-Eexp}$ ${}={+\val{s182-dev-var}}\%$. La
+estimación queda por encima del valor experimental, como exige el principio variacional, y mucho más
+cerca de él que la energía de primer orden.
+
+Una carga menor puede parecer un paso en la dirección equivocada, ya que una carga mayor retiene un
+electrón con más fuerza. Sin embargo, cerca de $Z_\mathrm{eff}=Z$, la suma de la energía cinética y
+la atracción está en su mínimo, como ocurre para un electrón solo (sección~\ref{sec-ch17-hydrogen}).
+Una ligera expansión de los orbitales apenas cambia entonces esa suma, mientras que reduce la
+repulsión en proporción. A medida que los orbitales crecen más, la atracción se debilita más deprisa
+de lo que disminuye la energía cinética, y la expansión se detiene donde esta pérdida neta alcanza al
+ahorro en repulsión.
+
+\step{Ahora usted} Repita el cálculo para el ion de dos electrones $\mathrm{Li^+}$ ($Z=3$), cuya
+energía según cálculos precisos es $-\val{s182-li-Eexp}\,E_\mathrm{h}$. [Resultado:
+$Z_\mathrm{eff}=\val{s182-li-zeff-frac}$ ${}=\val{s182-li-zeff}$,
+$E=-\val{s182-li-var}\,E_\mathrm{h}$, una desviación de ${+\val{s182-li-dev-var}}\%$ respecto de la
+energía precisa]
+\end{example}
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch18_02_zeff}{\val{s182-f1-alt}}{\val{s182-f1-long}}
+  \caption{Reducir el parámetro de carga efectiva de \val{s182-Z} a \val{s182-zeff-frac} baja la energía de prueba
+  del helio hacia la energía medida, pero nunca por debajo de ella. La curva continua es la energía
+  variacional de la ecuación~\ref{eq-ch18-hel-energy}, calculada para un núcleo fijo. El círculo relleno
+  marca su mínimo, y el círculo vacío, la energía de primer orden para $Z_\mathrm{eff}=\val{s182-Z}$.
+  La línea punteada es la energía medida.}
+  \label{fig-ch18-hel-ladder}
+\end{figure}
+
+La curva de la ecuación~\ref{eq-ch18-hel-energy} en la figura~\ref{fig-ch18-hel-ladder} muestra lo
+poco profundo que es el mínimo. Desde el punto de primer orden, en $Z_\mathrm{eff}=\val{s182-Z}$,
+hasta el mínimo, la energía baja solo $\val{s182-gain}\,E_\mathrm{h}$, es decir,
+\SI{\val{s182-gain-eV}}{\electronvolt}. Toda la curva queda por encima de la energía medida, como debe
+ocurrir con una cota superior, y una función de prueba con un solo número ajustable no puede hacerlo
+mejor que su mínimo. El cambio de los orbitales también es modesto. Crecen en un factor de
+$Z/Z_\mathrm{eff}=\val{s182-size-frac}$ ${}=\val{s182-size-dec}$, y la distancia más probable de cada
+electrón al núcleo, $a_0/Z_\mathrm{eff}$ (sección~\ref{sec-ch17-orbitals}), pasa de
+$\val{s182-rmp-fo}\,a_0$ a $\val{s182-rmp-var}\,a_0$.
+
+\subsection{Cuánto del núcleo oculta cada electrón}
+
+Leída en términos físicos, la ecuación~\ref{eq-ch18-hel-zeff} dice que cada electrón oculta al otro,
+en promedio, \val{s182-screen-frac} de la carga de un protón, al menos dentro de este modelo. Esta
+cancelación parcial de la carga nuclear por otros electrones se llama \term{apantallamiento}
+(también efecto pantalla). En el helio, el apantallamiento dista mucho de ser completo. Los dos
+electrones comparten un orbital y están en promedio igual de lejos del núcleo, así que cada uno está
+más cerca del núcleo que el otro solo una parte del tiempo.
+En consecuencia, la carga efectiva, \val{s182-zeff-frac}, queda entre la carga desnuda, 2, y el
+valor 1 que sentiría un electrón completamente apantallado. Es un promedio sobre todas las
+posiciones del otro electrón, no la carga que siente un electrón en un instante dado.
+
+\begin{table}[!tb]
+  \centering
+  \caption{Cada estimación de la energía del helio queda más cerca del valor medido que la anterior,
+  y la estimación variacional se mantiene por encima de él. Energías del estado fundamental
+  calculadas para un núcleo fijo, y la energía medida.}
+  \label{tab-ch18-hel-estimates}
+  \tablefont
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Estimación & \textit{E}/\textit{E}\textsubscript{h} & \textit{E}/eV & Desviación/\%\\
+    \midrule
+    Sin repulsión & $-\val{s182-tab-norep-Eh}$ & $-\val{s182-tab-norep-eV}$ & $-\val{s182-dev-norep}$\\
+    Primer orden & $-\val{s182-tab-fo-Eh}$ & $-\val{s182-tab-fo-eV}$ & $+\val{s182-dev-fo}$\\
+    Variacional & $-\val{s182-tab-var-Eh}$ & $-\val{s182-tab-var-eV}$ & $+\val{s182-dev-var}$\\
+    Medida & $-\val{s182-tab-exp-Eh}$ & $-\val{s182-tab-exp-eV}$ & \\
+    \bottomrule
+  \end{tabular}
+  \tablenote{La estimación variacional usa $Z_\mathrm{eff}=\val{s182-zeff-frac}$, el mínimo de la
+  ecuación~\ref{eq-ch18-hel-energy}. Desviación
+  $=100\times(E-E_\mathrm{exp})/|E_\mathrm{exp}|$; una desviación positiva significa que la
+  estimación queda por encima de la energía medida.}
+\end{table}
+
+El \val{s182-dev-var}\,\% que le queda a la estimación variacional en la
+tabla~\ref{tab-ch18-hel-estimates} tiene dos partes. Una parte menor procede de obligar a cada
+orbital a ser una sola exponencial, y un producto de orbitales con un orbital de forma mejor la
+recupera. La parte mayor refleja probablemente la manera en que los dos electrones se evitan. En el
+producto de orbitales, la posición de cada electrón es independiente de la del otro, como en el caso
+de los dos dados. Los electrones reales se mantienen más separados de lo que permite un orbital
+compartido, lo que reduce aún más su repulsión, y describir esa parte requiere una función de prueba
+en la que la posición de un electrón dependa de la del otro.
+
+El mismo cálculo para el ion de dos electrones $\mathrm{Li^+}$, el “Ahora usted” del
+ejemplo~\ref{ex-ch18-hel-zeff}, se desvía un \val{s182-li-dev-var}\,\% de la energía precisa. El
+apantallamiento es el mismo, \val{s182-screen-frac}, en ambos iones, y el error es casi el mismo en
+términos absolutos: $\val{s182-he-err}\,E_\mathrm{h}$ para el helio y
+$\val{s182-li-err}\,E_\mathrm{h}$ para el $\mathrm{Li^+}$. Sin embargo, la atracción por el núcleo
+crece como $Z^2$, mientras que la repulsión crece solo como $Z$. En los iones de carga mayor, la
+repulsión es una parte menor de la energía, y la desviación porcentual se reduce aún más.
+
+\subsection{Electrones internos y externos}
+
+El litio añade un tercer electrón, que entra en la segunda capa, $1\mathrm{s}^{2}\,2\mathrm{s}^{1}$.
+En el hidrógeno, los orbitales 2s y 2p tienen la misma energía (sección~\ref{sec-ch17-hydrogen}),
+salvo los diminutos desdoblamientos de la sección~\ref{sec-ch17-spin}. En el litio no ocurre así, y
+el nivel 2p queda \SI{\val{s182-li-2p-lev}}{\electronvolt} por encima del nivel fundamental 2s.
+Arrancar el electrón 2s cuesta la primera energía de ionización, \SI{\val{s182-li1-ie}}{\electronvolt},
+mientras que arrancar un electrón del 2p cuesta solo
+$\SI{\val{s182-li1-ie}}{\electronvolt}-\SI{\val{s182-li-2p-lev}}{\electronvolt}$
+${}=\SI{\val{s182-li-2p-B}}{\electronvolt}$.
+
+Una carga efectiva para cada orbital convierte estas energías de enlace en una imagen del átomo. Un
+electrón hidrogenoide con número cuántico principal $n$ en el campo de una carga $Z_\mathrm{eff}$
+necesita la energía $E_\mathrm{b}=Z_\mathrm{eff}^2hcR_\infty/n^2$ para escapar
+(sección~\ref{sec-ch17-hydrogen}). Multiplicando ambos miembros por $n^2/(hcR_\infty)$ y tomando la
+raíz cuadrada, la energía $E_\mathrm{b}$ necesaria para arrancar un electrón externo de su orbital se
+convierte en una carga efectiva,
+\begin{equation}
+  Z_\mathrm{eff}=n\left(\frac{E_\mathrm{b}}{hcR_\infty}\right)^{1/2},
+  \label{eq-ch18-hel-zeffie}
+\end{equation}
+donde $hcR_\infty=E_\mathrm{h}/2$ ${}=\SI{\val{s182-hcR-eV}}{\electronvolt}$.
+
+Esta carga es una magnitud del modelo, pero de otro tipo que la de la
+ecuación~\ref{eq-ch18-hel-zeff}. Es la carga que reproduciría una energía medida con la fórmula
+hidrogenoide, no un parámetro de un orbital optimizado. Para el electrón 2s del litio,
+$Z_\mathrm{eff}=2\times(\val{s182-li1-ie}/\val{s182-hcR-eV})^{1/2}$ ${}=\val{s182-li-2s-zeff}$, y
+para un electrón 2p, con una energía de enlace de \SI{\val{s182-li-2p-B}}{\electronvolt}, $Z_\mathrm{eff}$ vale
+\val{s182-li-2p-zeff}.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch18_02_penetration}{\val{s182-f2-alt}}{\val{s182-f2-long}}
+  \caption{El electrón 2s llega al interior de la capa interna $1\mathrm{s}^{2}$, mientras que el
+  electrón 2p apenas lo hace. Las curvas son distribuciones radiales en un modelo con cargas fijadas,
+  calculadas a partir de funciones hidrogenoides. La capa interna de dos electrones 1s, para una carga
+  de \val{s182-f2-zcore} como en el $\mathrm{Li^+}$, es la curva punteada y sombreada, dibujada a un
+  décimo de su altura. Los orbitales 2s (continua) y 2p (discontinua) corresponden a una carga común de
+  \val{s182-f2-zout}.}
+  \label{fig-ch18-hel-penetration}
+\end{figure}
+
+El electrón 2s está más fuertemente ligado porque pasa parte de su tiempo dentro de la capa interna
+formada por los dos electrones 1s. Su distribución radial tiene un pequeño máximo interior cerca del
+núcleo (sección~\ref{sec-ch17-orbitals}), mientras que la del 2p sube desde cero como $r^4$ y no
+tiene casi nada allí. El modelo de la figura~\ref{fig-ch18-hel-penetration} da a 2s y 2p la misma
+carga, de modo que solo difieren sus formas. En él, el electrón 2s pasa un \val{s182-f2-f2s}\,\% de
+su tiempo dentro del radio que contiene el \val{s182-f2-corepct}\,\% de los electrones de la capa
+interna, unas \val{s182-f2-ratio} veces el \val{s182-f2-f2p}\,\% del electrón 2p. Dentro de ese
+radio, la capa interna apantalla el núcleo solo en parte. Promediada sobre las visitas del
+electrón 2s a esa región, la carga neta que siente es de aproximadamente \val{s182-f2-net} en el
+modelo, en lugar de 1, y sube casi hasta la carga completa de $+3e$ cerca del núcleo; estas breves
+visitas bajan su energía media. Se dice que un orbital que llega así al interior de la
+región de los electrones internos la penetra, y esta \term{penetración} es lo que separa el 2s del 2p.
+
+Como en el hidrógeno (sección~\ref{sec-ch17-orbitals}), el máximo principal de la curva 2s queda
+más lejos que el del 2p, en $\val{s182-f2-outer2s}\,a_0$ frente a $\val{s182-f2-max2p}\,a_0$ en el
+modelo, y sin embargo el 2s visita la capa interna con una frecuencia unas \val{s182-f2-ratio} veces la del 2p. La
+energía depende menos del lugar donde un electrón pasa la mayor parte de su tiempo que del tiempo que
+pasa cerca del núcleo, donde la atracción es más intensa.
+
+Cuanto menos penetra un orbital, más se comporta su electrón como el electrón de un átomo de
+hidrógeno. El nivel 3d del litio queda \SI{\val{s182-li-3d-lev}}{\electronvolt} por encima del nivel
+fundamental, así que un electrón 3d tiene una energía de enlace de
+$\SI{\val{s182-li1-ie}}{\electronvolt}-\SI{\val{s182-li-3d-lev}}{\electronvolt}$
+${}=\SI{\val{s182-li-3d-B}}{\electronvolt}$. Un nivel hidrogenoide con $n=3$, una carga de 1 y un
+núcleo fijo tiene una energía de enlace de $hcR_\infty/9=\SI{\val{s182-h-n3}}{\electronvolt}$, y la
+ecuación~\ref{eq-ch18-hel-zeffie} da $Z_\mathrm{eff}=\val{s182-li-3d-zeff}$ para el electrón 3d
+del litio. Un electrón que se mantiene fuera de la capa interna ve que los dos electrones internos
+cancelan exactamente dos protones, porque una capa esférica de carga actúa sobre un punto exterior
+como si toda su carga estuviera en el centro.
+
+\begin{misconception}
+\textit{Algunos estudiantes piensan que la carga nuclear efectiva es la carga nuclear menos el
+número de electrones internos, como si cada electrón interno cancelara exactamente un protón.} El
+apantallamiento no elimina un protón por electrón, sino que depende del lugar donde el electrón
+externo pasa su tiempo. La regla da a todos los electrones externos del litio la carga 1, que solo
+muestra de hecho el electrón 3d, fuera de la capa interna; los electrones 2s y 2p sienten más, y el
+2s, más que ninguno. En el helio, donde ninguno de los dos electrones es el interno, cada uno oculta
+solo \val{s182-screen-frac} de un protón.
+\end{misconception}
+
+Así pues, en un átomo con más de un electrón, la energía de un orbital depende de su número cuántico
+de momento angular $l$, además de $n$. Dentro de una capa, los electrones s son los que más penetran
+en la región ocupada por los electrones internos y los más fuertemente ligados, los p menos y los d menos que ninguno, de
+modo que los niveles suben en el orden s, p, d. Por eso, en el estado fundamental, el tercer
+electrón del litio ocupa el 2s y no el 2p. Este desdoblamiento de cada capa, ausente en el
+hidrógeno, está detrás del orden en que se llenan las subcapas de los átomos mayores.

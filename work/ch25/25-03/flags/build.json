@@ -1,0 +1,121 @@
+{
+  "checker": "build",
+  "section": "25.3",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "ce643c2e2a1f3d7fb138af2f83e542e657ff2ce9bf6ff0e6479558d3bc666009",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "tool_results": {
+    "builds": "Not rebuilt: book_print.pdf (20:50) and html/ (20:49) are newer than every section source (ch25_03.tex 18:42, compute script 18:42, figures 20:46).",
+    "veraPDF": "PASS sandboxes\\s253\\book_print.pdf ua2 (veraPDF 1.30.4, rerun by this checker)",
+    "axe": "headless_axe.mjs with tools/axe/audit_all.js (all pages): {\"pages\":38,\"runs\":152,\"viol\":[],\"overflow\":[]}; axe.min.js removed afterward",
+    "column_gaps": "pages 13-17 and 44-46: 0 column(s) with a gap over 10% of the text height",
+    "si_comma_check": "0 hit(s) in siunitx, 3 hit(s) in plain math (s253-p1-Mlys 14,331.2 twice, allowed; one in ch01_01_solutions, not this section)",
+    "latexml": "4 MathParser warnings, all in ch25_03.tex lines 326 and 328 (B6); 2 image-size warnings (no ImageMagick, book-wide)"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s253/src/ch25_03.tex",
+      "line": 184,
+      "quote": "The integral is \\val{s253-f1-r5}\\% low at $T=5\\Theta_\\mathrm{R}$ and \\val{s253-f1-r10}\\% low at $10\\Theta_\\mathrm{R}$",
+      "problem": "Outside my categories. The script computes these as the percent the sum lies ABOVE the integral (ch25_03.py line 296: 100*(qsum/t - 1), comment 'percent above the integral'), giving 6.9 and 3.4. The integral is then 5/5.347 = 6.5% and 10/10.34 = 3.3% low, so the printed sentence misstates the comparison (the long description words it correctly as 'above').",
+      "rule": "CLAUDE.md hard rule 1 (printed results follow from the script)",
+      "suggested_fix": "Reword to 'The sum is \\val{s253-f1-r5}\\% above the integral at T = 5Θ_R and \\val{s253-f1-r10}\\% above at 10Θ_R', or compute 100*(1 - t/qsum) for the 'low' wording.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s253/compute/ch25/ch25_03.py",
+      "line": 328,
+      "quote": "w.writerow([\"Reduced temperature, T/Θ_R\", \"q_R, sum over levels\", \"q_R, integral T/Θ_R\"])",
+      "problem": "The CSV headers carry TeX-style underscores, which reach the HTML data table of Figure 25.1 literally (Ch25.S3.html: <th scope=\"col\">Reduced temperature, T/Θ_R</th>, 'q_R, sum over levels'); a screen reader reads 'theta underscore R'. The alt text and long description of the same figure write ΘR and qR, and other chapters' CSVs use plain or Unicode forms (r/a0, N/N₀).",
+      "rule": "figures_and_accessibility.md §5 (literal text, no TeX shortcuts)",
+      "suggested_fix": "Write the headers as \"Reduced temperature, T/ΘR\", \"qR, sum over levels\", \"qR, integral T/ΘR\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "B3",
+      "category": "build",
+      "severity": "should-fix",
+      "file": "sandboxes/s253/registry/images.json",
+      "line": 162,
+      "quote": "\"used_in\": \"Section 25.3, figure fig-ch25-trr-sphere (Figure 25.3 in the short-book sandbox s253; final number set by the chapter build)\"",
+      "problem": "The credits pages print used_in verbatim, so the printed Image credits (PDF page 45, label 35) show the internal label and a sandbox note as the entry heading, unlike every other entry ('Section 1.1, Figure 1.1').",
+      "rule": "figures_and_accessibility.md §1a (credits generated from images.json)",
+      "suggested_fix": "\"used_in\": \"Section 25.3, Figure 25.3\" (the orchestrator updates the number at the chapter build, as the writer note asks).",
+      "confidence": "high"
+    },
+    {
+      "id": "B4",
+      "category": "build",
+      "severity": "should-fix",
+      "file": "sandboxes/s253/src/ch25_03.tex",
+      "line": 385,
+      "quote": "x_\\mathrm{para}&=q_\\mathrm{para}/(q_\\mathrm{para}+q_\\mathrm{ortho}),\\\\",
+      "problem": "In print the align* display breaks across columns: x_para and q_para end the left column of PDF page 16 (label 6), and q_ortho continues at the top of the right column, below Figure 25.2, so the three-line definition is split by a figure.",
+      "rule": "spec/formatting.md §5 and §11 (displays and floats near their reference; the Worked example already uses \\\\* for this)",
+      "suggested_fix": "Use \\\\* instead of \\\\ between the lines of this align* so the display cannot break.",
+      "confidence": "high"
+    },
+    {
+      "id": "B5",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s253/src/ch25_03.tex",
+      "line": 275,
+      "quote": "\\begin{tabular}{@{}llrrr@{}}",
+      "problem": "Table 25.1's numeric columns are right-aligned, not aligned on the decimal point, and mix decimal places (Θ_R/K: 85.4, 2.875, 2.080, 2.779, 15.2; q_R: 1.74, 51.8, 107), so the decimal points wander down the column in print.",
+      "rule": "spec/formatting.md §8 (aligned on the decimal point in print; consistent precision within a column)",
+      "suggested_fix": "Use siunitx S columns (or a fixed number of decimals the data justify) for the Θ_R and q_R columns; the HTML right-aligns either way.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B6",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s253/src/ch25_03.tex",
+      "line": 326,
+      "quote": "&\\quad=(2\\pi\\times\\val{s253-ex-m-m}\\times10^{\\val{s253-ex-m-e}}\\ \\mathrm{kg}\\\\*",
+      "problem": "LaTeXML cannot parse two lines of the Worked example display (book_html.latexml.log: 'Warning:not_parsed:RELOP>OPEN MathParser failed' at line 326 and 'MULOP.ATOM>CLOSE' at line 328, where the parenthesis opened on one line closes on another and \\SI{298}{K} sits inside the math); the HTML gets flat, unstructured MathML for them (2 ltx_math_unparsed), with an alttext containing a stray '$298...$'. It renders correctly and axe passes.",
+      "rule": "spec/formatting.md (MathML-tagged equations read sensibly)",
+      "suggested_fix": "Write 298 K inside this display as 298\\ \\mathrm{K} instead of \\SI; the split parenthesis can stay (or use \\bigl( ... \\bigr) per line).",
+      "confidence": "medium"
+    },
+    {
+      "id": "B7",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s253/src/ch25_03.tex",
+      "line": 84,
+      "quote": "With $a=h^2/8mL^2k_\\mathrm{B}T$, the factor is\n$q_x=\\frac{1}{2}(8\\pi mL^2k_\\mathrm{B}T/h^2)^{1/2}$",
+      "problem": "book_print.log: 'Underfull \\hbox (badness 10000) in paragraph at lines 84--91'; the last line of the right column of PDF page 13 (label 3) is stretched with wide gaps ('With  a  =  h²/8mL²k_BT,  the factor is q_x =') because the long inline chain cannot break.",
+      "rule": "spec/formatting.md (split long inline chains at relation signs)",
+      "suggested_fix": "Split the chain at relation signs ($q_x$ ${}=\\frac12(\\ldots)^{1/2}$) or set q_x as a short display.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B8",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s253/figures/ch25_03_para.pdf",
+      "quote": "298.16,25.07,25.075\n300,25.07,25.072",
+      "problem": "Two tabulated points, at 298.16 K and 300 K, plot as overlapping open circles near the right end of Figure 25.2 (visible as a doubled marker); otherwise labels and lines do not overlap in either figure, PDF or SVG.",
+      "rule": "figures_and_accessibility.md §3 (no overlapping marks)",
+      "suggested_fix": "Drop the 298.16 K point from the plotted circles (keep it in the CSV if wanted).",
+      "confidence": "low"
+    }
+  ]
+}

@@ -1,0 +1,473 @@
+% Kapitel 06, Abschnitt 6.3 Phasengrenzlinien (deutsche Übersetzung, 2026-11-22; aus book/src/ch06_03.tex, commit 976908b).
+% Jede Zahl kommt über \val{s63-...} aus compute/ch06/ch06_03.py.
+% Lange Inline-Ausdrücke sind an Relationszeichen geteilt, damit sie bei 320 px umbrechen.
+\section{Phasengrenzlinien}\label{sec-ch06-boundaries}
+\keyidea{Die Steigung einer Koexistenzlinie ist die Umwandlungsenthalpie, geteilt durch die Temperatur
+und das Umwandlungsvolumen; der Logarithmus eines Dampfdrucks fällt nahezu linear mit $1/T$.}
+Senkt man den Druck über siedendem Wasser um \SI{\val{s63-ld-bslope}}{\bar}, nur
+\val{s63-ld-bpct}\,\% des Atmosphärendrucks, so sinkt sein Siedepunkt um ein Kelvin. Um Eis ein
+Kelvin unter seinem Normalschmelzpunkt zu schmelzen, braucht man zusätzlich
+\SI{\val{s63-ld-mslope}}{\bar}, etwa \val{s63-ld-ratio}-mal so viel. Beide Zahlen folgen aus einer
+einzigen Gleichung, der Clapeyron-Gleichung. Sie liefert die Steigung jeder Linie eines Phasendiagramms aus
+zwei Messgrößen: der Enthalpie und dem Volumen des Übergangs. Für die Linie zwischen einer
+Flüssigkeit und ihrem Dampf wird sie durch drei Näherungen zur Clausius-Clapeyron-Gleichung, die
+angibt, wie stark der Dampfdruck mit der Temperatur steigt. Diese beiden Gleichungen bestimmen den
+Siedepunkt des Wassers in einer Bergstadt und in einem Schnellkochtopf, den Dampfdruck von Eis in
+einem Gefriertrockner und den Schmelzpunkt am Grund eines Eisschilds.
+
+\subsection{Die Clapeyron-Gleichung}
+
+Zwei Phasen eines reinen Stoffes koexistieren dort, wo ihre chemischen Potentiale gleich sind
+(Gl.~\ref{eq-ch06-coe-equal}). Bei gegebener Temperatur koexistieren die beiden Phasen nur bei einem
+einzigen Druck; entlang einer Koexistenzlinie ist der Druck also eine Funktion der Temperatur, und
+die Steigung der Linie, $\mathrm{d}p/\mathrm{d}T$, ist eine gewöhnliche Ableitung. Erhöhen wir die
+Temperatur um $\mathrm{d}T$, so muss sich der Druck um genau das $\mathrm{d}p$ ändern, das die beiden
+chemischen Potentiale gleich hält. Jede Phase reagiert darauf auf ihre eigene Weise, über
+ihr molares Volumen und ihre molare Entropie. Die Bedingung, dass beide um denselben Betrag
+reagieren, legt die Steigung fest.
+
+\begin{derivation}{Gleiche chemische Potentiale entlang einer Phasengrenzlinie}
+\label{der-ch06-bnd-clapeyron}
+Wir nehmen einen reinen Stoff in zwei Phasen, 1 und 2, an, die miteinander im Gleichgewicht stehen,
+und bewegen uns entlang der Linie, auf der sie koexistieren, von $(T,p)$ nach
+$(T+\mathrm{d}T,\,p+\mathrm{d}p)$. In beiden Punkten sind die chemischen Potentiale gleich, also auch
+ihre Änderungen,
+\[
+  \mathrm{d}\mu_\mathrm{B}(1)=\mathrm{d}\mu_\mathrm{B}(2).
+\]
+Mit den Steigungen aus Gl.~\ref{eq-ch06-coe-dmudt} und \ref{eq-ch06-coe-dmudp} ändert sich das
+chemische Potential jeder Phase mit Temperatur und Druck gemäß
+\[
+  \mathrm{d}\mu_\mathrm{B}=V_\mathrm{m}\,\mathrm{d}p-S_\mathrm{m}\,\mathrm{d}T.
+\]
+Schreiben wir das für jede Phase mit ihrem eigenen molaren Volumen und ihrer eigenen molaren
+Entropie, so erhalten wir
+\begin{eqchain*}
+  &V_\mathrm{m}(1)\,\mathrm{d}p-S_\mathrm{m}(1)\,\mathrm{d}T\eqbreak
+  &\quad=V_\mathrm{m}(2)\,\mathrm{d}p-S_\mathrm{m}(2)\,\mathrm{d}T.
+\end{eqchain*}
+Wir bringen die Terme mit $\mathrm{d}p$ auf die linke Seite und die mit $\mathrm{d}T$ auf die rechte,
+\begin{align*}
+  &[V_\mathrm{m}(2)-V_\mathrm{m}(1)]\,\mathrm{d}p\\
+  &\quad=[S_\mathrm{m}(2)-S_\mathrm{m}(1)]\,\mathrm{d}T,\\
+  &\Delta_\mathrm{trs}V\,\mathrm{d}p=\Delta_\mathrm{trs}S\,\mathrm{d}T,
+\end{align*}
+wobei $\Delta_\mathrm{trs}V$ und $\Delta_\mathrm{trs}S$ die Änderungen von molarem Volumen und
+molarer Entropie beim Übergang des Stoffes von Phase 1 in Phase 2 sind. Division beider Seiten durch
+$\mathrm{d}T$ und durch $\Delta_\mathrm{trs}V$ ergibt
+$\mathrm{d}p/\mathrm{d}T=\Delta_\mathrm{trs}S/\Delta_\mathrm{trs}V$. Die beiden Phasen stehen bei
+$T$ im Gleichgewicht, der Übergang ist dort also reversibel, und es gilt
+$\Delta_\mathrm{trs}S=\Delta_\mathrm{trs}H/T$ (Gl.~\ref{eq-ch04-ent-trs}), wobei $T$ die
+Temperatur in diesem Punkt der Linie ist. Daher ist
+$\mathrm{d}p/\mathrm{d}T=\Delta_\mathrm{trs}H/(T\Delta_\mathrm{trs}V)$. Die Einheiten stimmen, denn
+Joule pro Mol, geteilt durch das Produkt aus Kelvin und Kubikmeter pro Mol, ergibt $\mathrm{J\,m^{-3}\,K^{-1}}$, und
+ein Joule pro Kubikmeter ist ein Newton pro Quadratmeter, also ein Pascal.
+\end{derivation}
+
+Die beiden Formen der Steigung aus Herleitung~\ref{der-ch06-bnd-clapeyron} bilden die
+\term{Clapeyron-Gleichung},
+% Ausrichtung mit einer Nummer in der letzten Zeile, zwei Zeilen für den Umbruch bei 320 px
+\begin{eqchain}
+  \frac{\mathrm{d}p}{\mathrm{d}T}&=\frac{\Delta_\mathrm{trs}S}{\Delta_\mathrm{trs}V}\eqbreak
+  &=\frac{\Delta_\mathrm{trs}H}{T\Delta_\mathrm{trs}V},
+  \label{eq-ch06-bnd-clapeyron}
+\end{eqchain}
+wobei $\Delta_\mathrm{trs}H$ die Umwandlungsenthalpie bei der Temperatur $T$ und dem Druck $p$ des
+Punkts auf der Linie ist. Umwandlungsgrößen sind molar (Abschnitt~\ref{sec-ch03-transitions});
+$\Delta_\mathrm{trs}V=V_\mathrm{m}(2)-V_\mathrm{m}(1)$ ist also die Volumenänderung pro Mol, und mit
+$\Delta_\mathrm{trs}H$ in $\mathrm{J\,mol^{-1}}$ und $\Delta_\mathrm{trs}V$ in
+$\mathrm{m^3\,mol^{-1}}$ ergibt sich die Steigung in $\mathrm{Pa\,K^{-1}}$. Die Herleitung hat nichts
+vorausgesetzt als das Gleichgewicht zwischen den beiden Phasen. Die Gleichung ist demnach exakt und
+gilt für jede Phasengrenzlinie, ob ein Feststoff schmilzt, eine Flüssigkeit siedet, ein Feststoff
+sublimiert oder eine Kristallform in eine andere übergeht.
+
+Die erste Form, $\Delta_\mathrm{trs}S/\Delta_\mathrm{trs}V$, lässt sich unmittelbar physikalisch
+deuten. Erwärmen begünstigt die Phase mit der höheren molaren Entropie, Kompression die Phase mit dem
+kleineren molaren Volumen (Abschnitt~\ref{sec-ch06-criterion}). Entlang der Linie gleichen sich die
+beiden Wirkungen aus; die Druckänderung, mit der sich ein Kelvin Erwärmung ausgleichen lässt, ist also die gewonnene
+Entropie pro gewonnenem Volumen. Wenn Eis schmilzt, hat die Flüssigkeit sowohl die höhere Entropie
+als auch das kleinere Volumen; Erwärmen und Kompression begünstigen also beide die Flüssigkeit, und
+nur ein niedrigerer Druck kann eine höhere Temperatur ausgleichen.
+
+Die Clapeyron-Gleichung sagt uns auch allgemein, was die Steigung einer Linie bestimmt; wir beginnen
+mit ihrem Vorzeichen. Schmelzen, Verdampfen und Sublimieren nehmen alle Wärme auf, ihre
+Umwandlungsenthalpien sind also positiv, und das Vorzeichen der Steigung ist das Vorzeichen von
+$\Delta_\mathrm{trs}V$. Ein Feststoff, der sich beim Schmelzen ausdehnt, hat eine Schmelzkurve, die
+mit der Temperatur ansteigt; ein Feststoff, der beim Schmelzen schrumpft, wie Eis, hat dagegen eine
+nach links geneigte. Die Größe der Steigung wird vor allem durch $\Delta_\mathrm{trs}V$ bestimmt, das
+sich von Übergang zu Übergang weit stärker unterscheidet als die Enthalpie. Im Grenzfall
+$\Delta_\mathrm{trs}V\rightarrow0$ wird die Linie senkrecht, sofern $\Delta_\mathrm{trs}S$ von null
+verschieden bleibt. Die Linie zwischen Dampf und Flüssigkeit endet im kritischen Punkt, wo die beiden
+Phasen eins werden (Abschnitt~\ref{sec-ch06-diagrams}). Dort gehen $\Delta_\mathrm{vap}S$ und
+$\Delta_\mathrm{vap}V$ beide gegen null; Gl.~\ref{eq-ch06-bnd-clapeyron} lautet dann $0/0$ und legt
+die Steigung nicht mehr fest. Die Steigung im kritischen Punkt ist der endliche Grenzwert, dem
+sich die Steigung der Dampfdruckkurve von unten nähert.
+
+Die bisher behandelten Übergänge haben ein Merkmal, das ihnen einen gemeinsamen Namen gibt. Am
+Übergang ist das chemische Potential selbst stetig, da die beiden Phasen dort gleiche chemische
+Potentiale haben, aber seine ersten Ableitungen springen: Die molare Entropie
+$S_\mathrm{m}=-(\partial\mu_\mathrm{B}/\partial T)_p$ ändert sich sprunghaft um
+$\Delta_\mathrm{trs}S$ und das molare Volumen $V_\mathrm{m}=(\partial\mu_\mathrm{B}/\partial p)_T$
+um $\Delta_\mathrm{trs}V$ (Gl.~\ref{eq-ch06-coe-dmudt} und \ref{eq-ch06-coe-dmudp}). In der
+Ehrenfest-Klassifikation ist ein solcher Übergang ein \term{Phasenübergang erster Ordnung}. Er nimmt
+die Enthalpie $\Delta_\mathrm{trs}H=T\Delta_\mathrm{trs}S$ auf, und die Clapeyron-Gleichung gibt die
+Steigung seiner Linie an.
+
+Bei einem \term{Phasenübergang zweiter Ordnung} ändern sich Entropie und Volumen stetig;
+Umwandlungsenthalpie und Umwandlungsvolumen sind also null. Stattdessen springen die zweiten
+Ableitungen des chemischen Potentials und mit ihnen die Wärmekapazität, der Ausdehnungskoeffizient
+$\alpha$ und die isotherme Kompressibilität $\kappa_T$ aus Abschnitt~\ref{sec-ch02-dependence}. Die
+Clapeyron-Gleichung lautet dann $0/0$. Die Steigung der Linie folgt hier aus der Bedingung, dass die
+molaren Volumina der beiden Phasen entlang der Linie gleich bleiben. In jeder Phase ist
+$\mathrm{d}V_\mathrm{m}=V_\mathrm{m}(\alpha\,\mathrm{d}T-\kappa_T\,\mathrm{d}p)$; Gleichsetzen der
+beiden Änderungen und Division durch $V_\mathrm{m}$ ergibt
+$\Delta\alpha\,\mathrm{d}T=\Delta\kappa_T\,\mathrm{d}p$, also
+$\mathrm{d}p/\mathrm{d}T=\Delta\alpha/\Delta\kappa_T$, eine der Ehrenfest-Gleichungen, wobei
+$\Delta\alpha$ und $\Delta\kappa_T$ die Sprünge von $\alpha$ und $\kappa_T$ sind.
+
+Nur wenige reale Übergänge passen genau in dieses Schema. Am Lambda-Übergang von flüssigem
+Helium-4, bei \SI{\val{s63-lambda-T}}{\kelvin} auf seiner Dampfdruckkurve, springt die
+Wärmekapazität nicht auf einen neuen endlichen Wert, sondern steigt zu einer scharfen, fast
+logarithmischen Spitze an, wenn man sich dem Übergang von einer der beiden Seiten nähert. Die
+Wärmekapazität eines Fluids wächst an seinem kritischen Punkt über alle Grenzen. Solche Übergänge
+heißen heute \term{kontinuierliche Phasenübergänge}, ebenso der Curie-Punkt, an dem Eisen seinen
+Ferromagnetismus verliert.
+
+\subsection{Die drei Kurven des Wassers am Tripelpunkt}
+
+Alle drei Linien des Wassers treffen sich an seinem Tripelpunkt, \SI{\val{s63-Tt}}{\kelvin}, wo die
+Schmelzkurve etwa \val{s63-tab-steep}-mal so steil ist wie die beiden anderen
+(Tabelle~\ref{tab-ch06-bnd-slopes}). Beim Schmelzen ändert sich das molare Volumen nur um
+\SI{\val{s63-tab-fus-V}}{\cubic\centi\metre\per\mole}, weil beide Phasen kondensiert und fast gleich
+dicht sind; die Änderung ist negativ, weil Eis die weniger dichte der beiden ist. Die Schmelzkurve
+fällt demnach um \SI{\val{s63-mslope-bar}}{\bar} pro Kelvin oder
+\SI{\val{s63-mslope-MPa}}{\mega\pascal} pro Kelvin, in guter Übereinstimmung mit der Steigung von
+\SI{\val{s63-iapws-mslope-MPa}}{\mega\pascal} pro Kelvin, die sich aus der gemessenen Schmelzkurve ergibt. Umgekehrt senkt
+jedes zusätzliche Bar Druck den Schmelzpunkt von Eis nur um \SI{\val{s63-dTdp-mK}}{\milli\kelvin}.
+
+\begin{table*}[!tb]
+  \centering
+  \caption{Die Schmelzkurve des Wassers ist weit steiler als seine Dampfdruck- und seine
+  Sublimationskurve, weil das Schmelzen das molare Volumen so wenig ändert. Die Steigungen gelten
+  für den Tripelpunkt (\SI{\val{s63-Tt}}{\kelvin}) und folgen aus Gl.~\ref{eq-ch06-bnd-clapeyron}.}
+  \label{tab-ch06-bnd-slopes}
+  \tablefont
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Übergang & $\Delta_\mathrm{trs}H$/(\si{\kilo\joule\per\mole})
+      & $\Delta_\mathrm{trs}V$/(\si{\cubic\centi\metre\per\mole})
+      & $(\mathrm{d}p/\mathrm{d}T)$/(\si{\pascal\per\kelvin})\\
+    \midrule
+    Schmelzen & \num{\val{s63-tab-fus-H}} & \num{\val{s63-tab-fus-V}}
+      &$-\val{s63-tab-fus-slope}\times10^{\val{s63-tab-fus-exp}}$\\
+    Verdampfen & \num{\val{s63-tab-vap-H}} & $\val{s63-tab-vap-V}\times10^{\val{s63-tab-V-exp}}$
+      & \num{\val{s63-tab-vap-slope}}\\
+    Sublimieren & \num{\val{s63-tab-sub-H}} & $\val{s63-tab-sub-V}\times10^{\val{s63-tab-V-exp}}$
+      & \num{\val{s63-tab-sub-slope}}\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{Die Enthalpien sind Differenzen der molaren Enthalpien der koexistierenden Phasen; die
+  Sublimationsenthalpie ist die Summe der beiden anderen (Gl.~\ref{eq-ch03-trn-sub}). Die
+  Umwandlungsvolumina sind Differenzen der molaren Volumina der koexistierenden Phasen.}
+\end{table*}
+
+Der Druck verschiebt den Schmelzpunkt so wenig, dass sich die Wirkung nur in einem feinen Detail des
+Phasendiagramms zeigt. Der Normalschmelzpunkt liegt bei \SI{\val{s63-atm-bar}}{\bar}, also
+\SI{\val{s63-tm-dp}}{\bar} über dem Tripelpunktsdruck von \SI{\val{s63-pt-Pa}}{\pascal}. Mit
+\SI{\val{s63-dTdp-mK}}{\milli\kelvin} pro bar sinkt der Schmelzpunkt auf dieser Strecke um
+\SI{\val{s63-tm-dT}}{\kelvin} und erreicht \SI{\val{s63-tm-T}}{\kelvin}; denselben Wert ergibt die gemessene
+Schmelzkurve bei \SI{\val{s63-atm-bar}}{\bar}.
+
+Bei Kohlenstoffdioxid, dessen feste Phase dichter ist als die flüssige, ist
+$\Delta_\mathrm{fus}V>0$, und an seinem Tripelpunkt bei \SI{\val{s63-co2-Tt}}{\kelvin} steigt seine
+Schmelzkurve um \SI{\val{s63-co2-mslope}}{\bar} pro Kelvin.
+
+Am Tripelpunkt des Wassers nimmt der Dampf etwa das \val{s63-tp-vratio}-Fache des Volumens der
+Flüssigkeit oder des Eises ein; $\Delta_\mathrm{vap}V$ und $\Delta_\mathrm{sub}V$ stimmen daher auf
+vier signifikante Stellen überein. Die Sublimationskurve ist deshalb um das Verhältnis der Enthalpien,
+den Faktor \val{s63-tab-Hratio}, steiler als die Dampfdruckkurve. Der Feststoff muss auf seinem
+Weg zum Dampf außer der Verdampfungsenthalpie auch die Schmelzenthalpie aufnehmen. Unterhalb des
+Tripelpunkts liegt die Linie zwischen Feststoff und Dampf daher unter der Verlängerung der Linie
+zwischen Flüssigkeit und Dampf, und Eis hat dort von beiden Phasen den niedrigeren Dampfdruck. Die
+Steigung \SI{\val{s63-tab-sub-slope}}{\pascal\per\kelvin} der Sublimationskurve in
+Tabelle~\ref{tab-ch06-bnd-slopes} stimmt mit der Steigung
+\SI{\val{s63-iapws-sslope}}{\pascal\per\kelvin} der gemessenen Sublimationskurve überein.
+
+\subsection{Der Dampfdruck einer Flüssigkeit}
+
+Für die Linie zwischen einer Flüssigkeit und ihrem Dampf lässt sich die Clapeyron-Gleichung
+integrieren, weil das molare Volumen eines Gases bekannt ist. Wir schreiben $p^*$ für den Dampfdruck
+der reinen Flüssigkeit bei der Temperatur $T$. Dann machen wir drei Näherungen, von denen sich jede an
+den Daten für Wasser an seinem Normalsiedepunkt, \SI{\val{s63-bp-T}}{\kelvin}, prüfen lässt.
+Erstens wird das molare Volumen der Flüssigkeit neben dem des Dampfes vernachlässigt. Die Flüssigkeit
+nimmt \SI{\val{s63-bp-Vl}}{\cubic\centi\metre\per\mole} ein, der Dampf
+\SI{\val{s63-bp-Vg}}{\litre\per\mole}; das Vernachlässigen der Flüssigkeit ändert
+$\Delta_\mathrm{vap}V$ also nur um \val{s63-bp-vlpct}\,\%. Zweitens wird der Dampf als ideales Gas mit
+$V_\mathrm{m}(\mathrm{g})=RT/p^*$ behandelt (Gl.~\ref{eq-ch01-ide-vm}). Das ergibt
+\SI{\val{s63-bp-Vid}}{\litre\per\mole}, \val{s63-bp-idpct}\,\% mehr als der wahre Wert.
+
+Die dritte Näherung, eine im Temperaturbereich konstante Verdampfungsenthalpie
+$\Delta_\mathrm{vap}H$, ist die schwächste der drei. Nach dem Kirchhoffschen Gesetz
+(Abschnitt~\ref{sec-ch03-calorimetry}) sinkt die Verdampfungsenthalpie mit steigender Temperatur,
+weil der Dampf die kleinere Wärmekapazität hat. Für Wasser sinkt sie von
+\SI{\val{s63-tab-vap-H}}{\kilo\joule\per\mole} am Tripelpunkt auf
+\SI{\val{s63-bp-H}}{\kilo\joule\per\mole} am Normalsiedepunkt. Danach sinkt sie noch stärker, während
+Flüssigkeit und Dampf einander ähnlich werden: Bei \SI{\val{s63-h645-T}}{\kelvin}, nahe dem kritischen
+Punkt, beträgt sie noch \SI{\val{s63-h645-H}}{\kilo\joule\per\mole}; im kritischen Punkt bei
+\SI{\val{s63-Tc}}{\kelvin} verschwindet sie.
+
+Die ersten beiden Näherungen zusammen ersetzen $\Delta_\mathrm{vap}V$ in
+Gl.~\ref{eq-ch06-bnd-clapeyron} durch $RT/p^*$, und das ergibt
+$\mathrm{d}p^*/\mathrm{d}T$ ${}=\Delta_\mathrm{vap}H/[T(RT/p^*)]$. Durch den Bruch $RT/p^*$ zu teilen
+heißt, mit seinem Kehrwert $p^*/(RT)$ zu multiplizieren, und $T\times T=T^2$; so erhalten wir die
+\term{Clausius-Clapeyron-Gleichung},
+\begin{equation}
+  \frac{\mathrm{d}p^*}{\mathrm{d}T}=\frac{p^*\Delta_\mathrm{vap}H}{RT^2}.
+  \label{eq-ch06-bnd-cc}
+\end{equation}
+Am Normalsiedepunkt des Wassers liegt diese Steigung \val{s63-bp-slopepct}\,\% unter der exakten
+Clapeyron-Steigung von \SI{\val{s63-bp-cslope}}{\bar} pro Kelvin; dieser Fehler ist für die meisten
+Zwecke klein genug. Am Tripelpunkt, wo der Dampfdruck nur \SI{\val{s63-pt-r}}{\pascal} beträgt,
+sind die ersten beiden Näherungen fast exakt, und Gl.~\ref{eq-ch06-bnd-cc} ergibt
+\SI{\val{s63-tp-ccslope}}{\pascal\per\kelvin} gegenüber den
+\SI{\val{s63-tab-vap-slope}}{\pascal\per\kelvin} aus Tabelle~\ref{tab-ch06-bnd-slopes}. Zwischen
+diesen beiden Punkten nimmt die Steigung der Linie um den Faktor \val{s63-vap-steepen} zu, weil der
+dichtere Dampf beim höheren Druck $\Delta_\mathrm{vap}V$ kleiner macht.
+
+Teilt man Gl.~\ref{eq-ch06-bnd-cc} durch $p^*$, so zeigt sich, was sie über den Dampfdruck selbst
+aussagt. Der relative Anstieg pro Kelvin,
+$(1/p^*)\,\mathrm{d}p^*/\mathrm{d}T=\Delta_\mathrm{vap}H/(RT^2)$, hängt von der Temperatur ab, nicht
+aber vom Dampfdruck. Für Wasser beträgt er am Normalsiedepunkt \val{s63-rel-bp}\,\% pro Kelvin und bei
+Raumtemperatur (\SI{\val{s63-Troom}}{\kelvin}) \val{s63-rel-298}\,\% pro Kelvin; bei der tieferen
+Temperatur ist er größer, wegen des $T^2$ im Nenner und der dort größeren Enthalpie. Nahe
+Raumtemperatur verdoppelt sich der Dampfdruck des Wassers demnach mit jeweils
+\SI{\val{s63-dbl-298}}{\kelvin} Erwärmung ($\ln 2$ geteilt durch \val{s63-rel-298}\,\% pro Kelvin);
+deshalb steigt die Menge an Wasserdampf in gesättigter Luft so stark mit der Temperatur. Mit
+$\Delta_\mathrm{sub}H$ anstelle von $\Delta_\mathrm{vap}H$ gilt dieselbe Gleichung für den
+\term{Sublimationsdruck}, also den Dampfdruck eines Feststoffs: den Druck des Dampfes, der mit dem
+Feststoff im Gleichgewicht steht.
+
+Um den Dampfdruck selbst zu finden, bringen wir jedes $p^*$ auf die linke Seite von
+Gl.~\ref{eq-ch06-bnd-cc} und jedes $T$ auf die rechte,
+\[
+  \frac{\mathrm{d}p^*}{p^*}=\frac{\Delta_\mathrm{vap}H}{R}\,\frac{\mathrm{d}T}{T^2},
+\]
+und integrieren jede Seite zwischen ihren eigenen Grenzen, links von $p^*(T_1)$ bis $p^*(T_2)$ und
+rechts von $T_1$ bis $T_2$. Den Faktor $\Delta_\mathrm{vap}H/R$ ziehen wir vor das Integral, weil er sich nach der
+dritten Näherung mit der Temperatur nicht ändert.
+
+\begin{mathnote}
+Diesen Schritt nennt man Trennung der Variablen; Abschnitt~\ref{sec-ch02-adiabatic} hat dasselbe für
+eine adiabatische Expansion getan. Das Integral von $1/x$ ist $\ln x$; die linke Seite ergibt also
+$\ln p^*(T_2)-\ln p^*(T_1)$ ${}=\ln[p^*(T_2)/p^*(T_1)]$, weil eine Differenz von Logarithmen der
+Logarithmus eines Quotienten ist (Abschnitt~\ref{sec-ch02-work}). Die rückwärts gelesene Potenzregel
+ergibt $\int\mathrm{d}T/T^2=-1/T$, weil die Ableitung von $-T^{-1}$ gleich $T^{-2}$ ist
+(Abschnitt~\ref{sec-ch02-heatcap}); zwischen den Grenzen ergibt die rechte Seite also
+$(\Delta_\mathrm{vap}H/R)(-1/T_2+1/T_1)$ ${}=-(\Delta_\mathrm{vap}H/R)(1/T_2-1/T_1)$.
+\end{mathnote}
+
+Die beiden Integrale ergeben die integrierte Clausius-Clapeyron-Gleichung,
+\begin{eqchain}
+  \ln\frac{p^*(T_2)}{p^*(T_1)}&=-\frac{\Delta_\mathrm{vap}H}{R}\eqbreak
+  &\quad\times\left(\frac{1}{T_2}-\frac{1}{T_1}\right),
+  \label{eq-ch06-bnd-ccint}
+\end{eqchain}
+wobei $p^*(T_1)$ und $p^*(T_2)$ die Dampfdrücke bei den Temperaturen $T_1$ und $T_2$ sind. Eine
+Temperaturerhöhung macht $1/T_2$ kleiner als $1/T_1$, die rechte Seite positiv und den Dampfdruck
+größer. Hält man $T_1$ fest, so zeigt sich, dass $\ln p^*$ eine Konstante minus
+$(\Delta_\mathrm{vap}H/R)(1/T)$ ist; eine Auftragung von $\ln p^*$ gegen $1/T$ ergibt also eine
+Gerade mit der Steigung $-\Delta_\mathrm{vap}H/R$.
+
+Gemessene Dampfdrücke des Wassers bestehen diesen Test nahe dem Normalsiedepunkt gut und weit davon
+entfernt weniger gut. In Abbildung~\ref{fig-ch06-bnd-vapor}a liegen die gemessenen Dampfdrücke vom
+Tripelpunkt bis \SI{\val{s63-h645-T}}{\kelvin} nahe an der Geraden von Gl.~\ref{eq-ch06-bnd-ccint},
+die mit dem dortigen $\Delta_\mathrm{vap}H$ durch den Normalsiedepunkt gelegt ist. Innerhalb von
+\SI{\val{s63-fig-near-dT}}{\kelvin} um den Siedepunkt weichen sie höchstens um
+\val{s63-fig-near}\,\% von ihr ab (Abbildung~\ref{fig-ch06-bnd-vapor}b). Weiter entfernt fallen die
+gemessenen Drücke unter die Gerade, um \val{s63-fig-dep298}\,\% bei \SI{\val{s63-Troom}}{\kelvin} und
+um \val{s63-fig-dep645}\,\% bei \SI{\val{s63-h645-T}}{\kelvin}. Bei tiefer Temperatur übersteigt die
+Verdampfungsenthalpie ihren Wert am Siedepunkt, die wahre Kurve ist dort also steiler. Bei hoher
+Temperatur ist die Enthalpie weit unter diesen Wert gefallen, die wahre Kurve ist also flacher;
+allerdings macht die Abweichung des Dampfes vom idealen Verhalten die Kurve steiler und gleicht so
+einen großen Teil dieses Abfalls wieder aus.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch06_03_vapor}{\val{s63-fig-alt}}{\val{s63-fig-long}}
+  \caption{Der Dampfdruck des Wassers folgt nahe seinem Normalsiedepunkt der Geraden der
+  integrierten Clausius-Clapeyron-Gleichung und fällt weiter entfernt unter sie. (a) Aufgetragen ist
+  der natürliche Logarithmus des Quotienten aus Dampfdruck und $p^\circ=\SI{\val{s63-pstd}}{\bar}$
+  gegen $\val{s63-fig-xs}\ \mathrm{K}/T$. Die Kreise sind Messwerte vom Tripelpunkt (rechts) bis
+  \SI{\val{s63-h645-T}}{\kelvin} nahe dem kritischen Punkt (links). Die gestrichelte Linie ist aus
+  Gl.~\ref{eq-ch06-bnd-ccint} berechnet, durch den Normalsiedepunkt und mit der dortigen
+  Verdampfungsenthalpie. (b) Aufgetragen ist die Abweichung des gemessenen Dampfdrucks von der
+  Geraden in Prozent. Negative Werte liegen unter der Geraden.}
+  \label{fig-ch06-bnd-vapor}
+\end{figure}
+
+Die Steigung eines solchen Diagramms ist demnach ein Mittelwert. Eine Ausgleichsgerade durch die
+Messpunkte des Wassers zwischen \SI{\val{s63-fit-Tlo}}{\kelvin} und \SI{\val{s63-fit-Thi}}{\kelvin}
+hat eine Steigung, die $\Delta_\mathrm{vap}H=\SI{\val{s63-fit-H}}{\kilo\joule\per\mole}$ entspricht.
+Dieser Wert liegt zwischen \SI{\val{s63-fit-Hlo}}{\kilo\joule\per\mole} und
+\SI{\val{s63-fit-Hhi}}{\kilo\joule\per\mole}, den Werten an den beiden Enden des Bereichs.
+Die Verdampfungsenthalpie einer neuen Flüssigkeit bestimmt man üblicherweise so: Man misst ihren
+Dampfdruck bei einigen Temperaturen und trägt die Werte auf diese Weise auf. Weil die
+Auftragung den Dampf als ideal behandelt, liefert sie eine etwas zu hohe Enthalpie; für
+Wasser in diesem Bereich beträgt die Abweichung \val{s63-fit-bias}\,\%. Das ist weniger als die \val{s63-bp-idpct}\,\%, die wir oben am
+Siedepunkt gefunden haben, wo der Dampf am dichtesten ist.
+
+Mit der Sublimationsenthalpie anstelle der Verdampfungsenthalpie liefert dieselbe Gleichung die
+Temperatur von Trockeneis. An seinem Tripelpunkt bei \SI{\val{s63-co2-Tt}}{\kelvin} hat festes
+Kohlenstoffdioxid einen Sublimationsdruck von \SI{\val{s63-co2-pt}}{\bar}, und es gilt
+$\Delta_\mathrm{sub}H=\SI{\val{s63-di-H}}{\kilo\joule\per\mole}$. Löst man
+Gl.~\ref{eq-ch06-bnd-ccint} nach der Temperatur auf, bei der der Sublimationsdruck auf
+\SI{\val{s63-atm-bar}}{\bar} gefallen ist, so ergibt sich \SI{\val{s63-di-T}}{\kelvin}, nahe an den
+gemessenen \SI{\val{s63-di-Tmeas}}{\kelvin}. Ein Block Trockeneis an der offenen Luft bleibt nahe
+dieser Temperatur, während er sublimiert, so wie ein offener Topf mit Wasser beim Sieden an seinem
+Siedepunkt bleibt. Flüssigkeit tritt nicht auf, weil der Tripelpunktsdruck weit über dem
+Atmosphärendruck liegt.
+
+\subsection{Sieden im Gebirge und unter Druck}
+
+Eine Flüssigkeit, die offen an der Luft steht, siedet bei der Temperatur, bei der ihr Dampfdruck gleich
+dem Luftdruck ist (Abschnitt~\ref{sec-ch06-diagrams}). Der Luftdruck sinkt mit der Höhe.
+Multiplizieren wir beide Seiten von Gl.~\ref{eq-ch06-bnd-ccint} mit $-R/\Delta_\mathrm{vap}H$ und
+addieren $1/T_1$, so ergibt sich der neue Siedepunkt,
+\[
+  \frac{1}{T_2}=\frac{1}{T_1}-\frac{R}{\Delta_\mathrm{vap}H}\ln\frac{p^*(T_2)}{p^*(T_1)},
+\]
+wobei der Normalsiedepunkt mit $p^*(T_1)=\SI{\val{s63-atm-bar}}{\bar}$ als $T_1$ dient und
+$p^*(T_2)$ der Luftdruck ist. In einem geschlossenen Topf steigt dagegen der Druck und mit ihm der
+Siedepunkt.
+
+\begin{example}{Siedendes Wasser in einer Bergstadt}
+\label{ex-ch06-bnd-altitude}
+In etwa \SI{\val{s63-we-z}}{\metre} Höhe über dem Meeresspiegel, nahe der Höhe von La Paz, hat die
+Standardatmosphäre, die über Wetter und Jahreszeit mittelt, einen Druck von
+\SI{\val{s63-we-p}}{\bar}. Bei welcher Temperatur siedet Wasser dort?
+
+\step{Vorgehen} Wasser siedet dort, wo sein Dampfdruck gleich dem Luftdruck ist; gesucht ist also die
+Temperatur $T_2$, bei der $p^*(T_2)=\SI{\val{s63-we-p}}{\bar}$ ist. Vom Normalsiedepunkt mit
+$T_1=\SI{\val{s63-bp-T}}{\kelvin}$ und $p^*(T_1)=\SI{\val{s63-atm-bar}}{\bar}$ ausgehen, dort
+$\Delta_\mathrm{vap}H=\SI{\val{s63-bp-H}}{\kilo\joule\per\mole}$ verwenden und
+Gl.~\ref{eq-ch06-bnd-ccint} nach $1/T_2$ auflösen.
+
+\step{Lösung} Der Logarithmus des Druckverhältnisses ist
+$\ln(\SI{\val{s63-we-p}}{\bar}/\SI{\val{s63-atm-bar}}{\bar})$ ${}=\val{s63-we-lnr}$, und
+$R/\Delta_\mathrm{vap}H$ ${}=(\SI{\val{s63-R}}{\joule\per\kelvin\per\mole})$
+${}/(\val{s63-bp-HJ}\ \mathrm{J\,mol^{-1}})$
+${}=\val{s63-we-RH}\times10^{\val{s63-we-RH-exp}}\ \mathrm{K^{-1}}$. Damit ist
+\begin{align*}
+  \frac{1}{T_2}&=\val{s63-we-inv1}\times10^{\val{s63-inv-exp}}\ \mathrm{K^{-1}}\\
+  &\quad-(\val{s63-we-RH}\times10^{\val{s63-we-RH-exp}}\ \mathrm{K^{-1}})\\
+  &\quad\times(\val{s63-we-lnr})\\
+  &=\val{s63-we-inv1}\times10^{\val{s63-inv-exp}}\ \mathrm{K^{-1}}\\
+  &\quad+\val{s63-we-prod}\times10^{\val{s63-we-prod-exp}}\ \mathrm{K^{-1}}\\
+  &=\val{s63-we-inv2}\times10^{\val{s63-inv-exp}}\ \mathrm{K^{-1}},
+\end{align*}
+also $T_2=\SI{\val{s63-we-T}}{\kelvin}$ oder \SI{\val{s63-we-C}}{\degreeCelsius}. Die gemessene
+Dampfdruckkurve des Wassers erreicht \SI{\val{s63-we-p}}{\bar} bei \SI{\val{s63-we-Tmeas}}{\kelvin},
+nur \SI{\val{s63-we-diff}}{\kelvin} davon entfernt. Wasser siedet in La Paz
+\SI{\val{s63-we-drop}}{\kelvin} unter seinem Normalsiedepunkt, und ein offener Topf kann dort nicht
+heißer werden, wie hoch die Flamme auch ist.
+
+\vspace{4pt}
+\step{Jetzt Sie} Ein Druckeinkochtopf, der große Schnellkochtopf zum Einkochen von Lebensmitteln, wird
+auf Meereshöhe betrieben, und sein Manometer zeigt \SI{\val{s63-yt-pg}}{\bar} über dem
+Atmosphärendruck an (\val{s63-yt-psi}~psi). Schätzen Sie die Temperatur des Dampfes im
+Inneren ab. [Ergebnis: \SI{\val{s63-yt-T}}{\kelvin} oder \SI{\val{s63-yt-C}}{\degreeCelsius};
+Anleitungen zum Einkochen nennen \SI{\val{s63-yt-FK}}{\kelvin}
+(\val{s63-yt-F}\,\textdegree F)]
+\end{example}
+
+Der Dampf im Druckeinkochtopf ist \SI{\val{s63-yt-hot}}{\kelvin} heißer als Wasser, das auf
+Meereshöhe siedet, und siedendes Wasser in La Paz ist \SI{\val{s63-we-drop}}{\kelvin} kälter. Das entspricht im
+Mittel einem Abfall um \SI{\val{s63-we-perkm}}{\kelvin} pro Kilometer Höhe. Speisen garen daher im
+Schnellkochtopf schneller und im Gebirge langsamer, weil die Reaktionen beim Garen mit steigender
+Temperatur stark beschleunigt werden.
+
+\begin{practice}{Gefriertrocknung}
+Ein Gefriertrockner entzieht gefrorenen Lebensmitteln oder einem Impfstoff das Wasser durch
+Sublimation, sodass das Produkt nie den flüssigen Zustand durchläuft. Eine Vakuumpumpe hält den
+Druck in der Kammer unter dem Sublimationsdruck des Eises bei der Temperatur des Produkts; dieser
+liegt weit unter dem Tripelpunktsdruck von \SI{\val{s63-pt-r}}{\pascal}, sodass sich keine
+Flüssigkeit bilden kann (Abschnitt~\ref{sec-ch06-diagrams}). Für ein Produkt bei
+\SI{-\val{s63-fd-C}}{\degreeCelsius} (\SI{\val{s63-fd-T}}{\kelvin}) ergibt die am Tripelpunkt
+verankerte integrierte Gleichung mit $\Delta_\mathrm{sub}H=\SI{\val{s63-tab-sub-H}}{\kilo\joule\per\mole}$
+den Ausdruck
+$\ln[p^*/(\SI{\val{s63-pt-Pa}}{\pascal})]$
+${}=-(\Delta_\mathrm{sub}H/R)(1/T_2-1/T_1)$
+${}=-(\SI{\val{s63-sub-HR}}{\kelvin})$
+${}\times(\val{s63-fd-dinv}\times10^{\val{s63-fd-dinv-exp}}\ \mathrm{K^{-1}})$
+${}=-\val{s63-fd-x}$; der Sublimationsdruck ist also $p^*=\SI{\val{s63-fd-p}}{\pascal}$ und weicht
+nur um \val{s63-fd-pct}\,\% von den gemessenen \SI{\val{s63-fd-p-iapws}}{\pascal} ab. Der Dampf
+strömt zu einem Eiskondensator, der bei \SI{-\val{s63-cd-C}}{\degreeCelsius}
+(\SI{\val{s63-cd-T}}{\kelvin}) gehalten wird, und schlägt sich dort als Eis nieder, weil der
+Sublimationsdruck von Eis bei dieser Temperatur nur \SI{\val{s63-cd-p}}{\pascal} beträgt, also um den
+Faktor \val{s63-fd-ratio} weniger als am Produkt. Eis wandert so lange vom Produkt zum Kondensator, wie
+dieser Unterschied im Sublimationsdruck aufrechterhalten wird.
+\end{practice}
+
+\subsection{Druckschmelzen unter Schlittschuhen und Eisschilden}
+
+Eine Schmelzkurve unterscheidet sich von einer Dampfdruckkurve in einer weiteren Hinsicht, die hier
+wichtig ist. Feststoffe und Flüssigkeiten sind fast inkompressibel; $\Delta_\mathrm{fus}V$ und
+$\Delta_\mathrm{fus}H$ ändern sich entlang der Linie daher nur langsam. Die Steigung aus
+Tabelle~\ref{tab-ch06-bnd-slopes} gilt bis auf wenige Prozent bis hinauf zum Druck unter einem dicken
+Eisschild; das zeigt der Vergleich mit der gemessenen Schmelzkurve weiter unten. Das molare Volumen
+des Dampfes dagegen fällt proportional zu $1/p^*$; deshalb krümmt sich die Dampfdruckkurve so stark
+nach oben. Die steile und fast gerade Schmelzkurve des Eises bedeutet, dass der Druck seinen
+Schmelzpunkt nur wenig verschiebt. Eine verbreitete Erklärung des Eislaufens hält den Zahlen
+nicht stand.
+
+\begin{misconception}
+\textit{Eine verbreitete Erklärung führt das Gleiten eines Schlittschuhs darauf zurück, dass der Druck
+der Kufe das Eis darunter schmilzt.} Nehmen wir als typische runde Werte eine Person von
+\SI{\val{s63-sk-m}}{\kilo\gram} an, die auf einer Kufe mit einer Kontaktfläche von
+\SI{\val{s63-sk-A}}{\centi\metre\squared} auf dem Eis steht. Ihr Gewicht erhöht den Druck auf das Eis unter dieser Fläche um
+\SI{\val{s63-sk-p-MPa}}{\mega\pascal} (\SI{\val{s63-sk-p-bar}}{\bar}) über den
+Atmosphärendruck hinaus. Die Schmelzkurve aus Tabelle~\ref{tab-ch06-bnd-slopes} mit ihrer Steigung von
+\SI{\val{s63-mslope-MPa}}{\mega\pascal} pro Kelvin macht daraus eine Absenkung des Schmelzpunkts um nur \SI{\val{s63-sk-dT}}{\kelvin} auf
+\SI{-\val{s63-sk-Cm}}{\degreeCelsius}. Auf einem Teich bei \SI{-\val{s63-pond-C}}{\degreeCelsius}
+(\SI{\val{s63-pond-T}}{\kelvin}) erreicht die gemessene Schmelzkurve des Eises (bei solchen
+Drücken ist sie gekrümmt) die Temperatur des Eises erst bei \SI{\val{s63-pond-p}}{\mega\pascal}. Dieser Druck entspricht dem
+Gewicht von \SI{\val{s63-pond-m}}{\kilo\gram} auf derselben Kufe. Auf einem solchen Teich
+gleitet man trotzdem.
+
+Eis ist nicht deshalb glatt, weil der Druck der Kufe es schmilzt, sondern weil die Reibung der
+bewegten Kufe die Kontaktstelle erwärmt und einen dünnen Wasserfilm schmelzen kann und weil die
+Oberfläche von Eis selbst unterhalb des Schmelzpunkts eine dünne flüssigkeitsähnliche Schicht trägt.
+Wie viel jeder der beiden Effekte beiträgt, ist noch eine offene Frage.
+\end{misconception}
+
+Dieselbe Steilheit erklärt die Kraft gefrierenden Wassers in einem geschlossenen Raum. Füllt Wasser
+einen starren, verschlossenen Behälter vollständig und wird es auf
+\SI{-\val{s63-pipe-C}}{\degreeCelsius} (\SI{\val{s63-pipe-T}}{\kelvin}) abgekühlt, so braucht das
+Eis mehr Platz als das Wasser, aus dem es entsteht, und der Druck steigt, während
+es wächst. Das Gefrieren hört erst auf, wenn der Druck den Schmelzpunkt auf die Temperatur des
+Behälters gesenkt hat, und dazu sind nach der gemessenen Schmelzkurve
+\SI{\val{s63-pipe-p}}{\mega\pascal} nötig. Ein Behälter, der diesem Druck nicht standhält, gibt vorher
+nach; so sprengt gefrierendes Wasser Rohre.
+
+Das Druckschmelzen spielt dennoch eine Rolle, wo das Eis ohnehin nahe an seinem Schmelzpunkt ist, wie
+es am Grund eines dicken Eisschilds sein kann. Dort ruht das Gewicht des darüberliegenden Eises auf
+dem Untergrund, und der Druck übersteigt den Atmosphärendruck um $\rho gh$, wobei $\rho$ die Dichte
+des Eises ist, $g$ die Fallbeschleunigung und $h$ die Dicke des Eises. Division von $\rho gh$ durch
+die Steigung der Schmelzkurve ergibt die Absenkung des Schmelzpunkts; für eine Absenkung um ein Kelvin
+braucht es also eine Dicke $h=(\SI{\val{s63-mslope-MPa}}{\mega\pascal})/(\rho g)$, etwa
+\SI{\val{s63-gl-hperK}}{\metre} Eis.
+
+Der auf dem Untergrund aufliegende Teil des antarktischen Eisschilds hat eine mittlere Dicke von
+\SI{\val{s63-gl-h}}{\metre}. Mit $\rho=\SI{\val{s63-rho-ice}}{\kilo\gram\per\cubic\metre}$ und
+$g=\SI{\val{s63-g}}{\metre\per\second\squared}$ beträgt der zusätzliche Druck an seinem Grund
+\SI{\val{s63-gl-p-MPa}}{\mega\pascal}. Das ist eine leichte Überschätzung, weil der Schnee nahe der
+Oberfläche weniger dicht ist als Eis. Das senkt den Schmelzpunkt um \SI{\val{s63-gl-dT}}{\kelvin} auf
+\SI{\val{s63-gl-Tm}}{\kelvin}, in guter Übereinstimmung mit der gemessenen Schmelzkurve, die
+\SI{\val{s63-gl-Tm-iapws}}{\kelvin} ergibt. Überall dort, wo aus dem Gestein aufsteigende Wärme den
+Grund des Eises auf diese Temperatur erwärmt, schmilzt das Eis, obwohl es kälter als
+\SI{\val{s63-zeroC}}{\degreeCelsius} ist. Dieselbe Steigung, die das Eislaufen zu einem schlechten
+Beispiel für Druckschmelzen macht, macht einen Eisschild zu einem guten. Teicheis bei
+\SI{-\val{s63-pond-C}}{\degreeCelsius} bleibt weit unter seinem Schmelzpunkt, selbst wenn eine Kufe
+diesen um \SI{\val{s63-sk-dT}}{\kelvin} senkt. Der Grund eines Eisschilds dagegen kann genau an seinem
+Schmelzpunkt liegen; dort entscheidet die Absenkung um \SI{\val{s63-gl-dT}}{\kelvin} durch das Gewicht des Eises,
+ob das Eis am Gestein festgefroren oder nass ist.

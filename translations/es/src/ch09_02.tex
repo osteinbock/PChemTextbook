@@ -1,0 +1,542 @@
+% Sección 9.2 Potenciales estándar y ecuación de Nernst (traducción al español, 2026-11-24; de book/src/ch09_02.tex, commit 0130b9a0).
+% Cada número llega por \val{s92-...} desde compute/ch09/ch09_02.py.
+\section{Potenciales estándar y ecuación de Nernst}\label{sec-ch09-nernst}
+\keyidea{Una sola tabla de potenciales estándar de electrodo da la energía libre estándar de
+reacción de toda reacción redox que pueda construirse con sus filas, y la ecuación de Nernst la
+extiende a cualquier composición.}
+Un medidor de pH es un voltímetro cuya sonda, a \SI{\val{s92-T25C}}{\celsius}
+(\SI{\val{s92-T25K}}{\kelvin}), cambia su potencial en \SI{\val{s92-slope}}{\milli\volt} por cada cambio en un factor
+de diez de la actividad de los iones hidrógeno. Detrás
+de esa lectura hay dos resultados. Una sola tabla de potenciales, todos referidos al mismo electrodo
+de referencia, sustituye a una tabla de energías libres de reacción, y la ecuación de Nernst ajusta
+cada potencial a la composición real mediante el cociente de reacción de la
+sección~\ref{sec-ch08-constant}. Medidos en un intervalo de temperaturas, los mismos potenciales dan
+también entropías y entalpías de reacción, sin necesidad de un calorímetro.
+
+\subsection{Un cero para los potenciales de electrodo}
+
+Un voltímetro conectado a una celda lee la diferencia entre los potenciales de sus dos electrodos
+(sección~\ref{sec-ch09-cells}), nunca el potencial de un solo electrodo. Una escala de potenciales
+de electrodo necesita, por tanto, un cero convenido, del mismo modo que un mapa de altitudes
+necesita el nivel del mar.
+
+El cero es el \term{electrodo estándar de hidrógeno}, en el que hidrógeno gaseoso a
+$p^\circ=\SI{\val{s92-pstd}}{\bar}$ burbujea sobre platino en una solución de iones hidrógeno de
+actividad unidad. Por convenio, su potencial es cero a cualquier temperatura. El \term{potencial
+estándar de electrodo} $E^\circ(\mathrm{Ox/Red})$ de cualquier otro par es entonces el potencial
+estándar de la celda con el electrodo de hidrógeno a la izquierda y el electrodo del par a la
+derecha; para el cobre, la celda es
+$\mathrm{Pt(s)}\mathrel{|}\mathrm{H_2(g)}\mathrel{|}\mathrm{H^+(aq)}$
+${}\mathrel{\|}\mathrm{Cu^{2+}(aq)}\mathrel{|}\mathrm{Cu(s)}$. Como, según el convenio de la
+sección~\ref{sec-ch09-cells}, el electrodo de la derecha lleva a cabo la reducción, cada potencial
+corresponde a su par escrito como una reducción, aquí
+$\mathrm{Cu^{2+}(aq)}+2\,\mathrm{e^-}$ ${}\rightarrow\mathrm{Cu(s)}$, y las tablas suelen llamar a
+estos valores potenciales estándar de reducción. La notación nombra primero la forma oxidada, como
+en $E^\circ(\mathrm{Cu^{2+}/Cu})$.
+
+Este cero no añade ninguna suposición nueva a la termodinámica, porque reformula en forma eléctrica
+el convenio de la sección~\ref{sec-ch08-solution} que asigna al $\mathrm{H^+(aq)}$ una energía libre
+estándar de formación nula. La celda anterior lleva a cabo la reacción
+$\mathrm{Cu^{2+}(aq)}+\mathrm{H_2(g)}$ ${}\rightarrow\mathrm{Cu(s)}+2\,\mathrm{H^+(aq)}$, cuya
+energía libre estándar de reacción es $\Delta_\mathrm{r}G^\circ=-zFE^\circ$
+(ec.~\ref{eq-ch09-cel-drgstd}). Como el $\mathrm{H_2}$, el $\mathrm{H^+}$ y el Cu tienen energía
+libre de formación nula, $\Delta_\mathrm{r}G^\circ$ es igual a
+$-\Delta_\mathrm{f}G^\circ(\mathrm{Cu^{2+}})$, y
+$E^\circ(\mathrm{Cu^{2+}/Cu})=\Delta_\mathrm{f}G^\circ(\mathrm{Cu^{2+}})/(2F)$. En consecuencia,
+el potencial estándar de un par metálico es la energía libre estándar de formación del ion metálico
+dividida por $zF$, una energía libre de formación en unidades eléctricas; aquí el número de
+electrones transferidos, $z$, es igual al número de carga del ion.
+
+El par del potasio muestra el convenio en acción, porque las tablas de entalpías de formación y de
+entropías predicen su potencial. Escribimos su reacción frente al electrodo de hidrógeno,
+$\mathrm{K^+(aq)}+\tfrac12\,\mathrm{H_2(g)}$ ${}\rightarrow\mathrm{K(s)}+\mathrm{H^+(aq)}$, de modo
+que las cargas estén balanceadas y los valores del $\mathrm{H^+(aq)}$ sean nulos. Con la entalpía de
+formación de la sección~\ref{sec-ch03-formation} y las entropías de la
+sección~\ref{sec-ch04-thirdlaw},
+\begin{align*}
+  \Delta_\mathrm{r}H^\circ&=-\Delta_\mathrm{f}H^\circ(\mathrm{K^+})\\
+  &=\SI{\val{s92-k-dH}}{\kilo\joule\per\mole},\\
+  \Delta_\mathrm{r}S^\circ&=S^\circ(\mathrm{K})-S^\circ(\mathrm{K^+})\\
+  &\quad-\tfrac12S^\circ(\mathrm{H_2})\\
+  &=\SI{\val{s92-k-SK}}{\joule\per\kelvin\per\mole}\\
+  &\quad-\SI{\val{s92-k-SKp}}{\joule\per\kelvin\per\mole}\\
+  &\quad-\tfrac12\times\SI{\val{s92-k-SH2}}{\joule\per\kelvin\per\mole}\\
+  &=\SI{\val{s92-k-dS}}{\joule\per\kelvin\per\mole},\\
+  -T\Delta_\mathrm{r}S^\circ&=-\SI{\val{s92-T}}{\kelvin}\\
+  &\quad\times(\SI{\val{s92-k-dS}}{\joule\per\kelvin\per\mole})\\
+  &=+\val{s92-k-TdS}\times10^{3}\ \mathrm{J\,mol^{-1}}\\
+  &=+\SI{\val{s92-k-TdS}}{\kilo\joule\per\mole},\\
+  \Delta_\mathrm{r}G^\circ&=\Delta_\mathrm{r}H^\circ-T\Delta_\mathrm{r}S^\circ\\
+  &=(\val{s92-k-dH}+\val{s92-k-TdS})\ \mathrm{kJ\,mol^{-1}}\\
+  &=\SI{\val{s92-k-dG}}{\kilo\joule\per\mole}
+\end{align*}
+a \SI{\val{s92-T}}{\kelvin}. Con $z=1$, el potencial es
+$E^\circ(\mathrm{K^+/K})=-\Delta_\mathrm{r}G^\circ/F$, y, con
+$\Delta_\mathrm{r}G^\circ=\val{s92-k-dG}\times10^{3}\ \mathrm{J\,mol^{-1}}$ y
+$F=\SI{\val{s92-F}}{\coulomb\per\mole}$, vale
+$E^\circ(\mathrm{K^+/K})=\SI{\val{s92-k-E}}{\volt}$, ya que un joule por coulomb es un volt. La
+tabla siguiente da \SI{\val{s92-E-K}}{\volt}, en buena concordancia con el valor obtenido de los
+datos térmicos; los \val{s92-k-diff}~mV de diferencia entre ambos son la discrepancia entre dos
+recopilaciones.
+
+Dos pares cualesquiera de la tabla se combinan en una celda, y el potencial estándar de esa celda
+se obtiene por resta. Una semirreacción con electrones libres no puede transcurrir por sí sola, pero
+podemos asignar a cada semirreacción de reducción la energía libre estándar $-zFE^\circ$ de su
+celda frente al electrodo de hidrógeno, una diferencia tomada respecto de ese electrodo. Cuando se
+combinan dos semirreacciones, las partes del hidrógeno se cancelan, de modo que estas energías
+libres se suman y se restan como las de las reacciones ordinarias. Tomemos el par A a la derecha y el
+par B a la izquierda, ambos escritos para el mismo número $z$ de electrones. La reacción de la celda
+es la reducción de A menos la reducción de B, así que su energía libre estándar es
+$-zFE^\circ(\mathrm{A})+zFE^\circ(\mathrm{B})$.
+Dividiendo por $-zF$ se obtiene
+\begin{equation}
+  E^\circ=E^\circ_\mathrm{der}-E^\circ_\mathrm{izq}
+  \label{eq-ch09-nrn-diff}
+\end{equation}
+para cualquier celda, con ambos potenciales tomados de la tabla. El electrodo de hidrógeno ha
+desaparecido, como corresponde a un punto de referencia.
+
+En el laboratorio, un electrodo de hidrógeno resulta engorroso, con su cilindro de gas y su platino
+platinado, por lo que las mediciones se hacen frente a un \term{electrodo de referencia}, un
+electrodo robusto cuyo potencial en la escala del hidrógeno es fijo y conocido. A
+\SI{\val{s92-T25C}}{\celsius} (\SI{\val{s92-T25K}}{\kelvin}), el electrodo de plata-cloruro de
+plata en solución saturada de cloruro de potasio está a \SI{\val{s92-ref-agcl}}{\volt}. El electrodo
+saturado de calomelanos, mercurio bajo cloruro de mercurio(I) en la misma solución, está a
+\SI{\val{s92-ref-sce}}{\volt}. Sumando a una lectura el potencial del electrodo de referencia, la
+lectura se convierte a la escala del hidrógeno.
+
+\subsection{La serie electroquímica}
+
+Ordenados según sus potenciales estándar, los pares forman la \term{serie electroquímica}
+(tabla~\ref{tab-ch09-nrn-series}). Un par situado arriba en la tabla tiene una forma oxidada que
+toma electrones con facilidad, y el flúor es el que más. Un par situado abajo tiene una forma
+reducida que los cede con facilidad, y el litio y el potasio son los que más. Según la
+ecuación~\ref{eq-ch09-nrn-diff}, una celda con el par más alto a la derecha tiene $E^\circ>0$ y,
+por tanto, $\Delta_\mathrm{r}G^\circ<0$. En consecuencia, cualquier forma oxidada de la tabla
+reacciona en condiciones estándar con la forma reducida de todos los pares situados por debajo de
+ella.
+
+\begin{table}[!tb]
+  \centering
+  \caption{Las formas oxidadas de la parte superior son los oxidantes más fuertes, y las formas
+  reducidas de la parte inferior, los reductores más fuertes. Potenciales estándar de electrodo en
+  agua a \SI{\val{s92-T}}{\kelvin}, escritos como reducciones y ordenados según el potencial.}
+  \label{tab-ch09-nrn-series}
+  \tablefont
+  \begin{tabular}{@{}lr@{}}
+    \toprule
+    Semirreacción & $E^\circ$/V\\
+    \midrule
+    F\textsubscript{2}(g) + 2e\textsuperscript{−} → 2F\textsuperscript{−}(aq) & $\val{s92-E-F2}$\\
+    Cl\textsubscript{2}(g) + 2e\textsuperscript{−} → 2Cl\textsuperscript{−}(aq) & $\val{s92-E-Cl2}$\\
+    O\textsubscript{2}(g) + 4H\textsuperscript{+}(aq) + 4e\textsuperscript{−} → 2H\textsubscript{2}O(l) & $\val{s92-E-O2}$\\
+    Ag\textsuperscript{+}(aq) + e\textsuperscript{−} → Ag(s) & $\val{s92-E-Ag}$\\
+    Fe\textsuperscript{3+}(aq) + e\textsuperscript{−} → Fe\textsuperscript{2+}(aq) & $\val{s92-E-Fe32}$\\
+    Cu\textsuperscript{+}(aq) + e\textsuperscript{−} → Cu(s) & $\val{s92-E-Cu1}$\\
+    Cu\textsuperscript{2+}(aq) + 2e\textsuperscript{−} → Cu(s) & $\val{s92-E-Cu2}$\\
+    Cu\textsuperscript{2+}(aq) + e\textsuperscript{−} → Cu\textsuperscript{+}(aq) & $\val{s92-E-Cu21}$\\
+    2H\textsuperscript{+}(aq) + 2e\textsuperscript{−} → H\textsubscript{2}(g) & $\val{s92-E-H}$\\
+    Pb\textsuperscript{2+}(aq) + 2e\textsuperscript{−} → Pb(s) & $\val{s92-E-Pb}$\\
+    Fe\textsuperscript{2+}(aq) + 2e\textsuperscript{−} → Fe(s) & $\val{s92-E-Fe2}$\\
+    Zn\textsuperscript{2+}(aq) + 2e\textsuperscript{−} → Zn(s) & $\val{s92-E-Zn}$\\
+    Al\textsuperscript{3+}(aq) + 3e\textsuperscript{−} → Al(s) & $\val{s92-E-Al}$\\
+    Mg\textsuperscript{2+}(aq) + 2e\textsuperscript{−} → Mg(s) & $\val{s92-E-Mg}$\\
+    K\textsuperscript{+}(aq) + e\textsuperscript{−} → K(s) & $\val{s92-E-K}$\\
+    Li\textsuperscript{+}(aq) + e\textsuperscript{−} → Li(s) & $\val{s92-E-Li}$\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{Todos los valores proceden de una misma recopilación, que refiere los gases a una
+  presión de una atmósfera. Con la presión estándar de \SI{\val{s92-pstd}}{\bar}, cada valor, salvo
+  el del par del hidrógeno, sería entre \val{s92-atm-lo} y \SI{\val{s92-atm-hi}}{\milli\volt}
+  menor, menos de media unidad en la última cifra mostrada. La fuente da el valor del hierro(II)
+  con dos decimales.}
+\end{table}
+
+El par del hidrógeno divide los metales en los que se disuelven en ácido y los que no. El zinc está
+por debajo de él, de modo que la reacción
+$\mathrm{Zn(s)}+2\,\mathrm{H^+(aq)}$ ${}\rightarrow\mathrm{Zn^{2+}(aq)}+\mathrm{H_2(g)}$ tiene
+$E^\circ=\SI{\val{s92-E-H}}{\volt}-(\SI{\val{s92-E-Zn}}{\volt})$ ${}=\SI{\val{s92-zn-acid}}{\volt}$,
+y el zinc se disuelve en un ácido de actividad unidad mientras se desprende hidrógeno. El cobre y la
+plata están por encima de él, y para el cobre la misma reacción tiene
+$E^\circ=\SI{\val{s92-cu-acid}}{\volt}$, así que el cobre no se disuelve en un ácido que no
+contenga otro oxidante. La tabla dice en qué sentido puede transcurrir una reacción en condiciones
+estándar; a qué velocidad transcurre es otra cuestión, a la que los potenciales no responden.
+
+\begin{misconception}
+\textit{Es tentador duplicar un potencial estándar al duplicar una semirreacción, o sumar los
+potenciales estándar de dos semirreacciones para obtener el potencial de una tercera.} Un potencial
+estándar es una energía libre de Gibbs por unidad de carga, $E^\circ=-\Delta_\mathrm{r}G^\circ/(zF)$.
+Duplicar una semirreacción duplica tanto $\Delta_\mathrm{r}G^\circ$ como $z$ y deja $E^\circ$ sin
+cambios (sección~\ref{sec-ch09-cells}). Lo que se suma, cuando se suman ecuaciones, es
+$\Delta_\mathrm{r}G^\circ$ (sección~\ref{sec-ch08-constant}).
+
+Para el hierro, la semirreacción 1, $\mathrm{Fe^{3+}(aq)}+\mathrm{e^-}$
+${}\rightarrow\mathrm{Fe^{2+}(aq)}$, tiene
+$\Delta_\mathrm{r}G^\circ=-F\times\SI{\val{s92-E-Fe32}}{\volt}$
+${}=\SI{\val{s92-mc-g1}}{\kilo\joule\per\mole}$, y la semirreacción 2,
+$\mathrm{Fe^{2+}(aq)}+2\,\mathrm{e^-}$ ${}\rightarrow\mathrm{Fe(s)}$, tiene
+$\Delta_\mathrm{r}G^\circ=-2F\times(\SI{\val{s92-E-Fe2}}{\volt})$
+${}=\SI{\val{s92-mc-g2}}{\kilo\joule\per\mole}$. Sumadas, dan la semirreacción 3,
+$\mathrm{Fe^{3+}(aq)}+3\,\mathrm{e^-}$ ${}\rightarrow\mathrm{Fe(s)}$, con
+$\Delta_\mathrm{r}G^\circ=\SI{\val{s92-mc-gsum}}{\kilo\joule\per\mole}$,
+por lo que $E^\circ(\mathrm{Fe^{3+}/Fe})=-\Delta_\mathrm{r}G^\circ/(3F)$
+${}=\SI{\val{s92-mc-E}}{\volt}$. Con los subíndices que nombran las tres semirreacciones, se cumple
+que $\Delta_\mathrm{r}G^\circ_3=\Delta_\mathrm{r}G^\circ_1+\Delta_\mathrm{r}G^\circ_2$ y que
+$z_3=z_1+z_2$, de modo que, al dividir $-z_3FE^\circ_3=-z_1FE^\circ_1-z_2FE^\circ_2$ por $-z_3F$,
+se obtiene
+\[
+  E^\circ_3=\frac{z_1E^\circ_1+z_2E^\circ_2}{z_1+z_2},
+\]
+aquí $[1\times\val{s92-E-Fe32}+2\times(\val{s92-E-Fe2})]/3$~V, la media de los dos potenciales
+ponderada por sus números de electrones. La suma de los dos potenciales, \SI{\val{s92-mc-sum}}{\volt}, no tiene
+significado.
+\end{misconception}
+
+\subsection{La ecuación de Nernst}
+
+Fuera de las condiciones estándar, el potencial se obtiene de la energía libre de reacción de la
+sección~\ref{sec-ch08-constant},
+\[
+  \Delta_\mathrm{r}G=\Delta_\mathrm{r}G^\circ+RT\ln Q,
+\]
+donde $Q$ es el cociente de reacción escrito con actividades. Con $\Delta_\mathrm{r}G=-zFE$ y
+$\Delta_\mathrm{r}G^\circ=-zFE^\circ$ (ecs.~\ref{eq-ch09-cel-drg} y~\ref{eq-ch09-cel-drgstd}),
+esta ecuación se convierte en
+$-zFE=-zFE^\circ+RT\ln Q$, y, dividiendo cada término por $-zF$, lo que convierte el signo más del
+último término en un signo menos, se obtiene la \term{ecuación de Nernst},
+\begin{equation}
+  E=E^\circ-\frac{RT}{zF}\ln Q.
+  \label{eq-ch09-nrn-nernst}
+\end{equation}
+El factor $RT/F$ es un potencial, porque un joule por coulomb es un volt, y a
+\SI{\val{s92-T}}{\kelvin} vale $RT/F=\SI{\val{s92-RTF-mV}}{\milli\volt}$. Cuando predominan los
+reactivos, $Q<1$ y $\ln Q$ es negativo, por lo que el potencial de celda es mayor que $E^\circ$. A
+medida que se acumulan los productos, $Q$ crece y $E$ disminuye, y para $Q=1$ el potencial es igual
+a su valor estándar.
+
+La misma ecuación es válida para un solo electrodo, leído como la celda con el electrodo de
+hidrógeno a la izquierda. Allí el hidrógeno y sus iones tienen actividad unidad, de modo que $Q$ se
+reduce al cociente de la semirreacción sola, sin los electrones. Para
+$\mathrm{Cu^{2+}(aq)}+2\,\mathrm{e^-}$ ${}\rightarrow\mathrm{Cu(s)}$, el cobre sólido tiene
+actividad unidad, así que $Q=1/a_\mathrm{Cu^{2+}}$, y, como $\ln(1/x)=-\ln x$, resulta
+$E(\mathrm{Cu^{2+}/Cu})$ ${}=E^\circ(\mathrm{Cu^{2+}/Cu})$ ${}+(RT/(2F))\ln a_\mathrm{Cu^{2+}}$.
+
+\begin{mathnote}
+Los químicos escriben a menudo la ecuación de Nernst con logaritmos decimales en lugar de
+naturales. Los dos logaritmos difieren en un factor constante, $\ln x=(\ln 10)\log_{10}x$ con
+$\ln10=\val{s92-ln10}$ (sección~\ref{sec-ch08-solution}), de modo que $(RT/(zF))\ln Q$
+${}=(RT\ln10/(zF))\log_{10}Q$. A \SI{\val{s92-T}}{\kelvin}, el factor $RT\ln10/F$, la pendiente de
+Nernst, vale \SI{\val{s92-slope}}{\milli\volt}, y cada cambio de $Q$ en un factor de diez desplaza
+$E$ en $\val{s92-slope}/z$~mV.
+\end{mathnote}
+
+Escrita con logaritmos decimales, la ecuación de Nernst a \SI{\val{s92-T}}{\kelvin} queda, por
+tanto,
+\[
+  E=E^\circ-\frac{\SI{\val{s92-slope-V}}{\volt}}{z}\log_{10}Q.
+\]
+Esta es la forma que se ve en química general, donde la pendiente se redondea a
+\SI{\val{s92-slope-V3}}{\volt} y el número de electrones suele escribirse $n$ en lugar de $z$.
+
+En consecuencia, diluir los iones cobre desde actividad unidad hasta $a_\mathrm{Cu^{2+}}=\val{s92-cu-a}$,
+dos potencias de diez, reduce el potencial del electrodo en $(\val{s92-slope}/2)\times2$~mV
+${}=\SI{\val{s92-cu-shift}}{\milli\volt}$, de \SI{\val{s92-E-Cu2}}{\volt} a
+\SI{\val{s92-cu-E}}{\volt}.
+
+La misma ecuación explica los potenciales de los electrodos de referencia. Para el electrodo de
+plata-cloruro de plata, $\mathrm{AgCl(s)}+\mathrm{e^-}$ ${}\rightarrow\mathrm{Ag(s)}+\mathrm{Cl^-(aq)}$,
+el cociente es la actividad
+del ion cloruro, por lo que $E=E^\circ(\mathrm{AgCl/Ag})-(RT/F)\ln a_\mathrm{Cl^-}$. El potencial
+estándar, medido con la celda de hidrógeno-cloruro de plata que se describe más abajo, es
+\SI{\val{s92-hc-E}}{\volt}. El cloruro de potasio saturado contiene
+\SI{\val{s92-ref-b}}{\mole\per\kilo\gram} con $\gamma_\pm=\val{s92-ref-g}$, y, si $\gamma_\pm$
+sustituye al coeficiente de actividad individual del ion cloruro, se obtiene $a_\mathrm{Cl^-}=\val{s92-ref-a}$ y
+$\ln a_\mathrm{Cl^-}=\val{s92-ref-lna}$. El electrodo debería estar entonces a
+$\val{s92-hc-E}\ \mathrm{V}-\val{s92-RTF}\ \mathrm{V}\times\val{s92-ref-lna}$
+${}=\SI{\val{s92-ref-E}}{\volt}$, que difiere en unos \val{s92-ref-diff}~mV del valor citado más
+arriba. La actividad del cloruro es mayor que 1, y por eso este electrodo de referencia queda por
+debajo del potencial estándar de su par.
+
+Una celda que suministra corriente hace avanzar su reacción en sentido directo, de modo que $Q$
+aumenta y $E$ disminuye. Cuando $E$ ha llegado a cero, la celda ya no puede aportar trabajo, y su
+reacción está en equilibrio, donde $Q=K$ (sección~\ref{sec-ch08-constant}). Hacemos $E=0$ y $Q=K$
+en la ecuación~\ref{eq-ch09-nrn-nernst}, lo que da $0=E^\circ-(RT/(zF))\ln K$, es decir,
+\begin{equation}
+  \ln K=\frac{zFE^\circ}{RT},
+  \label{eq-ch09-nrn-k}
+\end{equation}
+y, como la exponencial deshace el logaritmo (sección~\ref{sec-ch08-constant}), se tiene
+$K=\exp(zFE^\circ/(RT))$. Un potencial estándar es, en este sentido, una constante de equilibrio en
+escala logarítmica. Como la exponencial de una suma es un producto, $\exp(a+b)=\exp(a)\exp(b)$, cada
+aumento de
+\SI{\val{s92-k-dE}}{\volt} de $E^\circ$ multiplica $K$ por el mismo factor. Para $z=1$, este factor
+es $\exp(\SI{\val{s92-k-dE}}{\volt}/\SI{\val{s92-RTF}}{\volt})$ ${}=\val{s92-k-01}$. Un cambio de un
+milivolt modifica entonces $K$ en aproximadamente un \val{s92-k-1mV}\,\%. Una reacción de celda con
+$E^\circ=\SI{\val{s92-k-dE5}}{\volt}$ y $z=1$ tiene ya
+$K=\val{s92-k-05m}\times10^{\val{s92-k-05e}}$.
+
+Una reacción de celda se invierte solo cuando $Q$ supera a $K$, por lo que las concentraciones, que
+desplazan los potenciales unas decenas de milivolts, rara vez invierten el sentido que predice la
+serie para pares separados por un volt. Solo los pares muy próximos entre sí pueden hacerse
+reaccionar en uno u otro sentido. El par hierro(III)-hierro(II) y el par de la plata difieren en
+\val{s92-agfe-mV}~mV, y que el hierro(III) disuelva o no la plata depende de cuánto hierro(II) y
+cuánto ion plata contenga ya la solución (\ref{chl-ch09-nrn-silver-iron}).
+
+El cociente $Q$ contiene actividades, no molalidades (sección~\ref{sec-ch08-constant}), y para los
+iones de una celda interviene el coeficiente de actividad medio de la
+sección~\ref{sec-ch07-activities}. La celda de hidrógeno-cloruro de plata,
+$\mathrm{Pt(s)}\mathrel{|}\mathrm{H_2(g)}\mathrel{|}\mathrm{HCl(aq)}$
+${}\mathrel{|}\mathrm{AgCl(s)}\mathrel{|}\mathrm{Ag(s)}$, muestra cómo; su reacción,
+$\tfrac12\,\mathrm{H_2(g)}+\mathrm{AgCl(s)}$
+${}\rightarrow\mathrm{Ag(s)}+\mathrm{H^+(aq)}+\mathrm{Cl^-(aq)}$, transfiere un
+electrón. Con el
+hidrógeno a $p^\circ$ y el HCl a la molalidad $b$, el cociente es $Q=a_\mathrm{H^+}a_\mathrm{Cl^-}$
+${}=(\gamma_\pm b/b^\circ)^2$, y
+\[
+  E=E^\circ-\frac{2RT}{F}\ln\frac{\gamma_\pm b}{b^\circ}.
+\]
+Para $b=\SI{\val{s92-act-b}}{\mole\per\kilo\gram}$, la ley límite de Debye-Hückel de la
+sección~\ref{sec-ch07-activities}, con $A_\mathrm{DH}=\val{s92-A}$, da
+$\log_{10}\gamma_\pm=-\val{s92-act-lg}$ y $\gamma_\pm=\val{s92-act-g}$. Como el logaritmo de un
+producto es la suma de los logaritmos, $\ln(\gamma_\pm b/b^\circ)=\ln\gamma_\pm+\ln(b/b^\circ)$, y
+el coeficiente de actividad añade a $E$ el término $-(2RT/F)\ln\gamma_\pm$, que eleva $E$
+\SI{\val{s92-act-shift}}{\milli\volt} por encima de su valor para $\gamma_\pm=1$. A la inversa, los
+potenciales medidos de esta celda dan el coeficiente de actividad medio del HCl
+(\ref{chl-ch09-nrn-gamma}), y así es como los voltajes de celda proporcionan los coeficientes de la
+sección~\ref{sec-ch07-activities}.
+
+\begin{example}{Por qué el cobre(I) es inestable en agua}
+\label{ex-ch09-nrn-copper}
+Una sal soluble de cobre(I), como el sulfato de cobre(I), disuelta en agua da $\mathrm{Cu^+(aq)}$,
+que podría dismutarse,
+$2\,\mathrm{Cu^+(aq)}$ ${}\rightarrow\mathrm{Cu^{2+}(aq)}+\mathrm{Cu(s)}$. Calcule $E^\circ$ y $K$
+para esta reacción a \SI{\val{s92-T}}{\kelvin}, y la actividad del $\mathrm{Cu^+}$ que queda en el
+equilibrio en una solución cuya molalidad de $\mathrm{Cu^{2+}}$ es
+\SI{\val{s92-ex-bcu2}}{\mole\per\kilo\gram}. Tome los coeficientes de actividad iguales a 1.
+
+\step{Método} Escriba la reacción como una celda con
+$\mathrm{Cu^+(aq)}+\mathrm{e^-}$ ${}\rightarrow\mathrm{Cu(s)}$ a la derecha y
+$\mathrm{Cu^{2+}(aq)}+\mathrm{e^-}$ ${}\rightarrow\mathrm{Cu^+(aq)}$ a la izquierda, esta última en
+sentido inverso, como la oxidación $\mathrm{Cu^+(aq)}\rightarrow\mathrm{Cu^{2+}(aq)}+\mathrm{e^-}$,
+de modo que $z=1$. Tome ambos potenciales de la tabla~\ref{tab-ch09-nrn-series}, use la
+ecuación~\ref{eq-ch09-nrn-diff} para $E^\circ$ y la ecuación~\ref{eq-ch09-nrn-k} para $K$, y
+despeje la actividad del $\mathrm{Cu^+}$ de $K=a_\mathrm{Cu^{2+}}/a_\mathrm{Cu^+}^2$.
+
+\step{Resolución} A partir de las dos filas de la tabla, el potencial estándar de la celda es
+$E^\circ=\SI{\val{s92-E-Cu1}}{\volt}-\SI{\val{s92-E-Cu21}}{\volt}$ ${}=\SI{\val{s92-ex-E}}{\volt}$.
+Con $RT/F=\SI{\val{s92-RTF}}{\volt}$, se obtiene $\ln K=\val{s92-ex-E}/\val{s92-RTF}$
+${}=\val{s92-ex-lnK}$ y $K=\mathrm{e}^{\val{s92-ex-lnK}}$
+${}=\val{s92-ex-Km}\times10^{\val{s92-ex-Ke}}$. Dos cifras significativas corresponden a la última
+cifra impresa de $E^\circ$, porque un milivolt cambia $K$ en aproximadamente un
+\val{s92-k-1mV}\,\%. El cobre metálico tiene actividad unidad, así que
+$K=a_\mathrm{Cu^{2+}}/a_\mathrm{Cu^+}^2$, y, con $a_\mathrm{Cu^{2+}}=\val{s92-ex-bcu2}$,
+\begin{align*}
+  a_\mathrm{Cu^+}^2&=\frac{\val{s92-ex-bcu2}}{\val{s92-ex-Km}\times10^{\val{s92-ex-Ke}}}
+  =\val{s92-ex-a1sqm}\times10^{\val{s92-ex-a1sqe}},\\
+  a_\mathrm{Cu^+}&=\val{s92-ex-a1m}\times10^{\val{s92-ex-a1e}}.
+\end{align*}
+En el equilibrio, el cobre(I) representa solo el \val{s92-ex-pct}\,\% del cobre(II). Una solución
+de una sal de cobre(I) en agua es, por tanto, inestable: deposita cobre metálico y se convierte en
+una solución de cobre(II).
+
+\medskip
+\step{Ahora usted} Decida si el hierro(II) se dismuta del mismo modo calculando $E^\circ$ y $K$
+para
+$3\,\mathrm{Fe^{2+}(aq)}$ ${}\rightarrow2\,\mathrm{Fe^{3+}(aq)}+\mathrm{Fe(s)}$, reacción para la
+que $z=2$.
+[Resultado: $E^\circ=\SI{\val{s92-E-Fe2}}{\volt}-\SI{\val{s92-E-Fe32}}{\volt}$
+${}=\SI{\val{s92-yt-E}}{\volt}$,
+$\ln K=\val{s92-yt-lnK}$ y $K\approx\val{s92-yt-Km}\times10^{\val{s92-yt-Ke}}$, con una sola
+cifra, porque el potencial del par del hierro(II), con dos decimales, no permite más; el hierro(II)
+es estable, y la reacción inversa,
+$\mathrm{Fe(s)}+2\,\mathrm{Fe^{3+}(aq)}$ ${}\rightarrow3\,\mathrm{Fe^{2+}(aq)}$,
+transcurre prácticamente hasta completarse]
+\end{example}
+
+\subsection{El electrodo de vidrio y el pH}
+
+En principio, el electrodo de hidrógeno mide el pH directamente, porque su potencial depende solo de
+la actividad del ion hidrógeno. Para
+$2\,\mathrm{H^+(aq)}+2\,\mathrm{e^-}$ ${}\rightarrow\mathrm{H_2(g)}$ con el hidrógeno a $p^\circ$,
+el cociente es $Q=1/a_\mathrm{H^+}^2$, y, como $\ln(1/x^2)=-2\ln x$, la ecuación de Nernst da
+$E(\mathrm{H^+/H_2})=(RT/F)\ln a_\mathrm{H^+}$. Con
+$\mathrm{pH}=-\log_{10}a_\mathrm{H^+}$ (sección~\ref{sec-ch08-solution}) y el factor $\ln10$ de la
+“Nota de matemáticas”,
+\begin{equation}
+  E(\mathrm{H^+/H_2})=-\frac{RT\ln10}{F}\,\mathrm{pH}.
+  \label{eq-ch09-nrn-ph}
+\end{equation}
+Frente a cualquier referencia fija, el potencial del electrodo disminuye en la pendiente de
+Nernst por cada unidad que aumenta el pH; a \SI{\val{s92-T}}{\kelvin}, esa pendiente vale
+\SI{\val{s92-slope}}{\milli\volt}. La pendiente es lo bastante grande para un trabajo preciso, ya
+que un voltímetro que resuelve \SI{\val{s92-res-mV}}{\milli\volt} determina el pH con una
+resolución de \val{s92-res-pH}.
+
+Por las mismas razones que hacen del electrodo de hidrógeno un mal electrodo de referencia, el
+\term{electrodo de vidrio} lo sustituye en el laboratorio. Su parte activa es un bulbo de vidrio
+delgado lleno de una solución
+de pH fijo, en la que se sumerge un electrodo interno de plata-cloruro de plata. Ambas superficies
+del vidrio intercambian iones hidrógeno con las soluciones con las que están en contacto, y el
+potencial a través de la membrana sigue la misma pendiente que la ecuación~\ref{eq-ch09-nrn-ph},
+$E=\text{constante}-(RT\ln10/F)\,\mathrm{pH}$. La constante difiere de una sonda a otra y deriva
+con el envejecimiento. Una sonda de pH combina en un solo cuerpo el electrodo de vidrio con un
+electrodo de referencia de plata-cloruro de plata, y el medidor lee el potencial entre ambos.
+
+La calibración fija la constante, pero necesita soluciones de pH conocido, y el pH se define
+mediante la actividad de un solo ion, que ninguna medición aísla
+(sección~\ref{sec-ch07-activities}). En la práctica, la escala de pH se ancla, por tanto, a
+soluciones amortiguadoras patrón, cuyos valores se asignan a partir de potenciales medidos de
+celdas de hidrógeno-cloruro de plata, junto con un convenio acordado para el coeficiente de actividad
+del ion cloruro. Los institutos nacionales de metrología certifican estas soluciones. Una solución
+amortiguadora de fosfato con \SI{\val{s92-buf-bphos}}{\mole\per\kilo\gram} de $\mathrm{KH_2PO_4}$
+y otro tanto de $\mathrm{Na_2HPO_4}$ tiene, a \SI{\val{s92-T25C}}{\celsius}
+(\SI{\val{s92-T25K}}{\kelvin}), un pH de \val{s92-buf-phos25}, y una solución amortiguadora
+\SI{\val{s92-buf-bphth}}{\mole\per\kilo\gram} de hidrogenoftalato de potasio tiene un pH de
+\val{s92-buf-phth25}. Un medidor de pH lee una solución desconocida frente a soluciones
+amortiguadoras como estas.
+
+Las membranas de otros materiales responden a otros iones, y un electrodo construido con una
+membrana así es un \term{electrodo selectivo de iones} (también electrodo selectivo de ion). Para un
+ion J de número de carga $z_\mathrm{J}$, el potencial sigue la expresión
+\[
+  E=\text{constante}+\frac{RT\ln10}{z_\mathrm{J}F}\log_{10}a_\mathrm{J},
+\]
+de modo que cambia en $RT\ln10/(z_\mathrm{J}F)$ por cada cambio en un factor de diez de la
+actividad del ion. Un electrodo de fluoruro, que se usa para comprobar el contenido de fluoruro del
+agua potable, tiene $z_\mathrm{J}=-1$ y, por tanto, una pendiente que, a
+\SI{\val{s92-T25C}}{\celsius} (\SI{\val{s92-T25K}}{\kelvin}), vale
+$-\SI{\val{s92-slope}}{\milli\volt}$. Un electrodo de calcio de un analizador clínico de sangre
+tiene $z_\mathrm{J}=2$ y la mitad de la pendiente,
+\SI{\val{s92-slope-half}}{\milli\volt}, mientras que un electrodo de potasio del mismo analizador
+tiene la pendiente completa del electrodo de vidrio.
+
+\begin{practice}{El medidor de pH en el laboratorio y en la clínica}
+Antes de usarse, un medidor de pH se calibra con dos soluciones amortiguadoras patrón. A
+\SI{\val{s92-T25C}}{\celsius} (\SI{\val{s92-T25K}}{\kelvin}), una sonda marca
+\SI{\val{s92-ip-rphos}}{\milli\volt} en la solución amortiguadora de fosfato de pH
+\val{s92-buf-phos25} y \SI{\val{s92-ip-rphth}}{\milli\volt} en la de ftalato de pH
+\val{s92-buf-phth25}. El medidor traza la recta que pasa por los dos puntos, y su pendiente,
+$\SI{\val{s92-ip-dE}}{\milli\volt}/(-\val{s92-ip-dpH})$ ${}=-\SI{\val{s92-ip-slope}}{\milli\volt}$
+por unidad de pH, tiene un valor absoluto igual al \val{s92-ip-pct}\,\% de la pendiente de Nernst.
+Una sonda suele aceptarse para su uso si su pendiente está entre el \val{s92-acc-lo}\,\% y el
+\val{s92-acc-hi}\,\% de la pendiente de Nernst. Una muestra que marca entonces
+\SI{\val{s92-ip-rs}}{\milli\volt} queda \SI{\val{s92-ip-ds}}{\milli\volt} por encima del punto del
+fosfato, así que su pH es
+$\val{s92-buf-phos25}-\val{s92-ip-ds}/\val{s92-ip-slope}$ ${}=\val{s92-ip-pH}$.
+
+Un analizador de gases en sangre
+trabaja a \SI{\val{s92-T37C}}{\celsius} (\SI{\val{s92-T37K}}{\kelvin}), donde la pendiente de
+Nernst vale \SI{\val{s92-slope37}}{\milli\volt} y las propias soluciones amortiguadoras han
+cambiado: la de fosfato tiene allí un pH de \val{s92-buf-phos37}. El analizador calibra y mide a la
+temperatura corporal porque los valores de pH cambian con la temperatura, como muestran estas
+soluciones amortiguadoras y el pH del agua neutra (sección~\ref{sec-ch08-solution}), y el valor
+clínicamente significativo es el del interior del paciente.
+\end{practice}
+
+\subsection{Entropía de reacción a partir del coeficiente de temperatura}
+
+Un potencial de celda cambia con la temperatura, y, según $\Delta_\mathrm{r}G=-zFE$, ese cambio
+sigue el de la energía libre de reacción. Como mostró la sección~\ref{sec-ch05-gtp}, una energía
+libre de Gibbs disminuye al aumentar la temperatura, y la disminución por kelvin es igual a la
+entropía. En una celda, esta disminución por kelvin se convierte en una pendiente de voltaje que
+pueden medir un termómetro y un voltímetro.
+
+\begin{derivation}{Entropía y entalpía de reacción a partir de un potencial de celda}
+\label{der-ch09-nrn-temp}
+Suponemos presión constante y composición fija, una reacción de celda con una ecuación fija y, por
+tanto, con un $z$ fijo, y corriente nula, de modo que $\Delta_\mathrm{r}G=-zFE$ se cumple a
+cualquier temperatura (sección~\ref{sec-ch09-cells}). El potencial químico de cada especie cumple
+$(\partial\mu_\mathrm{B}/\partial T)_p=-S_\mathrm{B}$ a composición fija, donde $S_\mathrm{B}$ es
+su entropía molar parcial en la mezcla (sección~\ref{sec-ch07-partial}; $S_\mathrm{m}$ para una
+especie pura, ec.~\ref{eq-ch05-gtp-dgdt}). Multiplicando por $\nu_\mathrm{B}$ y sumando sobre la
+reacción, como en la deducción~\ref{der-ch05-gtp-gh}, se obtiene
+$(\partial\Delta_\mathrm{r}G/\partial T)_p=-\Delta_\mathrm{r}S$. La derivada es la pendiente a
+presión constante (sección~\ref{sec-ch02-dependence}). Sustituyendo $\Delta_\mathrm{r}G=-zFE$, donde
+$z$ y $F$ son constantes, se obtiene $-zF(\partial E/\partial T)_p=-\Delta_\mathrm{r}S$, es decir,
+\begin{equation}
+  \Delta_\mathrm{r}S=zF\left(\frac{\partial E}{\partial T}\right)_p.
+  \label{eq-ch09-nrn-ds}
+\end{equation}
+La entalpía se obtiene de $\Delta_\mathrm{r}H=\Delta_\mathrm{r}G+T\Delta_\mathrm{r}S$, que es
+$G=H-TS$ aplicada a la reacción:
+\begin{eqchain}
+  \Delta_\mathrm{r}H&=-zFE+zFT\left(\frac{\partial E}{\partial T}\right)_p\eqbreak
+  &=-zF\left[E-T\left(\frac{\partial E}{\partial T}\right)_p\right].
+  \label{eq-ch09-nrn-dh}
+\end{eqchain}
+Como $\mathrm{1\ V\,C=1\ J}$, las unidades de la ecuación~\ref{eq-ch09-nrn-ds} son
+$\mathrm{V\,K^{-1}}\times\mathrm{C\,mol^{-1}}=\mathrm{J\,K^{-1}\,mol^{-1}}$, y las de la
+ecuación~\ref{eq-ch09-nrn-dh} son $\mathrm{V}\times\mathrm{C\,mol^{-1}}=\mathrm{J\,mol^{-1}}$.
+\end{derivation}
+
+Para los valores estándar, la presión está fijada en $p^\circ$, y la pendiente se convierte en la
+derivada ordinaria $\mathrm{d}E^\circ/\mathrm{d}T$, el \term{coeficiente de temperatura} del
+potencial estándar. La figura~\ref{fig-ch09-nrn-harned} lo muestra para la celda de
+hidrógeno-cloruro de plata, cuyo potencial estándar disminuye monótonamente en todo el intervalo
+medido, de forma casi lineal cerca de la temperatura ambiente. La pendiente se hace más pronunciada
+a medida que se calienta la celda. A \SI{\val{s92-hc-Tfit0}}{\kelvin} vale
+\SI{\val{s92-hc-sl-lo}}{\milli\volt\per\kelvin}, y a \SI{\val{s92-hc-Tfit}}{\kelvin} llega a
+\SI{\val{s92-hc-sl-hi}}{\milli\volt\per\kelvin}, lo que indica que la propia entropía de reacción cambia
+con la temperatura. A
+\SI{\val{s92-T}}{\kelvin}, el potencial estándar es $E^\circ=\SI{\val{s92-hc-E}}{\volt}$ y la
+tangente tiene la pendiente
+$\mathrm{d}E^\circ/\mathrm{d}T=\SI{\val{s92-hc-dEdT}}{\milli\volt\per\kelvin}$.
+Los coeficientes de este tamaño son típicos. Los de los pares de la tabla~\ref{tab-ch09-nrn-series}
+están entre \SI{\val{s92-tc-min}}{\milli\volt\per\kelvin} y
+\SI{\val{s92-tc-max}}{\milli\volt\per\kelvin}, de modo que, mientras la temperatura no se aleje más
+de \SI{\val{s92-tc-dT}}{\kelvin} de \SI{\val{s92-T}}{\kelvin}, ningún potencial de la tabla cambia
+más de unos \SI{\val{s92-tc-10}}{\milli\volt}. Una tabla para una sola temperatura basta, por tanto,
+para la mayor parte del trabajo de laboratorio, aunque los pequeños desplazamientos contienen toda la
+entropía de reacción.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch09_02_harned}{\val{s92-fig-alt}}{\val{s92-fig-long}}
+  \caption{El potencial estándar de la celda de hidrógeno-cloruro de plata disminuye monótonamente
+  a medida que se calienta la celda, y la pendiente multiplicada por $F$ es la entropía de reacción.
+  Los círculos vacíos son potenciales estándar medidos entre \SI{\val{s92-hc-Tmin}}{\kelvin} y
+  \SI{\val{s92-hc-Tmax}}{\kelvin}. La línea continua es un ajuste a ellos hasta
+  \SI{\val{s92-hc-Tfit}}{\kelvin}, y la discontinua, la tangente a \SI{\val{s92-T}}{\kelvin}, que
+  pasa por el punto relleno. Las mediciones se refieren al hidrógeno a una atmósfera. Referido a
+  \SI{\val{s92-pstd}}{\bar}, cada valor queda \SI{\val{s92-hc-shift}}{\milli\volt} más bajo,
+  demasiado poco para que se vea.}
+  \label{fig-ch09-nrn-harned}
+\end{figure}
+
+Como la reacción de la celda transfiere un solo electrón, la ecuación~\ref{eq-ch09-nrn-ds} da
+$\Delta_\mathrm{r}S^\circ=\SI{\val{s92-F}}{\coulomb\per\mole}$
+${}\times(\val{s92-hc-dEdT}\times10^{-3}\ \mathrm{V\,K^{-1}})$
+${}=\SI{\val{s92-hc-dS}}{\joule\per\kelvin\per\mole}$. Las entropías tabuladas de la
+sección~\ref{sec-ch04-thirdlaw}, combinadas mediante la ecuación~\ref{eq-ch04-thl-rxn}, dan
+\SI{\val{s92-tb-dS}}{\joule\per\kelvin\per\mole}. La entropía disminuye sobre todo porque medio mol
+de hidrógeno gaseoso desaparece en la solución en forma de iones.
+
+La entalpía se obtiene del mismo modo a partir de la ecuación~\ref{eq-ch09-nrn-dh},
+\begin{align*}
+  \Delta_\mathrm{r}H^\circ&=-F\left[E^\circ-T\,\frac{\mathrm{d}E^\circ}{\mathrm{d}T}\right]\\
+  &=-\SI{\val{s92-F}}{\coulomb\per\mole}\\
+  &\times[\val{s92-hc-E}-(\val{s92-hc-TdEdT})]\ \mathrm{V}\\
+  &=-\SI{\val{s92-F}}{\coulomb\per\mole}\times\SI{\val{s92-hc-bracket}}{\volt}\\
+  &=\SI{\val{s92-hc-dH}}{\kilo\joule\per\mole},
+\end{align*}
+donde $T\,\mathrm{d}E^\circ/\mathrm{d}T=\SI{\val{s92-T}}{\kelvin}$
+${}\times(\val{s92-hc-dEdT}\times10^{-3}\ \mathrm{V\,K^{-1}})$ ${}=\SI{\val{s92-hc-TdEdT}}{\volt}$.
+Las entalpías de formación, combinadas mediante la ecuación~\ref{eq-ch03-frm-sum}, dan
+\SI{\val{s92-tb-dH}}{\kilo\joule\per\mole}. Ambos valores eléctricos concuerdan bien con las tablas
+térmicas, con diferencias que no superan \SI{\val{s92-tb-dSdiff}}{\joule\per\kelvin\per\mole} y
+\SI{\val{s92-tb-dHdiff}}{\kilo\joule\per\mole}, respectivamente. La misma entalpía se obtiene también
+a partir de los potenciales a dos temperaturas mediante la ecuación~\ref{eq-ch05-gtp-ghr}
+(\ref{chl-ch09-nrn-enthalpy}). De forma equivalente, las constantes de equilibrio calculadas con la
+ecuación~\ref{eq-ch09-nrn-k} a partir de $E^\circ$ a dos temperaturas cambian exactamente como exige
+la ecuación de van 't Hoff de la sección~\ref{sec-ch08-shifting}, ya que ambos caminos se basan en
+las mismas energías libres de Gibbs.
+
+El signo del coeficiente de temperatura es el signo de la entropía de reacción, y determina cómo
+intercambia calor una celda en funcionamiento. Si la celda funciona reversiblemente, cerca de
+corriente nula, la reacción absorbe el calor $q=T\Delta_\mathrm{r}S^\circ$
+(ec.~\ref{eq-ch04-ent-def} a temperatura constante), aquí \SI{\val{s92-hc-TdS}}{\kilo\joule} por mol
+de cloruro de plata.
+El valor negativo significa que esta celda cede calor incluso cuando funciona reversiblemente, de
+modo que una celda con un coeficiente negativo se calienta mientras funciona, y su potencial baja al
+calentarse. Una celda con un coeficiente positivo, en cambio, toma calor de su entorno y convierte en
+trabajo eléctrico más energía de la que aportaría por sí sola su entalpía de reacción.

@@ -1,0 +1,175 @@
+%=====================================================================
+%  opchem-de.sty: German overlay for the print edition, loaded right after the English
+%  opchem-print.sty (unchanged). It replaces the English words the English style hard-codes,
+%  sets German number formats, and makes \val print a computed value with a decimal comma.
+%  Pilot 10.4 (2026-11-22); whole-book version by the build (infrastructure agent A), 2026-11-22.
+%  babel gets ngerman as its main language from the wrapper (\PassOptionsToPackage before
+%  opchem-print loads babel), so \figurename, \tablename, \partname, \contentsname and \indexname
+%  are German. The German macros (\kcm, \molekuel, \Eahin, ...) live in macros/common.tex, which
+%  both wrappers input after this file, with the chapters' macros/chNN.tex.
+%  The definitions below copy the English ones of book/opchem-print.sty (v2, commit 976908b) with
+%  only the words changed; when the English definition changes, change the copy here.
+%=====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{opchem-de}[2026/11/22 Open physical chemistry textbook, German overlay]
+\makeatletter
+
+%---------------------------------------------------------------------
+%  Numbers (stil_de.md section 1)
+%---------------------------------------------------------------------
+% siunitx: decimal comma, groups of three with a thin space from five digits (the English style
+% groups integers with a comma). No locale=DE: it would also change the exponent product to a dot.
+\sisetup{output-decimal-marker={,},group-separator={\,},group-minimum-digits=5}
+% \val: the stored values (compute/out) stay English. A German form of every numeric value is
+% written by translations/de/tools/de_values.py as \opchemsetvalde{key}{text}{math}. Inside \SI,
+% \num and \qty, \val gives the English value (siunitx parses it and prints the decimal comma);
+% elsewhere the German form, in math with \opchemdecsep, an ordinary comma (\mathord{,}), so the
+% comma is not punctuation and MathML keeps one number.
+\protected\def\opchemdecsep{\mathord{,}}
+\newif\ifopchem@insi
+\newcommand{\opchemsetvalde}[3]{\@namedef{opchemdet@#1}{#2}\@namedef{opchemdem@#1}{#3}}
+\renewcommand{\val}[1]{\ifcsname opchemval@#1\endcsname
+  \ifopchem@insi\csname opchemval@#1\endcsname
+  \else\ifcsname opchemdet@#1\endcsname
+    \csname opchemde\ifmmode m\else t\fi @#1\endcsname
+  \else\csname opchemval@#1\endcsname\fi\fi
+  \else\opchemmissingval{#1}\fi}
+\NewCommandCopy\opchem@SI\SI
+\RenewDocumentCommand\SI{O{}mom}{\begingroup\opchem@insitrue
+  \IfNoValueTF{#3}{\opchem@SI[#1]{#2}{#4}}{\opchem@SI[#1]{#2}[#3]{#4}}\endgroup}
+\NewCommandCopy\opchem@num\num
+\RenewDocumentCommand\num{O{}m}{\begingroup\opchem@insitrue\opchem@num[#1]{#2}\endgroup}
+\NewCommandCopy\opchem@qty\qty
+\RenewDocumentCommand\qty{O{}mm}{\begingroup\opchem@insitrue\opchem@qty[#1]{#2}{#3}\endgroup}
+
+%---------------------------------------------------------------------
+%  English words in the German text (WCAG 2.1 SC 3.1.2, Language of Parts; checks/lang_parts.md,
+%  2026-11-23): \engl{...} sets them in babel's american (en-US), so they get English hyphenation,
+%  and, with babel-metadata=tagging (the wrapper, tools/make_wrappers.py), a tagged Span with
+%  /Lang (en-US) that screen readers read with English pronunciation. In an alt key (\figphoto's
+%  long description goes to /Alt) the macro gives its text alone; an /Alt string has no language
+%  parts. Not for \term, headings or \index. The HTML form is in opchemhtml-de.sty.ltxml.
+%  \leavevmode first: a paragraph that \engl opens starts before the Span, so the Span lies inside
+%  the paragraph's P (as in the Spanish \en, translations/es/opchem-es.sty); bookmarks get the text.
+%---------------------------------------------------------------------
+\NewDocumentCommand\engl{m}{\leavevmode\foreignlanguage{american}{#1}}
+\ExplSyntaxOn
+\text_declare_purify_equivalent:Nn \engl { \use:n }
+\ExplSyntaxOff
+\pdfstringdefDisableCommands{\let\engl\@firstofone}
+
+%---------------------------------------------------------------------
+%  References to chapters outside a chapter build (build/gen/extlabels_<job>.tex, written by
+%  tools/make_wrappers.py from the English book_print.aux): \opchemextlabel{label}{number}
+%  prints the number as plain text, without a link. A label this build defines always wins
+%  (as in tools/make_sandbox.py); the whole-book build has no outside labels.
+%---------------------------------------------------------------------
+\newcommand{\opchemextlabel}[2]{\@namedef{opchemext@#1}{#2}}
+\def\opchem@deref#1#2{\ifcsname r@#2\endcsname\opchem@origref#1{#2}%
+  \else\ifcsname opchemext@#2\endcsname\@nameuse{opchemext@#2}%
+  \else\opchem@origref#1{#2}\fi\fi}
+\AddToHook{begindocument/end}{\NewCommandCopy\opchem@origref\ref
+  \DeclareRobustCommand\ref{\@ifstar{\opchem@deref*}{\opchem@deref{}}}}
+
+%---------------------------------------------------------------------
+%  Figures: the German ones first (build/figures, written by the figure runner), then the
+%  English ones as a fallback (a chapter whose figures are not done yet; build_de.ps1 lists them)
+%---------------------------------------------------------------------
+\graphicspath{{build/figures/}{../../book/figures/}{../../book/figures/thirdparty/}}
+
+%---------------------------------------------------------------------
+%  Index: letter groups with a heading (tools/index_de.ist; stil_de.md, index sorting by
+%  tools/index_de.py: umlauts as their base letters)
+%---------------------------------------------------------------------
+% Index form of an inflected \term (tools/index_forms.py writes build/gen/indexforms.tex, input by the
+% wrappers): \opchemindexform{shown text}{term-base form}; \term then indexes the term-base form.
+% \term[key]{...} is unchanged (the translator chose the key).
+\newcommand{\opchemindexform}[2]{\expandafter\gdef\csname opchemidx@\detokenize{#1}\endcsname{#2}}
+\def\opchem@deindex#1{\index{#1}}
+\renewcommand{\term}[2][]{\opchemterm{#2}%
+  \if\relax\detokenize{#1}\relax
+    \ifcsname opchemidx@\detokenize{#2}\endcsname
+      \expandafter\expandafter\expandafter\opchem@deindex\expandafter\expandafter\expandafter
+        {\csname opchemidx@\detokenize{#2}\endcsname}%
+    \else\index{#2}\fi
+  \else\index{#1@#2}\fi}
+\newcommand{\opchemindexletter}[1]{\par\addvspace{2pt}\noindent
+  {\sffamily\bfseries\color{garnet}#1}\par\nobreak\vspace{1pt}}
+
+%---------------------------------------------------------------------
+%  Words (stil_de.md section 5)
+%---------------------------------------------------------------------
+\renewcommand{\chapteropener}[4]{%
+  \clearpage
+  \setcounter{chapter}{\numexpr#1-1\relax}%
+  \gdef\opchem@summary{}%
+  \twocolumn[{%
+    \chapter{#2}%
+    \begin{tcolorbox}[enhanced,colback=goldC,boxrule=0pt,arc=0pt,
+      left=8pt,right=8pt,top=4pt,bottom=4pt,fontupper=\small,
+      borderline west={1.5pt}{0pt}{gold},before skip=0pt,after skip=8pt]
+    \openerfield{Wozu das gut ist}#3\par\smallskip
+    {\raggedright\openerfield{Abschnitte}\opchem@sectionlist{\thechapter}\par}\smallskip
+    \openerfield{Voraussetzungen}#4
+    \end{tcolorbox}\vspace{12pt}}]%
+  \markboth{\thechapter\quad #2}{\thechapter\quad #2}%
+  \thispagestyle{opener}}
+% Each entry of the opener's section list is one unbreakable box ("1.3 Reale Gase und
+% Realgasfaktor" never splits or hyphenates; OS 2026-11-23, P6); a line breaks only at the
+% separator, after its centered dot (the English uses \enspace kerns, so its lines break
+% inside the titles, which German compounds make worse).
+\renewcommand{\opchem@secitem}[2]{%
+  \opchem@secsep\mbox{#1\enspace#2}%
+  \gdef\opchem@secsep{\nobreak\hspace{0.5em}\textperiodcentered\hspace{0.5em plus 0.5em}}}
+\renewcommand{\opchem@sectionlist}[1]{%
+  \gdef\opchem@secsep{}\@ifundefined{opchem@seclist@#1}{(LaTeX noch einmal laufen lassen)}%
+    {\@nameuse{opchem@seclist@#1}}}
+\renewcommand{\keyidea}[1]{%
+  \par\noindent{\small\textsf{\textbf{\color{garnet}Kernaussage}}}\enspace\textit{#1}\par
+  \smallskip\g@addto@macro\opchem@summary{\item #1}\@afterindentfalse\@afterheading}
+\renewcommand{\chaptersummary}{%
+  \section*{Zusammenfassung des Kapitels}\begin{itemize}\opchem@summary\end{itemize}}
+\renewcommand{\thepracticeitem}{Ü\thechapter.\arabic{practiceitem}}
+\renewcommand{\thechallengeitem}{V\thechapter.\arabic{challengeitem}}
+\renewcommand{\practiceheading}{\section*{Übungen und Vertiefungsaufgaben}}
+\renewcommand{\practicegroup}[1]{\par\addvspace{6pt}\noindent
+  \textsf{\textbf{\normalsize\color{slateB}Abschnitt~\ref{#1}}}\par\nobreak\vspace{2pt}}
+\renewcommand{\opchem@setpclabelwd}{{\SuspendTagging{pclabel}%
+  \sbox0{\textsf{\textbf{\small Ü\thechapter.88}}}\sbox2{\textsf{\textbf{\small V\thechapter.88}}}%
+  \ResumeTagging{pclabel}%
+  \global\opchem@pclabelwd\ifdim\wd0>\wd2 \wd0\else\wd2\fi
+  \global\advance\opchem@pclabelwd 0.45em}}
+\renewcommand{\solutionschapter}[1]{\section*{Kapitel #1}}
+\def\opchem@yourturn{Jetzt Sie}
+\renewcommand{\tryit}[2]{%
+  \begin{tcolorbox}[base,colback=white,borderline west={1.5pt}{0pt}{garnet,dashed},
+    title={In der Webausgabe ausprobieren},attach title to upper={\quad}]#2\end{tcolorbox}}
+% boxes: the English definitions with German titles
+\renewtcolorbox{derivation}[1]{base,breakable,colback=offwhite,
+  borderline west={1.2pt}{0pt}{slateB},
+  code={\LinkTargetOff\refstepcounter{derivation}\LinkTargetOn},
+  title={\MakeLinkTarget{derivation}Herleitung~\thederivation\opchem@titlesep{#1}}}
+\renewtcolorbox{example}[1]{base,breakable,colback=goldC,
+  borderline north={0.8pt}{0pt}{garnet},borderline south={0.8pt}{0pt}{garnet},
+  code={\LinkTargetOff\refstepcounter{example}\LinkTargetOn},
+  title={\MakeLinkTarget{example}Beispiel~\theexample\opchem@titlesep{#1}}}
+\renewtcolorbox{quick}{base,colback=white,borderline west={1.5pt}{0pt}{gold},
+  title={Kurzbeispiel},attach title to upper={\quad}}
+\renewtcolorbox{misconception}{base,breakable,colback=white,
+  borderline west={2pt}{0pt}{garnet},title={Häufiger Irrtum}}
+\renewtcolorbox{practice}[1]{base,breakable,colback=goldC,borderline west={2pt}{0pt}{garnet},
+  title={Aus~der~Praxis\opchem@titlesep{#1}}}
+\renewtcolorbox{lookback}[1]{base,breakable,colback=white,
+  borderline north={0.8pt}{0pt}{gold},borderline south={0.8pt}{0pt}{gold},
+  title={Rückblick\opchem@titlesep{#1}}}
+\renewtcolorbox{mathnote}{enhanced,breakable,frame hidden,colback=white,opacityback=0,boxrule=0pt,
+  arc=0pt,borderline west={0.8pt}{0pt}{gold},left=6pt,right=0pt,top=1pt,bottom=1pt,
+  before skip=5pt,after skip=5pt,
+  before upper={\clubpenalty=10000\widowpenalty=10000%
+    \textsf{\textbf{\small\color{garnet}Mathe}}\enspace}}
+% A blank verso left by \cleardoublepage carries no running head or page number (book build flag
+% B24, 2026-11-22: \mainmatter after "Indizes aus dem Englischen" left page xiv blank with the head).
+\renewcommand{\cleardoublepage}{\clearpage\if@twoside\ifodd\c@page\else
+  \hbox{}\thispagestyle{empty}\newpage\if@twocolumn\hbox{}\newpage\fi\fi\fi}
+\makeatother
+\endinput

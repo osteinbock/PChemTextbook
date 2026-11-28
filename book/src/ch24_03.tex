@@ -1,0 +1,403 @@
+% Section 24.3 Pulsed NMR, MRI and EPR (Chapters 23-24 wave, writer draft 2026-11-15).
+% Every number comes from compute/ch24/ch24_03.py through \val{s243-...}.
+\section{Pulsed NMR, MRI, and EPR}\label{sec-ch24-pulsed}
+
+\keyidea{A short radio pulse tips the net magnetization, whose decaying signal holds every frequency
+at once; relaxation times give MRI its contrast, and the same physics with electron spins is EPR.}
+
+An MRI scan of the head shows gray matter and white matter in two distinct shades, although no dye
+marks either and both are mostly water. In a \SI{\val{s243-B0-src}}{\tesla} scanner, the water protons of
+white matter recover from a radio pulse with a time constant of \SI{\val{s243-wm-T1}}{\milli\second},
+and those of the gray matter of the cortex with \SI{\val{s243-gm-T1}}{\milli\second}. The two differ
+by a factor of \val{s243-gw-ratio}, and the scanner turns that difference into contrast.
+
+To see how, we follow the protons through one experiment. Their small excess along the field
+(Section~\ref{sec-ch24-nuclear}) adds to a net magnetization, which a short radio pulse tips across the
+field, where it precesses and decays. The signal it induces holds every frequency of the sample at
+once, and a Fourier transform separates them into a spectrum. The magnetization then returns with two
+characteristic times, which depend on how the water moves in each tissue and give MRI its contrast.
+Unpaired electrons follow the same physics at far higher frequency, in electron paramagnetic
+resonance.
+
+\subsection{The net magnetization and the rotating frame}
+
+Each proton in a static field $B_0$ carries a magnetic moment that precesses about the field at the
+Larmor frequency. Slightly more of the moments lie along the field
+than against it. Added over a sample, the moments give the \term{net magnetization}
+$\vect{M}$, the total magnetic moment per unit volume. At equilibrium $\vect{M}$ points along the field,
+the $z$ axis, with the magnitude $M_0$ set by the population excess. It has no component across the
+field, because the individual moments precess with random phases and their transverse parts cancel.
+We write $M_z$ for the component of $\vect{M}$ along the field and $M_{\mathit{xy}}$ for its component across it.
+
+Like the average moment of a single spin, the magnetization moves as a classical vector. Because it
+sums an enormous number of nuclei, it is large enough to measure and can point in any direction, not
+only along the cones of a single spin. In a field it precesses like each of its parts, at the Larmor
+frequency of Eq.~\ref{eq-ch24-nuc-larmor}. Our calculations take the scanner's field, quoted as
+\SI{\val{s243-B0-src}}{\tesla} with the tissue data, as \SI{\val{s243-B0}}{\tesla}, and there
+$\nu_\mathrm{L}=\val{s241-gammap-2pi}\ \mathrm{MHz\,T^{-1}}\times\SI{\val{s243-B0}}{\tesla}$
+${}=\SI{\val{s243-nuL}}{\mega\hertz}$, in the radio range.
+
+To tip $\vect{M}$, a coil around the sample produces a weak magnetic field $\vect{B}_1$, perpendicular to
+the static field $\vect{B}_0$, that turns about the $z$ axis at the Larmor frequency. Switched on for a
+short time $t_\mathrm{p}$, this field is a \term{radio-frequency pulse}. We see its effect most easily
+in the \term{rotating frame}, a set of axes $x'$, $y'$, and $z$ that turns about $z$ together with
+$\vect{B}_1$. In this frame $\vect{B}_1$ stands still along $x'$.
+
+The frame's own turning takes out the
+precession about $\vect{B}_0$, so at resonance the static field seems to vanish. There $\vect{M}$
+precesses about $\vect{B}_1$ alone, at the angular frequency $\gamma B_1$ that
+Eq.~\ref{eq-ch24-nuc-larmor} gives for this field. In the time $t_\mathrm{p}$,
+it turns through the flip angle
+\begin{equation}
+  \theta=\gamma B_1t_\mathrm{p},
+  \label{eq-ch24-pul-angle}
+\end{equation}
+in radians, where $B_1$ is the magnitude of $\vect{B}_1$.
+
+A pulse that turns the magnetization through $\theta=\pi/2$ is called a \term{90° pulse}, and it lays
+$\vect{M}$ in the $x'y'$ plane, across the field (Figure~\ref{fig-ch24-pul-frame}). A pulse twice as
+long, a \term{180° pulse}, turns the magnetization upside down, to $-z$. With
+$B_1=\SI{\val{s243-B1}}{\milli\tesla}$, a typical value for a spectrometer (chosen here), a 90° pulse
+for the proton lasts
+\begin{eqchain*}
+  t_\mathrm{p}&=\frac{\pi/2}{\gamma B_1}
+  =\frac{\val{s243-pi2}}{\val{s243-gB1-m}\times10^{\val{s243-gB1-e}}\ \mathrm{rad\,s^{-1}}}\eqbreak
+  &=\SI{\val{s243-t90}}{\micro\second}.
+\end{eqchain*}
+Notice that the pulse is far shorter than the time the magnetization takes to return to equilibrium,
+so during the pulse the magnetization only turns.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch24_03_frame}{Schematic of the rotating frame: a field B1 along x′ turns the
+    magnetization M from the z axis into the x′y′ plane.}%
+    {Schematic, not to scale, drawn in perspective. The vertical axis z points up the page, along
+    the static field B0, which is also drawn as a separate upward arrow at the left. The axis y′
+    points to the right, and the axis x′ points toward the reader, drawn down and to the left. A pale
+    disk marks the x′y′ plane, across the field. The radio-frequency field B1 is an arrow along x′.
+    The magnetization M is drawn twice: before the pulse as a dashed arrow along z, and after a
+    90-degree pulse as a solid arrow along y′, lying in the disk. A curved arrow labeled theta equals
+    90 degrees runs from the first position to the second, a quarter turn about the x′ axis.}
+  \caption{In the rotating frame, a pulse along $x'$ turns $\vect{M}$ about $x'$, and a 90° pulse leaves
+  it across the field. The frame turns about $z$ at the Larmor frequency, so $\vect{B}_1$ stands still
+  along $x'$ and the static field $\vect{B}_0$ has no effect in it. Drawn for a nucleus with positive
+  $\gamma$, such as \isotope{1}{H}, for which the torque on $\vect{M}$ carries it from $z$ toward $y'$. Schematic,
+  not to scale.}
+  \label{fig-ch24-pul-frame}
+\end{figure}
+
+\subsection{A signal that holds every frequency}
+
+After a 90° pulse, $\vect{M}$ lies across the field and, seen from the laboratory, precesses about
+$\vect{B}_0$ at the Larmor frequency. The turning magnetization induces an oscillating voltage in the
+coil around the sample, just as a magnet turning inside a coil does in a generator. The signal dies
+away as the moments that make up $\vect{M}$ fall out of step. Because no field drives it any
+longer, it is called the \term{free-induction decay} (FID)\index{FID|see{free-induction decay}}.
+
+The receiver subtracts a fixed reference
+frequency, so the recorded signal oscillates at the frequency in the rotating frame. For one kind of
+proton, it is
+\begin{equation}
+  S(t)=S_0\cos(2\pi\nu t)\,\mathrm{e}^{-t/T_2},
+  \label{eq-ch24-pul-fid}
+\end{equation}
+where $S_0$ is the starting amplitude, $\nu$ the frequency of these protons in the rotating frame, and
+$T_2$ a time constant that the next subsection explains. The signal starts at $S_0$ and oscillates,
+and its amplitude shrinks by the factor e in each time $T_2$. A sample with several kinds of protons, each
+with its own chemical shift $\delta$ (Section~\ref{sec-ch24-shifts}), gives a sum of such terms, one at
+each frequency, by the superposition of Section~\ref{sec-ch13-waves}.
+
+Water and fat show what such a sum looks like. In the human liver at body temperature, the protons of water
+appear at $\delta=\val{s243-d-water}$~ppm and those of the $\mathrm{CH_2}$ groups of fat at
+\val{s243-d-fat}~ppm. In a \SI{\val{s243-B0}}{\tesla} field, in a frame that turns at the frequency
+that $\delta=0$ would have, a shift of 1~ppm corresponds to \SI{\val{s243-nuL}}{\hertz}. Water then
+oscillates at \SI{\val{s243-nu-water}}{\hertz} and fat at \SI{\val{s243-nu-fat}}{\hertz}.
+The computed FID of a sample with twice as many water protons as fat protons
+(Figure~\ref{fig-ch24-pul-fid}a) is a tangle in which neither frequency can be read by eye.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch24_03_fid}{\val{s243-fig2-alt}}{\val{s243-fig2-long}}
+  \caption{A free-induction decay holds two frequencies, and its Fourier transform separates them into
+  two lines. (a) The first \SI{\val{s243-f2-tmax}}{\milli\second} of the signal of water and fat
+  protons at \SI{\val{s243-B0}}{\tesla} (solid), in a frame
+  turning at the frequency of $\delta=0$, with water and fat protons in the ratio
+  \val{s243-f2-ratio}:1 and a decay time $T_2=\SI{\val{s243-f2-T2}}{\milli\second}$ for both (chosen);
+  the dashed curve is the decaying envelope. (b) Its Fourier transform, Eq.~\ref{eq-ch24-pul-ft},
+  evaluated as a discrete sum over the full \SI{\val{s243-f2-trec}}{\milli\second} record, sampled
+  every \SI{\val{s243-f2-dt}}{\micro\second}. Computed from the shifts of water and fat
+  measured in the human liver and in a fat--water phantom.}
+  \label{fig-ch24-pul-fid}
+\end{figure}
+
+To find which frequencies a signal holds, we ask how much of a trial frequency $\nu$ it contains. We
+multiply the signal by $\cos 2\pi\nu t$ and integrate over time,
+\begin{equation}
+  F(\nu)=\int_0^{\infty}S(t)\cos 2\pi\nu t\,\mathrm{d}t,
+  \label{eq-ch24-pul-ft}
+\end{equation}
+where $F(\nu)$ measures the share of the frequency $\nu$ in the signal $S(t)$. If $\nu$ matches the
+frequency of one component, that component and the trial cosine rise and fall together. Their product
+is then positive at every instant, and the integral grows for as long as the component lasts. If
+$\nu$ differs, the product swings between positive and negative lobes that cancel, as the product of
+two orthogonal functions did in Figure~\ref{fig-ch14-ope-orth}, and the integral stays small.
+
+Repeating this for every trial $\nu$ turns the signal into a spectrum, with a peak at each frequency
+present. This operation is the \term{Fourier transform}. Applied to the FID of
+Figure~\ref{fig-ch24-pul-fid}a, it gives two lines (Figure~\ref{fig-ch24-pul-fid}b), at
+\SI{\val{s243-nu-fat}}{\hertz} and \SI{\val{s243-nu-water}}{\hertz}, with areas in the ratio of the fat
+and water protons.
+
+The width of each line is set by how fast the signal decays. A component that
+lasts only about $T_2$ cannot be told apart from frequencies closer than about $1/T_2$. For an
+exponential decay, the full width at half height is $1/(\pi T_2)$, here \SI{\val{s243-f2-width}}{\hertz}.
+This is the NMR counterpart of the lifetime broadening of Section~\ref{sec-ch22-light}. Because $T_2$
+is the decay time of the signal's amplitude rather than the lifetime of a population, the width is
+$1/(\pi T_2)$ and not $1/(2\pi T_2)$.
+
+The cosine of Eq.~\ref{eq-ch24-pul-fid} is the same for a line above the reference frequency as for
+one equally far below it. A real spectrometer therefore records a second channel as well, against a
+reference shifted by a quarter period, in which the signal is
+$S_0\sin(2\pi\nu t)\,\mathrm{e}^{-t/T_2}$. This sine part changes sign with the offset, so combining
+both channels tells on which side of the reference each line lies. The transform also multiplies the
+signal by $\sin 2\pi\nu t$, which catches components that start out of phase, and the two results are
+combined with the complex exponentials of Eq.~\ref{eq-ch14-sch-euler}. A computer evaluates the integrals as sums over the sampled signal. One
+pulse excites every proton in the sample at once, and the FID lasts a fraction of a second. The
+experiment can hence be repeated many times and the signals added to lift a weak signal out of the
+noise. This advantage is the main reason that NMR spectrometers record spectra with pulses and
+Fourier transforms. The spectra of Section~\ref{sec-ch24-shifts} were recorded this way, and sequences of several pulses lead to
+two-dimensional NMR.
+
+\subsection{Forgetting a pulse}
+
+After a pulse, $\vect{M}$ returns to equilibrium in two distinct ways. Its component along the field
+grows back toward $M_0$ as the spins hand the energy they took from the pulse to their surroundings.
+This is \term{longitudinal relaxation}, also called spin--lattice relaxation, and it follows
+\begin{eqchain}
+  M_z(t)&=M_0-\bigl[M_0-M_z(0)\bigr]\eqbreak
+  &\quad\times\mathrm{e}^{-t/T_1},
+  \label{eq-ch24-pul-t1}
+\end{eqchain}
+where $M_z(0)$ is the value just after the pulse and $T_1$ is the longitudinal relaxation
+time\index{T1@$T_1$|see{longitudinal relaxation}}. After a
+90° pulse, $M_z(0)=0$, and $M_z=M_0(1-\mathrm{e}^{-t/T_1})$; after a 180° pulse, $M_z(0)=-M_0$, and
+$M_z=M_0(1-2\mathrm{e}^{-t/T_1})$. At $t=0$, the equation returns the starting value, and for times much
+longer than $T_1$, the exponential vanishes and $M_z$ reaches its equilibrium value $M_0$.
+
+The component across the field decays to zero as the moments lose their common phase, by
+\term{transverse relaxation}, also called spin--spin relaxation:
+\begin{equation}
+  M_{\mathit{xy}}(t)=M_{\mathit{xy}}(0)\,\mathrm{e}^{-t/T_2},
+  \label{eq-ch24-pul-t2}
+\end{equation}
+with the transverse relaxation time $T_2$\index{T2@$T_2$|see{transverse relaxation}}. Losing phase needs no exchange of energy with the
+surroundings. Neighboring spins make the local field differ slightly from one nucleus to the next.
+Some moments then precess a little faster than others, and the moments fan out across the plane.
+
+Every process that returns $M_z$ to equilibrium also scrambles the phases, while the fanning out can happen
+alone. In liquids and in tissue, $T_2$ is in practice at most as long as $T_1$, and in tissue it is far
+shorter. White matter at \SI{\val{s243-B0-src}}{\tesla} has $T_1=\SI{\val{s243-wm-T1}}{\milli\second}$
+and $T_2=\SI{\val{s243-wm-T2}}{\milli\second}$.
+
+\begin{mathnote}
+Both laws have the form of the relaxation in Section~\ref{sec-ch10-sequence}
+(Eq.~\ref{eq-ch10-seq-relax}). There the gap to equilibrium shrinks by the factor e in each
+relaxation time, as a first-order reactant does in each lifetime (Section~\ref{sec-ch10-time}). Here
+the gap is $M_0-M_z$ or $M_{\mathit{xy}}$, and for the first law, as a fraction of its starting value,
+it is the pure number
+$[M_0-M_z(t)]/[M_0-M_z(0)]$ ${}=\mathrm{e}^{-t/T_1}$. Because the logarithm undoes the exponential,
+$\ln\mathrm{e}^{x}=x$, the logarithm of this fraction is $-t/T_1$, so on a semi-log plot
+(Section~\ref{sec-ch00-calculus}) it falls on a straight line with slope $-1/T_1$. We take the logarithm
+of the ratio rather than of a magnetization, whose logarithm alone has no meaning.
+\end{mathnote}
+
+Both times depend on how fast the molecules around a spin tumble and diffuse. In the usual picture,
+the field of each neighboring spin fluctuates as the molecules move. These fluctuations relax the
+spins most effectively when their frequencies include the Larmor frequency. Pure, oxygen-free
+water at body temperature has $T_1=\SI{\val{s243-pw-T1}}{\second}$. The cerebrospinal fluid around
+the brain, nearly free water, comes close, with $T_1=\SI{\val{s243-csf-T1}}{\milli\second}$ at
+\SI{\val{s243-B0-src}}{\tesla}. The water of white matter, which meets proteins and membranes,
+relaxes \val{s243-csf-wm-ratio} times faster than the fluid.
+
+In a real magnet, the field also varies slightly across the sample, so the FID decays somewhat faster
+than $T_2$ alone would make it. A 180° pulse applied some time after the 90° pulse turns the fan of
+moments over, so that the moments that had run ahead now trail behind. Still precessing faster, they
+catch up after an equal time, and the moments come back into step. The height of this \term{spin echo}
+falls only with $T_2$, which is why scanners read their signals as spin echoes when they need the
+true $T_2$.
+
+The longitudinal relaxation time is measured by \term{inversion recovery}, a sequence of two pulses
+separated by a chosen delay $t$. The first, a 180° pulse, inverts $\vect{M}$; $M_z$ then recovers
+during the delay, and a 90° pulse turns whatever has regrown into the $x'y'$ plane. There it gives an FID whose height, with its sign, is $M_z(t)$. Repeating the sequence
+with several delays traces Eq.~\ref{eq-ch24-pul-t1} from $-M_0$ to $M_0$.
+
+\begin{example}{How fast does gray matter forget a pulse?}
+\leavevmode\label{ex-ch24-pul-t1}% label inside the first line, so the title cannot be left alone
+An inversion-recovery experiment on the gray matter of the cortex at \SI{\val{s243-B0-src}}{\tesla} uses
+delays of \val{s243-ex-t1}, \val{s243-ex-t2}, \val{s243-ex-t3}, and \SI{\val{s243-ex-t4}}{\milli\second}.
+As fractions of $M_0$, the signals are $\val{s243-ex-sgn1}\val{s243-ex-s1}$,
+$\val{s243-ex-sgn2}\val{s243-ex-s2}$, $\val{s243-ex-sgn3}\val{s243-ex-s3}$, and
+$\val{s243-ex-sgn4}\val{s243-ex-s4}$. (The
+signals are computed from the stored $T_1$ of gray matter, not measured.) Find $T_1$ and the delay at
+which the signal passes through zero. Why invert first rather than tip by 90°?
+
+\step{Method} After a 180° pulse, Eq.~\ref{eq-ch24-pul-t1} gives $M_z/M_0=1-2\mathrm{e}^{-t/T_1}$, so
+the gap as a fraction of its starting value $2M_0$, $(1-M_z/M_0)/2$, equals $\mathrm{e}^{-t/T_1}$. On
+the semi-log plot of the Math note, its logarithm is a straight line, and two points fix it.
+
+\step{Answer} At \SI{\val{s243-ex-t1}}{\milli\second}, the gap is
+$(1+\val{s243-ex-s1})/2=\val{s243-ex-gap1}$, and at \SI{\val{s243-ex-t4}}{\milli\second}, it is
+$(1-\val{s243-ex-s4})/2=\val{s243-ex-gap4}$. Their logarithms, with one guard digit, are
+$-\val{s243-ex-ln1-abs}$ and $-\val{s243-ex-ln4-abs}$, so the slope is
+$-(\val{s243-ex-ln4-abs}-\val{s243-ex-ln1-abs})/(\SI{\val{s243-ex-dt}}{\milli\second})$ and
+\[
+  T_1=\frac{\SI{\val{s243-ex-dt}}{\milli\second}}{\val{s243-ex-dln}}=\SI{\val{s243-ex-T1ms}}{\milli\second},
+\]
+or \SI{\val{s243-ex-T1}}{\second} to the three figures of the signals. The signal is zero when
+$\mathrm{e}^{-t/T_1}=1/2$, at
+$t=T_1\ln 2=\SI{\val{s243-ex-T1ms}}{\milli\second}\times\val{s243-ex-ln2}$ ${}=\SI{\val{s243-ex-null}}{\milli\second}$,
+between the second and third delays, where the signal changes sign. Inverting first doubles
+the range of the signal, from $-M_0$ to $M_0$, and the zero crossing alone gives $T_1$, without any
+need to know $M_0$.
+
+\medskip
+\step{Your turn} The inversion-recovery signal of white matter at \SI{\val{s243-B0-src}}{\tesla} passes
+through zero \SI{\val{s243-yt-null}}{\milli\second} after the 180° pulse. What is its $T_1$?
+[Answer: \SI{\val{s243-yt-T1}}{\milli\second}]
+\end{example}
+
+\subsection{Pictures from spins}
+
+A spectrum tells which frequencies are present, but an image must also say where each signal comes
+from. \term{Magnetic resonance imaging} (MRI)\index{MRI|see{magnetic resonance imaging}} finds the position with a \term{field gradient}, a small
+field added to the static one that grows steadily along one direction, $x$. The Larmor frequency then
+grows along $x$ as well,
+\begin{equation}
+  \nu(x)=\frac{\gamma}{2\pi}\left(B_0+\frac{\mathrm{d}B}{\mathrm{d}x}\,x\right),
+  \label{eq-ch24-pul-gradient}
+\end{equation}
+where $\mathrm{d}B/\mathrm{d}x$ is the gradient.
+
+A gradient of
+\SI{\val{s243-grad}}{\milli\tesla\per\metre} (a typical value, chosen here) shifts the frequency of water
+protons by $\val{s241-gammap-2pi}\ \mathrm{MHz\,T^{-1}}\times\SI{\val{s243-grad}}{\milli\tesla\per\metre}$
+${}=\SI{\val{s243-grad-m}}{\kilo\hertz\per\metre}$, or \SI{\val{s243-grad-cm}}{\kilo\hertz} per
+centimeter. That is far more than the separation of water and fat in Figure~\ref{fig-ch24-pul-fid}.
+The Fourier transform of the signal then becomes a map, whose height at each frequency counts the
+protons at the matching position $x$. Gradients along the other two directions, applied with
+different strengths in repeated experiments, encode the other two coordinates and extend the map to
+an image.
+
+The brightness of each point depends on more than the number of protons there, because the timing of
+the pulses decides how much of each tissue's magnetization is available when the signal is read. If
+we repeat 90° pulses every \SI{\val{s243-TR}}{\milli\second}, faster than full recovery, each pulse
+leaves $M_z=0$, and the next finds $M_z=M_0(1-\mathrm{e}^{-t/T_1})$ regrown, with $t$ now the
+interval between pulses. Tissue with the shorter $T_1$ then gives the larger signal. The fraction is
+\val{s243-t1w-wm} for white matter and \val{s243-t1w-gm} for gray matter, so white matter appears
+brighter. The cerebrospinal fluid, at \val{s243-t1w-csf}, appears dark. An image taken with pulses
+repeated this fast is called ``$T_1$-weighted.''
+
+If instead the magnetization recovers fully between pulses and the signal is read
+\SI{\val{s243-TE}}{\milli\second} after the pulse, Eq.~\ref{eq-ch24-pul-t2} leaves the fractions
+\val{s243-t2w-wm} for white matter ($T_2=\SI{\val{s243-wm-T2}}{\milli\second}$), \val{s243-t2w-gm}
+for gray matter (\SI{\val{s243-gm-T2}}{\milli\second}), and \val{s243-t2w-csf} for the fluid
+(\SI{\val{s243-csf-T2}}{\milli\second}). In this ``$T_2$-weighted'' image, the fluid appears
+brightest, and gray matter is brighter than white, the reverse of the first. A scanner accordingly tells the two tissues apart without any dye,
+by choosing a timing at which their recoveries differ.
+
+\begin{misconception}
+\textit{A common reading of an MRI image is that its brightness shows where the protons are, so that
+the brightest regions hold the most water.} The brightness does not show the density of protons but
+rather the signal at the chosen timing, which depends on that density and on $T_1$ and $T_2$ together.
+The cerebrospinal fluid is nearly pure water, yet it is dark in a $T_1$-weighted image and bright in a
+$T_2$-weighted one. Protons whose $T_2$ is far shorter than the time before reading, such as those
+bound in bone, have lost nearly all their signal by then, so bone appears dark although it contains
+hydrogen. The same holds for the areas of an NMR spectrum, which count protons only when the pulses
+are spaced far enough apart for every kind to recover fully.
+\end{misconception}
+
+A compound that shortens $T_1$ where it collects can add contrast that the tissue lacks. A
+paramagnetic ion works this way. Its unpaired electrons have a magnetic moment far larger
+than a nuclear one, and their fluctuating field relaxes the protons of any water molecule that comes
+close. Relaxation rates from independent processes add, as the rate constants of competing
+decay steps do (Section~\ref{sec-ch23-fluorescence}). The ion hence adds to $1/T_1$ a rate equal to its
+concentration times its relaxivity, the rate it adds per unit concentration. Such a compound is a
+\term{contrast agent}.
+
+\begin{practice}{Gadolinium lights up a leak}
+The gadolinium(III) ion has seven unpaired electrons, one in each 4f orbital, and is strongly
+paramagnetic (Section~\ref{sec-ch19-diatomics}). Bound in a stable complex such as gadoterate, it is
+injected into the blood. Gadoterate in human blood at \SI{\val{s243-B0-src}}{\tesla} and body temperature
+has a measured relaxivity of \SI{\val{s243-gd-r1}}{\litre\per\milli\mole\per\second}. Water with the
+gray-matter $T_1$ of \SI{\val{s243-gm-T1}}{\milli\second} relaxes at the rate
+\SI{\val{s243-gd-rgm}}{\per\second}. If it meets the agent at \SI{\val{s243-gd-c}}{\milli\mole\per\litre}
+(a chosen concentration), and the agent relaxes it as it does in blood, its rate rises by
+\SI{\val{s243-gd-add}}{\per\second}, to \SI{\val{s243-gd-rtot}}{\per\second}, and $T_1$ falls to
+\SI{\val{s243-gd-T1}}{\milli\second}. Where the barrier between blood and brain is damaged, as around
+many tumors, the agent leaks into the tissue, which then lights up in a $T_1$-weighted image.
+\end{practice}
+
+\subsection{Unpaired electrons}
+
+An unpaired electron is a magnet too, and in a field $B$, its two spin states split as well. With the
+moment $\mu_z=g_\mathrm{e}\mu_\mathrm{B}m_s$ of Eq.~\ref{eq-ch17-spi-moment} and the energy
+$E=-\mu_zB$, we find for the states $m_s=\pm\tfrac{1}{2}$ the gap
+$E(+\tfrac{1}{2})-E(-\tfrac{1}{2})$ ${}=-g_\mathrm{e}\mu_\mathrm{B}B$ ${}=|g_\mathrm{e}|\mu_\mathrm{B}B$,
+positive because $g_\mathrm{e}$ is negative. The electron absorbs radiation at the frequency $\nu$
+given by
+\begin{equation}
+  h\nu=g\mu_\mathrm{B}B,
+  \label{eq-ch24-pul-epr}
+\end{equation}
+where $g$ is the \term[g-value]{$g$-value}.
+
+EPR quotes $g$ as a positive number, $g=|g_\mathrm{e}|=\val{s243-g}$ for the free electron, whose
+lower level is $m_s=-\tfrac{1}{2}$, the state with its moment along the field. Inducing these
+transitions is \term{electron paramagnetic resonance}
+(EPR), also called electron spin resonance (ESR).
+
+The electron's moment is so much larger than the proton's that its resonance in one field lies far
+higher. Dividing $\nu=g\mu_\mathrm{B}B/h$ by the proton's $\nu_\mathrm{L}=\gamma B/(2\pi)$, we find
+that the field cancels, and with $h=2\pi\hbar$, the ratio is
+$g\mu_\mathrm{B}/(\hbar\gamma)=\val{s243-epr-ratio}$, the factor by which the electron's moment
+exceeds the proton's (\ref{prc-ch24-nuc-magneton}). EPR spectrometers therefore work with
+microwaves. At \SI{\val{s243-nuX}}{\giga\hertz}, a typical frequency of the common
+X band (chosen here), Eq.~\ref{eq-ch24-pul-epr} puts the resonance of the free
+electron at $B=h\nu/(g\mu_\mathrm{B})=\SI{\val{s243-BX}}{\milli\tesla}$, a field in which protons
+resonate at only \SI{\val{s243-BX-H}}{\mega\hertz}.
+
+Only species with unpaired electrons give a signal, among them radicals, many transition-metal ions,
+and $\mathrm{O_2}$, whose paramagnetism Section~\ref{sec-ch19-diatomics} explains. EPR picks them out
+of a sample whose other molecules are diamagnetic, which makes it a direct way to detect the radicals
+formed in a reaction. The $g$-value of a radical departs slightly from the free electron's because of
+spin--orbit coupling (Section~\ref{sec-ch17-spin}). The amount reflects the atoms on which the
+unpaired electron sits, much as a chemical shift reflects the electrons around a nucleus.
+
+The magnetic nuclei of a radical add their own small fields to the applied one. Each proton near the
+unpaired electron shifts the field at which the electron resonates by $+a/2$ or $-a/2$, depending on
+its own spin state. With $n$ equivalent protons, the line splits into $n+1$ lines with the binomial
+intensities of Pascal's triangle, by the same counting as in Section~\ref{sec-ch24-shifts}. This is
+\term{hyperfine coupling}, and the spacing $a$, usually quoted in mT, is the \term{hyperfine coupling
+constant}. The methyl radical, $\mathrm{CH_3}$, shows four lines in the ratio 1:3:3:1
+(Figure~\ref{fig-ch24-pul-epr}). EPR spectrometers vary the field slightly and detect the change in
+absorption, so they record the first derivative of the absorption against the field; each line then
+appears as an up-and-down swing that crosses zero at its center.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch24_03_epr}{\val{s243-fig3-alt}}{\val{s243-fig3-long}}
+  \caption{Three equivalent protons split the EPR line of the methyl radical into four, with the
+  binomial intensities 1:3:3:1. The first derivative of the absorption, as EPR spectrometers record
+  it, against the field measured from the center $B_\mathrm{c}$ of the pattern in units of the
+  hyperfine coupling constant $a$. Computed with a line half-width of $\val{s243-f3-width}\,a$
+  (chosen); the marks give the relative intensity, the area under each absorption line; for lines of
+  equal width, the derivative swings scale in the same ratio.}
+  \label{fig-ch24-pul-epr}
+\end{figure}
+
+A \term{spin label} turns this pattern into a probe of large molecules. A stable nitroxide radical, in
+which the unpaired electron sits on an N--O group, is attached to a chosen site of a protein. Its
+\isotope{14}{N} nucleus has $I=1$, with the three orientations $m_I=-1$, 0,
+and $+1$ almost equally populated, so the spectrum has three lines of equal intensity. When the label
+tumbles fast, the three lines are sharp; when the protein holds it rigid, they broaden and change shape,
+so the spectrum reports how freely that part of the protein moves.

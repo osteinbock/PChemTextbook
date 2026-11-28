@@ -1,0 +1,31 @@
+{
+  "checker": "build",
+  "section": "Chapter 26",
+  "scope": "Build checker (Opus 5.5, claude-opus-5-5), 2026-11-22, about 02:06-03:05 ET, sandbox sandboxes/v2c26 (short book, Chapter 26 only). The lead's last edits (src 02:03:51-02:04:21, compute/out and figures 02:04:16-02:04:21) were newer than the existing builds (print 01:43, HTML 01:55), so both editions were rebuilt in place: build_html.ps1 (02:08:21-02:15:23, LaTeXML Status:conversion:1, 10 warnings) and build_print.ps1 (02:08:37-02:17:52, 59 pages). No file in src, compute, registry or figures changed during or after the builds. Print: book_print.log has no undefined or multiply defined references, no Overfull boxes, no errors. Chapter 26 underfull boxes: 13, all present in v1 (book/book_print.log) at shifted lines; two v1 boxes are gone (ch26_02.tex 194-203; ch26_02_solutions.tex 80, badness 4886) and ch26_03_solutions.tex 30/35 improved from 2538 to 1817; none new. veraPDF 1.30.4 PDF/UA-2: PASS. tools/column_gaps.py on the whole PDF: 0 columns. Changed print pages inspected (PDF pp. 13, 14, 20-23, 56): the variance display of OS [145] (p. 14), the two-line Eq. 26.13 (p. 21), the one-line Eq. 26.14 (p. 22), Example 26.3 with guard figures (p. 23), the look-back box with the Sackur paragraph (p. 20), the P26.12/P26.16 solutions (p. 56); no collisions or overruns. HTML: axe-core 4.14 (tools/axe/headless_axe.mjs with audit_all.js) on all 30 pages at 320 and 1000 px, details closed and open, 120 runs: 0 violations, 0 pages with overflow. The port-8770 server stopped answering during the first audit (it stalled at run 112 and a rerun loaded chrome-error), so a temporary python http.server on 127.0.0.1:8793 served sandboxes/v2c26/html for the audit and was stopped afterward; axe.min.js was copied into html/ and removed. tools/v2_reflow_check.py on all 30 pages: 0 page-level overflow, FAIL 0, OVERHANG 2, OK-SCROLL 8. v1 (book/html, Ch26, Ch26.S1-S3, Sx1, Sx2, Chx6.Sx27) had FAIL 1 and a page overflow on Ch26.S3 (Eq. 26.13, 320 px wide in a 298 px column); PC-891's two-line Eq. 26.13 removes both. The two OVERHANGs (Ch26.S1, the variance align 272 px in 266 px, and Eq. 26.6 304 px in 298 px, both inside the viewport) and the OK-SCROLLs of the Figure 26.3, 26.4 and 26.5 data tables are the same as v1. With the merged book CSS injected (--css 'math mtext {white-space: nowrap} @media (max-width:480px) {.ltx_equation math {font-size:1rem}}') the Chapter 26 pages give FAIL 0, OVERHANG 0. Figures: all five Chapter 26 SVGs match v1 once ids, hrefs and dates are stripped, and all five CSVs are byte-identical to v1. Changed figure text: s261-fig2-long now says 'within 0.75' and renders in Ch26.S1; alt texts unchanged. New conceptual items prc-ch26-can-concept and prc-ch26-equ-concept are on Ch26.Sx2 and linked from the solutions page Chx6.Sx1. No color, palette or table change in the chapter. Queue item (LaTeXML ltx_math_unparsed): both remain, unchanged from v1, see B1 and B2; the HTML of Chapter 26 has the same 5 unparsed math elements as v1 (Ch26.S1 1, Ch26.S2 2 for Eq. 26.10/26.11 lines, Ch26.S3 2). Regression: compare.py, 92 differences, 0 untraced.",
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c26/src/ch26_01.tex",
+      "line": 349,
+      "quote": "&{}\\times\\int_0^\\infty\\left(\\mathrm{e}^{-\\beta E_\\mathrm{p}}-1\\right)r^2\\,\\mathrm{d}r.",
+      "problem": "Queue item still open: the second line of Eq. 26.6 (eq-ch26-can-virial) is still 'ltx_math_unparsed' in the HTML (Ch26.S1.html, id Ch26.E6.m1; book_html.latexml.log: 'not_parsed:INTOP.POSTSUBSCRIPT.POSTSUPERSCRIPT>OPEN ... at ch26_01.tex; line 349'). Same as v1, not a regression; the display renders correctly, but its MathML has no operator structure. An isolated LaTeXML 0.8.8 probe shows the cause is the row that starts with \\times followed by the integral with limits and a fence: the one-line form parses, and so do the two variants below; multline and split do not help.",
+      "rule": "spec/figures_and_accessibility.md (MathML-tagged equations); triage ch26.md open queue item 'HTML (26.1): LaTeXML not_parsed on Eq. 26.6's integral'",
+      "suggested_fix": "Either drop the leading times sign on the continuation row ('&\\quad\\int_0^\\infty\\left(...\\right)r^2\\,\\mathrm{d}r.', parses, and the row gets narrower) or bracket the integral ('&{}\\times\\left[\\int_0^\\infty\\left(...\\right)r^2\\,\\mathrm{d}r\\right].', parses, but adds width to a row already at 304 px in a 298 px column and changes the print). Both verified with LaTeXML only; rebuild and rerun the 320 px check after either.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c26/src/ch26_03.tex",
+      "line": 365,
+      "quote": "\\frac{\\Delta E_0}{N_\\mathrm{A}hc}&=(2\\times\\val{s263-zpe-HD}-\\val{s263-zpe-H2}\\\\\n  &\\qquad-\\val{s263-zpe-D2})\\ \\mathrm{cm^{-1}}\\\\",
+      "problem": "Queue item still open: the H2/HD/D2 zero-point display in 26.3 is still 'ltx_math_unparsed' on both of its first two lines (Ch26.S3.html, ids Ch26.Ex49.m2 and Ch26.Ex50.m1; latexml log at ch26_03.tex lines 365 and 366), because the parenthesis opens on one align row and closes on the next. Same as v1, not a regression. In the unparsed second line the cm^-1 exponent sits on an empty <mi> (the §26.3 site of book-wide item PC-813).",
+      "rule": "spec/figures_and_accessibility.md (MathML-tagged equations); work/v2/triage/book.md PC-813",
+      "suggested_fix": "Keep each row free of an unclosed parenthesis. Verified in an isolated LaTeXML probe (both rows parse and cm gets a proper base): '&=2\\times\\val{s263-zpe-HD}\\ \\mathrm{cm^{-1}}-\\val{s263-zpe-H2}\\ \\mathrm{cm^{-1}}\\\\ &\\qquad-\\val{s263-zpe-D2}\\ \\mathrm{cm^{-1}}\\\\'. The one-row form '(2\\times...-...-...)\\ \\mathrm{cm^{-1}}' also parses but is likely too wide for 320 px. Or leave it to the PC-813 book-wide pass.",
+      "confidence": "high"
+    }
+  ]
+}

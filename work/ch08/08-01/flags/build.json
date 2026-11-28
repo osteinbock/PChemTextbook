@@ -1,0 +1,77 @@
+{
+  "checker": "build",
+  "section": "8.1",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "d2174e417d4fda4ae27a0181d2e28e58897ea70e9a827413be073af691437cef",
+    "spec/style_guide.md": "5de0824fb225ab24c7a430177c46df3275fe62be668f564905353d7d51457f61",
+    "spec/formatting.md": "e1e9905d9a69cc37661e5561c6bf25ce3bdb004b621992a6f6440ad0926a08e0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v3.md": "1034fe954e71b8889de0aaa4bbbf73929d6bad05ac2751522826b94e85ecf7a3",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a",
+    "work/ch08/08-01/packet.md": "3a2574298de8e34697d8913f1effc54845cc8ea35bb1c3d8104e715b8db7de8a"
+  },
+  "build_summary": {
+    "build_figures": "all compute scripts and TikZ figures ran (exit 0); ch08_01_gxi.pdf/.svg/.csv regenerated 2026-11-12 22:53",
+    "build_print": "lualatex x3 + makeindex completed; 0 undefined references, no Overfull boxes; Section 8.1 on printed pages 115-119, exercises 119-120, solutions 139-140",
+    "verapdf": "PASS sandboxes\\s81\\book_print.pdf ua2",
+    "build_html": "Conversion complete: No obvious problems (only the usual imagesize warnings); Ch8.S1.html h1: 1 box titles: 4 leftovers: 0",
+    "axe": "audit_all.js with FILTER /^(Ch8\\.S1|Ch8|Ch8\\.Sx\\d+|Chx\\d+(\\.Sx\\d+)?|idx)\\.html$/: {\"pages\":14,\"runs\":56,\"viol\":[],\"overflow\":[]} (320 and 1000 px, details closed and open)",
+    "column_gaps": "python -X utf8 -I tools/column_gaps.py sandboxes/s81/book_print.pdf --pages 115-120: 1 column; --pages 138-140: 0 columns",
+    "html_checks": "figure img alt present (137 characters); Long description and data details with CSV table (thead, scope=col); Table 8.1 has a marked header row with text in both headers; headings h1 > h2 > h3 in order; product sign reaches MathML as munder/mo ∏ with msubsup exponent nu_B; no ltx_ERROR, no ?? references, no TeX shortcuts in the text"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "build",
+      "severity": "should-fix",
+      "file": "sandboxes/s81/src/ch08_01.tex",
+      "line": 367,
+      "quote": "page  118  L  gap  19.3%  last line: no measurable reaction without a catalyst.",
+      "problem": "Column gap on printed page 118, left column, 19.3% of the text height. The element that caused it is the Common misconception box (lines 367-377), which did not fit below the paragraph ending \"without a catalyst\" and moved whole to the top of the right column. The sandbox's opchem-print.sty predates the breakable-box fix, so the box is unbreakable here; the section source itself is not at fault.",
+      "rule": "formatting.md §5 (boxes other than Quick examples may break); checker_build.md column gaps",
+      "suggested_fix": "No change to the section. Rebuild after the merge into book/ (breakable boxes) and rerun tools/column_gaps.py on the chapter's pages; the gap should close.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s81/compute/ch08/ch08_01.py",
+      "line": 514,
+      "quote": "ax2.text(0.02, 0.97, \"(b)\", transform=ax2.transAxes, ha=\"left\", va=\"top\", fontweight=\"bold\")",
+      "problem": "In Figure 8.1 the panel label (b) touches the inward tick at 10 on the y axis of panel (b): the tick ends at the opening parenthesis, in the PDF (zoomed render) and in the SVG of the HTML edition. Panel (a) is clear because its label sits above the 4 tick.",
+      "rule": "figures_and_accessibility.md §3 (labels must not overlap curves, each other or the axes)",
+      "suggested_fix": "Move the label clear of the tick, for example ax2.text(0.04, 1.0, \"(b)\", ..., va=\"top\") or raise the panel's upper limit slightly so that the 10 tick sits lower than the label.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s81/src/ch08_01.tex",
+      "line": 352,
+      "quote": "${}=\\val{s81-n-fH-m}\\times10^{\\val{s81-n-fH-e}}$",
+      "problem": "In print, TeX breaks numbers in scientific notation after the times sign: \"9.88 ×\" ends a line and \"10^−11\" starts the next (p. 118, left column), and in the Quick example \"4.3 ×\" / \"10^−4 bar\" (p. 119, line 429). The Quick example also sets loosely in the narrow box (Underfull \\hbox, badness 7116, lines 423-433), with wide gaps around the equals signs.",
+      "rule": "formatting.md §7 (a number and its unit read as one item); print typography",
+      "suggested_fix": "Wrap each mantissa-times-power in a group so it cannot break, for example ${}={\\val{s81-n-fH-m}\\times10^{\\val{s81-n-fH-e}}}$ and $p_{\\mathrm{CO_2}}={\\val{s81-air-p-m}\\times10^{\\val{s81-air-p-e}}}\\ \\mathrm{bar}$; the looseness of the Quick example then also eases.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B4",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s81/src/ch08_01.tex",
+      "line": 281,
+      "quote": "\\begin{tabular}{@{}rr@{}}",
+      "problem": "In the print edition the K column of Table 8.1 is right-aligned, so the decimal points of the mantissas do not line up: the exponents differ in width (10^10, 10^5, 10^−11) and the row for 0 has a bare \"1.0\".",
+      "rule": "formatting.md §8 (numbers aligned on the decimal point in print)",
+      "suggested_fix": "Align the column on the mantissa, for example with a siunitx S column (table-format with an exponent) in print, or split mantissa and power into two columns joined by @{${}\\times{}$}; the HTML edition may stay right-aligned.",
+      "confidence": "medium"
+    }
+  ]
+}

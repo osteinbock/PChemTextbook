@@ -1,0 +1,404 @@
+% Sección 2.4 Procesos adiabáticos (traducción al español, 2026-11-24; de book/src/ch02_04.tex, commit 0130b9a0).
+% Cada número llega por \val{s24-...} desde compute/ch02/ch02_04.py; el valor s24-fg-kword es una
+% palabra (strings/ch02_04.py).
+\section{Procesos adiabáticos}\label{sec-ch02-adiabatic}
+\keyidea{En un cambio adiabático, solo el trabajo cambia la energía interna, de modo que un gas se
+calienta cuando se comprime y se enfría cuando realiza trabajo al expandirse; en un camino
+reversible, un gas ideal con capacidad calorífica constante mantiene constante $pV^\gamma$.}
+Un motor diésel no tiene bujía. Comprime el aire de sus cilindros hasta aproximadamente
+$1/\val{s24-ds-r}$ de su volumen, tan deprisa que apenas escapa calor a través de las paredes, y
+el trabajo de compresión deja el aire a unos \SI{\val{s24-ds-Tf}}{\kelvin}. El combustible diésel
+pulverizado en un aire tan caliente se enciende por sí solo, ya que su temperatura de
+autoignición está entre \SI{\val{s24-ai-lo}}{\kelvin} y \SI{\val{s24-ai-hi}}{\kelvin}. Cuando un
+gas ideal con capacidad calorífica constante cambia de forma reversible y adiabática, la
+temperatura sigue al volumen según una ley de potencia, el producto $pV^\gamma$ se mantiene
+constante, y la curva del cambio en un diagrama $p$--$V$ baja de forma más pronunciada que la
+isoterma.
+
+\subsection{Trabajo sin calor}
+
+La sección~\ref{sec-ch02-systems} llamó adiabática a una pared que impide el paso del calor, y un
+proceso en el que no pasa calor a través de la frontera del sistema es un \term{proceso adiabático}.
+Con $q=0$, la primera ley se reduce a $\Delta U=w$, como mostró la
+sección~\ref{sec-ch02-systems} para un sistema encerrado en paredes adiabáticas. Cada joule de
+trabajo realizado sobre el sistema eleva su energía interna, y cada joule que el sistema realiza
+sobre su entorno la reduce. Los procesos reales se acercan a este límite de tres maneras. El
+sistema puede estar dentro de un buen aislamiento, como un vaso Dewar con camisa de vacío, o el
+cambio puede transcurrir demasiado deprisa para que el calor tenga tiempo de fluir, como en la carrera de un
+motor o de una bomba de bicicleta. Una masa de aire ascendente de cientos de metros de extensión es
+tan grande que el calor que atraviesa su superficie apenas importa.
+
+La energía interna de un gas ideal depende solo de su temperatura, de modo que
+$\mathrm{d}U=C_V\,\mathrm{d}T$ para cualquier cambio del gas (deducción~\ref{der-ch02-cap-cpcv}).
+Cuando $C_V$ se mantiene constante en el intervalo de temperatura, $\Delta U=C_V\Delta T$, y un
+cambio adiabático de un gas ideal tiene
+\begin{equation}
+  w=nC_{V,\mathrm{m}}\Delta T.
+  \label{eq-ch02-adi-w}
+\end{equation}
+Por tanto, la compresión ($w>0$) calienta el gas, y la expansión contra una presión que se le
+opone ($w<0$) lo enfría. La ecuación~\ref{eq-ch02-adi-w} se cumple, además, en
+cualquier cambio adiabático de un gas ideal, reversible o no, porque con $q=0$ el trabajo es igual
+al cambio de una función de estado y, por tanto, depende solo de los estados inicial y final.
+
+\begin{misconception}
+\textit{Algunos estudiantes esperan que la temperatura de un gas se mantenga constante en un
+proceso adiabático, porque no entra ni sale calor.}
+No fluye calor, pero el trabajo sigue atravesando la frontera, y la
+ecuación~\ref{eq-ch02-adi-w} muestra que cambia $U$ y, por tanto, $T$. Supongamos que
+\SI{\val{s24-mc-n}}{\mole} de argón encerrados en paredes adiabáticas empujan un pistón hacia fuera
+y realizan \SI{\val{s24-mc-wmag}}{\joule} de trabajo, de modo que
+$w=-\SI{\val{s24-mc-wmag}}{\joule}$. Con
+$C_{V,\mathrm{m}}=\SI{\val{s24-cvm-mono}}{\joule\per\kelvin\per\mole}$, su temperatura cambia en
+$\Delta T=w/(nC_{V,\mathrm{m}})$ ${}=\SI{\val{s24-mc-dT}}{\kelvin}$. Una temperatura constante es
+lo característico de un proceso isotérmico, en el que el calor del entorno repone la energía cedida como
+trabajo (sección~\ref{sec-ch02-work}), no de un proceso adiabático en el que interviene trabajo.
+\end{misconception}
+
+\subsection{Cambio adiabático reversible de un gas ideal}
+
+Una vez conocido el trabajo, la ecuación~\ref{eq-ch02-adi-w} da el cambio de temperatura. En un
+camino reversible, sin embargo, el propio trabajo depende de cómo baja la presión al aumentar el volumen, y
+la presión baja más deprisa que en la isoterma porque el gas se enfría a medida que avanza. Por eso
+seguimos el gas en pasos infinitesimales. En cada paso, la presión externa es igual a la presión
+del gas (sección~\ref{sec-ch02-work}), el trabajo realizado sobre el gas es $-p\,\mathrm{d}V$, y su
+energía interna cambia en la misma cantidad, de modo que $C_V\,\mathrm{d}T=-p\,\mathrm{d}V$. Con
+$p=nRT/V$, de la ley de los gases ideales, esto se convierte en
+\[
+  C_V\,\mathrm{d}T=-\frac{nRT}{V}\,\mathrm{d}V.
+\]
+La temperatura aparece en ambos miembros, de modo que no podemos integrar el miembro derecho
+respecto del volumen como hicimos con la isoterma en la sección~\ref{sec-ch02-work}, donde $T$ era
+constante.
+
+\begin{mathnote}
+Una ecuación que relaciona dos cambios pequeños, $\mathrm{d}y$ y $\mathrm{d}x$, suele resolverse
+separando las variables. Primero multiplicamos y dividimos hasta que toda $y$ quede con
+$\mathrm{d}y$ en un miembro y toda $x$ con $\mathrm{d}x$ en el otro. Después integramos cada
+miembro entre sus propios límites, de $y_\mathrm{i}$ a $y_\mathrm{f}$ a la izquierda y de
+$x_\mathrm{i}$ a $x_\mathrm{f}$ a la derecha. Las dos integrales son iguales porque los dos
+miembros son iguales en cada paso pequeño, y al sumar trozos iguales se obtienen totales iguales.
+\end{mathnote}
+
+Al integrar $\mathrm{d}T/T$ y $\mathrm{d}V/V$ se obtienen logaritmos de cocientes, igual que con
+la integral de $\mathrm{d}x/x$ en la sección~\ref{sec-ch02-work}.
+
+\begin{mathnote}
+Un número por un logaritmo es el logaritmo de una potencia, por ejemplo,
+$(R/C_{V,\mathrm{m}})\ln x=\ln x^{R/C_{V,\mathrm{m}}}$. Un logaritmo se deshace aplicando la
+exponencial, ya que $\mathrm{e}^{\ln x}=x$; así, si $\ln x=\ln y$, aplicar la exponencial a cada
+miembro da $x=y$.
+\end{mathnote}
+
+\begin{derivation}{Temperatura y volumen en un cambio adiabático reversible}
+\label{der-ch02-adi-rev}
+Suponemos un sistema cerrado ($n$ constante) de gas ideal, rodeado de paredes adiabáticas, cuyo
+volumen cambia de forma reversible de $V_\mathrm{i}$ a $V_\mathrm{f}$, y una capacidad calorífica
+molar $C_{V,\mathrm{m}}$ que se mantiene constante en el intervalo de temperatura. Al dividir
+ambos miembros de $C_V\,\mathrm{d}T=-(nRT/V)\,\mathrm{d}V$ por $nT$, con $C_V=nC_{V,\mathrm{m}}$,
+se separan las variables,
+\[
+  C_{V,\mathrm{m}}\frac{\mathrm{d}T}{T}=-R\,\frac{\mathrm{d}V}{V}.
+\]
+Integramos el miembro izquierdo de $T_\mathrm{i}$ a $T_\mathrm{f}$ y el derecho de $V_\mathrm{i}$
+a $V_\mathrm{f}$, con las constantes $C_{V,\mathrm{m}}$ y $R$ fuera de las integrales,
+\begin{align*}
+  C_{V,\mathrm{m}}\int_{T_\mathrm{i}}^{T_\mathrm{f}}\frac{\mathrm{d}T}{T}
+    &= -R\int_{V_\mathrm{i}}^{V_\mathrm{f}}\frac{\mathrm{d}V}{V},\\
+  C_{V,\mathrm{m}}\ln\frac{T_\mathrm{f}}{T_\mathrm{i}}
+    &= -R\ln\frac{V_\mathrm{f}}{V_\mathrm{i}}\\
+    &= R\ln\frac{V_\mathrm{i}}{V_\mathrm{f}},
+\end{align*}
+donde el último paso usa $\ln(1/x)=-\ln x$. Al dividir por $C_{V,\mathrm{m}}$ y escribir como
+potencia el número que precede al logaritmo,
+\begin{eqchain*}
+  \ln\frac{T_\mathrm{f}}{T_\mathrm{i}}
+    &= \frac{R}{C_{V,\mathrm{m}}}\ln\frac{V_\mathrm{i}}{V_\mathrm{f}}\eqbreak
+    &= \ln\left[\left(\frac{V_\mathrm{i}}{V_\mathrm{f}}\right)^{R/C_{V,\mathrm{m}}}\right].
+\end{eqchain*}
+Si dos logaritmos son iguales, sus argumentos son iguales, y
+\[
+  \frac{T_\mathrm{f}}{T_\mathrm{i}}=\left(\frac{V_\mathrm{i}}{V_\mathrm{f}}\right)^{R/C_{V,\mathrm{m}}}.
+\]
+Las dimensiones son coherentes, porque $R$ y $C_{V,\mathrm{m}}$ se expresan ambas en
+$\mathrm{J\,K^{-1}\,mol^{-1}}$, de modo que el exponente es un número puro, y los dos miembros son
+cocientes de magnitudes de la misma clase.
+\end{derivation}
+
+El resultado de la deducción~\ref{der-ch02-adi-rev},
+\begin{equation}
+  \frac{T_\mathrm{f}}{T_\mathrm{i}}=\left(\frac{V_\mathrm{i}}{V_\mathrm{f}}\right)^{R/C_{V,\mathrm{m}}},
+  \label{eq-ch02-adi-tv}
+\end{equation}
+dice que la temperatura del gas sigue a su volumen según una ley de potencia. En una expansión,
+$V_\mathrm{i}/V_\mathrm{f}<1$, de modo que $T_\mathrm{f}<T_\mathrm{i}$ y el gas se enfría; en una
+compresión, el cociente es mayor que 1 y el gas se calienta. Solo interviene el cociente de los
+volúmenes, de modo que comprimir un gas hasta la mitad de su volumen eleva su temperatura termodinámica
+en el mismo factor, sea cual sea el volumen de partida.
+
+El exponente es el cociente entre $R$ y la capacidad calorífica molar. Como
+$C_{p,\mathrm{m}}-C_{V,\mathrm{m}}=R$ para un gas ideal (ec.~\ref{eq-ch02-cap-cpcv}), conviene
+introducir el \term{cociente de capacidades caloríficas} (también coeficiente adiabático)
+\begin{equation}
+  \gamma=\frac{C_{p,\mathrm{m}}}{C_{V,\mathrm{m}}},
+  \label{eq-ch02-adi-gamma}
+\end{equation}
+con el que $R/C_{V,\mathrm{m}}=(C_{p,\mathrm{m}}-C_{V,\mathrm{m}})/C_{V,\mathrm{m}}$
+${}=\gamma-1$. Para un gas ideal monoatómico, con $C_{V,\mathrm{m}}=\frac{3}{2}R$ y
+$C_{p,\mathrm{m}}=\frac{5}{2}R$ (sección~\ref{sec-ch02-heatcap}),
+$\gamma=\frac{5}{3}=\val{s24-g-mono}$ y el exponente es $\frac{2}{3}$. Una molécula lineal cuyas
+vibraciones no absorben energía cerca de la temperatura ambiente, como el nitrógeno, almacena
+también energía en la rotación, que suma $R$, de modo que $C_{V,\mathrm{m}}=\frac{5}{2}R$ y
+$C_{p,\mathrm{m}}=\frac{7}{2}R$ (sección~\ref{sec-ch02-heatcap}). Su $\gamma$ es
+$\frac{7}{5}=\val{s24-g-lin}$, y el exponente, $\frac{2}{5}=\val{s24-gm1-lin}$.
+
+Los cocientes medidos del helio, el argón y el nitrógeno concuerdan con estos valores con una
+diferencia de \val{s24-tab-maxdev}\,\% como máximo (tabla~\ref{tab-ch02-adi-gamma}). El dióxido
+de carbono también es lineal, pero su cociente, \val{s24-tab-co2-g}, queda muy por debajo de
+$\frac{7}{5}$, porque su vibración de flexión ya absorbe energía a temperatura ambiente
+(sección~\ref{sec-ch02-heatcap}). Eso eleva $C_{V,\mathrm{m}}$ y reduce $\gamma$. Cuantas más
+maneras tiene una molécula de almacenar energía, mayor es su capacidad calorífica y más se acerca
+$\gamma$ a 1. Su temperatura cambia entonces menos en una compresión dada, porque el mismo trabajo
+se reparte entre más tipos de movimiento. En el límite de una capacidad calorífica infinita, el
+exponente de la ecuación~\ref{eq-ch02-adi-tv} tiende a cero, $T_\mathrm{f}=T_\mathrm{i}$, y el
+cambio adiabático reversible se convierte en el isotérmico.
+
+\begin{table}[!tb]
+  \centering
+  \caption{Los gases monoatómicos y el nitrógeno tienen los cocientes de capacidades caloríficas
+  de los modelos sencillos, mientras que el del dióxido de carbono queda por debajo del valor de su
+  modelo.}
+  \label{tab-ch02-adi-gamma}
+  \tablefont
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    Gas & $C_{p,\mathrm{m}}$/$R$ & $C_{V,\mathrm{m}}$/$R$ & $\gamma$, medido
+      & $\gamma$, modelo\\
+    \midrule
+    He & \val{s24-tab-he-cpR} & \val{s24-tab-he-cvR} & \val{s24-tab-he-g}
+      & \val{s24-tab-he-gmod}\\
+    Ar & \val{s24-tab-ar-cpR} & \val{s24-tab-ar-cvR} & \val{s24-tab-ar-g}
+      & \val{s24-tab-ar-gmod}\\
+    N$_2$ & \val{s24-tab-n2-cpR} & \val{s24-tab-n2-cvR} & \val{s24-tab-n2-g}
+      & \val{s24-tab-n2-gmod}\\
+    CO$_2$ & \val{s24-tab-co2-cpR} & \val{s24-tab-co2-cvR} & \val{s24-tab-co2-g}
+      & \val{s24-tab-co2-gmod}\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{Capacidades caloríficas molares medidas de los gases reales a
+  \SI{\val{s24-tab-T}}{\kelvin} y \SI{\val{s24-tab-p}}{\bar}, divididas por $R$, y
+  $\gamma=C_{p,\mathrm{m}}/C_{V,\mathrm{m}}$ calculado a partir de ellas. El valor del modelo es
+  $\frac{5}{3}$ para un gas monoatómico ($C_{V,\mathrm{m}}=\frac{3}{2}R$) y $\frac{7}{5}$ para
+  una molécula lineal con solo traslación y rotación ($C_{V,\mathrm{m}}=\frac{5}{2}R$). Como los
+  gases reales no son del todo ideales a \SI{\val{s24-tab-p}}{\bar}, sus capacidades caloríficas
+  son iguales o algo mayores que los valores de gas ideal de la sección~\ref{sec-ch02-heatcap}, y
+  $C_{p,\mathrm{m}}-C_{V,\mathrm{m}}$ es igual a $R$ o algo mayor
+  (sección~\ref{sec-ch02-dependence}).}
+\end{table}
+
+\begin{mathnote}
+Las potencias de una misma magnitud se multiplican sumando sus exponentes, de modo que
+$V_\mathrm{f}\,V_\mathrm{f}^{\gamma-1}=V_\mathrm{f}^{\gamma}$. La potencia de un cociente es el
+cociente de las potencias, $(V_\mathrm{i}/V_\mathrm{f})^{\gamma-1}$
+${}=V_\mathrm{i}^{\gamma-1}/V_\mathrm{f}^{\gamma-1}$. Una potencia elevada a otra potencia
+multiplica los exponentes, de modo que, al elevar $(T_\mathrm{f}/T_\mathrm{i})^{\gamma}$ a la
+potencia $1/\gamma$, queda $T_\mathrm{f}/T_\mathrm{i}$.
+\end{mathnote}
+
+La ley de los gases ideales convierte la ecuación~\ref{eq-ch02-adi-tv} en relaciones con la
+presión. Al escribir $T=pV/(nR)$ en los dos extremos se obtiene
+$T_\mathrm{f}/T_\mathrm{i}=p_\mathrm{f}V_\mathrm{f}/(p_\mathrm{i}V_\mathrm{i})$, y con el
+exponente $\gamma-1$, escribiendo la potencia del cociente como cociente de potencias,
+\[
+  \frac{p_\mathrm{f}V_\mathrm{f}}{p_\mathrm{i}V_\mathrm{i}}
+  =\frac{V_\mathrm{i}^{\gamma-1}}{V_\mathrm{f}^{\gamma-1}}.
+\]
+Al multiplicar ambos miembros por $p_\mathrm{i}V_\mathrm{i}V_\mathrm{f}^{\gamma-1}$ y sumar los
+exponentes de cada volumen se obtiene
+$p_\mathrm{f}V_\mathrm{f}^{\gamma}=p_\mathrm{i}V_\mathrm{i}^{\gamma}$. El estado final puede ser
+cualquier estado del camino, de modo que, durante un cambio adiabático reversible de un gas ideal
+con capacidad calorífica constante,
+\begin{equation}
+  pV^\gamma=\text{constante}.
+  \label{eq-ch02-adi-pvg}
+\end{equation}
+Del mismo modo, podemos eliminar el volumen, con
+$V_\mathrm{i}/V_\mathrm{f}=(T_\mathrm{i}/T_\mathrm{f})(p_\mathrm{f}/p_\mathrm{i})$, que se obtiene de la ley de
+los gases ideales. Sustituido en la ecuación~\ref{eq-ch02-adi-tv}, este cociente da
+\begin{align*}
+  \frac{T_\mathrm{f}}{T_\mathrm{i}}
+    &= \left(\frac{T_\mathrm{i}}{T_\mathrm{f}}\right)^{\gamma-1}
+       \left(\frac{p_\mathrm{f}}{p_\mathrm{i}}\right)^{\gamma-1},\\
+  \left(\frac{T_\mathrm{f}}{T_\mathrm{i}}\right)^{\gamma}
+    &= \left(\frac{p_\mathrm{f}}{p_\mathrm{i}}\right)^{\gamma-1},
+\end{align*}
+donde la segunda línea multiplica ambos miembros por $(T_\mathrm{f}/T_\mathrm{i})^{\gamma-1}$ y
+suma los exponentes de la izquierda. Al elevar ambos miembros a la potencia $1/\gamma$, lo que
+multiplica los exponentes, y con
+$(\gamma-1)/\gamma$
+${}=[(C_{p,\mathrm{m}}-C_{V,\mathrm{m}})/C_{V,\mathrm{m}}]\times(C_{V,\mathrm{m}}/C_{p,\mathrm{m}})$
+${}=R/C_{p,\mathrm{m}}$, se obtiene
+\begin{equation}
+  \frac{T_\mathrm{f}}{T_\mathrm{i}}=\left(\frac{p_\mathrm{f}}{p_\mathrm{i}}\right)^{R/C_{p,\mathrm{m}}},
+  \label{eq-ch02-adi-tp}
+\end{equation}
+que es la forma cómoda cuando se conocen las presiones. Para el aire, con
+$\gamma=\val{s24-g-air}$, el exponente es $R/C_{p,\mathrm{m}}=\val{s24-rcp-air}$.
+
+\subsection{Adiabáticas e isotermas}
+
+La curva que traza un cambio adiabático reversible en un diagrama $p$--$V$ es una
+\term{adiabática}. En la figura~\ref{fig-ch02-adi-curves}, una adiabática y una isoterma pasan
+por el mismo estado de \SI{\val{s24-fg-n}}{\mole} de aire, a \SI{\val{s24-fg-p}}{\bar} y
+\SI{\val{s24-fg-T}}{\kelvin}. A lo largo de la isoterma, la presión baja en la expansión solo
+porque las moléculas se reparten en un volumen mayor. A lo largo de la adiabática, el gas realiza su
+trabajo a costa de su energía interna y además se enfría, de modo que su presión baja por dos razones y
+la curva cae de forma más pronunciada. En la compresión, ambos efectos se invierten, y la
+adiabática sube por encima de la isoterma.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch02_04_adiabat}{\val{s24-fig-alt}}{\val{s24-fig-long}}
+  \caption{Una adiabática baja de forma más pronunciada que la isoterma que pasa por el mismo
+  estado, porque un gas que se expande sin calor también se enfría. Las curvas son procesos
+  reversibles de \SI{\val{s24-fg-n}}{\mole} de aire desde el estado i (\SI{\val{s24-fg-Vi}}{\litre},
+  \SI{\val{s24-fg-p}}{\bar}, \SI{\val{s24-fg-T}}{\kelvin}), calculados para un gas ideal con
+  $\gamma=\val{s24-g-air}$. La curva continua es la adiabática ($pV^\gamma$ constante), y la
+  discontinua, la isoterma ($pV$ constante). Los puntos de la derecha marcan los estados finales de
+  una expansión hasta \val{s24-fg-kword} veces el volumen inicial.}
+  \label{fig-ch02-adi-curves}
+\end{figure}
+
+Las pendientes de las dos curvas cuantifican esta diferencia de inclinación. En la isoterma,
+$p=nRT\,V^{-1}$, y en la adiabática, $p$ es una constante por $V^{-\gamma}$, según la
+ecuación~\ref{eq-ch02-adi-pvg}. Según la regla de la potencia para las derivadas, que multiplica
+una potencia por su exponente y reduce el exponente en uno, la derivada de $V^{-1}$ es $-V^{-2}$,
+y la de $V^{-\gamma}$ es $-\gamma V^{-\gamma-1}$. Al separar un factor $1/V$ queda entonces la
+propia $p$ en cada pendiente. En la isoterma,
+\begin{eqchain*}
+  \frac{\mathrm{d}p}{\mathrm{d}V} &= -nRT\,V^{-2}\eqbreak
+    &= -\frac{nRT}{V}\,\frac{1}{V}=-\frac{p}{V},
+\end{eqchain*}
+y en la adiabática,
+\begin{align*}
+  \frac{\mathrm{d}p}{\mathrm{d}V} &= -\gamma\times\text{constante}\times V^{-\gamma-1}\\
+    &= -\gamma\,(\text{constante}\times V^{-\gamma})\,\frac{1}{V}\\
+    &= -\gamma\,\frac{p}{V}.
+\end{align*}
+Donde las dos curvas se cruzan, $p$ y $V$ son los mismos para ambas, y la pendiente de la
+adiabática es más pronunciada en un factor $\gamma$, que vale \val{s24-g-air} para el aire. Un gas con una
+capacidad calorífica mayor tiene un $\gamma$ más cercano a 1, y su adiabática queda más cerca de
+la isoterma.
+
+Los estados finales de la figura~\ref{fig-ch02-adi-curves} muestran lo que significa la curva más
+pronunciada en una expansión. Cuando el volumen crece de \SI{\val{s24-fg-Vi}}{\litre} a
+\SI{\val{s24-fg-Vf}}{\litre}, el gas de la isoterma termina a \SI{\val{s24-fg-piso}}{\bar},
+mientras que el de la adiabática termina a \SI{\val{s24-fg-pad}}{\bar} y
+\SI{\val{s24-fg-Tf}}{\kelvin}. El trabajo realizado por el gas, $-w$, es el área bajo cada curva.
+En la adiabática, la ecuación~\ref{eq-ch02-adi-w} da $-w=\SI{\val{s24-fg-wad-mag}}{\kilo\joule}$,
+y en la isoterma, la ecuación~\ref{eq-ch02-wrev} da
+$-w=\SI{\val{s24-fg-wiso-mag}}{\kilo\joule}$. Por tanto, la expansión adiabática entrega solo el
+\val{s24-fg-wad-pct}\,\% del trabajo isotérmico, porque ningún calor del entorno repone la energía
+que cede el gas.
+
+\subsection{Compresión en un motor diésel}
+
+La carrera de compresión de un motor diésel es casi adiabática, porque dura una fracción de
+segundo, demasiado poco para que fluya mucho calor a través de las paredes. También es casi
+reversible, porque el pistón se mueve despacio en comparación con la velocidad a la que la presión
+se iguala en el gas, la velocidad del sonido, de unos \SI{\val{s24-sound}}{\metre\per\second} en el
+aire a \SI{\val{s24-ds-Ti}}{\kelvin}. Los motores diésel comprimen el aire en un factor
+$V_\mathrm{i}/V_\mathrm{f}$ de entre \val{s24-cr-lo} y \val{s24-cr-hi}, y la
+ecuación~\ref{eq-ch02-adi-tv} nos dice cuánto se calienta.
+
+\begin{example}{Temperatura al final de la compresión en un motor diésel}
+\label{ex-ch02-adi-diesel}
+El aire entra en un cilindro de un motor diésel a \SI{\val{s24-ds-Ti}}{\kelvin} y
+\SI{\val{s24-ds-pi}}{\bar} y se comprime hasta $1/\val{s24-ds-r}$ de su volumen. Trate la
+compresión como reversible y adiabática, y el aire como un gas ideal con $\gamma=\val{s24-g-air}$.
+Calcule la temperatura final, la presión final y el trabajo realizado sobre cada mol de aire, y
+compare la temperatura con el intervalo de temperaturas de autoignición del combustible diésel, de
+\SI{\val{s24-ai-lo}}{\kelvin} a \SI{\val{s24-ai-hi}}{\kelvin}.
+
+\step{Método} Use la ecuación~\ref{eq-ch02-adi-tv} con el exponente $\gamma-1$ para la
+temperatura, la ecuación~\ref{eq-ch02-adi-pvg} para la presión y la
+ecuación~\ref{eq-ch02-adi-w} para el trabajo, con $C_{V,\mathrm{m}}=R/(\gamma-1)$.
+
+\step{Resolución} La relación de compresión es $V_\mathrm{i}/V_\mathrm{f}=\val{s24-ds-r}$, de modo
+que
+\begin{eqchain*}
+  T_\mathrm{f} &= T_\mathrm{i}\left(\frac{V_\mathrm{i}}{V_\mathrm{f}}\right)^{\gamma-1}\eqbreak
+    &= \SI{\val{s24-ds-Ti}}{\kelvin}\times\val{s24-ds-r}^{\val{s24-gm1-air}}\eqbreak
+    &= \SI{\val{s24-ds-Ti}}{\kelvin}\times\val{s24-ds-fac}
+     = \SI{\val{s24-ds-Tf}}{\kelvin}.
+\end{eqchain*}
+Según la ecuación~\ref{eq-ch02-adi-pvg},
+$p_\mathrm{f}=p_\mathrm{i}(V_\mathrm{i}/V_\mathrm{f})^{\gamma}$
+${}=\SI{\val{s24-ds-pi}}{\bar}\times\val{s24-ds-r}^{\val{s24-g-air}}$
+${}=\SI{\val{s24-ds-pf}}{\bar}$. La presión aumenta en un factor mayor que el factor
+\val{s24-ds-r} en que se reduce el volumen, porque además el aire está más caliente. Con
+$C_{V,\mathrm{m}}=R/(\gamma-1)=\SI{\val{s24-cvm-air}}{\joule\per\kelvin\per\mole}$, el trabajo
+realizado sobre cada mol es
+\begin{eqchain*}
+  w/n &= C_{V,\mathrm{m}}\Delta T\eqbreak
+      &= \SI{\val{s24-cvm-air}}{\joule\per\kelvin\per\mole}\times\SI{\val{s24-ds-dT}}{\kelvin}\eqbreak
+      &= \SI{\val{s24-ds-w}}{\kilo\joule\per\mole}.
+\end{eqchain*}
+El aire termina \SI{\val{s24-ds-margin}}{\kelvin} por encima del extremo superior del intervalo
+de autoignición, de modo que el combustible pulverizado en él se enciende sin chispa.
+
+\step{Ahora usted} Calcule la temperatura final para la relación de compresión más baja de los
+motores diésel, \val{s24-cr-lo}, con la misma temperatura inicial. [Resultado:
+\SI{\val{s24-yt-Tf}}{\kelvin}]
+\end{example}
+
+La estimación del ejemplo~\ref{ex-ch02-adi-diesel} deja fuera dos efectos, y ambos reducen la
+temperatura final. La capacidad calorífica del aire aumenta con la temperatura
+(sección~\ref{sec-ch02-heatcap}), y $C_{V,\mathrm{m}}$ crece de
+\SI{\val{s24-cv-air-300}}{\joule\per\kelvin\per\mole} a \SI{\val{s24-ds-Ti}}{\kelvin} a
+\SI{\val{s24-cv-air-950}}{\joule\per\kelvin\per\mole} cerca de \SI{\val{s24-ds-Tf}}{\kelvin}.
+Teniendo en cuenta este aumento, la misma compresión termina a \SI{\val{s24-ds-Tf-var}}{\kelvin},
+\SI{\val{s24-ds-var-diff}}{\kelvin} menos. Además, algo de calor pasa a las paredes del cilindro.
+Aun así, el aire de un cilindro diésel supera los \SI{\val{s24-ds-Tlit}}{\kelvin} al final de la
+carrera, muy por encima del intervalo de autoignición.
+
+El aire ascendente es la contrapartida a gran escala del cilindro diésel. Cuando una masa de aire
+asciende, la presión a su alrededor baja y la masa se expande, y como es tan grande intercambia
+poco calor con su entorno. Como lo que conocemos son las presiones, la
+ecuación~\ref{eq-ch02-adi-tp} es entonces la herramienta natural.
+
+\begin{quick}
+En la atmósfera estándar de Estados Unidos, un modelo de referencia de las condiciones medias del
+aire, la presión baja de \SI{\val{s24-qe-pi}}{\bar} al nivel del mar a \SI{\val{s24-qe-pf}}{\bar}
+a una altitud de \SI{\val{s24-qe-alt}}{\kilo\metre}, un cociente de \val{s24-qe-ratio}. Con
+$R/C_{p,\mathrm{m}}=\val{s24-rcp-air}$, una masa de aire seco que asciende desde el nivel del mar a
+\SI{\val{s24-qe-Ti}}{\kelvin} llega a
+$T_\mathrm{f}=\SI{\val{s24-qe-Ti}}{\kelvin}\times\val{s24-qe-ratio}^{\val{s24-rcp-air}}$
+${}=\SI{\val{s24-qe-Ti}}{\kelvin}\times\val{s24-qe-fac}$
+${}=\SI{\val{s24-qe-Tf}}{\kelvin}$, es decir, \SI{\val{s24-qe-dT}}{\kelvin} más fría.
+\end{quick}
+
+El aire que sigue ascendiendo se enfría aproximadamente lo mismo por cada kilómetro adicional,
+hasta que alcanza la temperatura a la que empieza a condensarse el vapor de agua que transporta.
+Entonces se forman gotitas y aparece una nube; la base plana de una nube de buen tiempo marca la
+altura a la que el aire ascendente se ha enfriado hasta ese punto.
+
+\subsection{Cambios adiabáticos irreversibles}
+
+Mientras que la ley de potencia de la ecuación~\ref{eq-ch02-adi-tv} requiere un camino reversible,
+la ecuación~\ref{eq-ch02-adi-w} no lo requiere. Un gas que se expande en un solo paso contra una
+presión externa constante realiza el trabajo $-w=p_\mathrm{ex}\Delta V$
+(ec.~\ref{eq-ch02-wconst}), y al igualar este trabajo a $-nC_{V,\mathrm{m}}\Delta T$, con
+$V=nRT/p$ en los dos extremos, se obtiene una ecuación para la temperatura final, que se deduce en
+\ref{chl-ch02-adi-irrev}, al final del capítulo. Para argón que parte de
+\SI{\val{s24-ir-pi}}{\bar} y \SI{\val{s24-ir-T}}{\kelvin} y se expande contra una presión
+constante de \SI{\val{s24-ir-pf}}{\bar} hasta que su propia presión ha bajado a ese valor, la
+temperatura final es \SI{\val{s24-ir-Tirr}}{\kelvin}. La expansión reversible entre las mismas
+presiones termina a \SI{\val{s24-ir-Trev}}{\kelvin}.
+
+La expansión de un solo paso enfría menos el gas, no porque entre calor, sino porque el gas
+realiza menos trabajo contra la presión externa, más baja, igual que la expansión isotérmica de un
+solo paso de la sección~\ref{sec-ch02-work} realiza menos trabajo que la reversible. Por tanto, de
+todas las expansiones adiabáticas hasta la misma presión final, la reversible es la que más enfría
+el gas, y, por la misma razón, una compresión reversible hasta una presión dada es la que menos lo
+calienta.

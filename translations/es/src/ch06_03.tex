@@ -1,0 +1,478 @@
+% Capítulo 06, sección 6.3 Curvas de coexistencia (traducción al español, 2026-11-24; de book/src/ch06_03.tex, commit 0130b9a0).
+% Cada número llega por \val{s63-...} desde compute/ch06/ch06_03.py, con el punto decimal de la
+% fuente inglesa; la construcción con coma decimal lo cambia.
+% Las expresiones largas en línea se parten en los signos de relación para que fluyan a 320 px.
+\section{Curvas de coexistencia}\label{sec-ch06-boundaries}
+\keyidea{La pendiente de una curva de coexistencia es la entalpía de transición dividida por la
+temperatura y por el volumen de transición; el logaritmo de una presión de vapor disminuye de
+forma casi lineal con $1/T$.}
+Si la presión sobre el agua hirviendo baja \SI{\val{s63-ld-bslope}}{\bar}, solo un
+\val{s63-ld-bpct}\,\% de la atmósfera, su punto de ebullición baja un kelvin. Para fundir hielo un kelvin
+por debajo de su punto de fusión normal hacen falta \SI{\val{s63-ld-mslope}}{\bar} adicionales,
+unas \val{s63-ld-ratio} veces esa presión. Ambos números se deducen de una sola ecuación, la
+ecuación de Clapeyron, que da la pendiente de cualquier línea de un diagrama de fases a partir de
+dos magnitudes medidas, la entalpía y el volumen de la transición. Para la línea entre un líquido y
+su vapor, tres aproximaciones la convierten en la ecuación de Clausius-Clapeyron, que dice con qué
+rapidez sube la presión de vapor con la temperatura. Estas dos ecuaciones fijan el punto de
+ebullición del agua en una ciudad de montaña y en el interior de una olla a presión, la presión de
+vapor del hielo en un liofilizador y el punto de fusión en la base de un manto de hielo.
+
+\subsection{Ecuación de Clapeyron}
+
+Dos fases de una sustancia pura coexisten donde sus potenciales químicos son iguales
+(ec.~\ref{eq-ch06-coe-equal}). A una temperatura dada, las dos fases coexisten a una sola presión,
+de modo que a lo largo de una curva de coexistencia la presión es función de la temperatura, y la
+pendiente de la curva, $\mathrm{d}p/\mathrm{d}T$, es una derivada ordinaria. Cuando elevamos la
+temperatura en $\mathrm{d}T$, la presión debe cambiar exactamente en el $\mathrm{d}p$ que mantiene
+iguales los dos potenciales químicos. Cada fase responde a ese cambio a su manera, a través de su
+volumen molar y de su entropía molar, y la condición de que ambas respondan en la misma medida
+fija la pendiente.
+
+\begin{derivation}{Igualdad de potenciales químicos a lo largo de una curva de coexistencia}
+\label{der-ch06-bnd-clapeyron}
+Suponemos una sustancia pura en dos fases, 1 y 2, en equilibrio entre sí, y nos movemos a lo largo
+de la línea en la que coexisten, de $(T,p)$ a $(T+\mathrm{d}T,\,p+\mathrm{d}p)$. Los potenciales
+químicos son iguales en ambos puntos, de modo que sus variaciones son iguales,
+\[
+  \mathrm{d}\mu_\mathrm{B}(1)=\mathrm{d}\mu_\mathrm{B}(2).
+\]
+Con las pendientes de las ecuaciones~\ref{eq-ch06-coe-dmudt} y \ref{eq-ch06-coe-dmudp}, el
+potencial químico de cada fase cambia con la temperatura y la presión según
+\[
+  \mathrm{d}\mu_\mathrm{B}=V_\mathrm{m}\,\mathrm{d}p-S_\mathrm{m}\,\mathrm{d}T.
+\]
+Al escribir esto para cada fase, con su propio volumen molar y su propia entropía molar,
+\begin{eqchain*}
+  &V_\mathrm{m}(1)\,\mathrm{d}p-S_\mathrm{m}(1)\,\mathrm{d}T\eqbreak
+  &\quad=V_\mathrm{m}(2)\,\mathrm{d}p-S_\mathrm{m}(2)\,\mathrm{d}T.
+\end{eqchain*}
+Agrupamos los términos en $\mathrm{d}p$ a la izquierda y los términos en $\mathrm{d}T$ a la
+derecha,
+\begin{align*}
+  &[V_\mathrm{m}(2)-V_\mathrm{m}(1)]\,\mathrm{d}p\\
+  &\quad=[S_\mathrm{m}(2)-S_\mathrm{m}(1)]\,\mathrm{d}T,\\
+  &\Delta_\mathrm{trs}V\,\mathrm{d}p=\Delta_\mathrm{trs}S\,\mathrm{d}T,
+\end{align*}
+donde $\Delta_\mathrm{trs}V$ y $\Delta_\mathrm{trs}S$ son las variaciones de volumen molar y de
+entropía molar cuando la sustancia pasa de la fase 1 a la fase 2. Al dividir ambos miembros por
+$\mathrm{d}T$ y por $\Delta_\mathrm{trs}V$ se obtiene
+$\mathrm{d}p/\mathrm{d}T=\Delta_\mathrm{trs}S/\Delta_\mathrm{trs}V$. Las dos fases están en
+equilibrio a $T$, de modo que allí la transición es reversible, y
+$\Delta_\mathrm{trs}S=\Delta_\mathrm{trs}H/T$ (ec.~\ref{eq-ch04-ent-trs}), con $T$ la temperatura
+en este punto de la línea. Por tanto,
+$\mathrm{d}p/\mathrm{d}T=\Delta_\mathrm{trs}H/(T\Delta_\mathrm{trs}V)$. Las unidades son coherentes,
+porque joules por mol divididos por el producto de kelvins y metros cúbicos por mol dan
+$\mathrm{J\,m^{-3}\,K^{-1}}$, y un joule por metro cúbico es un newton por metro cuadrado, es decir,
+un pascal.
+\end{derivation}
+
+Las dos formas de la pendiente obtenidas en la deducción~\ref{der-ch06-bnd-clapeyron} forman la
+\term{ecuación de Clapeyron},
+% align con un solo número en la última línea, dos líneas para que fluya a 320 px
+\begin{eqchain}
+  \frac{\mathrm{d}p}{\mathrm{d}T}&=\frac{\Delta_\mathrm{trs}S}{\Delta_\mathrm{trs}V}\eqbreak
+  &=\frac{\Delta_\mathrm{trs}H}{T\Delta_\mathrm{trs}V},
+  \label{eq-ch06-bnd-clapeyron}
+\end{eqchain}
+donde $\Delta_\mathrm{trs}H$ es la entalpía de transición a la temperatura $T$ y la presión $p$ del
+punto de la línea. Las magnitudes de transición son molares (sección~\ref{sec-ch03-transitions}),
+de modo que $\Delta_\mathrm{trs}V=V_\mathrm{m}(2)-V_\mathrm{m}(1)$ es la variación de volumen por
+mol, y con $\Delta_\mathrm{trs}H$ en $\mathrm{J\,mol^{-1}}$ y $\Delta_\mathrm{trs}V$ en
+$\mathrm{m^3\,mol^{-1}}$ la pendiente resulta en $\mathrm{Pa\,K^{-1}}$. La deducción no supuso nada
+más que el equilibrio entre las dos fases. Por lo tanto, la ecuación es exacta y se cumple en toda
+curva de coexistencia, ya funda un sólido, hierva un líquido, sublime un sólido o una forma
+cristalina se convierta en otra.
+
+La primera forma, $\Delta_\mathrm{trs}S/\Delta_\mathrm{trs}V$, tiene una lectura física directa.
+Calentar favorece a la fase de mayor entropía molar, y comprimir favorece a la fase de menor
+volumen molar (sección~\ref{sec-ch06-criterion}). A lo largo de la línea, los dos efectos se
+compensan, de modo que el cambio de presión que compensa un kelvin de calentamiento es la entropía
+ganada por unidad de volumen ganado. Cuando el hielo funde, el líquido tiene a la vez la entropía
+más alta y el volumen más pequeño, de modo que calentar y comprimir favorecen ambos al líquido, y
+solo una presión más baja puede compensar una temperatura más alta.
+
+La ecuación de Clapeyron también nos dice qué determina en general la pendiente de una línea,
+empezando por su signo. La fusión, la vaporización y la sublimación absorben calor, de modo que sus
+entalpías de transición son positivas, y el signo de la pendiente es el signo de
+$\Delta_\mathrm{trs}V$. Un sólido que se dilata al fundir tiene una línea de fusión que sube con la
+temperatura, mientras que un sólido que se contrae al fundir, como el hielo, tiene una línea de
+fusión que se inclina hacia atrás. El tamaño de la pendiente lo fija sobre todo
+$\Delta_\mathrm{trs}V$, que varía de una transición a otra mucho más que la entalpía. En el límite
+$\Delta_\mathrm{trs}V\rightarrow0$, la línea se vuelve vertical, siempre que $\Delta_\mathrm{trs}S$
+no se anule. La línea vapor--líquido termina en el punto crítico, donde las dos fases se vuelven
+una sola (sección~\ref{sec-ch06-diagrams}). Allí se anulan tanto $\Delta_\mathrm{vap}S$ como
+$\Delta_\mathrm{vap}V$, de modo que la ecuación~\ref{eq-ch06-bnd-clapeyron} queda en $0/0$ y ya no fija
+la pendiente; la pendiente en el punto crítico es el límite finito al que tiende la pendiente de la
+curva de presión de vapor desde abajo.
+
+Las transiciones tratadas hasta aquí comparten un rasgo que les da un nombre común. En la
+transición, el propio potencial químico es continuo, ya que allí las dos fases tienen potenciales
+químicos iguales, pero sus primeras derivadas presentan un salto: la entropía molar
+$S_\mathrm{m}=-(\partial\mu_\mathrm{B}/\partial T)_p$ cambia bruscamente en
+$\Delta_\mathrm{trs}S$, y el volumen molar $V_\mathrm{m}=(\partial\mu_\mathrm{B}/\partial p)_T$,
+en $\Delta_\mathrm{trs}V$ (ecs.~\ref{eq-ch06-coe-dmudt} y \ref{eq-ch06-coe-dmudp}). En la
+clasificación de Ehrenfest, una transición así es una \term{transición de primer orden} (también
+transición de fase de primer orden). Absorbe la entalpía
+$\Delta_\mathrm{trs}H=T\Delta_\mathrm{trs}S$, y la ecuación de Clapeyron da la pendiente de su
+línea.
+
+En una \term{transición de segundo orden}, la entropía y el volumen cambian de forma continua, de
+modo que la entalpía y el volumen de transición son nulos. En cambio, presentan un salto las
+segundas derivadas del potencial químico y, con ellas, la capacidad calorífica, el coeficiente de
+dilatación $\alpha$ y la compresibilidad isotérmica $\kappa_T$ de la
+sección~\ref{sec-ch02-dependence}. La ecuación de Clapeyron queda entonces en $0/0$. La pendiente
+de la línea se deduce, en cambio, de la condición de que los volúmenes molares de las dos fases
+sigan siendo iguales a lo largo de ella. En cada fase,
+$\mathrm{d}V_\mathrm{m}=V_\mathrm{m}(\alpha\,\mathrm{d}T-\kappa_T\,\mathrm{d}p)$, y al igualar los
+dos cambios y dividir por $V_\mathrm{m}$ se obtiene
+$\Delta\alpha\,\mathrm{d}T=\Delta\kappa_T\,\mathrm{d}p$, de modo que
+$\mathrm{d}p/\mathrm{d}T=\Delta\alpha/\Delta\kappa_T$, una de las ecuaciones de Ehrenfest, donde
+$\Delta\alpha$ y $\Delta\kappa_T$ son los saltos de $\alpha$ y de $\kappa_T$.
+
+Pocas transiciones reales se ajustan exactamente a este esquema. En la transición lambda del helio-4
+líquido, a \SI{\val{s63-lambda-T}}{\kelvin} sobre su curva de presión de vapor, la capacidad
+calorífica no salta a un nuevo valor finito, sino que sube hasta un pico agudo, casi logarítmico, a
+medida que se acerca la transición desde cualquiera de los dos lados, y la capacidad calorífica de
+un fluido crece sin límite en su punto crítico. Estas transiciones, junto con el punto de Curie, en
+el que el hierro pierde su ferromagnetismo, se llaman hoy \term{transiciones continuas}.
+
+\subsection{Las tres líneas del agua en el punto triple}
+
+Las tres líneas del agua se encuentran en su punto triple, \SI{\val{s63-Tt}}{\kelvin}, donde el
+valor absoluto de la pendiente de la línea de fusión es unas \val{s63-tab-steep} veces el de las otras dos
+(tabla~\ref{tab-ch06-bnd-slopes}). Al fundir, el volumen molar cambia solo en
+\SI{\val{s63-tab-fus-V}}{\cubic\centi\metre\per\mole}, porque ambas fases son condensadas y casi
+igual de densas; el cambio es negativo porque el hielo es la menos densa de las dos. Por lo tanto,
+la línea de fusión baja \SI{\val{s63-mslope-bar}}{\bar} por cada kelvin, es decir,
+\SI{\val{s63-mslope-MPa}}{\mega\pascal} por kelvin, en buena concordancia con la pendiente de la
+curva de fusión medida, \SI{\val{s63-iapws-mslope-MPa}}{\mega\pascal} por kelvin. Visto al revés,
+cada bar de presión adicional baja el punto de fusión del hielo solo en
+\SI{\val{s63-dTdp-mK}}{\milli\kelvin}.
+
+\begin{table*}[!tb]
+  \centering
+  \caption{La línea de fusión del agua tiene mucha más pendiente que sus líneas de vaporización y
+  de sublimación, porque la fusión cambia muy poco el volumen molar. Pendientes en el punto
+  triple, \SI{\val{s63-Tt}}{\kelvin}, según la ecuación~\ref{eq-ch06-bnd-clapeyron}.}
+  \label{tab-ch06-bnd-slopes}
+  \tablefont
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Transición & $\Delta_\mathrm{trs}H$/(\si{\kilo\joule\per\mole})
+      & $\Delta_\mathrm{trs}V$/(\si{\cubic\centi\metre\per\mole})
+      & $(\mathrm{d}p/\mathrm{d}T)$/(\si{\pascal\per\kelvin})\\
+    \midrule
+    Fusión & \num{\val{s63-tab-fus-H}} & \num{\val{s63-tab-fus-V}}
+      &$-\val{s63-tab-fus-slope}\times10^{\val{s63-tab-fus-exp}}$\\
+    Vaporización & \num{\val{s63-tab-vap-H}} & $\val{s63-tab-vap-V}\times10^{\val{s63-tab-V-exp}}$
+      & \num{\val{s63-tab-vap-slope}}\\
+    Sublimación & \num{\val{s63-tab-sub-H}} & $\val{s63-tab-sub-V}\times10^{\val{s63-tab-V-exp}}$
+      & \num{\val{s63-tab-sub-slope}}\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{Las entalpías son diferencias entre las entalpías molares de las fases en
+  coexistencia; la entalpía de sublimación es la suma de las otras dos
+  (ec.~\ref{eq-ch03-trn-sub}). Los volúmenes de transición son diferencias entre los volúmenes
+  molares de las fases en coexistencia.}
+\end{table*}
+
+La presión desplaza tan poco el punto de fusión que el efecto se aprecia solo en un detalle fino
+del diagrama de fases. El punto de fusión normal corresponde a \SI{\val{s63-atm-bar}}{\bar}, que
+está \SI{\val{s63-tm-dp}}{\bar} por encima de la presión del punto triple,
+\SI{\val{s63-pt-Pa}}{\pascal}. Con \SI{\val{s63-dTdp-mK}}{\milli\kelvin} por bar, el punto de fusión
+baja \SI{\val{s63-tm-dT}}{\kelvin} en este paso, hasta \SI{\val{s63-tm-T}}{\kelvin}, el valor que da
+la curva de fusión medida a \SI{\val{s63-atm-bar}}{\bar}.
+
+El dióxido de carbono, cuyo sólido es más denso que su líquido, tiene $\Delta_\mathrm{fus}V>0$, y su
+línea de fusión sube \SI{\val{s63-co2-mslope}}{\bar} por kelvin en su punto triple,
+\SI{\val{s63-co2-Tt}}{\kelvin}.
+
+En el punto triple del agua, el vapor ocupa unas \val{s63-tp-vratio} veces el volumen del líquido o
+del hielo, de modo que $\Delta_\mathrm{vap}V$ y $\Delta_\mathrm{sub}V$ coinciden en cuatro cifras
+significativas. Por eso el cociente entre la pendiente de la línea de sublimación y la de la línea de
+vaporización es el de las entalpías, \val{s63-tab-Hratio}. El sólido debe absorber la
+entalpía de fusión además de la de vaporización en su camino hacia el vapor. Por lo tanto, por
+debajo del punto triple, la línea sólido--vapor queda por debajo de la prolongación de la línea
+líquido--vapor, y allí el hielo tiene la menor presión de vapor de las dos fases. La pendiente de la
+línea de sublimación de la tabla~\ref{tab-ch06-bnd-slopes},
+\SI{\val{s63-tab-sub-slope}}{\pascal\per\kelvin}, coincide con la pendiente de la curva de
+sublimación medida, \SI{\val{s63-iapws-sslope}}{\pascal\per\kelvin}.
+
+\subsection{Presión de vapor de un líquido}
+
+Para la línea entre un líquido y su vapor, la ecuación de Clapeyron puede integrarse, porque se
+conoce el volumen molar de un gas. Escribimos $p^*$ para la presión de vapor del líquido puro a la
+temperatura $T$. Hacemos luego tres aproximaciones, cada una de las cuales podemos comprobar con los
+datos del agua en su punto de ebullición normal, \SI{\val{s63-bp-T}}{\kelvin}. Primera, el volumen
+molar del líquido se desprecia frente al del vapor. El líquido ocupa
+\SI{\val{s63-bp-Vl}}{\cubic\centi\metre\per\mole}, y el vapor, \SI{\val{s63-bp-Vg}}{\litre\per\mole},
+de modo que despreciar el líquido cambia $\Delta_\mathrm{vap}V$ en solo un \val{s63-bp-vlpct}\,\%.
+Segunda, el vapor se trata como un gas ideal, $V_\mathrm{m}(\mathrm{g})=RT/p^*$
+(ec.~\ref{eq-ch01-ide-vm}), lo que da \SI{\val{s63-bp-Vid}}{\litre\per\mole}, un
+\val{s63-bp-idpct}\,\% por encima del valor real.
+
+La tercera aproximación, un $\Delta_\mathrm{vap}H$ constante en el intervalo de temperatura, es la
+más débil de las tres. Según la ley de Kirchhoff (sección~\ref{sec-ch03-calorimetry}), la entalpía
+de vaporización disminuye al subir la temperatura, porque el vapor tiene la menor capacidad
+calorífica. Para el agua, baja de \SI{\val{s63-tab-vap-H}}{\kilo\joule\per\mole} en el punto
+triple a \SI{\val{s63-bp-H}}{\kilo\joule\per\mole} en el punto de ebullición normal. Luego baja
+todavía más deprisa a medida que el líquido y el vapor se parecen, hasta
+\SI{\val{s63-h645-H}}{\kilo\joule\per\mole}, a \SI{\val{s63-h645-T}}{\kelvin}, cerca del punto
+crítico, que está a \SI{\val{s63-Tc}}{\kelvin} y donde se anula.
+
+Las dos primeras aproximaciones juntas sustituyen $\Delta_\mathrm{vap}V$ por $RT/p^*$ en la
+ecuación~\ref{eq-ch06-bnd-clapeyron}, lo que da
+$\mathrm{d}p^*/\mathrm{d}T$ ${}=\Delta_\mathrm{vap}H/[T(RT/p^*)]$. Dividir por la fracción $RT/p^*$
+es multiplicar por su inversa, $p^*/(RT)$, y $T\times T=T^2$, de modo que obtenemos la
+\term{ecuación de Clausius-Clapeyron},
+\begin{equation}
+  \frac{\mathrm{d}p^*}{\mathrm{d}T}=\frac{p^*\Delta_\mathrm{vap}H}{RT^2}.
+  \label{eq-ch06-bnd-cc}
+\end{equation}
+En el punto de ebullición normal del agua, esta pendiente queda un \val{s63-bp-slopepct}\,\% por
+debajo de la pendiente exacta de Clapeyron, \SI{\val{s63-bp-cslope}}{\bar} por kelvin, un error lo
+bastante pequeño para la mayoría de los fines. En el punto triple, donde la presión de vapor es de
+solo \SI{\val{s63-pt-r}}{\pascal}, las dos primeras aproximaciones son casi exactas, y la
+ecuación~\ref{eq-ch06-bnd-cc} da \SI{\val{s63-tp-ccslope}}{\pascal\per\kelvin}, frente a los
+\SI{\val{s63-tab-vap-slope}}{\pascal\per\kelvin} de la tabla~\ref{tab-ch06-bnd-slopes}. Entre
+estos dos puntos, la pendiente de la línea se multiplica por \val{s63-vap-steepen}, porque el
+vapor, más denso a la presión más alta, hace menor $\Delta_\mathrm{vap}V$.
+
+Al dividir la ecuación~\ref{eq-ch06-bnd-cc} por $p^*$ se ve lo que dice sobre la propia presión de
+vapor. El aumento relativo por kelvin,
+$(1/p^*)\,\mathrm{d}p^*/\mathrm{d}T=\Delta_\mathrm{vap}H/(RT^2)$, depende de la temperatura, pero
+no de la presión de vapor. Para el agua es de un \val{s63-rel-bp}\,\% por kelvin en el punto de
+ebullición normal y de un \val{s63-rel-298}\,\% por kelvin a temperatura ambiente
+(\SI{\val{s63-Troom}}{\kelvin}); es mayor a la temperatura más baja por el $T^2$ del denominador y
+por la mayor entalpía a esa temperatura. Por lo tanto, cerca de la temperatura ambiente, la presión
+de vapor del agua se duplica por cada \SI{\val{s63-dbl-298}}{\kelvin} de calentamiento ($\ln 2$
+dividido por el \val{s63-rel-298}\,\% por kelvin), y por eso la cantidad de vapor de agua en el
+aire saturado aumenta tan rápidamente con la temperatura. La misma ecuación, con
+$\Delta_\mathrm{sub}H$ en lugar de $\Delta_\mathrm{vap}H$, se cumple para la \term{presión de
+sublimación}, la presión de vapor de un sólido, es decir, la presión del vapor en equilibrio con el
+sólido.
+
+Para hallar la propia presión de vapor, llevamos todos los $p^*$ al primer miembro de la
+ecuación~\ref{eq-ch06-bnd-cc} y todos los $T$ al segundo,
+\[
+  \frac{\mathrm{d}p^*}{p^*}=\frac{\Delta_\mathrm{vap}H}{R}\,\frac{\mathrm{d}T}{T^2},
+\]
+e integramos cada miembro entre sus propios límites, de $p^*(T_1)$ a $p^*(T_2)$ a la izquierda y de
+$T_1$ a $T_2$ a la derecha, con $\Delta_\mathrm{vap}H/R$ delante de la integral, porque según la
+tercera aproximación no cambia con la temperatura.
+
+\begin{mathnote}
+Este paso se llama separación de variables; la sección~\ref{sec-ch02-adiabatic} hizo lo mismo para
+una expansión adiabática. La integral de $1/x$ es $\ln x$, de modo que el primer miembro da
+$\ln p^*(T_2)-\ln p^*(T_1)$ ${}=\ln[p^*(T_2)/p^*(T_1)]$, porque una diferencia de logaritmos es el
+logaritmo de un cociente (sección~\ref{sec-ch02-work}). La regla de la potencia leída al revés da
+$\int\mathrm{d}T/T^2=-1/T$, porque la derivada de $-T^{-1}$ es $T^{-2}$
+(sección~\ref{sec-ch02-heatcap}), de modo que entre los límites el segundo miembro da
+$(\Delta_\mathrm{vap}H/R)(-1/T_2+1/T_1)$ ${}=-(\Delta_\mathrm{vap}H/R)(1/T_2-1/T_1)$.
+\end{mathnote}
+
+Las dos integrales dan la ecuación de Clausius-Clapeyron integrada,
+\begin{eqchain}
+  \ln\frac{p^*(T_2)}{p^*(T_1)}&=-\frac{\Delta_\mathrm{vap}H}{R}\eqbreak
+  &\quad\times\left(\frac{1}{T_2}-\frac{1}{T_1}\right),
+  \label{eq-ch06-bnd-ccint}
+\end{eqchain}
+donde $p^*(T_1)$ y $p^*(T_2)$ son las presiones de vapor a las temperaturas $T_1$ y $T_2$. Un
+aumento de la temperatura hace $1/T_2$ menor que $1/T_1$, el segundo miembro positivo y la presión
+de vapor mayor. Si se mantiene fija $T_1$, se ve que $\ln p^*$ es una constante menos
+$(\Delta_\mathrm{vap}H/R)(1/T)$, de modo que una gráfica de $\ln p^*$ en función de $1/T$ es una
+recta de pendiente $-\Delta_\mathrm{vap}H/R$.
+
+Las presiones de vapor medidas del agua superan bien esta prueba cerca del punto de ebullición
+normal y peor lejos de él. En la figura~\ref{fig-ch06-bnd-vapor}a, las presiones de vapor medidas
+desde el punto triple hasta \SI{\val{s63-h645-T}}{\kelvin} quedan cerca de la recta de la
+ecuación~\ref{eq-ch06-bnd-ccint} trazada por el punto de ebullición normal con la
+$\Delta_\mathrm{vap}H$ de ese punto. A menos de \SI{\val{s63-fig-near-dT}}{\kelvin} del punto de
+ebullición, se apartan de ella menos de un \val{s63-fig-near}\,\% (figura~\ref{fig-ch06-bnd-vapor}b).
+Más lejos, las presiones medidas quedan por debajo de la recta, un \val{s63-fig-dep298}\,\% a
+\SI{\val{s63-Troom}}{\kelvin} y un \val{s63-fig-dep645}\,\% a \SI{\val{s63-h645-T}}{\kelvin}. A
+baja temperatura, la entalpía de vaporización supera su valor en el punto de ebullición, de modo
+que allí la curva real tiene más pendiente. A alta temperatura, la entalpía ha bajado mucho por
+debajo de ese valor, de modo que la curva real tiene menos pendiente, aunque la desviación del
+vapor respecto del comportamiento ideal, la cual aumenta la pendiente, compensa buena parte de esa
+disminución.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch06_03_vapor}{\val{s63-fig-alt}}{\val{s63-fig-long}}
+  \caption{La presión de vapor del agua sigue la recta de la ecuación de Clausius-Clapeyron
+  integrada cerca de su punto de ebullición normal y queda por debajo de ella más lejos. (a) El eje
+  vertical es el logaritmo natural de la presión de vapor dividida por
+  $p^\circ=\SI{\val{s63-pstd}}{\bar}$, y el horizontal, $\val{s63-fig-xs}\ \mathrm{K}/T$. Los
+  círculos son valores medidos, desde el punto triple (a la derecha) hasta
+  \SI{\val{s63-h645-T}}{\kelvin}, cerca del punto crítico (a la izquierda). La línea discontinua se
+  calcula con la ecuación~\ref{eq-ch06-bnd-ccint} por el punto de ebullición normal, con la
+  entalpía de vaporización en ese punto. (b) El panel da la desviación de la presión de vapor
+  medida respecto de la recta, en porcentaje. Los valores negativos quedan por debajo de la
+  recta.}
+  \label{fig-ch06-bnd-vapor}
+\end{figure}
+
+Por lo tanto, la pendiente de una gráfica así es un promedio. Una recta ajustada a los puntos
+medidos del agua entre \SI{\val{s63-fit-Tlo}}{\kelvin} y \SI{\val{s63-fit-Thi}}{\kelvin} tiene una
+pendiente que corresponde a $\Delta_\mathrm{vap}H=\SI{\val{s63-fit-H}}{\kilo\joule\per\mole}$, un
+valor comprendido entre los de los dos extremos del intervalo,
+\SI{\val{s63-fit-Hlo}}{\kilo\joule\per\mole} y \SI{\val{s63-fit-Hhi}}{\kilo\joule\per\mole}.
+Representar así las presiones de vapor medidas a unas pocas temperaturas es un método habitual para
+obtener la entalpía de vaporización de un líquido nuevo. Como la gráfica trata el vapor como ideal,
+la entalpía que da resulta algo alta, un \val{s63-fit-bias}\,\% para este intervalo del agua, menos
+que el \val{s63-bp-idpct}\,\% hallado antes en el punto de ebullición, donde el vapor es más denso.
+
+Con la entalpía de sublimación en lugar de la de vaporización, la misma ecuación da la temperatura
+del hielo seco. El dióxido de carbono sólido tiene una presión de sublimación de
+\SI{\val{s63-co2-pt}}{\bar} en su punto triple, \SI{\val{s63-co2-Tt}}{\kelvin}, y
+$\Delta_\mathrm{sub}H=\SI{\val{s63-di-H}}{\kilo\joule\per\mole}$. Al despejar de la
+ecuación~\ref{eq-ch06-bnd-ccint} la temperatura a la que la presión de sublimación ha bajado a
+\SI{\val{s63-atm-bar}}{\bar} se obtiene \SI{\val{s63-di-T}}{\kelvin}, cerca del valor medido,
+\SI{\val{s63-di-Tmeas}}{\kelvin}. Un bloque de hielo seco al aire libre se mantiene cerca de esta
+temperatura mientras sublima, igual que una olla abierta de agua se mantiene en su punto de
+ebullición mientras hierve. No aparece líquido, porque la presión del punto triple está muy por
+encima de la de la atmósfera.
+
+\subsection{Ebullición en la montaña y bajo presión}
+
+Un líquido abierto al aire hierve a la temperatura a la que su presión de vapor iguala la presión
+del aire (sección~\ref{sec-ch06-diagrams}). La presión disminuye con la altitud, y al multiplicar
+ambos miembros de la ecuación~\ref{eq-ch06-bnd-ccint} por $-R/\Delta_\mathrm{vap}H$ y sumar $1/T_1$
+se obtiene el nuevo punto de ebullición,
+\[
+  \frac{1}{T_2}=\frac{1}{T_1}-\frac{R}{\Delta_\mathrm{vap}H}\ln\frac{p^*(T_2)}{p^*(T_1)},
+\]
+donde el punto de ebullición normal hace de $T_1$, con $p^*(T_1)=\SI{\val{s63-atm-bar}}{\bar}$, y
+$p^*(T_2)$ es la presión del aire. En el interior de una olla cerrada, en cambio, la presión sube, y
+con ella el punto de ebullición.
+
+\begin{example}{Agua hirviendo en una ciudad de montaña}
+\label{ex-ch06-bnd-altitude}
+A unos \SI{\val{s63-we-z}}{\metre} sobre el nivel del mar, cerca de la altitud de La Paz, la
+atmósfera estándar, que promedia el tiempo meteorológico y las estaciones del año, tiene una
+presión de \SI{\val{s63-we-p}}{\bar}. ¿A qué temperatura hierve allí el agua?
+
+\step{Método} El agua hierve donde su presión de vapor iguala la presión del aire, de modo que
+necesitamos la temperatura $T_2$ a la que $p^*(T_2)=\SI{\val{s63-we-p}}{\bar}$. Partimos del punto
+de ebullición normal, $T_1=\SI{\val{s63-bp-T}}{\kelvin}$ y $p^*(T_1)=\SI{\val{s63-atm-bar}}{\bar}$,
+tomamos $\Delta_\mathrm{vap}H=\SI{\val{s63-bp-H}}{\kilo\joule\per\mole}$ en ese punto y despejamos
+$1/T_2$ de la ecuación~\ref{eq-ch06-bnd-ccint}.
+
+\step{Resolución} El logaritmo del cociente de presiones es
+$\ln(\SI{\val{s63-we-p}}{\bar}/\SI{\val{s63-atm-bar}}{\bar})$ ${}=\val{s63-we-lnr}$, y
+$R/\Delta_\mathrm{vap}H$ ${}=(\SI{\val{s63-R}}{\joule\per\kelvin\per\mole})$
+${}/(\val{s63-bp-HJ}\ \mathrm{J\,mol^{-1}})$
+${}=\val{s63-we-RH}\times10^{\val{s63-we-RH-exp}}\ \mathrm{K^{-1}}$. Entonces
+\begin{align*}
+  \frac{1}{T_2}&=\val{s63-we-inv1}\times10^{\val{s63-inv-exp}}\ \mathrm{K^{-1}}\\
+  &\quad-(\val{s63-we-RH}\times10^{\val{s63-we-RH-exp}}\ \mathrm{K^{-1}})\\
+  &\quad\times(\val{s63-we-lnr})\\
+  &=\val{s63-we-inv1}\times10^{\val{s63-inv-exp}}\ \mathrm{K^{-1}}\\
+  &\quad+\val{s63-we-prod}\times10^{\val{s63-we-prod-exp}}\ \mathrm{K^{-1}}\\
+  &=\val{s63-we-inv2}\times10^{\val{s63-inv-exp}}\ \mathrm{K^{-1}},
+\end{align*}
+de modo que $T_2=\SI{\val{s63-we-T}}{\kelvin}$, o \SI{\val{s63-we-C}}{\degreeCelsius}. La curva de
+presión de vapor medida del agua alcanza \SI{\val{s63-we-p}}{\bar} a
+\SI{\val{s63-we-Tmeas}}{\kelvin}, a solo \SI{\val{s63-we-diff}}{\kelvin} de distancia. En La Paz,
+el agua hierve \SI{\val{s63-we-drop}}{\kelvin} por debajo de su punto de ebullición normal, y una
+olla abierta no puede calentarse más allá de esa temperatura, por alta que sea la llama.
+
+\vspace{4pt}
+\step{Ahora usted} Una olla a presión para conservas, la olla a presión grande que se usa para
+envasar conservas en casa, funciona al nivel del mar con su manómetro marcando
+\val{s63-yt-psi}~psi, una presión de \SI{\val{s63-yt-pg}}{\bar} por encima de la atmosférica.
+Estime la temperatura del vapor en su interior. [Resultado: \SI{\val{s63-yt-T}}{\kelvin}, o
+\SI{\val{s63-yt-C}}{\degreeCelsius}; las guías de envasado de conservas dan
+\val{s63-yt-F}\,\textdegree F, que equivalen a \SI{\val{s63-yt-FK}}{\kelvin}]
+\end{example}
+
+El vapor de la olla para conservas está \SI{\val{s63-yt-hot}}{\kelvin} más caliente que el agua
+que hierve al nivel del mar, y el agua hirviendo en La Paz está \SI{\val{s63-we-drop}}{\kelvin} más
+fría, un descenso de \SI{\val{s63-we-perkm}}{\kelvin} por cada kilómetro de altitud, en promedio.
+Por lo tanto, los alimentos se cuecen más deprisa en una olla a presión y más despacio en la
+montaña, porque las reacciones que los cuecen se aceleran fuertemente con la temperatura.
+
+\begin{practice}{Liofilización}
+Un liofilizador elimina el agua de alimentos congelados o de una vacuna por sublimación, de modo
+que el producto nunca pasa por la fase líquida. Una bomba de vacío mantiene la cámara por debajo de la
+presión de sublimación del hielo a la temperatura del producto, que está muy por debajo de la
+presión del punto triple, \SI{\val{s63-pt-r}}{\pascal}, de modo que no puede formarse líquido
+(sección~\ref{sec-ch06-diagrams}). Para un producto mantenido a
+\SI{-\val{s63-fd-C}}{\degreeCelsius} (\SI{\val{s63-fd-T}}{\kelvin}), la ecuación integrada con
+$\Delta_\mathrm{sub}H=\SI{\val{s63-tab-sub-H}}{\kilo\joule\per\mole}$, referida al punto triple,
+da $\ln[p^*/(\SI{\val{s63-pt-Pa}}{\pascal})]$
+${}=-(\Delta_\mathrm{sub}H/R)(1/T_2-1/T_1)$
+${}=-(\SI{\val{s63-sub-HR}}{\kelvin})$
+${}\times(\val{s63-fd-dinv}\times10^{\val{s63-fd-dinv-exp}}\ \mathrm{K^{-1}})$
+${}=-\val{s63-fd-x}$, de modo que la presión de sublimación es $p^*=\SI{\val{s63-fd-p}}{\pascal}$,
+a menos de un \val{s63-fd-pct}\,\% del valor medido, \SI{\val{s63-fd-p-iapws}}{\pascal}. El vapor
+viaja hasta un condensador mantenido a \SI{-\val{s63-cd-C}}{\degreeCelsius}
+(\SI{\val{s63-cd-T}}{\kelvin}) y se deposita allí como hielo, porque la presión de sublimación del
+hielo a esa temperatura es de solo \SI{\val{s63-cd-p}}{\pascal}; la del producto es \val{s63-fd-ratio}
+veces este valor. El hielo sigue pasando del producto al condensador mientras se
+mantenga esta diferencia de presión de sublimación.
+\end{practice}
+
+\subsection{Fusión por presión bajo los patines y los mantos de hielo}
+
+Una línea de fusión difiere de una línea de presión de vapor en un aspecto más que importa aquí.
+Los sólidos y los líquidos son casi incompresibles, de modo que $\Delta_\mathrm{fus}V$ y
+$\Delta_\mathrm{fus}H$ cambian solo lentamente a lo largo de la línea, y la pendiente de la
+tabla~\ref{tab-ch06-bnd-slopes} se mantiene dentro de un pequeño porcentaje hasta la presión que hay bajo un manto de hielo grueso, como muestra más abajo la comparación con la
+curva de fusión medida. El volumen molar del vapor, en cambio, disminuye en proporción a $1/p^*$, y
+por eso la línea de presión de vapor se curva tanto hacia arriba. Que la línea de fusión del hielo
+tenga tanta pendiente y sea casi recta significa que la presión desplaza su punto de fusión solo un
+poco, y una explicación popular del patinaje sobre hielo no resiste los números.
+
+\begin{misconception}
+\textit{Una explicación popular atribuye el deslizamiento de un patín de hielo a que la presión de
+la cuchilla funde el hielo que hay debajo.} Tomemos como valores redondos típicos un patinador de
+\SI{\val{s63-sk-m}}{\kilo\gram} sobre una cuchilla cuyo contacto con el hielo abarca
+\SI{\val{s63-sk-A}}{\centi\metre\squared}. El peso del patinador sobre esta área presiona el hielo
+con \SI{\val{s63-sk-p-MPa}}{\mega\pascal} (\SI{\val{s63-sk-p-bar}}{\bar}) por encima de la presión
+atmosférica. La línea de fusión de la tabla~\ref{tab-ch06-bnd-slopes},
+\SI{\val{s63-mslope-MPa}}{\mega\pascal} por kelvin, convierte esto en un descenso del punto de
+fusión de solo \SI{\val{s63-sk-dT}}{\kelvin}, hasta \SI{-\val{s63-sk-Cm}}{\degreeCelsius}. En un
+estanque a \SI{-\val{s63-pond-C}}{\degreeCelsius} (\SI{\val{s63-pond-T}}{\kelvin}), la curva de
+fusión medida del hielo, que se curva a esas presiones, alcanza la temperatura del hielo solo a
+\SI{\val{s63-pond-p}}{\mega\pascal}, lo que equivale al peso de \SI{\val{s63-pond-m}}{\kilo\gram}
+sobre la misma cuchilla. Aun así, los patinadores se deslizan sobre un estanque así.
+
+El hielo es resbaladizo no porque la presión de la cuchilla lo funda, sino porque el rozamiento de
+la cuchilla en movimiento calienta el contacto y puede fundir una película delgada de agua, y porque
+la superficie del hielo tiene una capa delgada parecida a un líquido incluso por debajo de su punto
+de fusión. Cuánto contribuye cada efecto sigue siendo una cuestión abierta.
+\end{misconception}
+
+La misma pendiente pronunciada explica la fuerza del agua que se congela en un espacio cerrado.
+Cuando el agua llena por completo un recipiente rígido y sellado y se enfría a
+\SI{-\val{s63-pipe-C}}{\degreeCelsius} (\SI{\val{s63-pipe-T}}{\kelvin}), el hielo que se forma
+necesita más espacio que el agua de la que procede, de modo que la presión sube a medida que el hielo crece.
+La congelación se detiene solo cuando la presión ha bajado el punto de fusión hasta la temperatura
+del recipiente, lo que, según la curva de fusión medida, requiere \SI{\val{s63-pipe-p}}{\mega\pascal}.
+Un recipiente que no resiste esa presión cede antes, y así es como el agua congelada revienta las
+tuberías.
+
+La fusión por presión importa, sin embargo, donde el hielo ya está cerca de su punto de fusión,
+como puede estarlo en la base de un manto de hielo grueso. Allí el peso del hielo de encima descansa
+sobre el lecho, y la presión supera la atmosférica en $\rho gh$, donde $\rho$ es la densidad del
+hielo, $g$ la aceleración de la caída libre y $h$ el espesor del hielo. Al dividir $\rho gh$ por la
+pendiente de la línea de fusión se obtiene el descenso del punto de fusión, de modo que un descenso
+de un kelvin requiere un espesor $h=(\SI{\val{s63-mslope-MPa}}{\mega\pascal})/(\rho g)$, unos
+\SI{\val{s63-gl-hperK}}{\metre} de hielo.
+
+La parte del manto de hielo antártico que se apoya sobre el lecho rocoso tiene un espesor medio de
+\SI{\val{s63-gl-h}}{\metre}. Con $\rho=\SI{\val{s63-rho-ice}}{\kilo\gram\per\cubic\metre}$ y
+$g=\SI{\val{s63-g}}{\metre\per\second\squared}$, la presión adicional en su base es de
+\SI{\val{s63-gl-p-MPa}}{\mega\pascal}, una ligera sobrestimación, porque la nieve cercana a la
+superficie es menos densa que el hielo. Esto baja el punto de fusión en
+\SI{\val{s63-gl-dT}}{\kelvin}, hasta \SI{\val{s63-gl-Tm}}{\kelvin}, en buena concordancia con la
+curva de fusión medida, \SI{\val{s63-gl-Tm-iapws}}{\kelvin}. Dondequiera que el calor que sube
+desde la roca lleve la base del hielo hasta esta temperatura, el hielo funde allí, aunque esté
+más frío que \SI{\val{s63-zeroC}}{\degreeCelsius}. La misma pendiente que hace del patinaje un mal
+ejemplo de fusión por presión hace de un manto de hielo un buen ejemplo. El hielo de un estanque a
+\SI{-\val{s63-pond-C}}{\degreeCelsius} se mantiene muy por debajo de su punto de fusión incluso
+cuando una cuchilla baja ese punto en \SI{\val{s63-sk-dT}}{\kelvin}. La base de un manto de hielo,
+en cambio, puede estar justo en su punto de fusión, de modo que los \SI{\val{s63-gl-dT}}{\kelvin}
+en que el peso del hielo baja ese punto determinan si la base está adherida a la roca o húmeda.

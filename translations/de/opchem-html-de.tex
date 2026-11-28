@@ -1,0 +1,69 @@
+% German overlay of the HTML edition (translations/de/opchem-html-de.tex), input by the German
+% HTML wrapper (build/gen/<job>_html.tex, written by tools/make_wrappers.py from book/book_html.tex)
+% right before \begin{document}, after book_html.tex's own definitions; then come macros/*.tex.
+% It replaces the words that book_html.tex defines; the words that the LaTeXML binding
+% (book/opchemhtml.sty.ltxml) or the English post-processor write are replaced afterwards by
+% postprocess_de.py (the English post-processor matches "Chapter N" and "Before you start.", so
+% those stay English until it has run). Pilot 10.4, whole book by the build agent A (2026-11-22).
+\makeatletter
+% numbers (stil_de.md section 1): siunitx prints the decimal comma; \val prints the German form
+% (tools/de_values.py) outside \SI and \num, the English value inside them
+\sisetup{output-decimal-marker={,},group-separator={\,},group-minimum-digits=5}
+\renewcommand{\figurename}{Abbildung}
+\renewcommand{\tablename}{Tabelle}
+\providecommand{\partname}{}\renewcommand{\partname}{Teil}
+\providecommand{\contentsname}{}\renewcommand{\contentsname}{Inhaltsverzeichnis}
+\providecommand{\indexname}{}\renewcommand{\indexname}{Index}
+\newif\ifopchem@insi
+\newcommand{\opchemdecsep}{\mathord{,}}
+\newcommand{\opchemsetvalde}[3]{\@namedef{opchemdet@#1}{#2}\@namedef{opchemdem@#1}{#3}}
+\renewcommand{\val}[1]{\ifopchem@insi\csname opchemval@#1\endcsname
+  \else\ifcsname opchemdet@#1\endcsname\csname opchemde\ifmmode m\else t\fi @#1\endcsname
+  \else\csname opchemval\ifmmode\ifcsname opchemvalm@#1\endcsname m\fi\fi @#1\endcsname\fi\fi}
+\let\opchem@SI\SI
+\renewcommand{\SI}[2]{{\opchem@insitrue\opchem@SI{#1}{#2}}}
+\let\opchem@num\num
+\renewcommand{\num}[1]{{\opchem@insitrue\opchem@num{#1}}}
+% English words in the German text (WCAG 2.1 SC 3.1.2; checks/lang_parts.md, 2026-11-23): \engl is
+% an inline element of class opchem-en with lang="en", a constructor in opchemhtml-de.sty.ltxml
+% (\lxWithClass would split a paragraph that \engl opens); print: opchem-de.sty. Not inside an alt
+% attribute (the short alt of \figphoto); the long description is text and may use it.
+\usepackage{opchemhtml-de}
+% references to chapters outside a chapter build (build/gen/extlabels_<job>.tex holds only labels
+% the build does not define, so here the outside number simply wins)
+\newcommand{\opchemextlabel}[2]{\@namedef{opchemext@#1}{#2}}
+\let\opchem@origref\ref
+\renewcommand{\ref}[1]{\ifcsname opchemext@#1\endcsname\@nameuse{opchemext@#1}\else\opchem@origref{#1}\fi}
+% index form of an inflected \term (build/gen/indexforms.tex; as in opchem-de.sty)
+\newcommand{\opchemindexform}[2]{\expandafter\gdef\csname opchemidx@\detokenize{#1}\endcsname{#2}}
+\def\opchem@deindex#1{\index{#1}}
+\renewcommand{\term}[2][]{\opchemterm{#2}%
+  \if\relax\detokenize{#1}\relax
+    \ifcsname opchemidx@\detokenize{#2}\endcsname
+      \expandafter\expandafter\expandafter\opchem@deindex\expandafter\expandafter\expandafter
+        {\csname opchemidx@\detokenize{#2}\endcsname}%
+    \else\index{#2}\fi
+  \else\index{#1@#2}\fi}
+% words (stil_de.md section 5)
+\renewcommand{\keyidea}[1]{\opchemkeyidea{#1}\g@addto@macro\opchem@summary{\item #1}}
+\renewcommand{\chaptersummary}{%
+  \section*{Zusammenfassung des Kapitels}\begin{itemize}\opchem@summary\end{itemize}%
+  \gdef\opchem@summary{}}
+\renewenvironment{mathnote}{\begin{opchemmathnote}\opchemmathlabel{Mathe}}{\end{opchemmathnote}}
+\renewenvironment{quick}{\begin{opchembox}{quick}{Kurzbeispiel}}{\end{opchembox}}
+\renewenvironment{misconception}{\begin{opchembox}{misconception}{Häufiger Irrtum}}%
+  {\end{opchembox}}
+\renewenvironment{practice}[1]{\begin{opchembox}{practice}{Aus\nobreakspace der\nobreakspace Praxis\opchem@titlesep{#1}}}{\end{opchembox}}
+\renewenvironment{lookback}[1]{\begin{opchembox}{lookback}{Rückblick\opchem@titlesep{#1}}}{\end{opchembox}}
+\renewcommand{\thepracticeitem}{Ü\thechapter.\arabic{practiceitem}}
+\renewcommand{\thechallengeitem}{V\thechapter.\arabic{challengeitem}}
+\renewcommand{\practiceheading}{\section*{Übungen und Vertiefungsaufgaben}}
+\renewcommand{\practicegroup}[1]{\paragraph*{Abschnitt \ref{#1}}}
+\renewcommand{\solutionschapter}[1]{\section*{Kapitel #1}}
+\renewcommand{\backmatter}{\part*{Anhang}}
+% data collections (back matter): the column heads of a card
+\renewenvironment{datacard}[1]{\begin{opchembox}{datacard}{#1}\begin{tabular}{llll}%
+  \toprule Größe & Wert & Quelle & Verwendet in\\\midrule}{\bottomrule\end{tabular}\end{opchembox}}
+% figures: German first (build/figures), the English ones as a fallback
+\graphicspath{{build/figures/}{../../book/figures/}{../../book/figures/thirdparty/}}
+\makeatother

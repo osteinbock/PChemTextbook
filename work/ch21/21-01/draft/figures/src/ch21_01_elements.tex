@@ -1,0 +1,94 @@
+% The symmetry elements of water and ammonia (Section 21.1, Figure 21.1). Schematic; the bond
+% angles are drawn to scale from the registry geometries through compute/ch21/ch21_01.py, which
+% writes ch21_01_values.tex.
+% (a) Water in the book's C2v axis convention: z along the C2 axis, the molecule in the yz plane
+%     (the page), x out of the page toward the reader, drawn obliquely. Two mirror planes meet in
+%     the C2 axis: sigma_v'(yz), the molecular plane, and sigma_v(xz), perpendicular to it.
+% (b) Ammonia viewed down its C3 axis, nitrogen toward the reader: the three H atoms 120 degrees
+%     apart and three vertical mirror planes, seen edge-on, each through N and one H.
+% One message: water has one axis and two planes, ammonia one threefold axis and three planes.
+\documentclass[border=3pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,
+  ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{unicode-math}
+\setmathfont{FiraMath-Regular.otf}% sans math, letters from the label font (OS 2026-11-11)
+\setmathfont[range=it/{latin,Latin}]{texgyreheros-italic.otf}
+\setmathfont[range=up/{latin,Latin,num}]{texgyreheros-regular.otf}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{garnet}{HTML}{782F40}
+\definecolor{navy}{HTML}{1B3A5C}
+\definecolor{slate}{HTML}{2C2A29}
+\definecolor{slateB}{HTML}{565554}
+\definecolor{goldB}{HTML}{E7DCC4}
+\definecolor{goldC}{HTML}{F3EDE1}
+\input{ch21_01_values}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,color=slate,
+  bond/.style={line width=1.3pt,slate},
+  atom/.style={circle,draw=slate,line width=0.6pt,fill=white,inner sep=0pt},
+  axisline/.style={line width=0.9pt,garnet},
+  edge/.style={line width=0.6pt,slateB},
+  triad/.style={line width=0.6pt,-{Stealth[length=3.5pt,width=3pt]}}]
+  % ===================== (a) water =====================
+  \begin{scope}
+    % oblique direction of +x (out of the page): toward the lower left
+    \def\ox{-0.50}\def\oy{-0.36}
+    % sigma_v(xz): the plane through the C2 axis, perpendicular to the page (x from -1.5 to 1.5)
+    \fill[goldB,opacity=0.75] ({-1.5*\ox},{-2.1-1.5*\oy}) -- ({1.5*\ox},{-2.1+1.5*\oy})
+      -- ({1.5*\ox},{0.85+1.5*\oy}) -- ({-1.5*\ox},{0.85-1.5*\oy}) -- cycle;
+    \draw[edge,dash pattern=on 3pt off 1.5pt] ({-1.5*\ox},{-2.1-1.5*\oy})
+      -- ({1.5*\ox},{-2.1+1.5*\oy}) -- ({1.5*\ox},{0.85+1.5*\oy})
+      -- ({-1.5*\ox},{0.85-1.5*\oy}) -- cycle;
+    % sigma_v'(yz): the molecular plane, the page itself
+    \fill[goldC,opacity=0.8] (-2.05,-2.1) rectangle (2.05,0.85);
+    \draw[edge] (-2.05,-2.1) rectangle (2.05,0.85);
+    % the C2 axis (z), through O and the midpoint between the H atoms
+    \draw[axisline] (0,-2.45) -- (0,0.85);
+    \draw[axisline,-{Stealth[length=5pt,width=4pt]}] (0,0.85) -- (0,1.45);
+    \node[garnet,anchor=east] at (-0.14,1.3) {$C_2$ axis ($z$)};
+    % the molecule, in the yz plane, H-O-H angle from the registry
+    \draw[bond] (0,0) -- (\wHy,\wHz);
+    \draw[bond] (0,0) -- (-\wHy,\wHz);
+    \node[atom,minimum size=15pt] at (0,0) {O};
+    \node[atom,minimum size=11pt] at (\wHy,\wHz) {H};
+    \node[atom,minimum size=11pt] at (-\wHy,\wHz) {H};
+    % plane labels
+    \node[anchor=west,align=left] at (2.1,-1.2) {$\sigma_\mathrm{v}'(yz)$,\\the molecular\\plane};
+    \node[anchor=west] at ({-1.5*\ox+0.05},{0.85-1.5*\oy}) {$\sigma_\mathrm{v}(xz)$};
+    % axes of the convention (lower left)
+    \begin{scope}[shift={(-2.75,-0.25)}]
+      \draw[triad] (0,0) -- (0.55,0);
+      \draw[triad] (0,0) -- (0,0.55);
+      \draw[triad] (0,0) -- ({0.9*\ox},{0.9*\oy});
+      \node[anchor=west,inner sep=1pt] at (0.55,0) {$y$};
+      \node[anchor=south,inner sep=1pt] at (0,0.55) {$z$};
+      \node[anchor=north east,inner sep=1pt] at ({0.9*\ox},{0.9*\oy}) {$x$};
+    \end{scope}
+    \node[anchor=north west,font=\footnotesize\bfseries] at (-3.3,1.5) {(a)};
+  \end{scope}
+  % ===================== (b) ammonia, viewed down the C3 axis =====================
+  \begin{scope}[shift={(0,-5.45)}]
+    \def\R{2.05}
+    % three vertical mirror planes, edge-on, each through N and one H (at 90, 210, 330 degrees)
+    \foreach \a in {90,210,330} {
+      \draw[edge,dash pattern=on 3pt off 1.5pt] (\a:\R) -- (\a+180:\R);
+    }
+    \node[anchor=north] at (270:\R) {$\sigma_\mathrm{v}$};
+    \node[anchor=south west,inner sep=1pt] at (30:\R) {$\sigma_\mathrm{v}'$};
+    \node[anchor=south east,inner sep=1pt] at (150:\R) {$\sigma_\mathrm{v}''$};
+    % bonds and atoms (H below the page, N above it)
+    \foreach \a in {90,210,330} {
+      \draw[bond] (0,0) -- (\a:\aHr);
+      \node[atom,minimum size=11pt] at (\a:\aHr) {H};
+    }
+    \node[atom,minimum size=15pt] at (0,0) {N};
+    % the C3 axis runs through N toward the reader: a garnet ring around N and a leader
+    \draw[garnet,line width=0.9pt] (0,0) circle[radius=0.36];
+    \draw[garnet,line width=0.5pt] (0.36,0) -- (0.85,0);
+    \node[garnet,anchor=west,align=left,inner sep=1pt] at (0.87,0) {$C_3$ axis ($z$)\\through N, toward\\the viewer};
+    \node[anchor=north west,font=\footnotesize\bfseries] at (-3.3,2.45) {(b)};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

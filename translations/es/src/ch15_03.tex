@@ -1,0 +1,549 @@
+% Capítulo 15, sección 15.3 El oscilador armónico (traducción al español, 2026-11-24; de book/src/ch15_03.tex, commit 0130b9a0).
+% Cada número llega por \val{s153-...} desde compute/ch15/ch15_03.py.
+% Las expresiones largas se dividen en líneas, como en el inglés, para que se reajusten a 320 px.
+% Subíndice: x_tp (turning point) se escribe x_r (punto de retorno), estilo_es.md §6a.
+\section{El oscilador armónico}\label{sec-ch15-oscillator}
+\keyidea{Un enlace químico vibra como un resorte cuántico, cuyas energías $(v+\frac{1}{2})h\nu$ suben
+en escalones iguales desde medio escalón por encima del fondo del pozo, de modo que ninguna molécula
+deja nunca de vibrar.}
+Las moléculas de hidrógeno y de deuterio mantienen unidos sus átomos con los mismos dos electrones, y
+sus vibraciones medidas muestran que sus enlaces son igual de rígidos, con una diferencia de menos del
+\val{s153-hd-kfpct}\,\%. Sin embargo, el $\mathrm{D_2}$ vibra más despacio. Su frecuencia armónica, la
+que describe el fondo de su pozo de energía potencial, es menor que la del $\mathrm{H_2}$ en un factor
+de \val{s153-hd-wnratio3}, cercano a $2^{1/2}$. Incluso en el cero absoluto, donde la física clásica
+dejaría que ambas moléculas quedaran en reposo, un mol de $\mathrm{D_2}$ conserva, en la misma
+descripción armónica, unos $\val{s153-hd-dzpe2}\ \mathrm{kJ}$ menos de energía vibracional que un mol
+de $\mathrm{H_2}$. La vibración más lenta es lo que esperamos de una masa más pesada unida al mismo
+resorte. La energía que queda en el cero absoluto no tiene ningún equivalente clásico, y tampoco lo
+tiene la diferencia entre las dos moléculas.
+
+Ambos hechos se deducen de un solo modelo, la versión cuántica de una masa unida a un resorte.
+Primero recordamos el resorte clásico, mostramos por qué el fondo de la curva de energía potencial de
+todo enlace se parece a la de un resorte y reducimos los dos átomos de un enlace a una sola masa que
+vibra. La ecuación de Schrödinger de la sección~\ref{sec-ch14-schrodinger} permite entonces a este
+resorte solo una escalera de energías con escalones iguales, que empieza medio escalón por encima del
+fondo del pozo. Sus funciones de onda son campanas que se extienden más allá de los puntos en los que
+un resorte clásico invierte su movimiento. De vuelta a las moléculas reales, la escalera revela la
+rigidez de cada enlace, una energía que ningún enfriamiento elimina y una dispersión de longitudes de
+enlace que nunca desaparece, y resuelve el enigma de las dos moléculas de hidrógeno.
+
+\subsection{Repaso del resorte}
+
+Cuando un bloque unido a un resorte se separa una distancia pequeña de su posición de reposo y se
+suelta, experimenta una fuerza dirigida hacia esa posición, y la fuerza crece en proporción a la
+distancia. Esta es la \term{ley de Hooke},
+\[
+  F=-k_\mathrm{f}x,
+\]
+donde $x$ es el desplazamiento respecto de la posición de reposo y la \term{constante de fuerza}
+(también constante elástica) $k_\mathrm{f}$ mide la rigidez del resorte, en newtons por metro
+($\mathrm{N\,m^{-1}}$). El signo menos indica que la fuerza apunta siempre hacia $x=0$. El trabajo
+necesario para estirar el resorte desde el reposo hasta $x$ es la integral de la fuerza opuesta
+$k_\mathrm{f}x$ sobre el desplazamiento, de $0$ a $x$. Como la derivada de $\frac{1}{2}x^2$ es $x$ (la
+regla de la potencia aplicada a la inversa), esta integral es $\frac{1}{2}k_\mathrm{f}x^2$, y el
+trabajo se almacena como la energía potencial
+\begin{equation}
+  V(x)=\tfrac{1}{2}k_\mathrm{f}x^2,
+  \label{eq-ch15-osc-potential}
+\end{equation}
+una parábola con su mínimo en $x=0$. La fuerza es menos la pendiente de esta curva,
+$F=-\mathrm{d}V/\mathrm{d}x$, así que una pared más empinada empuja con más fuerza en sentido
+contrario.
+
+La segunda ley de Newton, según la cual la masa por la aceleración es igual a la fuerza, convierte la
+ley de Hooke en una ecuación de movimiento para un bloque de masa $m$,
+\[
+  m\frac{\mathrm{d}^2x}{\mathrm{d}t^2}=-k_\mathrm{f}x.
+\]
+El bloque oscila de un lado a otro como $x=x_\mathrm{r}\cos\omega t$, donde $x_\mathrm{r}$ es el
+desplazamiento máximo y
+\[
+  \omega=\left(\frac{k_\mathrm{f}}{m}\right)^{1/2}.
+\]
+Para comprobarlo, derivamos el coseno dos veces. La primera derivada es
+$-\omega x_\mathrm{r}\sin\omega t$, la segunda es $-\omega^2x_\mathrm{r}\cos\omega t=-\omega^2x$, y
+esta es igual a $-(k_\mathrm{f}/m)x$ precisamente cuando $\omega^2=k_\mathrm{f}/m$. Un resorte más
+rígido oscila más deprisa, y un bloque más pesado, más despacio.
+
+\begin{mathnote}
+En $\cos\omega t$, la frecuencia angular $\omega$ cuenta radianes por segundo, mientras que la
+frecuencia $\nu$ cuenta ciclos completos por segundo. Un ciclo son $2\pi$ radianes, así que
+$\omega=2\pi\nu$, y un período dura $1/\nu$ (sección~\ref{sec-ch13-waves}). Con $\hbar=h/(2\pi)$, el
+mismo factor da $\hbar\omega=h\nu$, y por eso una energía puede escribirse con cualquiera de los dos
+pares.
+\end{mathnote}
+
+La energía del bloque que oscila es la suma de su energía cinética,
+$\frac{1}{2}m(\mathrm{d}x/\mathrm{d}t)^2$, y su energía potencial. Con la velocidad
+$\mathrm{d}x/\mathrm{d}t=-\omega x_\mathrm{r}\sin\omega t$ de más arriba, la suma es
+\[
+  \tfrac{1}{2}m\omega^2x_\mathrm{r}^2\sin^2\omega t+\tfrac{1}{2}k_\mathrm{f}x_\mathrm{r}^2\cos^2\omega t.
+\]
+Sustituir $m\omega^2$ por $k_\mathrm{f}$ la convierte en
+$\frac{1}{2}k_\mathrm{f}x_\mathrm{r}^2(\sin^2\omega t+\cos^2\omega t)$
+${}=\frac{1}{2}k_\mathrm{f}x_\mathrm{r}^2$, la misma en todo instante, porque $\sin^2+\cos^2=1$. Un
+resorte clásico puede ponerse a oscilar con cualquier amplitud, así que su energía puede tomar
+cualquier valor desde cero hacia arriba.
+
+En $x=\pm x_\mathrm{r}$, el bloque se detiene e invierte su movimiento, y toda su energía es
+potencial. Estos son los \term{puntos de retorno}, y para una energía $E$ están en
+$x_\mathrm{r}=(2E/k_\mathrm{f})^{1/2}$. La frecuencia angular no depende de la amplitud, la propiedad
+que la sección~\ref{sec-ch00-estimates} halló para un péndulo con una oscilación pequeña.
+
+Un enlace químico no es un resorte, pero cerca del fondo de su curva de energía potencial se comporta
+como tal. La energía de dos átomos enlazados disminuye a medida que se acercan desde lejos y pasa por
+un mínimo en la longitud de enlace de equilibrio $r_\mathrm{e}$. Sube abruptamente cuando los átomos
+se aproximan más. Resulta así un pozo de la forma que la figura~\ref{fig-ch01-rea-potential} mostró para dos
+moléculas.
+
+Cerca de su punto más bajo, toda curva suave se parece a una parábola. Para ver por qué, desarrollamos
+la energía potencial $V(r)$ en torno al mínimo con la serie de Taylor de la
+ecuación~\ref{eq-ch00-est-taylor}, escribiendo $x=r-r_\mathrm{e}$ para el estiramiento del enlace,
+\begin{eqchain*}
+  V(r)&=V(r_\mathrm{e})+V'(r_\mathrm{e})\,x\eqbreak
+  &\quad+\tfrac{1}{2}V''(r_\mathrm{e})\,x^2+\cdots.
+\end{eqchain*}
+En el mínimo, la pendiente $V'(r_\mathrm{e})$ es cero, así que el término lineal desaparece, y para un
+estiramiento pequeño el término cuadrático pesa más que todos los de orden superior. Medida desde el
+fondo del pozo, la energía potencial es entonces $\frac{1}{2}k_\mathrm{f}x^2$ con
+$k_\mathrm{f}=V''(r_\mathrm{e})$. La constante de fuerza de un enlace es, por tanto, la curvatura de su
+curva de energía potencial en el mínimo, y una partícula que se mueve en un potencial parabólico así
+es un \term{oscilador armónico}. La aproximación es válida mientras el estiramiento sea pequeño
+comparado con la distancia en la que la curva real se aparta de la parábola. En el nivel más bajo, la
+distancia entre el punto de retorno clásico y el mínimo es el \val{s153-ex-frac}\,\% de la longitud de
+enlace en el HCl y el \val{s153-hd-frac-h2}\,\% en el $\mathrm{H_2}$; aun así, incluso para el HCl, la
+parábola da la energía del punto cero con una diferencia de menos del \val{s153-ex-anh}\,\%
+(ejemplo~\ref{ex-ch15-osc-hcl}).
+
+\subsection{Dos átomos que se mueven como una sola masa}
+
+En una molécula que vibra se mueven ambos átomos; no es una masa que oscila frente a una pared fija.
+Colocamos dos átomos de masas $m_1$ y $m_2$ sobre el eje del enlace, en las posiciones $x_1$ y $x_2$,
+de modo que el estiramiento del enlace es $x=x_2-x_1-r_\mathrm{e}$. Un enlace estirado atrae los átomos
+entre sí con fuerzas iguales y opuestas, así que la ley de Newton da
+\[
+  m_1\frac{\mathrm{d}^2x_1}{\mathrm{d}t^2}=k_\mathrm{f}x,\qquad
+  m_2\frac{\mathrm{d}^2x_2}{\mathrm{d}t^2}=-k_\mathrm{f}x.
+\]
+Las dos fuerzas se cancelan al sumarlas, así que el centro de masas no se acelera y no participa en
+la vibración. Como $r_\mathrm{e}$ es constante, la aceleración del estiramiento es
+$\mathrm{d}^2x_2/\mathrm{d}t^2-\mathrm{d}^2x_1/\mathrm{d}t^2$. Dividiendo cada ecuación entre su masa
+y restando la primera de la segunda se obtiene
+\[
+  \frac{\mathrm{d}^2x}{\mathrm{d}t^2}
+  =-k_\mathrm{f}\left(\frac{1}{m_1}+\frac{1}{m_2}\right)x.
+\]
+Esta es la ecuación de una sola masa unida a un resorte, con una masa $\mu$ definida por
+$1/\mu=1/m_1+1/m_2$. Con un denominador común, $1/m_1+1/m_2=(m_1+m_2)/(m_1m_2)$, e invirtiendo se
+obtiene
+\begin{equation}
+  \mu=\frac{m_1m_2}{m_1+m_2}.
+  \label{eq-ch15-osc-mu}
+\end{equation}
+Esta combinación es la \term{masa reducida} del par, la magnitud que, en la ecuación~\ref{eq-ch11-cls-vrel}, fijaba la velocidad relativa de
+dos moléculas que chocan. Aquí tiene un segundo significado: es
+la masa efectiva asociada al movimiento relativo de los dos átomos. Con esta masa, una molécula diatómica vibra con la
+frecuencia angular
+\begin{equation}
+  \omega=\left(\frac{k_\mathrm{f}}{\mu}\right)^{1/2}.
+  \label{eq-ch15-osc-omega}
+\end{equation}
+
+Los dos límites que la sección~\ref{sec-ch11-collisions} halló para un par que choca muestran ahora
+cuál de los dos átomos se mueve más. Damos las masas de los átomos en la unidad de masa atómica
+unificada, u, la doceava parte de la masa de un átomo de carbono-12,
+$m_\mathrm{u}=\val{s153-ex-mu-mu}\times10^{-27}\ \mathrm{kg}$. Para dos masas iguales, $\mu=m/2$; en
+el $\mathrm{H_2}$ vale $\val{s153-tab-h2-mu}\ \mathrm{u}$, la mitad de la masa de un átomo de
+hidrógeno. Cuando un átomo ligero está unido a uno pesado, $\mu$ se acerca a la masa menor. En el
+$\mathrm{H^{35}Cl}$, con masas de $\val{s153-rm-mh}\ \mathrm{u}$ y $\val{s153-rm-mcl}\ \mathrm{u}$,
+$\mu=\val{s153-rm-hcl}\ \mathrm{u}$, solo un \val{s153-rm-pct}\,\% por debajo de la masa del átomo de
+hidrógeno.
+
+Como el centro de masas no se mueve, cada átomo se desplaza en proporción inversa a su masa, y el
+átomo de hidrógeno del HCl aporta el \val{s153-rm-hshare}\,\% de cada estiramiento, mientras que el
+átomo de cloro apenas se mueve. Una vibración del HCl es, por tanto, casi el movimiento de un átomo de
+hidrógeno frente a una pared fija. En el monóxido de carbono ninguno de los dos átomos es ligero, se
+mueven ambos y $\mu=\val{s153-rm-co}\ \mathrm{u}$.
+
+\subsection{Una escalera de peldaños iguales}
+
+El oscilador cuántico es una partícula de masa $\mu$ con la energía potencial de la
+ecuación~\ref{eq-ch15-osc-potential}. Su hamiltoniano (sección~\ref{sec-ch14-operators}) es el
+operador de energía cinética más esta energía potencial, así que la ecuación de Schrödinger queda
+\[
+  -\frac{\hbar^2}{2\mu}\frac{\mathrm{d}^2\psi}{\mathrm{d}x^2}+\tfrac{1}{2}k_\mathrm{f}x^2\psi=E\psi.
+\]
+Una función de onda aceptable se mantiene finita cuando $x$ crece en cualquiera de los dos sentidos
+(sección~\ref{sec-ch14-born}), y la ecuación tiene tales soluciones solo para las energías
+\begin{eqchain}
+  E_v&=\left(v+\tfrac{1}{2}\right)\hbar\omega\eqbreak
+  &=\left(v+\tfrac{1}{2}\right)h\nu,
+  \label{eq-ch15-osc-energy}
+\end{eqchain}
+donde $v=0,1,2,\ldots$ es el número cuántico vibracional y $\nu=\omega/(2\pi)$ es la frecuencia
+clásica del mismo resorte. El número cuántico cuenta los escalones completos $h\nu$ por encima del
+nivel más bajo, y cuenta también los nodos de la función de onda. La resolución completa es larga, así
+que damos el resultado; la deducción~\ref{der-ch15-osc-ground} comprueba el nivel más bajo.
+
+Los niveles forman una escalera con peldaños separados por intervalos iguales de $h\nu$. En la caja de
+la sección~\ref{sec-ch15-box}, las paredes no se mueven, los niveles suben como $n^2$ y las
+separaciones entre niveles vecinos se ensanchan como $2n+1$. Las paredes de una parábola se separan a
+medida que la energía sube, lo que da más espacio a los niveles superiores, y la separación no
+cambia. El oscilador absorbe y cede energía solo en escalones completos $h\nu$, los escalones que
+Einstein asignó a los osciladores de un sólido (sección~\ref{sec-ch13-discrete}). El oscilador
+cuántico tiene exactamente estos escalones y añade un rasgo: su nivel más bajo está medio escalón
+por encima del fondo del pozo. Ese desplazamiento sube todos los niveles por igual, así que no cambia
+ningún escalón y, con los escalones, tampoco la explicación de Einstein de cómo absorbe calor un sólido.
+
+El nivel más bajo, $E_0=\frac{1}{2}h\nu$, es la energía del punto cero del
+oscilador\index{energía del punto cero!oscilador armónico}, y, por la razón que la
+sección~\ref{sec-ch15-box} dio para la caja, una partícula confinada por el pozo no puede estar en
+reposo; aquí, la energía mínima que puede conservar es exactamente $\frac{1}{2}h\nu$. Para el
+$\mathrm{H_2}$, un escalón es
+$h\nu=\val{s153-lad-hnu-m}\times10^{\val{s153-lad-hnu-e}}\ \mathrm{J}$, y la energía del punto cero,
+de $\val{s153-lad-e0-m}\times10^{\val{s153-lad-e0-e}}\ \mathrm{J}$ por molécula, equivale a
+$\val{s153-lad-e0m3}\ \mathrm{kJ\,mol^{-1}}$. En esta descripción armónica, un mol de hidrógeno
+conserva esa cantidad de energía vibracional en el cero absoluto.
+
+Como la molécula de nitrógeno en un matraz de la sección~\ref{sec-ch15-box}, un resorte cotidiano
+tiene escalones demasiado pequeños para notarlos. Para un bloque de \SI{\val{s153-lab-g}}{\gram} unido
+a un resorte con $k_\mathrm{f}=\val{s153-lab-k}\ \mathrm{N\,m^{-1}}$, un escalón es
+$h\nu=\val{s153-lab-hnu-m}\times10^{\val{s153-lab-hnu-e}}\ \mathrm{J}$. Solo los átomos ligeros y los
+enlaces rígidos de una molécula hacen que los escalones importen.
+
+\begin{derivation}{Comprobación del estado fundamental}\label{der-ch15-osc-ground}Suponemos el
+potencial parabólico $V=\frac{1}{2}k_\mathrm{f}x^2$ y una partícula de masa $\mu$, y ensayamos la
+función de prueba $\psi=\mathrm{e}^{-ax^2}$, una campana centrada en $x=0$. La constante positiva $a$
+fija su anchura. La función de prueba es finita en todas partes y se extingue a ambos lados; un $a$
+negativo la haría crecer sin límite y queda excluido.
+
+Por la regla de la cadena, con la función interior $-ax^2$ y su derivada $-2ax$,
+\[
+  \frac{\mathrm{d}\psi}{\mathrm{d}x}=-2ax\,\mathrm{e}^{-ax^2}.
+\]
+Derivando de nuevo por la regla del producto, con la derivada $-2a$ del factor $-2ax$ y la derivada
+$-2ax\,\mathrm{e}^{-ax^2}$ de la exponencial,
+\begin{eqchain*}
+  \frac{\mathrm{d}^2\psi}{\mathrm{d}x^2}
+  &=-2a\,\mathrm{e}^{-ax^2}\eqbreak
+  &\quad+(-2ax)(-2ax)\,\mathrm{e}^{-ax^2}\eqbreak
+  &=(4a^2x^2-2a)\,\psi.
+\end{eqchain*}
+Al introducir esto en la ecuación de Schrödinger se obtiene
+\begin{eqchain*}
+  -\frac{\hbar^2}{2\mu}(4a^2x^2-2a)\,\psi
+  &+\tfrac{1}{2}k_\mathrm{f}x^2\psi\eqbreak
+  &=E\psi.
+\end{eqchain*}
+La exponencial nunca es cero, así que podemos dividir entre $\psi$ y agrupar los términos en $x^2$,
+\[
+  \left(\tfrac{1}{2}k_\mathrm{f}-\frac{2\hbar^2a^2}{\mu}\right)x^2+\frac{\hbar^2a}{\mu}=E.
+\]
+El lado derecho es una constante, mientras que el izquierdo cambia con $x$ a menos que el paréntesis
+se anule. Por tanto, la función de prueba resuelve la ecuación solo si
+$2\hbar^2a^2/\mu=\frac{1}{2}k_\mathrm{f}$, es decir, $a^2=\mu k_\mathrm{f}/(4\hbar^2)$. Con
+$k_\mathrm{f}=\mu\omega^2$, de la ecuación~\ref{eq-ch15-osc-omega}, $a^2=\mu^2\omega^2/(4\hbar^2)$, y la
+raíz positiva es
+\[
+  a=\frac{\mu\omega}{2\hbar}.
+\]
+La masa y la rigidez fijan la anchura de la campana. Lo que queda de la ecuación es la energía,
+\[
+  E=\frac{\hbar^2a}{\mu}=\frac{\hbar^2}{\mu}\,\frac{\mu\omega}{2\hbar}=\tfrac{1}{2}\hbar\omega,
+\]
+que es la $E_0$ de la ecuación~\ref{eq-ch15-osc-energy}. Las unidades concuerdan. La constante $a$
+tiene unidades de $\mathrm{kg\,s^{-1}\,J^{-1}\,s^{-1}}$ ${}=\mathrm{kg\,s^{-2}\,J^{-1}}$
+${}=\mathrm{m^{-2}}$, porque $\mathrm{J}=\mathrm{kg\,m^2\,s^{-2}}$, así que $ax^2$ es un número puro,
+como debe serlo un exponente, y $\hbar\omega$ tiene unidades de
+$\mathrm{J\,s}\times\mathrm{s^{-1}}=\mathrm{J}$.
+\end{derivation}
+
+\subsection{Una campana que va más allá de los puntos de retorno}
+
+Las funciones de onda se escriben mejor con el desplazamiento escalado $y=x(\mu\omega/\hbar)^{1/2}$,
+que mide el desplazamiento en unidades del punto de retorno del estado fundamental. Ese punto de
+retorno está donde $\frac{1}{2}k_\mathrm{f}x_\mathrm{r}^2=\frac{1}{2}\hbar\omega$, es decir, en
+$x_\mathrm{r}^2=\hbar\omega/k_\mathrm{f}=\hbar/(\mu\omega)$. Los puntos de retorno del nivel $v$ están
+en $y=\pm(2v+1)^{1/2}$. Con la constante $a$ de la deducción~\ref{der-ch15-osc-ground},
+$ax^2=y^2/2$, y el estado fundamental normalizado es
+\begin{equation}
+  \psi_0=\left(\frac{\mu\omega}{\pi\hbar}\right)^{1/4}\mathrm{e}^{-y^2/2}.
+  \label{eq-ch15-osc-psi0}
+\end{equation}
+
+\begin{mathnote}
+El estado fundamental es una gaussiana, la campana de la sección~\ref{sec-ch12-liquids}, y de hecho es
+la función de onda gaussiana $(2\pi\sigma^2)^{-1/4}\exp(-x^2/(4\sigma^2))$ de la
+ecuación~\ref{eq-ch14-bor-gauss} con $\sigma^2=\hbar/(2\mu\omega)$, porque entonces
+$x^2/(4\sigma^2)=x^2\mu\omega/(2\hbar)$ ${}=y^2/2$ y
+$(2\pi\sigma^2)^{-1/4}=(\mu\omega/(\pi\hbar))^{1/4}$. Por tanto, la sección~\ref{sec-ch14-born} ya la
+normalizó.
+\end{mathnote}
+
+Como $x=(\hbar/(\mu\omega))^{1/2}y$, un incremento $\mathrm{d}x$ es igual a
+$(\hbar/(\mu\omega))^{1/2}\,\mathrm{d}y$, y la densidad de probabilidad del estado fundamental por
+unidad de $y$ es $(\mu\omega/(\pi\hbar))^{1/2}(\hbar/(\mu\omega))^{1/2}\mathrm{e}^{-y^2}$
+${}=\pi^{-1/2}\mathrm{e}^{-y^2}$.
+Las dos funciones de onda siguientes son
+\begin{align*}
+  \psi_1&=\left(\frac{\mu\omega}{\pi\hbar}\right)^{1/4}\times2^{1/2}\,y\,\mathrm{e}^{-y^2/2},\\
+  \psi_2&=\left(\frac{\mu\omega}{\pi\hbar}\right)^{1/4}\\
+  &\quad\times2^{-1/2}\,(2y^2-1)\,\mathrm{e}^{-y^2/2}.
+\end{align*}
+
+Cada función de onda es un polinomio en $y$ de grado $v$ multiplicado por la misma gaussiana. Salvo
+factores constantes, los polinomios son los \term{polinomios de Hermite}, que la resolución de la
+ecuación de Schrödinger produce uno a uno. Cada uno de estos polinomios pasa por cero $v$ veces, así
+que $\psi_v$ tiene $v$ nodos (sección~\ref{sec-ch15-box}). El nodo de $\psi_1$ está en el centro, y
+los de $\psi_2$, en $y=\pm2^{-1/2}$.
+
+El polinomio y la gaussiana se reparten el trabajo de dar forma a cada función de onda. El polinomio
+fija los nodos y las oscilaciones entre los puntos de retorno, mientras que la gaussiana, que
+disminuye más deprisa de lo que crece cualquier polinomio, hace que toda función de onda se extinga
+más allá de ellos. El estado fundamental, sin ningún nodo, es la campana más suave que permite el
+pozo.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch15_03_levels}{\val{s153-fig1-alt}}{\val{s153-fig1-long}}
+  \caption{Los niveles de un oscilador armónico están igualmente espaciados, cada uno añade un nodo, y
+  toda función de onda se extiende más allá de los puntos de retorno clásicos. La parábola discontinua
+  es la energía potencial $V=\frac{1}{2}k_\mathrm{f}x^2$, en unidades de $\hbar\omega$, en función del
+  desplazamiento escalado $y$. Cada nivel de $v=0$ a \val{s153-fig-vmax} es una línea horizontal que
+  termina en los puntos de retorno (marcados con puntos). Cada curva continua es la función de onda
+  $\psi_v$, dibujada sobre su propio nivel como línea de base y con su altura a una escala arbitraria.
+  Las curvas se calcularon para un oscilador armónico.}
+  \label{fig-ch15-osc-levels}
+\end{figure}
+
+\begin{mathnote}
+Una función con $f(-y)=f(y)$ es par, como $y^2$; una función con $f(-y)=-f(y)$ es impar, como $y$. El
+producto de una función par por una impar es impar, mientras que el producto de dos funciones pares o
+de dos impares es par ($y\times y=y^2$). En un intervalo simétrico respecto de cero, la integral de una
+función impar se anula, porque sus dos mitades son iguales en tamaño y de signo opuesto.
+\end{mathnote}
+
+Las funciones de onda de la figura~\ref{fig-ch15-osc-levels} alternan entre pares e impares. La
+gaussiana es par, y los polinomios de Hermite de $v$ par contienen solo potencias pares de $y$,
+mientras que los de $v$ impar contienen solo potencias impares, de modo que $\psi_0$ y $\psi_2$ son
+pares y $\psi_1$ es impar. Esta paridad da dos resultados sobre el oscilador sin ningún cálculo. La
+densidad de probabilidad $|\psi_v|^2$, producto de dos funciones pares o de dos impares, es par en
+todos los niveles, así que $x|\psi_v|^2$ es impar, y el desplazamiento medio
+$\langle x\rangle=\int_{-\infty}^{\infty}x|\psi_v|^2\,\mathrm{d}x$
+(sección~\ref{sec-ch14-operators}) es cero. En un pozo parabólico, la longitud media del enlace es,
+por tanto, la misma en todos los niveles; en un pozo real, que es más suave del lado del
+estiramiento, crece con $v$. El producto $\psi_0\psi_1$ también es impar, así que su integral se anula
+y las dos funciones de onda son ortogonales.
+
+Cada función de onda de la figura~\ref{fig-ch15-osc-levels} continúa más allá de la parábola, donde un
+resorte clásico de la misma energía no puede llegar, y entra en la región clásicamente prohibida de
+la sección~\ref{sec-ch15-tunneling}. La razón es la que se dio allí para una pared. Dentro del pozo,
+la función de onda se curva hacia el eje y oscila, y más allá de un punto de retorno se curva
+alejándose de él, de modo que solo una cola decreciente la mantiene finita. Como $\psi$ y su pendiente
+deben continuar de forma suave a través del punto de retorno, donde $\psi$ no es cero, la función de
+onda se extiende más allá de él y se extingue en la región prohibida en lugar de terminar allí.
+
+En el estado fundamental, la probabilidad de encontrar el oscilador más allá de sus puntos de
+retorno, en $|y|>1$, se obtiene de la densidad $\pi^{-1/2}\mathrm{e}^{-y^2}$ por unidad de $y$ hallada
+más arriba. Las dos colas son iguales, así que la probabilidad es
+\[
+  \frac{2}{\pi^{1/2}}\int_1^\infty\mathrm{e}^{-y^2}\,\mathrm{d}y,
+\]
+una integral que no tiene expresión en funciones elementales. Evaluada numéricamente, vale un
+\val{s153-pb0}\,\%. En el nivel $v=1$, esa parte baja al \val{s153-pb1}\,\%, y para
+$v=\val{s153-vbig}$, a aproximadamente el \val{s153-pb15}\,\%.
+
+Un resorte clásico también tiene una densidad de probabilidad, fijada por el tiempo que permanece en
+cada tramo de su recorrido. Se mueve despacio cerca de los puntos de retorno y deprisa por el centro,
+y su densidad, $1/[\pi(x_\mathrm{r}^2-x^2)^{1/2}]$, crece sin límite hacia los extremos
+(\ref{chl-ch15-osc-classical}). El estado fundamental cuántico hace lo contrario
+(figura~\ref{fig-ch15-osc-classical}a). Su densidad es máxima en el centro, donde es menos probable
+encontrar el resorte clásico: \val{s153-q0} frente a \val{s153-c0} por unidad de $y$. En
+consecuencia, una molécula que vibra en su nivel más bajo no es un pequeño resorte clásico, sino una
+campana de probabilidad centrada en el fondo del pozo.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch15_03_classical}{\val{s153-fig2-alt}}{\val{s153-fig2-long}}
+  \caption{Lo más probable es encontrar el estado fundamental cuántico en el centro, y un resorte
+  clásico cerca de sus puntos de retorno; para $v$ grande, los dos coinciden en promedio. Las curvas son
+  la densidad de probabilidad por unidad del desplazamiento escalado $y$, en función de $y$. El panel
+  (a) muestra el estado fundamental (línea continua) y la densidad clásica de un oscilador con la misma
+  energía (línea discontinua). El panel (b) muestra lo mismo para $v=\val{s153-vbig}$. Las líneas
+  punteadas marcan los puntos de retorno clásicos, y las regiones sombreadas más allá de ellos están
+  clásicamente prohibidas. Las curvas se calcularon para un oscilador armónico.}
+  \label{fig-ch15-osc-classical}
+\end{figure}
+
+En los niveles altos, la densidad cuántica oscila en torno a la clásica, como muestra la
+figura~\ref{fig-ch15-osc-classical}b para $v=\val{s153-vbig}$. Entre los puntos de retorno,
+situados en $y=\pm\val{s153-vbig-tp}$, tiene \val{s153-pb15-peaks} máximos. Los máximos son más bajos en el
+centro y más altos cerca de los puntos de retorno, y la curva clásica pasa por en medio de ellos.
+Promediada sobre unos cuantos máximos, la densidad cuántica sigue a la clásica, como exige para
+números cuánticos grandes el principio de correspondencia de la sección~\ref{sec-ch15-box}.
+
+\subsection{Moléculas que nunca dejan de vibrar}
+
+Las moléculas reales aportan los números a través de las constantes vibracionales medidas en sus
+espectros. Entre estas constantes está el número de onda armónico $\tilde\nu$ de cada molécula
+diatómica, en centímetros recíprocos (sección~\ref{sec-ch13-waves}), el valor que describe la
+parábola del fondo de su pozo. La frecuencia se obtiene como $\nu=c\tilde\nu$, y con la masa reducida
+la ecuación~\ref{eq-ch15-osc-omega} la convierte en una constante de fuerza.
+
+\begin{example}{Rigidez del enlace del HCl y su estiramiento en el cero absoluto}\label{ex-ch15-osc-hcl}El
+número de onda armónico del $\mathrm{H^{35}Cl}$, deducido de su espectro vibracional, es
+$\tilde\nu=\val{s153-wn-hcl}\ \mathrm{cm^{-1}}$, y su longitud de enlace de equilibrio es
+$r_\mathrm{e}=\SI{\val{s153-ex-re}}{\pico\metre}$. Los átomos tienen masas de
+$\val{s153-ex-mh}\ \mathrm{u}$ ($\isotope{1}{H}$) y $\val{s153-ex-mcl}\ \mathrm{u}$
+($\isotope{35}{Cl}$). Calcule la constante de fuerza del enlace, la energía del punto cero por
+molécula y por mol, y el punto de retorno clásico del estado fundamental como fracción de la longitud
+de enlace.
+
+\step{Método} La masa reducida del par se obtiene de la ecuación~\ref{eq-ch15-osc-mu} con las dos
+masas atómicas. La frecuencia es $\nu=c\tilde\nu$, con $c$ en centímetros por segundo porque
+$\tilde\nu$ está en centímetros recíprocos; después, $\omega=2\pi\nu$, y elevando al cuadrado la
+ecuación~\ref{eq-ch15-osc-omega} se obtiene $k_\mathrm{f}=\mu\omega^2$. La energía del punto cero es
+$\frac{1}{2}h\nu$, y el punto de retorno del estado fundamental está donde
+$\frac{1}{2}k_\mathrm{f}x_\mathrm{r}^2=\frac{1}{2}\hbar\omega$, así que $x_\mathrm{r}^2=\hbar/(\mu\omega)$.
+
+\step{Resolución} La masa reducida es
+\begin{eqchain*}
+  \mu&=\frac{\val{s153-ex-mh}\times\val{s153-ex-mcl}}{\val{s153-ex-mu-den}}\ \mathrm{u}\eqbreak
+  &=\val{s153-ex-mu-u}\ \mathrm{u}\eqbreak
+  &=\val{s153-ex-mu-kg-m}\times10^{\val{s153-ex-mu-kg-e}}\ \mathrm{kg}.
+\end{eqchain*}
+La frecuencia y la frecuencia angular son
+\begin{align*}
+  \nu&=(\val{s153-ex-c-m}\times10^{\val{s153-ex-c-e}}\ \mathrm{cm\,s^{-1}})\\
+  &\quad\times(\val{s153-wn-hcl}\ \mathrm{cm^{-1}})\\
+  &=\val{s153-ex-nu-m}\times10^{\val{s153-ex-nu-e}}\ \mathrm{s^{-1}},\\
+  \omega&=2\pi\nu=\val{s153-ex-om-m}\times10^{\val{s153-ex-om-e}}\ \mathrm{s^{-1}}.
+\end{align*}
+Como $\mathrm{kg\,s^{-2}}=\mathrm{N\,m^{-1}}$, la constante de fuerza es
+\begin{eqchain*}
+  k_\mathrm{f}&=(\val{s153-ex-mu-kg-m}\times10^{\val{s153-ex-mu-kg-e}}\ \mathrm{kg})\eqbreak
+  &\quad\times(\val{s153-ex-om2-m}\times10^{\val{s153-ex-om2-e}}\ \mathrm{s^{-2}})\eqbreak
+  &=\val{s153-ex-kf}\ \mathrm{N\,m^{-1}}.
+\end{eqchain*}
+
+Un escalón de la escalera es
+$h\nu=(\val{s153-h-m}\times10^{\val{s153-h-e}}\ \mathrm{J\,s})$
+${}\times(\val{s153-ex-nu-m}\times10^{\val{s153-ex-nu-e}}\ \mathrm{s^{-1}})$
+${}=\val{s153-ex-hnu-m}\times10^{\val{s153-ex-hnu-e}}\ \mathrm{J}$, así que la energía del punto cero
+es $E_0=\val{s153-ex-e0-m}\times10^{\val{s153-ex-e0-e}}\ \mathrm{J}$ por molécula. Multiplicada por
+$N_\mathrm{A}$, es $\val{s153-ex-e0m}\ \mathrm{kJ\,mol^{-1}}$. Con
+$\mu\omega=\val{s153-ex-muom-m}\times10^{\val{s153-ex-muom-e}}\ \mathrm{kg\,s^{-1}}$,
+\begin{eqchain*}
+  x_\mathrm{r}^2&=\frac{\val{s153-hbar-m}\times10^{\val{s153-hbar-e}}\ \mathrm{J\,s}}
+  {\val{s153-ex-muom-m}\times10^{\val{s153-ex-muom-e}}\ \mathrm{kg\,s^{-1}}}\eqbreak
+  &=\val{s153-ex-x2-m}\times10^{\val{s153-ex-x2-e}}\ \mathrm{m^2},
+\end{eqchain*}
+y $x_\mathrm{r}=\SI{\val{s153-ex-xtp}}{\pico\metre}$, que es el \val{s153-ex-frac}\,\% de la longitud
+de enlace. Incluso en el cero absoluto, la longitud de enlace del HCl no es nítida, sino que se reparte
+en torno a $r_\mathrm{e}$ en un intervalo de este tamaño, y una medición encuentra el enlace más allá
+de los puntos de retorno con una probabilidad del \val{s153-pb0}\,\%. Un período, $1/\nu$, dura unos
+\SI{\val{s153-ex-period}}{\femto\second}, dentro del intervalo de
+\val{s153-vib-lo}--\SI{\val{s153-vib-hi}}{\femto\second} que la sección~\ref{sec-ch00-units} da para
+una vibración molecular.
+
+Usamos el número de onda armónico y no la posición de la línea medida, porque nuestro modelo describe
+la parábola. El pozo real es ligeramente asimétrico, y su energía del punto cero es un
+\val{s153-ex-anh}\,\% menor que el valor armónico.
+
+\vspace{4pt}
+\step{Ahora usted} El monóxido de carbono, $\isotope{12}{C}\isotope{16}{O}$, tiene el número de onda
+armónico $\val{s153-wn-co}\ \mathrm{cm^{-1}}$, con masas atómicas de $\val{s153-rm-mc}\ \mathrm{u}$ y
+$\val{s153-yt-mo}\ \mathrm{u}$. Calcule la constante de fuerza de su enlace. [Resultado:
+$k_\mathrm{f}=\val{s153-yt-kf}\ \mathrm{N\,m^{-1}}$]
+\end{example}
+
+Los mismos pasos para ocho moléculas diatómicas dan la tabla~\ref{tab-ch15-osc-molecules}. Los enlaces
+rígidos y los átomos ligeros dan frecuencias altas y energías del punto cero grandes. El hidrógeno
+tiene la mayor energía del punto cero armónica de todas, $\val{s153-lad-e0m3}\ \mathrm{kJ\,mol^{-1}}$,
+porque su masa reducida es la menor. El yodo tiene la menor,
+$\val{s153-i2-e0p}\ \mathrm{kJ\,mol^{-1}}$, porque sus átomos son pesados y su enlace es blando. El
+monóxido de carbono muestra que los dos efectos compiten. Su constante de fuerza es
+\val{s153-yt-ratio} veces la del HCl, y aun así su frecuencia es menor, porque su masa reducida es
+\val{s153-co-muratio} veces la del HCl.
+
+\begin{table*}[!t]
+  \centering
+  \caption{Los átomos ligeros y los enlaces rígidos dan las frecuencias vibracionales más altas y las
+  mayores energías del punto cero, y en todas las moléculas salvo el yodo un escalón vibracional es
+  muchas veces $k_\mathrm{B}T$ a temperatura ambiente. La tabla da la masa reducida, la frecuencia, la constante de fuerza y la energía del punto cero por mol. También da el cociente entre el escalón $h\nu$ y
+  $k_\mathrm{B}T$ a \SI{\val{s153-T}}{\kelvin}. Los valores corresponden a la forma isotópica más
+  abundante de cada molécula y al $\mathrm{D_2}$.}
+  \label{tab-ch15-osc-molecules}
+  \tablefont
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    Molécula & $\mu$/u & $\nu$/($10^{\val{s153-tab-pow}}$ Hz) & $k_\mathrm{f}$/($\mathrm{N\,m^{-1}}$)
+      & $N_\mathrm{A}E_0$/($\mathrm{kJ\,mol^{-1}}$) & Cociente $h\nu/(k_\mathrm{B}T)$\\
+    \midrule
+    H$_2$ & \val{s153-tab-h2-mu} & \val{s153-tab-h2-nu} & \val{s153-tab-h2-kf} & \val{s153-tab-h2-e0} & \val{s153-tab-h2-r}\\
+    D$_2$ & \val{s153-tab-d2-mu} & \val{s153-tab-d2-nu} & \val{s153-tab-d2-kf} & \val{s153-tab-d2-e0} & \val{s153-tab-d2-r}\\
+    HF & \val{s153-tab-hf-mu} & \val{s153-tab-hf-nu} & \val{s153-tab-hf-kf} & \val{s153-tab-hf-e0} & \val{s153-tab-hf-r}\\
+    HCl & \val{s153-tab-hcl-mu} & \val{s153-tab-hcl-nu} & \val{s153-tab-hcl-kf} & \val{s153-tab-hcl-e0} & \val{s153-tab-hcl-r}\\
+    CO & \val{s153-tab-co-mu} & \val{s153-tab-co-nu} & \val{s153-tab-co-kf} & \val{s153-tab-co-e0} & \val{s153-tab-co-r}\\
+    N$_2$ & \val{s153-tab-n2-mu} & \val{s153-tab-n2-nu} & \val{s153-tab-n2-kf} & \val{s153-tab-n2-e0} & \val{s153-tab-n2-r}\\
+    O$_2$ & \val{s153-tab-o2-mu} & \val{s153-tab-o2-nu} & \val{s153-tab-o2-kf} & \val{s153-tab-o2-e0} & \val{s153-tab-o2-r}\\
+    I$_2$ & \val{s153-tab-i2-mu} & \val{s153-tab-i2-nu} & \val{s153-tab-i2-kf} & \val{s153-tab-i2-e0} & \val{s153-tab-i2-r}\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{Calculado para osciladores armónicos a partir de las masas de los nucleidos y de los
+  números de onda armónicos medidos $\tilde\nu$, con $\nu=c\tilde\nu$, $k_\mathrm{f}=\mu(2\pi\nu)^2$ y
+  $E_0=\frac{1}{2}h\nu$.}
+\end{table*}
+
+La última columna compara un escalón vibracional con la energía térmica $k_\mathrm{B}T$, que a
+\SI{\val{s153-T}}{\kelvin} (\SI{\val{s153-theta}}{\degreeCelsius}) vale
+$\val{s153-kT-m}\times10^{\val{s153-kT-e}}\ \mathrm{J}$. Para todas las moléculas salvo el yodo, el
+escalón es entre \val{s153-tab-rmin} y \val{s153-tab-rmax} veces $k_\mathrm{B}T$. Así, las
+colisiones a temperatura ambiente rara vez aportan un escalón de ese tamaño, porque la fracción de moléculas que
+tienen esa energía de sobra disminuye exponencialmente en cuanto $h\nu\gg k_\mathrm{B}T$
+(sección~\ref{sec-ch13-discrete}). En consecuencia, casi todas estas moléculas están en $v=0$ y
+conservan su energía del punto cero, la misma a temperatura ambiente que en el cero absoluto.
+
+El nitrógeno, con un cociente de \val{s153-tab-n2-r}, explica lo que halló la
+sección~\ref{sec-ch02-heatcap}: su enlace rígido apenas absorbe energía cerca de la temperatura
+ambiente. El yodo, con un cociente cercano a 1, es la excepción; su enlace blando y sus átomos pesados
+permiten que las colisiones exciten su vibración a temperatura ambiente (\ref{prc-ch15-osc-iodine}).
+Los átomos de un cristal siguen vibrando en torno a sus posiciones en el cero absoluto, como señaló la
+sección~\ref{sec-ch04-thirdlaw}, por la misma razón que estos enlaces.
+
+\subsection{El mismo resorte, masas distintas}
+
+Una vez establecidas la masa reducida y la escalera de niveles, podemos resolver el enigma de las dos moléculas
+de hidrógeno. La energía potencial de una molécula la fijan sus electrones y las cargas de sus
+núcleos. En la aproximación habitual, en la que los electrones se ajustan al instante a cada posición
+de los núcleos, mucho más pesados, las masas de los núcleos no intervienen en la energía potencial. Por tanto, el
+$\mathrm{H_2}$ y el $\mathrm{D_2}$, con las mismas cargas y los mismos dos electrones, comparten una
+misma curva de energía potencial y una misma constante de fuerza. Las constantes de fuerza de la
+tabla~\ref{tab-ch15-osc-molecules} lo confirman. Valen $\val{s153-tab-h2-kf}$ y
+$\val{s153-tab-d2-kf}\ \mathrm{N\,m^{-1}}$, una diferencia del \val{s153-hd-kfpct}\,\%, y las dos
+longitudes de enlace de equilibrio medidas, \val{s153-hd-re-h2} y \SI{\val{s153-hd-re-d2}}{\pico\metre},
+coinciden con la misma precisión.
+
+Las masas reducidas, en cambio, difieren en un factor de \val{s153-hd-muratio}. Con la misma
+$k_\mathrm{f}$, la ecuación~\ref{eq-ch15-osc-omega} da un cociente de frecuencias de
+$(\mu_{\mathrm{D_2}}/\mu_{\mathrm{H_2}})^{1/2}=\val{s153-hd-muratio}^{1/2}=\val{s153-hd-sqrtmu}$, en
+buena concordancia con el cociente entre los números de onda armónicos medidos, \val{s153-hd-wnratio}.
+La molécula más pesada se sitúa más abajo en el mismo pozo, y su energía del punto cero,
+$\val{s153-tab-d2-e0}\ \mathrm{kJ\,mol^{-1}}$, queda $\val{s153-hd-dzpe}\ \mathrm{kJ\,mol^{-1}}$ por
+debajo de la del $\mathrm{H_2}$. Sus puntos de retorno están además más próximos entre sí, porque la
+campana de la ecuación~\ref{eq-ch15-osc-psi0} se estrecha a medida que $\mu\omega$ crece. En el estado
+fundamental, el punto de retorno clásico del $\mathrm{H_2}$ está a
+\SI{\val{s153-hd-xtp-h2}}{\pico\metre} del mínimo, el \val{s153-hd-frac-h2}\,\% de su longitud de
+enlace de equilibrio, y el del $\mathrm{D_2}$, a \SI{\val{s153-hd-xtp-d2}}{\pico\metre}, es decir, el
+\val{s153-hd-frac-d2}\,\%. Así, el deuterio vibra más despacio, con una dispersión más estrecha de
+longitudes de enlace, en un enlace que es igual de rígido.
+
+\begin{misconception}
+\textit{Una interpretación frecuente de la menor frecuencia vibracional del $\mathrm{D_2}$ es que su
+enlace es menos rígido que el del $\mathrm{H_2}$.}
+Las constantes de fuerza son iguales, y la frecuencia es menor solo porque la masa que vibra es
+mayor. Una frecuencia por sí sola no dice nada de la rigidez de un enlace hasta que se combina con la
+masa reducida, como en el ejemplo~\ref{ex-ch15-osc-hcl}, porque la frecuencia es inversamente
+proporcional a la raíz cuadrada de esa masa. Sustituir el hidrógeno por deuterio cambia cómo se mueve
+la molécula en su pozo, no el pozo en sí.
+\end{misconception}

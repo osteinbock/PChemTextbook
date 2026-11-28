@@ -1,0 +1,100 @@
+{
+  "checker": "numbers",
+  "section": "8.4",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "d2174e417d4fda4ae27a0181d2e28e58897ea70e9a827413be073af691437cef",
+    "spec/style_guide.md": "5de0824fb225ab24c7a430177c46df3275fe62be668f564905353d7d51457f61",
+    "spec/formatting.md": "e1e9905d9a69cc37661e5561c6bf25ce3bdb004b621992a6f6440ad0926a08e0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch08/08-04/packet.md": "7e048d2fc936de063fc1186c9062035cdf1c0e3a0c1d3b9be8fb54b447072a41",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_numbers.md": "8c4424b43e9d5a13994bd40177ac9f124cceb39339e5df25a81149754eefcc6d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v3.md": "1034fe954e71b8889de0aaa4bbbf73929d6bad05ac2751522826b94e85ecf7a3"
+  },
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s84/compute/ch08/ch08_04.py",
+      "line": 417,
+      "quote": "r1s, r2s = sig(r1, 3), sig(r2, 2)",
+      "problem": "The shift extent is rounded to two figures (0.40; the root is 0.3972), and the reformer amounts are then printed to three figures from it. So the text says 3.36 mol of hydrogen per mole of methane (lines 320 and 328), and the shift problem (exr-ch08-cmp-shift) gives 0.585 mol CO, 3.36 mol H2 and 0.400 mol CO2. The equilibrium values to three figures are 3.35, 0.588 and 0.397. The trailing zero in 0.400 claims a precision that x2 = 0.40 does not have.",
+      "rule": "style_guide.md §4 (computed results rounded to the figures the inputs justify); packet §5 (mole fractions two or three figures)",
+      "suggested_fix": "Print x2 with sig(r2, 3) (0.397) and compute nr from it. The amounts become CO 0.588, H2O 1.62, H2 3.35, CO2 0.397 and H2 per CH4 3.35; the mole fractions stay 0.0025, 0.27, 0.098, 0.56, 0.067; P1 then gives z = 0.482, CO left 0.106, 82%, H2 3.83. Recheck s84-p1-* after the change.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s84/compute/ch08/ch08_04.py",
+      "line": 509,
+      "quote": "g_e2 = f\"{-2 * dgf_h2o(T_E2):.2f}\"",
+      "problem": "In the water exercise (exr-ch08-cmp-water) the exercise prints the formation Gibbs energy as -164.38 kJ/mol, but the solution computes the reaction Gibbs energy from the unrounded JANAF -164.376 and prints 328.75. A student who doubles the printed value gets 328.76, so the printed result does not follow from the printed input. K is 3.6e-12 either way.",
+      "rule": "checker_common_v3.md numbers role (printed results follow from printed inputs); packet §5",
+      "suggested_fix": "Compute g_e2 from the printed value: g_e2 = f\"{2 * float(val_e2_dfG):.2f}\" with val_e2_dfG = f\"{-dgf_h2o(T_E2):.2f}\" (gives 328.76), or print the formation value to three decimals (164.376).",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s84/src/ch08_04.tex",
+      "line": 189,
+      "quote": "${}=\\val{s84-pfac-mant}\\times10^{\\val{s84-pfac-exp}}$",
+      "problem": "The sentence repeats Section 8.2's result (\"Section~\\ref{sec-ch08-shifting} showed that ... multiplies the mole-fraction quotient ... by (p/p°)^2\"), but it prints 4.0 × 10^4. Section 8.2 (work/ch08/08-02/final, s82-q-fac) prints 4.00 × 10^4 for the same quantity at the same pressure.",
+      "rule": "checker_common_v3.md numbers role (shared values print as the other section prints them)",
+      "suggested_fix": "Print the mantissa with sig(P_C**2 / 1e4, 3), giving 4.00, to match Section 8.2.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s84/compute/ch08/ch08_04.py",
+      "line": 369,
+      "quote": "val.add(f\"s84-r-K2-{Tt:.0f}\", sig(K_from_dG(gb, Tt), 2))",
+      "problem": "Section 8.2's exercise exr-ch08-shf-shift prints K of the water-gas shift as 28.4 at 600 K and 4.23 at 800 K. This section prints the same constants as 28 (P1, s84-p1-K) and 4.2 (s84-r-K2-800). The two are consistent in rounding, and 8.4 follows the chapter's two-figure rule, but the same chapter shows the same K at two precisions. For the chapter reader.",
+      "suggested_fix": "No change in 8.4 unless the chapter reader harmonizes the two sections.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s84/compute/ch08/ch08_04.py",
+      "line": 247,
+      "quote": "val.add(f\"s84-q-m{i}\", sig(mid, 3) if i > 1 else \"0.333\")",
+      "problem": "Several printed values are typed in the script as strings, separate from the constants the computation uses, so they can drift apart if a constant changes. Examples: \"0.333\" (first midpoint), \"$10^{-9}$\" (bisection tolerance, the default tol of nh3_x_bisect), \"600\"/\"800\" (s84-fT1/fT3, while the loop uses 600.0 and 800.0), \"800\"/\"1200\" (s84-r-Tlo/Thi), \"1\" (s84-plow, while x1 uses 1.0), \"1.0\"/\"-6\" (s84-p3-c, while cA = 1.0e-6), and PROD_YEAR = 2018. In the reformer table the n_B(0) column uses \\val{s84-r-steam}, but the expressions 3-x_1-x_2 and the Total 4 hard-code the same 3. All values agree today.",
+      "rule": "CLAUDE.md hard rule 1",
+      "suggested_fix": "Derive each string from the constant it describes (for example sig(trq[0][0], 3), f\"{T:.0f}\" inside the loop, sci(cA)), or assert the equality.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s84/compute/ch08/ch08_04.py",
+      "line": 490,
+      "quote": "PROD_YEAR = 2018           # flags_registry N1: the 176 Mt figure is for 2018 (source p. 6)",
+      "problem": "The registry check's N1 is handled correctly in the book: the 176 Mt figure is printed with 2018, which I confirmed in the source (Figure 2 note, p. 6). But the year is typed in the script, and the registry's conditions field still reads \"current global production as stated in 2020\". Until the merge corrects the registry, the registry and the book disagree.",
+      "suggested_fix": "At the merge, apply N1's fix to materials.haber_bosch.world_ammonia_production (ideally adding the year as a field), then read the year from the registry.",
+      "confidence": "high"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s84/src/ch08_04.tex",
+      "line": 166,
+      "quote": "the same calculation gives $x=\\val{s84-x1}$ and",
+      "problem": "The exact extent at 1 bar is printed as 0.0060 on line 166 and as 0.00604 six lines later (line 172, s84-sm-x1-exact). The two keys hold the same quantity at two precisions.",
+      "suggested_fix": "Print one precision in both places, or point out that the second is given to three figures for the comparison.",
+      "confidence": "medium"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "checker": "build",
+  "section": "14.4",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch14/14-04/packet.md": "74601146f77e7383384b2b5c419d8e452142028a16541ae981bdab74231fd627",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "notation",
+      "severity": "error",
+      "file": "sandboxes/s144/src/ch14_04.tex",
+      "line": 311,
+      "quote": "A vector $𝒂$ is a list of components $a_1$, $a_2$, and $a_3$ along perpendicular axes, and the dot product $𝒂\\cdot𝒃=a_1b_1+a_2b_2+a_3b_3$",
+      "problem": "The Unicode bold italic letters typed in math mode print bold UPRIGHT in the PDF: unicode-math remaps U+1D482 𝒂, U+1D483 𝒃 and U+1D494 𝒔 to U+1D41A 𝐚, U+1D41B 𝐛, U+1D42C 𝐬 (PyMuPDF character dump of book_print.pdf: 'U+1D41A 𝐚 MATHEMATICAL BOLD SMALL A | TeXGyreTermesMath-Regular | pages 12, 14, 21'; no U+1D482 anywhere; a 300 dpi crop of PDF page 12 shows upright bold a and b beside italic a₁). The print MathML (book_print-luamml-mathml.html, \\mml 153) also carries <mi>𝐚</mi>, so a screen reader hears 'bold a', not 'bold italic a'. The HTML keeps U+1D482 (<mi mathvariant=\"normal\">𝒂</mi>, rendered bold italic, since the bundled texgyretermes-math.otf has the glyph), so the two editions disagree and print breaks the bold-italic vector rule. Same in the practice file (C14.2, lines 43-44) and the solutions (C14.2, lines 95-101).",
+      "rule": "spec/notation.md §1 (vectors bold italic)",
+      "suggested_fix": "Write the vectors with the \\vect macro now in both style files: $\\vect{a}$, $\\vect{a}\\cdot\\vect{b}$, $\\vect{s}$ (print: \\symbfit, which keeps U+1D482; HTML: \\boldsymbol). Affects ch14_04.tex lines 311-313, ch14_04_practice.tex lines 43-44, ch14_04_solutions.tex lines 95-101. Rebuild both editions and confirm U+1D482 in the PDF text and in the luamml MathML.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "style",
+      "severity": "should-fix",
+      "file": "sandboxes/s144/src/ch14_04.tex",
+      "line": 107,
+      "quote": "\\Delta A\\,\\Delta B\\ge\\tfrac{1}{2}\\left\\lvert\\langle[\\hat{A},\\hat{B}]\\rangle\\right\\rvert,\n  \\label{eq-ch14-unc-general}\n\\end{equation}\nHere $\\langle[\\hat{A},\\hat{B}]\\rangle$ is",
+      "problem": "Outside my categories: Eq. 14.5 ends with a comma, but the next sentence starts with a capital \"Here\" (printed this way on PDF page 11 and in the HTML), so the display ends a sentence with a comma.",
+      "rule": "spec/formatting.md §6 (a display equation is part of the sentence: punctuate it)",
+      "suggested_fix": "End Eq. 14.5 with a period, or keep the comma and continue with lowercase \"where\".",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s144/src/ch14_04_practice.tex",
+      "line": 40,
+      "quote": "using the integrals $\\int_{-\\infty}^{\\infty}\\mathrm{e}^{-u^2}\\,\\mathrm{d}u=\\pi^{1/2}$ and\n$\\int_{-\\infty}^{\\infty}u^2\\mathrm{e}^{-u^2}\\,\\mathrm{d}u=\\pi^{1/2}/2$",
+      "problem": "In print, C14.1 has a badly stretched line (book_print.log: 'Underfull \\hbox (badness 10000) in paragraph at lines 42--42 ... us-ing the in-te-grals ... = 𝜋[]$ and'); on PDF page 14 the words of that line and the next sit far apart around the two unbreakable integrals.",
+      "rule": "spec/formatting.md §11 (page design); minor typesetting",
+      "suggested_fix": "Split each integral at its relation sign ($\\int\\dots\\mathrm{d}u$ ${}=\\pi^{1/2}$), as done elsewhere in the section, or set the two integrals as a small display.",
+      "confidence": "high"
+    },
+    {
+      "id": "B4",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s144/src/ch14_04.tex",
+      "line": 346,
+      "quote": "\\langle\\psi\\vert\\hat{A}\\vert\\psi\\rangle",
+      "problem": "In the HTML, the bars of a bracket with an operator get the browser's default operator spacing, while the bars of a two-part bracket get none: ⟨ψ|Â|ψ⟩ renders as \"⟨ψ | Â | ψ⟩\" (MathML <mo stretchy=\"false\">|</mo> without lspace/rspace) but ⟨ψ|ψ⟩ renders tight (<mo lspace=\"0em\" rspace=\"0em\">|</mo>). Seen in Ch14.S4.html (the align* after 'becomes' and the last paragraph) and in the solution to P14.5 (⟨ψ | Ĥ | ψ⟩). Print and the print MathML are consistent (lspace=0 on every bar). Screen readers get a flat row of ⟨, ψ, |, Â, |, ψ, ⟩ in both editions (no absolute-value grouping), which is fine.",
+      "rule": "visual consistency of notation across editions; packet §9 (check MathML of the brackets)",
+      "suggested_fix": "Low priority, not the writer's to fix: if Dirac notation spreads, a \\braket-style macro in opchemhtml.sty.ltxml that emits zero-spaced bars would make both bracket forms render alike.",
+      "confidence": "high"
+    },
+    {
+      "id": "B5",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s144/src/ch14_04.tex",
+      "line": 259,
+      "quote": "\\begin{tabular}{@{}lp{0.37\\textwidth}p{0.3\\textwidth}l@{}}",
+      "problem": "Table 14.1 in HTML: at 320 px the table scrolls inside its focusable container and the page body does not widen (axe reflow check), as the packet allows; but the 'In words' column then holds one or two words per line (for example 'The state of the / system is / described / completely by / a'), and the 'In symbols' and 'Section' columns are off screen until the reader scrolls. At desktop width the 'Section' cells are right-aligned under a centered header because postprocess_html.py marks '14.1, 14.2' as numeric (class=\"num\"), and '14.1, 14.2' wraps onto two lines.",
+      "rule": "spec/formatting.md 'Equations must reflow at 320 px'; packet §9 (table reflow acceptable if the body does not scroll)",
+      "suggested_fix": "None required for this section. If the editor wants better phone reading, the orchestrator could exempt section-reference cells from the numeric marking in postprocess_html.py; the column widths are a style-file matter.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B6",
+      "category": "notation",
+      "severity": "suggestion",
+      "file": "sandboxes/s144/compute/ch14/ch14_04.py",
+      "quote": "σ = 0.1 nm / σ = 0.2 nm (direct labels in both panels of Figure 14.1)",
+      "problem": "In Figure 14.1 (PDF and SVG) the direct labels write σ upright (plain Arial), while the axis labels write the quantity symbols ψ, x and p italic, and the caption writes σ italic. A quantity symbol should be italic.",
+      "rule": "spec/notation.md §1 (quantity symbols italic); spec/figures_and_accessibility.md §3 (math in the same font)",
+      "suggested_fix": "Write the labels as r\"$\\sigma$ = 0.1 nm\" with the custom Arial mathtext fontset, as the axis labels already do for ψ.",
+      "confidence": "medium"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "checker": "science",
+  "section": "5.3",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "c242c0a5c0e9f09982d0f3472698ebb381ab8918e61cfdbc6fc9609693a0289e",
+    "spec/style_guide.md": "f509b7da681d6e27c1fabf72bbe6b6095e60e4c6435c8eeda2dd7735cb86a0ea",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb"
+  },
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "error",
+      "file": "sandboxes/s53/src/ch05_03.tex",
+      "line": 55,
+      "quote": "one more bar raises $G_\\mathrm{m}$ of nitrogen, treated as an ideal gas with\n$\\Vm=\\SI{\\val{s53-Vm-id-L}}{\\litre\\per\\mole}$, by \\SI{\\val{s53-dGbar-id}}{\\kilo\\joule\\per\\mole}.",
+      "problem": "For a gas at 1 bar, one more bar doubles the pressure, so the rise is RT ln 2 = 1.72 kJ/mol, not V_m x 1 bar = 2.48 kJ/mol; the section itself says three paragraphs later that going from 1 to 2 bar raises G_m by 1.72 kJ/mol. The value 2.48 kJ/mol per bar is the slope at 1 bar, valid only for a small rise, which is exactly what a student must not confuse for a gas (the text then says the gas slope is a strong function of pressure).",
+      "rule": "checker_science.md: an approximation must state its condition",
+      "suggested_fix": "State it as a slope: \"At 1 bar, G_m of nitrogen, treated as an ideal gas with V_m = 24.79 L/mol, rises at 2.48 kJ/mol per bar of added pressure, for a rise small compared with 1 bar.\" (water and copper are fine as written, since their volumes stay constant over a bar).",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "error",
+      "file": "sandboxes/s53/src/ch05_03_solutions.tex",
+      "line": 84,
+      "quote": "The\nsecond digit of \\SI{\\val{s53-di-p-GPa}}{\\giga\\pascal} is therefore uncertain by a few units, and\ntwo significant figures are all the data support.",
+      "problem": "The combined uncertainty, 420 bar = 0.042 GPa, is less than half a unit in the second digit of 1.5 GPa and a few units in the third (1.54 +/- 0.04 GPa). As written, a second digit uncertain by a few units would justify only one significant figure, so the sentence teaches the wrong significant-figure reasoning and contradicts its own conclusion.",
+      "suggested_fix": "\"The third digit of the pressure (1.54 GPa before rounding) is therefore uncertain by a few units, and two significant figures are all the data support.\" (the unrounded value needs a \\val key).",
+      "confidence": "high"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s53/src/ch05_03_solutions.tex",
+      "line": 70,
+      "quote": "At this pressure its compressibility lowers the\nresult by about \\val{s53-e6-pct}\\%, which does not change the conclusion.",
+      "problem": "The result of this exercise is the pressure (952 bar). Compressibility lowers the Gibbs energy gained at a given pressure, so the pressure needed for the same rise goes up by about 2 percent, not down. Read naturally, the sentence gives the correction the wrong sign.",
+      "suggested_fix": "\"At this pressure its compressibility lowers the Gibbs energy gained by about 2%, so the water must be compressed about 2% further, which does not change the conclusion.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s53/src/ch05_03.tex",
+      "line": 224,
+      "quote": "The result deserves only two significant figures, because the formation enthalpy of\ndiamond is known to only two.",
+      "problem": "The formation enthalpy of diamond is known better than that (1.895 kJ/mol in the NBS tables; the registry note says the bulletin's source has more digits); it is only printed to two figures in the USGS table this section uses. The statement about what is known is false, and the entropies (diamond +/- 0.20, graphite +/- 0.10 J/(K mol) in the registry) contribute an uncertainty of the same size.",
+      "suggested_fix": "\"The result deserves only two significant figures, because our table gives the formation enthalpy of diamond to only two.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S5",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s53/src/ch05_03.tex",
+      "line": 234,
+      "quote": "This exact result is less useful than it looks, because the entropy of reaction changes with\ntemperature and is rarely measured directly.",
+      "problem": "The reason is misleading. The reaction enthalpy changes with temperature through the same reaction heat capacity as the reaction entropy (the section itself says so at line 293), so the temperature dependence is no argument for H over S; and reaction entropies are routinely obtained from calorimetric third-law entropies (Section 4.4, Delta_r S = sum nu S_m), which this section uses for diamond. The real advantage of Gibbs-Helmholtz is that it needs only Delta_r H, for example when Delta_r G and Delta_r H are known but Delta_r S is not.",
+      "suggested_fix": "\"This exact result needs the reaction entropy at every temperature. The reaction enthalpy is often the more convenient handle, since calorimetry measures it directly and Kirchhoff's law carries it to other temperatures.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s53/src/ch05_03.tex",
+      "line": 195,
+      "quote": "For this reason the standard Gibbs energies of liquids and solids serve at the pressures of an\nordinary laboratory without correction, while those of gases never do.",
+      "problem": "\"Never\" is false: a gas at about 1 bar (or 1 atm, RT ln 1.013 = 0.03 kJ/mol) needs no correction either. What distinguishes gases is that any pressure or partial pressure that differs appreciably from p deg (for example oxygen in air at 0.21 bar, -3.9 kJ/mol) needs the RT ln(p/p deg) term.",
+      "suggested_fix": "\"... without correction, while those of gases need the term RT ln(p/p deg) whenever the pressure differs appreciably from p deg.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S7",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s53/src/ch05_03.tex",
+      "line": 69,
+      "quote": "Water vapor at \\SI{\\val{s53-T0}}{\\kelvin} and \\SI{\\val{s53-p0}}{\\bar}\nshows why it does not.",
+      "problem": "Water vapor cannot exist at 298.15 K and 1 bar (its vapor pressure there is about 0.03 bar); the values used are those of the hypothetical standard state. A student may take this as a real state of water vapor.",
+      "suggested_fix": "\"Water vapor in its standard state at 298.15 K\" (the hypothetical ideal gas at 1 bar, Section 3.1), or use nitrogen, whose S and C_p at 298.15 K are real-state values.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S8",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s53/src/ch05_03_solutions.tex",
+      "line": 27,
+      "quote": "Although the\nwater is \\val{s53-e2-shrink}\\% denser at the end,",
+      "problem": "In the model of the exercise, V_m(p) = V_m(p deg)[1 - kappa_T(p - p deg)], the volume is 4.5% smaller at the end; the density is then about 4.7% higher, not 4.5%.",
+      "suggested_fix": "\"Although the water occupies 4.5% less volume at the end, ...\"",
+      "confidence": "high"
+    }
+  ]
+}

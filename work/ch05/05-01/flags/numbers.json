@@ -1,0 +1,150 @@
+{
+  "checker": "numbers",
+  "section": "5.1",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "c242c0a5c0e9f09982d0f3472698ebb381ab8918e61cfdbc6fc9609693a0289e",
+    "spec/style_guide.md": "f509b7da681d6e27c1fabf72bbe6b6095e60e4c6435c8eeda2dd7735cb86a0ea",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch05/05-01/packet.md": "03737820f2f0754259d55d50488c8781ff4bb1a337eb7e6eccc388e46e61ae43",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_numbers.md": "8c4424b43e9d5a13994bd40177ac9f124cceb39339e5df25a81149754eefcc6d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb"
+  },
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s51/src/ch05_01.tex",
+      "line": 462,
+      "quote": "T=\\frac{\\SI{\\val{s51-ex-Hk}}{\\joule\\per\\mole}}{\\SI{\\val{s51-lm-S}}{\\joule\\per\\kelvin\\per\\mole}}",
+      "problem": "s51-ex-Hk prints as 179,000 J/mol, which by formatting.md §7 (trailing zeros count) reads as six significant figures; the input is 179.0 kJ/mol (four). The same applies to s51-e3-Hk, printed 44,000 J/mol for 44.0 kJ/mol (three figures), in the E3 solution (ch05_01_solutions.tex line 44).",
+      "rule": "spec/formatting.md §7 (significant figures follow from the inputs; trailing zeros count)",
+      "suggested_fix": "Write the values as 1.790e5 and 4.40e4 in the script (siunitx prints 1.790 × 10^5 J/mol), or keep kJ/mol in the numerator and say that 1 kJ = 1000 J.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s51/src/ch05_01.tex",
+      "line": 270,
+      "quote": "ran between \\SI{\\val{s51-carnot-hot}}{\\kelvin} and \\SI{\\val{s51-carnot-cold}}{\\kelvin} could convert at most \\val{s51-carnot}\\% of the heat into work (Section~\\ref{sec-ch04-carnot})",
+      "problem": "The Carnot limit set against the fuel cell (62.5% for 800 K and 300 K, temperatures chosen in the script) is not one that Section 4.3 prints. Section 4.3's realistic case is the coal plant, 866 K and 311.5 K, Carnot limit 64.0% (s43-pl-etaC-pct), actual 40.2%; its other limits are 50% (600/300 K) and 66.6%. Citing 4.3 next to a third, new number invites the reader to look for 62.5% there and not find it.",
+      "rule": "packet §10 (compare with the Carnot limit of Section 4.3); consistency of shared values across chapters",
+      "suggested_fix": "Compute the limit in ch05_01.py from the same inputs Section 4.3 uses for its coal plant (866 K and 311.5 K, giving 64.0%), and name it as that plant's limit; or drop the Section 4.3 reference if the 800/300 K engine stays.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s51/compute/ch05/ch05_01.py",
+      "line": 320,
+      "quote": "and reaches {fG[-1]:.1f} kJ per mole at {TMAX} K",
+      "problem": "The long description prints the final Gibbs energy as \"-61.3 kJ per mole\" with an ASCII hyphen-minus. Long descriptions are literal text and must use the Unicode minus (or the word, as the same description does for \"minus 80\").",
+      "rule": "spec/figures_and_accessibility.md §5 (alt text and long descriptions are literal text; write minus −); spec/formatting.md §7 (true minus sign)",
+      "suggested_fix": "Format negative values in s51-fig-long with \"\\u2212\" (or write \"minus 61.3\"), as the axis range already does.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s51/src/ch05_01_solutions.tex",
+      "line": 43,
+      "quote": "$\\Delta_\\mathrm{vap}S^\\circ=\\num{\\val{s51-S-h2og}}$ ${}-\\num{\\val{s51-S-h2ol}}$ ${}=+\\num{\\val{s51-e3-S}}$",
+      "problem": "The entropy of vaporization of water at 298.15 K prints here as 118.9 J/K/mol (188.835 − 69.95 = 118.885, correct), but Section 4.4 prints the same difference as 118.8 (s44-water-vap-diff, ch04_04.tex line 298), because 4.4 subtracts its rounded table entries 188.8 and 70.0. Same quantity, same decimal place, two values in consecutive chapters. The error is 4.4's double rounding, not 5.1's.",
+      "rule": "CLAUDE.md hard rule 1 (one source of numbers); consistency of shared values across chapters",
+      "suggested_fix": "No change in 5.1. For the chapter reader or 4.4's editor: compute s44-water-vap-diff from the full registry entropies (118.9).",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s51/src/ch05_01.tex",
+      "line": 354,
+      "quote": "${}=\\SI{\\val{s51-co2-dS}}{\\joule\\per\\kelvin\\per\\mole}$",
+      "problem": "Several values shared with Section 4.4 print at a different precision there: the entropy change of C + O2 → CO2 is 2.89 here and 2.9 in 4.4 (s44-rx-cco2); S°(CO2) is 213.785 here (Worked example) and 213.8 in 4.4's text, 213.79 in 4.4's lime problem; S°(H2O, l), S°(H2), S°(O2) are 69.95, 130.68, 205.152 here and 70.0, 130.7, 205.2 in 4.4; the lime reaction's ΔrH° is 179.0 here and 178.97 in 4.4's problem P (which also prints ΔfH°(CaCO3) as 1207.40, a trailing zero the USGS source does not give). None is wrong; the reader meets the same lime reaction twice with different digits.",
+      "rule": "consistency of shared values across chapters (task brief); spec/formatting.md §7",
+      "suggested_fix": "For the chapter reader: pick one precision for S° at 298.15 K in the book text (full registry precision, as 5.1 and 4.4's exercises use, or 0.1 as 4.4's table uses) and align 4.4's lime problem with 5.1's Table values. No change required in 5.1.",
+      "confidence": "high"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s51/src/ch05_01_exercises.tex",
+      "line": 50,
+      "quote": "\\val{s51-S-Al} for Al, \\val{s51-S-C} for graphite, and \\val{s51-S-co} for CO",
+      "problem": "Entropies printed with f\"{value}\" lose the source's trailing zeros (JSON drops them): Al 28.3 (CODATA 28.30 ± 0.10), CO 197.66 (CODATA 197.660, which Section 4.4 prints as 197.660), H2 130.68 in E1 (CODATA 130.680), Fe2O3 87.4 (JANAF 87.400); and so 2 S°(Al) = 56.6 and 3 S°(CO) = 592.98 in the P1 solution. The printed precision understates the source's.",
+      "rule": "spec/formatting.md §7 (significant figures follow from the inputs); registry_values.md note on dropped trailing zeros",
+      "suggested_fix": "Format these entropies with the source's decimals (28.30, 197.660, 130.680, 87.400; then 56.60 and 592.980), as Section 4.4 does for CO.",
+      "confidence": "high"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s51/compute/ch05/ch05_01.py",
+      "line": 113,
+      "quote": "(\"no\", 86.601), (\"o3\", 163.186), (\"h2o2\", -105.444), (\"no2\", 51.259), (\"n2o4\", 97.790)",
+      "problem": "The assert is labeled a check against JANAF, but these five constants are the derived values from registry_values.md, not JANAF's tabulated ΔfG°, so for them the check is circular. JANAF (tables N-005, O-056, H-070, N-007, N-032, row 298.15 K) gives 86.600, 163.184, −105.445, 51.258, 97.787. The derived values agree with JANAF within 0.003 kJ/mol, so nothing printed changes.",
+      "rule": "packet §5 (check derived ΔfG° against a tabulated value)",
+      "suggested_fix": "Replace the five constants with the JANAF values 86.600, 163.184, -105.445, 51.258, 97.787.",
+      "confidence": "high"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s51/compute/ch05/ch05_01.py",
+      "line": 117,
+      "quote": "assert abs(Gf_full[\"nh3\"] + 16.367) < 0.05            # CODATA dfH vs JANAF: 0.040 apart",
+      "problem": "Four derived ΔfG° values that the section prints have no check against any tabulated ΔfG°: calcite −1128.9 and CaO −603.3 (Table and Worked example), benzene(l) 124.5 (Table) and methanol(l) −167.2 (text). The packet asks for a check of each derived value against a tabulated one. Their ΔfH° come from USGS, CODATA and the WebBook, so a tabulated ΔfG° from another compilation may differ by a few tenths of a kJ/mol for that reason alone; the check should say so.",
+      "rule": "packet §5 (where ΔfG° is computed, check the result against a tabulated value)",
+      "suggested_fix": "Add the tabulated ΔfG° of calcite from USGS Bulletin 2131 (same table as its ΔfH° and S°, so it should agree within rounding) and of CaO from JANAF, with a tolerance that reflects the ΔfH° source difference; note benzene and methanol as derived only if no tabulated value is in the registry.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N9",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s51/src/ch05_01.tex",
+      "line": 385,
+      "quote": "so that the two columns and the tabulated entropies agree exactly",
+      "problem": "With the printed numbers they do not always agree exactly: for CO, ΔfH° = −110.5 kJ/mol and the registry entropies give −110.5 − 26.64 = −137.14, which rounds to −137.1, while the table prints −137.2 (derived from the unrounded −110.53). A student who checks the table will find this.",
+      "rule": "printed results follow from printed inputs (task brief)",
+      "suggested_fix": "Drop \"exactly\" (the columns agree to the rounding of the table).",
+      "confidence": "high"
+    },
+    {
+      "id": "N10",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s51/src/ch05_01_solutions.tex",
+      "line": 122,
+      "quote": "$RT=\\SI{\\val{s51-p2-RT}}{\\kilo\\joule\\per\\mole}$ at \\SI{\\val{s51-T}}{\\kelvin}",
+      "problem": "RT at 298.15 K prints as 2.479 kJ/mol here (s51-p2-RT) and as 2.48 kJ/mol in the text (s51-RT3, ch05_01.tex line 154), for the same use (Δ(pV) per mole of gas). Either is defensible; two values for one quantity in one section is not.",
+      "rule": "consistency within a section",
+      "suggested_fix": "Use one key for RT at 298.15 K in both places.",
+      "confidence": "high"
+    },
+    {
+      "id": "N11",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s51/src/ch05_01_solutions.tex",
+      "line": 104,
+      "quote": "Eq.~\\ref{eq-ch05-gib-cross} gives \\SI{\\val{s51-p1-fe-T}}{\\kelvin} for the iron oxide",
+      "problem": "The constant-ΔH, constant-ΔS crossover for Fe2O3 prints as 909.8 K, a tenth of a kelvin on an estimate the same solution calls rough; the other crossovers in the section print as whole kelvins (1117, 981, 325, 370, 2312 K), with sig() set to 4 figures for some and 3 for others.",
+      "rule": "spec/style_guide.md §4 (results rounded to the figures the inputs justify)",
+      "suggested_fix": "Print the crossover temperatures to whole kelvins (910 K here) or use one significant-figure rule for all of them.",
+      "confidence": "medium"
+    }
+  ]
+}

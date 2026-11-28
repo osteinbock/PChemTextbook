@@ -1,0 +1,126 @@
+{
+  "checker": "numbers",
+  "section": "7.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "c242c0a5c0e9f09982d0f3472698ebb381ab8918e61cfdbc6fc9609693a0289e",
+    "spec/style_guide.md": "f509b7da681d6e27c1fabf72bbe6b6095e60e4c6435c8eeda2dd7735cb86a0ea",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_numbers.md": "8c4424b43e9d5a13994bd40177ac9f124cceb39339e5df25a81149754eefcc6d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v2.md": "9e6dd51c85e253d51087055b43449a613a51938da3a5b1f75f394c82cfce3ed2",
+    "work/ch07/07-02/packet.md": "58587f3b464d621f672ef8b4bfc9b09c8c051c44a1ed34bb68d0d51d84142ce6"
+  },
+  "summary": "Numbers checker, 2026-11-12. Reran compute/ch07/ch07_02.py with python -I: compute/out/ch07_02.tex (209 keys) and the three CSV files are byte-identical to the writer's. Every \\val chain in the text, worked example, Your turn, exercises and solutions was recomputed by hand or by script from the printed inputs and reproduces; no hand-typed numbers in the .tex files except the years in E7 co2lake. Writer's registry additions verified against freshly downloaded sources: USGS OWQ Tech. Memo 2011.03, Eq. 7 is on printed page A4 (PDF page 6) with exactly the stored coefficients (-139.34411, 1.575701e5, -6.642308e7, 1.243800e10, -8.621949e11), the 0-40 degC range on p. A2 and the 0.001 mg/L fit error on p. A5; the equation gives 11.288, 8.263, 7.559 mg/L at 10, 25, 30 degC. IPCC SRCCS (2005) Ch. 2, Table 2.1, printed p. 79: coal-fired boilers 12-14 and gas turbines 3-4 % vol (dry), 0.1 MPa, as stored. Henry's-law conventions are right throughout: Hscp = c/p in mol m-3 Pa-1, K_H = c_w/Hscp (x 1000 L m-3, / 1e5 Pa bar-1), K_H(T) = K_H(298.15 K) exp[-B(1/T - 1/298.15 K)] (constant rises with T), Delta_sol H = -RB (12 kJ/mol released). Registry check N2 (interpolating WebBook vapor pressures): the script uses benzene and toluene only at 353.15 K, bracketed by the 352.5 K and 353.21878 K rows; linear ln p-1/T interpolation differs from a cubic through four neighboring rows by 0.0001% (benzene) and 0.002% (toluene). The water curve (5 K steps) is interpolated at 283.15, 303.15 and 351-368 K; against IAPWS-IF97 the error is below 0.02% everywhere. N2 is handled correctly. N1 is handled by the rounded-up 'within 3%' claim. Five should-fix flags and four suggestions below.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s72/src/ch07_02_exercises.tex",
+      "line": 26,
+      "quote": "\\val{s72-e4-y76-ppm}~ppm of carbon dioxide in the standard composition of dry air from the 1970s and (b) for the \\val{s72-ip-yair-ppm}~ppm of 2025. (c) By what percentage has the concentration risen",
+      "problem": "The 314 ppm of the 1976 Standard Atmosphere is not the air of the 1970s: it is below every NOAA Mauna Loa annual mean (315.98 ppm in 1959, 325.68 in 1970, 332.03 in 1976; co2_annmean_mlo.txt, fetched 2026-11-12). Part (c) and its solution ('has risen by 36%') therefore teach a rise since the 1970s that is really the rise since the late 1950s; from 1976 the rise is about 28%. The root is the registry note on materials.dry_air.composition ('the CO2 value reflects the 1970s'), which is wrong for the same reason.",
+      "rule": "checker_numbers.md (value supported by its source); CLAUDE.md hard rule 1",
+      "suggested_fix": "Word part (a) as 'for the 314 ppm of the standard composition of dry air (U.S. Standard Atmosphere, 1976, a value from before 1960)' and (c) as 'By what percentage is the 2025 concentration higher?', or drop the dating altogether; registry agent corrects the conditions note of materials.dry_air.composition.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s72/src/ch07_02.tex",
+      "line": 444,
+      "quote": "with a slope of about \\val{s72-ew-kslope-e} for dilute ethanol and \\val{s72-ew-kslope-w} for dilute water. The Henry's law constant of ethanol in water is hence about \\val{s72-ew-kslope-e} times the vapor pressure of pure ethanol.",
+      "problem": "Each slope rests on one point. The ethanol slope (5.3) comes from x = 0.018, y = 0.18, whose ThermoML uncertainty is 0.056 in y (registry); y = 0.124 or 0.236 gives slopes of 3.7 or 7.0, so the slope is 5 +- 2 and its second figure is not significant. The water slope (2.5) rests on y_water = 0.031 at x = 0.972; every 0.01 in y moves it by 0.8. Printing two figures (also in s72-fig3-long) is more precise than the data allow.",
+      "rule": "checker_numbers.md (results not more precise than their inputs); style_guide.md §4",
+      "suggested_fix": "Round both slopes to one significant figure in the script (sig(k_eth, 1), sig(k_wat, 1): 'about 5' and 'about 3'), in the text and the long description.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s72/src/ch07_02.tex",
+      "line": 396,
+      "quote": "&=\\val{s72-ex-xo2-mant}\\times10^{\\val{s72-ex-xo2-exp}},",
+      "problem": "Requested answers derived from the two-figure K_H are printed to three figures: x_O2 = 4.78e-6 (Worked example, asked for), x_O2 = 3.92e-6 in the Your turn answer (line 412), and x_CO2 = 1.93e-7 and 2.61e-7 with concentrations 1.07e-5 and 1.44e-5 mol/L in the E7 co2lake solution (solutions lines 42-48), while the mg/L answers of the same chains are correctly given to two figures. A student reads the same quantity chain at two precisions; E7 diver already prints its mole fractions to two figures.",
+      "rule": "checker_numbers.md (results not more precise than their inputs); formatting.md §7",
+      "suggested_fix": "Print the mole fractions and amount concentrations that are answers to two figures (add_sci(..., 2)), or keep three as guard digits only in intermediate steps and say once 'carrying a third figure'; the final mg/L values do not change.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s72/compute/ch07/ch07_02.py",
+      "line": 507,
+      "quote": "val.add(f\"s72-e2-y-{key}\", sig(y, 4) if g != \"CO2\" else sig(y, 3))",
+      "problem": "Argon's mole fraction is 0.00934 in the registry (three figures, USSA 1976), but sig(y, 4) prints it as 0.009340 in E7 airterms (exercises line 12, solutions line 20), adding a false significant zero. The section's own text (s72-y-ar) and Chapter 1 (s11-air-y-ar) print 0.00934.",
+      "rule": "checker_common_v2.md (values shared with earlier chapters print as those chapters print them); formatting.md §7",
+      "suggested_fix": "Use sig(y, 3) for argon (as for CO2) and compute its ln from 0.00934; the printed ln (-4.673) and term (0.0436) do not change.",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s72/compute/ch07/ch07_02.py",
+      "line": 227,
+      "quote": "+ sig(-math.exp(-1), 3) + \", at a mole fraction of B of \" ... (its slope at a mole fraction of B of 0.01 is already \" + sig(slope01, 3)",
+      "problem": "sig() returns an ASCII hyphen-minus, so the long description of Figure 7.x (mixing) reads '-0.368' and '-4.60', while the same text writes the true minus elsewhere ('−0.78', '−ln 2 = −0.693'). Negative values need the Unicode minus in alt text and long descriptions.",
+      "rule": "formatting.md §7 (negative values use a true minus sign); figures_and_accessibility.md §5 (write Unicode characters)",
+      "suggested_fix": "Write '−' + sig(math.exp(-1), 3) and '−' + sig(-slope01, 3).",
+      "confidence": "high"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s72/compute/ch07/ch07_02.py",
+      "line": 407,
+      "quote": "P_KAM = 1.013                                       # bar, the constraint of the data set",
+      "problem": "A few data values are typed into the script rather than read: the Kamihama pressure (1.013 bar, from the registry's conditions string), the Henry's-law precision '0.05 / 1.3' (line 386, guarded by an assert), and body temperature T37 = 310.15 K (line 549). The values are right, but they would not follow a registry change.",
+      "rule": "CLAUDE.md hard rule 1",
+      "suggested_fix": "Compute the uncertainty from Hs['O2']['value'] (half a unit in its second figure); store the Kamihama pressure as a numeric field in the registry entry or name it as a chosen constant with its source; mark 37 degC as a chosen exercise input like e5_p.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s72/compute/ch07/ch07_02.py",
+      "line": 69,
+      "quote": "m, e = f\"{x:.{n - 1}e}\".split(\"e\")",
+      "problem": "Mantissas of scientific-notation values are rounded with Python's format (round-half-even on the binary value), not the shared sig() (round-half-up on the decimal repr). I checked all nine chains where a printed input could sit on a half; every printed mantissa agrees with sig(), so nothing prints wrong now, but a future value could differ in the last digit.",
+      "rule": "checker_common_v2.md (the script uses the shared sig() from compute/registry.py)",
+      "suggested_fix": "In mant_exp, take e from the format and the mantissa from sig(x / 10**e, n), handling a carry to 10.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s72/src/ch07_02.tex",
+      "line": 287,
+      "quote": "They are about \\val{s72-mc-ratio} times the magnitude of the whole Gibbs energy of mixing",
+      "problem": "'They' are both enthalpies of vaporization, but s72-mc-ratio uses benzene's alone (30.72/2.04 = 15); toluene's gives 33.18/2.04 = 16.",
+      "suggested_fix": "Print the range ('15 to 16 times') from both values, or say 'Benzene's is about 15 times'.",
+      "confidence": "high"
+    },
+    {
+      "id": "N9",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s72/src/ch07_02_exercises.tex",
+      "line": 27,
+      "quote": "and (b) for the \\val{s72-ip-yair-ppm}~ppm of 2025.",
+      "problem": "The year 2025 is typed, while the ppm value beside it comes from the registry key co2_mole_fraction_2025; if the registry is updated to a later year, the two drift apart.",
+      "suggested_fix": "Write the year through a \\val key set in the script next to s72-ip-yair-ppm (and the same in the In practice box if a year is added there).",
+      "confidence": "low"
+    }
+  ]
+}

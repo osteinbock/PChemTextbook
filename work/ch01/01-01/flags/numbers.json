@@ -1,0 +1,126 @@
+{
+  "checker": "numbers",
+  "section": "1.1",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "f4f9cc230ec55510a25be4941ad36ca0acdb0c62fbcdf52f90bac1056961cf81",
+    "spec/style_guide.md": "db4f4ae36a09c17ba14e892d9197079d46d05f334bd395b15a91e782a5f0d396",
+    "spec/formatting.md": "006a8a4968794bdffbe0e966f376123f807ae0300829a23365e72a6803da90df",
+    "spec/notation.md": "9ceeb7b8f877c03f3a2c5215f470220325a59c0164554cac176612fe30753337",
+    "spec/figures_and_accessibility.md": "c18dccfb66ff54adb4b1b6a59642974c128fbd1accced0657a11b57a22ec88d2",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_numbers.md": "8c4424b43e9d5a13994bd40177ac9f124cceb39339e5df25a81149754eefcc6d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/ch01/01-01/packet.md": "93664fc4b545918694ca38432da10c57914880aa0edcfdc00bb658976159e0e2"
+  },
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s11/src/ch01_01.tex",
+      "line": 7,
+      "quote": "yet at \\SI{\\val{s11-lead-T}}{\\kelvin} and \\SI{\\val{s11-lead-p}}{\\bar} each fills \\SI{\\val{s11-lead-V}}{\\litre}",
+      "problem": "s11-lead-V (24.8 L) is the ideal-gas value RT/p at 298 K, but the sentence states it as a fact about real carbon dioxide. The registry gives CO2 at 300 K and 1 bar Z = 0.995128 (species.CO2.isotherm_300K), so at 298 K CO2 fills about 24.65 L, which is 24.7 L to three significant figures, not 24.8 L.",
+      "rule": "agents/checker_numbers.md (results not more precise than justified); style_guide.md §4",
+      "suggested_fix": "Round the lead volume to two significant figures in the script (sig(..., 2), 'about 25 L'), which holds for both gases, or compute each gas's molar volume from the registry densities.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s11/src/ch01_01.tex",
+      "line": 35,
+      "quote": "still holds air at about \\SI{\\val{s11-atm-bar}}{\\bar}",
+      "problem": "\"About\" is paired with the six-figure exact value of the standard atmosphere (1.01325 bar). Actual atmospheric pressure varies by a few percent, so the stated precision is not justified.",
+      "rule": "formatting.md §7 (significant figures follow from the inputs)",
+      "suggested_fix": "Use a rounded value from the script, for example a new key giving 1.0 or 1.01 bar, or \"about 1 bar\".",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s11/src/ch01_01.tex",
+      "line": 104,
+      "quote": "In kelvin the temperature rises from \\SI{\\val{s11-mc-T1}}{\\kelvin} to \\SI{\\val{s11-mc-T2}}{\\kelvin} ... to \\SI{\\val{s11-mc-T1x2}}{\\kelvin}, which is \\SI{\\val{s11-mc-th1x2}}{\\degreeCelsius}",
+      "problem": "Inputs of 20.0 and 40.0 °C (tenths) become 293.15 K, 313.15 K, 586.30 K and 313.15 °C (hundredths). Adding the exact offset does not add precision; by the addition rule these are 293.2, 313.2, 586.3 K and 313.2 °C. The same pattern is in E3 (s11-e3-T1/T2 = 298.15 and 323.15 K from 25.0 and 50.0 °C; solutions line 23).",
+      "rule": "formatting.md §7; agents/checker_numbers.md (results not more precise than their inputs)",
+      "suggested_fix": "Either round the converted temperatures to one decimal in the script, or state the inputs as exact (for example 20 °C written as a defined everyday condition) and keep the editor's chosen convention consistent across the chapter.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s11/src/ch01_01_solutions.tex",
+      "line": 65,
+      "quote": "${}=\\SI{\\val{s11-p2-a-ch4}}{\\bar}$ and ... ${}=\\SI{\\val{s11-p2-a-o2}}{\\bar}$. The total amount is \\SI{\\val{s11-p2-a-ntot}}{\\mole}, so the total pressure is \\SI{\\val{s11-p2-a-tot}}{\\bar}.",
+      "problem": "The printed partial pressures 0.416 bar and 1.25 bar add to 1.666, which a student rounds to 1.67 bar, while the printed total is 1.66 bar (from the unrounded 1.6629). The solution that says the partial pressures add up to the total shows numbers that do not.",
+      "rule": "agents/checker_numbers.md (solution consistent with its own numbers)",
+      "suggested_fix": "Print p_O2 with one more figure (1.247 bar), or add a clause that the total is computed from the unrounded values.",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s11/src/ch01_01.tex",
+      "line": 297,
+      "quote": "Carbon dioxide & \\val{s11-air-y-co2} & \\val{s11-air-p-co2}",
+      "problem": "The table shows y = 0.000426 and p = 0.000431 bar, but the table note says p_B = y_B p, and 0.000426 × 1.01325 = 0.000432 bar. The script computes p from the unrounded registry value (425.62 ppm), so the last digit cannot be reproduced from the table.",
+      "rule": "agents/checker_numbers.md",
+      "suggested_fix": "Print y_CO2 to four figures (0.0004256), or compute the printed partial pressure from the rounded mole fraction.",
+      "confidence": "high"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s11/src/ch01_01.tex",
+      "line": 191,
+      "quote": "the product $RT$ is \\SI{\\val{s11-qe-RT1}}{\\litre\\bar\\per\\mole}. Dividing by $p=\\SI{\\val{s11-qe-p}}{\\bar}$ ... gives $V_\\mathrm{m}^\\mathrm{id}=\\SI{\\val{s11-qe-V1}}{\\litre\\per\\mole}$",
+      "problem": "RT = 22.711 L bar mol−1 divided by exactly 1 bar is printed as 22.71 L mol−1: one significant figure disappears in a division by an exact 1, which reads as a rounding slip.",
+      "rule": "formatting.md §7 (consistent significant figures)",
+      "suggested_fix": "Print both to the same number of figures (22.711 and 24.790, or RT to four figures).",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s11/src/ch01_01.tex",
+      "line": 220,
+      "quote": "\\frac{\\SI{\\val{s11-ex-p}}{\\bar}\\times\\SI{\\val{s11-ex-V}}{\\litre}}{\\SI{\\val{s11-ex-RT}}{\\litre\\bar\\per\\mole}}\\\\ &= \\SI{\\val{s11-ex-n}}{\\mole}",
+      "problem": "With the printed values, 2.000 × 1.000 / 24.943 = 0.080183 mol; the text prints 0.080182 mol, computed from the unrounded RT. The final molar mass (40.00 g mol−1) is unaffected.",
+      "rule": "agents/checker_numbers.md",
+      "suggested_fix": "Compute s11-ex-n from the rounded RT shown, or print RT with one more figure.",
+      "confidence": "high"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s11/registry/data.json",
+      "line": 67,
+      "quote": "IUPAC Green Book ... 3rd ed. (2007), Section 7.2, pressure conversion table, p. 233",
+      "problem": "Writer's registry addition: the value (760 Torr per atm) is correct, but the location in the source conflates two places. In the Green Book 3rd ed. the definition 1 Torr = (101 325/760) Pa is in Section 7.2 on p. 138; the pressure conversion table (1 atm = 760 Torr) is on p. 233, an end page outside Section 7.2.",
+      "rule": "CLAUDE.md hard rule 1; agents/checker_numbers.md (source supports the value)",
+      "suggested_fix": "Source: \"IUPAC Green Book, 3rd ed. (2007), Section 7.2, p. 138 (1 Torr = (101 325/760) Pa), and the pressure conversion factors table, p. 233\".",
+      "confidence": "high"
+    },
+    {
+      "id": "N9",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s11/compute/ch01/ch01_01.py",
+      "line": 367,
+      "quote": "\"Graph of the molar volume of nitrogen against Celsius temperature at 2, 4, and 6 bar: \"",
+      "problem": "The pressures in the alt text (line 367) and the long description (line 374, \"at 2 bar ... 4 bar ... 6 bar\") are typed into string literals instead of being formatted from FIG_P, so they would not follow a change of the figure pressures. They match the current figure.",
+      "rule": "CLAUDE.md hard rule 1",
+      "suggested_fix": "Build these strings from FIG_P, as the line labels in the figure already are.",
+      "confidence": "medium"
+    }
+  ]
+}

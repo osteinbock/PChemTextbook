@@ -1,0 +1,140 @@
+{
+  "checker": "numbers",
+  "section": "registry 13-14",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "book/registry/data.json",
+      "line": 6214,
+      "quote": "photon energy h c/lambda with the air wavelength: 2.105 eV (D2) and 2.103 eV (D1)",
+      "problem": "E = hc/lambda needs the vacuum wavelength. The NIST air values are 0.028% short, which changes the fourth figure: D2 5889.950 A (air) is 5891.582 A in vacuum, so E = 2.1044 eV, not 2.1050 eV; D1 is 2.1023 eV, not 2.1029 eV. The Hg frequencies in the Hg derive and in registry_values.md (5460.735 A: 5.490e14 Hz) have the same problem; the vacuum value is 5.488e14 Hz. The Ne 6328 A energy (1.959 eV) and the 3.19e15 photons per second are unaffected at the printed precision.",
+      "rule": "agents/checker_numbers.md (derivations must reproduce); spec/formatting.md §7 (significant figures follow from the inputs)",
+      "suggested_fix": "Compute scripts convert air to vacuum wavelengths with a sourced standard-air formula (for example Morton 2000, ApJS 130, 403, as used by NIST ASD) before computing E or nu, or they take vacuum wavelengths from NIST ASD. Otherwise they print photon energies to three figures (2.10 eV). Correct the derive fields and registry_values.md line 126 to match.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "book/registry/data.json",
+      "line": 10224,
+      "quote": "Use the computed value, not the printed one.",
+      "problem": "The paper's 1 Hz is the detection rate 'in the pattern', and the quadrupole lens was set to the central five diffraction orders (arXiv v1 p. 4). So the rate of electrons through the apparatus is at least 1 Hz, and v/(1 Hz) = 1.45e7 m is only an upper bound on the spacing. The printed 2.3e6 m implies about 6 Hz, which these numbers do not rule out. The 2-pi match is suggestive but does not prove a misprint, and replacing a published value with the agent's own estimate is not supported.",
+      "rule": "CLAUDE.md hard rule 1 (values from sources); agents/checker_numbers.md",
+      "suggested_fix": "Quote the paper's 2.3e6 m as the authors' estimate. If a computed value is wanted, present it as 'about 1e7 m at most if every electron were detected'. Either supports the point that only one electron is in the 1 m apparatus at a time. Do not call the paper's value wrong.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "work/ch13/registry_values.md",
+      "line": 120,
+      "quote": "a plot of the FIRAS data (per unit frequency) peaks at 5.45 cm-1 (1.83 mm)",
+      "problem": "5.45 cm-1 is only the largest grid point (spacing 0.45 cm-1). The per-frequency maximum of the 2.725 K blackbody through the data is at 5.344 cm-1 (1.871 mm; b_wien_freq x T0 = 160.2 GHz), where B = 383.67 MJy sr-1. Writers who quote 5.45 cm-1 or 1.83 mm as 'the peak' would give a sampling artifact.",
+      "rule": "agents/checker_numbers.md",
+      "suggested_fix": "Give captions and text the Wien value (5.34 cm-1, 160 GHz, 1.87 mm per unit frequency; 1.063 mm per unit wavelength) and say which distribution is plotted. Use 5.45 cm-1 only for 'the highest tabulated point'.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "line": 10184,
+      "quote": "The 1-sigma uncertainties (column sigma, kJy sr-1) are about 1/10,000 of the peak intensity, so error bars are invisible on a plot of I",
+      "problem": "This holds near the peak but not for the last five points. Sigma/peak rises from 1.1e-4 at 19.51 cm-1 to 7.4e-4 at 21.33 cm-1, where sigma is 6% of the local intensity (282 kJy sr-1 against 4.523 MJy sr-1). registry_values.md line 123 says 'below 1e-4 of the peak' for all points. On a linear plot the bars are still invisible, but on a log axis or a residual plot they are not.",
+      "suggested_fix": "Write 'below 1e-3 of the peak everywhere, and about 5e-5 of the peak near the maximum'. A figure with a log intensity axis shows the high-frequency error bars.",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "line": 10793,
+      "quote": "the meaning of the Fig. 6 threshold (whether it includes the contact potential between sodium and the copper collector) was not read, so do not present h nu0 as sodium's work function",
+      "problem": "This is settled on p. 380 (Section 5, 'The long-wave-length limit of photosensitiveness'). Millikan shifts the line of Fig. 6 by the contact E.M.F., 2.51 V, to get the frequency at which an electron would leave with zero velocity without the contact field. The shifted (dotted) line meets the axis at nu0 = 43.9e13, 'which corresponds to lambda0 = 6,800 A', and he reports that direct measurement put the limit for this sodium at least near 6,800 A. The registry's derived 683 nm and 1.82 eV reproduce this.",
+      "suggested_fix": "Add p. 380 to the locator. State that h nu0 = 1.82 eV is Millikan's threshold for his sodium surface, corrected for the contact E.M.F. It is a 1916 value for one surface, not a modern clean-surface work function.",
+      "confidence": "high"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "line": 6881,
+      "quote": "Millikan's label '4,339' matches the weaker Hg I line 4339.223, not the strong blue line 4358.328; which line he used is not settled here",
+      "problem": "This is settled on p. 372: 'In the case of a group of lines such as that about 3,650 or 4,339 ... the shortest wave-length of the group is taken since it alone determines the position of the intercept.' So 4339.223 A is the right NIST line, taken as the shortest member of the 4339-4358 group. The same rule matches 3125.668 (group with 3131.5) and 3650.153.",
+      "suggested_fix": "Replace 'not settled' with this p. 372 statement and locator.",
+      "confidence": "high"
+    },
+    {
+      "id": "N7",
+      "category": "notation",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "quote": "constants.b_wien / constants.b_wien_freq",
+      "problem": "spec/notation.md has no symbol for the Wien constants. Its *a*, *b* entry is the van der Waals constants, so a writer using b and b' in Section 13.2 would invent a symbol that collides with an existing one. The R_inf symbol_note also writes 'the Balmer constant ... is 4/R', using R, which the same note says is the gas constant.",
+      "rule": "CLAUDE.md hard rule 2; spec/notation.md",
+      "suggested_fix": "Propose a Wien-constant symbol in spec/notation.md before Section 13.2 is drafted. Change '4/R' to '4/R_inf' at data.json line 108.",
+      "confidence": "high"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "line": 6207,
+      "quote": "\"lambda_air\": 5889.95",
+      "problem": "Storing the values as floats drops the printed trailing zeros: NIST prints 5889.950, 6562.7110 and 4861.2870, but the registry holds 5889.95, 6562.711 and 4861.287 (lines 6207, 4381, 4383). A compute script that formats with repr() or str() then prints one figure fewer than the source.",
+      "suggested_fix": "Compute scripts format line wavelengths to the printed decimals (3 or 4 places, as in the NIST table). Alternatively, the registry adds a 'printed' string per row.",
+      "confidence": "high"
+    },
+    {
+      "id": "N9",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "line": 10103,
+      "quote": "the 3650 K value for 2004 was reported in a search summary of the paper's text, not read directly; use 3600 K",
+      "problem": "The value is now verified in the paper itself. arXiv:2002.10463, Section 2, says the 2004 March 7-8 spectrum had 'Teff = 3650 +/- 25 K'.",
+      "suggested_fix": "Replace the note with the locator (Section 2) and the quoted value. 3600 K remains the value for the 2020 spectrum.",
+      "confidence": "high"
+    },
+    {
+      "id": "N10",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "quote": "G. Kirchhoff and R. Bunsen, 'Chemische Analyse durch Spectralbeobachtungen', Poggendorff's Annalen der Physik und Chemie 110 (1860)",
+      "problem": "The original citation has no page range. The quote and the sodium-D passage were confirmed in the Brace translation (end of the memoir, around printed pp. 122-124); Brace's own heading gives only 'Band 110, 1860'.",
+      "suggested_fix": "Add the page range from Crossref (I believe 161-189; check it).",
+      "confidence": "medium"
+    },
+    {
+      "id": "N11",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "work/ch13/registry_values.md",
+      "line": 149,
+      "quote": "Diamond heat capacity: JANAF has no diamond table and DeSorbo (1953) is not open ... Einstein's 1907 paper and Balmer's 1885 paper were not read",
+      "problem": "Einstein's 1907 paper is public domain and open: Wikimedia Commons 'File:Einstein1906.pdf' (11 pages, Public Domain Mark; Crossref dates it 1907). Einstein compared his model with H. F. Weber's diamond heat capacities (Einstein Papers Project, Vol. 2, Doc. 38). The paper is an open, one-source route to the classic diamond example. I did not open the PDF, so the table of T and c values in it is not yet verified.",
+      "suggested_fix": "Have the registry agent read the Commons PDF and store Einstein's diamond data with page locators, as historical data and clearly labeled as such. The JANAF graphite, copper and lead table stays as the modern data set.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N12",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "work/ch13/registry_values.md",
+      "line": 153,
+      "quote": "Electromagnetic-spectrum boundaries (radio, microwave, infrared, ultraviolet, X-ray) were not stored: the standard (ISO 21348) is not open.",
+      "problem": "Open sources exist for most of these. The IUPAC 'Glossary of terms used in photochemistry, 3rd ed.' (Pure Appl. Chem. 79, 293-465 (2007), doi:10.1351/pac200779030293, free PDF at iupac.org) defines ultraviolet as about 100-400 nm (VUV, UV-C, UV-B, UV-A) and infrared as about 780 nm-20 um. The IUPAC Gold Book entries UT07492 and IT07399 cite it. I found these by search and did not open them. For radio bands, ITU-R Recommendation V.431 (free from itu.int) is the nomenclature; not checked. NASA's EMS tour pages give no numeric boundaries on the index page. Work functions: I found no open primary source either. The modern critical compilation is Derry, Kern and Worth, J. Vac. Sci. Technol. A 33, 060801 (2015), doi:10.1116/1.4934685, and its open access is unconfirmed. Millikan's p. 380 threshold (N5) is an open historical value for sodium.",
+      "suggested_fix": "The registry agent reads the IUPAC glossary pages (UV p. 437, IR p. 354 per the Gold Book) and stores those ranges, and checks ITU-R V.431 for the radio and microwave bands. For work functions, check access to Derry et al. 2015, or let the photoelectric examples use Millikan's sodium data only.",
+      "confidence": "medium"
+    }
+  ]
+}

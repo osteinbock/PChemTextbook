@@ -1,0 +1,71 @@
+% Daniell cell with a salt bridge, schematic (Section 9.1). Not to scale.
+% Layout rule (spec/figures_and_accessibility.md section 4): the voltmeter and the external wire
+% on top, the ion directions in the gap between bridge and wire, every part label below the
+% beakers or inside the part it names, so no leader line is needed and none crosses an electrode
+% or the bridge. Colors fill parts only; every part is also named in words.
+\documentclass[border=3pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,
+  ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{unicode-math}
+\setmathfont{FiraMath-Regular.otf}% sans math, letters from the label font (OS 2026-11-11)
+\setmathfont[range=it/{latin,Latin}]{texgyreheros-italic.otf}
+\setmathfont[range=up/{latin,Latin,num}]{texgyreheros-regular.otf}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{garnet}{HTML}{782F40}
+\definecolor{steel}{HTML}{2E6DA4}
+\definecolor{slate}{HTML}{2C2A29}
+\definecolor{slateB}{HTML}{565554}
+\definecolor{goldB}{HTML}{E7DCC4}
+\definecolor{water}{HTML}{D3E3F1}
+\definecolor{zincgray}{HTML}{A7A9AC}
+\definecolor{copper}{HTML}{C98A5E}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,color=slate,
+  flow/.style={line width=0.9pt,-{Stealth[length=5pt,width=4.5pt]}},
+  lab/.style={align=center,inner sep=1pt}]
+  % solutions
+  \fill[water] (0,0) rectangle (2.7,2.1);
+  \fill[water] (4.5,0) rectangle (7.2,2.1);
+  % beakers (open at the top)
+  \draw[line width=0.8pt] (0,2.7) -- (0,0) -- (2.7,0) -- (2.7,2.7);
+  \draw[line width=0.8pt] (4.5,2.7) -- (4.5,0) -- (7.2,0) -- (7.2,2.7);
+  % salt bridge: an inverted U tube filled with a salt solution
+  \draw[line width=17pt,slate,rounded corners=8pt] (2.05,0.75) -- (2.05,3.0) -- (5.15,3.0) -- (5.15,0.75);
+  \draw[line width=15.6pt,goldB,rounded corners=8pt] (2.05,0.77) -- (2.05,3.0) -- (5.15,3.0) -- (5.15,0.77);
+  \node at (3.6,3.0) {salt bridge};
+  % electrodes
+  \fill[zincgray] (0.75,0.45) rectangle (1.2,3.45);
+  \draw[line width=0.6pt] (0.75,0.45) rectangle (1.2,3.45);
+  \fill[copper] (6.0,0.45) rectangle (6.45,3.45);
+  \draw[line width=0.6pt] (6.0,0.45) rectangle (6.45,3.45);
+  \node[rotate=90] at (0.975,1.2) {Zn};
+  \node[rotate=90] at (6.225,1.2) {Cu};
+  % external wire and voltmeter
+  \draw[line width=0.8pt] (0.975,3.45) -- (0.975,4.7) -- (3.15,4.7);
+  \draw[line width=0.8pt] (4.05,4.7) -- (6.225,4.7) -- (6.225,3.45);
+  \draw[line width=0.8pt,fill=white] (3.6,4.7) circle (0.45);
+  \node at (3.6,4.7) {V};
+  \node[anchor=south] at (3.6,5.45) {high-resistance voltmeter};
+  \node[font=\Large] at (0.5,3.9) {$-$};
+  \node[font=\Large] at (6.7,3.9) {$+$};
+  % electrons in the wire, left to right
+  \draw[flow,steel] (1.4,4.95) -- (2.75,4.95);
+  \draw[flow,steel] (4.45,4.95) -- (5.8,4.95);
+  \node[steel,anchor=south] at (2.075,4.98) {electrons};
+  \node[steel,anchor=south] at (5.125,4.98) {electrons};
+  % ions in the bridge: anions toward the zinc side, cations toward the copper side
+  \draw[flow,garnet] (3.3,3.65) -- (2.3,3.65);
+  \draw[flow,garnet] (3.9,3.65) -- (4.9,3.65);
+  \node[garnet,anchor=south] at (2.8,3.7) {anions};
+  \node[garnet,anchor=south] at (4.4,3.7) {cations};
+  % labels below each half-cell
+  \node[lab,anchor=north] at (1.35,-0.15) {zinc in $\mathrm{ZnSO_4(aq)}$\\[1pt]
+    \textbf{anode}, negative terminal\\[1pt] oxidation:\\[1pt]
+    $\mathrm{Zn}\rightarrow\mathrm{Zn^{2+}}+2\,\mathrm{e^-}$};
+  \node[lab,anchor=north] at (5.85,-0.15) {copper in $\mathrm{CuSO_4(aq)}$\\[1pt]
+    \textbf{cathode}, positive terminal\\[1pt] reduction:\\[1pt]
+    $\mathrm{Cu^{2+}}+2\,\mathrm{e^-}\rightarrow\mathrm{Cu}$};
+\end{tikzpicture}
+\end{document}

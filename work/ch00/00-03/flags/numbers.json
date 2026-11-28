@@ -1,0 +1,139 @@
+{
+  "checker": "numbers",
+  "section": "0.3",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "9b4823455bad91361fc3bab40c412b58abb43dcc8744c58555dee52d883d775b",
+    "spec/style_guide.md": "6c8bcb0a880608112b28147c5a1e78ad3d42060c66567d5a4b66a15dc6a70a27",
+    "spec/formatting.md": "2bb274a1b49b95100d543a16ac8ee086bfd874bef49ded00aa14b669575bb67c",
+    "spec/notation.md": "3a38d1cbad8a2259a85cbc2f08f80b94759bda09c3cd07f0bc1f03677d43461c",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch00/00-03/packet.md": "6daf2c6c0fc6cd81350215dee0812da23f76e16c221598f51408ee8bd531b113",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "a75fd9395ac28cca76b24aefa0a4ae8e730de72a960cde6ce156f7f285fd94b2"
+  },
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "error",
+      "file": "sandboxes/s03/src/ch00_03_solutions.tex",
+      "line": 53,
+      "quote": "(b) The linear form falls short by $1-\\val{s03-c1-hlin}/\\val{s03-c1-hlog}$, or \\val{s03-c1-pct}\\%, close to the estimate $|x|/2=\\val{s03-c1-rough}\\%$; the rest comes from the terms beyond $x^2/2$.",
+      "problem": "C0.1(b) prints 1.6% (1 - 253/257), but that comes from rounding the two altitudes to whole meters (a 4 m difference with +/-0.5 m rounding on each). The true shortfall, 1 - 0.030/ln(1/0.970) = 1 - 0.030/0.03046, is 1.51%, i.e. 1.5%, equal to the |x|/2 estimate; the terms beyond x^2/2 contribute only about x^2/12 = 0.008%. So both the printed 1.6% and the sentence 'the rest comes from the terms beyond x^2/2' are wrong.",
+      "rule": "checker_numbers.md (results not more precise than inputs; solution must follow from the item); CLAUDE.md hard rule 1",
+      "suggested_fix": "In the script compute s03-c1-pct as sig(100*(1 - c1_drop/100/c1_ln), 2) (= 1.5) and print it as $1-\\val{s03-c1-x}/\\val{s03-c1-ln}$; replace 'close to ... ; the rest comes from the terms beyond $x^2/2$' by 'in agreement with the estimate $|x|/2=1.5\\%$'.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s03/src/ch00_03.tex",
+      "line": 138,
+      "quote": "For air at \\SI{\\val{s03-T0}}{\\kelvin}, with $M=\\SI{\\val{s03-Mair}}{\\gram\\per\\mole}$, it is \\SI{\\val{s03-H}}{\\kilo\\metre}.",
+      "problem": "Printed results do not follow from printed inputs. The script computes RT0/(Mg) with the unrounded M = 28.9644 g/mol (8434.66 m, printed 8.43 km), but the text prints M = 28.96 g/mol; from 288.15 K, 28.96 g/mol, g = 9.80665 m s-2 (P0.4) and R = 8.314 (C0.2) or exact R a student gets 8436 m = 8.44 km. Every value derived from the printed 8.43 km (s03-per1pct, s03-p5-x, s03-c1-hlog/hlin/hlim, s03-qe-x) inherits the mismatch.",
+      "rule": "checker_common_v4.md numbers role note ('printed results follow from printed inputs'); formatting.md §7",
+      "suggested_fix": "Either print M to the precision used (28.964 g/mol, or 28.9644 as Section 1.1 does in s11-air-M) or compute H from num(sig(M,4)); rerun and let the downstream keys follow (8.44 km would change P0.5's x to 0.0592 and may move C0.1's 170 m by 1 m).",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s03/src/ch00_03.tex",
+      "line": 40,
+      "quote": "The \\val{s03-ig-err}\\% by which the ideal gas law misses the pressure of nitrogen at \\SI{\\val{s03-ig-p}}{\\bar} equals the drop in air pressure between the floor of a laboratory and a point \\SI{\\val{s03-ig-h}}{\\metre} above it.",
+      "problem": "s03-ig-h (1.5 m) is computed from the unrounded error (0.0175%) times the unrounded 8434.66 m, but the text prints the error as 0.02% (one figure) and the length as 8.43 km; from the printed values the height is 0.0002 x 8430 m = 1.7 m. A two-figure result from a one-figure input also overstates its precision.",
+      "rule": "formatting.md §7 (significant figures follow from the inputs); checker_common_v4.md ('printed results follow from printed inputs')",
+      "suggested_fix": "Print the height to one figure ('about 2 m', sig(...,1)), which both the exact and the printed chains support, or compute it from num(s03-ig-err) and the printed 8.43 km.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s03/src/ch00_03_solutions.tex",
+      "line": 22,
+      "quote": "$\\num{\\val{s03-p3-tons}}\\times\\SI{\\val{s03-p3-tnt}}{\\joule}=\\SI{\\val{s03-p3-E1}}{\\joule}$ ... $\\num{\\val{s03-p3-kt}}\\times\\SI{\\val{s03-p3-tnt}}{\\joule}=\\SI{\\val{s03-p3-E2}}{\\joule}$",
+      "problem": "P0.3's solution writes Fermi's estimate as 1.0e4 tons and the official yield as 2.1e4 tons (two figures each) and then prints the energies to three figures, 4.18e13 J and 8.79e13 J. The ton of TNT is exact, so the results carry the two figures of the yields: 4.2e13 J and 8.8e13 J (the packet's own planning figure is 4.2e13 J). The ratio 0.48 and factor 2.1 are fine.",
+      "rule": "checker_numbers.md (results not more precise than their inputs); formatting.md §7",
+      "suggested_fix": "s03-p3-E1 = sci(p3_E1, 2), s03-p3-E2 = sci(p3_E2, 2); compute ratio and factor from the unrounded energies or from the printed two-figure values (both give 0.48 and 2.1).",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s03/src/ch00_03_solutions.tex",
+      "line": 67,
+      "quote": "$pV=\\SI{\\val{s03-c2-p}}{\\pascal}\\times\\SI{\\val{s03-c2-Vm3}}{\\metre\\cubed}$ ${}=\\SI{\\val{s03-c2-pV}}{\\joule}$ ... ${}=\\SI{\\val{s03-c2-RT}}{\\joule\\per\\mole}$",
+      "problem": "C0.2 is an order-of-magnitude estimate from 'about 500 mL', yet the solution carries 1.01325e5 Pa, 50.66 J, 2577 J/mol, 0.0197 mol, 1.19e22 and 1.11e-22 (three to six figures) before ending at 'about 1'. The section's own rule (text line 53: the result keeps one or two significant figures) and the brief's 'estimates print to one or two figures' suggest two figures throughout. The chain is arithmetically correct (registry derive gives 1.3).",
+      "rule": "formatting.md §7; section's own teaching on order-of-magnitude estimates",
+      "suggested_fix": "Carry two figures: n = 0.020 mol, 1.2e22 molecules, fraction 1.1e-22, product 1.3, about 1; give p as 1.0e5 Pa or keep the exact value but round the intermediates.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s03/compute/ch00/ch00_03.py",
+      "line": 441,
+      "quote": "c2_Tc = 37                                              # degrees Celsius, body temperature",
+      "problem": "Body temperature (37 °C) is a data value typed into the script with no registry entry. The packet names '37 °C (310 K)', and the registry's tidal-volume derive uses 310.15 K, but no registry key holds it.",
+      "rule": "CLAUDE.md hard rule 1 (data values come from registry/data.json)",
+      "suggested_fix": "Add a registry entry for normal human body temperature with a source (or state in the challenge that 37 °C is an assumed round value) and read it in the script.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s03/compute/ch00/ch00_03.py",
+      "line": 221,
+      "quote": "val.add(\"s03-onepct\", \"1\") ... val.add(\"s03-onehund\", \"0.01\") ... val.add(\"s03-twopct\", \"2\") ... f\"{sig(h1 / 1000, 2)} km: 1 percent low\" ... \"The two cannot be told apart below about half a kilometer.\"",
+      "problem": "The 1 percent limits and the altitudes are computed (bisection; h1 = 1.14 km, hlim = 170 m), as the brief asks, but several values next to them are typed: the threshold appears as the literal 0.01 in seven places and as the strings '1', '0.01' and '1 percent' (figure label, alt text, long description); s03-twopct is the typed string '2' guarded by an assert, while C0.1 prints the computed 2.0; 'about half a kilometer' and the axis range '0.6 to 1.05 bar' in the long description are typed. All match the computed values today, but they would not follow a change.",
+      "rule": "CLAUDE.md hard rule 1; figures_and_accessibility.md §5 (numbers in a long description come from the compute script)",
+      "suggested_fix": "Define THRESH = 0.01 once and derive s03-onepct, s03-onehund, the bisection targets and the figure strings from it; set s03-twopct = sig(100*x_ln_neg, 1); build the axis range and the 'half a kilometer' value from variables (or drop the latter).",
+      "confidence": "medium"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s03/compute/ch00/ch00_03.py",
+      "line": 83,
+      "quote": "p_id = rho * R * ig_T                                   # Pa, ideal-gas pressure at this density",
+      "problem": "The registry entry species.N2.isotherm_300K carries eos_R_note: 'rests on species.N2.eos.R; use that R, not CODATA, when reducing these data'. The script uses CODATA R (k_B N_A). The result is 0.0175% with CODATA R and 0.0180% with the EOS R; both print 0.02%, and s03-ig-h is 1.5 m either way, so nothing printed changes.",
+      "rule": "registry note on species.N2.isotherm_300K",
+      "suggested_fix": "Use DATA['species']['N2']['eos']['R'] for this reduction, as the registry note asks.",
+      "confidence": "high"
+    },
+    {
+      "id": "N9",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s03/src/ch00_03.tex",
+      "line": 74,
+      "quote": "and half an acre is $A_\\mathrm{s}=\\SI{\\val{s03-fr-A}}{\\metre\\squared}$",
+      "problem": "Franklin's 'perhaps half an acre' is printed as 2023 m² (four figures) in an order-of-magnitude estimate whose answer keeps two figures (2.5 nm). The conversion is right (0.5 x 4046.873 = 2023.4 m²), but four figures suggest a precision the guess does not have; the registry note itself says 'about 2,000 m2'. P0.1 repeats 2023 m².",
+      "rule": "brief: estimates print to one or two figures; style_guide.md §4",
+      "suggested_fix": "Print 'about 2.0e3 m²' (sci(fr_area, 2)) and compute d from that printed value (5e-6/2.0e3 = 2.5e-9 m, unchanged).",
+      "confidence": "medium"
+    },
+    {
+      "id": "N10",
+      "category": "units",
+      "severity": "suggestion",
+      "file": "sandboxes/s03/src/ch00_03_solutions.tex",
+      "line": 37,
+      "quote": "\\SI{\\val{s03-p4-psurf}}{\\hecto\\pascal} rather than \\SI{\\val{s03-p4-p0}}{\\pascal}",
+      "problem": "The two pressures being compared are in different units (985.50 hPa against 1.01325e5 Pa), so the reader cannot see the 2.7% difference at a glance.",
+      "rule": "formatting.md §7",
+      "suggested_fix": "Give both in hPa (985.50 hPa rather than 1013.25 hPa, from P0/100) or both in Pa.",
+      "confidence": "medium"
+    }
+  ]
+}

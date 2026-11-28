@@ -1,0 +1,111 @@
+{
+  "checker": "science",
+  "section": "25.3",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "ce643c2e2a1f3d7fb138af2f83e542e657ff2ce9bf6ff0e6479558d3bc666009",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "error",
+      "file": "sandboxes/s253/src/ch25_03.tex",
+      "line": 20,
+      "quote": "In a molecule with two identical nuclei, symmetry and nuclear spin remove half the levels.",
+      "problem": "True only for spinless nuclei such as 16O2. In N2 and H2 every level exists, with spin weights 2:1 or 1:3, which is exactly the misreading the section's own misconception box (lines 297-302) and the symmetry subsection (lines 225-228) correct. A student reading the lead learns that homonuclear molecules lack half their levels.",
+      "rule": "agents/checker_science.md (true as stated)",
+      "suggested_fix": "In a molecule with two identical nuclei, symmetry and nuclear spin remove half the levels or weight them unequally, and on average halve the count.",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s253/src/ch25_03.tex",
+      "line": 429,
+      "quote": "Hydrogen for storage is accordingly converted to para-hydrogen over a catalyst while it is liquefied, before it reaches tanks such as the one in Figure~\\ref{fig-ch25-trr-sphere}.",
+      "problem": "Orchestrator's question. Woolley, Scott and Brickwedde 1948, as the registry records it (species.H2.ortho_para_conversion_liquid_wsb1948), gives the uncatalyzed rate constant k1 and the sentence 'Paramagnetic substances increase the rate of conversion'. Its note says the paper gives no storage or boil-off figure, and the registry notes list liquid-hydrogen storage practice as missing. The 1948 compilation predates industrial liquid-hydrogen storage, so it cannot back a statement of industrial practice, including when the conversion is done ('while it is liquefied'). What the book can back is the inference from its own numbers: the conversion heat exceeds the enthalpy of vaporization, and the uncatalyzed rate boils off about 1% per hour. So the liquid must be converted before storage, and paramagnetic substances speed the conversion. The box's first sentence ('Liquid hydrogen made from room-temperature gas keeps the high-temperature mixture') also conflicts with the claim that it is converted during liquefaction; it holds only without a catalyst.",
+      "rule": "style_guide.md §10; packet §5 and §10 (catalyst in liquefaction only with a registry source)",
+      "suggested_fix": "Line 420: 'Liquid hydrogen made from room-temperature gas without a catalyst keeps ...'. Line 429: 'Hydrogen for storage must accordingly be converted to para-hydrogen before it reaches tanks such as the one in Figure~\\ref{fig-ch25-trr-sphere}, with a paramagnetic catalyst to speed the conversion.'",
+      "confidence": "high"
+    },
+    {
+      "id": "S3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s253/src/ch25_03.tex",
+      "line": 426,
+      "quote": "\\val{s253-ip-ratio-pct}\\% more than the $\\val{s253-dvaph-h2}\\ \\mathrm{kJ\\,mol^{-1}}$ needed to boil it",
+      "problem": "Outside my categories. This prints '20% more', but the printed inputs give 1.06/0.905 = 1.17, so 17% (the unrounded 1.0635/0.9045 gives 1.176, 18%). The script rounds the ratio to 1.2 (s253-ip-ratio, two figures) and then takes 100 × (1.2 − 1), rounding twice. A student who checks the printed numbers gets 17%.",
+      "rule": "formatting.md §7 (printed results follow from printed inputs; no re-rounding)",
+      "suggested_fix": "In ch25_03.py compute s253-ip-ratio-pct as sig(100*(ip_heat/dvaph - 1), 2) from the printed 1.06 and 0.905 (17), not from the rounded ratio. The writer note's '20% more' changes with it.",
+      "confidence": "high"
+    },
+    {
+      "id": "S4",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s253/src/ch25_03.tex",
+      "line": 184,
+      "quote": "The integral is\n\\val{s253-f1-r5}\\% low at $T=5\\Theta_\\mathrm{R}$ and \\val{s253-f1-r10}\\% low at $10\\Theta_\\mathrm{R}$",
+      "problem": "Outside my categories. The script computes 100 × (sum/integral − 1), which is how far the sum lies above the integral: 6.9% at 5 Θ_R (sum 5.347) and 3.4% at 10 Θ_R (sum 10.340). Measured against the sum, the integral is 6.5% and 3.3% low. The long description words it correctly ('6.9 percent above the integral').",
+      "rule": "agents/checker_science.md (true as stated)",
+      "suggested_fix": "The sum lies \\val{s253-f1-r5}\\% above the integral at $T=5\\Theta_\\mathrm{R}$ and \\val{s253-f1-r10}\\% above at $10\\Theta_\\mathrm{R}$, ...",
+      "confidence": "high"
+    },
+    {
+      "id": "S5",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s253/src/ch25_03.tex",
+      "line": 145,
+      "quote": "The volume correction of Section~\\ref{sec-ch04-entropy} already removed that part for nitrogen.",
+      "problem": "Section 4.2's correction expanded nitrogen vapor to the volume per mole of benzene vapor (R ln(T_b,benzene/T_b,N2)). It did not remove the helium-to-nitrogen volume factor of 18 named in the previous sentence. As written, a student would think 4.2 corrected for the helium–nitrogen volume ratio, and 'the remaining shortfall' loses its reference point.",
+      "rule": "checker_common_v4.md (what the section cites from Chapters 0-24 is what those sections say)",
+      "suggested_fix": "A volume correction like the one Section~\\ref{sec-ch04-entropy} applied to nitrogen removes that part.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s253/src/ch25_03.tex",
+      "line": 443,
+      "quote": "Liquid hydrogen must be converted to para-hydrogen before it is stored, or the heat released by its slow conversion boils it away.",
+      "problem": "'Boils it away' overstates. In a vented, ideally insulated tank, the boil-off gas carries unconverted ortho molecules with it, so not all the conversion heat is released in the liquid. With Woolley's second-order law, the ortho fraction obeys dx/dt = −k1 x² whatever the evaporation, and ln(n/n0) = −(Δε/Δ_vap H)(x0 − x). That gives about 18% boiled off in the first day, about 50% in a week, and 1 − exp(−1.569 × 0.749) ≈ 69% in the limit (computed from the section's 1.419 kJ/mol step, 0.905 kJ/mol and 0.749). The In practice's comparison of the heats (complete conversion releases more than Δ_vap H) is correct as a statement about heats. The registry note's 'can boil off all the liquid' makes the same slip.",
+      "rule": "agents/checker_science.md (true as stated)",
+      "suggested_fix": "... or the heat released by its slow conversion boils much of it away.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S7",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s253/src/ch25_03.tex",
+      "line": 171,
+      "quote": "For hydrogen alone we use $\\tilde{B}_0=\\val{s253-h2-b0}\\ \\mathrm{cm^{-1}}$,\nbecause only $\\tilde{B}_0$ reproduces its tabulated properties.",
+      "problem": "The reason reads as curve fitting. The physical reason is that below a few thousand kelvin nearly every molecule is in the vibrational ground level, whose rotational constant is B̃0. For hydrogen, B̃0 lies 2.5% below B̃e (α_e is large), while for the other molecules the difference is a fraction of a percent. With B̃e the para curve misses Woolley's table by up to 1.7 percentage points; with B̃0, by 0.10.",
+      "suggested_fix": "... because nearly all molecules are in the vibrational ground level, whose constant $\\tilde{B}_0$ lies \\val{...}\\% below $\\tilde{B}_\\mathrm{e}$ for this light molecule but within a fraction of a percent for the others.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S8",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s253/src/ch25_03_solutions.tex",
+      "line": 17,
+      "quote": "A helium atom's is about the size of an atom, which matters only where atoms are packed closely, as in liquid helium.",
+      "problem": "This mixes temperatures. The 50 pm value is for 310 K, where helium cannot be liquid. Liquid helium shows quantum behavior at 4 K, where Λ is 425 pm (the Quick example), eight times longer.",
+      "suggested_fix": "... which matters only where atoms are packed closely and cold, as in liquid helium at \\SI{\\val{s253-tb-he}}{\\kelvin}, where $\\Lambda$ is \\SI{\\val{s253-qk-lam}}{\\pico\\metre}.",
+      "confidence": "medium"
+    }
+  ]
+}

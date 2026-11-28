@@ -1,0 +1,411 @@
+% Section 26.2 Statistical entropy (Part V wave, writer draft 2026-11-15).
+% Every number comes from compute/ch26/ch26_02.py through \val{s262-...}.
+\section{Statistical entropy}\label{sec-ch26-entropy}
+\keyidea{The entropy of an ideal gas follows from its partition function and agrees with
+calorimetry, except where a crystal such as CO or ice kept a residual entropy, which the
+difference measures.}
+The tables list the standard molar entropy of argon at \SI{\val{s262-T}}{\kelvin} as
+$(\val{s262-ar-tab}\pm\val{s262-ar-unc})~\mathrm{J\,K^{-1}\,mol^{-1}}$, and that number was
+computed, not measured with a calorimeter. It follows, to the last printed figure, from argon's
+molar mass, the temperature, the standard pressure, and three constants of nature, without a
+single heat capacity. Chapter~4 reached entropies by the other route, building them from heat
+capacities measured from a few kelvin upward (Section~\ref{sec-ch04-thirdlaw}). Here the same
+entropy follows from the partition function of Chapter~25, for atoms through the Sackur--Tetrode
+equation and for molecules with a smaller share added by rotation and vibration. The two routes
+agree for most substances, and the interesting cases are those where they do not. There the computed entropy is
+the larger one, and the difference is the residual entropy that a crystal kept on cooling, which
+is how residual entropy was discovered.
+
+\subsection{Entropy from the partition function}
+
+The entropy of a sample is its energy divided by the temperature plus $k_\mathrm{B}$ times the
+logarithm of its partition function. We show this first for $N$ independent molecules that can be
+told apart, such as molecules held at the sites of a crystal. The entropy is
+$S=k_\mathrm{B}\ln W$ (Section~\ref{sec-ch04-spontaneous}, Eq.~\ref{eq-ch04-spo-boltzmann}), and
+the number of microstates of a configuration, in which $N_i$ molecules occupy the molecular state
+of energy $\varepsilon_i$, is (Section~\ref{sec-ch25-boltzmann})
+\[
+  W=\frac{N!}{N_0!\,N_1!\,N_2!\cdots},
+\]
+the count of Eq.~\ref{eq-ch04-spo-binom} extended from two halves of a box to many states. In a
+macroscopic sample nearly all microstates belong to configurations that cannot be told apart from
+the most probable one. The logarithm of the $W$ of that configuration therefore equals the
+logarithm of the total number of microstates to within a negligible fraction, and it gives the
+entropy. We measure every energy from the lowest state, as
+Section~\ref{sec-ch25-partition} does, so that $U$ is the energy above it.
+
+Three steps, each familiar from earlier chapters, turn this count into the thermodynamic
+entropy. First, Stirling's approximation, $\ln N!\approx N\ln N-N$
+(Section~\ref{sec-ch07-ideal}), applied to every factorial gives
+$\ln W=N\ln N-N-\sum_i(N_i\ln N_i-N_i)$, in which the two $-N$ terms cancel because
+$\sum_i N_i=N$. For the same reason $N\ln N=\sum_i N_i\ln N$, and with
+$\ln a-\ln b=\ln(a/b)$,
+\begin{align*}
+  \ln W&=N\ln N-\sum_i N_i\ln N_i\\
+  &=-\sum_i N_i\ln\frac{N_i}{N}.
+\end{align*}
+Second, the Boltzmann distribution fixes the fractions, $N_i/N=\mathrm{e}^{-\beta\varepsilon_i}/q$
+(Sections~\ref{sec-ch25-boltzmann} and~\ref{sec-ch25-partition}), so that by the same rule and
+$\ln\mathrm{e}^x=x$, $\ln(N_i/N)=-\beta\varepsilon_i-\ln q$. The sum then splits into two pieces,
+\begin{align*}
+  \ln W&=\beta\sum_i N_i\varepsilon_i+N\ln q\\
+  &=\beta U+N\ln q,
+\end{align*}
+because $\sum_i N_i\varepsilon_i$ is the total energy $U$. Third, with $\beta=1/k_\mathrm{B}T$ and
+$N\ln q=\ln q^N$, the entropy $k_\mathrm{B}\ln W$ is $S=U/T+k_\mathrm{B}\ln q^N$. For molecules
+that can be told apart, $q^N$ is the canonical partition function $Q$ of
+Section~\ref{sec-ch26-canonical}. For a sample of any kind, the same count can be made for a large
+number of copies of the sample, the canonical ensemble of Section~\ref{sec-ch26-canonical}. The
+copies take the place of the molecules, the states of the whole sample, with energies $E_i$, take
+the place of the molecular states, and their fractions are $\mathrm{e}^{-\beta E_i}/Q$. The same
+three steps then give, per copy, the result with $Q$ in place of $q^N$, for any sample at fixed
+temperature, interacting or not,
+\begin{equation}
+  S=\frac{U}{T}+k_\mathrm{B}\ln Q.
+  \label{eq-ch26-ent-SQ}
+\end{equation}
+This is the formula that Section~\ref{sec-ch04-spontaneous} promised and
+Section~\ref{sec-ch25-boltzmann} began to develop, now in a form that needs only the energy levels.
+Its two terms have a plain reading. The partition function counts the states within reach of the
+sample, each weighted by its Boltzmann factor, which is smaller than 1 for every state above the
+lowest. The term $U/T$ makes up for this weighting, and it grows with the energy that the sample
+actually holds above its lowest state.
+
+In a gas the molecules cannot be told apart, and $Q=q^N/N!$. With Stirling's approximation this
+becomes $\ln Q=N\ln(q/N)+N$ (Section~\ref{sec-ch26-canonical}), and with $N$ taken out as a common
+factor, Eq.~\ref{eq-ch26-ent-SQ} gives the entropy of an ideal gas of independent molecules,
+\begin{equation}
+  S=\frac{U}{T}+Nk_\mathrm{B}\left[\ln\frac{q}{N}+1\right].
+  \label{eq-ch26-ent-Sq}
+\end{equation}
+An entropy computed in this way, from molecular energy levels through a partition function, is a
+\term{statistical entropy}, to set it apart from the calorimetric entropy of
+Eq.~\ref{eq-ch04-thl-abs}. The partition function is a product of one factor for each kind of
+motion, $q=q_\mathrm{T}q_\mathrm{R}q_\mathrm{V}q_\mathrm{E}$ (Section~\ref{sec-ch25-transrot}),
+and the energy is a sum of the energies of the motions (Section~\ref{sec-ch25-energy}). The molar
+entropy of a gas accordingly splits into contributions $S_\mathrm{T}$, $S_\mathrm{R}$, $S_\mathrm{V}$, and
+$S_\mathrm{E}$ from translation, rotation, vibration, and the electronic state. The $1/N$ and the
+$+1$ come from the $N!$, which concerns the molecules moving through the container, so both belong
+to translation.
+
+\begin{mathnote}
+The logarithm of a product is the sum of the logarithms of its factors, $\ln(ab)=\ln a+\ln b$
+(Section~\ref{sec-ch04-spontaneous}). Because $q/N=(q_\mathrm{T}/N)\,q_\mathrm{R}q_\mathrm{V}q_\mathrm{E}$,
+the rule gives $\ln(q/N)=\ln(q_\mathrm{T}/N)$ ${}+\ln q_\mathrm{R}$
+${}+\ln q_\mathrm{V}+\ln q_\mathrm{E}$, one term for each motion.
+\end{mathnote}
+
+The third law follows from Eq.~\ref{eq-ch26-ent-SQ} in its low-temperature limit. As $T\to0$
+only the lowest states of the sample remain populated. The energy $U$ above the lowest state then
+falls with the Boltzmann factor of the first excited state, exponentially and so faster than $T$,
+and $U/T$ vanishes. The partition function approaches the number of states of lowest energy, and $S$ approaches
+$k_\mathrm{B}$ times its logarithm, which is zero for a crystal with a single lowest state, the
+third law of Section~\ref{sec-ch04-thirdlaw}. A crystal of carbon monoxide keeps
+$S=Nk_\mathrm{B}\ln2$ not because its lowest state is degenerate but rather because its molecules
+freeze in their orientations, CO or OC, long before they could sort into the ordered arrangement
+of lowest energy (Section~\ref{sec-ch04-thirdlaw}). Such a crystal is not at equilibrium, and its
+residual entropy is the count of the arrangements it froze in.
+
+\subsection{A monatomic gas: the Sackur--Tetrode equation}
+
+An atom of a noble gas has no rotation or vibration, and its electronic ground state is
+nondegenerate. Its partition function is that of translation alone, $q=q_\mathrm{T}=V/\Lambda^3$,
+where $\Lambda=h/(2\pi mk_\mathrm{B}T)^{1/2}$ is the thermal wavelength of an atom of mass $m$
+(Section~\ref{sec-ch25-transrot}), and its energy is $U=\frac{3}{2}Nk_\mathrm{B}T$
+(Section~\ref{sec-ch25-energy}). That energy per molecule, $-\partial\ln q/\partial\beta$, becomes
+$k_\mathrm{B}T^2(\partial\ln q/\partial T)_V$ by the chain rule, since
+$\mathrm{d}\beta/\mathrm{d}T=-1/k_\mathrm{B}T^2$. Because $\Lambda^3$ varies as $T^{-3/2}$, the
+partition function varies as $T^{3/2}$, and $U=Nk_\mathrm{B}T^2(\partial\ln q/\partial T)_V$ gives
+the same $\frac{3}{2}Nk_\mathrm{B}T$ in one line.
+
+\begin{mathnote}
+The derivative of the logarithm of a power follows from the power rule for logarithms,
+$\ln T^n=n\ln T$, and from $\mathrm{d}\ln T/\mathrm{d}T=1/T$ (Section~\ref{sec-ch00-calculus}).
+Together, $\mathrm{d}\ln T^n/\mathrm{d}T=n/T$, whatever constant multiplies $T^n$, because the
+logarithm of that constant does not change with $T$. With $n=3/2$, $T^2\times\frac{3}{2}/T=
+\frac{3}{2}T$.
+\end{mathnote}
+
+Inserting $U$ and $q$ into Eq.~\ref{eq-ch26-ent-Sq} gives
+$S=Nk_\mathrm{B}[\ln(V/N\Lambda^3)+\frac{5}{2}]$, with $\frac{3}{2}$ from the energy and $1$ from
+the $N!$. For one mole of ideal gas at the standard pressure, $Nk_\mathrm{B}=R$ and
+$V/N=k_\mathrm{B}T/p^\circ$, and the standard molar entropy is
+\begin{align}
+  S_\mathrm{m}^\circ &= R\left[\ln\frac{k_\mathrm{B}T}{p^\circ\Lambda^3}+\frac{5}{2}\right],
+  \label{eq-ch26-ent-st}\\
+  \Lambda &= \frac{h}{(2\pi mk_\mathrm{B}T)^{1/2}},\notag
+\end{align}
+the \term{Sackur--Tetrode equation}. The argument of the logarithm is the number of translational
+states per atom at $p^\circ$, the $q_\mathrm{T}/N$ of Section~\ref{sec-ch25-transrot}, and each
+factor in it says how the entropy responds to one variable. A heavier atom has a shorter $\Lambda$
+and more states, and the entropy grows as $\frac{3}{2}R\ln m$. A higher temperature both shortens
+$\Lambda$ and enlarges the volume per atom, and the entropy grows as $\frac{5}{2}R\ln T$. A higher
+pressure shrinks the volume per atom, and the entropy falls as $R\ln p$, which is the isothermal
+result of Eq.~\ref{eq-ch04-ent-iso} written with pressures. The slope with temperature is
+$(\partial S_\mathrm{m}^\circ/\partial T)_p=\frac{5}{2}R/T$, or
+\SI{\val{s262-slope}}{\joule\per\kelvin\squared\per\mole} at \SI{\val{s262-T}}{\kelvin}. Since
+$C_{p,\mathrm{m}}=\frac{5}{2}R$ for a monatomic gas (Section~\ref{sec-ch02-heatcap}), the slope is
+$C_{p,\mathrm{m}}/T$, which is Eq.~\ref{eq-ch04-ent-heat} in differential form.
+
+\begin{example}{The entropy of argon from its mass}
+\label{ex-ch26-ent-argon}
+What is the standard molar entropy of argon at \SI{\val{s262-T}}{\kelvin}, computed from its molar
+mass, \SI{\val{s262-ar-M}}{\gram\per\mole}, alone? How does it compare with the tabulated value,
+$(\val{s262-ar-tab}\pm\val{s262-ar-unc})~\mathrm{J\,K^{-1}\,mol^{-1}}$?
+
+\step{Method} We evaluate Eq.~\ref{eq-ch26-ent-st} at $p^\circ=\SI{\val{s262-p0}}{\bar}$ with
+$k_\mathrm{B}$, $h$, and $N_\mathrm{A}$, which are exact by the definition of the SI. Because the
+comparison is at the sixth figure, we carry six or seven figures through the chain, more than the
+four the book uses for constants elsewhere.
+
+\step{Answer} With $M=\val{s262-ar-M}\times10^{-3}~\mathrm{kg\,mol^{-1}}$ and
+$N_\mathrm{A}=\val{s262-NA-m}\times10^{\val{s262-NA-e}}~\mathrm{mol^{-1}}$, the mass of one atom is
+$m=M/N_\mathrm{A}$ ${}=\val{s262-ar-m-m}\times10^{\val{s262-ar-m-e}}~\mathrm{kg}$. The thermal wavelength is
+\begin{align*}
+  \Lambda &= \frac{h}{(2\pi mk_\mathrm{B}T)^{1/2}}\\
+  &= \SI{\val{s262-ar-L}}{\pico\metre},
+\end{align*}
+with $h=\val{s262-h-m}\times10^{\val{s262-h-e}}~\mathrm{J\,s}$ and
+$k_\mathrm{B}=\val{s262-kB-m}\times10^{\val{s262-kB-e}}~\mathrm{J\,K^{-1}}$, so that
+$\Lambda^3=\val{s262-ar-L3-m}\times10^{\val{s262-ar-L3-e}}~\mathrm{m^3}$. The volume per atom at
+$p^\circ$ is $k_\mathrm{B}T/p^\circ=\val{s262-ar-v-m}\times10^{\val{s262-ar-v-e}}~\mathrm{m^3}$, and
+the ratio of the two is the number of translational states per atom,
+\[
+  \frac{k_\mathrm{B}T}{p^\circ\Lambda^3}=\val{s262-ar-q-m}\times10^{\val{s262-ar-q-e}}.
+\]
+Its natural logarithm is \val{s262-ar-ln}, and adding $\frac{5}{2}$ gives \val{s262-ar-sum}. With
+$R=\SI{\val{s262-R7}}{\joule\per\kelvin\per\mole}$,
+\[
+  S_\mathrm{m}^\circ=\SI{\val{s262-ar-S}}{\joule\per\kelvin\per\mole},
+\]
+equal to the tabulated value to the last figure and well inside its stated uncertainty. Natural
+argon is a mixture of isotopes, but the average mass serves, because the mass enters only through a
+logarithm. The entropy of mixing the isotopes is left out of tabulated entropies by convention,
+since no chemical change alters it.
+
+\step{Your turn} Compute the standard molar entropy of neon at \SI{\val{s262-T}}{\kelvin} from its
+molar mass, \SI{\val{s262-ne-M}}{\gram\per\mole}, and say why it is lower than that of argon.
+[Answer: \SI{\val{s262-ne-S}}{\joule\per\kelvin\per\mole}, against the tabulated
+\SI{\val{s262-ne-tab}}{\joule\per\kelvin\per\mole}; the lighter atom has a longer thermal wavelength,
+\SI{\val{s262-ne-L}}{\pico\metre} against \SI{\val{s262-ar-L3sig}}{\pico\metre}, and fewer
+translational states.]
+\end{example}
+
+The other noble gases agree with the tables as closely as argon does, with helium at
+\SI{\val{s262-he-S}}{\joule\per\kelvin\per\mole} and xenon at
+\SI{\val{s262-xe-S}}{\joule\per\kelvin\per\mole}, both equal to the tabulated values. Over all
+five stable noble gases the largest difference is \SI{\val{s262-noble-maxdiff}}{\joule\per\kelvin\per\mole}.
+The whole gap of \SI{\val{s262-xe-he-diff}}{\joule\per\kelvin\per\mole} between xenon and helium is
+the mass term $\frac{3}{2}R\ln(M_\mathrm{Xe}/M_\mathrm{He})$. Agreement this close is expected,
+because tables of gas entropies are computed from molecular data in this way; the calculation is
+more precise than any calorimeter. The test of the theory against experiment is the
+comparison with calorimetry, to which we return below.
+
+The Sackur--Tetrode equation, like every result built on $Q=q^N/N!$, holds only while every atom
+has many translational states, $k_\mathrm{B}T/p\Lambda^3\gg1$, so that two atoms hardly ever compete for the same
+state and the division by $N!$ is accurate (Section~\ref{sec-ch26-canonical}). As $T\to0$ the
+logarithm runs to minus infinity, and so would the entropy, in conflict with the third law; long
+before that point the gas condenses, and the equation no longer describes it. For argon at room
+temperature and \SI{\val{s262-p0}}{\bar}, about $\val{s262-ar-qT-round}\times10^{\val{s262-ar-qT-round-e}}$
+states per atom leave a wide margin.
+
+The same equation puts Section~\ref{sec-ch04-entropy}'s exceptions to Trouton's rule into numbers.
+Helium vapor at its normal boiling point, \SI{\val{s262-he-Tb}}{\kelvin} and \val{s262-atm1}~atm, has a
+Sackur--Tetrode entropy of only \SI{\val{s262-he-Sb}}{\joule\per\kelvin\per\mole}, because its
+atoms reach few translational states at so low a temperature (Section~\ref{sec-ch25-transrot}).
+The condition $k_\mathrm{B}T/p\Lambda^3\gg1$ holds only marginally here, and the real vapor is
+denser than an ideal gas; both corrections lower the entropy, so this is an upper estimate.
+Because the entropy of the liquid cannot be negative (Section~\ref{sec-ch04-thirdlaw}), the
+entropy of vaporization cannot exceed that of the vapor. Indeed it is
+\SI{\val{s262-he-dvapS}}{\joule\per\kelvin\per\mole}, less than a quarter of the
+\SI{\val{s262-trouton}}{\joule\per\kelvin\per\mole} of Trouton's rule. The rule fails for helium not
+because its liquid is unusual but rather because its vapor holds too little entropy to supply the
+usual jump.
+
+\subsection{Rotation and vibration}
+
+Molecules add rotation and vibration to translation, and each adds its own term to the molar
+entropy. For a linear molecule well above its rotational temperature, $q_\mathrm{R}=T/\sigma
+\Theta_\mathrm{R}$ (Section~\ref{sec-ch25-transrot}) and the rotational energy is $RT$ per mole
+(Section~\ref{sec-ch25-energy}), so the rotational term of Eq.~\ref{eq-ch26-ent-Sq}, $U_\mathrm{R}/T+
+R\ln q_\mathrm{R}$, is
+\begin{equation}
+  S_\mathrm{R}=R\left[\ln\frac{T}{\sigma\Theta_\mathrm{R}}+1\right].
+  \label{eq-ch26-ent-rot}
+\end{equation}
+For a vibration with $q_\mathrm{V}=1/(1-\mathrm{e}^{-\Theta_\mathrm{V}/T})$
+(Section~\ref{sec-ch25-partition}, energies measured from $v=0$) and molar energy
+$R\Theta_\mathrm{V}/(\mathrm{e}^{\Theta_\mathrm{V}/T}-1)$ (Section~\ref{sec-ch25-energy}), each mode
+contributes, after the energy is divided by $T$ and with $\ln[1/(1-x)]=-\ln(1-x)$,
+\begin{align}
+  S_\mathrm{V} &= R\left[\frac{\Theta_\mathrm{V}/T}{\mathrm{e}^{\Theta_\mathrm{V}/T}-1}\right.\notag\\
+  &\quad\left.{}-\ln\left(1-\mathrm{e}^{-\Theta_\mathrm{V}/T}\right)\right].
+  \label{eq-ch26-ent-vib}
+\end{align}
+When $\Theta_\mathrm{V}\gg T$ both terms vanish, because the molecule stays in $v=0$ and has a
+single vibrational state to be in. An electronic ground level with $g_0$ states adds
+$S_\mathrm{E}=R\ln g_0$, zero for the closed-shell molecules of this subsection. We take
+$\Theta_\mathrm{R}$ from the equilibrium rotational constant and $\Theta_\mathrm{V}$ from the
+harmonic wavenumber, as Chapter~25 does, which treats the molecule as a rigid rotor and a
+harmonic oscillator.
+
+Dividing by the symmetry number $\sigma$ of Section~\ref{sec-ch25-transrot} is how the tables
+leave the nuclear spins out of the entropy. In $\mathrm{N_2}$ and $\mathrm{CO_2}$, two identical
+nuclei allow only half of the rotational states for each arrangement of the nuclear spins
+(Section~\ref{sec-ch22-bands}). Dividing by $\sigma=2$ removes that half on average, and
+$q_\mathrm{R}$ then counts rotational states as if the nuclei had no spin. Tabulated entropies
+leave out the entropy of the nuclear spins because no chemical change alters it.
+
+\begin{quick}
+For $\mathrm{N_2}$ at \SI{\val{s262-T}}{\kelvin}, $\Theta_\mathrm{R}=\SI{\val{s262-n2-thR}}{\kelvin}$
+and $\sigma=2$, so $q_\mathrm{R}=\val{s262-T}/(2\times\val{s262-n2-thR})$ ${}=\val{s262-n2-qR}$
+and $\ln q_\mathrm{R}=\val{s262-n2-lnqR}$. By Eq.~\ref{eq-ch26-ent-rot},
+$S_\mathrm{R}=\SI{\val{s262-R4}}{\joule\per\kelvin\per\mole}\times\val{s262-n2-lnqR1}$
+${}=\SI{\val{s262-n2-SR}}{\joule\per\kelvin\per\mole}$.
+\end{quick}
+
+Table~\ref{tab-ch26-ent-motions} collects the contributions for nitrogen, carbon monoxide, and
+carbon dioxide. The rotational entropy of CO is larger than that of $\mathrm{N_2}$ by $R\ln2$ and
+a little more, because its symmetry number is 1 rather than 2 and its rotational temperature is
+slightly smaller. For each gas the sum falls short of the tabulated entropy by at most
+\SI{\val{s262-t1-maxshort}}{\joule\per\kelvin\per\mole}, a few hundredths of a percent. The
+shortfall is the price of the rigid rotor and the harmonic oscillator; the tables include small
+corrections for the stretching of a rotating molecule and for the anharmonicity of its vibration. For nitrogen most of
+the gap closes when the rotational constant of the lowest vibrational level replaces the
+equilibrium one, which raises the sum to \SI{\val{s262-n2-B0-S}}{\joule\per\kelvin\per\mole}
+against the tabulated \SI{\val{s262-t1-n2-tab}}{\joule\per\kelvin\per\mole}.
+
+\begin{table}[!tb]
+  \centering
+  \caption{Translation supplies most of the entropy of a small molecule, and the three
+  contributions add up to the tabulated entropy within a few hundredths of a percent. Contributions
+  to the standard molar entropy at \SI{\val{s262-T}}{\kelvin} and \SI{\val{s262-p0}}{\bar}, computed
+  from Eq.~\ref{eq-ch26-ent-st}, Eq.~\ref{eq-ch26-ent-rot}, and Eq.~\ref{eq-ch26-ent-vib} with the
+  measured molecular constants; the last row is tabulated.}
+  \label{tab-ch26-ent-motions}
+  \tablefont
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Contribution & $\mathrm{N_2}$ & CO & $\mathrm{CO_2}$\\
+    \midrule
+    $S_\mathrm{T}$/(\si{\joule\per\kelvin\per\mole}) & \val{s262-t1-n2-T} & \val{s262-t1-co-T} & \val{s262-t1-co2-T}\\
+    $S_\mathrm{R}$/(\si{\joule\per\kelvin\per\mole}) & \val{s262-t1-n2-R} & \val{s262-t1-co-R} & \val{s262-t1-co2-R}\\
+    $S_\mathrm{V}$/(\si{\joule\per\kelvin\per\mole}) & \val{s262-t1-n2-V} & \val{s262-t1-co-V} & \val{s262-t1-co2-V}\\
+    Sum/(\si{\joule\per\kelvin\per\mole}) & \val{s262-t1-n2-sum} & \val{s262-t1-co-sum} & \val{s262-t1-co2-sum}\\
+    Tabulated $S_\mathrm{m}^\circ$/(\si{\joule\per\kelvin\per\mole}) & \val{s262-t1-n2-tab} & \val{s262-t1-co-tab} & \val{s262-t1-co2-tab}\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{The symmetry number is 2 for $\mathrm{N_2}$ and $\mathrm{CO_2}$ and 1 for CO; the bend
+  of $\mathrm{CO_2}$ is counted twice, because it is doubly degenerate, and the rotational
+  constant of $\mathrm{CO_2}$ is that of the lowest vibrational level, the only one tabulated. All
+  three molecules have a nondegenerate electronic ground state, so $S_\mathrm{E}=0$.}
+\end{table}
+
+Carbon dioxide, the third gas of the table, shows where vibration begins to count at room
+temperature. Of its four modes
+(Section~\ref{sec-ch22-normalmodes}), the two stretches have characteristic temperatures far above
+room temperature and add almost nothing. The doubly degenerate bend, at
+$\Theta_\mathrm{V}=\SI{\val{s262-co2-thVbend}}{\kelvin}$, contributes
+\SI{\val{s262-co2-SVbend}}{\joule\per\kelvin\per\mole}, \val{s262-co2-share-V}\% of the total.
+
+\begin{misconception}
+\textit{Some students expect most of the entropy of a gas of molecules to sit in rotation and
+vibration, because those are the motions that atoms lack.}
+For nitrogen at \SI{\val{s262-T}}{\kelvin}, translation supplies \val{s262-n2-share-T}\% of the
+entropy and rotation \val{s262-n2-share-R}\%, while vibration adds only
+\SI{\val{s262-n2-SV}}{\joule\per\kelvin\per\mole} (Table~\ref{tab-ch26-ent-motions}). Each motion
+contributes about $R$ times the logarithm of its number of accessible states. A molecule in a gas
+at \SI{\val{s262-p0}}{\bar} reaches vastly more translational than rotational states
+(Section~\ref{sec-ch25-transrot}), and the two logarithms are \val{s262-n2-lnqT} and
+\val{s262-n2-lnqR}.
+Vibration matters only where $\Theta_\mathrm{V}$ is not far above $T$, as for the bend of
+$\mathrm{CO_2}$, and not for nitrogen, whose $\Theta_\mathrm{V}$ is \SI{\val{s262-n2-thV}}{\kelvin}.
+\end{misconception}
+
+\subsection{Two routes to the same entropy}
+
+A gas now has two entropies that can be compared, one counted from its molecular levels and one
+built from heat capacities measured on the crystal, the liquid, and the gas
+(Eq.~\ref{eq-ch04-thl-abs}). For a gas the calorimetric route is long. It integrates $C_p/T$ over
+the crystal and over the liquid, each up to its transition, and adds the enthalpies of fusion and
+vaporization, each divided by the temperature of its transition, all measured separately. A small correction then converts the real vapor to the ideal
+gas of the standard state. For most substances the
+two routes agree within the uncertainty of the
+calorimetry, which is why the tables can use the more precise statistical value. That agreement is
+the experimental test of everything in this chapter so far, because the calorimetric route knows
+nothing of partition functions.
+
+Carbon monoxide fails the test, and in an instructive direction. Its statistical entropy, from
+Table~\ref{tab-ch26-ent-motions}, is \SI{\val{s262-t1-co-sum}}{\joule\per\kelvin\per\mole}, in
+good agreement with the tabulated \SI{\val{s262-co-tab3}}{\joule\per\kelvin\per\mole}. Notice
+that the tabulated value is itself statistical, so this agreement is not the test. The
+calorimetric entropy is smaller. In 1932 Clayton and Giauque built it up to the boiling point from
+their heat capacities of solid and liquid carbon monoxide and its enthalpies of transition, and
+found it \SI{\val{s262-co-res}}{\joule\per\kelvin\per\mole} below the statistical entropy of the gas
+at that temperature (Figure~\ref{fig-ch26-ent-routes}). For a crystal whose molecules are frozen
+at random as CO or OC, the count of Section~\ref{sec-ch04-thirdlaw} is
+$R\ln2=\SI{\val{s262-Rln2}}{\joule\per\kelvin\per\mole}$. The measured excess is somewhat below this count. A crystal in which
+neighboring molecules had begun to line up before they lost the ability to turn would keep less
+than $R\ln2$, which is probably what happened.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch26_02_routes}{\val{s262-fig-alt}}{\val{s262-fig-long}}
+  \caption{The statistical entropy exceeds the calorimetric one by about the count of frozen-in
+  arrangements: for ice in good agreement with it, for carbon monoxide somewhat below it. Bars,
+  measured residual entropies, the statistical entropy of the gas minus the calorimetric entropy
+  built from heat capacities measured at low temperatures and extrapolated to absolute zero; error
+  bar, the uncertainty stated for ice (the source quoted for carbon monoxide gives none). Dashed lines, the counts $R\ln2$ for random
+  orientations of CO and Pauling's $R\ln\frac{3}{2}$ for ice (Section~\ref{sec-ch04-thirdlaw}). A
+  substance that forms a perfect crystal has no excess and is not shown.}
+  \label{fig-ch26-ent-routes}
+\end{figure}
+
+Ice tells the same story as carbon monoxide, and here the match with the count is closer. The
+statistical entropy of water vapor exceeds the
+calorimetric one by $(\val{s262-ice-meas}\pm\val{s262-ice-meas-unc})~\mathrm{J\,K^{-1}\,mol^{-1}}$,
+as Giauque and Stout measured in 1936, and Pauling's count of the hydrogen arrangements allowed by
+the ice rules gives $R\ln\frac{3}{2}=\SI{\val{s262-Rln32}}{\joule\per\kelvin\per\mole}$
+(Derivation~\ref{der-ch04-thl-ice}). Residual entropy was found in exactly this way, as
+Section~\ref{sec-ch04-thirdlaw} told: not at absolute zero, which no calorimeter reaches, but rather
+as the difference between the two routes at temperatures far above it.
+
+The comparison also tells which of the two routes to trust when they disagree. The calorimetric route assumes that the crystal
+reached a single lowest state and so misses whatever disorder the crystal never gave up. The
+statistical route counts the states of the gas directly and needs no assumption about the solid.
+Tables of gas entropies therefore use the statistical value for carbon monoxide and water vapor,
+and the tabulated entropy of liquid water includes the residual entropy of ice
+(Section~\ref{sec-ch04-thirdlaw}).
+
+\subsection{Mixing as a count}
+
+The entropy of mixing of Section~\ref{sec-ch07-ideal} follows from the Sackur--Tetrode logarithm
+in a few lines. Before mixing at fixed temperature and total pressure, each gas J fills its own
+volume $x_\mathrm{J}V$, where $x_\mathrm{J}$ is its mole fraction; afterward it fills the whole
+volume $V$. Its energy does not change, and in Eq.~\ref{eq-ch26-ent-Sq} only $q_\mathrm{T}/N$
+changes, by the factor $V/x_\mathrm{J}V=1/x_\mathrm{J}$. Each mole of J therefore gains
+$R\ln(1/x_\mathrm{J})=-R\ln x_\mathrm{J}$. With $x_\mathrm{J}n$ moles of each gas J, the gains add
+up to
+\[
+  \Delta_\mathrm{mix}S=-nR\sum_\mathrm{J}x_\mathrm{J}\ln x_\mathrm{J},
+\]
+the entropy of mixing of Eq.~\ref{eq-ch07-idl-smix}, which writes the mole fractions of the gases
+as $y_\mathrm{J}$. In terms of states, every molecule of an equimolar mixture of two gases reaches
+twice as many translational states as before, and the mixture gains
+$R\ln2=\SI{\val{s262-Rln2}}{\joule\per\kelvin\per\mole}$ per mole. Two samples of the same gas at
+the same temperature and pressure, by contrast, gain nothing when they are joined, because the
+$N!$ keeps $q_\mathrm{T}/N$, and with it the molar entropy, unchanged
+(Section~\ref{sec-ch26-canonical}).
+
+\begin{lookback}{Planck's constant from a vapor pressure}
+In 1911 and 1912 Otto Sackur and Hugo Tetrode, working independently, derived the absolute entropy
+of a monatomic ideal gas. Classical physics could count the states of a moving atom only after
+dividing its positions and momenta into cells of some chosen size, and the entropy then depended on
+that arbitrary choice. Both men took the size of a cell from Planck's constant, which is how $h$
+entered the logarithm of Eq.~\ref{eq-ch26-ent-st} through $\Lambda$. The equation hence made a
+prediction that experiment could check. The vapor pressure of a monatomic vapor depends on the
+entropy of the vapor, and from measured vapor pressures of mercury they obtained a value of $h$
+close to Planck's value from blackbody radiation. A thermodynamic measurement on a vapor had found
+the quantum of action, more than a decade before quantum mechanics explained why the
+states of a particle can be counted at all.
+\end{lookback}

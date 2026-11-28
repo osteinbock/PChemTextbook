@@ -1,0 +1,102 @@
+{
+  "checker": "build",
+  "section": "8.3",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "d2174e417d4fda4ae27a0181d2e28e58897ea70e9a827413be073af691437cef",
+    "spec/style_guide.md": "5de0824fb225ab24c7a430177c46df3275fe62be668f564905353d7d51457f61",
+    "spec/formatting.md": "e1e9905d9a69cc37661e5561c6bf25ce3bdb004b621992a6f6440ad0926a08e0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch08/08-03/packet.md": "a486b43cc9bfd2dc4cdb8973b5ae2657340e436aba690228541b4252fa7df446",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a",
+    "work/prompts/checker_common_v3.md": "1034fe954e71b8889de0aaa4bbbf73929d6bad05ac2751522826b94e85ecf7a3"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "build",
+      "severity": "should-fix",
+      "file": "src/ch08_03.tex",
+      "line": 209,
+      "quote": "\\begin{practice}{The bicarbonate buffer of blood}",
+      "problem": "Column gap in the print edition: page 116, right column, ends 27.3% of the text height short. The text ends at the acetate-buffer paragraph; the next items, Figure 8.1 ([!tb] float) and the In practice box (about 45% of a column and unbreakable in this sandbox's opchem-print.sty, which predates the breakable-box fix), did not fit and moved to page 117 left. The In practice box is the cause; the float alone would have gone to the top of the next column without leaving the hole.",
+      "rule": "agents/checker_build.md (column gaps); spec/formatting.md §5 (boxes may break)",
+      "suggested_fix": "None in the section: the merged book's opchem-print.sty makes practice boxes breakable. Rebuild after the merge and rerun tools/column_gaps.py on the section's pages to confirm the gap is gone.",
+      "confidence": "high",
+      "evidence": "python -I tools/column_gaps.py sandboxes/s83/book_print.pdf --pages 115-119 -> 'page  116  R  gap  27.3%  last line: same acid added to pure water would set' / '1 column(s) with a gap over 10% of the text height'"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "src/ch08_03_solutions.tex",
+      "line": 7,
+      "quote": "${}/(\\val{s83-R}\\ \\mathrm{J\\,K^{-1}\\,mol^{-1}}$\n${}\\times\\SI{\\val{s83-T}}{\\kelvin})$",
+      "problem": "The opening parenthesis is in one inline math piece and the closing one in the next, so neither piece is a well-formed expression. LaTeXML reports the only two MathParser failures of the whole build here (solution of E8.1), and the MathML of both pieces is left unparsed (flat token lists), which screen readers read less well than parsed math.",
+      "rule": "spec/formatting.md (Equations must reflow at 320 px: split at relation signs, not inside brackets)",
+      "suggested_fix": "Keep the bracketed quotient in one piece and split only at the relation signs, for example $\\Delta_\\mathrm{r}G^\\circ/RT$ ${}=\\val{s83-e1-dG}\\times10^3\\ \\mathrm{J\\,mol^{-1}}/(\\val{s83-R}\\ \\mathrm{J\\,K^{-1}\\,mol^{-1}}\\times\\SI{\\val{s83-T}}{\\kelvin})$ ${}=\\val{s83-e1-RTK}$, then check the 320 px reflow of Chx2.Sx7.html again (or write the division as a short display).",
+      "confidence": "high",
+      "evidence": "book_html.latexml.log: 'Warning:not_parsed:MULOP>OPEN MathParser failed to match rule 'Anything' at ch08_03_solutions.tex; line 13 ... In \"${}/(8.3145\\ \\mathrm{J\\,K^{-1}\\,mol^{-1}}$\"' and 'Warning:not_parsed:MULOP.ATOM>CLOSE ... In \"${}\\times$298.15\\text{\\,}\\mathrm{K}$)$\"'; 'Conversion complete: 2 warnings'"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "compute/ch08/ch08_03.py",
+      "line": 474,
+      "quote": "f\"{f2_one} times 10 to the minus 7 at 1 millimole per kilogram, and then more slowly, to \" f\"{f2_lo} times 10 to the minus 8 at 10 millimoles per kilogram.\"",
+      "problem": "In the long description of Figure 8.2 the mantissas are computed but the exponents (minus 5 for the KNO3 end point, minus 7, minus 8) and the abscissas (1 and 10 millimoles per kilogram) are typed into the string; only the pure-water exponent is asserted. They match the CSV today, but a change of inputs would leave the description wrong without an error.",
+      "rule": "spec/figures_and_accessibility.md §5 (numbers in a long description come from the compute script); CLAUDE.md hard rule 1",
+      "suggested_fix": "Build these exponents with the script's mant_exp() as for s0, or add asserts on them as for the pure-water exponent.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B4",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "compute/ch08/ch08_03.py",
+      "quote": "Figure 8.2 (ch08_03_agcl): dotted pure-water line and 'pure water' label",
+      "problem": "In the rendered figure (PDF and SVG) the dotted pure-water reference line lies under the solid KNO3 curve for roughly the first third of the axis and is visible only where the curve has risen above it; the dashed NaCl curve runs down along the y-axis spine between 0 and 0.1 mmol/kg, and the 'pure water' label sits against the axis's minor ticks. The caption's 'The dotted line marks the solubility in pure water' is hard to verify by eye. No label overlaps a curve.",
+      "rule": "spec/figures_and_accessibility.md §3 (look at the rendered image; labels must not overlap curves, each other or the axes)",
+      "suggested_fix": "Optional: start the x axis slightly below 0 or add a small left margin, so the NaCl curve's first drop and the reference line are visible, and move the 'pure water' label a few points right.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B5",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "src/ch08_03.tex",
+      "line": 360,
+      "quote": "\\Delta_\\mathrm{r}G'^\\circ&=\\Delta_\\mathrm{r}G^\\circ\\notag\\\\\n  &\\quad-n\\,\\mathrm{pH}\\,RT\\ln10,",
+      "problem": "Eq. 8.5 and the unnumbered display above it are split onto two lines although each is short (seven or eight symbols a side) and likely fits one line at phone width; I did not build the one-line form to measure it. In print the short split with the equation number on the second line looks broken. Purely cosmetic; the 320 px audit is clean either way.",
+      "rule": "spec/formatting.md (set a display as aligned lines only if it would exceed about 300 px on a phone)",
+      "suggested_fix": "Set Eq. 8.5 and the display at line 352 on one line, keep the split for the ATP and misconception displays only if they exceed 300 px.",
+      "confidence": "low"
+    },
+    {
+      "id": "B6",
+      "category": "style",
+      "severity": "suggestion",
+      "file": "src/ch08_03_exercises.tex",
+      "line": 48,
+      "quote": "of hydrogen ions to the plasma of the In practice box in Section~\\ref{sec-ch08-solution}\nwhich react with bicarbonate",
+      "problem": "Outside my categories: the relative clause \"which react with bicarbonate\" refers to the hydrogen ions but follows \"Section 8.3\" without a comma, so the printed P8.2 reads as if the section reacts.",
+      "rule": "spec/style_guide.md §3",
+      "suggested_fix": "\"... adds 5.0 mmol/L of hydrogen ions, which react with bicarbonate to form dissolved carbon dioxide, to the plasma of the In practice box in Section 8.3.\"",
+      "confidence": "medium"
+    }
+  ],
+  "checks_passed": {
+    "build_figures": "build_figures.ps1 completed (exit 0); section figures ch08_03_fractions and ch08_03_agcl regenerated 2026-11-12 22:26, PDF fonts ArialMT/Arial-ItalicMT TrueType (Type0), SVG text kept as text",
+    "print": "build_print.ps1: no LaTeX warnings, undefined references or overfull boxes in book_print.log; section on pp. 115-119, exercises p. 119, solutions p. 139; no ?? on the section pages",
+    "veraPDF": "PASS sandboxes\\s83\\book_print.pdf ua2",
+    "html": "build_html.ps1: Conversion complete, 2 warnings (both B2); Ch8.S3.html h1 1, box titles 4, leftovers 0; headings h1 > h2 > h3 in order; both images carry alt text; two 'Long description and data' details with CSV tables and download links",
+    "axe": "audit_all.js with FILTER /^(Ch8\\.S3|Ch8|Ch8\\.Sx\\d+|Chx\\d+(\\.Sx\\d+)?|idx)\\.html$/: 14 pages, 56 runs (320 and 1000 px, details closed and open), 0 violations, no page overflow at 320 px; additionally no internally scrolling element and no math wider than 300 px on Ch8.S3, Chx1.Sx7 and Chx2.Sx7 at 320 px",
+    "mathml": "pH is one upright <mi>pH</mi>; p of pKa is <mi mathvariant=normal>p</mi>; the prime of Delta_r G'° is <mo>′</mo> followed by <mo>°</mo>; ion charges are <msup> with <mo>+</mo>/<mo>−</mo>",
+    "figures": "palette garnet #782F40 solid and steel blue #2E6DA4 dashed, reference lines #565554 dotted, band #E7DCC4; direct labels; captions name line styles; alt texts 134 and 150 characters, long descriptions 117 and 132 words, literal text without TeX shortcuts; no matplotlib degree glyph used"
+  }
+}

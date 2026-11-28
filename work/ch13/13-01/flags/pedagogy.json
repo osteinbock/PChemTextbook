@@ -1,0 +1,163 @@
+{
+  "checker": "pedagogy",
+  "section": "13.1",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "65d0986ccb1a77c7dd8999b41d99dee633aab5881d597dca7c5fb96fbf9650bf",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_pedagogy.md": "695aa8c44e54e4d991bcc4b785f2895fb8867b1252109384eb818068a5b65ba0",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d",
+    "work/ch13/13-01/packet.md": "15c065348422b24de4629e731ee054690bb57a45ec5db2164565c3f48e11328b"
+  },
+  "flags": [
+    {
+      "id": "P1",
+      "category": "math-scaffold",
+      "severity": "should-fix",
+      "file": "sandboxes/s131/src/ch13_01.tex",
+      "line": 224,
+      "quote": "quoted in reciprocal centimeters, $\\mathrm{cm^{-1}}$. The yellow sodium line, with",
+      "problem": "The first wavenumber is computed straight from lambda = 5.890 x 10^-5 cm, a nm-to-cm conversion (factor 10^-7) that is never shown and that a weak student cannot do on sight. Math note 4 then computes the same 1.70 x 10^4 cm^-1 a second time through m^-1, nu/c gives it a third time, and the k paragraph prints it a fourth time, so the one unshown step sits where the student needs it most while the number itself is repeated (voice_textbook.md §6 item 5).",
+      "rule": "style_guide.md §5a (never skip obvious algebra); voice_textbook.md §6 item 5",
+      "suggested_fix": "Start from the lambda = 5.890 x 10^-7 m already printed in the Quick example: 1/lambda = 1.70 x 10^6 m^-1, and let Math note 4 turn it into 1.70 x 10^4 cm^-1 (one route, with the conversion explained where it is used). Keep nu/c as the check that the wavenumber is a frequency in another unit; the k paragraph can refer back to the number instead of reprinting it.",
+      "confidence": "high"
+    },
+    {
+      "id": "P2",
+      "category": "math-scaffold",
+      "severity": "should-fix",
+      "file": "sandboxes/s131/src/ch13_01.tex",
+      "line": 200,
+      "quote": "$-A\\omega\\cos(kx-\\omega t)$ by the chain rule of Section~\\ref{sec-ch00-calculus}, since the",
+      "problem": "The chain-rule step is the one a weak student cannot supply: the inner derivative, d(kx - omega t)/dt = -omega, which is where both the omega and the minus sign come from, is not shown. The sentence is also meant to show that omega and k avoid 'stray factors', but the contrast is never written, so the reader gets a result without the point it was meant to make. Nothing later in the section or its practice items uses this derivative.",
+      "rule": "style_guide.md §5 and §5a (show every step, name the rule); checker_pedagogy.md (no elementary step skipped)",
+      "suggested_fix": "Either show the step, d/dt sin(kx - omega t) = cos(kx - omega t) x (-omega), and set beside it the -2pi/T that the same wave written as sin(2pi x/lambda - 2pi t/T) would bring, or cut the derivative sentence and keep only 'the 2pi is absorbed once, inside omega and k'.",
+      "confidence": "high"
+    },
+    {
+      "id": "P3",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s131/src/ch13_01_practice.tex",
+      "line": 15,
+      "quote": "(Math skill) A wave on a stretched cord is described by",
+      "problem": "No Practice item or Challenge trains the section's first idea and Math note 2: reading y(x, t) at a fixed instant (snapshot) and at a fixed place (history). P13.4 reads lambda, T and the direction off a written wave but never asks what a fixed observer records or what a photograph shows. The outline lists this reading among the math taught here, and it is the subject of Figure 13.1 and of the planned interactive.",
+      "rule": "formatting.md §10 and style_guide.md §5a (practice items train the math the section uses); checker_pedagogy.md (the set covers the section's content)",
+      "suggested_fix": "Add a part to P13.4, or a new item: for the given wave, write the snapshot at t = 0 and the history at a chosen fixed x, and find the first time after t = 0 at which that point is at a crest (all values from the script).",
+      "confidence": "medium"
+    },
+    {
+      "id": "P4",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s131/src/ch13_01.tex",
+      "line": 173,
+      "quote": "With both counts in place, the whole wave, at every position and every instant, is",
+      "problem": "The minus sign in kx - omega t appears without a reason at the moment the equation is written; the reason only comes two paragraphs later, through the crest-speed algebra. A student new to waves will stop here, and the section already has the physical reason in hand: the history at the buoy is the snapshot read backward, so a later time looks like a position on the side the wave comes from.",
+      "rule": "style_guide.md §5 (the physical picture before the equation)",
+      "suggested_fix": "Add one clause before or after Eq. 13.5: the angle must fall with time at a fixed place, because what reaches the buoy later stood at smaller x, hence kx - omega t; the crest-speed paragraph then confirms it.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P5",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s131/src/ch13_01.tex",
+      "line": 208,
+      "quote": "Eq.~\\ref{eq-ch13-wav-omega}. The cesium microwave of Example~\\ref{ex-ch13-wav-cesium} has",
+      "problem": "The misconception box cites Example 13.1 before the reader reaches it and prints two of its four answers (omega = 5.78 x 10^10 rad s^-1 and k = 193 m^-1), so the Worked example a page later asks the student to find numbers already given. The packet suggested the cesium numbers, but it did not foresee that the box comes first.",
+      "rule": "formatting.md §5 (Worked example: the student works the problem); voice_textbook.md §6 item 5",
+      "suggested_fix": "Make the point with numbers the reader already has: the buoy (0.50 Hz against omega = 3.1 rad s^-1) or the sodium line (509 THz against its omega, from the script). Alternatively, move the box to follow the Worked example (the box types would still not be adjacent).",
+      "confidence": "medium"
+    },
+    {
+      "id": "P6",
+      "category": "math-scaffold",
+      "severity": "suggestion",
+      "file": "sandboxes/s131/src/ch13_01.tex",
+      "line": 348,
+      "quote": "$\\nu=v/\\lambda=nv/2L$",
+      "problem": "Inline, nv/2L can be read as (nv/2)L, and the step that turns v/(2L/n) into nv/(2L), dividing by a fraction, is the kind a weak student gets wrong.",
+      "rule": "style_guide.md §5a",
+      "suggested_fix": "Write $\\nu=v/\\lambda=v/(2L/n)=nv/(2L)$.",
+      "confidence": "high"
+    },
+    {
+      "id": "P7",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s131/src/ch13_01.tex",
+      "line": 22,
+      "quote": "two points crossing the calm level on their way up",
+      "problem": "A photograph cannot show which way the surface is moving, as the paragraph says three sentences later, so 'on their way up' defines the same stage of the motion by something the snapshot does not show. A student meeting waves for the first time may stall on the contradiction.",
+      "rule": "checker_pedagogy.md (nothing used before it is introduced)",
+      "suggested_fix": "Describe the points by the shape alone, for example 'two points where the surface crosses the calm level with a crest just ahead of them'.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P8",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s131/src/ch13_01.tex",
+      "line": 75,
+      "quote": "the stretch just upstream of it in the",
+      "problem": "'Upstream' appears four times (lines 75, 77, 78, 104) for a wave on a lake, where it suggests a current carrying the water along. That is the misconception a beginner most needs to avoid: the water bobs in place while the pattern moves. In the same paragraph the 1.0 s arrival of the crest is stated without saying where it comes from.",
+      "rule": "voice_textbook.md §6 item 8 (the word an instructor would use); style_guide.md §9 (never imply a misconception)",
+      "suggested_fix": "Use 'on the side the wave comes from' or 'at smaller x', and say that the buoy, in a trough at t = 0, reaches its next crest half a period later, at 1.0 s (Figure 13.1b). One clause can add that the water itself only rises and falls while the pattern moves on.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P9",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s131/src/ch13_01.tex",
+      "line": 38,
+      "quote": "\\val{s131-lk-n10} crests that lift the buoy",
+      "problem": "Ten crests span only nine periods if the clock starts at the first one. This is the usual laboratory slip in counting periods, and the sentence leaves it open.",
+      "rule": "style_guide.md §9 (the text must not reinforce a misconception)",
+      "suggested_fix": "Write 'ten periods, from one crest to the tenth crest after it, take 20 s'.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P10",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s131/src/ch13_01.tex",
+      "line": 308,
+      "quote": "Two sources that move in step, such as two dippers tapping a pond at the same frequency, fix this",
+      "problem": "Two-source interference is told in words only (about 330 words, against the packet's 450 for superposition and interference). Readers who have never met waves must picture two sets of circular crests, the distances s1 and s2, and crest-on-crest against crest-on-trough without any picture. This is also the argument Section 13.4 builds the double slit on. The section ends about 0.4 page short of its four-page budget and 346 words under the 3,200-word target, which the outline asks Chapters 13-17 to reach, so a figure fits.",
+      "rule": "style_guide.md §5 (the physical picture first); style_guide.md §13 and outline header (write to the target)",
+      "suggested_fix": "Add a one-column schematic: two sources with circular crests and one point of each kind marked with its s1 and s2, or two sine curves added in step and half a wavelength out of step. Its message is that the path difference decides. Use the chosen ripple numbers already in the text.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P11",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s131/src/ch13_01.tex",
+      "line": 392,
+      "quote": "The examples of this section fall into place along the scale.",
+      "problem": "The spectrum subsection names the regions but never says why a chemist cares about any of them, except for the X-ray diffractometer. Infrared and ultraviolet have no example in the text or the figure, although the infrared band of P13.3 is at hand. For chemistry majors opening Part III, this is the place where the vocabulary connects to the readings the chapter promises, and the word budget allows it.",
+      "rule": "packet §1 (the section supplies the vocabulary for the chapter's readings); style_guide.md §13",
+      "suggested_fix": "Add one plain clause per region on what it does in chemistry (radio waves in NMR, microwaves and molecular rotation, infrared and bond vibrations, visible and ultraviolet light and electrons, X-rays and crystal structures), stated qualitatively without section pointers. The section's one forward pointer is already used.",
+      "confidence": "low"
+    },
+    {
+      "id": "P12",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s131/src/ch13_01_practice.tex",
+      "line": 20,
+      "quote": "A string \\SI{\\val{s131-p5-L}}{\\metre} long is held at both",
+      "problem": "Four of the ten items are set on a cord, a string, loudspeakers and a ripple tank (P13.4-P13.6, C13.2). Only the X-ray, infrared and sodium items are chemical or laboratory questions. The brief asks that items train the ideas inside chemical questions where possible.",
+      "rule": "formatting.md §10; style_guide.md §12 (vary contexts across biology, the atmosphere, materials, energy and the laboratory)",
+      "suggested_fix": "Move one or two items into a laboratory setting with chosen values. For example, P13.5 could ask for the standing waves between the mirrors of a laser cavity of chosen length (lambda = 2L/n, the n for the He-Ne line and the frequency spacing c/2L), keeping clear of 13.2's blackbody cavity. P13.6 could be set on a spectrometer in which two beams recombine after paths differing by a chosen amount.",
+      "confidence": "low"
+    }
+  ]
+}

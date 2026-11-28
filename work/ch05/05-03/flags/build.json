@@ -1,0 +1,41 @@
+{
+  "checker": "build",
+  "section": "5.3",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "work/ch05/05-03/packet.md": "a5a3276e078716d72a5d7d1c57a6663664649f85bbe0f3970bcf7a7ed06ba2c5",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_build.md": "2cf99a0fbd52ef4a26dfc5bc5f3631ad508a1efefb6b6c853db49883a0d13233",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "error",
+      "file": "sandboxes/s53/compute/ch05/ch05_03.py",
+      "line": 438,
+      "quote": "ax.set_ylabel(\"Gibbs energy, $(G_\\\\mathrm{m}-G_\\\\mathrm{m}^\\\\circ)$/(kJ mol$^{-1}$)\")",
+      "problem": "The standard mark on the y-axis label of Figure 5.1 is wrong in the HTML edition and in the PDF text. matplotlib takes \\circ from the cmsy10 font and writes it as U+00B1: the SVG holds <tspan style=\"font-family: 'cmsy10'\">±</tspan>, and in the browser the label reads (Gm − G±m)/(kJ mol−1), seen in the rendered SVG. In ch05_03_pressure.pdf the glyph looks right in print, but its text is U+00B1 in a Cmsy10 font (PyMuPDF: \"Cmsy10 ['0xb1']\"), so a screen reader or copy-paste gets plus-minus. veraPDF PASS does not catch this.",
+      "rule": "figures_and_accessibility.md §3 (math in the same font as the labels, Arial); §7 (no image of text that misreads)",
+      "suggested_fix": "Write the standard mark as a literal degree sign in Arial, as compute/ch03/ch03_02.py line 464 does, for example \"Gibbs energy, ($G_\\\\mathrm{m}-G_\\\\mathrm{m}$°)/(kJ mol$^{-1}$)\" or $G_\\\\mathrm{m}^{°}$, then rebuild and check that the SVG has no cmsy10 text.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s53/figures/ch05_03_pressure.csv",
+      "line": 1,
+      "quote": "Pressure/bar,Ideal gas/(kJ mol-1),Liquid water/(kJ mol-1)",
+      "problem": "These CSV headers become the column headers of the HTML data table in the figure's Long description. The unit uses an ASCII hyphen (mol-1) rather than a true minus, and the headers name the substance but not the quantity plotted, the rise of Gm above its value at p°. Several other chapters' CSVs use the hyphen too; ch01_01 uses a true minus (mol−1).",
+      "rule": "figures_and_accessibility.md §5 (literal Unicode, minus −); formatting.md §7 (quantity calculus in headings)",
+      "suggested_fix": "For example \"Ideal gas, Gm − Gm°/(kJ mol−1)\" and \"Liquid water, Gm − Gm°/(kJ mol−1)\", written with U+2212.",
+      "confidence": "medium"
+    }
+  ]
+}

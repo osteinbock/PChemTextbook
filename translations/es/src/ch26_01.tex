@@ -1,0 +1,417 @@
+% Capítulo 26, sección 26.1 La colectividad canónica (traducción al español, 2026-11-24; de book/src/ch26_01.tex, commit 0130b9a0).
+% Cada número viene de compute/ch26/ch26_01.py a través de \val{s261-...}, con el punto decimal del inglés.
+\section{La colectividad canónica}\label{sec-ch26-canonical}
+\keyidea{Una muestra a temperatura fija tiene una función de partición canónica $Q$, de la que se
+obtiene su energía igual que a partir de $q$; para moléculas idénticas e independientes en un gas
+diluido, $Q=q^N/N!$, porque intercambiar dos moléculas no produce un estado nuevo.}
+La energía cinética de un átomo de argón en un gas a temperatura ambiente dista mucho de ser fija.
+Cada colisión la cambia, y a lo largo de muchas colisiones fluctúa en torno a su valor medio,
+$\tfrac{3}{2}k_\mathrm{B}T$ (ec.~\ref{eq-ch01-spd-ke}), con una raíz de la dispersión cuadrática media del
+\val{s261-one-pct}\,\% de esa media. Sin embargo, un calorímetro que calienta un mol de argón
+encuentra una energía bien definida, y desde el capítulo~2 hemos tratado la energía interna $U$ como
+una propiedad de la muestra con un único valor. Ambas observaciones son ciertas. El capítulo~25
+siguió a una molécula en contacto con un baño; en un gas, en cambio, las moléculas forman una
+multitud cuyos miembros intercambian energía entre sí en cada colisión. Conciliamos ambas
+observaciones tratando la muestra entera como el capítulo~25 trató una sola molécula.
+
+Imaginamos la muestra, a volumen y temperatura fijos, como una de muchas copias dentro de un gran
+baño. Cada copia se encuentra en cada uno de sus propios estados con una probabilidad proporcional
+al factor de Boltzmann de la energía de ese estado. La suma de estos factores es la función de
+partición de la muestra, y la energía de la muestra se obtiene de ella con una sola derivada. La
+dispersión de esa energía en relación con su media disminuye al aumentar el tamaño de la muestra y, para
+un mol, queda muy por debajo de todo lo que puede medirse; por eso la termodinámica puede hablar
+de \emph{la} energía. Para moléculas que no interaccionan, la función de partición de la muestra se
+construye a partir de la molecular, con un factor $1/N!$ cuando las moléculas son idénticas. Las
+interacciones entran a través de la energía potencial de cada par de moléculas, y de ahí procede el
+segundo coeficiente del virial de la sección~\ref{sec-ch01-real}.
+
+\subsection{Copias de una muestra}
+
+Un estado de una muestra entera es una lista de los estados de todas sus moléculas, junto con la
+energía que comparten a través de sus interacciones. Escribimos $E_i$ para la energía del estado $i$
+de la muestra y reservamos $\varepsilon_i$ para los niveles de una sola molécula, como en el
+capítulo~25. Incluso una muestra pequeña tiene muchísimos más estados que una molécula. Si cada una
+de $N$ moléculas pudiera ocupar solo dos estados, la muestra tendría ya $2^N$, el recuento de la
+sección~\ref{sec-ch04-spontaneous}. Para un mol, el número $2^N$ escrito en cifras tendría
+$\val{s261-digits-m}\times10^{\val{s261-digits-e}}$ dígitos, y una molécula de un gas tiene a su
+alcance muchos más de dos estados (sección~\ref{sec-ch25-transrot}).
+
+Para hallar cuán probable es cada uno de estos estados, usamos una colección imaginaria. Una
+\term{colectividad} (también ensamble o colectivo) es una colección imaginaria de un gran número
+$\mathcal{N}$ de copias de la muestra, todas con los mismos $N$, $V$ y $T$, y cada una libre de
+estar en cualquiera de sus estados. En la \term{colectividad canónica} (también ensamble canónico),
+cada copia está en contacto térmico con las demás. Las copias intercambian energía pero no
+moléculas, y juntas actúan como el baño de cualquiera de ellas. Las colectividades de copias
+aisladas, o de copias que también intercambian moléculas, sirven para otras preguntas; este libro
+necesita solo la canónica.
+
+Las copias son un recurso para contar, no una afirmación sobre el laboratorio. Una muestra real en un
+termostato es un solo sistema que pasa por sus estados uno tras otro a medida que sus moléculas
+chocan. La mecánica estadística supone que, a lo largo de un tiempo suficientemente largo, la muestra
+permanece en cada estado durante una fracción del tiempo igual a la fracción de las copias que se
+encuentran en ese estado en cualquier instante. Esta suposición rara vez se demuestra para un sistema
+real, y la justifica el éxito de lo que se deduce de ella. Nos permite sustituir un promedio
+temporal, difícil de calcular, por un promedio sobre las copias, que es un recuento.
+
+El cociente de las poblaciones de dos estados moleculares se obtuvo, en la
+sección~\ref{sec-ch25-boltzmann}, del recuento de microestados del entorno. Cuando una molécula toma
+la energía $\Delta\varepsilon$ de su entorno, el número de microestados del entorno disminuye,
+multiplicándose por el factor $\exp(-\Delta\varepsilon/(k_\mathrm{B}T))$. Ahora aplicamos el mismo
+argumento a una copia dentro del baño que forman todas las demás. Una copia que pasa del estado $j$
+al estado $i$ toma $E_i-E_j$ del baño, de modo que el cociente entre los números de copias
+$\mathcal{N}_i$ y $\mathcal{N}_j$ de los dos estados es
+\[
+  \frac{\mathcal{N}_i}{\mathcal{N}_j}=\mathrm{e}^{-\beta(E_i-E_j)},
+\]
+con $\beta=1/(k_\mathrm{B}T)$ (sección~\ref{sec-ch25-boltzmann}). Nada en el argumento requería que la
+copia fuera pequeña. Requería solo que el baño fuera grande, y las demás copias lo hacen tan grande
+como queramos.
+
+\subsection{La función de partición de una muestra}
+
+Como el argumento fija solo cocientes, la fracción de copias en el estado $i$ es su factor de
+Boltzmann dividido por la suma de todos ellos. Esa suma,
+\begin{equation}
+  Q=\sum_i\mathrm{e}^{-\beta E_i},
+  \label{eq-ch26-can-Q}
+\end{equation}
+es la \term{función de partición canónica}. Es una suma sobre los estados de la muestra entera, no
+sobre los estados de una molécula, y desempeña el papel que la función de partición molecular $q$
+desempeñaba en la sección~\ref{sec-ch25-partition}. La fracción de copias en el estado $i$ es
+$\mathrm{e}^{-\beta E_i}/Q$, y estas fracciones suman 1. Leída como se leyó $q$, la función $Q$
+cuenta los estados de la muestra que están efectivamente a su alcance a la temperatura $T$.
+
+La energía de la muestra es el promedio sobre las copias, con cada estado ponderado por la fracción
+de copias que se encuentran en él,
+\[
+  U=\langle E\rangle=\frac{1}{Q}\sum_iE_i\,\mathrm{e}^{-\beta E_i}.
+\]
+La suma es una derivada disfrazada. Al derivar $\mathrm{e}^{-\beta E_i}$ respecto de $\beta$ aparece
+el factor $-E_i$, así que la suma es igual a $-\partial Q/\partial\beta$. La regla de la cadena
+(ec.~\ref{eq-ch00-clc-chain}) da $(1/Q)\,\partial Q/\partial\beta=\partial\ln Q/\partial\beta$,
+porque la derivada de $\ln Q$ respecto de $Q$ es $1/Q$. Por tanto, la energía es
+\begin{equation}
+  U=\langle E\rangle=-\left(\frac{\partial\ln Q}{\partial\beta}\right)_V.
+  \label{eq-ch26-can-U}
+\end{equation}
+Para una molécula, la sección~\ref{sec-ch25-energy} obtuvo la energía media como
+$-\mathrm{d}\ln q/\mathrm{d}\beta$. La misma regla actúa ahora sobre la muestra entera.
+
+\begin{mathnote}
+Una derivada parcial es la pendiente respecto de una variable mientras todas las demás se mantienen
+fijas (sección~\ref{sec-ch02-dependence}). Aquí $Q$ depende de $\beta$ y, a través de las energías
+$E_i$, del volumen y del número de moléculas. El subíndice $V$ indica que las energías no cambian
+mientras cambia $\beta$. El volumen importa porque los niveles de energía de una partícula en una caja
+se desplazan cuando la caja cambia de tamaño (ec.~\ref{eq-ch15-box-energy}), y con ellos cada $E_i$.
+\end{mathnote}
+
+Cuando la temperatura desciende hacia cero, $\beta$ crece sin límite, y los factores de Boltzmann de
+los estados de menor energía superan con mucho a todos los demás. Cada copia ocupa entonces uno de
+esos estados. Con las energías contadas desde el estado más bajo, como en la
+sección~\ref{sec-ch25-partition}, la función $Q$ se reduce al número de esos estados, que es 1 si el
+estado más bajo es único, y $U$ se acerca a la energía del estado más bajo. Al aumentar la
+temperatura, cada vez más estados se reparten las copias, $Q$ crece y $U$ aumenta a la vez.
+
+\subsection{Por qué la energía está bien definida}
+
+Las copias no tienen todas la energía $U$; sus energías se dispersan en torno a ella, y el tamaño de
+esa dispersión determina si una muestra tiene siquiera una energía definida. La medimos por la
+varianza, la media de $(E-U)^2$ sobre las copias, y por su raíz cuadrada, la raíz de la dispersión
+cuadrática media $\Delta E_\mathrm{rms}$. Al desarrollar el cuadrado se obtiene
+$\langle E^2\rangle-2U\langle E\rangle+U^2$, y como $U$ es una constante igual a
+$\langle E\rangle$, la varianza es $\langle E^2\rangle-U^2$. La derivada de
+$U=(1/Q)\sum_iE_i\,\mathrm{e}^{-\beta E_i}$ respecto de $\beta$ da la misma combinación con el signo
+opuesto. Por la regla del producto, derivar la suma da $-\langle E^2\rangle$, y derivar el factor
+$1/Q$ da $U/Q$ multiplicado por la suma $UQ$, es decir, $U^2$. Puestas una junto a otra,
+\begin{align*}
+  \langle(E-U)^2\rangle&=\langle E^2\rangle-U^2,\\
+  \left(\frac{\partial U}{\partial\beta}\right)_V&=-\langle E^2\rangle+U^2,
+\end{align*}
+y, con $U=\langle E\rangle$,
+\begin{eqchain}
+  \langle E^2\rangle-\langle E\rangle^2&=-\left(\frac{\partial U}{\partial\beta}\right)_V\eqbreak
+  &=k_\mathrm{B}T^2C_V,
+  \label{eq-ch26-can-fluct}
+\end{eqchain}
+donde $C_V=(\partial U/\partial T)_V$ es la capacidad calorífica de la muestra a volumen constante
+(ec.~\ref{eq-ch02-cap-cv}).
+
+\begin{mathnote}
+La regla del producto de la sección~\ref{sec-ch00-calculus} deriva un producto como la derivada del
+primer factor por el segundo más el primer factor por la derivada del segundo. La regla de la
+cadena, usada arriba para la ecuación~\ref{eq-ch26-can-U}, deriva también $1/Q$. La derivada de
+$1/Q$ respecto de $Q$ es $-1/Q^2$, de modo que $\partial(1/Q)/\partial\beta=-(1/Q^2)\,\partial
+Q/\partial\beta$, y con $\partial Q/\partial\beta=-UQ$ esto da $U/Q$. En la segunda línea de la
+ecuación~\ref{eq-ch26-can-fluct}, la relación $\beta=1/(k_\mathrm{B}T)$ da
+$\mathrm{d}\beta/\mathrm{d}T=-1/(k_\mathrm{B}T^2)$, de modo que su inverso es
+$\mathrm{d}T/\mathrm{d}\beta=-k_\mathrm{B}T^2$, y
+$\partial U/\partial\beta=(\partial U/\partial T)(\mathrm{d}T/\mathrm{d}\beta)$
+${}=-k_\mathrm{B}T^2(\partial U/\partial T)_V$.
+\end{mathnote}
+
+La dispersión de la energía queda así ligada a una propiedad medida, la capacidad calorífica. Una
+muestra cuya energía crece mucho con la temperatura tiene muchas maneras de absorber energía. En
+consecuencia, su energía también fluctúa ampliamente a temperatura fija. Tanto $U$ como $C_V$
+crecen en proporción a $N$, de modo que $\Delta E_\mathrm{rms}$ crece solo como $N^{1/2}$, y la
+dispersión relativa $\Delta E_\mathrm{rms}/U$ disminuye como $N^{-1/2}$. Para un gas ideal
+monoatómico, $U=\tfrac{3}{2}Nk_\mathrm{B}T$ (ec.~\ref{eq-ch01-spd-ke} y
+sección~\ref{sec-ch25-energy}) y $C_V=\tfrac{3}{2}Nk_\mathrm{B}$, así que
+\[
+  \frac{\Delta E_\mathrm{rms}}{U}=\left(\frac{2}{3N}\right)^{1/2}
+\]
+exactamente. Para un solo átomo, este es el \val{s261-one-pct}\,\% del primer párrafo.
+
+Para este gas se conoce la distribución completa de la energía sobre las copias, no solo su anchura.
+El número de estados con energía hasta $E$ crece como $E^{3N/2}$, un factor $E^{1/2}$ por cada una
+de las $3N$ componentes de los momentos lineales de los átomos. El número de estados entre $E$ y
+$E+\mathrm{d}E$ es la pendiente de este recuento multiplicada por $\mathrm{d}E$, proporcional a
+$E^{3N/2-1}\,\mathrm{d}E$, y cada uno de esos estados lleva el factor $\mathrm{e}^{-\beta E}$. La
+densidad de probabilidad de la energía es, por tanto, proporcional a
+$E^{3N/2-1}\mathrm{e}^{-\beta E}$. La figura~\ref{fig-ch26-can-spread} muestra esta densidad para
+cuatro valores de $N$, elegidos para abarcar tres potencias de diez. El máximo queda cerca de la
+media y se estrecha como $N^{-1/2}$, así que, al multiplicar $N$ por mil, su anchura disminuye en un
+factor de aproximadamente \val{s261-fig-ratio}. El mismo estrechamiento apareció en la
+figura~\ref{fig-ch04-spo-narrow} para las posiciones de las moléculas en una caja; aquí se aplica a su
+energía.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch26_01_spread}{\val{s261-fig1-alt}}{\val{s261-fig1-long}}
+  \caption{La energía de una muestra en un baño se concentra en un valor bien definido a medida que la
+  muestra crece. Las curvas son la densidad de probabilidad de la energía $E$ de un gas ideal
+  monoatómico de $N$ átomos en la colectividad canónica, en función de $E/U$. Corresponden a
+  $N=\val{s261-fig-N10}$ (curva continua), \val{s261-fig-N100} (discontinua), \val{s261-fig-N1000} (de
+  trazo y punto) y \val{s261-fig-N10000} (punteada). Se calcularon a partir de la densidad
+  $E^{3N/2-1}\mathrm{e}^{-\beta E}$, válida para este gas, y cada curva está escalada a una altura
+  máxima de 1. Las raíces de las dispersiones cuadráticas medias relativas son \val{s261-fig-rel10},
+  \val{s261-fig-rel100}, \val{s261-fig-rel1000} y \val{s261-fig-rel10000}.}
+  \label{fig-ch26-can-spread}
+\end{figure}
+
+Por eso la termodinámica puede hablar de la energía de una muestra a temperatura fija. Una muestra en
+un baño y una muestra aislada con la misma energía media difieren solo en una dispersión muy inferior
+a lo que una medición puede resolver, de modo que, para una muestra macroscópica, ambas descripciones
+dan las mismas propiedades. En un gas de \val{s261-fig-N1000} átomos, en cambio, la dispersión es del
+\val{s261-fig-rel1000-pct}\,\% de $U$, y si se observa una de esas muestras a lo largo del tiempo, la
+dispersión aparece como una energía que fluctúa en torno a su media.
+
+\begin{example}{¿Cuán bien definida está la energía de un mol de argón?}
+\label{ex-ch26-can-argon}
+Un mol de argón se mantiene a \SI{\val{s261-ex-T}}{\kelvin} en un recipiente rígido. Calcule la
+raíz de la dispersión cuadrática media de su energía en la colectividad canónica, en joules y como fracción de
+su energía $U$.
+
+\step{Método} Usamos la ecuación~\ref{eq-ch26-can-fluct} con la capacidad calorífica de un mol, y
+$U=\tfrac{3}{2}nRT$ para un gas monoatómico.
+
+\step{Resolución} La capacidad calorífica molar tabulada del argón a esta temperatura y
+\SI{\val{s261-p0}}{\bar} es $C_{V,\mathrm{m}}=\val{s261-ex-cv}\ \mathrm{J\,K^{-1}\,mol^{-1}}$,
+con una diferencia menor que el \val{s261-ex-cvdiff-pct}\,\% respecto de
+$\tfrac{3}{2}R=\val{s261-ex-cvid}\ \mathrm{J\,K^{-1}\,mol^{-1}}$, por lo que un mol tiene
+$C_V=\SI{\val{s261-ex-cv}}{\joule\per\kelvin}$. La varianza es
+\begin{align*}
+  k_\mathrm{B}T^2C_V&=(\val{s261-kB-m}\times10^{\val{s261-kB-e}}\ \mathrm{J\,K^{-1}})\\*
+  &\quad\times(\SI{\val{s261-ex-T}}{\kelvin})^2\\*
+  &\quad\times\SI{\val{s261-ex-cv}}{\joule\per\kelvin}\\*
+  &=\val{s261-ex-var-m}\times10^{\val{s261-ex-var-e}}\ \mathrm{J^2},
+\end{align*}
+y su raíz cuadrada es
+$\Delta E_\mathrm{rms}=\val{s261-ex-rms-m}\times10^{\val{s261-ex-rms-e}}\ \mathrm{J}$. Con
+$R=\val{s261-R4}\ \mathrm{J\,K^{-1}\,mol^{-1}}$, la energía es $U=\tfrac{3}{2}nRT$
+${}=\SI{\val{s261-ex-U}}{\joule}$, de modo que
+$\Delta E_\mathrm{rms}/U=\val{s261-ex-rel-m}\times10^{\val{s261-ex-rel-e}}$, en concordancia con
+$(2/(3N_\mathrm{A}))^{1/2}$ ${}=\val{s261-ex-relf-m}\times10^{\val{s261-ex-relf-e}}$. Para ver la
+dispersión, un calorímetro tendría que leer la energía del mol con \val{s261-ex-digits} cifras
+significativas. En términos absolutos, la dispersión no es pequeña: equivale a unas
+$\val{s261-ex-rmskT-m}\times10^{\val{s261-ex-rmskT-e}}$ veces $k_\mathrm{B}T$, la escala de energía
+de un átomo; es pequeña solo en comparación con $U$. La muestra tiene una energía bien definida
+porque es grande, no porque sus átomos estén en calma.
+
+\vspace{0.5\baselineskip}
+\step{Ahora usted} Un cúmulo de cobre de \val{s261-yt-N} átomos, de unos
+\SI{\val{s261-yt-d}}{\nano\metre} de diámetro, se encuentra en un gas a
+\SI{\val{s261-ex-T}}{\kelvin}. Obtenga $C_V$ de la capacidad calorífica molar del cobre masivo a
+presión constante, $C_{p,\mathrm{m}}=\val{s261-yt-cp}\ \mathrm{J\,K^{-1}\,mol^{-1}}$, usada en lugar de
+$C_{V,\mathrm{m}}$. Halle $\Delta E_\mathrm{rms}$ en unidades de $k_\mathrm{B}T$ y como fracción de
+la energía térmica $3Nk_\mathrm{B}T$ del sólido de Dulong y Petit (ec.~\ref{eq-ch13-dis-dulong}).
+[Resultado: $\val{s261-yt-ratio}\,k_\mathrm{B}T$, es decir,
+$\val{s261-yt-rms-m}\times10^{\val{s261-yt-rms-e}}\ \mathrm{J}$; el \val{s261-yt-rel-pct}\,\% de
+$3Nk_\mathrm{B}T$, unas $10^{\val{s261-yt-factor}}$ veces la dispersión relativa del mol de argón]
+\end{example}
+
+\subsection{Moléculas independientes}
+
+El caso más pequeño muestra cómo se construye $Q$ a partir de $q$. Dos moléculas ocupan dos sitios
+fijos, y cada una tiene un estado de energía 0 y otro de energía $\varepsilon$, de modo que
+$q=1+\mathrm{e}^{-\beta\varepsilon}$. El par tiene cuatro estados, con energías 0, $\varepsilon$,
+$\varepsilon$ y $2\varepsilon$, porque cualquiera de las dos moléculas puede ser la excitada. La suma
+de la ecuación~\ref{eq-ch26-can-Q} es entonces
+$Q=1+2\mathrm{e}^{-\beta\varepsilon}+\mathrm{e}^{-2\beta\varepsilon}$, que es
+$(1+\mathrm{e}^{-\beta\varepsilon})^2=q^2$.
+
+Cuando las moléculas no interaccionan, la energía de un estado de la muestra es la suma de las
+energías de sus moléculas, $E=\varepsilon_a+\varepsilon_b+\cdots$, con un término por cada molécula.
+El factor de Boltzmann de una suma es un producto,
+$\mathrm{e}^{-\beta\varepsilon_a}\,\mathrm{e}^{-\beta\varepsilon_b}\cdots$. La suma sobre los estados
+de la muestra se separa entonces en una suma por molécula, siempre que el estado de cada molécula
+pueda elegirse con independencia del de las demás. Esta condición se cumple para moléculas que pueden
+distinguirse por el lugar que ocupan, como los átomos en los sitios de un cristal en el modelo de
+Einstein de la sección~\ref{sec-ch13-discrete}. Cada lista de sus estados moleculares es un estado
+distinto de la muestra, y
+\begin{equation}
+  Q=q^N
+  \label{eq-ch26-can-dist}
+\end{equation}
+para $N$ moléculas distinguibles e independientes. En el modelo de Einstein, cada átomo vibra como
+tres osciladores independientes de una misma frecuencia, de modo que el cristal tiene
+$Q=q_\mathrm{V}^{3N}$, donde $q_\mathrm{V}$ es la función de partición vibracional de la
+sección~\ref{sec-ch25-partition}. Aplicada a esta $Q$, la ecuación~\ref{eq-ch26-can-U} da $3N$ veces
+la energía media de un oscilador, y la pendiente de esa energía respecto de la temperatura es la
+capacidad calorífica de Einstein (ec.~\ref{eq-ch13-dis-einstein}).
+
+Las moléculas idénticas que se mueven libremente por un gas son otra cuestión. Intercambiar dos de
+ellas da el mismo estado de la muestra, porque las partículas idénticas no pueden distinguirse
+(sección~\ref{sec-ch18-pauli}). Un gas no tiene etiquetas como las que distinguían las moléculas A a
+D de la sección~\ref{sec-ch04-spontaneous}. Cuando las moléculas ocupan estados moleculares
+distintos, el producto $q^N$ cuenta su estado una vez por cada uno de los $N!$ órdenes en que pueden
+asignarse, así que
+\begin{equation}
+  Q=\frac{q^N}{N!}
+  \label{eq-ch26-can-indist}
+\end{equation}
+para $N$ moléculas idénticas e independientes (deducción~\ref{der-ch26-can-indist}). La condición es
+que dos moléculas casi nunca compartan un mismo estado molecular. Se cumple en un gas ordinario,
+porque el número de estados traslacionales a su alcance, $q_\mathrm{T}=V/\Lambda^3$, es enorme
+comparado con el número de moléculas (sección~\ref{sec-ch25-transrot}; \ref{prc-ch26-can-crowding}
+muestra dónde deja de cumplirse).
+
+\begin{derivation}{$Q$ para moléculas idénticas que no interaccionan}
+\label{der-ch26-can-indist}
+Suponemos que las moléculas no interaccionan, de modo que la energía de la muestra es la suma de las
+energías moleculares, y que los estados moleculares accesibles superan con mucho en número a las
+moléculas. Para dos moléculas, con $a$ y $b$ recorriendo los estados moleculares,
+\begin{eqchain*}
+  q^2&=\sum_a\mathrm{e}^{-\beta\varepsilon_a}\sum_b\mathrm{e}^{-\beta\varepsilon_b}\eqbreak
+  &=\sum_a\sum_b\mathrm{e}^{-\beta(\varepsilon_a+\varepsilon_b)}.
+\end{eqchain*}
+La suma doble tiene un término por cada par ordenado $(a,b)$. Un par con $a\neq b$ aparece dos veces,
+como $(a,b)$ y como $(b,a)$, pero para moléculas idénticas ambos describen un solo estado de la
+muestra: una molécula en $a$ y otra en $b$. Un par con $a=b$ aparece una vez, lo cual es correcto
+para partículas de espín entero; para partículas de espín semientero, que la
+sección~\ref{sec-ch18-pauli} excluye de un estado compartido, el término no debería aparecer en
+absoluto. Dividir por $2=2!$ corrige el primer tipo de término y cuenta mal el segundo.
+
+Para $N$ moléculas en $N$ estados moleculares distintos, $q^N$ contiene las $N!$ maneras de asignar
+las moléculas a esos estados ($N!$ cuenta los órdenes de $N$ objetos,
+sección~\ref{sec-ch04-spontaneous}), y cada una de ellas describe el mismo estado de la muestra.
+Dividir por $N!$ cuenta una sola vez cada uno de esos estados. Los términos con dos o más moléculas
+en un mismo estado molecular quedan ahora mal contados, pero, con la segunda suposición, este error
+de recuento cambia $\ln Q$ por molécula solo de forma despreciable, y $Q=q^N/N!$. Cada factor
+es una suma de exponenciales de números puros, de modo que $Q$ es un número puro, como debe serlo un
+recuento de estados.
+\end{derivation}
+
+El factor $1/N!$ pertenece a la muestra, no a un tipo particular de movimiento. Una molécula de un
+gas también rota y vibra, y su función de partición se factoriza en partes traslacional, rotacional,
+vibracional y electrónica (sección~\ref{sec-ch25-transrot}). La muestra sigue necesitando un solo
+$N!$, porque es el intercambio de moléculas completas lo que no produce un estado nuevo. Para un gas
+de moléculas diatómicas, $Q=(q_\mathrm{T}q_\mathrm{R}q_\mathrm{V}q_\mathrm{E})^N/N!$, con el $N!$
+escrito una sola vez.
+
+\begin{mathnote}
+El logaritmo de una potencia es el exponente por el logaritmo, $\ln q^N=N\ln q$ (la “Nota de
+matemáticas” de la sección~\ref{sec-ch04-spontaneous}), por lo que la ecuación~\ref{eq-ch26-can-indist}
+da $\ln Q=N\ln q-\ln N!$. Para $N$ grande, la aproximación de Stirling, $\ln N!\approx N\ln N-N$
+(sección~\ref{sec-ch07-ideal}), convierte esta expresión en $N\ln q-N\ln N+N$, y la regla
+$\ln a-\ln b=\ln(a/b)$ une los dos primeros términos.
+\end{mathnote}
+
+El resultado,
+\[
+  \ln Q=N\ln\frac{q}{N}+N,
+\]
+crece en proporción a $N$ cuando $q$ crece en proporción a $V$, como ocurre con $q_\mathrm{T}$,
+porque $q/N$ depende entonces solo del volumen por molécula. Una muestra con el doble de tamaño y la
+misma densidad tiene el doble de $\ln Q$, igual que tiene el doble de volumen y el doble de energía.
+Sin el $N!$, la expresión $\ln Q=N\ln q$ crecería más deprisa que $N$, porque también $\ln q$ crece
+con el volumen.
+
+\begin{misconception}
+\textit{Es tentador pensar que el $N!$ de $Q$ es un truco contable que no cambia nada que pueda
+medirse.} Tomemos dos muestras iguales de un mismo gas, cada una de $N$ moléculas en un volumen $V$ a
+la misma temperatura, y quitemos la pared que las separa. Nada medible cambia. Sin el $N!$, sin
+embargo, el $\ln Q$ de la muestra unida es $2N\ln(2q)$, porque $q$ se duplica con el volumen. Las dos
+mitades tenían $2N\ln q$, así que $\ln Q$ aumentaría de golpe en $2N\ln2$. Con el $N!$, la
+aproximación de Stirling da $2N\ln(2q/(2N))+2N$, exactamente el doble de $N\ln(q/N)+N$, y nada
+cambia. La entropía y las energías libres, construidas a partir del propio $\ln Q$ y no de sus
+derivadas a $N$ fijo, dependerían, de lo contrario, de que imaginemos o no la pared. La entropía de
+la sección~\ref{sec-ch26-entropy} se construye a partir de $k_\mathrm{B}\ln Q$; sin el $N!$, unir dos
+muestras de un mol del mismo gas aumentaría esa entropía en la entropía de mezcla de la
+ecuación~\ref{eq-ch07-idl-smix}, \SI{\val{s261-mc-smix}}{\joule\per\kelvin}, una ganancia que ninguna
+medición detecta.
+\end{misconception}
+
+\subsection{Moléculas que interaccionan}
+
+Las moléculas reales se atraen y se repelen, y la energía de un estado de la muestra incluye entonces
+la energía potencial de cada par. La suma sobre los estados ya no se separa en una suma por molécula,
+porque la energía asociada a la posición de una molécula depende de dónde estén todas las demás. En
+el límite clásico, adecuado para el argón, los movimientos de un gas monoatómico siguen separándose
+de las posiciones. En $q_\mathrm{T}^N/N!=V^N/(N!\,\Lambda^{3N})$, el factor $V^N$ se sustituye
+entonces por la integral del factor de Boltzmann de la energía potencial total sobre las posiciones
+de todas las moléculas. Sin interacciones, ese factor vale 1 en todas partes, y la integral da
+$V^N$.
+
+A baja densidad solo importan los pares de moléculas, y la integral puede desarrollarse en potencias
+de la densidad. La primera corrección al gas ideal es el segundo coeficiente del virial de la
+ecuación~\ref{eq-ch01-rea-virial}. Este coeficiente depende solo del potencial de par
+$E_\mathrm{p}(r)$, la energía potencial de dos moléculas cuyos centros están a una distancia $r$,
+medida desde la energía del par separado (cero a separación infinita, figura~\ref{fig-ch01-rea-potential}),
+\begin{eqchain}
+  B(T)&=-2\pi N_\mathrm{A}\eqbreak
+  &{}\times\int_0^\infty\left(\mathrm{e}^{-\beta E_\mathrm{p}}-1\right)r^2\,\mathrm{d}r.
+  \label{eq-ch26-can-virial}
+\end{eqchain}
+El desarrollo en sí queda fuera de esta sección, pero el integrando puede leerse de inmediato. Donde
+la pared repulsiva hace que $E_\mathrm{p}$ sea grande y positiva, el factor de Boltzmann es casi 0 y
+el término entre paréntesis vale $-1$. Esa región aporta a $B$ un volumen excluido positivo, que
+cambia solo lentamente con la temperatura. Donde el pozo atrae, el factor supera 1, el término entre
+paréntesis es positivo y $B$ disminuye. Disminuye más a baja temperatura, donde el factor es mayor.
+Las dos contribuciones se compensan a la temperatura de Boyle de la figura~\ref{fig-ch01-rea-boyle},
+una temperatura que ahora podemos atribuir a la forma del potencial. Una medición de $B$, hecha comprimiendo un gas,
+informa, por tanto, sobre las fuerzas entre dos de sus moléculas.
+
+Un modelo habitual para esa forma es el potencial de Lennard-Jones: una repulsión pronunciada que
+decae como $r^{-12}$ y una atracción que decae como $r^{-6}$, con la profundidad del pozo y un tamaño
+como sus dos parámetros (\ref{chl-ch00-clc-lj}). Al ajustar ambos por mínimos cuadrados a los
+\val{s261-bt-n} valores de $B$ del argón en que se basa la figura~\ref{fig-ch01-rea-boyle}, se
+obtienen un tamaño de \SI{\val{s261-lj-sig}}{\pico\metre} y una profundidad del pozo de
+$k_\mathrm{B}\times\SI{\val{s261-lj-ek}}{\kelvin}$. Con estos dos números, la
+ecuación~\ref{eq-ch26-can-virial} sigue los \val{s261-bt-n} valores, de
+\SI{\val{s261-bt-Tmin}}{\kelvin} a \SI{\val{s261-bt-Tmax}}{\kelvin}, con una desviación de
+\SI{\val{s261-lj-max}}{\centi\metre\cubed\per\mole} como máximo, y pasa por cero a
+\SI{\val{s261-lj-tb}}{\kelvin}, mientras que los datos lo hacen a \SI{\val{s261-tb-data}}{\kelvin}
+(figura~\ref{fig-ch26-can-virial}). El ajuste muestra que una pared pronunciada y un pozo en
+$r^{-6}$ bastan para explicar el cambio de signo de $B$. No puede poner a prueba el potencial, porque
+sus dos parámetros se eligieron para reproducir precisamente estos valores. Una prueba necesita
+parámetros ajustados a otra propiedad. El conjunto de \ref{chl-ch00-clc-lj}, un único ajuste
+publicado a la viscosidad del argón, tiene una profundidad del pozo de solo
+$k_\mathrm{B}\times\SI{\val{s261-v-ek}}{\kelvin}$, y \ref{chl-ch26-can-virial} muestra que da una
+temperatura de Boyle mucho más baja de lo debido. Ese conjunto sirve para la viscosidad, pero no
+para $B$.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch26_01_virial}{\val{s261-fig2-alt}}{\val{s261-fig2-long}}
+  \caption{Un potencial de par con dos parámetros ajustados reproduce el segundo coeficiente del virial
+  del argón desde \SI{\val{s261-bt-Tmin}}{\kelvin} hasta \SI{\val{s261-bt-Tmax}}{\kelvin}. La gráfica da
+  el segundo coeficiente del virial $B$ en función de la temperatura. Los cuadrados vacíos son los
+  valores de la sección~\ref{sec-ch01-real}, obtenidos de densidades dadas por una ecuación de estado de
+  referencia ajustada a datos medidos. La curva continua es $B$ calculado con la
+  ecuación~\ref{eq-ch26-can-virial} y un potencial de Lennard-Jones. Su tamaño,
+  \SI{\val{s261-lj-sig}}{\pico\metre}, y la profundidad de su pozo,
+  $k_\mathrm{B}\times\SI{\val{s261-lj-ek}}{\kelvin}$, se ajustaron a estos valores. Por eso, la
+  concordancia es una propiedad del ajuste, no una prueba del potencial. La flecha marca la temperatura
+  de Boyle de los datos.}
+  \label{fig-ch26-can-virial}
+\end{figure}

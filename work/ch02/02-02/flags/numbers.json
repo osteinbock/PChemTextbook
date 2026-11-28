@@ -1,0 +1,122 @@
+{
+  "checker": "numbers",
+  "section": "2.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ecabea3a881ab6fd",
+    "spec/voice_textbook.md": "fec03f5e23eabbab",
+    "spec/style_guide.md": "4043b8b91f005e24",
+    "spec/formatting.md": "a5af4e4284eaffbf",
+    "spec/notation.md": "43ce6f2116fa8776",
+    "spec/figures_and_accessibility.md": "2eb7eabf8b5cb67f",
+    "agents/README.md": "b4d155234c3c8a21",
+    "agents/checker_numbers.md": "8c4424b43e9d5a13",
+    "agents/flag_schema.json": "a51b3932c182f81b"
+  },
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "error",
+      "file": "design_samples/book_test/src/ch02_02.tex",
+      "line": 226,
+      "quote": "Figure~\\ref{fig-ch02-work-area} one step delivers 68\\% of the reversible work",
+      "problem": "Hand-typed and wrong. The script gives w1/wrev = 1238.9/1717.4 = 72% (key w22-w1-pct, defined but unused); the long description of the same figure says 72 percent, so text and long description disagree.",
+      "rule": "CLAUDE.md hard rule 1; formatting.md §7",
+      "suggested_fix": "one step delivers \\val{w22-w1-pct}\\% of the reversible work",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "error",
+      "file": "design_samples/book_test/compute/ch02/ch02_02.py",
+      "line": 305,
+      "quote": "exceeds the work of a one-step ({sig(-w2 / 1e3)} kJ) and a two-step expansion \"\n    f\"({sig(-w1 / 1e3)} kJ).",
+      "problem": "The alt text swaps the two values: it prints one-step 1.45 kJ and two-step 1.24 kJ (compute/out/ch02_02.tex line 120). The one-step work is 1.24 kJ and the two-step work 1.45 kJ, as in the figure, the long description and the text.",
+      "rule": "checker_numbers.md (every number in alt text); figures_and_accessibility.md §5",
+      "suggested_fix": "Swap w1 and w2 in the f-strings: one-step ({sig(-w1 / 1e3)} kJ), two-step ({sig(-w2 / 1e3)} kJ); rerun the script.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "units",
+      "severity": "error",
+      "file": "design_samples/book_test/src/ch02_02.tex",
+      "line": 60,
+      "quote": "${}=\\SI{\\val{w22-qe-w-lbar}}{\\litre\\bar}$ ${}=\\SI{\\val{w22-qe-w}}{\\kilo\\joule}$",
+      "problem": "w22-qe-w is in joules (script line 116: sig(qe_w), qe_w in J, not divided by 1e3), so the quick example prints -49.6 kJ. The correct value is -0.496 L bar x 100 J/(L bar) = -49.6 J, a factor 1000 smaller.",
+      "rule": "checker_numbers.md (units of every numerical result)",
+      "suggested_fix": "Change the unit to \\joule: ${}=\\SI{\\val{w22-qe-w}}{\\joule}$ (the value itself is right).",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "error",
+      "file": "design_samples/book_test/src/ch02_02.tex",
+      "line": 164,
+      "quote": "w &= -nRT\\,(\\ln V_\\mathrm{i}-\\ln V_\\mathrm{f})\\\\",
+      "problem": "Sign error: the line before states that the integral is ln V_f - ln V_i, so w = -nRT(ln V_f - ln V_i). As written the line equals +nRT ln(V_f/V_i), and the next line, -nRT ln(V_f/V_i), does not follow from it by the rule the Math note cites.",
+      "rule": "style_guide.md §5 (derivations show every step correctly)",
+      "suggested_fix": "w &= -nRT\\,(\\ln V_\\mathrm{f}-\\ln V_\\mathrm{i})\\\\",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "units",
+      "severity": "should-fix",
+      "file": "design_samples/book_test/src/ch02_02.tex",
+      "line": 51,
+      "quote": "With pressures in bar and volumes in litres,",
+      "problem": "British spelling of the unit name; the next line itself writes liter-bar.",
+      "rule": "style_guide.md §7a; CLAUDE.md hard rule 9",
+      "suggested_fix": "volumes in liters,",
+      "confidence": "high"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "design_samples/book_test/src/ch02_02.tex",
+      "line": 9,
+      "quote": "In one sudden step against a constant outside pressure it does\n\\SI{\\val{w22-w1-mag}}{\\kilo\\joule} of work.",
+      "problem": "The 1.24 kJ follows only for an outside pressure equal to the final gas pressure (1.00 bar), which the lead does not state; with the data given, a reader cannot reproduce the number.",
+      "suggested_fix": "against a constant outside pressure equal to its final pressure",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "design_samples/book_test/src/ch02_02.tex",
+      "line": 103,
+      "quote": "the gas expands to \\SI{\\val{w22-Vmid}}{\\litre}\nand does \\SI{\\val{w22-w2a-mag}}{\\kilo\\joule} of work.",
+      "problem": "A student checking with the printed volumes gets 1.50 bar x (16.5 - 12.4) L = 0.615 kJ, not 0.619 kJ, and (24.8 - 16.5) L x 1.00 bar = 0.83 kJ, not 0.826 kJ. The printed values are right (from nRT(1 - p_f/p_i)), but they cannot be reproduced from the 3-figure volumes shown.",
+      "suggested_fix": "Either state the step work as nRT(1 - p_mid/p_i) or leave as is; no change to the values.",
+      "confidence": "low"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "design_samples/book_test/src/ch02_02_solutions.tex",
+      "line": 7,
+      "quote": "$w=\\SI{\\val{w22-e1-w}}{\\joule}$",
+      "problem": "Prints -240 J; the inputs (0.800 bar, 3.00 L) justify three significant figures, but the trailing zero of 240 leaves the precision ambiguous.",
+      "rule": "formatting.md §7 (significant figures follow from the inputs)",
+      "suggested_fix": "Give the answer as -2.40 x 10^2 J or -0.240 kJ (the exercise asks for joules, so the former).",
+      "confidence": "medium"
+    },
+    {
+      "id": "N9",
+      "category": "units",
+      "severity": "suggestion",
+      "file": "design_samples/book_test/compute/ch02/ch02_02.py",
+      "line": 316,
+      "quote": "is \"\n    f\"{100 * w1 / wr:.0f} percent of the reversible work.",
+      "problem": "The long description writes \"72 percent\" and \"84 percent\"; formatting.md §7 writes percent with the sign (72%). Probably forced by the script's ban on % in values (TeX comment character); the editor may accept the word in long descriptions.",
+      "rule": "formatting.md §7",
+      "confidence": "low"
+    }
+  ]
+}

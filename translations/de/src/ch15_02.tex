@@ -1,0 +1,553 @@
+% Kapitel 15, Abschnitt 15.2 Mehrdimensionale Kästen und Tunneleffekt (deutsche Übersetzung, 2026-11-22; aus book/src/ch15_02.tex, commit 976908b).
+% Jede Zahl kommt über \val{s152-...} aus compute/ch15/ch15_02.py.
+% Lange abgesetzte Ausdrücke sind als ausgerichtete Zeilen gesetzt, damit sie bei 320 px umbrechen.
+\section{Mehrdimensionale Kästen und Tunneleffekt}\label{sec-ch15-tunneling}
+\keyidea{Die Energien eines Kastens addieren sich Richtung für Richtung, sodass gleiche Seiten gleiche
+Energien ergeben; im Inneren einer endlich hohen Wand klingt die Wellenfunktion exponentiell ab,
+sodass ein Teilchen durch eine dünne Wand tunneln kann.}
+In der Nacht des 16. März \val{s152-stm-year} beobachteten Gerd Binnig und Heinrich Rohrer, wie ein
+elektrischer Strom exponentiell abnahm, während sie einen Vakuumspalt verbreiterten. Im
+IBM-Forschungslabor Zürich hatten sie eine Metallspitze nahe an eine Metalloberfläche herangeführt,
+ohne dass die beiden durch irgendetwas verbunden waren. Ein Elektron im Spalt hätte mehr Energie
+gebraucht, als es hatte, und die klassische Physik lässt daher überhaupt keinen Strom zu. Der Strom
+floss, weil die Wellenfunktion eines Elektrons an einer Wand nicht aufhört.
+
+Zwei Änderungen am Kasten aus Abschnitt~\ref{sec-ch15-box} bringen neue Physik. In mehr als einer
+Dimension können sich mehrere Zustände eine Energie teilen, und die Energien erklären, warum die Farbe
+eines nur wenige Nanometer großen Halbleiterkristalls von seiner Größe abhängt. An Wänden endlicher
+Höhe dringt die Wellenfunktion in die Wand ein und durch sie hindurch; das erklärt den Strom von
+\val{s152-stm-year}, ein Enzym, das Wasserstoff durch seine Barriere befördert, und einen Ring aus
+Atomen, der Elektronen einzäunt.
+
+\subsection{Energiebeiträge der einzelnen Richtungen}
+
+Betrachten wir ein Teilchen der Masse $m$, das sich frei in einem ebenen Rechteck mit den Seiten $L_x$
+entlang $x$ und $L_y$ entlang $y$ bewegt. Unendlich hohe Wände halten es darin fest. Für eine Richtung
+hat Abschnitt~\ref{sec-ch15-box} die Energien $E_n=n^2h^2/(8mL^2)$ und die Wellenfunktionen
+$\psi_n(x)=(2/L)^{1/2}\sin(n\pi x/L)$ mit $n=1$, 2, 3, \ldots{} gefunden. Im Rechteck ist die
+potentielle Energie null, und der Hamilton-Operator (Abschnitt~\ref{sec-ch14-operators}) ist die Summe
+der kinetischen Energien der Bewegung entlang $x$ und entlang $y$. Die Schrödinger-Gleichung
+(Abschnitt~\ref{sec-ch14-schrodinger}) lautet daher
+\[
+  -\frac{\hbar^2}{2m}\left(\frac{\partial^2\psi}{\partial x^2}+\frac{\partial^2\psi}{\partial y^2}\right)
+  =E\psi(x,y),
+\]
+mit den partiellen Ableitungen aus Abschnitt~\ref{sec-ch02-dependence}. Die
+Wellenfunktion muss an allen vier Wänden verschwinden.
+
+Weil jeder Term in der Klammer nur eine Richtung enthält, versuchen wir es mit einem Produkt $\psi(x,y)=\psi_{n_x}(x)\,\psi_{n_y}(y)$ aus einer Funktion von $x$ allein und einer Funktion von $y$ allein; die Bezeichnungen nehmen schon vorweg, was sich ergeben wird. Einsetzen und Division beider Seiten durch das Produkt
+ergibt
+\begin{eqchain*}
+  -\frac{\hbar^2}{2m}\frac{1}{\psi_{n_x}}\frac{\mathrm{d}^2\psi_{n_x}}{\mathrm{d}x^2}
+  &-\frac{\hbar^2}{2m}\frac{1}{\psi_{n_y}}\frac{\mathrm{d}^2\psi_{n_y}}{\mathrm{d}y^2}\eqbreak
+  &=E.
+\end{eqchain*}
+
+\begin{mathnote}
+Eine partielle Ableitung nach $x$ behandelt jeden Faktor, der nur von $y$ abhängt, als Konstante. Die
+zweite Ableitung von $\psi_{n_x}(x)\psi_{n_y}(y)$ nach $x$ ist daher gleich $\psi_{n_y}(y)$ mal
+$\mathrm{d}^2\psi_{n_x}/\mathrm{d}x^2$, und nach der Division hängt der erste Term nur von $x$ ab und
+der zweite nur von $y$. Ihre Summe ist überall gleich der Konstante $E$. Eine Bewegung entlang $x$
+bei festem $y$ lässt den zweiten Term unverändert; also muss der erste Term konstant sein, und mit
+demselben Argument auch der zweite. Eine Gleichung in zwei Variablen so in zwei Gleichungen mit je
+einer Variablen aufzuspalten, heißt \term{Separation der Variablen}.
+\end{mathnote}
+
+Nennen wir die erste Konstante $E_x$ und multiplizieren die Gleichung wieder mit $\psi_{n_x}$, so erhalten wir
+\begin{align*}
+  -\frac{\hbar^2}{2m}\frac{\mathrm{d}^2\psi_{n_x}}{\mathrm{d}x^2}&=E_x\psi_{n_x},\\
+  \psi_{n_x}(0)=\psi_{n_x}(L_x)&=0,
+\end{align*}
+wobei die zweite Zeile gilt, weil $\psi$ für jedes $y$ an den Wänden $x=0$ und $x=L_x$ verschwindet.
+Das ist der Kasten aus Abschnitt~\ref{sec-ch15-box} mit der Länge $L_x$, also ist
+$E_x=n_x^2h^2/(8mL_x^2)$. Ebenso gilt für die Bewegung entlang $y$ die Beziehung
+$E_y=n_y^2h^2/(8mL_y^2)$. Die Energie des Rechtecks ist ihre Summe,
+\begin{equation}
+  E_{n_x,n_y}=\frac{h^2}{8m}\left(\frac{n_x^2}{L_x^2}+\frac{n_y^2}{L_y^2}\right),
+  \label{eq-ch15-tun-2d}
+\end{equation}
+wobei $n_x$ und $n_y$ unabhängig voneinander die Werte 1, 2, 3, \ldots{} annehmen. Zwei Richtungen
+brauchen zwei Quantenzahlen, und jede Richtung trägt ihre Energie bei, als gäbe es die andere nicht.
+Der tiefste Zustand $(n_x,n_y)=(1,1)$ hat Nullpunktsenergie aus beiden Richtungen.
+
+Die Wellenfunktion zu dieser Energie ist das Produkt zweier Sinusfunktionen,
+\begin{eqchain*}
+  \psi_{n_x,n_y}&=(4/L_xL_y)^{1/2}\eqbreak
+  &\quad\times\sin(n_x\pi x/L_x)\eqbreak
+  &\quad\times\sin(n_y\pi y/L_y).
+\end{eqchain*}
+Sie ist bereits normiert. Ihr Vorfaktor zerfällt in einen Faktor für jeden Sinus:
+$(4/(L_xL_y))^{1/2}=(2/L_x)^{1/2}(2/L_y)^{1/2}$. Das Integral von
+$|\psi|^2$ über das Rechteck berechnen wir zuerst über $x$ bei festem $y$ und dann über $y$. Während wir
+über $x$ integrieren, ist der Faktor $\psi_{n_y}^2$ eine Konstante und kann vor das innere Integral
+gezogen werden, also ist
+\begin{align*}
+  &\int_0^{L_y}\!\!\int_0^{L_x}\psi_{n_x}^2\psi_{n_y}^2\,\mathrm{d}x\,\mathrm{d}y\\
+  &\quad=\int_0^{L_x}\psi_{n_x}^2\,\mathrm{d}x\int_0^{L_y}\psi_{n_y}^2\,\mathrm{d}y\\
+  &\quad=1\times1,
+\end{align*}
+weil jede eindimensionale Funktion normiert ist (Abschnitt~\ref{sec-ch15-box}). Ein Knoten eines
+Faktors erstreckt sich nun über den ganzen Kasten. Der Zustand $(2,1)$ zum Beispiel verschwindet
+überall auf der Geraden $x=L_x/2$, und ein Teilchen in diesem Zustand ist auf dieser Geraden nie
+anzutreffen (Abbildung~\ref{fig-ch15-tun-square}b). In zwei Dimensionen sind die Knoten Knotenlinien
+statt Knotenpunkte. Der Zustand $(n_x,n_y)$ hat $n_x-1$ davon parallel zur $y$-Achse und $n_y-1$
+parallel zur $x$-Achse.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch15_02_square}{\val{s152-sq-alt}}{\val{s152-sq-long}}
+  \caption{Zwei Zustände eines quadratischen Kastens teilen sich eine Energie, aber ihre
+  Knotenlinien stehen senkrecht aufeinander. Gezeigt sind (a)~der Zustand $(1,2)$ und (b)~der
+  Zustand $(2,1)$ eines Kastens der Seitenlänge $L$. Oben ist die Wahrscheinlichkeitsdichte
+  $|\psi|^2$, multipliziert mit $L^2$, als Fläche über dem Kasten gezeichnet. Unten sind Höhenlinien
+  von $\psi$, multipliziert mit $L$, im Abstand von \val{s152-sq-step} gezeichnet. Sie sind
+  durchgezogen, wo $\psi$ positiv ist, und gestrichelt, wo es negativ ist. Die gepunktete Linie ist
+  die Knotenlinie, auf der $\psi=0$ ist.}
+  \label{fig-ch15-tun-square}
+\end{figure}
+
+Ein Kasten mit einer dritten Seite $L_z$ fügt auf dieselbe Weise einen dritten Term hinzu,
+\[
+  E_{n_x,n_y,n_z}=\frac{h^2}{8m}\left(\frac{n_x^2}{L_x^2}+\frac{n_y^2}{L_y^2}+\frac{n_z^2}{L_z^2}\right),
+\]
+mit drei Quantenzahlen und Knotenebenen. Ein Teilchen in einem Würfel ist das einfachste Modell eines
+in allen drei Richtungen eingeschlossenen Elektrons, und wir verwenden es weiter unten für Kristalle,
+die nur wenige Nanometer groß sind.
+
+\subsection{Gleiche Seiten, gleiche Energien}
+
+Die Summe in Gl.~\ref{eq-ch15-tun-2d} hat eine Folge, die ein eindimensionaler Kasten nie zeigt. In
+einem Quadrat ($L_x=L_y=L$) hängt die Energie in Einheiten von $h^2/(8mL^2)$ nur von $n_x^2+n_y^2$ ab.
+Der tiefste Zustand, $(1,1)$, hat $E=\val{s152-t1-sq}h^2/(8mL^2)$. Die nächsten beiden, $(1,2)$ und
+$(2,1)$, teilen sich die Energie $\val{s152-five}h^2/(8mL^2)$, obwohl sich ihre Wellenfunktionen
+unterscheiden. Beim ersten verläuft die Knotenlinie entlang $x$, auf halber Höhe des Quadrats, beim
+zweiten entlang $y$, auf halber Breite (Abbildung~\ref{fig-ch15-tun-square}).
+
+Zwei oder mehr Zustände mit derselben Energie sind \term{entartet}, und dass sich mehrere Zustände eine
+Energie teilen, heißt \term{Entartung} (engl. \engl{\textit{degeneracy}}). Ein Niveau, das zwei Zustände
+gemeinsam haben, ist zweifach entartet, eines, das drei gemeinsam haben, dreifach entartet, und so
+weiter. Das Quadrat in Tabelle~\ref{tab-ch15-tun-levels} hat zweifach entartete Niveaus bei
+\val{s152-five}, \val{s152-t5-sq} und \val{s152-t7-sq} Einheiten.
+
+Die gemeinsame Energie hat ihren Ursprung in der Symmetrie des Quadrats, das durch eine Vierteldrehung in sich selbst übergeht. Dieselbe Drehung überführt den Zustand $(1,2)$ in den Zustand $(2,1)$, und
+das Drehen des Kastens kann die Energie eines Teilchens darin nicht ändern. Das Argument sagt auch
+voraus, was geschieht, wenn die Symmetrie gebrochen wird.
+
+Strecken wir die Seite entlang $y$ um \val{s152-stretch-pct}\,\%, sodass $L_y=\val{s152-stretch}L_x$
+ist. Der zweite Term von Gl.~\ref{eq-ch15-tun-2d} wird dann durch
+$\val{s152-stretch}^2=\val{s152-stretch-sq}$ geteilt, und das Paar spaltet sich in $\val{s152-e12}$ und
+$\val{s152-e21}$ Einheiten von $h^2/(8mL_x^2)$ auf. Die beiden Niveaus liegen \val{s152-split}
+Einheiten auseinander. Jedes andere entartete Paar des Quadrats spaltet sich auf dieselbe Weise auf
+(Tabelle~\ref{tab-ch15-tun-levels}). Der tiefer liegende Zustand, $(1,2)$, bringt seine beiden
+Halbwellen entlang der längeren Seite unter, wo eine längere Wellenlänge weniger Energie kostet.
+
+\begin{table}[!tb]
+  \caption{Gleiche Seiten ergeben gleiche Energien, und eine Streckung einer Seite hebt die
+  Entartung auf. Die Tabelle nennt die Energien der acht tiefsten Zustände eines Teilchens in einem
+  quadratischen Kasten der Seitenlänge $L_x$. Daneben stehen die Energien in einem Rechteck, dessen
+  Seite entlang $y$ um \val{s152-stretch-pct}\,\% länger ist ($L_y=\val{s152-stretch}L_x$). Alle
+  Energien folgen aus Gl.~\ref{eq-ch15-tun-2d}. Die Zustände sind mit $(n_x,n_y)$ bezeichnet, und
+  die beiden letzten Spalten geben $E/(h^2/(8mL_x^2))$ an.}
+  \label{tab-ch15-tun-levels}
+  \centering
+  \tablefont
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    Zustand & Quadrat & Gestreckt\\
+    \midrule
+    $(\val{s152-t1-nx},\val{s152-t1-ny})$ & \val{s152-t1-sq} & \val{s152-t1-re}\\
+    $(\val{s152-t2-nx},\val{s152-t2-ny})$ & \val{s152-t2-sq} & \val{s152-t2-re}\\
+    $(\val{s152-t3-nx},\val{s152-t3-ny})$ & \val{s152-t3-sq} & \val{s152-t3-re}\\
+    $(\val{s152-t4-nx},\val{s152-t4-ny})$ & \val{s152-t4-sq} & \val{s152-t4-re}\\
+    $(\val{s152-t5-nx},\val{s152-t5-ny})$ & \val{s152-t5-sq} & \val{s152-t5-re}\\
+    $(\val{s152-t6-nx},\val{s152-t6-ny})$ & \val{s152-t6-sq} & \val{s152-t6-re}\\
+    $(\val{s152-t7-nx},\val{s152-t7-ny})$ & \val{s152-t7-sq} & \val{s152-t7-re}\\
+    $(\val{s152-t8-nx},\val{s152-t8-ny})$ & \val{s152-t8-sq} & \val{s152-t8-re}\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Ein Würfel hat noch mehr Symmetrie, und seine Niveaus sind stärker entartet. Sind alle drei Seiten
+gleich $L$, so ist die Energie gleich $(n_x^2+n_y^2+n_z^2)h^2/(8mL^2)$, und der tiefste Zustand,
+$(1,1,1)$, hat \val{s152-cube-1} Einheiten. Das nächste Niveau, bei \val{s152-cube-2} Einheiten,
+teilen sich $(2,1,1)$, $(1,2,1)$ und $(1,1,2)$. Diese drei Zustände gleicher Energie hängen über die
+Drehungen zusammen, die den Würfel in sich selbst überführen (\ref{prc-ch15-tun-cube}). Symmetrie
+erzeugt Entartung, und das Brechen der Symmetrie hebt sie auf. Entscheidend ist dabei eine Symmetrie, die
+gleichwertige Richtungen vertauscht, so wie die Vierteldrehung des Quadrats $x$ und $y$ vertauscht. Das
+gestreckte Rechteck lässt sich zwar noch spiegeln, ohne sich zu ändern, aber keine Spiegelung
+vertauscht seine beiden Seiten, und seine entarteten Paare spalten sich auf.
+
+Entartete Zustände haben eine Eigenschaft, die Zustände verschiedener Energie nicht haben. Weil die
+Schrödinger-Gleichung linear ist (Abschnitt~\ref{sec-ch14-schrodinger}), ist jede Summe zweier Lösungen
+mit derselben Energie $E$ wieder eine Lösung mit dieser Energie, wobei jede Lösung vorher mit einer
+Konstante multipliziert sein darf. Im Quadrat zum Beispiel eignen sich $\psi_{1,2}+\psi_{2,1}$ und $\psi_{1,2}-\psi_{2,1}$
+ebenso gut wie die beiden Zustände, von denen wir ausgegangen sind. Ihre Knotenlinien verlaufen entlang
+der Diagonalen des Quadrats statt parallel zu seinen Seiten. Welchen Satz von Zuständen wir verwenden,
+ist eine Frage der Zweckmäßigkeit, denn die Energie und die Zahl der Zustände bei dieser Energie
+bleiben gleich. Eine Summe zweier Zustände verschiedener Energie ist dagegen überhaupt kein Zustand
+mit scharfer Energie (Abschnitt~\ref{sec-ch14-operators}).
+
+\subsection{Größenabhängige Farbe}
+
+Ein Halbleiter absorbiert Licht, wenn ein Photon ein Elektron über die Bandlücke des Halbleiters
+hebt, also über die Energiedifferenz zwischen den besetzten und den leeren Zuständen. In einem großen Kristall ist die
+Bandlücke allein eine Eigenschaft des Materials. Ein \term{Quantenpunkt} ist ein Halbleiterkristall,
+der nur wenige Nanometer groß und damit so klein ist, dass das angeregte Elektron wie in einem Würfel in allen
+drei Richtungen eingeschlossen ist. Seine tiefste Anregung liegt dann um eine Einschlussenergie über
+der Bandlücke des Volumenkristalls. Jeder Term der Kastenenergie enthält $1/L^2$, also wächst diese
+Einschlussenergie wie $1/L^2$, wenn der Kristall schrumpft. Kleinere Quantenpunkte sollten daher bei
+höherer Energie absorbieren und emittieren, also zum Blauen hin.
+
+Messungen an immer kleineren Kristallen zeigen diese Blauverschiebung und das $1/L^2$-Gesetz dahinter.
+\val{s152-yek-year} untersuchte Aleksey Yekimov in Glas gewachsene Nanokristalle aus Kupfer(I)-chlorid
+und maß ihre Absorption bei \SI{\val{s152-yek-T}}{\kelvin}. Sie verschob sich proportional zum
+Kehrwert des Quadrats des mittleren Kristallradius zum Blauen hin; in dieser Messung wird das $1/L^2$
+des Kastens sichtbar. Cadmiumselenid, CdSe, hat im Volumenkristall eine Bandlücke von
+\SI{\val{s152-qd-bulk}}{\electronvolt}, was Licht von etwa \SI{\val{s152-qd-lam-bulk}}{\nano\metre} am
+roten Ende des sichtbaren Bereichs entspricht. In den kleinsten CdSe-Quantenpunkten steigt die Lücke
+auf etwa \SI{\val{s152-qd-small}}{\electronvolt} (\SI{\val{s152-qd-lam-small}}{\nano\metre},
+violett), sodass allein die Größe die Absorption über fast den ganzen sichtbaren Bereich verschiebt
+(Abbildung~\ref{fig-ch15-tun-qdots}).
+
+\begin{figure}[!tb]
+  \centering
+  \figphoto{cdse_quantum_dots_rice_crop.jpg}{Fünf Probengläser mit Cadmiumselenid-Nanokristallen, die
+  blau, grün, gelb, orange und rot leuchten, beschriftet von \val{s152-qd-photo-d1} bis
+  \val{s152-qd-photo-d5} nm.}{Ein Foto von fünf aufrecht stehenden Probengläsern in einer Reihe vor
+  dunklem Hintergrund, die unter ultraviolettem Licht hell leuchten. Ein weißes Etikett über jedem Glas
+  gibt die Kristallgröße an. Von links nach rechts leuchtet das Glas mit \val{s152-qd-photo-d1} nm
+  himmelblau, das mit \val{s152-qd-photo-d2} nm hellgrün, das mit \val{s152-qd-photo-d3} nm gelb, das
+  mit \val{s152-qd-photo-d4} nm orange und das mit \val{s152-qd-photo-d5} nm rotorange. Alle fünf
+  Gläser enthalten dasselbe Material; nur die Größe der Kristalle unterscheidet sich, und die
+  emittierte Farbe verschiebt sich mit wachsender Kristallgröße von Blau nach Rot.}
+  \caption{Allein die Größe bestimmt die Farbe eines Quantenpunkts. Suspensionen von
+  Cadmiumselenid-Nanokristallen (CdSe) in fünf Größen leuchten unter einer UV-Lampe. Die Farbe
+  reicht von Blau bei \SI{\val{s152-qd-photo-d1}}{\nano\metre} großen Kristallen über Grün, Gelb und
+  Orange bis Rot bei \SI{\val{s152-qd-photo-d5}}{\nano\metre}. Die Größen stehen über den Gläsern.}
+  \label{fig-ch15-tun-qdots}
+\end{figure}
+
+Die Gruppe von Moungi Bawendi führte \val{s152-qd-murray-year} eine Synthese ein, durch die
+kolloidale CdSe-Teilchen mit Größen von etwa \val{s152-qd-slo} bis \SI{\val{s152-qd-shi}}{\nano\metre}
+zugänglich wurden. Der Nobelpreis für Chemie \val{s152-qd-nobel-year} ging an Bawendi, Louis Brus und Yekimov
+„für die Entdeckung und Synthese von Quantenpunkten“.
+
+Ein Teilchen in einem Würfel ist ein grobes Modell eines Quantenpunkts. Der reale Kristall ist
+ungefähr kugelförmig, seine Wände sind nicht unendlich hoch, und das angeregte Elektron ist nicht das
+einzige eingeschlossene Teilchen. Das Elektron hinterlässt eine Fehlstelle (ein positiv geladenes Loch). Auch dieses
+Loch ist eingeschlossen und trägt eine eigene Kastenenergie bei, während die Anziehung zwischen
+Elektron und Loch die Anregungsenergie senkt. Außerdem wird ein Elektron, das sich durch einen Kristall
+bewegt, von den Ionen des Gitters abgestoßen und angezogen. Es reagiert auf Kräfte, als hätte es eine
+andere Masse als $m_\mathrm{e}$, und diese scheinbare Masse, die \term{effektive Masse}
+$m_\mathrm{eff}$, ersetzt $m$ in den Kastenenergien. Unsere Datensammlungen enthalten keine effektiven
+Massen für CdSe, daher verwenden wir das Modell nur für den Trend, den es erfasst: eine
+Einschlussenergie, die beim Schrumpfen des Quantenpunkts ungefähr wie $1/L^2$ wächst.
+
+\begin{quick}
+Nehmen wir an, dass die kleinsten CdSe-Quantenpunkte von \SI{\val{s152-qd-slo}}{\nano\metre} Größe bei etwa
+\SI{\val{s152-qd-small}}{\electronvolt} absorbieren. Ihre Einschlussenergie beträgt dann
+$(\val{s152-qd-small}-\val{s152-qd-bulk})\ \mathrm{eV}$ ${}=\SI{\val{s152-qd-conf}}{\electronvolt}$.
+Quantenpunkte von \SI{\val{s152-qd-shi}}{\nano\metre} Größe haben eine Einschlussenergie, die ungefähr
+um den Faktor $(\val{s152-qd-shi}/\val{s152-qd-slo})^2=\val{s152-qd-ratio}$ kleiner ist, also
+$(\SI{\val{s152-qd-conf}}{\electronvolt})/\val{s152-qd-ratio}=\SI{\val{s152-qd-conf-large}}{\electronvolt}$;
+sie absorbieren daher fast bei der Bandlücke des Volumenkristalls.
+\end{quick}
+
+\subsection{Im Inneren einer Wand}
+
+Die Wände aus Abschnitt~\ref{sec-ch15-box} waren unendlich hoch; reale Wände sind es nicht. Eine
+Wand endlicher Höhe ändert das Bild qualitativ. Betrachten wir ein Teilchen der Energie $E$, das sich
+entlang $x$ auf eine Wand der Höhe $V_0>E$ und der Breite $d$ zubewegt; das Symbol $d$ bedeutet von
+hier an die Breite einer Barriere, nicht die Bindungslänge aus Abschnitt~\ref{sec-ch15-box}. Die
+potentielle Energie $V(x)$ ist außerhalb der Wand null und in ihrem Inneren, von $x=0$ bis $x=d$,
+gleich $V_0$. Ein klassisches Teilchen würde an der Wand umkehren, weil seine kinetische Energie
+$E-V_0$ in ihrem Inneren negativ wäre. Im Inneren der Wand lautet die Schrödinger-Gleichung
+\[
+  -\frac{\hbar^2}{2m}\frac{\mathrm{d}^2\psi}{\mathrm{d}x^2}+V_0\psi=E\psi,
+\]
+und bringen wir die Terme mit $\psi$ auf die rechte Seite, so ergibt sich
+\[
+  \frac{\mathrm{d}^2\psi}{\mathrm{d}x^2}=\frac{2m(V_0-E)}{\hbar^2}\,\psi.
+\]
+
+Der Faktor auf der rechten Seite ist positiv, und das entscheidet über die Form der Wellenfunktion.
+Außerhalb der Wand, wo $E$ größer ist als die potentielle Energie, hat die zweite Ableitung von $\psi$
+das zu $\psi$ entgegengesetzte Vorzeichen. Die Lösungen sind dort die schwingenden Wellen des freien
+Teilchens (Abschnitt~\ref{sec-ch14-schrodinger}). Im Inneren der Wand hat die zweite Ableitung
+dasselbe Vorzeichen wie $\psi$, die Wellenfunktion krümmt sich also von der Achse weg, statt zu ihr
+zurück. Die Lösung ist eine Exponentialfunktion,
+\begin{align}
+  \psi(x)&\propto\mathrm{e}^{-\kappa x},\notag\\
+  \kappa&=\frac{[2m(V_0-E)]^{1/2}}{\hbar},
+  \label{eq-ch15-tun-kappa}
+\end{align}
+wobei $\kappa$ die Abklingkonstante ist; sie hat die Einheit einer reziproken Länge.
+
+\begin{mathnote}
+Jedes Mal, wenn $x$ um $1/\kappa$ wächst, fällt die Funktion $\mathrm{e}^{-\kappa x}$ um den Faktor e
+auf etwa \val{s152-e1-pct}\,\% ihres Werts. Über die doppelte Strecke fällt sie
+auf $\mathrm{e}^{-2}$, etwa \val{s152-e2-pct}\,\%. Ihr Logarithmus $-\kappa x$ liegt im halblogarithmischen
+Diagramm aus Abschnitt~\ref{sec-ch00-calculus} auf einer Geraden. Zweimaliges Ableiten
+nach der Kettenregel liefert zweimal den Faktor $-\kappa$, also ist
+$\mathrm{d}^2\mathrm{e}^{-\kappa x}/\mathrm{d}x^2=\kappa^2\mathrm{e}^{-\kappa x}$, und das ist die
+Gleichung oben mit $\kappa^2=2m(V_0-E)/\hbar^2$.
+\end{mathnote}
+
+Die wachsende Exponentialfunktion $\mathrm{e}^{+\kappa x}$ löst dieselbe Gleichung. In einer Wand
+ohne Ende würde sie aber über alle Grenzen wachsen, was eine zulässige Wellenfunktion nicht darf;
+es bleibt nur die abklingende Lösung. Am Rand der Wand müssen $\psi$ und seine Steigung beide stetig sein
+(Abschnitt~\ref{sec-ch14-born}). Die Welle außerhalb fällt am Rand der Wand daher nicht auf null. Sie
+setzt sich mit dem Wert und der Steigung, die sie dort hat, in die Wand fort und klingt erst dann ab.
+In einer Wand endlicher Breite treten beide Exponentialfunktionen auf; ihre Anteile sind durch das
+Anschließen der Wellen an beiden Rändern der Wand festgelegt. In einer breiten Wand spielt die wachsende
+nur nahe dem hinteren Rand der Wand eine Rolle.
+
+Ein Teilchen, dessen Wellenfunktion in die Wand hineinreicht, kann dort angetroffen werden. Jeder
+Bereich, in dem die potentielle Energie die Gesamtenergie des Teilchens übersteigt, ist ein
+\term{klassisch verbotener Bereich}. Ein klassisches Teilchen bräuchte eine negative kinetische
+Energie, um ihn zu betreten. Die Quantenmechanik verbietet keinen solchen Bereich vollständig, denn die
+Wahrscheinlichkeitsdichte $|\psi|^2$ ist darin klein und fällt wie $\mathrm{e}^{-2\kappa x}$ ab, ist
+aber nicht null. Die Definition hängt nicht von der Form der Wand ab. Jedes Potential, das steil oder sanft über $E$
+ansteigt, hat jenseits des Punkts, an dem es $E$ überschreitet, einen verbotenen
+Bereich.
+
+Die Abklingkonstante gibt an, wie weit die Wellenfunktion in die Wand hineinreicht, und für ein
+Elektron ist sie schnell berechnet. Die aus $h$ und $m_\mathrm{e}$ berechnete Konstante
+$\hbar^2/(2m_\mathrm{e})$ beträgt $\val{s152-hb2m}\ \mathrm{eV\,nm^2}$, und aus
+Gl.~\ref{eq-ch15-tun-kappa} wird $\kappa^2=(V_0-E)/(\hbar^2/(2m_\mathrm{e}))$. Eine Wand, die
+\SI{\val{s152-dv}}{\electronvolt} über der Energie des Elektrons liegt, ergibt
+\begin{eqchain*}
+  \kappa&=\left(\frac{\SI{\val{s152-dv}}{\electronvolt}}{\val{s152-hb2m}\ \mathrm{eV\,nm^2}}\right)^{1/2}\eqbreak
+  &=\val{s152-kap1}\ \mathrm{nm^{-1}},
+\end{eqchain*}
+die Wellenfunktion fällt also innerhalb von $1/\kappa=\SI{\val{s152-pen1}}{\nano\metre}$ (etwa der
+Größe eines Atoms) um den Faktor e. Ein schwereres Teilchen oder eine höhere Wand machen $\kappa$
+größer und die Reichweite kürzer, beide über eine Quadratwurzel. Wächst $V_0$ über alle Grenzen, so
+auch $\kappa$, und die Wellenfunktion fällt schon am Rand der Wand selbst auf null. Dann erhalten wir
+die harte Wand aus Abschnitt~\ref{sec-ch15-box} zurück, an der $\psi=0$ ist.
+
+\subsection{Durch eine dünne Wand}
+
+Ist die Wand dünn, so hat die Wellenfunktion in ihrem Inneren noch eine gewisse Amplitude, wenn sie
+den hinteren Rand der Wand erreicht. Wenden wir dort dieselbe Stetigkeit von $\psi$ und seiner Steigung
+auf beide Exponentialfunktionen an, so schließt die Wellenfunktion an eine neue Welle an, die
+jenseits der Wand weiterläuft. Ein Teil der Welle des Teilchens gelangt so durch einen Bereich, den es klassisch nicht
+betreten könnte, und ein auf der anderen Seite nachgewiesenes Teilchen hat ihn durchquert. Das ist der
+\term{Tunneleffekt}.
+
+Die berechnete Welle in Abbildung~\ref{fig-ch15-tun-barrier} zeigt ihn für ein Elektron mit
+\SI{\val{s152-f1-E}}{\electronvolt}, das auf eine \SI{\val{s152-f1-V0}}{\electronvolt} hohe und
+\SI{\val{s152-f1-d}}{\nano\metre} breite Barriere trifft. Links addieren sich die einlaufende und die
+reflektierte Welle zu einer Welle der Wellenlänge \SI{\val{s152-f1-lam}}{\nano\metre}. Im Inneren der
+Barriere krümmt sich die Wellenfunktion glatt gegen null, und rechts läuft eine Welle derselben
+Wellenlänge mit einer Amplitude von nur \val{s152-f1-amp} davon.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch15_02_barrier}{\val{s152-fig1-alt}}{\val{s152-fig1-long}}
+  \caption{Eine Welle, die auf eine dünne Barriere trifft, klingt in ihr ab und tritt kleiner, aber
+  mit derselben Wellenlänge wieder aus. Aufgetragen ist der Realteil der Wellenfunktion eines
+  Elektrons mit \SI{\val{s152-f1-E}}{\electronvolt}, das auf eine
+  \SI{\val{s152-f1-V0}}{\electronvolt} hohe und \SI{\val{s152-f1-d}}{\nano\metre} breite Barriere
+  (schattiert) trifft. Die Wellenfunktion ist exakt berechnet, indem die Wellen an beiden Rändern der Wand
+  angeschlossen werden, für eine einlaufende Welle der Amplitude 1. Barriere und Energie sind zur
+  Veranschaulichung gewählt. Die Pfeile markieren auf jeder Seite eine Wellenlänge. Der
+  durchgelassene Anteil beträgt \val{s152-f1-trans}.}
+  \label{fig-ch15-tun-barrier}
+\end{figure}
+
+Über die Breite $d$ fällt die Amplitude ungefähr um den Faktor $\mathrm{e}^{-\kappa d}$. Die
+Wahrscheinlichkeit, das Teilchen anzutreffen, ist proportional zu $|\psi|^2$, der durchgelassene Anteil der Welle
+ist also ungefähr das Quadrat dieses Faktors. Für $\kappa d\gg1$ ist
+\begin{equation}
+  \text{durchgelassener Anteil}\approx\mathrm{e}^{-2\kappa d}.
+  \label{eq-ch15-tun-trans}
+\end{equation}
+Das exakte Ergebnis für eine Rechteckbarriere enthält einen zusätzlichen Faktor, der von $E/V_0$
+abhängt und nie größer als \val{s152-pref-max} ist. Wir lassen ihn weg, weil die Exponentialfunktion
+überwiegt, sobald $\kappa d$ groß ist. Für die Barriere in Abbildung~\ref{fig-ch15-tun-barrier} beträgt
+$\kappa d$ nur \val{s152-f1-kd}, dort ist die Abschätzung also grob, und die Bildunterschrift gibt
+den exakten Anteil an. Für die Barriere, die \SI{\val{s152-dv}}{\electronvolt} über der Energie des
+Elektrons liegt, ergibt eine \SI{\val{s152-tr-a-d}}{\nano\metre} breite Wand den Wert
+$2\kappa d=\val{s152-tr-a-x}$ und einen Anteil von
+$\mathrm{e}^{-\val{s152-tr-a-x}}=\val{s152-tr-a}$. Eine Verdopplung der Breite auf
+\SI{\val{s152-tr-b-d}}{\nano\metre} verdoppelt den Exponenten auf \val{s152-tr-b-x} und quadriert den
+Anteil; dieser beträgt dann $\val{s152-tr-b-m}\times10^{\val{s152-tr-b-e}}$.
+
+Gliedweise gelesen, macht die Abschätzung von Gl.~\ref{eq-ch15-tun-trans} drei Vorhersagen, die
+der Rest dieses Abschnitts verwendet. Der Anteil fällt exponentiell mit der Breite der Barriere, sodass
+eine kleine Änderung von $d$ den Strom tunnelnder Teilchen stark ändert. Er hängt über die Quadratwurzel in $\kappa$ von der Masse des
+Teilchens und von der Höhe der Barriere über seiner Energie ab. Leichte Teilchen tunneln daher weit eher als schwere. Schließlich ist der Anteil nie exakt null,
+obwohl er bei einer breiten oder hohen Barriere so klein wird, dass Tunneln nie beobachtet wird.
+
+\begin{misconception}
+\textit{Man meint leicht, dass ein Teilchen beim Tunneln Energie verliert, weil die Welle, die aus der
+Barriere austritt, kleiner ist.}
+Die kleinere Amplitude bedeutet eine kleinere Wahrscheinlichkeit, durchzukommen, keine kleinere
+Energie. Die Energie eines freien Teilchens ist durch seine Wellenlänge festgelegt ($\lambda=h/p$ mit
+$E=p^2/(2m)$), und hinter der Barriere ist die Wellenlänge dieselbe wie davor
+(Abbildung~\ref{fig-ch15-tun-barrier}). Von vielen Elektronen, die gegen die Barriere geschickt werden,
+werden die meisten reflektiert, und wenige kommen durch. Jedes, das auf der anderen Seite nachgewiesen
+wird, trägt seine volle Energie.
+\end{misconception}
+
+\subsection{Ein Strom als Abstandsmaß}
+
+Die exponentielle Abhängigkeit von der Breite macht den Tunneleffekt zu einem Maßstab für Abstände,
+die kleiner sind als ein Atom. Im \term{Rastertunnelmikroskop} (engl. \engl{\textit{scanning tunneling
+microscope}}, STM) wird eine scharfe Metallspitze etwa \SI{\val{s152-stm-gap}}{\nano\metre} über einer
+leitenden Oberfläche gehalten, das sind etwa zwei Atomdurchmesser. Eine kleine Spannung treibt
+Elektronen über den Vakuumspalt zwischen beiden. Die Barriere ist durch die Austrittsarbeit aus
+Abschnitt~\ref{sec-ch13-photons} festgelegt, also durch die kleinste Energie, die nötig ist, um ein
+Elektron aus dem Metall zu lösen. Die gemessene Barrierenhöhe ist daher bereits die Höhe $V_0-E$ der
+Barriere über der eigenen Energie des Elektrons. Für eine Metallspitze und eine Metalloberfläche erwartet man etwa
+\SI{\val{s152-phi5}}{\electronvolt}.
+
+Binnig und Rohrer haben diese Barriere in dem Experiment von \val{s152-stm-year} gemessen, mit dem
+dieser Abschnitt begann. Der Logarithmus des Stroms, gegen die Breite des Spalts aufgetragen, lag auf
+einer Geraden, wie es das halblogarithmische Diagramm aus Abschnitt~\ref{sec-ch00-calculus} für eine
+Exponentialfunktion vorhersagt. Ihre Steigung, $-2\kappa$, ergab eine Barrierenhöhe von mehr als
+\SI{\val{s152-phi4}}{\electronvolt}. Eine so hohe Barriere konnte nur das Vakuum selbst sein, und
+damit war gezeigt, dass die Elektronen durch den leeren Raum tunnelten. Spätere Bilder lösten die
+Anordnung einzelner Atome auf Oberflächen auf, darunter die $7\times7$-Rekonstruktion von Si(111),
+einer umgeordneten Oberfläche eines Siliciumkristalls. \val{s152-stm-nobel-year} teilten sich Binnig
+und Rohrer eine Hälfte des Nobelpreises für Physik „für ihre Konstruktion des
+Rastertunnelmikroskops“.
+
+\begin{example}{Stromänderung bei Annäherung der Spitze}
+\label{ex-ch15-tun-stm}%
+Die Spitze eines Rastertunnelmikroskops rückt um \SI{\val{s152-step}}{\nano\metre} näher an die
+Oberfläche. Gesucht ist der Faktor, um den sich der Tunnelstrom ändert, einmal für die erwartete
+Barrierenhöhe von \SI{\val{s152-phi5}}{\electronvolt} und einmal für die untere Schranke von
+\SI{\val{s152-phi4}}{\electronvolt} aus der ersten Messung.
+
+\step{Vorgehen} Der Strom ist proportional zum durchgelassenen Anteil; nach
+Gl.~\ref{eq-ch15-tun-trans} ist das Verhältnis der Ströme nach und vor der Bewegung also gleich
+$\mathrm{e}^{-2\kappa(d-\Delta d)}/\mathrm{e}^{-2\kappa d}$, wobei $\Delta d$ die zurückgelegte
+Strecke ist. Mit $\mathrm{e}^a/\mathrm{e}^b=\mathrm{e}^{a-b}$ (Abschnitt~\ref{sec-ch00-calculus})
+wird der Exponent zu $-2\kappa(d-\Delta d)+2\kappa d$ ${}=2\kappa\Delta d$, das Verhältnis ist also
+$\mathrm{e}^{2\kappa\Delta d}$. Der Spalt selbst und der in Gl.~\ref{eq-ch15-tun-trans} weggelassene
+Faktor kürzen sich weg. Die Energie des Elektrons tritt nicht gesondert auf, weil die gemessene
+Barrierenhöhe bereits $V_0-E$ ist.
+
+\step{Lösung} Mit $\kappa^2=(V_0-E)/(\hbar^2/(2m_\mathrm{e}))$ und
+$\hbar^2/(2m_\mathrm{e})=\val{s152-hb2m}\ \mathrm{eV\,nm^2}$ ergibt die Barriere von
+\SI{\val{s152-phi5}}{\electronvolt}
+\begin{align*}
+  \kappa&=\left(\frac{\SI{\val{s152-phi5}}{\electronvolt}}{\val{s152-hb2m}\ \mathrm{eV\,nm^2}}\right)^{1/2}\\
+  &=(\val{s152-phi5-sq}\ \mathrm{nm^{-2}})^{1/2}\\
+  &=\val{s152-kap5}\ \mathrm{nm^{-1}},\\
+  2\kappa\Delta d&=2\times\val{s152-kap5}\ \mathrm{nm^{-1}}\\
+  &\quad\times\SI{\val{s152-step}}{\nano\metre}\\
+  &=\val{s152-x5},
+\end{align*}
+und der Strom steigt um den Faktor $\mathrm{e}^{\val{s152-x5}}=\val{s152-f5}$. Die Barriere von
+\SI{\val{s152-phi4}}{\electronvolt} ergibt
+$\kappa^2=(\val{s152-phi4}/\val{s152-hb2m})\ \mathrm{nm^{-2}}$
+${}=\val{s152-phi4-sq}\ \mathrm{nm^{-2}}$, $\kappa=\val{s152-kap4}\ \mathrm{nm^{-1}}$,
+$2\kappa\Delta d=\val{s152-x4}$ und einen Faktor von
+$\mathrm{e}^{\val{s152-x4}}=\val{s152-f4}$. Weil die erste Messung mehr als
+\SI{\val{s152-phi4}}{\electronvolt} ergab, ändert sich der Strom je \SI{\val{s152-step}}{\nano\metre}
+um einen Faktor zwischen etwa \val{s152-f4-round} und \val{s152-f5-round}.
+
+\vspace{4pt}
+\step{Jetzt Sie} Um welchen Faktor steigt der Strom bei der Barriere von \SI{\val{s152-phi5}}{\electronvolt}, wenn die Spitze nur um \SI{\val{s152-yt-step}}{\nano\metre} näher rückt?
+[Ergebnis: $\mathrm{e}^{\val{s152-yt-x}}=\val{s152-yt-f}$]
+\end{example}
+
+Das Mikroskop macht aus dieser Empfindlichkeit Bilder, indem es den Strom konstant hält. Während die
+Spitze die Oberfläche abrastert, bewegt ein Regelkreis sie auf und ab, sodass der Strom gleich bleibt.
+Auf einer Oberfläche, deren Elektronen gleichmäßig verteilt sind, bedeutet ein konstanter Strom einen
+konstanten Spalt, und die Höhe der Spitze zeichnet die Konturen der Oberfläche nach. Beim
+Arbeitsabstand von etwa \SI{\val{s152-stm-gap}}{\nano\metre} beträgt $2\kappa d$ für die erwartete
+Barriere \val{s152-gap-x}, und der durchgelassene Anteil ist nur etwa
+$\val{s152-gap-tr-m}\times10^{\val{s152-gap-tr-e}}$. Weil er sich mit je \SI{\val{s152-step}}{\nano\metre} Änderung der Spaltbreite etwa um den Faktor zehn ändert
+(Beispiel~\ref{ex-ch15-tun-stm}), fließt fast der gesamte Strom zwischen der Oberfläche und dem einen
+Atom an der Spitze, das ihr am nächsten liegt. Eine Spitze, die in einem einzelnen Atom endet, tastet
+die Oberfläche daher an einem einzigen Punkt ab, und das Mikroskop löst die einzelnen Atome darunter
+auf.
+
+\subsection{Tunnelnder Wasserstoff}
+
+Die Masse geht als $m^{1/2}$ in die Abklingkonstante ein, und deshalb ist der Tunneleffekt vor allem
+eine Sache der Elektronen. Nach den Massen des Nuklids \isotope{1}{H} und des Elektrons hat ein
+Wasserstoffatom die \val{s152-mh-me}-fache Masse eines Elektrons. Für eine Barriere, die gleich hoch
+über seiner Energie liegt, ist sein $\kappa$ demnach um den Faktor
+$\val{s152-mh-me}^{1/2}=\val{s152-rh}$ größer. Um so leicht durchzukommen wie ein Elektron durch einen
+Spalt von \SI{\val{s152-stm-gap}}{\nano\metre}, braucht ein Wasserstoffatom eine um den Faktor
+\val{s152-rh} dünnere Barriere, etwa \SI{\val{s152-h-1nm-pm}}{\pico\metre}. Man kann daher nur dort mit tunnelndem
+Wasserstoff rechnen, wo er eine kurze Strecke zwischen zwei eng benachbart gehaltenen Atomen
+zurücklegt. Ein Enzym, das in seinem aktiven Zentrum ein Wasserstoffatom von einem Kohlenstoffatom auf
+einen nahen Akzeptor überträgt, ist ein solcher Fall.
+
+Deuterium mit der doppelten Masse des Wasserstoffs tunnelt weit weniger leicht. Seine
+Abklingkonstante ist um den Faktor $(m_\mathrm{D}/m_\mathrm{H})^{1/2}=\val{s152-rd4}$ größer, wobei
+$m_\mathrm{H}$ und $m_\mathrm{D}$ die Massen der beiden Atome sind. Der Exponent $2\kappa d$ von
+Gl.~\ref{eq-ch15-tun-trans} ist \val{s152-rd4}-mal so groß, und der durchgelassene Anteil für
+Deuterium ist gleich dem Anteil für Wasserstoff, potenziert mit \val{s152-rd4}. Aus einem Anteil von
+$10^{\val{s152-hd-h-e}}$ für Wasserstoff wird zum Beispiel
+$\val{s152-hd-d-m}\times10^{\val{s152-hd-d-e}}$ für Deuterium. Der Ersatz von Wasserstoff durch
+Deuterium verlangsamt daher eine Reaktion, die tunnelt, weit stärker als eine, die über ihre Barriere
+hinweg verläuft; in eine solche Reaktion geht die Masse nur schwach ein.
+
+Die Lipoxygenase-1 der Sojabohne entfernt ein Wasserstoffatom aus einer C-H-Bindung der Linolsäure,
+einer Fettsäure, und zeigt sowohl eine kleine Aktivierungsenergie als auch einen großen
+Isotopeneffekt. Ein Wasserstoffatom besteht aus einem Proton und einem Elektron, die sich gemeinsam bewegen;
+die Reaktion wird als Tunneln von Wasserstoff beschrieben. Bei \SI{\val{s152-slo-c}}{\degreeCelsius}
+(\SI{\val{s152-slo-T}}{\kelvin}) durchläuft das Enzym seinen Katalysezyklus \val{s152-slo-kcat}-mal
+pro Sekunde ($k_\mathrm{cat}=\SI{\val{s152-slo-kcat}}{\per\second}$,
+Abschnitt~\ref{sec-ch11-catalysis}). Seine Aktivierungsenergie beträgt nur
+$\val{s152-slo-ea-kcal}\ \mathrm{kcal\,mol^{-1}}$ oder $\val{s152-slo-ea}\ \mathrm{kJ\,mol^{-1}}$
+(umgerechnet mit 1~kcal = \SI{\val{s152-slo-cal}}{\kilo\joule}, Abschnitt~\ref{sec-ch00-units}). Das
+ist etwa das \val{s152-slo-ea-rt}-Fache von $RT=\val{s152-slo-rt}\ \mathrm{kJ\,mol^{-1}}$, die
+Geschwindigkeit ändert sich also kaum mit der Temperatur.
+
+Füttert man das Enzym mit Linolsäure, die an diesem Kohlenstoffatom zwei Deuteriumatome trägt, so wird
+der übertragene Wasserstoff durch Deuterium ersetzt, und die Wechselzahl sinkt dann um den Faktor
+\val{s152-slo-kie}. Dieses Verhältnis der Geschwindigkeitskonstanten für das leichte und das schwere
+Isotop (hier $k_\mathrm{cat,H}/k_\mathrm{cat,D}$) ist der \term{kinetische Isotopeneffekt}.
+
+Eine kleine Aktivierungsenergie zusammen mit einem großen Isotopeneffekt gilt meist als Zeichen für
+das Tunneln von Wasserstoff. Im Bild aus Abschnitt~\ref{sec-ch10-arrhenius} steigt eine Reaktion über
+ihre Barriere (den Pass in Abbildung~\ref{fig-ch11-cls-surface}), und ihre Geschwindigkeit ist durch
+die Höhe des Passes bestimmt. Die Lipoxygenase-Reaktion hängt schwach von der Temperatur und stark von
+der Masse ab. Das legt nahe, dass der Wasserstoff eher durch die Barriere hindurch, unterhalb ihres
+Maximums, gelangt als über sie hinweg.
+
+Eine Doppelmutante des Enzyms, in der zwei Leucine durch das kleinere Alanin ersetzt sind, durchläuft
+ihren Zyklus nur \val{s152-slo-dm-kcat}-mal pro Sekunde. Ihr Isotopeneffekt beträgt
+\val{s152-slo-dm-kie}; beide Werte sind bei \SI{\val{s152-slo-c}}{\degreeCelsius} gemessen. Im Bild
+einer einzigen Barriere nach Gl.~\ref{eq-ch15-tun-trans} ist das Verhältnis der durchgelassenen
+Anteile von Wasserstoff und Deuterium gleich $\exp[2(\kappa_\mathrm{D}-\kappa_\mathrm{H})d]$, und
+dieser Ausdruck wächst steil mit der Breite $d$. Die doppelte Mutation hält Wasserstoffdonor und
+Akzeptor wahrscheinlich weiter auseinander, was die Barriere verbreitert und so das Verhältnis erhöht.
+Weder die Höhe noch die Breite der Barriere des Enzyms ist direkt gemessen worden, und eine einzelne
+Rechteckbarriere ist weit einfacher als die reale Reaktion (\ref{chl-ch15-tun-kie}).
+
+\begin{figure}[!tb]
+  \centering
+  \figphoto{li2020_corrals_a_e.png}{\val{s152-fig3-alt}}{\val{s152-fig3-long}}
+  \caption{Auf eine Silberoberfläche gesetzte Atome zäunen die Oberflächenelektronen des Silbers
+  ein, deren stehende Wellen der Form des Zauns folgen. Die rastertunnelmikroskopischen Bilder
+  zeigen zwei Corrals auf Ag(111), veröffentlicht \val{s152-ag-year} und aufgenommen bei etwa
+  \SI{\val{s152-ag-T}}{\kelvin}. Hellere Farben bedeuten eine größere scheinbare Höhe. Links bilden
+  \val{s152-ag-n} Eisenatome einen Kreis mit dem Radius \SI{\val{s152-ag-r0}}{\nano\metre} (Pfeil
+  $r$), dessen Mitte innerhalb eines hellen Rings dunkel ist. Rechts bilden Atome eine Ellipse mit
+  der großen Halbachse \SI{\val{s152-ag-ell-a}}{\nano\metre} (Pfeil $a$) und der Exzentrizität
+  \val{s152-ag-ell-ecc}, mit einem hellen Fleck in der Mitte. Keiner der beiden ist der IBM-Corral
+  von \val{s152-cr-year}.}
+  \label{fig-ch15-tun-agcorral}
+\end{figure}
+
+\begin{practice}{Von Atomen eingezäunte Elektronen}
+Die Spitze eines Rastertunnelmikroskops kann auch einzelne Atome über eine Oberfläche bewegen.
+\val{s152-cr-year} setzten Michael Crommie, Christopher Lutz und Donald Eigler bei IBM damit
+\val{s152-cr-n} Eisenatome einzeln zu einem Ring auf einer Kupferoberfläche zusammen. Das war der erste
+\term{Quantum Corral} (engl. \engl{\textit{corral}}, Pferch). Zwei spätere Corrals aus Eisenatomen auf Silber
+zeigt Abbildung~\ref{fig-ch15-tun-agcorral}. Einige Elektronen dieser Metalle bewegen sich frei entlang
+der Oberfläche, können sie aber nicht verlassen. Der Zaun aus Atomen hält sie im Inneren fest, wie die
+Wände eines zweidimensionalen Kastens, und dort bilden sie stehende Wellen. Der Tunnelstrom hängt davon
+ab, wie viele Oberflächenelektronen unter der Spitze anzutreffen sind, daher zeigt das Bild ein
+Wellenmuster, das der Form des Zauns folgt. Dieses Muster besteht nicht aus Erhebungen im flachen
+Metall, sondern aus den stehenden Wellen seiner Elektronen.
+\end{practice}

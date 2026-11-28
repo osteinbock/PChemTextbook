@@ -1,0 +1,86 @@
+{
+  "checker": "numbers",
+  "section": "Chapter 13 (v2 edit, sandboxes/v2c13)",
+  "rule_hashes": {
+    "work/v2/prompts/checkers.md": "4210bccad23f3099 (first 16 hex of SHA-256)",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3",
+    "spec/formatting.md": "cac7f46d71128147",
+    "work/v2/decisions.md": "874794a355cf865b"
+  },
+  "notes": "All four compute scripts (ch13_01-04.py) rerun in a scratch copy of the sandbox's compute/ and registry/: exit 0, every assertion passes, compute/out/ch13_0*.tex and all Chapter 13 figure CSVs byte-identical to the sandbox; only ch13_04_buildup.csv and ch13_04_slits.csv differ from v1.0 (PC-882, intended). Regression compare.py: 106 differences, 0 untraced. Every changed or added value recomputed by hand or independently (PC-882 chain: 184 urad, 0.0105 deg, 0.184 mm, 5400, 3700, 810 urad, 23%, 6e-9, 290, 553 urad, 544 nm, 4.4, 4, 9; f2 maxima 390/93/89 against the CSV; NEW-ch13-1 1.45e7 m; PC-031 sites 0.3167/7.90, 182.4/73.6, 2.983/392 K; PC-278 0.513, 0.474, 8%; PC-399 2.07%; PC-218 1.65 eV; PC-245 130 V from 0.167 nm; C13.10 ratios 0.48/0.15/1.8; D25 formats). Problem-solution pairs match in all four sections (11/10/11/10), the two D47 items included; every \\val key used in src/ch13*.tex exists. The three registry entries (PC-882, PC-652, PC-820) are identical in book/registry and the sandbox copy.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "src/ch13_02_solutions.tex",
+      "line": 19,
+      "quote": "Its error grows with $h\\nu/k_\\mathrm{B}T$ and reaches \\val{s132-p1-pct10}\\% near \\SI{\\val{s132-p1-nu10}}{\\giga\\hertz}.",
+      "problem": "The sentence before it measures the shortfall of the mean energy below k_BT (1 - x/(e^x - 1) = 4%), but the 11 GHz is computed for a different measure, the Rayleigh-Jeans excess (e^x - 1)/x - 1 = 10% (ch13_02.py:415, x = 0.188, 10.7 GHz). With the key's own measure, 10% is reached at x = 0.207, 11.8 GHz, which prints as 12 GHz. A student continuing from part (b) gets 12, not 11.",
+      "rule": "checker_numbers.md (each solution answers with the same numbers and definitions); PC-272",
+      "suggested_fix": "Name the measure: \"The Rayleigh--Jeans value exceeds Planck's by 10% near 11 GHz\" (no value change), or keep the wording and compute nu10 from 1 - x/(e^x - 1) = 0.10 (12 GHz).",
+      "confidence": "medium"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "src/ch13_04.tex",
+      "line": 316,
+      "quote": "At about \\val{s134-ds-rate-w} detected electron per second, consecutive electrons were about $\\val{s134-ds-sp-m}\\times10^{\\val{s134-ds-sp-e}}\\ \\mathrm{m}$ apart.",
+      "problem": "NEW-ch13-1: the spacing 1.5 x 10^7 m is v/(1 Hz), and the rate is known only as \"about 1 Hz\" (one figure), so two figures overstate it; one figure (1 x 10^7 m) or \"more than 10^7 m\" is what the input supports. The point of the box is unaffected.",
+      "rule": "formatting.md section 7 (significant figures follow from the inputs)",
+      "suggested_fix": "add_sci(\"s134-ds-sp\", v600 / DS_RATE, 1) in ch13_04.py:265, or keep two figures if the editor reads the 1 Hz as exact.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "compute/ch13/ch13_04.py",
+      "line": 664,
+      "quote": "sharp fringes {sig(dth * 1e6, 3)} microradians apart",
+      "problem": "PC-154 changed the caption, the text and the Fig. 13.12 long description to \"close to 184 microradians apart\" (the computed full pattern has its side maxima at 181, 361, 538 urad), but the Fig. 13.13 long description (s134-f2-long) still says the computed fringes are 184 microradians apart without the qualifier.",
+      "rule": "PC-154 (applied incompletely)",
+      "suggested_fix": "\"sharp fringes close to {…} microradians apart\", as in s134-f1-long.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "src/ch13_02.tex",
+      "line": 140,
+      "quote": "Planck reported his law in 1900 and gave a fuller account in 1901",
+      "problem": "The new year 1900 (PC-820) is typed by hand, while the parallel PC-652 edit in 13.3 delivers its new year through \\val{s133-k-year}. The 13.2 years (1901, 1918, 1905, 1916, 1965) were already typed in v1, so this matches the section's existing practice; flagged only for consistency with hard rule 1.",
+      "rule": "CLAUDE.md hard rule 1; checker_numbers.md",
+      "suggested_fix": "Leave as is unless the book-wide practice for historical years changes; otherwise add a year field for the 1900 report to history.planck-radiation-law-1901 and print it through \\val.",
+      "confidence": "low"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "compute/ch13/ch13_04.py",
+      "line": 243,
+      "quote": "val.add(\"s134-ds-dth\", sig(dth * 1e6, 3))                # 179 urad",
+      "problem": "After PC-882 the end-of-line comments still give the v1 values: 179 urad (243), 0.0102 degrees, 3,600, 0.179 mm, 5,600 wavelengths, 5e-9, 7,000, 360 (306), 537 urad (398), 2,400, 560 nm (401), 5.6, 5, 11 (484-486), about 18 (534), and the baseball comment \"the electrons' 179 urad\". The printed values are correct; the comments mislead the next editor.",
+      "rule": "none (script hygiene)",
+      "suggested_fix": "Update the comments to 184 urad, 0.0105, 3700, 0.184 mm, 5400, 6e-9, 7000, 290, 553 urad, 2400, 544 nm, 4.4, 4, 9, about 23.",
+      "confidence": "high"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "work/v2/changelog/ch13.md",
+      "line": 48,
+      "quote": "\"Graphite reaches only 0.344 of $3R$ at 298.15 K\"",
+      "problem": "The changelog quotes the old text with 0.344, but s133-gr-r298 is 0.341 in v1 and v2 (8.517/24.94). The book is right; only the record is wrong.",
+      "rule": "common.md rule 2 (traceable record)",
+      "suggested_fix": "0.344 -> 0.341 in the changelog row.",
+      "confidence": "high"
+    }
+  ]
+}

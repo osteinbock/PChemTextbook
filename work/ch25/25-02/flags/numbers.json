@@ -1,0 +1,127 @@
+{
+  "checker": "numbers",
+  "section": "25.2",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "ce643c2e2a1f3d7fb138af2f83e542e657ff2ce9bf6ff0e6479558d3bc666009",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d",
+    "work/prompts/part5_checks/25.2_numbers.md": "51c6144573b0245368154968b9cdeaf03f2776f30a3c2820957f79bb8e845535"
+  },
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s252/src/ch25_02.tex",
+      "line": 337,
+      "quote": "N$_2$ & \\val{s252-tab-n2-wn} & \\val{s252-tab-n2-th} ...  (prints 2359 and 3393)",
+      "problem": "Table 25.1 rounds the harmonic wavenumbers (HF 4138, HCl 2991, N2 2359, CO 2170, Cl2 559.7, F2 916.6, I2 214.5), while Table 22.x of Section 22.3 prints the same registry values as 4138.32, 2990.95, 2358.57, 2169.81, 559.72 (and 15.3 prints I2 as 214.502); in this section P25.2 prints Cl2 as 559.72. For N2 the printed result no longer follows from the printed input: 2359 x 1.43878 K cm = 3394 K, but the table prints 3393 K (from 2358.57). The script does not assert the table wavenumbers against s223-tab-*-we.",
+      "rule": "25.2 numbers brief (values shared with Chapters 0-24 print the same way; printed results follow from printed inputs)",
+      "suggested_fix": "Print the wavenumber column to two decimals as 22.3 does (4138.32, 2990.95, 2358.57, 2169.81, 916.64, 559.72, 214.50) and assert the five shared ones against s223-tab-*-we; every Theta_V then follows from the printed 1.43878 K cm.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s252/src/ch25_02.tex",
+      "line": 15,
+      "quote": "Only \\val{s252-i2-v0-pct}\\% of its molecules are in $v=0$, and the other \\val{s252-i2-up-pct}\\% are spread over the levels above.",
+      "problem": "Prints 64.5% and 'the other 35%', which do not add to 100; the complement of 64.5% is 35.5% (y = 0.3549). s252-i2-up-pct is rounded to two figures while its partner has three.",
+      "rule": "spec/style_guide.md section 4; formatting.md section 7 (significant figures)",
+      "suggested_fix": "In the script, val.add(\"s252-i2-up-pct\", pct(y_i2, 3)) so the sentence prints 35.5%.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s252/src/ch25_02.tex",
+      "line": 228,
+      "quote": "\\SI{\\val{s252-o2-a-ev}}{\\electronvolt} up, \\val{s252-o2-xa} times $k_\\mathrm{B}T$ at room temperature. Its Boltzmann factor is $\\mathrm{e}^{-\\val{s252-o2-xa}}$",
+      "problem": "x = 38.24 is the quotient of the printed 0.982 eV (three figures) and 0.02568 eV, so it carries four figures from a three-figure input, and its last digit is off: from the registry wavenumber (7918.1 cm-1, Theta = 11392 K) x = 11392/298 = 38.23. The Boltzmann factor 2.5e-17 is unaffected.",
+      "rule": "spec/formatting.md section 7 (significant figures follow from the inputs)",
+      "suggested_fix": "Print x to three figures (38.2), or compute it from the wavenumber (38.23) and say so; keep e^-x = 2.5 x 10^-17.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s252/compute/ch25/ch25_02.py",
+      "line": 401,
+      "quote": "stays at {g0} up to about 200 K, rises most steeply between about 500 and 2000 K ... on a vertical axis from 3.6 to 6.6 ... from 0 to 42 ... one third (33.3 percent)",
+      "problem": "The long description of Figure 1 types its numbers into the f-string instead of computing them, and 'most steeply between about 500 and 2000 K' does not match the curve: dq_E/dT peaks at Theta/2 = 635 K (the text's own s252-cl-steep) and falls to half its peak near 300 K and 1700 K; at 2000 K it is 39 percent of the peak.",
+      "rule": "spec/figures_and_accessibility.md section 5 (numbers in a long description come from the compute script)",
+      "suggested_fix": "Write 'rises most steeply near {sig(TH_CL/2, 3)} K' and take 33.3 from s252-cl-ceil-pct and the axis limits from the variables passed to set_ylim.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s252/src/ch25_02.tex",
+      "line": 288,
+      "quote": "These are the two numbers of the opening paragraph, and the values of $x$ are the ratios $h\\nu/k_\\mathrm{B}T$ of Table~\\ref{tab-ch15-osc-molecules}.",
+      "problem": "The section prints these ratios as 11.39 and 1.036 (and 7.631 for O2 in the P25.4 solution, 'the ratio of Table 15.3'), while Table 15.3 prints 11.4, 1.04 and 7.63. The script asserts that they round alike, but a reader comparing the two tables sees different numbers.",
+      "rule": "25.2 numbers brief (values shared with Chapters 0-24 print the same way)",
+      "suggested_fix": "Add 'to one more figure' (or 'which Table 15.3 rounds to three figures') in both places.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s252/src/ch25_02.tex",
+      "line": 355,
+      "quote": "even its lowest, the bend at $\\val{s252-h2o-bend}\\ \\mathrm{cm^{-1}}$, gives a factor of only \\val{s252-h2o-fbend}",
+      "problem": "Water's factors use the measured fundamentals (1595 cm-1, as 22.5 prints them) right after Theta_V was defined from the harmonic wavenumber; the harmonic bend (1649 cm-1) gives 1.0004 rather than 1.0005. The text does not say which wavenumber is used, whereas P25.5 says 'fundamental'.",
+      "rule": "packet section 2 (one convention for Theta_V; say which wavenumber)",
+      "suggested_fix": "Write 'the bend, with its measured fundamental at 1595 cm-1, ...'.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s252/src/ch25_02_solutions.tex",
+      "line": 37,
+      "quote": "$S_5=(1-\\val{s252-p3-y5})/(1-\\val{s252-qe-i2-y})=\\val{s252-p3-q5}$ ... $\\val{s252-p6-fz}\\times\\val{s252-qe-i2-q}=\\val{s252-p6-qz}$",
+      "problem": "Chains that start from the rounded x = 1.036 land one unit off in the last digit compared with the full calculation: S5 = 1.541 (exact 1.542), e^(-x/2) = 0.5957 and the new q = 0.923 (exact 0.5958 and 0.924), y = 0.3549 (exact 0.3550). Each follows from its printed inputs, so this is acceptable; noted so the editor is not surprised. Several script comments are also stale against the output (0.005468 vs 0.005467, 0.5958 vs 0.5957, 9.19 vs 9.20, 8.27 vs 8.28, 5.58 vs 5.62, 28.9 vs 28.8).",
+      "rule": "spec/formatting.md section 7",
+      "suggested_fix": "Optional: no text change needed; update the stale comments in compute/ch25/ch25_02.py.",
+      "confidence": "high"
+    },
+    {
+      "id": "N8",
+      "category": "units",
+      "severity": "suggestion",
+      "file": "sandboxes/s252/compute/ch25/ch25_02.py",
+      "line": 383,
+      "quote": "axb.set_ylabel(\"Atoms in the upper level (%)\")",
+      "problem": "The axis label puts the unit in parentheses rather than in quantity-calculus form.",
+      "rule": "spec/figures_and_accessibility.md section 3 (axis labels in quantity-calculus form)",
+      "suggested_fix": "'Atoms in the upper level/%' or 'Upper-level share/%', following whatever form earlier chapters use for percentages.",
+      "confidence": "low"
+    },
+    {
+      "id": "N9",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s252/compute/ch25/ch25_02.py",
+      "line": 376,
+      "quote": "axb.text(T_ROOM + 160, 100 * fr_room + 4.0, f\"{T_ROOM:.0f} K: {pct(fr_room, 3)}%\", ...)",
+      "problem": "Outside my categories. In Figure 1(b) the garnet curve runs through the '298' of the label '298 K: 0.701%', and the dotted 2100 K line runs through its '%' (rendered PDF at 600 dpi).",
+      "rule": "spec/figures_and_accessibility.md section 3 (labels must not overlap curves)",
+      "suggested_fix": "Move the label right and up (for example x = 900 K, y = 9) or put it left of the room-temperature line.",
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "checker": "build",
+  "section": "22.1",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "ce643c2e2a1f3d7fb138af2f83e542e657ff2ce9bf6ff0e6479558d3bc666009",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d",
+    "work/prompts/writer_part4_2026-11-15.md": "040b27882461ce4ed95f93b27db9a87db369a9d8e99287474ef47876502d2ff1",
+    "work/ch22/22-01/packet.md": "046e04b7acb0af17b0622f72985e173d98b8ebe8b20ce747d2c952e00a3276f4"
+  },
+  "checks_run": {
+    "builds": "Not rebuilt: book_print.pdf (12:59:53) and the HTML (12:58:19) are newer than every section source (latest 12:53:31).",
+    "verapdf": "PASS sandboxes\\s221\\book_print.pdf ua2",
+    "axe_headless": "{\"pages\":39,\"runs\":156,\"viol\":[],\"overflow\":[]} (tools/axe/audit_all.js, FILTER /\\.html$/, 320 px and 1000 px, details closed and open; axe.min.js removed afterward)",
+    "column_gaps": "--pages 4-8 (printed pages of the section) and the whole short book: 0 column(s) with a gap over 10% of the text height",
+    "si_comma_check": "0 hit(s)",
+    "comma_in_math": "Custom scan of ch22_01.tex, _practice.tex, _solutions.tex and figures/src/ch22_01_processes.tex for numbers of 10,000 or more with a thousands comma in math mode, typed or through a \\val key: 0 hits. The four comma keys (s221-uv-cm 64,748; s221-bc-eps 139,500; s221-pop-vib-inv 31,000; s221-p2-eps2 11,158) appear only in text mode (8 uses). No <mn>NN</mn><mo>,</mo><mn>NNN</mn> split in any HTML page; no 'NN, NNN' in the PDF text.",
+    "figures": "Both figures inspected in PDF and SVG: no overlapping labels; palette garnet, gold-tint fill, slate; ticks inward; fonts embedded (TeX Gyre Heros + Fira Math; ArialMT TrueType). Long descriptions present in HTML details; Figure 2 has its data table (header row, keyboard-focusable container) and CSV link. Table 22.1 has a marked header row (thead, th) and right-aligned numeric cells."
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s221/compute/ch22/ch22_01.py",
+      "line": 428,
+      "quote": "ax.set_ylabel(\"Absorbance, A\")",
+      "problem": "Figure 22.2 sets the quantity symbols A and L upright (axis label \"Absorbance, A\" and the annotations \"A = 0.800\", \"L = 1.00 cm\", \"A/εL\"), while the text and the rule set them italic (\"Pressure, p/bar\"). The packet asked for plain Unicode only for Greek letters; the Latin symbols can be italic.",
+      "rule": "spec/figures_and_accessibility.md §3 (Axes); spec/formatting.md §6 (quantity symbols italic)",
+      "suggested_fix": "Write the Latin symbols with mathtext italic ($A$, $L$; Arial:italic is already the mathtext.it font), and keep ε and λ as plain Unicode.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B2",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s221/src/ch22_01.tex",
+      "line": 406,
+      "quote": "${}/(\\val{s221-c-m}\\times10^{\\val{s221-c-e}}\\ \\mathrm{m\\,s^{-1}})$",
+      "problem": "Splitting the Quick example chain before the slash puts a space before it in print (\"350.3 m s⁻¹ /(2.998 × 10⁸ m s⁻¹)\", page 8), against the no-space rule for inline slash fractions. The split is for reflow, but a slash is not a relation sign.",
+      "rule": "spec/formatting.md §11 (no space around an inline slash); §0 (split long chains at relation signs)",
+      "suggested_fix": "Join the slash term to the piece before it, ${}\\times\\SI{\\val{s221-qe-v}}{\\metre\\per\\second}/(\\val{s221-c-m}\\times10^{\\val{s221-c-e}}\\ \\mathrm{m\\,s^{-1}})$ (about 200 px wide, still within 320 px), and recheck the 320 px reflow.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B3",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s221/src/ch22_01_practice.tex",
+      "line": 35,
+      "quote": "the Doppler width $\\val{s221-qe-dw-m}\\times10^{\\val{s221-qe-dw-e}}\\ \\mathrm{cm^{-1}}$ at",
+      "problem": "In print (P22.6, page 8, right column) TeX breaks this number after the times sign, so \"5.01×\" ends one line and \"10⁻³ cm⁻¹\" begins the next. A number in scientific notation should not be split.",
+      "rule": "spec/formatting.md §7 (numbers and units)",
+      "suggested_fix": "Prevent the break after \\times in this inline number (for example \\times\\nobreak), or reword so the number does not fall at a line end; recheck after any other edit, since the break depends on the line.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B4",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s221/src/ch22_01_solutions.tex",
+      "line": 66,
+      "quote": "$\\delta\\tilde{\\nu}_\\mathrm{D}/\\tilde{\\nu}=(2/c)(2k_\\mathrm{B}T\\ln2/m)^{1/2}$",
+      "problem": "This long unsplit inline formula gives an underfull line in the P22.5 solution (book_print.log line 2505, \"Underfull \\hbox (badness 10000) in paragraph at lines 72--72\"); the printed line shows wide gaps around the equals sign (Solutions, page 12).",
+      "rule": "spec/formatting.md §0 (split long inline chains at relation signs)",
+      "suggested_fix": "Split at the equals sign: $\\delta\\tilde{\\nu}_\\mathrm{D}/\\tilde{\\nu}$ ${}=(2/c)(2k_\\mathrm{B}T\\ln2/m)^{1/2}$.",
+      "confidence": "high"
+    },
+    {
+      "id": "B5",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s221/figures/src/ch22_01_processes.tex",
+      "line": 38,
+      "quote": "{$h\\nu$}",
+      "problem": "In Figure 22.1 the Fira Math nu (U+1D708) next to the Heros italic h reads as \"hv\" at print size and in the SVG, while the caption and text show a distinct Termes ν. A reader may take it for h times v. This comes from the book-wide TikZ font setup, so it likely affects other figures too.",
+      "rule": "spec/figures_and_accessibility.md §3 (fonts in figures); §3 (look at the rendered image)",
+      "suggested_fix": "No change to this section needed unless the editor-in-chief wants a more distinct ν in TikZ figures book-wide (a decision for the figure setup, not this section).",
+      "confidence": "low"
+    },
+    {
+      "id": "B6",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s221/src/ch22_opener.tex",
+      "quote": "Sections 22.1 Absorbing and scattering light · 22.2 Rotational spectra · 22.3 Vibrations of diatomic molecules",
+      "problem": "Outside my categories (the opener stub is not the section's): the generated Sections list in the chapter opener is justified with very wide interword gaps (book_print.log line 2446, \"Underfull \\hbox (badness 10000) in paragraph at lines 5--5\"; page 4 shows \"Absorbing    and    scattering    light\").",
+      "rule": "spec/formatting.md §3 (chapter opener)",
+      "suggested_fix": "For the style-file owner: set the opener's Sections list ragged right.",
+      "confidence": "medium"
+    }
+  ]
+}

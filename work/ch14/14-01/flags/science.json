@@ -1,0 +1,132 @@
+{
+  "checker": "science",
+  "section": "14.1",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "65d0986ccb1a77c7dd8999b41d99dee633aab5881d597dca7c5fb96fbf9650bf",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d",
+    "work/ch14/14-01/packet.md": "018ded4d28816c2457baba5aa89b59949f67c4ee5d1cfe88bc33237eb2d4dcac"
+  },
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s141/src/ch14_01.tex",
+      "line": 63,
+      "quote": "Where $V$ is constant, the equation is solved by a sine whose $k$ is fixed by the kinetic energy $E-V$, as before (\\ref{chl-ch14-sch-step}).",
+      "problem": "True only when E > V. For a constant V larger than E there is no real k and the solutions are growing or decaying real exponentials, which is exactly what C14.3(c), cited in the same sentence, asks the student to show. A condition is missing.",
+      "rule": "checker_science.md (an approximation or statement must carry its condition); style_guide.md §4",
+      "suggested_fix": "Where $V$ is constant and smaller than $E$, the equation is solved by a sine whose $k$ is fixed by the kinetic energy $E-V$, as before (\\ref{chl-ch14-sch-step}).",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s141/src/ch14_01.tex",
+      "line": 89,
+      "quote": "When nothing confines the particle, the equation has a solution for every energy above the lowest value of $V$.",
+      "problem": "The boundary of the continuous energies is the value V takes far away, not its lowest value. For a potential with a well (the electron near a positive ion of the paragraph before, the hydrogen atom) the energies between the bottom of the well and the far-away value are exactly the confined, discrete ones; read literally, the sentence says they are continuous. (Periodic potentials also have gaps.)",
+      "suggested_fix": "When nothing confines the particle, as for the free particle below, the equation has solutions for a continuous range of energies.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s141/src/ch14_01.tex",
+      "line": 197,
+      "quote": "Complex numbers are in this sense bookkeeping for two real numbers at once. In quantum mechanics every measured quantity comes out real in the end, often as a modulus squared, so the bookkeeping never appears in the result of a measurement.",
+      "problem": "This presents the complex numbers of quantum mechanics as optional bookkeeping, as they are for classical waves, and contradicts the section's own later claim that a real Psi cannot satisfy Eq. 14.5, so that complex arithmetic is \"not a convenience but rather a necessity\" (line 333). In quantum mechanics the relative phase is measurable through interference: the beat of two stationary states in the section's last paragraph and C14.2 comes from it.",
+      "suggested_fix": "Restrict the remark to classical waves (\"For a classical wave, complex numbers are bookkeeping for two real numbers at once; the real part carries the physics.\") and drop the sentence about measurements, or replace it with: \"In quantum mechanics they are more than bookkeeping, as the time-dependent equation will show.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s141/src/ch14_01.tex",
+      "line": 338,
+      "quote": "In Fick's law the curvature of a real concentration profile makes a hump sink and spread. In the Schrödinger equation the factor $\\mathrm{i}$ turns the same curvature into a change at right angles in the complex plane, so that the wavefunction turns instead of decaying.",
+      "problem": "Set against Fick's spreading hump, the sentence implies that a localized wavefunction does not spread under Eq. 14.5. A free wave packet does spread (the width of |Psi|^2 of 14.2's Gaussian grows in time). \"Turns instead of decaying\" holds for a sine-shaped wave, whose curvature is proportional to Psi itself, that is, for a stationary state, not for a hump.",
+      "suggested_fix": "... turns the same curvature into a change at right angles in the complex plane, so that a sine wave, which Fick's law would make decay, turns instead.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S5",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s141/src/ch14_01.tex",
+      "line": 470,
+      "quote": "Its wavefunction is not frozen either but rather turns once every \\SI{\\val{s141-ex-per}}{\\femto\\second} at each point.",
+      "problem": "The turning rate E/hbar of a single stationary state depends on where the zero of energy is set: the section set V = 0 \"since only differences of potential energy matter\" (line 206), and adding a constant to V changes the 4.1 fs without changing anything measurable. Unlike the photon's omega of 13.2 (line 411 calls it the same relation) or the beat frequency (E2 - E1)/h, it is not observable, so it should not be offered in the misconception box as evidence that something about the state changes; a student learns that the turning is a physical motion. The momentum and speed in the box's previous sentence already answer the misconception.",
+      "suggested_fix": "Drop the sentence from the box, or add a clause where the 4.1 fs is first given (line 415): \"its rate depends on where we put the zero of energy, so only the difference of two such rates, as at the end of this section, shows up in a measurement.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s141/src/ch14_01.tex",
+      "line": 297,
+      "quote": "The wavelength comes out near a nanometer because $\\hbar^2/2m_\\mathrm{e}$ is small. [...] and one electronvolt needs $k^2$ of about \\SI{\\val{s141-ex-k2}}{\\per\\nano\\metre\\squared}, the order of magnitude that Section~\\ref{sec-ch13-matterwaves} found for slow electrons.",
+      "problem": "The pointer is not delivered: the 13.4 draft computes no k^2 and no electrons near 1 eV; its estimate gives wavelengths of about 1e-10 m (0.17 nm at 54 V, k^2 about 1400 nm^-2), two orders of magnitude above 26 nm^-2. Also, \"because hbar^2/2m_e is small\" is not a reason by itself (in SI the energy is just as small); the nanometer follows from the ratio E/(hbar^2/2m_e) in eV nm^2, which the next sentence gives.",
+      "rule": "checker_common_v4.md (a pointer must be delivered by its target)",
+      "suggested_fix": "The wavelength comes out near a nanometer because, in convenient units, hbar^2/2m_e is 0.0381 eV nm^2, so one electronvolt needs k^2 of about 26 nm^-2; the faster electrons of Section 13.4 have correspondingly shorter waves. (Values through \\val as now.)",
+      "confidence": "high"
+    },
+    {
+      "id": "S7",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s141/src/ch14_01.tex",
+      "line": 5,
+      "quote": "a free particle's solutions are complex waves (key idea); The simplest solutions are built from complex numbers (line 22); The simplest solutions of the Schrödinger equation, and every solution of the time-dependent equation later in this section, contain the number $\\mathrm{i}$ (line 96)",
+      "problem": "The section itself shows that the real functions sin kx and cos kx solve the free-particle equation (line 211) and starts from sin kx. What needs i are the solutions with a single direction of motion and, unavoidably, the time-dependent solutions. As worded, the key idea (which feeds the chapter summary) and two lead sentences say that the free particle's solutions are complex.",
+      "suggested_fix": "Key idea: \"a free particle's traveling solutions are complex waves\"; line 96: \"The free particle's traveling waves, and every solution of the time-dependent equation ..., contain the number i\"; line 22 likewise.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S8",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s141/src/ch14_01_practice.tex",
+      "line": 20,
+      "quote": "Slow beams of electrons and of protons are used in the laboratory to probe surfaces.",
+      "problem": "The book cannot back this for the 5.0 eV of the item: protons of a few eV are not a standard surface probe (low-energy ion scattering uses ions of about a keV and more), and nothing in the registry supports the claim. A student reads it as a fact about laboratory practice.",
+      "suggested_fix": "Drop the sentence and start with \"(a) Calculate ...\", or use a neutral frame such as \"Electrons and protons of the same kinetic energy have very different wavelengths.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S9",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s141/src/ch14_01.tex",
+      "line": 44,
+      "quote": "The kinetic energy of a particle of mass $m$ and momentum $p$ is $E_\\mathrm{k}=p^2/2m$",
+      "problem": "This is the kinetic energy of classical mechanics, valid for speeds well below that of light (13.4 states the condition), and the equation built from it inherits the condition; the section never says that the Schrödinger equation is a nonrelativistic equation.",
+      "rule": "style_guide.md §4 (state an approximation's condition)",
+      "suggested_fix": "Add a clause: \"... is $E_\\mathrm{k}=p^2/2m$ for a particle much slower than light (Section~\\ref{sec-ch13-matterwaves}), and multiplying ...\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S10",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s141/src/ch14_01_practice.tex",
+      "line": 25,
+      "quote": "(c) Show that, at equal kinetic energy, the ratio of the two wavelengths is the square root of the ratio of the masses.",
+      "problem": "Outside my categories: the 13.4 draft already makes this comparison in its text (a proton at the same 54 V, \"shorter by the square root of the mass ratio\"), so P14.4 repeats an earlier section's calculation with a different energy.",
+      "suggested_fix": "Leave (c) out or replace it with a question that uses 14.1's own result, for example the ratio of the turning times of P14.5.",
+      "confidence": "medium"
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "checker": "build",
+  "section": "4.3",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_build.md": "2cf99a0fbd52ef4a26dfc5bc5f3631ad508a1efefb6b6c853db49883a0d13233",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a",
+    "work/ch04/04-03/packet.md": "439bcb2514cce46916e641c52ac791f02fc70ec7a88c093fd52524f71a315a9d"
+  },
+  "build_summary": {
+    "figures": "build_figures.ps1 ran without errors; ch04_03_flows PDF + SVG (27 text elements); ch04_03_cycle PDF, SVG, CSV from the compute script",
+    "print": "build_print.ps1: no undefined references, no overfull boxes in book_print.log; veraPDF 1.30.4: PASS book_print.pdf ua2",
+    "html": "build_html.ps1: LaTeXML 'Conversion complete: No obvious problems'; postprocess ran",
+    "axe": "audit_all.js with FILTER /^(Ch4\\.S3|Ch4|Ch4\\.Sx\\d+|Chx\\d+(\\.Sx\\d+)?|idx|.*[Cc]redit.*)\\.html$/ (credits page is Chx2.html): 10 pages, 40 runs (320 px and 1000 px, details closed and open), 0 violations, 0 pages wider than 320 px",
+    "cyclic_integral": "the HTML writes \\oint as <mo>∮</mo> in MathML with alttext \\oint…; renders in both editions",
+    "image_record": "Carnot plate scan looked at in full: clean, no watermark, light foxing and fold away from the drawings; Commons file page read 2026-11-12: Public domain (life + 100) and CC Public Domain Mark 1.0, author Sadi Carnot, 1824, plate added in 2012 from the BnF copy; the record in registry/images.json has every field §1a asks for"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "numbers",
+      "severity": "error",
+      "file": "sandboxes/s43/src/ch04_03_solutions.tex",
+      "line": 98,
+      "quote": "the surroundings must gain\n$-\\SI{\\val{s43-p2-dS}}{\\joule\\per\\kelvin}$ at \\SI{\\val{s43-p2-T0}}{\\kelvin}, so the engine rejects\n$\\SI{\\val{s43-p2-T0}}{\\kelvin}\\times(-\\SI{\\val{s43-p2-dS}}{\\joule\\per\\kelvin})$",
+      "problem": "Outside my categories, seen in both builds: s43-p2-dS is already signed (−904), so the solution of P4.2(b) prints a double minus, \"must gain −−904 J K⁻¹\" and \"290 K×(−−904 J K⁻¹)\" (print page 57; HTML Chx1.Sx3.html, alttext \"-$-904…\").",
+      "rule": "formatting.md §10 (solution numbers from the script, shown correctly)",
+      "suggested_fix": "Have the compute script write the magnitude (for example s43-p2-dS-mag = 904) and use it in both places: \"must gain \\SI{\\val{s43-p2-dS-mag}}{…}\" and \"290 K × 904 J K⁻¹\".",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s43/compute/ch04/ch04_03.py",
+      "line": 542,
+      "quote": "ax.text(21.0, 0.3, \"isotherm at $T_\\\\mathrm{cold}$, heat released\", color=BLUE, fontsize=7.5,",
+      "problem": "In the rendered Figure 4.3 (PDF and SVG) the subscript \"cold\" of the label sits on the horizontal axis line at p = 0, so label and axis overlap.",
+      "rule": "figures_and_accessibility.md §3 (labels must not overlap curves, each other or the axes)",
+      "suggested_fix": "Raise the label slightly (for example y = 0.45 with va=\"bottom\" kept clear of the dashed isotherm), or set the lower y limit a little below 0, then render and look again.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s43/compute/ch04/ch04_03.py",
+      "line": 544,
+      "quote": "ax.annotate(\"net work, $-w$\\n= enclosed area\", xy=(11.0, 3.6), xytext=(22.0, 5.4),",
+      "problem": "The leader line from \"net work, −w = enclosed area\" to the shaded area crosses the garnet isotherm just above state 2 in both renders.",
+      "rule": "figures_and_accessibility.md §3–4 (labels never on a line; leader lines do not cross other elements)",
+      "suggested_fix": "Point the leader into the wider part of the shaded area from below/right (for example xy=(20, 2.0), text near (30, 4.5) is clear of the adiabat label), or drop the leader and place the text inside the area if it fits.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B4",
+      "category": "build",
+      "severity": "should-fix",
+      "file": "sandboxes/s43/src/credits.tex",
+      "quote": "\\imagecredit{Section 2.1, Figure 2.2}{Joule's apparatus …}",
+      "problem": "The image credits page in both builds (print page 58, HTML Chx2.html) lists only the Magdeburg, Kamerlingh Onnes and Joule images; the Carnot plate is missing because src/credits.tex (written 09:28) was not regenerated after the plate was added to registry/images.json, and none of the three build scripts runs compute/make_credits.py.",
+      "rule": "figures_and_accessibility.md §1a (credits pages generated from registry/images.json); formatting.md §1 back matter",
+      "suggested_fix": "Run python -I compute/make_credits.py before the builds (at merge into book/ at the latest), and consider adding it to build_figures.ps1, whose loop only runs compute scripts named ch*.py.",
+      "confidence": "high"
+    },
+    {
+      "id": "B5",
+      "category": "build",
+      "severity": "should-fix",
+      "file": "sandboxes/s43/registry/images.json",
+      "quote": "\"used_in\": \"Section 4.3, figure fig-ch04-car-plate\",",
+      "problem": "make_credits.py prints used_in verbatim as the credit's run-in label, so once regenerated the credits page would read \"Section 4.3, figure fig-ch04-car-plate\" (a LaTeX label) where the other entries read \"Section 2.1, Figure 2.2\".",
+      "rule": "figures_and_accessibility.md §1a; formatting.md §9 (figures referred to as Figure 4.2)",
+      "suggested_fix": "\"used_in\": \"Section 4.3, Figure 4.2\" (the plate builds as Figure 4.2 in both editions).",
+      "confidence": "high"
+    },
+    {
+      "id": "B6",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s43/src/ch04_03.tex",
+      "line": 70,
+      "quote": "(a) A supercritical coal plant delivers \\val{s43-fa-w}\\% of its heat input\n  $q_\\mathrm{hot}$, counted as the heat released by its coal, as work and rejects the other\n  \\val{s43-fa-c}\\% to its condenser.",
+      "problem": "Outside my categories, found while checking the schematic under §4: panel (a) draws q_hot = 100% coming from a hot reservoir labeled \"steam, 866 K\" (long description: \"from the hot reservoir (steam at 866 K)\"), but 40% is NETL's net efficiency on the heat of the coal, so the 60% includes flue-gas and other losses that never reach the condenser; the Example itself says some heat leaves with the flue gas before reaching the steam. The caption's \"rejects the other 60% to its condenser\" is therefore not right, and the figure's 'steam reservoir' and its percentages refer to different heats.",
+      "rule": "figures_and_accessibility.md §4 (energy-flow diagrams from computed values that mean what the figure says)",
+      "suggested_fix": "Either relabel the hot box as the fuel/boiler (\"hot reservoir, burning coal\") and the 60% arrow as \"heat rejected (condenser, flue gas)\", or keep the steam box and say in the caption that the 60% is everything not turned into electricity, mostly to the condenser.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B7",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s43/compute/ch04/ch04_03.py",
+      "line": 328,
+      "quote": "val.add(\"s43-flow-long\", (\n    f\"Schematic in two panels, each with a hot reservoir drawn as a box at the top, …",
+      "problem": "The long description of Figure 4.1 runs to about 170 words, above the 50–150 the spec sets.",
+      "rule": "figures_and_accessibility.md §5 (long description 50–150 words)",
+      "suggested_fix": "Shorten the opening layout sentence (for example drop \"drawn as a box\", \"as a circle between them\") and merge the arrow-direction clauses.",
+      "confidence": "high"
+    },
+    {
+      "id": "B8",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s43/src/ch04_03.tex",
+      "line": 101,
+      "quote": "\\figphoto{carnot_reflexions_plate_1824.jpg}{Engraved plate of simple line drawings of cylinders\n  with pistons, and two small corner-shaped blocks labeled A and B.}",
+      "problem": "The alt text says what the plate looks like but not its message (that it shows Carnot's imagined engine: a gas cylinder brought against a hot body A and a cold body B).",
+      "rule": "figures_and_accessibility.md §5 (alt text says what kind of figure it is and its message)",
+      "suggested_fix": "\"Engraved plate from Carnot's 1824 book: a gas cylinder with a piston and two bodies, A hot and B cold, the engine he imagined.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "B9",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s43/src/ch04_03.tex",
+      "line": 108,
+      "quote": "Fig. 4 shows a\n  cylinder with the piston at the very bottom, and Fig. 5 one with the piston near the middle.",
+      "problem": "In the scan the piston cd of Fig. 5 stands about a third of the way down the cylinder, near the top, with the dashed line ef below it near the middle; \"near the middle\" misdescribes it for a reader who cannot see it.",
+      "rule": "figures_and_accessibility.md §5 (long description gives what a sighted reader takes from the image)",
+      "suggested_fix": "\"and Fig. 5 one with the piston in the upper part and a dashed line ef below it.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "B10",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s43/figures/src/ch04_03_flows.tex",
+      "line": 20,
+      "quote": "\\definecolor{hotfill}{HTML}{F2E4E7}\n\\definecolor{coldfill}{HTML}{E4EDF6}",
+      "problem": "The reservoir boxes use a pale pink and a pale blue fill that are not in the figure palette, which allows only gold #CEB888 or the gold tint #E7DCC4 for fills. Contrast is fine (slate text on both), and the boxes are also labeled, so this is a palette-consistency point only.",
+      "rule": "figures_and_accessibility.md §3 (fills and shaded bands)",
+      "suggested_fix": "Use white fills with the garnet and steel-blue outlines already there, or ask the editor-in-chief to add the two tints to the palette.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B11",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s43/registry/images.json",
+      "quote": "\"license\": \"Public domain (published 1824; author died 1832; the file page carries the Public domain and Creative Commons Public Domain Mark 1.0 tags)\"",
+      "problem": "The Commons file page carries only the life-plus-100 public-domain tag and PDM 1.0, and its own template notes that a United States public-domain tag is also required but missing. The image is public domain in the US (published 1824), as the notes say, but the record does not mention that the page lacks the US tag.",
+      "rule": "figures_and_accessibility.md §1a (license read on the file page; prefer images marked PD in the US and the country of origin)",
+      "suggested_fix": "Add to notes: \"File page has no US public-domain tag; PD in the US by publication in 1824.\"",
+      "confidence": "medium"
+    }
+  ]
+}

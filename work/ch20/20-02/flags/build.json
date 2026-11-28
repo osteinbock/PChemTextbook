@@ -1,0 +1,159 @@
+{
+ "checker": "build",
+ "section": "20.2",
+ "rule_hashes": {
+  "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+  "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+  "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+  "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+  "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+  "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+  "work/ch20/20-02/packet.md": "ab42c98999ddb8e191874e94c32772023841b9b8084d4782cf5aaeb04f8fcb6f",
+  "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+  "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519",
+  "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+  "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a",
+  "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+ },
+ "flags": [
+  {
+   "id": "B1",
+   "category": "accessibility",
+   "severity": "should-fix",
+   "file": "sandboxes/s202/compute/ch20/ch20_02.py",
+   "line": 352,
+   "quote": "ax.text(r + side * 0.07, -0.18, lab, ha=\"left\" if side > 0 else \"right\", va=\"top\",",
+   "problem": "Confirmed: in Figure 20.1 the label \"−1.618\" is placed to the left of the outermost negative root and runs into the left axis spine (xlim starts at −2.2). In the print PDF and in the SVG at 320 px the spine crosses the minus sign, so the label reads like \"+1.618\" and nearly touches the \"0\" tick label. The SVG text element (anchor end at x = 46.6, about 25 px wide) starts left of the spine at x = 25.5.",
+   "rule": "figures_and_accessibility.md §3 (labels must not overlap curves, each other or the axes)",
+   "suggested_fix": "Put the two outer labels on the outer side only if there is room: widen xlim to about −2.5 to 2.5 (the packet's range), or place the ±1.618 labels inward/above the axis like the others; re-render and look.",
+   "confidence": "high"
+  },
+  {
+   "id": "B2",
+   "category": "accessibility",
+   "severity": "suggestion",
+   "file": "sandboxes/s202/compute/ch20/ch20_02.py",
+   "line": 352,
+   "quote": "−0.618 0.618",
+   "problem": "In Figure 20.1 the labels of the two inner roots sit about 3 px apart under the central hump (SVG: \"−0.618\" ends near x = 117, \"0.618\" starts near x = 120), so in print and at 320 px they read as one run \"−0.618 0.618\".",
+   "rule": "figures_and_accessibility.md §3",
+   "suggested_fix": "Place the inner labels on the outer side of their circles (left of −0.618, right of 0.618), or above the axis.",
+   "confidence": "medium"
+  },
+  {
+   "id": "B3",
+   "category": "numbers",
+   "severity": "should-fix",
+   "file": "sandboxes/s202/compute/ch20/ch20_02.py",
+   "line": 379,
+   "quote": "\"the energies α ± 1.618β and α ± 0.618β of butadiene's four π orbitals. Between \"",
+   "problem": "Outside my categories: the long description of Figure 20.1 types the two eigenvalues by hand in a plain string, while the line above formats the same values with d(x4[0], 3) and d(x4[1], 3).",
+   "rule": "CLAUDE.md hard rule 1; figures_and_accessibility.md §5 (numbers in a long description come from the compute script)",
+   "suggested_fix": "Use an f-string with d(x4[0], 3) and d(x4[1], 3), as on line 378.",
+   "confidence": "high"
+  },
+  {
+   "id": "B4",
+   "category": "accessibility",
+   "severity": "should-fix",
+   "file": "sandboxes/s202/src/ch20_02.tex",
+   "line": 99,
+   "quote": "\\det(\\vect{H}-E\\mathbf{1})=0.",
+   "problem": "In the print edition's MathML (book_print-luamml-mathml.html) the unit matrix \\mathbf{1} reaches the tags as a plain <mn>1</mn>, so Eq. 20.2 reads \"det(H − E 1) = 0\" with an ordinary number one; the bold that marks it as a matrix is lost (also in E\\mathbf{1}\\vect{c} and (\\vect{H}-\\alpha\\mathbf{1})/\\beta). The HTML edition is fine: it gives U+1D7CF (bold digit one, 𝟏).",
+   "rule": "formatting.md (equations tagged as MathML in the PDF); notation (unit matrix bold, packet §4)",
+   "suggested_fix": "Ask the style-file owner whether \\mathbf{1} can map to U+1D7CF in luamml (or test \\symbf{1} in both builds); otherwise accept for the print edition and note it.",
+   "confidence": "medium"
+  },
+  {
+   "id": "B5",
+   "category": "accessibility",
+   "severity": "suggestion",
+   "file": "sandboxes/s202/src/ch20_02.tex",
+   "line": 351,
+   "quote": "\\begin{tabular}{@{}lrlrr@{}}",
+   "problem": "At 320 px Table 20.1 is 386 px wide inside a 283 px keyboard-focusable scroll container: the Deloc. and Gap columns, the table's point, start off screen. The page itself does not overflow (data tables are exempt from WCAG 1.4.10), and axe reports nothing.",
+   "rule": "formatting.md (equations and tables at 320 px), WCAG 1.4.10",
+   "suggested_fix": "Optional: shorten the Total π energy column or drop the Carbons column (the molecule names carry it) so the five columns fit about 290 px.",
+   "confidence": "medium"
+  },
+  {
+   "id": "B6",
+   "category": "style",
+   "severity": "suggestion",
+   "file": "sandboxes/s202/src/ch20_02.tex",
+   "line": 353,
+   "quote": "Molecule & Carbons & Total $\\pi$ energy & Deloc. & Gap\\\\",
+   "problem": "Outside my categories: the header \"Deloc.\" is an abbreviation a screen reader speaks as typed, and neither it nor \"Gap\" carries its unit in quantity-calculus form; the unit (|β|) is only in the caption.",
+   "rule": "formatting.md §8 (column headings use quantity calculus with units)",
+   "suggested_fix": "\"Deloc. energy/$|\\beta|$\" or \"Delocalization/$|\\beta|$\" and \"Gap/$|\\beta|$\", if the width allows (see B5).",
+   "confidence": "medium"
+  },
+  {
+   "id": "B7",
+   "category": "build",
+   "severity": "suggestion",
+   "file": "sandboxes/s202/book_print.pdf",
+   "quote": "book_print.pdf 23:49:03; figures/ch20_02_det.*, ch20_02_rings.* 23:55:23; compute/out/ch20_02.tex 23:55:24",
+   "problem": "The print build is not newer than every section source: the two figures and the values file were rewritten six minutes after the PDF. Checked without rebuilding: every \\val used in the section, practice and solutions appears in the PDF text, the figure files' words all appear on the pages, and the figure files render the same as the printed figures, so the content looks unchanged (a rerun of build_figures.ps1).",
+   "rule": "checker brief (print build newer than every section source)",
+   "suggested_fix": "Rebuild the print edition after the editor's changes; no action needed for content now.",
+   "confidence": "medium"
+  },
+  {
+   "id": "B8",
+   "category": "build",
+   "severity": "should-fix",
+   "file": "sandboxes/s202/src/ch20_opener.tex",
+   "line": 5,
+   "quote": "Overfull \\hbox (26.74208pt too wide) in paragraph at lines 5--5",
+   "problem": "Outside the section: the Chapter 20 title band in print is cut off at the right margin (\"Larger molecules and electronic-structure calculatio\", printed page 10); the log's overfull box comes from ch20_opener.tex. Chapter 19's opener has a 95 pt overfull box of the same kind.",
+   "rule": "formatting.md §11 (chapter band)",
+   "suggested_fix": "For the chapter editor or the style file: let the band title wrap to two lines.",
+   "confidence": "high"
+  },
+  {
+   "id": "B9",
+   "category": "accessibility",
+   "severity": "suggestion",
+   "file": "sandboxes/s202/src/ch20_02.tex",
+   "line": 172,
+   "quote": "where \\texttt{M} is $(\\vect{H}-\\alpha\\mathbf{1})/\\beta$",
+   "problem": "In the HTML edition the inline \\texttt{M} and \\texttt{N} (lines 172 and 186) are set in the serif body font (computed font TeX Gyre Termes), so the code names M and N look like ordinary words next to the listing, which is monospace. Print sets them in typewriter. Book-wide CSS, not this section's source.",
+   "suggested_fix": "opchem.css: .ltx_font_typewriter { font-family: monospace; } (style-file owner).",
+   "confidence": "high"
+  },
+  {
+   "id": "B10",
+   "category": "accessibility",
+   "severity": "suggestion",
+   "file": "sandboxes/s202/compute/ch20/ch20_02.py",
+   "line": 365,
+   "quote": "w.writerow([\"x = (E - alpha)/beta\", \"Determinant/beta^4 = x^4 - 3x^2 + 1\"])",
+   "problem": "The CSV headers become the column headers of the HTML data tables under \"Long description and data\", so screen readers read \"beta caret 4\" and \"x caret 4 minus 3 x caret 2\"; the long descriptions themselves use Unicode (β⁴, x⁴). The same holds for \"(E - alpha)/|beta|\" in ch20_02_rings.csv.",
+   "rule": "figures_and_accessibility.md §5 (literal Unicode text)",
+   "suggested_fix": "Unicode headers such as \"x = (E − α)/β\" and \"Determinant/β⁴\", if the book's other CSV files do the same.",
+   "confidence": "low"
+  },
+  {
+   "id": "B11",
+   "category": "accessibility",
+   "severity": "suggestion",
+   "file": "sandboxes/s202/src/ch20_02.tex",
+   "line": 3,
+   "quote": "\\section{\\texorpdfstring{$\\pi$}{π} electrons: delocalization and aromaticity}",
+   "problem": "The HTML <title> and navigation carry the heading's π as U+1D70B (mathematical italic small pi), because LaTeXML takes the TeX branch; some screen readers announce it as \"mathematical italic small pi\". The PDF bookmark is a plain π.",
+   "suggested_fix": "None needed in the section; a postprocess step could map U+1D70B to π in <title>.",
+   "confidence": "low"
+  },
+  {
+   "id": "B12",
+   "category": "accessibility",
+   "severity": "suggestion",
+   "file": "sandboxes/s202/book_print-luamml-mathml.html",
+   "quote": "<mn>4</mn> <mo lspace=\"0\" rspace=\"0\">.</mo> <mn> 472 </mn>",
+   "problem": "Outside the section, book-wide: in the print MathML every decimal number from \\val or \\SI is split into <mn>4</mn><mo>.</mo><mn>472</mn> (also 1.618, 150.4, 75.2), so a screen reader in the PDF may read \"4 dot 472\". The HTML MathML keeps <mn>4.472</mn>.",
+   "suggested_fix": "Style-file owner: check the decimal-point mathcode with luamml.",
+   "confidence": "medium"
+  }
+ ]
+}

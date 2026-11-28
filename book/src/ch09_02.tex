@@ -1,0 +1,497 @@
+% Section 9.2 Standard potentials and the Nernst equation (Chapter 9 wave, writer draft 2026-11-12).
+% Every number comes from compute/ch09/ch09_02.py through \val{s92-...}.
+\section{Standard potentials and the Nernst equation}\label{sec-ch09-nernst}
+\keyidea{One table of standard electrode potentials gives the standard Gibbs energy of every redox
+reaction built from its rows, and the Nernst equation carries it to any composition.}
+A pH meter is a voltmeter whose probe changes its potential by \SI{\val{s92-slope}}{\milli\volt}
+for every tenfold change in the activity of hydrogen ions at \SI{\val{s92-T25C}}{\celsius}
+(\SI{\val{s92-T25K}}{\kelvin}). Behind
+that reading stand two results. A single table of potentials, each referred to the same reference
+electrode, replaces a table of reaction Gibbs energies, and the Nernst equation adjusts each
+potential to the actual composition through the reaction quotient of
+Section~\ref{sec-ch08-constant}. Measured over a range of temperatures, the same potentials give
+reaction entropies and enthalpies as well, without a calorimeter.
+
+\subsection{A zero for electrode potentials}
+
+A voltmeter connected to a cell reads the difference between the potentials of its two electrodes
+(Section~\ref{sec-ch09-cells}), never the potential of one electrode alone. A scale of electrode
+potentials therefore needs an agreed zero, much as a map of altitudes needs sea level.
+
+The zero is the \term{standard hydrogen electrode}, in which hydrogen gas at
+$p^\circ=\SI{\val{s92-pstd}}{\bar}$ bubbles over platinum in a solution of hydrogen ions at unit
+activity. By convention its potential is zero at every temperature. The \term{standard electrode
+potential} $E^\circ(\mathrm{Ox/Red})$ of any other couple is then the standard potential of the
+cell with the hydrogen electrode on the left and the electrode of the couple on the right, for
+copper $\mathrm{Pt(s)}\mathrel{|}\mathrm{H_2(g)}\mathrel{|}\mathrm{H^+(aq)}$
+${}\mathrel{\|}\mathrm{Cu^{2+}(aq)}\mathrel{|}\mathrm{Cu(s)}$. Because the right-hand electrode carries the reduction in the convention of
+Section~\ref{sec-ch09-cells}, each potential belongs to its couple written as a reduction, here
+$\mathrm{Cu^{2+}(aq)}+2\,\mathrm{e^-}$ ${}\rightarrow\mathrm{Cu(s)}$, and tables often call these values standard
+reduction potentials. The label names the oxidized form first, as in
+$E^\circ(\mathrm{Cu^{2+}/Cu})$.
+
+This zero adds no new assumption to thermodynamics, because it restates in electrical form the
+convention of Section~\ref{sec-ch08-solution} that gives $\mathrm{H^+(aq)}$ zero standard Gibbs
+energy of formation. The cell above runs the reaction
+$\mathrm{Cu^{2+}(aq)}+\mathrm{H_2(g)}$ ${}\rightarrow\mathrm{Cu(s)}+2\,\mathrm{H^+(aq)}$, whose
+standard Gibbs energy is $\Delta_\mathrm{r}G^\circ=-zFE^\circ$ (Eq.~\ref{eq-ch09-cel-drgstd}). Since $\mathrm{H_2}$,
+$\mathrm{H^+}$, and Cu all have zero formation Gibbs energy,
+$\Delta_\mathrm{r}G^\circ$ equals $-\Delta_\mathrm{f}G^\circ(\mathrm{Cu^{2+}})$, and
+$E^\circ(\mathrm{Cu^{2+}/Cu})=\Delta_\mathrm{f}G^\circ(\mathrm{Cu^{2+}})/(2F)$. Accordingly, the
+standard potential of a metal couple is the standard Gibbs energy of formation of the metal ion
+divided by $zF$, a formation Gibbs energy in electrical units; here the number of electrons
+transferred, $z$, equals the charge number of the ion.
+
+The potassium couple shows the convention at work, because tables of formation enthalpies and
+entropies predict its potential. We write its reaction against the hydrogen electrode,
+$\mathrm{K^+(aq)}+\tfrac12\,\mathrm{H_2(g)}$ ${}\rightarrow\mathrm{K(s)}+\mathrm{H^+(aq)}$, so that the charges balance and the
+values for $\mathrm{H^+(aq)}$ are zero. With the formation enthalpy of Section~\ref{sec-ch03-formation}
+and the entropies of Section~\ref{sec-ch04-thirdlaw},
+\begin{align*}
+  \Delta_\mathrm{r}H^\circ&=-\Delta_\mathrm{f}H^\circ(\mathrm{K^+})\\
+  &=\SI{\val{s92-k-dH}}{\kilo\joule\per\mole},\\
+  \Delta_\mathrm{r}S^\circ&=S^\circ(\mathrm{K})-S^\circ(\mathrm{K^+})\\
+  &\quad-\tfrac12S^\circ(\mathrm{H_2})\\
+  &=\SI{\val{s92-k-SK}}{\joule\per\kelvin\per\mole}\\
+  &\quad-\SI{\val{s92-k-SKp}}{\joule\per\kelvin\per\mole}\\
+  &\quad-\tfrac12\times\SI{\val{s92-k-SH2}}{\joule\per\kelvin\per\mole}\\
+  &=\SI{\val{s92-k-dS}}{\joule\per\kelvin\per\mole},\\
+  -T\Delta_\mathrm{r}S^\circ&=-\SI{\val{s92-T}}{\kelvin}\\
+  &\quad\times(\SI{\val{s92-k-dS}}{\joule\per\kelvin\per\mole})\\
+  &=+\val{s92-k-TdS}\times10^{3}\ \mathrm{J\,mol^{-1}}\\
+  &=+\SI{\val{s92-k-TdS}}{\kilo\joule\per\mole},\\
+  \Delta_\mathrm{r}G^\circ&=\Delta_\mathrm{r}H^\circ-T\Delta_\mathrm{r}S^\circ\\
+  &=(\val{s92-k-dH}+\val{s92-k-TdS})\ \mathrm{kJ\,mol^{-1}}\\
+  &=\SI{\val{s92-k-dG}}{\kilo\joule\per\mole}
+\end{align*}
+at \SI{\val{s92-T}}{\kelvin}. With $z=1$, the potential is
+$E^\circ(\mathrm{K^+/K})=-\Delta_\mathrm{r}G^\circ/F$, and with
+$\Delta_\mathrm{r}G^\circ=\val{s92-k-dG}\times10^{3}\ \mathrm{J\,mol^{-1}}$ and
+$F=\SI{\val{s92-F}}{\coulomb\per\mole}$ it is $E^\circ(\mathrm{K^+/K})=\SI{\val{s92-k-E}}{\volt}$,
+since a joule per coulomb is a volt. The table
+below lists \SI{\val{s92-E-K}}{\volt}, in good agreement with the value
+from thermal data; the \val{s92-k-diff}~mV between them is the spread between two compilations.
+
+Any two couples from the table combine into a cell, and the standard potential of that cell
+follows by subtraction. A half-reaction with free electrons cannot run on its own, but we can
+attach to each reduction half-reaction the standard Gibbs energy $-zFE^\circ$ of its cell against
+the hydrogen electrode, a difference taken against that electrode. When two half-reactions are
+combined, the hydrogen parts cancel, so these Gibbs energies add and subtract like those of
+ordinary reactions. Take couple A on the right and couple B on the left, both written for the same number $z$ of electrons. The cell reaction is the reduction of A
+minus the reduction of B, so its standard Gibbs energy is $-zFE^\circ(\mathrm{A})+zFE^\circ(\mathrm{B})$.
+Dividing by $-zF$ gives
+\begin{equation}
+  E^\circ=E^\circ_\mathrm{right}-E^\circ_\mathrm{left}
+  \label{eq-ch09-nrn-diff}
+\end{equation}
+for any cell, with both potentials taken from the table. The hydrogen electrode has dropped out,
+as a point of reference should.
+
+In the laboratory a hydrogen electrode is a nuisance, with its cylinder of gas and its platinized
+platinum, so measurements are made against a \term{reference electrode}, a sturdy electrode whose
+potential on the hydrogen scale is fixed and known. At \SI{\val{s92-T25C}}{\celsius}
+(\SI{\val{s92-T25K}}{\kelvin}), the silver--silver chloride electrode in saturated potassium
+chloride solution lies at \SI{\val{s92-ref-agcl}}{\volt}. The saturated calomel electrode, mercury
+under mercury(I) chloride in the same solution, lies at \SI{\val{s92-ref-sce}}{\volt}. Adding the potential
+of the reference to a reading converts it to the hydrogen scale.
+
+\subsection{The electrochemical series}
+
+Ordered by their standard potentials, the couples form the \term{electrochemical series}
+(Table~\ref{tab-ch09-nrn-series}). A couple high in the table has an oxidized form that takes up
+electrons readily, fluorine most of all. A couple low in the table has a reduced form that gives
+them up readily, lithium and potassium most of all. By Eq.~\ref{eq-ch09-nrn-diff}, a cell with the
+higher couple on the right has $E^\circ>0$ and so $\Delta_\mathrm{r}G^\circ<0$. Any oxidized form in
+the table therefore reacts under standard conditions with the reduced form of every couple below
+it.
+
+\begin{table}[!tb]
+  \centering
+  \caption{The oxidized forms at the top are the strongest oxidizing agents, and the reduced forms
+  at the bottom the strongest reducing agents. Standard electrode potentials in water at
+  \SI{\val{s92-T}}{\kelvin}, written as reductions and ordered by potential.}
+  \label{tab-ch09-nrn-series}
+  \tablefont
+  \begin{tabular}{@{}lr@{}}
+    \toprule
+    Half-reaction & $E^\circ$/V\\
+    \midrule
+    F\textsubscript{2}(g) + 2e\textsuperscript{−} → 2F\textsuperscript{−}(aq) & $\val{s92-E-F2}$\\
+    Cl\textsubscript{2}(g) + 2e\textsuperscript{−} → 2Cl\textsuperscript{−}(aq) & $\val{s92-E-Cl2}$\\
+    O\textsubscript{2}(g) + 4H\textsuperscript{+}(aq) + 4e\textsuperscript{−} → 2H\textsubscript{2}O(l) & $\val{s92-E-O2}$\\
+    Ag\textsuperscript{+}(aq) + e\textsuperscript{−} → Ag(s) & $\val{s92-E-Ag}$\\
+    Fe\textsuperscript{3+}(aq) + e\textsuperscript{−} → Fe\textsuperscript{2+}(aq) & $\val{s92-E-Fe32}$\\
+    Cu\textsuperscript{+}(aq) + e\textsuperscript{−} → Cu(s) & $\val{s92-E-Cu1}$\\
+    Cu\textsuperscript{2+}(aq) + 2e\textsuperscript{−} → Cu(s) & $\val{s92-E-Cu2}$\\
+    Cu\textsuperscript{2+}(aq) + e\textsuperscript{−} → Cu\textsuperscript{+}(aq) & $\val{s92-E-Cu21}$\\
+    2H\textsuperscript{+}(aq) + 2e\textsuperscript{−} → H\textsubscript{2}(g) & $\val{s92-E-H}$\\
+    Pb\textsuperscript{2+}(aq) + 2e\textsuperscript{−} → Pb(s) & $\val{s92-E-Pb}$\\
+    Fe\textsuperscript{2+}(aq) + 2e\textsuperscript{−} → Fe(s) & $\val{s92-E-Fe2}$\\
+    Zn\textsuperscript{2+}(aq) + 2e\textsuperscript{−} → Zn(s) & $\val{s92-E-Zn}$\\
+    Al\textsuperscript{3+}(aq) + 3e\textsuperscript{−} → Al(s) & $\val{s92-E-Al}$\\
+    Mg\textsuperscript{2+}(aq) + 2e\textsuperscript{−} → Mg(s) & $\val{s92-E-Mg}$\\
+    K\textsuperscript{+}(aq) + e\textsuperscript{−} → K(s) & $\val{s92-E-K}$\\
+    Li\textsuperscript{+}(aq) + e\textsuperscript{−} → Li(s) & $\val{s92-E-Li}$\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{All values come from one compilation, which refers gases to a pressure of one
+  atmosphere. On the standard pressure of \SI{\val{s92-pstd}}{\bar}, each value other than that of
+the hydrogen couple would be lower by
+  \val{s92-atm-lo}--\SI{\val{s92-atm-hi}}{\milli\volt}, less than half a unit in the last digit
+  shown. The source gives the iron(II) value to two decimals.}
+\end{table}
+
+The hydrogen couple divides the metals into those that dissolve in acid and those that do not.
+Zinc lies below it, so the reaction
+$\mathrm{Zn(s)}+2\,\mathrm{H^+(aq)}$ ${}\rightarrow\mathrm{Zn^{2+}(aq)}+\mathrm{H_2(g)}$ has
+$E^\circ=\SI{\val{s92-E-H}}{\volt}-(\SI{\val{s92-E-Zn}}{\volt})$ ${}=\SI{\val{s92-zn-acid}}{\volt}$,
+and zinc dissolves in acid of unit activity while hydrogen bubbles off. Copper and silver lie above
+it, and for copper the same reaction has $E^\circ=\SI{\val{s92-cu-acid}}{\volt}$, so copper does not
+dissolve in an acid that holds no other oxidizing agent. The table says which way a reaction can
+run under standard conditions; how fast it runs is a separate question, which potentials do not
+answer.
+
+\begin{misconception}
+\textit{It is tempting to double a standard potential when doubling a half-reaction, or to add the
+standard potentials of two half-reactions to obtain the potential of a third.} A standard potential
+is a Gibbs energy per unit of charge, $E^\circ=-\Delta_\mathrm{r}G^\circ/(zF)$. Doubling a
+half-reaction doubles both $\Delta_\mathrm{r}G^\circ$ and $z$ and leaves $E^\circ$ unchanged
+(Section~\ref{sec-ch09-cells}). What adds, when equations are added, is $\Delta_\mathrm{r}G^\circ$
+(Section~\ref{sec-ch08-constant}).
+
+For iron, half-reaction 1, $\mathrm{Fe^{3+}(aq)}+\mathrm{e^-}$ ${}\rightarrow\mathrm{Fe^{2+}(aq)}$, has
+$\Delta_\mathrm{r}G^\circ=-F\times\SI{\val{s92-E-Fe32}}{\volt}$
+${}=\SI{\val{s92-mc-g1}}{\kilo\joule\per\mole}$, and half-reaction 2,
+$\mathrm{Fe^{2+}(aq)}+2\,\mathrm{e^-}$ ${}\rightarrow\mathrm{Fe(s)}$, has
+$\Delta_\mathrm{r}G^\circ=-2F\times(\SI{\val{s92-E-Fe2}}{\volt})$
+${}=\SI{\val{s92-mc-g2}}{\kilo\joule\per\mole}$. Added together they give half-reaction 3,
+$\mathrm{Fe^{3+}(aq)}+3\,\mathrm{e^-}$ ${}\rightarrow\mathrm{Fe(s)}$, with
+$\Delta_\mathrm{r}G^\circ=\SI{\val{s92-mc-gsum}}{\kilo\joule\per\mole}$,
+so $E^\circ(\mathrm{Fe^{3+}/Fe})=-\Delta_\mathrm{r}G^\circ/(3F)$ ${}=\SI{\val{s92-mc-E}}{\volt}$.
+With the subscripts naming the three half-reactions,
+$\Delta_\mathrm{r}G^\circ_3=\Delta_\mathrm{r}G^\circ_1+\Delta_\mathrm{r}G^\circ_2$ and
+$z_3=z_1+z_2$, so dividing $-z_3FE^\circ_3=-z_1FE^\circ_1-z_2FE^\circ_2$ by $-z_3F$ gives
+\[
+  E^\circ_3=\frac{z_1E^\circ_1+z_2E^\circ_2}{z_1+z_2},
+\]
+here $[1\times\val{s92-E-Fe32}+2\times(\val{s92-E-Fe2})]/3$~V, the average of the two potentials
+weighted by their numbers of electrons. Their sum, \SI{\val{s92-mc-sum}}{\volt}, has no meaning.
+\end{misconception}
+
+\subsection{The Nernst equation}
+
+Away from standard conditions, the potential follows from the reaction Gibbs energy of
+Section~\ref{sec-ch08-constant},
+\[
+  \Delta_\mathrm{r}G=\Delta_\mathrm{r}G^\circ+RT\ln Q,
+\]
+where $Q$ is the reaction quotient written with activities. With $\Delta_\mathrm{r}G=-zFE$ and
+$\Delta_\mathrm{r}G^\circ=-zFE^\circ$ (Eqs.~\ref{eq-ch09-cel-drg} and \ref{eq-ch09-cel-drgstd}),
+this becomes
+$-zFE=-zFE^\circ+RT\ln Q$, and dividing every term by $-zF$, which turns the plus sign of the last
+term into a minus sign, gives the \term{Nernst equation},
+\begin{equation}
+  E=E^\circ-\frac{RT}{zF}\ln Q.
+  \label{eq-ch09-nrn-nernst}
+\end{equation}
+The factor $RT/F$ is a potential, because a joule per coulomb is a volt, and at
+\SI{\val{s92-T}}{\kelvin} it is $RT/F=\SI{\val{s92-RTF-mV}}{\milli\volt}$. When reactants dominate, $Q<1$,
+$\ln Q$ is negative, and the cell potential exceeds $E^\circ$. As products accumulate,
+$Q$ grows and $E$ falls, and at $Q=1$ the potential equals its standard value.
+
+The same equation holds for a single electrode, read as the cell with the hydrogen electrode on the
+left. Hydrogen and its ions have unit activity there, so $Q$ shrinks to the quotient of the
+half-reaction alone, with the electrons left out. For
+$\mathrm{Cu^{2+}(aq)}+2\,\mathrm{e^-}$ ${}\rightarrow\mathrm{Cu(s)}$, the solid copper has unit activity, $Q=1/a_\mathrm{Cu^{2+}}$, and since $\ln(1/x)=-\ln x$,
+$E(\mathrm{Cu^{2+}/Cu})$ ${}=E^\circ(\mathrm{Cu^{2+}/Cu})$ ${}+(RT/(2F))\ln a_\mathrm{Cu^{2+}}$.
+
+\begin{mathnote}
+Chemists often write the Nernst equation with base-10 logarithms instead of natural ones. The two logarithms differ by a
+constant factor, $\ln x=(\ln 10)\log_{10}x$ with $\ln10=\val{s92-ln10}$
+(Section~\ref{sec-ch08-solution}), so $(RT/(zF))\ln Q$ ${}=(RT\ln10/(zF))\log_{10}Q$. At
+\SI{\val{s92-T}}{\kelvin}, the factor $RT\ln10/F$, the Nernst slope, is
+\SI{\val{s92-slope}}{\milli\volt}, and each tenfold change of $Q$ moves $E$ by
+$\val{s92-slope}/z$~mV.
+\end{mathnote}
+
+Written with base-10 logarithms, the Nernst equation at \SI{\val{s92-T}}{\kelvin} therefore reads
+\[
+  E=E^\circ-\frac{\SI{\val{s92-slope-V}}{\volt}}{z}\log_{10}Q.
+\]
+This is the form met in general chemistry, where the slope is rounded to
+\SI{\val{s92-slope-V3}}{\volt} and the number of electrons is often written $n$ instead of $z$.
+
+Diluting the copper ions from unit activity to $a_\mathrm{Cu^{2+}}=\val{s92-cu-a}$, two powers of
+ten, accordingly lowers the electrode potential by $(\val{s92-slope}/2)\times2$~mV
+${}=\SI{\val{s92-cu-shift}}{\milli\volt}$, from \SI{\val{s92-E-Cu2}}{\volt} to
+\SI{\val{s92-cu-E}}{\volt}.
+
+The same equation accounts for the potentials of the reference electrodes. For the silver--silver
+chloride electrode, $\mathrm{AgCl(s)}+\mathrm{e^-}$ ${}\rightarrow\mathrm{Ag(s)}+\mathrm{Cl^-(aq)}$,
+the quotient is the activity
+of the chloride ion, so $E=E^\circ(\mathrm{AgCl/Ag})-(RT/F)\ln a_\mathrm{Cl^-}$. The standard
+potential, measured with the hydrogen--silver chloride cell described below, is
+\SI{\val{s92-hc-E}}{\volt}. Saturated potassium chloride holds
+\SI{\val{s92-ref-b}}{\mole\per\kilo\gram} with $\gamma_\pm=\val{s92-ref-g}$, and with $\gamma_\pm$
+standing in for the coefficient of the chloride ion alone, $a_\mathrm{Cl^-}=\val{s92-ref-a}$ and
+$\ln a_\mathrm{Cl^-}=\val{s92-ref-lna}$. The electrode should then lie at
+$\val{s92-hc-E}\ \mathrm{V}-\val{s92-RTF}\ \mathrm{V}\times\val{s92-ref-lna}$
+${}=\SI{\val{s92-ref-E}}{\volt}$, within about \val{s92-ref-diff}~mV of the value quoted above.
+The chloride activity exceeds 1, which is why this reference lies below the standard potential of
+its couple.
+
+A cell that delivers current runs its reaction forward, so $Q$ rises and $E$ falls. When $E$ has
+reached zero, the cell can deliver no more work, and its reaction is at equilibrium, where $Q=K$
+(Section~\ref{sec-ch08-constant}). We set $E=0$ and $Q=K$ in Eq.~\ref{eq-ch09-nrn-nernst}, which
+gives $0=E^\circ-(RT/(zF))\ln K$, or
+\begin{equation}
+  \ln K=\frac{zFE^\circ}{RT},
+  \label{eq-ch09-nrn-k}
+\end{equation}
+and, because the exponential undoes the logarithm (Section~\ref{sec-ch08-constant}),
+$K=\exp(zFE^\circ/(RT))$. A standard potential is, in this sense, an equilibrium constant on a
+logarithmic scale. Because the exponential of a sum is a product, $\exp(a+b)=\exp(a)\exp(b)$, each
+increase of
+\SI{\val{s92-k-dE}}{\volt} in $E^\circ$ multiplies $K$ by the same factor. For $z=1$, this factor is
+$\exp(\SI{\val{s92-k-dE}}{\volt}/\SI{\val{s92-RTF}}{\volt})$ ${}=\val{s92-k-01}$. A change of one
+millivolt then changes $K$ by about \val{s92-k-1mV}\%. A cell reaction with $E^\circ=\SI{\val{s92-k-dE5}}{\volt}$ and
+$z=1$ already has $K=\val{s92-k-05m}\times10^{\val{s92-k-05e}}$.
+
+A cell reaction reverses only when $Q$ exceeds $K$, so concentrations, which shift potentials by
+tens of millivolts, seldom overturn the direction that the series predicts for couples a volt
+apart. Only couples that lie close together can be made to react either way. The
+iron(III)--iron(II) and silver couples differ by \val{s92-agfe-mV}~mV, and whether iron(III)
+dissolves silver depends on how much iron(II) and silver ion the solution already holds
+(\ref{chl-ch09-nrn-silver-iron}).
+
+The quotient $Q$ holds activities, not molalities (Section~\ref{sec-ch08-constant}), and for ions
+in a cell the mean activity coefficient of Section~\ref{sec-ch07-activities} enters. The
+hydrogen--silver chloride cell, $\mathrm{Pt(s)}\mathrel{|}\mathrm{H_2(g)}\mathrel{|}\mathrm{HCl(aq)}$
+${}\mathrel{|}\mathrm{AgCl(s)}\mathrel{|}\mathrm{Ag(s)}$, shows how; its reaction,
+$\tfrac12\,\mathrm{H_2(g)}+\mathrm{AgCl(s)}$
+${}\rightarrow\mathrm{Ag(s)}+\mathrm{H^+(aq)}+\mathrm{Cl^-(aq)}$, transfers one
+electron. With
+hydrogen at $p^\circ$ and HCl at molality $b$, $Q=a_\mathrm{H^+}a_\mathrm{Cl^-}$
+${}=(\gamma_\pm b/b^\circ)^2$, and
+\[
+  E=E^\circ-\frac{2RT}{F}\ln\frac{\gamma_\pm b}{b^\circ}.
+\]
+At $b=\SI{\val{s92-act-b}}{\mole\per\kilo\gram}$, the Debye--Hückel limiting law of
+Section~\ref{sec-ch07-activities}, with $A_\mathrm{DH}=\val{s92-A}$, gives
+$\log_{10}\gamma_\pm=-\val{s92-act-lg}$ and $\gamma_\pm=\val{s92-act-g}$. Because the logarithm of
+a product is the sum of the logarithms, $\ln(\gamma_\pm b/b^\circ)=\ln\gamma_\pm+\ln(b/b^\circ)$,
+and the activity coefficient adds the term $-(2RT/F)\ln\gamma_\pm$ to $E$, a term that raises $E$ by
+\SI{\val{s92-act-shift}}{\milli\volt} above its value for $\gamma_\pm=1$. Turned
+around, measured potentials of this cell give the mean activity coefficient of HCl
+(\ref{chl-ch09-nrn-gamma}), which is how cell voltages yield the coefficients of
+Section~\ref{sec-ch07-activities}.
+
+\begin{example}{Why copper(I) is unstable in water}
+\label{ex-ch09-nrn-copper}
+A soluble copper(I) salt, such as copper(I) sulfate, dissolved in water gives $\mathrm{Cu^+(aq)}$, which might disproportionate,
+$2\,\mathrm{Cu^+(aq)}$ ${}\rightarrow\mathrm{Cu^{2+}(aq)}+\mathrm{Cu(s)}$. Find $E^\circ$ and $K$ for this reaction at
+\SI{\val{s92-T}}{\kelvin}, and the activity of $\mathrm{Cu^+}$ left at equilibrium in a solution
+whose $\mathrm{Cu^{2+}}$ molality is \SI{\val{s92-ex-bcu2}}{\mole\per\kilo\gram}. Set the activity
+coefficients to 1.
+
+\step{Method} Write the reaction as a cell with
+$\mathrm{Cu^+(aq)}+\mathrm{e^-}$ ${}\rightarrow\mathrm{Cu(s)}$ on the right and
+$\mathrm{Cu^{2+}(aq)}+\mathrm{e^-}$ ${}\rightarrow\mathrm{Cu^+(aq)}$ on the left, run backward as
+the oxidation $\mathrm{Cu^+(aq)}\rightarrow\mathrm{Cu^{2+}(aq)}+\mathrm{e^-}$, so that $z=1$. Take both
+potentials from Table~\ref{tab-ch09-nrn-series}, use Eq.~\ref{eq-ch09-nrn-diff} for $E^\circ$ and
+Eq.~\ref{eq-ch09-nrn-k} for $K$, and solve $K=a_\mathrm{Cu^{2+}}/a_\mathrm{Cu^+}^2$ for the
+activity of $\mathrm{Cu^+}$.
+
+\step{Answer} From the two rows of the table, the standard potential of the cell is
+$E^\circ=\SI{\val{s92-E-Cu1}}{\volt}-\SI{\val{s92-E-Cu21}}{\volt}$ ${}=\SI{\val{s92-ex-E}}{\volt}$.
+With $RT/F=\SI{\val{s92-RTF}}{\volt}$, $\ln K=\val{s92-ex-E}/\val{s92-RTF}$ ${}=\val{s92-ex-lnK}$
+and $K=\mathrm{e}^{\val{s92-ex-lnK}}$ ${}=\val{s92-ex-Km}\times10^{\val{s92-ex-Ke}}$. Two
+significant figures match the last printed digit of $E^\circ$, because one millivolt moves $K$ by about
+\val{s92-k-1mV}\%. Copper metal has unit activity, so
+$K=a_\mathrm{Cu^{2+}}/a_\mathrm{Cu^+}^2$, and with $a_\mathrm{Cu^{2+}}=\val{s92-ex-bcu2}$,
+\begin{align*}
+  a_\mathrm{Cu^+}^2&=\frac{\val{s92-ex-bcu2}}{\val{s92-ex-Km}\times10^{\val{s92-ex-Ke}}}
+  =\val{s92-ex-a1sqm}\times10^{\val{s92-ex-a1sqe}},\\
+  a_\mathrm{Cu^+}&=\val{s92-ex-a1m}\times10^{\val{s92-ex-a1e}}.
+\end{align*}
+At equilibrium the copper(I) amounts to only \val{s92-ex-pct}\% of the copper(II). A solution of a
+copper(I) salt in water is hence unstable; it deposits copper metal and turns into a
+copper(II) solution.
+
+\medskip
+\step{Your turn} Decide whether iron(II) disproportionates in the same way by finding $E^\circ$
+and $K$ for
+$3\,\mathrm{Fe^{2+}(aq)}$ ${}\rightarrow2\,\mathrm{Fe^{3+}(aq)}+\mathrm{Fe(s)}$, for which $z=2$.
+[Answer: $E^\circ=\SI{\val{s92-E-Fe2}}{\volt}-\SI{\val{s92-E-Fe32}}{\volt}$
+${}=\SI{\val{s92-yt-E}}{\volt}$,
+$\ln K=\val{s92-yt-lnK}$, and $K\approx\val{s92-yt-Km}\times10^{\val{s92-yt-Ke}}$, to one
+figure, because the two-decimal potential of the iron(II) couple allows no more; iron(II) is stable,
+and the reverse reaction, $\mathrm{Fe(s)}+2\,\mathrm{Fe^{3+}(aq)}$ ${}\rightarrow3\,\mathrm{Fe^{2+}(aq)}$,
+runs essentially to completion]
+\end{example}
+
+\subsection{The glass electrode and pH}
+
+In principle the hydrogen electrode measures pH directly, because its potential depends on the
+activity of the hydrogen ion alone. For
+$2\,\mathrm{H^+(aq)}+2\,\mathrm{e^-}$ ${}\rightarrow\mathrm{H_2(g)}$ with hydrogen at $p^\circ$, $Q=1/a_\mathrm{H^+}^2$, and since $\ln(1/x^2)=-2\ln x$ the Nernst
+equation gives $E(\mathrm{H^+/H_2})=(RT/F)\ln a_\mathrm{H^+}$. With
+$\mathrm{pH}=-\log_{10}a_\mathrm{H^+}$ (Section~\ref{sec-ch08-solution}) and the factor $\ln10$ of
+the Math note,
+\begin{equation}
+  E(\mathrm{H^+/H_2})=-\frac{RT\ln10}{F}\,\mathrm{pH}.
+  \label{eq-ch09-nrn-ph}
+\end{equation}
+Against any fixed reference, the potential of the electrode falls by the Nernst slope,
+\SI{\val{s92-slope}}{\milli\volt} at \SI{\val{s92-T}}{\kelvin}, for each unit rise in pH. The
+slope is large enough for precise work, since a voltmeter that resolves
+\SI{\val{s92-res-mV}}{\milli\volt} resolves the pH to \val{s92-res-pH}.
+
+For the reasons that make the hydrogen electrode a poor reference electrode, the
+\term{glass electrode} replaces it at the bench. Its working part is a thin glass bulb filled with a solution
+of fixed pH, into which an internal silver--silver chloride electrode dips. Both surfaces of the
+glass exchange hydrogen ions with the solutions they touch, and the potential across the membrane
+follows the same slope as Eq.~\ref{eq-ch09-nrn-ph}, $E=\text{constant}-(RT\ln10/F)\,\mathrm{pH}$.
+The constant differs from one probe to the next and drifts with age. A pH probe combines the glass
+electrode with a silver--silver chloride reference electrode in one body, and the meter reads the
+potential between the two.
+
+Calibration fixes the constant, but it needs solutions of known pH, and pH is defined through the
+activity of one ion, which no measurement isolates (Section~\ref{sec-ch07-activities}). In
+practice the pH scale is therefore anchored to standard buffers, whose values are assigned from
+measured potentials of hydrogen--silver chloride cells together with one agreed convention for the
+activity coefficient of the chloride ion. National measurement institutes certify such buffers. A
+phosphate buffer with \SI{\val{s92-buf-bphos}}{\mole\per\kilo\gram} each of $\mathrm{KH_2PO_4}$
+and $\mathrm{Na_2HPO_4}$ has a pH of \val{s92-buf-phos25} at \SI{\val{s92-T25C}}{\celsius}
+(\SI{\val{s92-T25K}}{\kelvin}), and a \SI{\val{s92-buf-bphth}}{\mole\per\kilo\gram} potassium hydrogen
+phthalate buffer has \val{s92-buf-phth25}. A pH meter reads an unknown solution against buffers like these.
+
+Membranes of other materials respond to other ions, and an electrode built on such a membrane is
+an \term{ion-selective electrode}. For an ion J of charge number $z_\mathrm{J}$, the potential follows
+\[
+  E=\text{constant}+\frac{RT\ln10}{z_\mathrm{J}F}\log_{10}a_\mathrm{J},
+\]
+so it changes by $RT\ln10/(z_\mathrm{J}F)$ for each tenfold change in the activity of the ion. A
+fluoride electrode, used to check the fluoride content of drinking water, has $z_\mathrm{J}=-1$ and
+so a slope of $-\SI{\val{s92-slope}}{\milli\volt}$ at \SI{\val{s92-T25C}}{\celsius}
+(\SI{\val{s92-T25K}}{\kelvin}). A calcium
+electrode in a clinical blood analyzer has $z_\mathrm{J}=2$ and half the slope,
+\SI{\val{s92-slope-half}}{\milli\volt}, while a potassium electrode in the same analyzer has the
+full slope of the glass electrode.
+
+\begin{practice}{The pH meter at the bench and in the clinic}
+Before use, a pH meter is calibrated with two standard buffers. At \SI{\val{s92-T25C}}{\celsius}
+(\SI{\val{s92-T25K}}{\kelvin}), a probe reads \SI{\val{s92-ip-rphos}}{\milli\volt} in the phosphate buffer of
+pH \val{s92-buf-phos25} and \SI{\val{s92-ip-rphth}}{\milli\volt} in the phthalate buffer of pH
+\val{s92-buf-phth25}. The meter fits a straight line through the two points, and its slope,
+$\SI{\val{s92-ip-dE}}{\milli\volt}/(-\val{s92-ip-dpH})$ ${}=-\SI{\val{s92-ip-slope}}{\milli\volt}$ per
+pH unit, has a size of \val{s92-ip-pct}\% of the Nernst slope. A probe is usually accepted for use if its
+slope lies between \val{s92-acc-lo}\% and \val{s92-acc-hi}\% of the Nernst slope. A sample that then reads \SI{\val{s92-ip-rs}}{\milli\volt}
+lies \SI{\val{s92-ip-ds}}{\milli\volt} above the phosphate point, so its pH is
+$\val{s92-buf-phos25}-\val{s92-ip-ds}/\val{s92-ip-slope}$ ${}=\val{s92-ip-pH}$.
+
+A blood-gas analyzer
+works at \SI{\val{s92-T37C}}{\celsius} (\SI{\val{s92-T37K}}{\kelvin}), where the Nernst slope is
+\SI{\val{s92-slope37}}{\milli\volt} and the buffers themselves have shifted, the phosphate buffer
+to pH \val{s92-buf-phos37}. It calibrates and measures at body temperature because pH values change
+with temperature, as these buffers and the pH of neutral water (Section~\ref{sec-ch08-solution})
+show, and the clinically meaningful value is the one inside the patient.
+\end{practice}
+
+\subsection{Reaction entropy from the temperature coefficient}
+
+A cell potential changes with temperature, and by $\Delta_\mathrm{r}G=-zFE$ the change follows that
+of the reaction Gibbs energy. As Section~\ref{sec-ch05-gtp} showed, a Gibbs energy falls with
+temperature at a rate equal to the entropy. For a cell this rate becomes a voltage slope that a
+thermometer and a voltmeter can measure.
+
+\begin{derivation}{Reaction entropy and enthalpy from a cell potential}
+\label{der-ch09-nrn-temp}
+We assume constant pressure and fixed composition, a cell reaction with a fixed equation and so a fixed $z$, and zero
+current, so that $\Delta_\mathrm{r}G=-zFE$ holds at every temperature
+(Section~\ref{sec-ch09-cells}). The chemical potential of each species obeys
+$(\partial\mu_\mathrm{B}/\partial T)_p=-S_\mathrm{B}$ at fixed composition, with $S_\mathrm{B}$ its
+partial molar entropy in the mixture (Section~\ref{sec-ch07-partial}; $S_\mathrm{m}$ for a pure
+species, Eq.~\ref{eq-ch05-gtp-dgdt}). Multiplying by $\nu_\mathrm{B}$ and adding over the reaction, as in
+Derivation~\ref{der-ch05-gtp-gh}, gives
+$(\partial\Delta_\mathrm{r}G/\partial T)_p=-\Delta_\mathrm{r}S$. The derivative is the slope at
+constant pressure (Section~\ref{sec-ch02-dependence}). Inserting $\Delta_\mathrm{r}G=-zFE$, in which
+$z$ and $F$ are constants, gives $-zF(\partial E/\partial T)_p=-\Delta_\mathrm{r}S$, or
+\begin{equation}
+  \Delta_\mathrm{r}S=zF\left(\frac{\partial E}{\partial T}\right)_p.
+  \label{eq-ch09-nrn-ds}
+\end{equation}
+The enthalpy follows from $\Delta_\mathrm{r}H=\Delta_\mathrm{r}G+T\Delta_\mathrm{r}S$, which is
+$G=H-TS$ applied to the reaction:
+\begin{eqchain}
+  \Delta_\mathrm{r}H&=-zFE+zFT\left(\frac{\partial E}{\partial T}\right)_p\eqbreak
+  &=-zF\left[E-T\left(\frac{\partial E}{\partial T}\right)_p\right].
+  \label{eq-ch09-nrn-dh}
+\end{eqchain}
+Since $\mathrm{1\ V\,C=1\ J}$, the units of Eq.~\ref{eq-ch09-nrn-ds} are
+$\mathrm{V\,K^{-1}}\times\mathrm{C\,mol^{-1}}=\mathrm{J\,K^{-1}\,mol^{-1}}$, and those of
+Eq.~\ref{eq-ch09-nrn-dh} are $\mathrm{V}\times\mathrm{C\,mol^{-1}}=\mathrm{J\,mol^{-1}}$.
+\end{derivation}
+
+For standard values the pressure is fixed at $p^\circ$, and the slope becomes the ordinary
+derivative $\mathrm{d}E^\circ/\mathrm{d}T$, the \term{temperature coefficient} of the standard
+potential. Figure~\ref{fig-ch09-nrn-harned} shows it for the hydrogen--silver chloride cell, whose
+standard potential falls steadily over the whole range measured, nearly linearly near room
+temperature. The slope steepens as the cell is warmed, from
+\SI{\val{s92-hc-sl-lo}}{\milli\volt\per\kelvin} at \SI{\val{s92-hc-Tfit0}}{\kelvin} to
+\SI{\val{s92-hc-sl-hi}}{\milli\volt\per\kelvin} at \SI{\val{s92-hc-Tfit}}{\kelvin}, so the
+reaction entropy itself changes with temperature. At
+\SI{\val{s92-T}}{\kelvin}, $E^\circ=\SI{\val{s92-hc-E}}{\volt}$ and the tangent has the slope
+$\mathrm{d}E^\circ/\mathrm{d}T=\SI{\val{s92-hc-dEdT}}{\milli\volt\per\kelvin}$.
+Coefficients of this size are typical. Those of the couples in Table~\ref{tab-ch09-nrn-series}
+lie between \SI{\val{s92-tc-min}}{\milli\volt\per\kelvin} and
+\SI{\val{s92-tc-max}}{\milli\volt\per\kelvin}, so within \SI{\val{s92-tc-dT}}{\kelvin} of
+\SI{\val{s92-T}}{\kelvin}, no potential in the table moves by more than about
+\SI{\val{s92-tc-10}}{\milli\volt}. A table for a single temperature thus serves most laboratory
+work, although the small shifts carry the whole reaction entropy.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch09_02_harned}{\val{s92-fig-alt}}{\val{s92-fig-long}}
+  \caption{The standard potential of the hydrogen--silver chloride cell falls steadily as the cell
+  is warmed, and the slope times $F$ is the reaction entropy. Measured standard potentials
+  (open circles) from \SI{\val{s92-hc-Tmin}}{\kelvin} to \SI{\val{s92-hc-Tmax}}{\kelvin}, a fit to
+  them up to \SI{\val{s92-hc-Tfit}}{\kelvin} (solid line), and the tangent at
+  \SI{\val{s92-T}}{\kelvin} (dashed line, through the filled point). The measurements refer to
+  hydrogen at one atmosphere; on the \SI{\val{s92-pstd}}{\bar} basis, each value lies
+  \SI{\val{s92-hc-shift}}{\milli\volt} lower, too little to see.}
+  \label{fig-ch09-nrn-harned}
+\end{figure}
+
+Because the cell reaction transfers a single electron, Eq.~\ref{eq-ch09-nrn-ds} gives
+$\Delta_\mathrm{r}S^\circ=\SI{\val{s92-F}}{\coulomb\per\mole}$
+${}\times(\val{s92-hc-dEdT}\times10^{-3}\ \mathrm{V\,K^{-1}})$ ${}=\SI{\val{s92-hc-dS}}{\joule\per\kelvin\per\mole}$. The tabulated entropies of
+Section~\ref{sec-ch04-thirdlaw}, combined by Eq.~\ref{eq-ch04-thl-rxn}, give
+\SI{\val{s92-tb-dS}}{\joule\per\kelvin\per\mole}. The entropy falls mainly because half a mole of
+hydrogen gas disappears into the solution as ions.
+
+The enthalpy follows from Eq.~\ref{eq-ch09-nrn-dh} in the same way,
+\begin{align*}
+  \Delta_\mathrm{r}H^\circ&=-F\left[E^\circ-T\,\frac{\mathrm{d}E^\circ}{\mathrm{d}T}\right]\\
+  &=-\SI{\val{s92-F}}{\coulomb\per\mole}\\
+  &\times[\val{s92-hc-E}-(\val{s92-hc-TdEdT})]\ \mathrm{V}\\
+  &=-\SI{\val{s92-F}}{\coulomb\per\mole}\times\SI{\val{s92-hc-bracket}}{\volt}\\
+  &=\SI{\val{s92-hc-dH}}{\kilo\joule\per\mole},
+\end{align*}
+where $T\,\mathrm{d}E^\circ/\mathrm{d}T=\SI{\val{s92-T}}{\kelvin}$
+${}\times(\val{s92-hc-dEdT}\times10^{-3}\ \mathrm{V\,K^{-1}})$ ${}=\SI{\val{s92-hc-TdEdT}}{\volt}$. Formation enthalpies combined by Eq.~\ref{eq-ch03-frm-sum}
+give \SI{\val{s92-tb-dH}}{\kilo\joule\per\mole}. Both electrical values are in good agreement with
+the thermal tables, within \SI{\val{s92-tb-dSdiff}}{\joule\per\kelvin\per\mole} and
+\SI{\val{s92-tb-dHdiff}}{\kilo\joule\per\mole}. The same enthalpy also follows from potentials at
+two temperatures through Eq.~\ref{eq-ch05-gtp-ghr} (\ref{chl-ch09-nrn-enthalpy}). Equivalently,
+equilibrium constants computed from $E^\circ$ at two temperatures with Eq.~\ref{eq-ch09-nrn-k}
+change exactly as the van 't Hoff equation of Section~\ref{sec-ch08-shifting} requires, since both
+routes rest on the same Gibbs energies.
+
+The sign of the temperature coefficient is the sign of the reaction entropy, and it decides how a
+working cell exchanges heat. Run reversibly, close to zero current, the reaction takes up the heat
+$q=T\Delta_\mathrm{r}S^\circ$ (Eq.~\ref{eq-ch04-ent-def} at constant temperature), here \SI{\val{s92-hc-TdS}}{\kilo\joule} per mole of silver chloride.
+The negative value means that this cell gives off heat even when it runs reversibly, so a cell with
+a negative coefficient warms as it runs and its potential sags as it warms. A cell with a positive
+coefficient instead draws heat from its surroundings and converts more energy into electrical work
+than its reaction enthalpy alone would supply.

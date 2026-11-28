@@ -1,0 +1,125 @@
+{
+  "checker": "build",
+  "section": "20.3",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s203/src/ch20_03.tex",
+      "line": 256,
+      "quote": "\\begin{flushleft}\\ttfamily\\small",
+      "problem": "In the HTML edition the Psi4 listing is not monospace. LaTeXML emits <span class=\"ltx_text ltx_font_typewriter\">, but the build loads only opchem.css (--nodefaultresources), which has no rule for ltx_font_typewriter; the computed font at 320 px and desktop is \"TeX Gyre Termes\", serif. Characters are intact (straight quotes, braces, underscores, the 2em indent as spaces) and the block does not overflow at 320 px. Print is correct (LMMono9, straight quotes, braces and underscores in the extracted text).",
+      "rule": "orchestrator brief (listing monospace in print and HTML); formatting.md §11 (fonts embedded, never rely on system fonts)",
+      "suggested_fix": "Orchestrator's files, not the section: add a rule such as .ltx_font_typewriter { font-family: \"Latin Modern Mono\", monospace; } to opchem.css with an embedded @font-face for the mono font (lmmono or TeX Gyre Cursor copied into fonts/), so the listing matches print without relying on a system font. Optionally white-space: pre-wrap on the listing paragraph.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s203/src/ch20_03.tex",
+      "line": 225,
+      "quote": "\\mbox{STO-3G} & \\val{s203-w-N-sto} & ...  \\mbox{aug-cc-pVQZ}",
+      "problem": "\\mbox does not survive into the HTML (no class or nowrap in Ch20.S3.html; the cell is plain <td>STO-3G). At 320 px Table 20.1's first column breaks every basis name at its hyphen (\"STO-/3G\", \"6-/31G*\", \"cc-/pVDZ\", \"aug-/cc-/pVQZ\", seen in a screenshot), and the same names in running text can break at a hyphen at any width. The packet asked for basis names that do not break at a hyphen in both builds.",
+      "rule": "packet §9 (basis-set names kept from breaking at a hyphen); formatting.md (HTML edition must reflow cleanly)",
+      "suggested_fix": "A command for basis names in both style files (for example \\basisname{...}: \\mbox in print, a span with class nowrap in the LaTeXML binding plus .nowrap { white-space: nowrap; } in opchem.css), or have postprocess_html.py wrap the known names in a nowrap span. Not U+2011 hyphens, which spoil search and copy.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "build",
+      "severity": "should-fix",
+      "file": "sandboxes/s203/src/ch20_03.tex",
+      "line": 221,
+      "quote": "\\begin{tabular}{@{}lrrrr@{}}",
+      "problem": "Table 20.1 is 5.6 pt wider than the column in print and sticks into the gutter or margin (page 12, right column; the header \"−ε_HOMO/eV\" ends past the caption's right edge). book_print.log: \"Overfull \\hbox (5.55809pt too wide) in paragraph at lines 221--234\".",
+      "rule": "formatting.md §8, §11 (two-column page design)",
+      "suggested_fix": "Gain about 6 pt, for example \\setlength{\\tabcolsep}{4pt} inside the table (the header must keep text for the HTML empty-header check), then rebuild and check the log.",
+      "confidence": "high"
+    },
+    {
+      "id": "B4",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s203/src/ch20_03_solutions.tex",
+      "line": 53,
+      "quote": "with $\\mathrm{d}\\zeta^{1/2}/\\mathrm{d}\\zeta=\\tfrac12\\zeta^{-1/2}$, is $\\mathrm{d}E/\\mathrm{d}\\zeta=\\tfrac32-(2/\\pi)^{1/2}\\zeta^{-1/2}$",
+      "problem": "In the HTML (Chx4.Sx1.html, solution to C20.1) both inline derivatives parse wrongly: MathML is <mrow><mrow>d ⁢ ζ^{1/2}</mrow><mo>/</mo><mi>d</mi></mrow><mo>⁢</mo><mi>ζ</mi>, that is (dζ^{1/2}/d)·ζ, and likewise (dE/d)·ζ; a screen reader reads \"d E over d times zeta\". The print MathML is flat and fine.",
+      "rule": "orchestrator brief (inline fractions like dV/dR reach MathML as (dV/d)·R: flag them); figures_and_accessibility.md §7",
+      "suggested_fix": "Group numerator and denominator, {\\mathrm{d}E}/{\\mathrm{d}\\zeta} and {\\mathrm{d}\\zeta^{1/2}}/{\\mathrm{d}\\zeta}, or use \\tfrac, as the book does elsewhere for this case; rebuild the HTML and check the MathML.",
+      "confidence": "high"
+    },
+    {
+      "id": "B5",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s203/compute/ch20/ch20_03.py",
+      "quote": "Round n,Energy E_n/E_h,E_n - E_HF/E_h",
+      "problem": "The data table of Figure 20.1 (built from ch20_03_scf.csv) has TeX-style headers read literally (\"E underscore n\") and an ambiguous third header, \"E_n - E_HF/E_h\", which reads as E_n − (E_HF/E_h); the figure's own label is (E_n − E_HF)/E_h. That column is in computer e-notation (1.120e-01), which postprocess_html.py does not mark numeric (left-aligned, unlike the other columns) and a screen reader reads as \"e minus 01\".",
+      "rule": "figures_and_accessibility.md §5 (literal text, no TeX shortcuts); formatting.md §8 (HTML right-aligns numeric cells)",
+      "suggested_fix": "Write headers in words or Unicode, for example \"Round\", \"Energy/hartree\", \"Energy above converged value/hartree\", and write the third column as decimals or with × 10 notation that the num-cell pattern accepts.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B6",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s203/src/ch20_03.tex",
+      "line": 223,
+      "quote": "Basis set & Functions, $N$ & $E_\\mathrm{HF}$/$E_\\mathrm{h}$ & $\\Delta E$/m$E_\\mathrm{h}$ & $-\\varepsilon_\\mathrm{HOMO}$/eV",
+      "problem": "At 320 px Table 20.1 still needs horizontal scrolling inside its container (scrollWidth 325 px in a 298 px box; the last column, −ε_HOMO/eV, is cut until scrolled). The container is focusable (tabindex 0), axe passes and the page itself does not overflow, so this is allowed, but the table is one narrow column of names away from fitting.",
+      "rule": "formatting.md (equations and tables reflow at 320 px, WCAG 1.4.10)",
+      "suggested_fix": "Once B2 keeps the names whole, the first column widens; check whether a shorter second header (\"N\" with the word in the caption) brings the table within 298 px. Otherwise leave as is.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B7",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s203/src/ch20_03.tex",
+      "line": 255,
+      "quote": "the \\mbox{cc-pVTZ} row was run with this input, exactly as shown:",
+      "problem": "The script's listing check still passes (rerun in a scratch copy: exit 0, 217 values, compute/out and both CSVs identical to the sandbox's), but it only compares the stored JSON listing with the registry structure and the options. The printed listing is typed in ch20_03.tex apart from the two \\val numbers, and it splits the set_options line in two with an indent, while the stored listing has it on one line; the stored listing is itself written by hand in ch20_03_psi4.py (lines 125-128), not taken from the loop that ran (which passes the basis as a variable and also sets threads and memory). The input is Python-equivalent, so \"exactly as shown\" overstates it slightly, and nothing would catch a future edit of the printed lines.",
+      "rule": "orchestrator brief (the compute script's check that the listing matches the input run)",
+      "suggested_fix": "Either have the script write the listing lines to compute/out (\\val keys for each line, line 7 split where the print column needs it) so text and stored listing cannot drift, or have the script read ch20_03.tex and compare the flushleft block with the stored listing after joining continued lines; and drop \"exactly\" if the split line stays.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B8",
+      "category": "notation",
+      "severity": "suggestion",
+      "file": "sandboxes/s203/compute/ch20/ch20_03.py",
+      "quote": "Round of the iteration, n; (E_n − E_HF)/E_h",
+      "problem": "Outside my categories: Figure 20.1's axis labels, long description and CSV use n as the round counter, which the packet (§4) keeps inside the Math note because n is the principal quantum number elsewhere in Part III.",
+      "rule": "packet §4 (iteration counter n in the Math note only)",
+      "suggested_fix": "Label the axis \"Round of the iteration\" and the energy axis \"Energy above the converged value/E_h\", without n.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B9",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s203/src/ch20_03.tex",
+      "line": 112,
+      "quote": "The dotted line marks the tolerance of $10^{-\\val{s203-it-tol-exp}}\\ E_\\mathrm{h}$.",
+      "problem": "Outside my categories: the dotted line is drawn on the axis of the distance from the converged energy, and the round-5 point already lies below it, while the text and long description say the change between rounds drops below the tolerance in round 6. A reader comparing figure and text sees round 5.",
+      "rule": "style_guide.md §11 (a caption must make sense without the text)",
+      "suggested_fix": "Say in the caption that the stopping test applies to the change between rounds, which passes the line one round later, or plot that change.",
+      "confidence": "medium"
+    }
+  ]
+}

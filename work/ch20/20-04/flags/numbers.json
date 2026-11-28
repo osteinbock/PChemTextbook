@@ -1,0 +1,151 @@
+{
+ "checker": "numbers",
+ "section": "20.4",
+ "rule_hashes": {
+  "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+  "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+  "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+  "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+  "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+  "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+  "work/ch20/20-04/packet.md": "221ba772294b59fffc1d3c1e4be60b0000bc5a852e0a1e50168d1df0a497355c",
+  "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+  "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+  "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+  "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+ },
+ "flags": [
+  {
+   "id": "N1",
+   "category": "numbers",
+   "severity": "error",
+   "file": "sandboxes/s204/src/ch20_04.tex",
+   "line": 348,
+   "quote": "$\\val{s204-ex-fcc}\\times\\SI{\\val{s204-ex-tcc-h}}{\\hour}$ ${}=\\SI{\\val{s204-ex-tcc2-h}}{\\hour}$, more than \\val{s204-ex-tcc2-d} days",
+   "problem": "Prints '24 Ã— 4.5 h = 110 h, more than 4.6 days'. The printed product is 108 h, which is 4.5 days; even the rounded 110 h is 4.58 days, so 'more than 4.6 days' is false. The unrounded chain (16,073 s Ã— 2^4.6) gives 108 h, 4.5 days. The script double-rounds: it computes the days from the 2-figure 110 h (ch20_04.py lines 386-388).",
+   "rule": "checker_numbers.md (results follow from printed inputs; significant figures)",
+   "suggested_fix": "Compute the days from the unrounded or the printed product (108 h / 24) and print 'about 4.5 days', or print '= 108 h, about 4.5 days'.",
+   "confidence": "high"
+  },
+  {
+   "id": "N2",
+   "category": "numbers",
+   "severity": "should-fix",
+   "file": "sandboxes/s204/src/ch20_04_solutions.tex",
+   "line": 79,
+   "quote": "(with the factor \\val{s204-p6-sf} they become \\val{s204-p6-sc1}, \\val{s204-p6-sc2} and \\SI{\\val{s204-p6-sc3}}{\\per\\centi\\metre})",
+   "problem": "The solution prints the run's harmonics as 3801, 1639 and 3902 cm-1 and then the scaled values 3674, 1584 and 3771 cm-1. The scaled values come from the unrounded 3901.706 (ch20_04.py lines 457-459). From the printed 3902, 0.9666 Ã— 3902 = 3771.7, which rounds to 3772. This is the mismatch that registry finding N3 flags for the database, here applied to the book's own run.",
+   "rule": "checker_numbers.md (printed results follow from printed inputs); flags_registry.json N3",
+   "suggested_fix": "Scale the printed (rounded) run harmonics, giving 3674, 1584 and 3772 cm-1.",
+   "confidence": "high"
+  },
+  {
+   "id": "N3",
+   "category": "numbers",
+   "severity": "should-fix",
+   "file": "sandboxes/s204/src/ch20_04.tex",
+   "line": 170,
+   "quote": "Hartree--Fock makes the bonds of water too short and its angle too wide, while correlated methods and B3LYP come within about a picometer and a degree of experiment.",
+   "problem": "The first sentence of the caption is contradicted by the first row of the same table. HF/STO-3G gives 98.9 pm (+3.1) and 100.03Â° (âˆ’4.45), so its bond is too long and its angle too narrow. The claim holds only for the large basis (HF/cc-pVQZ), which is how the text words it ('With a large basis, ...').",
+   "rule": "style_guide.md Â§11 (caption states the finding); checker_numbers.md",
+   "suggested_fix": "'Hartreeâ€“Fock with a large basis makes the bonds of water too short and its angle too wide, ...'",
+   "confidence": "high"
+  },
+  {
+   "id": "N4",
+   "category": "units",
+   "severity": "should-fix",
+   "file": "sandboxes/s204/src/ch20_04_solutions.tex",
+   "line": 45,
+   "quote": "$\\val{s204-p5-b3}-\\val{s204-p5-cct}$ ${}=\\val{s204-p5-diff}\\ \\mathrm{m}E_\\mathrm{h}$",
+   "problem": "Prints '76.472240 âˆ’ 76.363587 = 108.7 mEh'. The left side is in hartrees (0.108653) and the right side in millihartrees, so the equation does not hold as written.",
+   "rule": "checker_numbers.md (units and dimensions in every numerical result)",
+   "suggested_fix": "'lies (âˆ’76.363587 E_h) âˆ’ (âˆ’76.472240 E_h) = 0.108653 E_h, or 108.7 mE_h, lower' (the value 0.108653 comes from the script).",
+   "confidence": "high"
+  },
+  {
+   "id": "N5",
+   "category": "units",
+   "severity": "suggestion",
+   "file": "sandboxes/s204/src/ch20_04_solutions.tex",
+   "line": 8,
+   "quote": "$1\\ E_\\mathrm{h}=\\SI{\\val{s204-ehkj}}{\\kilo\\joule\\per\\mole}$ per molecule",
+   "problem": "This equation sets an energy equal to a molar energy, and 'kJ molâˆ’1 per molecule' reads oddly. Section 20.3 words it as '1 E_h is 27.211 eV, or 2625.5 kJ molâˆ’1 for one per molecule'. Related: P20.6(a) prints '74.954902 + 2 Ã— 0.499810 = 75.954522' with no unit and no minus sign, and then '0.364113 Ã— 2625.5 kJ molâˆ’1' with the E_h dropped.",
+   "rule": "checker_numbers.md (units)",
+   "suggested_fix": "'with 1 E_h per molecule corresponding to 2625.5 kJ molâˆ’1'; in P20.6(a), write the atom sum as '(âˆ’74.954902 E_h) + 2 Ã— (âˆ’0.499810 E_h) = âˆ’75.954522 E_h'.",
+   "confidence": "medium"
+  },
+  {
+   "id": "N6",
+   "category": "numbers",
+   "severity": "suggestion",
+   "file": "sandboxes/s204/compute/ch20/ch20_04.py",
+   "line": 577,
+   "quote": "rises from {TM['HF'][TB[0]]} s to {TM['HF']['aug-cc-pVTZ']:,} s",
+   "problem": "The long description of Figure 20.1 prints 1,335 s, 1,402 s and 1,717 s with a thousands comma. The text and the solutions print the same values through siunitx as 1402 s (Example 20.1), 1335 s and 1717 s (C20.1 solution), with no comma below five digits. One value appears in two formats.",
+   "rule": "formatting.md Â§7 (consistent number format)",
+   "suggested_fix": "Format the long-description times as siunitx does: a comma only from 10,000 (16,073 s).",
+   "confidence": "medium"
+  },
+  {
+   "id": "N7",
+   "category": "numbers",
+   "severity": "suggestion",
+   "file": "sandboxes/s204/src/ch20_04.tex",
+   "line": 404,
+   "quote": "The run took about \\SI{\\val{s204-run-s}}{\\second} on the desktop computer used for this book, with two processor cores.",
+   "problem": "The 30 s is supported by the stored run (Psi4 prints 0:00:30.14). The writer note says two earlier runs of the same input took 95 and 129 s on the same, more heavily loaded machine, and the JSON records the machine as shared with other jobs. One stored time, the fastest of three, may understate what a student sees by up to a factor of four.",
+   "rule": "voice_textbook.md Â§1 item 10 (measured values stated flat, but representative)",
+   "suggested_fix": "Either keep 'about 30 s' as it stands, or store all three wall times in the JSON and print the range ('between half a minute and about two minutes').",
+   "confidence": "low"
+  },
+  {
+   "id": "N8",
+   "category": "numbers",
+   "severity": "suggestion",
+   "file": "sandboxes/s204/src/ch20_04.tex",
+   "line": 439,
+   "quote": "small differences that most likely come from the numerical approximations each program makes by default",
+   "problem": "ch20_04_water.out (lines 1006-1026) shows that the optimizer stopped at its default convergence criteria. Its next step would have moved the angle by âˆ’0.053Â° to 104.531Â°, close to the database's 104.52Â°. So most of the 0.06Â° difference comes from the optimizer's convergence tolerance. This fits 'approximations ... by default' only loosely.",
+   "rule": "checker_numbers.md (printed results explained by their inputs)",
+   "suggested_fix": "If the editor wants it, name the tolerance ('from the default convergence tolerance of the optimization and other numerical settings'). The text already says the program repeats 'until the forces vanish within a set tolerance'.",
+   "confidence": "medium"
+  },
+  {
+   "id": "N9",
+   "category": "notation",
+   "severity": "suggestion",
+   "file": "sandboxes/s204/src/ch20_04.tex",
+   "line": 268,
+   "quote": "\\Delta_\\mathrm{at}H&=\\SI{\\val{s204-de-ccsdt}}{\\kilo\\joule\\per\\mole}\\\\",
+   "problem": "Section 3.2 writes the enthalpy of atomization of water, 927.0 kJ molâˆ’1, as Î”_at HÂ° (book/src/ch03_02.tex line 319). Here the same quantity, compared with that value, is Î”_at H without the standard sign.",
+   "rule": "notation.md Â§1; consistency with earlier chapters",
+   "suggested_fix": "Write Î”_at HÂ° (the ideal-gas enthalpy does not depend on pressure, so the computed value is a standard value too).",
+   "confidence": "medium"
+  },
+  {
+   "id": "N10",
+   "category": "style",
+   "severity": "should-fix",
+   "file": "sandboxes/s204/src/ch20_04.tex",
+   "line": 352,
+   "quote": "but the conclusion is robust to it",
+   "problem": "Outside my categories: style_guide.md Â§8 lists 'robust' among the words to avoid.",
+   "rule": "style_guide.md Â§8",
+   "suggested_fix": "'but the conclusion does not depend on it' or 'but the conclusion survives it'.",
+   "confidence": "high"
+  },
+  {
+   "id": "N11",
+   "category": "numbers",
+   "severity": "suggestion",
+   "file": "sandboxes/s204/src/ch20_04_solutions.tex",
+   "line": 16,
+   "quote": "$\\Delta\\theta=\\SI{\\val{s204-g-hf-6-31gs-dth}}{\\degree}$",
+   "problem": "The deviation keys carry an explicit plus sign ('+1.01', '+0.3'), which Table 20.2 prints in math mode. Inside \\SI the plus is dropped, so the solutions print 'Î”Î¸ = 1.01Â°' next to 'âˆ’0.78Â°' (P20.2), '0.3 pm and 0.04Â°' (C20.2), and '4 cmâˆ’1, âˆ’26 cmâˆ’1 and 20 cmâˆ’1' (P20.4). The same deviation is printed with a sign in the table and without one in the solution.",
+   "rule": "formatting.md Â§7 (consistent presentation of numbers)",
+   "suggested_fix": "Print signed deviations the same way in both places, for example with siunitx retain-explicit-plus for these values, or in math mode as in the table.",
+   "confidence": "medium"
+  }
+ ]
+}

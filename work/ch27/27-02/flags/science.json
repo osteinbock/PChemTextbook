@@ -1,0 +1,125 @@
+{
+  "checker": "science",
+  "section": "27.2",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06 (first 16 hex of SHA-256)",
+    "spec/voice_textbook.md": "b3ccdfd48e042615",
+    "spec/style_guide.md": "c48f883626382b81",
+    "spec/formatting.md": "ce643c2e2a1f3d7f",
+    "spec/notation.md": "4535883afcbe83ff",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2",
+    "agents/checker_science.md": "7fd4ff72a944d016",
+    "agents/flag_schema.json": "68668c2407e70d56",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc33"
+  },
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "error",
+      "file": "sandboxes/s272/src/ch27_02_solutions.tex",
+      "line": 82,
+      "quote": "and hydrogen tunnels far more readily than deuterium (Section~\\ref{sec-ch15-tunneling}); the small activation energy of the reaction points the same way.",
+      "problem": "P27.5 is about the double mutant, whose activation energy is not small: the registry (kinetics.soybean_lipoxygenase.hu_2014_table1) gives Ea_H = 9.9 +/- 0.2 kcal/mol (about 41 kJ/mol) for L546A/L754A, against 2.1 kcal/mol for the wild type. Section 15.2 reports only the wild type's small activation energy. A student learns a wrong fact about the mutant.",
+      "rule": "checker_science.md (statement of fact true as stated)",
+      "suggested_fix": "Delete the clause after the semicolon, or write that the wild-type enzyme's small activation energy (Section 15.2) points the same way.",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s272/src/ch27_02.tex",
+      "line": 220,
+      "quote": "is a \\term{primary isotope\neffect}, and Eq.~\\ref{eq-ch27-act-kie} is its upper limit in transition-state theory without\ntunneling.",
+      "problem": "Eq. 27.4 is the upper limit only under the assumption stated before it, that the stretch alone loses its zero-point energy. In transition-state theory without tunneling the effect can exceed it: bending vibrations of the C-H bond that loosen in the complex also lose zero-point energy, and the high-temperature (mass) factor, the ratio of the reaction-coordinate frequencies by the Teller-Redlich product rule, lies between 1 and about 1.4. The same unqualified limit appears in the lead (\"which limits the ratio to about \\val{s272-w-kie} at room temperature\", line 24) and in the closing sentence (\"isotope effects up to their zero-point limit\", line 379); the text elsewhere qualifies it correctly (\"If every other vibration keeps its zero-point energy, the simplest assumption\"; \"Within this picture\").",
+      "rule": "checker_science.md (an approximation must state its condition)",
+      "suggested_fix": "Line 221: \"... is its upper limit when only the stretch loses its zero-point energy and no tunneling occurs.\" Lead: \"which sets a limit of about ... at room temperature\" (the condition follows in the body). Closing sentence can stay if the definition carries the condition.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s272/src/ch27_02.tex",
+      "line": 166,
+      "quote": "logarithm is \\SI{\\val{s272-q-Str}}{\\joule\\per\\kelvin\\per\\mole}, close to the measured loss. The free\nrotations given up and the soft vibrations gained must then roughly balance in this reaction.",
+      "problem": "The inference does not follow. The bracket drops terms of order R, and for the lost relative translation those terms are not small: its full standard entropy loss at c° = 1 mol/L is R[ln(V0/Lambda^3) + 5/2] = 88 + 21 = about 108 J K-1 mol-1 (Sackur-Tetrode, the same V0 and Lambda), more than the measured 86.0. The other factors (two rotations lost, four soft vibrations gained, the four equivalent H atoms, R ln 4 = 11.5, and the OH electronic degeneracy) then net about +22 J K-1 mol-1, roughly a factor of 15 in the count, so they do not balance. The earlier sentence's \"small terms of order R\" (line 59) understates terms of 20 J K-1 mol-1 against a total of 86.",
+      "rule": "checker_science.md (claims the book cannot back)",
+      "suggested_fix": "End the paragraph at \"... close to the measured loss.\" and replace the last sentence by one that keeps the reading at the level of the estimate, for example \"The relative translation alone accounts for most of the loss; the rotations given up, the soft vibrations gained and terms of order R that the bracket leaves out make up the rest.\" Consider \"terms of order R\" without \"small\" at line 59.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S4",
+      "category": "notation",
+      "severity": "should-fix",
+      "file": "sandboxes/s272/src/ch27_02.tex",
+      "line": 330,
+      "quote": "the ratio $\\kappa_\\mathrm{H}/\\kappa_\\mathrm{D}$ of the two transmission coefficients is\nalso above 1",
+      "problem": "Outside my categories. Section 15.2 (book/src/ch15_02.tex, lines 437-472) writes kappa_H and kappa_D for the decay constants of hydrogen and deuterium inside a barrier, with kappa_D > kappa_H and the transmitted ratio exp[2(kappa_D - kappa_H)d]. Here kappa_H/kappa_D is a ratio of transmission coefficients that is above 1, the opposite ordering, in the very paragraph that cites 15.2's tunneling. A reader who compares the two sections meets the same symbols with opposite meanings; the packet (§4) keeps 15.2's decay constant out of this section for this reason. Also used in P27.5 and its solution.",
+      "rule": "spec/notation.md §8 (a symbol carries two meanings only if they never meet); packet §4",
+      "suggested_fix": "Keep kappa for the transmission coefficient but write the ratio in words where 15.2 is cited (\"the ratio of the transmission coefficients for H and D\"), or label the transmission coefficients kappa(H), kappa(D) and say once that 15.2's decay constants are a different quantity; list the choice in the notation proposals.",
+      "confidence": "high"
+    },
+    {
+      "id": "S5",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s272/src/ch27_02_practice.tex",
+      "line": 32,
+      "quote": "Hydroxyl radicals attack C--H bonds both in the cold\nupper troposphere and in warmer air near the ground. ... at \\SI{\\val{s272-p4-T1}}{\\kelvin} and at \\SI{\\val{s272-p4-T2}}{\\kelvin}",
+      "problem": "T2 = 350 K is 77 °C, far above any air temperature near the ground (about 250-320 K); 250 K fits the middle troposphere rather than its cold top (about 210-220 K). The context does not match the stated temperatures.",
+      "rule": "style_guide.md §12 (realistic data); checker_science.md (statements true as stated)",
+      "suggested_fix": "Use temperatures that fit the context (for example 220 K and 300 K), or change the context (for example a flame or an exhaust plume for 350 K).",
+      "confidence": "high"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s272/src/ch27_02.tex",
+      "line": 260,
+      "quote": "A hydrogen atom vibrating against an\nimmovable rest would give the ratio $(m_\\mathrm{D}/m_\\mathrm{H})^{1/2}=\\val{s272-r2}$ instead of\n\\val{s272-rmu}, and the ratio of the measured symmetric stretches of $\\mathrm{CH_4}$ and $\\mathrm{CD_4}$,\n\\val{s272-r-meas}, lies between the two models.",
+      "problem": "In the symmetric (A1) stretch of methane the carbon atom does not move (symmetry), so the harmonic ratio for that mode is exactly the immovable-rest value 1.414; the measured 1.383 falls below it because the fundamentals include anharmonicity, which is larger for C-H. \"Lies between the two models\" invites the reading that the mode is partly a C-H pair, which it is not. The numbers are right; the reading is not.",
+      "rule": "checker_science.md (true as stated)",
+      "suggested_fix": "\"In the symmetric stretch of methane the carbon atom stays at rest, so the harmonic ratio for that mode is (m_D/m_H)^{1/2} = 1.414; the measured ratio, 1.383, is smaller because the fundamentals include anharmonicity, and the C-H pair model happens to come close.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S7",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s272/src/ch27_02_solutions.tex",
+      "line": 123,
+      "quote": "The reaction is first\norder, one molecule becomes one complex, and the ratio of two partition functions per unit volume\ncarries no volume, so no standard concentration is needed.",
+      "problem": "In hydrolysis a water molecule is a reactant; the rate constant is first order because the solvent is folded into it (its activity is about 1), not because one molecule becomes the complex alone. The count exp(Delta S/R) therefore already includes the attacking water, which part (b) then counts as water \"held as in ice\". The stated reason is the formal bookkeeping of Section 11.1 but reads as a literal molecular claim.",
+      "rule": "checker_science.md (true as stated)",
+      "suggested_fix": "Add a clause: \"The water that attacks is solvent, folded into the first-order rate constant, so the count includes it and no standard concentration enters.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s272/src/ch27_02_solutions.tex",
+      "line": 131,
+      "quote": "rounded to\n$\\val{s272-c2-step}\\ \\mathrm{kcal\\,mol^{-1}}$ in $T\\Delta^\\ddagger S$, which alone makes $\\Delta^\\ddagger S$ uncertain by\nabout \\SI{\\val{s272-c2-unc}}{\\joule\\per\\kelvin\\per\\mole}.",
+      "problem": "Outside my categories. Rounding to a step of 0.1 kcal/mol leaves an error of at most half a step, 0.05 kcal/mol, i.e. +/-0.70 J K-1 mol-1; 1.4 J K-1 mol-1 is the full width of the rounding interval, not the uncertainty.",
+      "rule": "checker_science.md (true as stated)",
+      "suggested_fix": "Compute half the step in the script (0.70 J K-1 mol-1) and write \"uncertain by up to ...\", or say \"within a band 1.4 J K-1 mol-1 wide\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "S9",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s272/src/ch27_02.tex",
+      "line": 83,
+      "quote": "and $\\Delta^\\ddagger S^\\circ$ becomes more negative. The factor $1/c^\\circ$ of\nEq.~\\ref{eq-ch27-act-bimol} grows by the same factor, and $k$ stays the same",
+      "problem": "\"By the same factor\" has no factor to refer to (the previous clause gives a change in an entropy, not a factor), so the compensation that keeps k fixed is not stated: exp(-Delta G°/RT) falls by c°(old)/c°(new) while 1/c° grows by it.",
+      "rule": "checker_science.md (derivation steps that follow)",
+      "suggested_fix": "\"... becomes more negative, so exp(-Δ‡G°/RT) falls by the ratio of the two standard concentrations. The factor 1/c° of Eq. 27.1 grows by the same ratio, and k stays the same.\"",
+      "confidence": "medium"
+    }
+  ]
+}

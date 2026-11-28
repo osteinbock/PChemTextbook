@@ -1,0 +1,130 @@
+{
+  "checker": "science",
+  "section": "7.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "c242c0a5c0e9f09982d0f3472698ebb381ab8918e61cfdbc6fc9609693a0289e",
+    "spec/style_guide.md": "f509b7da681d6e27c1fabf72bbe6b6095e60e4c6435c8eeda2dd7735cb86a0ea",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch07/07-02/packet.md": "58587f3b464d621f672ef8b4bfc9b09c8c051c44a1ed34bb68d0d51d84142ce6",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v2.md": "9e6dd51c85e253d51087055b43449a613a51938da3a5b1f75f394c82cfce3ed2"
+  },
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "error",
+      "file": "sandboxes/s72/compute/ch07/ch07_02.py",
+      "line": 477,
+      "quote": "The water points, squares on a dashed line, fall slowly from 1 at first, are \" + sig(mid[3], 2) + \" at the same composition (Raoult: \" + f\"{1 - mid[0]:.3f}\" + \"), and drop to the Raoult line only near pure ethanol.",
+      "problem": "The long description of the deviation figure contradicts the data and the text. Water lies on its Raoult line near pure water (x_ethanol = 0.018: 0.981 against 0.982), and near pure ethanol it follows its Henry line, about 2.5 times above Raoult (x_ethanol = 0.972: 0.071 against 0.028); it never 'drops to the Raoult line' there. A screen-reader user learns the wrong limiting behavior, the figure's whole message.",
+      "suggested_fix": "\"... fall slowly from 1, staying close to the Raoult line while water is nearly pure, are 0.75 at the same composition (Raoult: 0.512), and near pure ethanol follow the Henry line rather than the Raoult line.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s72/src/ch07_02.tex",
+      "line": 421,
+      "quote": "To remove the effect of that change, each partial pressure is divided by the vapor pressure of the pure liquid at the same temperature.",
+      "problem": "Dividing by p_J*(T) removes the change of the pure-liquid vapor pressures along the isobar, so the Raoult line is exactly the diagonal at every point; that part is sound. It does not remove the temperature dependence of the nonideality itself, so the points are not an isotherm but each sits at its own boiling temperature (351 to 368 K). The caption says so honestly; the text claims more than the procedure does. The residual effect is small for the qualitative message, so a one-word fix suffices.",
+      "suggested_fix": "\"To remove most of the effect of that change, ...\" (optionally: \"the points still belong to different temperatures\").",
+      "confidence": "medium"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s72/src/ch07_02.tex",
+      "line": 443,
+      "quote": "At the opposite ends each component follows a Henry line instead, with a slope of about \\val{s72-ew-kslope-e} for dilute ethanol and \\val{s72-ew-kslope-w} for dilute water. The Henry's law constant of ethanol in water is hence about \\val{s72-ew-kslope-e} times the vapor pressure of pure ethanol.",
+      "problem": "Each Henry line is drawn through the origin and the most dilute point, so the figure cannot show that a component 'follows' it beyond that point. For water five points (x_water 0.028 to 0.10) do lie near it (slopes 2.5 to 2.3), but for ethanol only the one point at x = 0.018 does; the next point (x = 0.079, 0.295) lies well below the line (0.42), and the single point carries a y uncertainty of 0.056 (registry), i.e. about 30 percent in the slope. Two significant figures (5.3) overstate this, and the ratio K_H/p* holds only near 368 K, the boiling temperature at the dilute-ethanol end, which the sentence does not say (K_H depends on temperature, and the rest of the section works at 298.15 K). The value itself agrees with standard 1 atm fits of this system, so the physics is right; the presentation over-reads one point.",
+      "suggested_fix": "\"Near the opposite ends each component approaches a Henry line instead ... The Henry's law constant of ethanol in water near 368 K is hence roughly five times the vapor pressure of pure ethanol at that temperature.\" Print the ethanol slope to one significant figure.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s72/src/ch07_02.tex",
+      "line": 310,
+      "quote": "This proportionality is \\term{Henry's law}, and it holds for any solute as its mole fraction approaches zero.",
+      "problem": "Not true for a solute that dissociates or reacts: for HCl in water, for example, the partial pressure goes as the square of the stoichiometric mole fraction, not linearly. The table note already makes the same point for CO2 and hydrogen carbonate, so the general statement and the note disagree.",
+      "suggested_fix": "\"... and it holds for any solute that dissolves without dissociating, as its mole fraction approaches zero.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S5",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s72/src/ch07_02_solutions.tex",
+      "line": 113,
+      "quote": "The last part per million of an impurity is held in a pure crystal or liquid by a large drop in Gibbs energy, so removing it costs the most work per mole, which is why ultrapure materials are expensive.",
+      "problem": "The least work is large per mole of impurity but negligible per mole of product: purifying one mole of A from 1 ppm costs at least RT y(1 - ln y), about 0.04 J at 298 K. The thermodynamic minimum therefore cannot explain the price of ultrapure materials, which comes from the practical difficulty (enormous separation factors, recontamination). A student would learn a false causal link. The main text (line 131, 'Removing the last traces of an impurity is for this reason the hardest part of any purification') has the same tendency in milder form; it is correct if read per mole of impurity.",
+      "suggested_fix": "Solution: end at \"... so removing it costs the most work per mole of impurity removed.\" or replace the last clause by \"and a pure material in contact with any source of B takes it up with this large driving force\". Main text: add \"per mole of impurity\".",
+      "confidence": "high"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s72/src/ch07_02_exercises.tex",
+      "line": 26,
+      "quote": "for the \\val{s72-e4-y76-ppm}~ppm of carbon dioxide in the standard composition of dry air from the 1970s and (b) for the \\val{s72-ip-yair-ppm}~ppm of 2025. (c) By what percentage has the concentration risen",
+      "problem": "The 314 ppm of the U.S. Standard Atmosphere 1976 was carried over from older measurements (the Mauna Loa record passed 314-316 ppm around 1958-1960; the atmosphere held about 330 ppm in the mid-1970s). Framed as the 1970s value, part (c) teaches a 36 percent rise since the 1970s, where the real rise is nearer 28 percent. The registry note (\"the CO2 value reflects the 1970s\") carries the same imprecision.",
+      "suggested_fix": "Describe the value without dating the atmosphere: \"the 314 ppm of an older standard composition of dry air (U.S. Standard Atmosphere, 1976)\" and ask in (c) how much the concentration has risen since that value; or replace 314 ppm by a dated NOAA annual mean.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S7",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s72/src/ch07_02.tex",
+      "line": 289,
+      "quote": "An ideal solution requires not that the attractions vanish but rather that an A--B pair of neighbors be held as strongly, on average, as A--A and B--B pairs",
+      "problem": "When A-A and B-B differ, as for benzene and toluene (enthalpies of vaporization 30.7 and 33.2 kJ/mol), an A-B pair cannot be held as strongly as both; the condition is the average of the two, which is how the deviation paragraph (line 449) states it. The current wording can be read either way.",
+      "suggested_fix": "\"... that an A--B pair of neighbors be held as strongly as the average of an A--A and a B--B pair\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "S8",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s72/src/ch07_02.tex",
+      "line": 231,
+      "quote": "Here $\\mu_\\mathrm{A}^*(\\mathrm{l})$ is the chemical potential of pure liquid A at the same temperature.",
+      "problem": "In the align the pure liquid is at its own vapor pressure p_A*, while the solution is at its own (different) vapor pressure, so Eq. 7.mu silently compares a pure liquid and a solution at different pressures. The difference is negligible for a liquid (V_m times the pressure difference, a few J/mol), but the condition is not stated.",
+      "suggested_fix": "Add \"(at its vapor pressure; the small difference from the pressure over the solution changes the chemical potential of a liquid negligibly, Section 5.3)\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "S9",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s72/src/ch07_02.tex",
+      "line": 126,
+      "quote": "because its slope with respect to $y_\\mathrm{B}$, $\\ln y_\\mathrm{B}-\\ln y_\\mathrm{A}$, grows without limit as $y_\\mathrm{B}\\to0$.",
+      "problem": "The slope goes to minus infinity; it is its magnitude that grows without limit.",
+      "suggested_fix": "\"... grows without limit in magnitude as ...\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S10",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s72/compute/ch07/ch07_02.py",
+      "line": 227,
+      "quote": "dips to its lowest value, -0.368, ... its slope at a mole fraction of B of 0.01 is already -4.60",
+      "problem": "Outside my categories: the figure 1 long description prints these two negative values with a hyphen-minus (from sig()), while the rest of the same text uses the Unicode minus.",
+      "rule": "figures_and_accessibility.md §5 (literal text, minus as −)",
+      "suggested_fix": "Replace the leading '-' of the sig() output by '−' in the long description.",
+      "confidence": "high"
+    }
+  ]
+}

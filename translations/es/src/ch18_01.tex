@@ -1,0 +1,430 @@
+% Capítulo 18, sección 18.1 Variación y perturbación (traducción al español, 2026-11-24; de book/src/ch18_01.tex, commit 0130b9a0).
+% Cada número llega por \val{s181-...} desde compute/ch18/ch18_01.py.
+\section{Variación y perturbación}\label{sec-ch18-approx}
+\keyidea{Toda función de prueba da una energía igual o superior a la del estado fundamental, y un
+término pequeño añadido desplaza cada nivel no degenerado, en primer orden, en el promedio de ese
+término sobre la función de onda del nivel.}
+Una parábola que se anula en ambas paredes es casi la conjetura más burda que podemos hacer para el
+estado fundamental de una partícula en una caja. Tiene los nodos correctos en las paredes y ninguno
+entre ellas, pero su forma no es la del seno de la sección~\ref{sec-ch15-box}. Aun así, la energía
+calculada con ella queda solo un \val{s181-box-pct}\,\% por encima de la energía exacta del estado
+fundamental, $E_1$. Además, ninguna conjetura, tuviera la forma que tuviera, podría haber dado un
+valor inferior a $E_1$. Esa garantía en un solo sentido es el principio variacional, el primero de los
+dos métodos de aproximación que desarrolla esta sección.
+
+Las aproximaciones son necesarias porque los problemas resueltos exactamente hasta ahora son
+especiales. La caja, el oscilador, el rotor rígido y el átomo de hidrógeno
+(secciones~\ref{sec-ch15-box}, \ref{sec-ch15-oscillator}, \ref{sec-ch16-rotor}
+y~\ref{sec-ch17-hydrogen}) comparten un rasgo: cada uno se separa en problemas de una sola coordenada
+cada vez. Un segundo electrón rompe esta propiedad. Su repulsión con el primero depende de la
+distancia entre los dos electrones, que contiene las coordenadas de ambos, de modo que la ecuación de
+Schrödinger ya no se separa.
+
+Casi todos los problemas de la química son de este tipo, y dos aproximaciones sirven prácticamente en
+todas partes. El principio variacional da una energía que solo puede ser demasiado alta, así que
+cualquier cambio de la función que la baje es una mejora. La teoría de perturbaciones parte de un
+problema ya resuelto y añade, nivel por nivel, el efecto de un pequeño término adicional del
+hamiltoniano.
+
+\subsection{Una energía que solo puede ser demasiado alta}
+
+Cualquier función continua que cumpla las condiciones de contorno del problema y pueda normalizarse
+es una \term{función de prueba} aceptable, $\psi_\mathrm{p}$, resuelva o no la ecuación de
+Schrödinger. Su energía es el valor esperado del hamiltoniano (sección~\ref{sec-ch14-operators}),
+escrito como un cociente para que no haga falta normalizar antes la función,
+\begin{equation}
+  E_\mathrm{p}=\frac{\int\psi_\mathrm{p}^*\hat{H}\psi_\mathrm{p}\,\mathrm{d}\tau}
+  {\int\psi_\mathrm{p}^*\psi_\mathrm{p}\,\mathrm{d}\tau},
+  \label{eq-ch18-app-trial}
+\end{equation}
+donde ambas integrales se extienden a todas las posiciones de la partícula, con el elemento de
+volumen $\mathrm{d}\tau$, o $\mathrm{d}x$ en una dimensión. Si una partícula pudiera prepararse en el
+estado $\psi_\mathrm{p}$, el promedio de muchas mediciones de su energía sería $E_\mathrm{p}$. El
+\term{principio variacional} establece que, para toda función de prueba aceptable,
+\begin{equation}
+  E_\mathrm{p}\ge E_0,
+  \label{eq-ch18-app-bound}
+\end{equation}
+donde $E_0$ es la verdadera energía más baja del sistema. Para la caja, $E_0$ es la $E_1$ de la
+sección~\ref{sec-ch15-box}, porque en la caja los niveles se cuentan desde $n=1$. Los dos miembros
+son iguales solo cuando la función de prueba es la propia función verdadera del estado fundamental.
+
+\begin{mathnote}
+Una desigualdad como la ecuación~\ref{eq-ch18-app-bound} hace de toda energía de prueba una
+\term{cota superior} de $E_0$, de modo que todas las energías de prueba quedan a un mismo lado del
+verdadero valor, que es desconocido. Por lo tanto, de dos funciones de prueba para el mismo sistema,
+la de menor energía está más cerca de la verdad en cuanto a la energía. La energía más baja que
+alcanza una familia de funciones es lo mejor que esa familia puede dar. La cota no dice cuánto por
+encima de $E_0$ queda cada energía de prueba.
+\end{mathnote}
+
+Dicho con palabras, cualquier función de prueba puede escribirse como una mezcla del verdadero estado
+fundamental con estados excitados, y cada estado excitado que entra en la mezcla aporta energía por
+encima de $E_0$. Por eso el promedio de una mezcla nunca puede quedar por debajo de $E_0$, y la
+deducción~\ref{der-ch18-app-bound} convierte esta imagen en álgebra.
+
+La parábola del primer párrafo muestra el principio en acción en un problema cuya respuesta
+conocemos. Para una caja de longitud $L$ con paredes en $x=0$ y $x=L$, la función de prueba
+$\psi_\mathrm{p}=x(L-x)$ se anula en ambas paredes. Dentro de la caja, el hamiltoniano es
+$\hat{H}=-(\hbar^2/(2m))\,\mathrm{d}^2/\mathrm{d}x^2$, y como la segunda derivada de $Lx-x^2$
+es $-2$, el resultado, $\hat{H}\psi_\mathrm{p}=\hbar^2/m$, es una constante. Las dos integrales de la
+ecuación~\ref{eq-ch18-app-trial} son entonces integrales de polinomios, que la regla de la potencia
+para integrales (sección~\ref{sec-ch00-calculus}) calcula término a término una vez desarrollado el
+cuadrado de la segunda, $x^2(L-x)^2$ ${}=L^2x^2-2Lx^3+x^4$:
+\begin{align*}
+  \int_0^L x(L-x)\,\frac{\hbar^2}{m}\,\mathrm{d}x
+    &=\frac{\hbar^2}{m}\left(\frac{L^3}{2}-\frac{L^3}{3}\right)\\
+    &=\frac{\hbar^2L^3}{6m},\\
+  \int_0^L x^2(L-x)^2\,\mathrm{d}x
+    &=\frac{L^5}{3}-\frac{L^5}{2}+\frac{L^5}{5}\\
+    &=\frac{L^5}{30}.
+\end{align*}
+Su cociente es $E_\mathrm{p}=5\hbar^2/(mL^2)$. Se trata de una energía, porque $\hbar^2/(mL^2)$ tiene
+unidades de $\mathrm{J^2\,s^2\,kg^{-1}\,m^{-2}}=\mathrm{J}$. La energía exacta es
+$E_1=h^2/(8mL^2)=\pi^2\hbar^2/(2mL^2)$, con $h=2\pi\hbar$, por lo que
+$E_\mathrm{p}/E_1=10/\pi^2=\val{s181-box-ratio}$. Como exige el principio, la parábola se equivoca
+por exceso, en un \val{s181-box-pct}\,\%.
+
+\begin{derivation}{Por qué una energía de prueba no puede quedar por debajo del estado fundamental}
+\label{der-ch18-app-bound}
+Tomamos dos resultados de la sección~\ref{sec-ch14-operators} para el hamiltoniano, que es un
+operador hermítico. Sus funciones propias $\psi_n$, con $\hat{H}\psi_n=E_n\psi_n$, pueden elegirse
+ortonormales, de modo que $\int\psi_m^*\psi_n\,\mathrm{d}\tau$ vale 1 si $m=n$ y 0 en los demás
+casos. Cualquier función aceptable puede escribirse como una suma de ellas. Numeramos los niveles de
+forma que $E_0$ sea el más bajo y cualquier otra $E_n$ sea como mínimo $E_0$. La función de prueba es
+entonces
+\[
+  \psi_\mathrm{p}=\sum_n c_n\psi_n,
+\]
+donde los $c_n$ son los coeficientes del desarrollo, números que pueden ser complejos. (Desempeñan el
+papel que tendrán $c_1$ y $c_2$ más adelante en esta sección.) Las dos integrales de la
+ecuación~\ref{eq-ch18-app-trial} son las que la sección~\ref{sec-ch14-operators} calculó para un
+valor esperado y para la normalización, y sus pasos no requieren una función normalizada. Con
+$\hat{H}$ en lugar de $\hat{A}$ y $E_n$ en lugar de $a_n$, la ortonormalidad reduce el numerador a
+$\sum_n|c_n|^2E_n$ y el denominador a $\sum_n|c_n|^2$.
+Por lo tanto, el cociente es un promedio ponderado de las energías,
+\[
+  E_\mathrm{p}=\frac{\sum_n|c_n|^2E_n}{\sum_n|c_n|^2},
+\]
+con pesos $|c_n|^2$ que no pueden ser negativos. Escribiendo $E_0$ como
+$E_0\sum_n|c_n|^2/\sum_n|c_n|^2$ y restándolo de ambos miembros se obtiene
+\[
+  E_\mathrm{p}-E_0=\frac{\sum_n|c_n|^2(E_n-E_0)}{\sum_n|c_n|^2}.
+\]
+Cada término del numerador es el producto de dos factores que no son negativos, así que
+$E_\mathrm{p}-E_0\ge0$, que es la ecuación~\ref{eq-ch18-app-bound}. La diferencia se anula solo si es
+cero cada $c_n$ que corresponde a una energía por encima de $E_0$, es decir, cuando la función de
+prueba es la función del estado fundamental. Ambos miembros son energías, porque los pesos se cancelan
+entre el numerador y el denominador.
+\end{derivation}
+
+\subsection{El mejor miembro de una familia}
+
+Una sola conjetura da una sola cota, mientras que una familia de conjeturas da todo un conjunto de
+cotas. Una familia de funciones de prueba con un \term{parámetro variacional} ajustable tiene una
+energía que depende del parámetro. Por la ecuación~\ref{eq-ch18-app-bound}, cada valor sigue siendo
+igual o superior a $E_0$. El valor más bajo es, por tanto, la mejor estimación que permite la
+familia, y encontrarlo consiste en minimizar una función de una variable. La solución de compromiso de la
+sección~\ref{sec-ch17-hydrogen}, que obtuvo el tamaño del átomo de hidrógeno minimizando la energía
+de $\mathrm{e}^{-r/a}$ respecto de $a$, fue un cálculo de este tipo, con una familia que, además,
+contiene el estado fundamental exacto.
+
+\begin{mathnote}
+Para encontrar el mínimo de una función $E(\alpha)$, igualamos $\mathrm{d}E/\mathrm{d}\alpha=0$ y
+despejamos $\alpha$, porque allí la tangente es horizontal, como en el máximo de la distribución de
+velocidades de la sección~\ref{sec-ch01-speeds}. Una segunda derivada positiva,
+$\mathrm{d}^2E/\mathrm{d}\alpha^2>0$, confirma que el punto es un mínimo, donde la energía sube a
+ambos lados, y no un máximo (sección~\ref{sec-ch01-vdw}).
+\end{mathnote}
+
+\begin{example}{¿Cuán buena es una gaussiana para el átomo de hidrógeno?}
+\label{ex-ch18-app-gauss}
+La función de onda del estado fundamental del átomo de hidrógeno es proporcional a
+$\mathrm{e}^{-r/a_0}$ (sección~\ref{sec-ch17-hydrogen}). Use en su lugar la función de prueba
+$\psi_\mathrm{p}=\mathrm{e}^{-\alpha r^2}$, con $\alpha$ como parámetro variacional. Tiene la forma
+del estado fundamental del oscilador (sección~\ref{sec-ch15-oscillator}) y es fácil de integrar.
+Halle el mejor $\alpha$ y la energía que da, en hartrees y en electronvoltios. ¿Cuánto queda esa
+energía por encima de la energía exacta, $-E_\mathrm{h}/2$, de un átomo con el núcleo fijo?
+
+\step{Método} Las energías cinética y potencial de la gaussiana son integrales de
+$\mathrm{e}^{-2\alpha r^2}$ multiplicada por potencias de $r$, que se calculan una vez y se tabulan.
+Con ellas, la ecuación~\ref{eq-ch18-app-trial} da
+\begin{eqchain*}
+  E(\alpha)&=\frac{3\hbar^2\alpha}{2m_\mathrm{e}}\eqbreak
+  &\quad{}-\frac{e^2}{4\pi\varepsilon_0}\,2\left(\frac{2\alpha}{\pi}\right)^{1/2}.
+\end{eqchain*}
+La energía cinética, el primer término, crece con $\alpha$, porque un $\alpha$ mayor comprime la
+función hacia el núcleo. La energía potencial, el segundo término, se vuelve a la vez más negativa,
+porque el electrón pasa entonces más tiempo cerca del protón. Escribimos el primer término como
+$\tfrac{3}{2}(\alpha a_0^2)\,\hbar^2/(m_\mathrm{e}a_0^2)$ y el segundo como
+$2(2\alpha a_0^2/\pi)^{1/2}\,e^2/(4\pi\varepsilon_0a_0)$. Con
+$\hbar^2/(m_\mathrm{e}a_0^2)=e^2/(4\pi\varepsilon_0a_0)=E_\mathrm{h}$
+(sección~\ref{sec-ch17-hydrogen}), la energía en hartrees depende entonces solo del producto
+adimensional $\alpha a_0^2$,
+\[
+  \frac{E}{E_\mathrm{h}}=\frac{3}{2}\,\alpha a_0^2-2\left(\frac{2\alpha a_0^2}{\pi}\right)^{1/2}.
+\]
+Minimizamos esta función de $\alpha$ como indica la “Nota de matemáticas”.
+
+\step{Resolución} Por la regla de la potencia, la derivada de $\alpha^{1/2}$ es $\alpha^{-1/2}/2$,
+así que
+\[
+  \frac{\mathrm{d}(E/E_\mathrm{h})}{\mathrm{d}\alpha}
+  =\frac{3}{2}\,a_0^2-\left(\frac{2a_0^2}{\pi}\right)^{1/2}\alpha^{-1/2}.
+\]
+Igualándola a cero, multiplicando por $\alpha^{1/2}$ y dividiendo entre $3a_0^2/2$ se obtiene
+$\alpha^{1/2}=\tfrac{2}{3}(2/\pi)^{1/2}/a_0$, y elevando al cuadrado,
+$\alpha=8/(9\pi a_0^2)$, es decir, $\alpha a_0^2=\val{s181-g-u}$. La segunda derivada,
+$\tfrac{1}{2}(2a_0^2/\pi)^{1/2}\alpha^{-3/2}$, es positiva, así que se trata de un mínimo. Con el
+mejor $\alpha$, el primer término vale $4/(3\pi)$ y el segundo $-8/(3\pi)$, así que
+\[
+  E=-\frac{4}{3\pi}\,E_\mathrm{h}=\val{s181-g-E}\,E_\mathrm{h}.
+\]
+Con $E_\mathrm{h}=\SI{\val{s181-ehev}}{\electronvolt}$, esto equivale a
+\SI{\val{s181-g-EeV}}{\electronvolt}, frente al valor exacto
+$-E_\mathrm{h}/2=\SI{\val{s181-ex-EeV}}{\electronvolt}$. La mejor gaussiana queda
+$\val{s181-g-diff}\,E_\mathrm{h}$ por encima de la energía exacta, un error del
+\val{s181-g-pct}\,\%. El error es por exceso, como exige la ecuación~\ref{eq-ch18-app-bound}, y mucho
+mayor que el de la parábola en la caja, porque la gaussiana tiene una forma equivocada en dos
+lugares. La función verdadera tiene en el núcleo un pico agudo, una cúspide, donde la gaussiana es
+plana. Lejos del núcleo, la gaussiana decae como $\mathrm{e}^{-\alpha r^2}$, mucho más deprisa que
+$\mathrm{e}^{-r/a_0}$. Ningún valor de $\alpha$ corrige a la vez ambas regiones.
+
+\step{Ahora usted} Para el ion hidrogenoide $\mathrm{Li^{2+}}$, con carga nuclear
+$Z=\val{s181-yt-Z}$, la misma gaussiana da
+$E/E_\mathrm{h}=\tfrac{3}{2}\,\alpha a_0^2-2Z(2\alpha a_0^2/\pi)^{1/2}$. Halle el mejor $\alpha$
+y su energía, y compárela con el valor exacto $-Z^2E_\mathrm{h}/2$
+(sección~\ref{sec-ch17-hydrogen}). [Resultado: $\alpha a_0^2=8Z^2/(9\pi)=\val{s181-yt-u}$ y
+$E=-4Z^2E_\mathrm{h}/(3\pi)$ ${}=\val{s181-yt-E}\,E_\mathrm{h}$, frente al valor exacto,
+$\val{s181-yt-ex}\,E_\mathrm{h}$. El error, del \val{s181-yt-pct}\,\%, es el mismo que para el
+hidrógeno, porque ambas energías crecen como $Z^2$.]
+\end{example}
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch18_01_energy}{\val{s181-fig-alt}}{\val{s181-fig-long}}
+  \caption{La mejor gaussiana sigue quedando por encima de la energía verdadera. La línea continua es la
+  energía de la función de prueba $\mathrm{e}^{-\alpha r^2}$ para el átomo de hidrógeno, en función de su
+  exponente. Se calculó a partir de la función de prueba. El círculo vacío marca el mínimo, en $\alpha
+  a_0^2=\val{s181-g-u}$ y $E=\val{s181-g-E}\,E_\mathrm{h}$. La línea discontinua es la energía exacta
+  del estado fundamental de un átomo con el núcleo fijo, $-E_\mathrm{h}/2$.}
+  \label{fig-ch18-app-energy}
+\end{figure}
+
+La familia completa de gaussianas aparece en la figura~\ref{fig-ch18-app-energy}, donde la energía
+baja y vuelve a subir a medida que $\alpha$ crece. Un $\alpha$ pequeño extiende el electrón lejos del
+protón, y la energía se acerca a cero desde abajo. Un $\alpha$ grande amontona el electrón sobre el
+protón, y entonces la energía cinética, que crece en proporción a $\alpha$, se impone a la energía
+potencial, cuya magnitud crece solo como $\alpha^{1/2}$. Entre ambos extremos está el mínimo, y
+ningún valor del parámetro hace bajar la curva hasta la energía exacta. Cerrar esa diferencia requiere
+una familia mejor, como las exponenciales $\mathrm{e}^{-r/a}$ de la sección~\ref{sec-ch17-hydrogen},
+que contienen la función exacta, o una suma de varias gaussianas con exponentes distintos.
+
+\begin{misconception}
+\textit{Es tentador pensar que una función de prueba cuya energía se acerca a la energía verdadera
+debe estar también cerca de la verdadera función de onda en todas partes.} La energía es un promedio
+sobre toda la función y es mucho menos sensible a los errores de la función que la mayoría de las
+demás propiedades. Puede demostrarse que el error de la energía es de segundo orden en el error de la
+función, aproximadamente su cuadrado. En cambio, una propiedad como la densidad en un punto hereda
+directamente el error de la función.
+
+La mejor gaussiana se equivoca en la energía en un \val{s181-g-pct}\,\%, pero la densidad de
+probabilidad que pone en el núcleo es solo \val{s181-g-dens} veces el valor verdadero.
+Sorprendentemente, la distancia media del electrón al núcleo resulta exactamente correcta,
+$\val{s181-g-rmean}\,a_0$ para ambas funciones. Incluso la parábola en la caja, cuya energía es solo
+un \val{s181-box-pct}\,\% más alta, pone en el centro de la caja un \val{s181-box-dens-pct}\,\% menos
+de densidad de probabilidad de lo debido. Por lo tanto, una buena energía no garantiza una buena
+densidad ni un buen momento dipolar, y la energía no revela qué propiedades salieron bien.
+\end{misconception}
+
+\subsection{Mezcla de dos funciones}
+
+Una segunda manera de construir una familia mantiene fijas las formas y varía cuánto entra de cada
+una. Tomemos dos funciones fijas y reales, $\psi_1$ y $\psi_2$, que sean ortonormales, como lo son
+las funciones de la caja de la sección~\ref{sec-ch15-box}. La \term{función de prueba lineal}
+(también función variacional lineal) $c_1\psi_1+c_2\psi_2$ tiene entonces como parámetros los
+coeficientes $c_1$ y $c_2$. Para coeficientes reales, el denominador de la
+ecuación~\ref{eq-ch18-app-trial} es $c_1^2+c_2^2$, por la ortonormalidad. Multiplicando la ecuación
+por él se obtiene, para la energía de prueba $E$ de la combinación,
+\begin{eqchain*}
+  E\,(c_1^2+c_2^2)&=c_1^2H_{11}+2c_1c_2H_{12}\eqbreak
+  &\quad{}+c_2^2H_{22},
+\end{eqchain*}
+donde los números $H_{ij}=\int\psi_i\hat{H}\psi_j\,\mathrm{d}\tau$ son los elementos de matriz del
+hamiltoniano entre las dos funciones. Son energías, y $H_{21}=H_{12}$ porque $\hat{H}$ es hermítico
+(sección~\ref{sec-ch14-operators}).
+
+La energía depende ahora de dos variables, y en su mínimo la pendiente respecto de cada una de ellas,
+con la otra fija, es cero: $\partial E/\partial c_1=\partial E/\partial c_2=0$ (derivadas parciales,
+sección~\ref{sec-ch00-calculus}). Derivamos ambos miembros de la ecuación anterior respecto de $c_1$
+a $c_2$ constante, con la regla del producto en el miembro izquierdo, y obtenemos
+$(\partial E/\partial c_1)(c_1^2+c_2^2)+2c_1E$ ${}=2c_1H_{11}+2c_2H_{12}$. Igualando
+$\partial E/\partial c_1=0$, dividiendo entre 2 y haciendo lo mismo para $c_2$, quedan dos
+ecuaciones lineales para los coeficientes, las \term{ecuaciones seculares},
+\begin{align}
+  (H_{11}-E)\,c_1+H_{12}\,c_2&=0,\nonumber\\
+  H_{12}\,c_1+(H_{22}-E)\,c_2&=0.
+  \label{eq-ch18-app-secular}
+\end{align}
+Siempre tienen la solución $c_1=c_2=0$, que no es ninguna función. Una solución con coeficientes no
+nulos existe solo para ciertos valores de $E$, y como ambas ecuaciones se siguen cumpliendo cuando
+$c_1$ y $c_2$ se multiplican por el mismo factor, solo fijan el cociente $c_2/c_1$; la normalización
+fija el tamaño. Para $H_{12}\neq0$, la primera ecuación da $c_2/c_1=(E-H_{11})/H_{12}$. Dividiendo
+la segunda entre $c_1$ e introduciendo este cociente se obtiene
+\[
+  H_{12}+(H_{22}-E)\,\frac{E-H_{11}}{H_{12}}=0,
+\]
+y multiplicando por $H_{12}$, con $E-H_{11}=-(H_{11}-E)$, queda una condición cuya única incógnita es $E$,
+\begin{equation}
+  (H_{11}-E)(H_{22}-E)=H_{12}^2,
+  \label{eq-ch18-app-quadratic}
+\end{equation}
+una ecuación de segundo grado en $E$ que a menudo se llama ecuación secular y que también se cumple
+para $H_{12}=0$ (el primero de los dos límites que siguen). Desarrollada, toma la forma estándar
+\begin{eqchain*}
+  E^2&-(H_{11}+H_{22})\,E\eqbreak
+  &{}+H_{11}H_{22}-H_{12}^2=0.
+\end{eqchain*}
+La fórmula general de la ecuación de segundo grado da sus dos raíces, y bajo la raíz cuadrada
+$(H_{11}+H_{22})^2/4-H_{11}H_{22}$ es igual a $[(H_{22}-H_{11})/2]^2$, así que
+\begin{eqchain*}
+  E_\pm&=\frac{H_{11}+H_{22}}{2}\eqbreak
+  &\quad{}\pm\left[\left(\frac{H_{22}-H_{11}}{2}\right)^2+H_{12}^2\right]^{1/2}.
+\end{eqchain*}
+
+Ambas raíces satisfacen las ecuaciones seculares, porque estas se cumplen dondequiera que se anulen
+las dos pendientes: en la energía más baja que puede alcanzar la combinación, $E_-$, y también en la
+más alta, $E_+$. La raíz inferior, $E_-$, es una energía de prueba y, por tanto, una cota superior de
+$E_0$. Puede demostrarse que la raíz superior, $E_+$, es asimismo una cota superior de la energía del
+primer estado excitado. Añadir más funciones a la combinación solo puede bajar la raíz más baja,
+porque la familia mayor contiene a la menor. Con suficientes funciones, la raíz más baja converge a la
+verdadera energía del estado fundamental; así se obtuvieron los valores exactos que se citan más
+abajo.
+
+Dos límites muestran qué significan las raíces, tanto para las energías como para la mezcla. Cuando
+$H_{12}=0$, las dos funciones no se mezclan, y las raíces son los propios $H_{11}$ y $H_{22}$. Cuando
+$H_{11}=H_{22}$, las raíces son $H_{11}\pm|H_{12}|$, y cada solución contiene las dos funciones en
+igual proporción. Siempre que $H_{12}\neq0$, la raíz cuadrada supera a $|H_{22}-H_{11}|/2$, así que
+$E_-$ queda por debajo de $H_{11}$ y de $H_{22}$, y $E_+$ por encima de ambos. La mezcla separa los
+dos niveles, y la combinación inferior siempre da un resultado mejor que cualquiera de las dos
+funciones por separado.
+
+Una caja con el fondo inclinado permite aplicar el método. La energía potencial sube linealmente en
+$\Delta V$ desde la pared izquierda hasta la derecha, por lo que el hamiltoniano es el de la caja más
+$\Delta V\,x/L$. Con las dos primeras funciones de la caja como $\psi_1$ y $\psi_2$, cada elemento
+diagonal es la energía de la caja más el promedio de $\Delta V\,x/L$ sobre esa función. Separamos
+$x/L$ en la constante $\tfrac{1}{2}$ y la parte $x/L-\tfrac{1}{2}$, que es impar respecto del centro
+de la caja. La constante aporta un medio a cada promedio, porque las funciones están normalizadas. La
+parte impar no aporta nada: cada $|\psi_n|^2$ de la caja es simétrica respecto del centro
+(sección~\ref{sec-ch15-box}), así que el integrando es impar respecto del centro y sus dos mitades se
+cancelan, por la regla de las funciones pares e impares de la sección~\ref{sec-ch15-oscillator}. El
+promedio de $x/L$ es, por tanto, un medio, lo que da $H_{11}=E_1+\Delta V/2$ y
+$H_{22}=4E_1+\Delta V/2$.
+
+El elemento no diagonal es una integral del producto de $x$ por dos senos, que se resuelve por partes
+y da $H_{12}=-16\Delta V/(9\pi^2)=-\val{s181-x12}\,\Delta V$; la constante $\tfrac{1}{2}$ no le
+añade nada, porque $\psi_1$ y $\psi_2$ son ortogonales. La segunda función no es una elección
+arbitraria, porque la inclinación mezcla $\psi_1$ solo con funciones de simetría opuesta respecto del
+centro. Para $\psi_3$, que es par respecto del centro, como $\psi_1$, la constante vuelve a
+desaparecer por la ortogonalidad y la parte impar deja un integrando impar, así que el elemento de
+matriz entre $\psi_1$ y $\psi_3$ es cero.
+
+Para una inclinación elegida como $\Delta V=\val{s181-sl-dv}\,E_1$, los elementos de matriz son
+$H_{11}=\val{s181-sl-h11}\,E_1$, $H_{22}=\val{s181-sl-h22}\,E_1$ y
+$H_{12}=\val{s181-sl-h12}\,E_1$. Las raíces son entonces $E_-=\val{s181-sl-lo}\,E_1$ y
+$E_+=\val{s181-sl-hi}\,E_1$. El cociente
+$c_2/c_1=(E_--H_{11})/H_{12}=\val{s181-sl-c21}$ es positivo, así que el estado fundamental incorpora
+un poco de $\psi_2$, lo que añade densidad de probabilidad en la mitad izquierda de la caja, donde el
+fondo es bajo, y la quita de la mitad derecha. Un cálculo con muchas funciones de la caja da
+$\val{s181-sl-exact}\,E_1$ para el verdadero estado fundamental, justo por debajo de $E_-$, como
+exige la cota.
+
+\subsection{Un cambio pequeño, promediado}
+
+La caja inclinada es también un problema que difiere de uno resuelto en un pequeño término adicional.
+Escribimos su hamiltoniano como $\hat{H}=\hat{H}^{(0)}+\hat{H}^{(1)}$, donde $\hat{H}^{(0)}$ tiene
+energías $E_n^{(0)}$ y funciones $\psi_n^{(0)}$ conocidas, y la \term{perturbación},
+$\hat{H}^{(1)}$, es pequeña. En la \term{teoría de perturbaciones}, cada nivel se escribe entonces
+como $E_n^{(0)}$ más correcciones de orden creciente en $\hat{H}^{(1)}$.
+
+\begin{mathnote}
+Escribir una energía como $E_n^{(0)}$ más una corrección proporcional al tamaño de la perturbación,
+más otra menor proporcional a su cuadrado, y así sucesivamente, es un desarrollo en una magnitud
+pequeña. Conservar solo la primera corrección es la aproximación lineal de la
+ecuación~\ref{eq-ch00-est-linear} (sección~\ref{sec-ch00-estimates}), con el tamaño del término
+adicional en lugar de $\Delta x$.
+\end{mathnote}
+
+Para un nivel no degenerado, cuya energía no coincide con la de ningún otro nivel no perturbado, como
+ocurre con todos los niveles de la caja y del oscilador, la \term{corrección de primer orden} es el
+promedio de la perturbación sobre la función no perturbada,
+\begin{equation}
+  E_n^{(1)}=\int\psi_n^{(0)*}\hat{H}^{(1)}\psi_n^{(0)}\,\mathrm{d}\tau.
+  \label{eq-ch18-app-first}
+\end{equation}
+La suma $E_n^{(0)}+E_n^{(1)}$ es la energía de la función sin cambiar en el hamiltoniano cambiado.
+Para una $\psi_n^{(0)}$ normalizada, la integral
+$\int\psi_n^{(0)*}(\hat{H}^{(0)}+\hat{H}^{(1)})\psi_n^{(0)}\,\mathrm{d}\tau$ se separa exactamente
+en estos dos términos. Para el estado fundamental, esta suma es una energía de prueba en el sentido
+de la ecuación~\ref{eq-ch18-app-trial}, por lo que el primer orden solo puede sobrestimar la energía
+del estado fundamental.
+
+Para la caja inclinada, $\hat{H}^{(1)}=\Delta V\,x/L$, y la ecuación~\ref{eq-ch18-app-first} es el
+promedio ya hallado para los elementos diagonales, $E_n^{(1)}=\Delta V/2$ para todo $n$. En primer
+orden, todos los niveles de la caja suben lo mismo: la energía potencial en el centro. En
+consecuencia, la energía de una transición entre dos niveles, y con ella la luz que absorbe la
+partícula, no cambia.
+
+La energía de transición cambia por primera vez con la \term{corrección de segundo orden}, que
+procede de la mezcla de otros niveles en cada uno, el efecto que mostró la función de prueba lineal.
+Para el estado fundamental, esta corrección es siempre negativa, porque todos los demás niveles quedan
+por encima de él y la mezcla separa los niveles. Con $\psi_2$ como único otro nivel, vale
+$-(\val{s181-x12}\,\Delta V)^2/(E_2-E_1)$, que es en lo que se convierte la raíz inferior de la
+ecuación~\ref{eq-ch18-app-quadratic} para un $H_{12}$ pequeño, por la aproximación lineal de la raíz
+cuadrada. Para $\Delta V=\val{s181-sl-dv}\,E_1$ y $E_2-E_1=3E_1$, vale $\val{s181-sl-so2}\,E_1$.
+Esto coincide casi con los $\val{s181-sl-drop}\,E_1$ en que $E_-$ quedó por debajo del valor de
+primer orden, $\val{s181-sl-h11}\,E_1$.
+
+A medida que la perturbación se reduce, el resultado de primer orden se acerca al exacto, y el error
+que deja disminuye con el cuadrado de la perturbación. Comparado con las energías exactas, el primer
+orden queda $\val{s181-lim-err1}\,E_1$ por encima para $\Delta V=E_1$ y $\val{s181-lim-err2}\,E_1$
+por encima para $\Delta V=\val{s181-sl-dv}\,E_1$: con el doble de inclinación, el error es
+\val{s181-lim-ratio} veces el anterior, cerca del factor $\val{s181-sl-dv}^2=\val{s181-lim-sq}$ que
+predice un cuadrado. Aquí, pequeña significa pequeña en comparación con la separación entre los
+niveles que la perturbación mezcla; para $\Delta V=\val{s181-sl-dv}\,E_1$, el valor de $|H_{12}|$ es
+solo \val{s181-sl-gap} veces $E_2-E_1$. Cuando $|H_{12}|$ llega a ser una fracción apreciable de esa
+separación, como para $\Delta V=\val{s181-c3b-dv}\,E_1$ en \ref{chl-ch18-app-tilt}, donde el
+cociente entre $|H_{12}|$ y la separación es \val{s181-c3b-gap}, el primer orden deja de ser útil.
+
+La simetría puede anular por completo una corrección de primer orden, como muestra un oscilador con
+un pequeño término cúbico. Además del $\tfrac{1}{2}k_\mathrm{f}x^2$ de la
+sección~\ref{sec-ch15-oscillator}, su energía potencial contiene un pequeño término proporcional a
+$x^3$. Un potencial así es un primer modelo de un enlace real, que es más fácil de estirar que de
+comprimir.
+
+Toda función de onda del oscilador es par o impar (sección~\ref{sec-ch15-oscillator}), así que su
+cuadrado es par, mientras que $x^3$ es impar. El integrando de la ecuación~\ref{eq-ch18-app-first}
+es entonces impar, sus contribuciones en $x$ y en $-x$ se cancelan, y el desplazamiento de primer
+orden de cada nivel es cero. Es el mismo argumento que hizo nulo el desplazamiento medio del oscilador
+en la sección~\ref{sec-ch15-oscillator}, con $x^3$ en lugar de $x$. En términos físicos, el término
+cúbico eleva la energía potencial a un lado del mínimo tanto como la baja al otro, y una densidad de
+probabilidad simétrica respecto del mínimo explora ambos lados por igual. Un término cúbico cambia los
+niveles solo en segundo orden, mientras que un término par, proporcional a $x^4$, ya los desplaza en
+primer orden.
+
+\subsection{Qué método usar y cuándo}
+
+Los dos métodos responden a preguntas distintas, y la elección depende de lo que sabemos del
+problema. El principio variacional no necesita ningún problema resuelto cercano ni ningún término
+pequeño, de modo que funciona para una interacción de cualquier tamaño. La energía del estado
+fundamental que da tiene la garantía de no ser demasiado baja, y con funciones de prueba lineales
+acota también los estados excitados más bajos. Sin embargo, no da ninguna barra de error, porque la
+cota no dice cuánto por encima de la verdad queda una estimación.
+
+La teoría de perturbaciones necesita un problema resuelto y un término adicional pequeño, y, aparte de
+la energía de primer orden del estado fundamental, no da ninguna cota. A cambio, llega a todos los
+niveles y dice cuánto se desplaza cada uno, que es lo que mide un espectro. Por eso, la energía del
+estado fundamental de una molécula es una tarea para el principio variacional, y el pequeño
+desplazamiento de sus niveles en un campo eléctrico aplicado, una tarea para la teoría de
+perturbaciones. El helio pone a prueba ambos métodos en la sección~\ref{sec-ch18-helium}, donde el
+término adicional es la repulsión entre sus dos electrones.

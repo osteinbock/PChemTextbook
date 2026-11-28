@@ -1,0 +1,61 @@
+{
+  "checker": "numbers",
+  "section": "Chapter 23 (version 2, sandboxes/v2c23)",
+  "rule_hashes": {
+    "work/v2/prompts/checkers.md": "4210bccad23f3099e835cfb08e96574dad7c8f3e0da508fe9189f5e94482fc31",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05ea895c4a9f28b9b6c352079a2ba70cecf7224e4d1c921854",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "spec/formatting.md": "cac7f46d71128147999ee9be698ff968e8bcbb2cd57bd2ce297b814ad2c87421",
+    "work/v2/decisions.md": "874794a355cf865b76eceb97b4adb52d38e10b275c2a0e48c22bdde6d037f087"
+  },
+  "notes": "The three scripts were rerun in a scratch copy (compute/ch23, registry, compute/registry.py): all exit 0, the asserts pass (including the new PC-322 and PC-723 asserts), and compute/out/ch23_0{1,2,3}.tex and all five CSVs are byte-identical to the sandbox. Regression (compare.py against v1): 44 differences, 0 untraced; the 9 changed values are exactly those the changelog lists. Recomputed by hand: P23.16 (0.7987, 0.260, 0.794; 0.9585, 0.775, 0.563; 0.23), C23.6 (0.667, 1.20/2.40 = 0.500, 0.891, 5.58, 5.02, 6.13, 5.78, 5.36), P23.19 (3.495e18 / N_A = 5.80e-6 mol), PC-723 (7 angstrom grid: 0.9353, 3 of 82 states above the limit; 12 angstrom grid: 0.9322, all bound; peak v' = 32 and its factor unchanged to 1e-12; Figure 23.2b plots only v' = 0-70, so the three box states never appear). The new CSV column (8 rows, 250-285 pm) matches the plotted trace. No hand-typed number in any changed line of the sources; the two new conceptual items carry no numbers.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c23/src/ch23_02_solutions.tex",
+      "line": 114,
+      "quote": "r=\\val{s232-c3-root}\\times\\SI{\\val{s232-r0}}{\\nano\\metre}=\\SI{\\val{s232-c3-r}}{\\nano\\metre}. (b) ... a \\val{...}\\% error in R_0 moves r by the same 10%, to 5.02 or 6.13 nm",
+      "problem": "C23.6(b) now takes 10% of the unrounded 5.577 nm (PC-031/D24), so it prints 6.13 nm, but the only r the reader sees is 5.58 nm, and 1.1 x 5.58 = 6.14 nm. A student checking the step finds a disagreement in the last digit that the text does not explain. (0.9 x 5.58 = 5.02 agrees.)",
+      "rule": "formatting.md section 7 (D24); problem-solution consistency",
+      "suggested_fix": "Show r with one guard digit where (b) uses it, as P23.16 does for r/R0 (for example 'r = 5.577 nm, or 5.58 nm', from a new key), or revert s232-c3-rhi to 10% of the printed 5.58 nm if the editor prefers the printed chain here.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c23/compute/ch23/ch23_03.py",
+      "line": 243,
+      "quote": "while the lower one holds {K10 / K21:.0f} times fewer atoms.",
+      "problem": "The alt text of Fig. 23.7 (s233-fig2-alt, printed 'holds 100 times fewer atoms') keeps the claim that PC-322 corrected in the text, the caption and the long description: the ratio N2/N1 is above 100 early on (131 at 5 microseconds) and only approaches 100 as the levels fill. The alt text now contradicts its own caption and long description.",
+      "rule": "changelog PC-322 (applied incompletely); figures_and_accessibility.md (alt text agrees with the figure)",
+      "suggested_fix": "For example 'while the lower one stays below a hundredth of the upper level's population' (still under 150 characters; check with the script's assert).",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c23/compute/ch23/ch23_02.py",
+      "line": 226,
+      "quote": "add(\"kd-tc\", \"25\")",
+      "problem": "The new printed temperature s232-kd-tc (ch23_02.tex:284 and P23.13) is a string typed in the script, not derived from the T25 = 298.15 K that k_d is computed with, so the two could drift apart.",
+      "rule": "CLAUDE.md hard rule 1",
+      "suggested_fix": "add(\"kd-tc\", f\"{T25 - 273.15:.0f}\") with an assert that it equals 25.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c23/compute/ch23/ch23_01.py",
+      "line": 561,
+      "quote": "Morse I2: v_peak 32 fc 0.0317 ... sum bound 0.9353494941491247",
+      "problem": "The script's diagnostic print still reports the 7 angstrom bound-level sum (0.935), while the printed s231-fc-sum-bound is now the 12 angstrom 0.932 (0.93). Only the run log is affected, but a later checker reading it may think the fix was lost.",
+      "suggested_fix": "Print fcB_bound.sum() in that diagnostic line.",
+      "confidence": "high"
+    }
+  ]
+}

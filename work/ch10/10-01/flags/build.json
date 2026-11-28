@@ -1,0 +1,92 @@
+{
+  "checker": "build",
+  "section": "10.1",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "9b4823455bad91361fc3bab40c412b58abb43dcc8744c58555dee52d883d775b",
+    "spec/style_guide.md": "6c8bcb0a880608112b28147c5a1e78ad3d42060c66567d5a4b66a15dc6a70a27",
+    "spec/formatting.md": "2bb274a1b49b95100d543a16ac8ee086bfd874bef49ded00aa14b669575bb67c",
+    "spec/notation.md": "3a38d1cbad8a2259a85cbc2f08f80b94759bda09c3cd07f0bc1f03677d43461c",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a",
+    "work/prompts/checker_common_v4.md": "a75fd9395ac28cca76b24aefa0a4ae8e730de72a960cde6ce156f7f285fd94b2",
+    "work/ch10/10-01/packet.md": "6f66d0cdbcc200c2b533106cddf4657c3064ba44a7199d15a092be745f3f23ef"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s101/compute/ch10/ch10_01.py",
+      "line": 513,
+      "quote": "ax.plot(xb, yb, \"s\", color=BLUE, ms=5, mfc=\"white\", mew=1.2)",
+      "problem": "In Figure 10.2 the filled garnet circle of run 2 is completely hidden under the white-filled open square drawn after it (checked at 600 dpi around ln[J]0 = 0.69), so the [NO]0 series shows only two circles. The long description says \"Filled circles on a solid line are runs 1, 2 and 3\" and the caption says circles for runs 1-3, so the figure does not show what both texts describe.",
+      "rule": "figures_and_accessibility.md §3 (look at the rendered image) and §5 (long description matches the figure)",
+      "suggested_fix": "Draw the squares with mfc=\"none\" (or plot the circles after the squares with a smaller ms), so that run 2 shows a circle inside a square, as the writer note intends.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s101/compute/ch10/ch10_01.py",
+      "line": 465,
+      "quote": "tb = [4, 42]",
+      "problem": "In Figure 10.1 the dashed tangent at t = 20 s starts at t = 4 s, exactly on the dashed tangent at t = 0, so the two dashed lines meet at about (3.7 s, 1.75 mmol/L) and read as one bent dashed line with a branch.",
+      "rule": "figures_and_accessibility.md §3 (look at the rendered image)",
+      "suggested_fix": "Start the second tangent to the right of the first one, for example tb = [9, 42].",
+      "confidence": "medium"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s101/compute/ch10/ch10_01.py",
+      "line": 531,
+      "quote": "\"v0/(umol L-1 s-1)\", ... \"ln(v0/(umol L-1 s-1))\"",
+      "problem": "The CSV, and with it the data table in the HTML long description of Figure 10.2, writes micromole as \"umol\"; a screen reader announces it as \"u mol\" or \"um ol\". Alt text and long descriptions are to be literal Unicode, not ASCII shortcuts.",
+      "rule": "figures_and_accessibility.md §5 (literal text, Unicode characters)",
+      "suggested_fix": "Write \"µmol\" in both CSV headers (Chapter 1 CSVs already use Unicode, for example \"L mol−1\").",
+      "confidence": "medium"
+    },
+    {
+      "id": "B4",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s101/src/ch10_01.tex",
+      "line": 304,
+      "quote": "k&=\\frac{v_0}{[\\mathrm{NO}]_0^2[\\mathrm{O_2}]_0}\\\\ &=\\frac{...}{...}\\\\ &={\\val{s101-ex-k-m}\\times10^{\\val{s101-ex-k-e}}}\\ \\mathrm{L^2\\,mol^{-2}\\,s^{-1}},",
+      "problem": "In print the Worked example breaks inside this display: the first two lines end page 175 and the result \"= 7.25 × 10^3 L^2 mol^-2 s^-1\" opens the continuation on page 176, after Figure 10.2, so the reader turns the page to find the answer of the calculation. Section 10.1 is first in the chapter, so this break will survive the merge.",
+      "rule": "formatting.md §5 (boxes may break, but not leaving a line stranded)",
+      "suggested_fix": "End the second line with \\\\* to forbid the break there (the box then breaks before the display or after it).",
+      "confidence": "medium"
+    },
+    {
+      "id": "B5",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s101/src/ch10_01.tex",
+      "line": 388,
+      "quote": "$k={\\val{s101-ip-k-m}\\times10^{\\val{s101-ip-k-e}}}\\ \\mathrm{cm^3\\,molecule^{-1}\\,s^{-1}}$",
+      "problem": "Outside my section's files: in the HTML edition LaTeXML turns \"\\ \" between a number in scientific notation and its unit, and \"\\,\" after a unit with an exponent, into an invisible-times <mo> with no lspace, so Chrome renders \"6.1 × 10^-15cm^3molecule^-1s^-1\", \"(1.00 × 10^5Pa)\" and \"1.55 × 10^21m^-3\" with no space (seen in the In practice box at 320 px). The section uses this form, which formatting.md §7 prescribes, about 40 times; \\SI values are spaced correctly.",
+      "rule": "formatting.md §7 (a space separates a number from its unit)",
+      "suggested_fix": "Fix once in postprocess_html.py (give the <mo>&#x2062;</mo> before a unit <mi> an lspace of about 0.17-0.25em) rather than in the section; no change to the section source.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B6",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s101/src/ch10_01_solutions.tex",
+      "line": 51,
+      "quote": "${}=(\\val{s101-p5-x}\\times10^{-6})({\\val{s101-ip-pPa-m}\\times10^{\\val{s101-ip-pPa-e}}}\\ \\mathrm{Pa})$",
+      "problem": "Visibly loose justified lines in print: the P10.5 solution on page 207 has two lines with very wide word spaces (\"= (25 × 10^-6)(1.00 × 10^5 Pa) /(4.06 × 10^-21 J)\"), and the In practice box on page 176 has \"tion. The rate constant at this temperature is k =\" stretched (log: Underfull \\hbox badness 5817, paragraph at lines 386-396 of ch10_01.tex).",
+      "rule": "formatting.md §11 (page design)",
+      "suggested_fix": "Optional: let the long chains break at more places (split the product before \"/(\"), or reword around them; leave as is if the editor prefers.",
+      "confidence": "low"
+    }
+  ]
+}

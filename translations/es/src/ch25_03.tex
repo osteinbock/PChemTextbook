@@ -1,0 +1,475 @@
+% Capítulo 25, sección 25.3 Traslación y rotación (traducción al español, 2026-11-24; de book/src/ch25_03.tex, commit 0130b9a0).
+% Cada número viene de compute/ch25/ch25_03.py a través de \val{s253-...}, con el punto decimal del inglés.
+% Las ecuaciones largas van en líneas alineadas para que se reacomoden a 320 px.
+\section{Traslación y rotación}\label{sec-ch25-transrot}
+\keyidea{Los niveles muy próximos convierten las sumas traslacional y rotacional en integrales, que
+dan millones de estados por molécula en el aire, pero pocos para el helio frío; la simetría y el espín
+nuclear deciden qué estados rotacionales existen.}
+Una molécula de nitrógeno en un litro de aire de una habitación tiene a su alcance unos
+$10^{\val{s253-lead-qt-e}}$ estados traslacionales, los estados de una partícula en una caja
+tridimensional de ese tamaño (sección~\ref{sec-ch15-box}). Repartidos entre todas las moléculas de
+nitrógeno del litro, siguen siendo unos $\val{s253-lead-qtn-m}\times10^{\val{s253-lead-qtn-e}}$
+estados por molécula, por lo que casi nunca se encuentran dos moléculas en el mismo estado. En cambio, un
+átomo de helio en el vapor que hay sobre el helio líquido en ebullición tiene solo unos
+\val{s253-qk-ratio}. Este número pequeño explica buena parte de por qué, en la
+sección~\ref{sec-ch04-entropy}, el helio y el hidrógeno quedaban muy por debajo de la regla de Trouton,
+y se debe al “tamaño cuántico” de un átomo frío y ligero.
+
+Ambos recuentos son sumas sobre niveles de energía. Para una molécula que se mueve a través de un
+litro, o que gira sobre sí misma a temperatura ambiente, esos niveles están tan próximos entre sí que las sumas se convierten en
+integrales. La integral traslacional introduce una longitud, la longitud de onda térmica, y la
+rotacional, una temperatura. En la rotación, el recuento depende además de la simetría, porque los
+núcleos idénticos y sus espines eliminan uno de cada dos niveles, como en el $\isotope{16}{O}_2$, o
+dan a los niveles pares e impares pesos distintos, como en el $\mathrm{N_2}$. En el hidrógeno,
+dividen el gas en dos formas que solo se convierten lentamente una en otra.
+
+\subsection{Un producto de cuatro factores}
+
+Cuando la energía de una molécula es una suma de partes independientes, su función de partición es
+el producto de un factor por cada parte. La función de partición $q$ de la
+sección~\ref{sec-ch25-partition} es la suma de los factores de Boltzmann
+$\mathrm{e}^{-\varepsilon/(k_\mathrm{B}T)}$ sobre todos los estados de una molécula. Un estado de una
+molécula de gas queda fijado por sus estados traslacional, rotacional, vibracional y electrónico en
+conjunto, y su energía es aproximadamente la suma $\varepsilon=\varepsilon_\mathrm{T}+\varepsilon_\mathrm{R}
++\varepsilon_\mathrm{V}+\varepsilon_\mathrm{E}$. Como la exponencial de una suma es un producto,
+$\mathrm{e}^{-(a+b)}=\mathrm{e}^{-a}\mathrm{e}^{-b}$, cada factor de Boltzmann se descompone en cuatro.
+
+Para dos partes con estados $i$ y $j$, la suma sobre todos los pares, contando cada par una vez, es
+\begin{eqchain*}
+  &\sum_i\sum_j\mathrm{e}^{-(\varepsilon_i+\varepsilon_j)/k_\mathrm{B}T}\eqbreak
+  &\quad=\Bigl(\sum_i\mathrm{e}^{-\varepsilon_i/k_\mathrm{B}T}\Bigr)\Bigl(\sum_j\mathrm{e}^{-\varepsilon_j/k_\mathrm{B}T}\Bigr),
+\end{eqchain*}
+igual que la regla de la multiplicación de la sección~\ref{sec-ch04-spontaneous} cuenta elecciones
+independientes. Con cuatro partes,
+\begin{equation}
+  q=q_\mathrm{T}\,q_\mathrm{R}\,q_\mathrm{V}\,q_\mathrm{E},
+  \label{eq-ch25-trr-product}
+\end{equation}
+donde los factores vibracional y electrónico son los de la sección~\ref{sec-ch25-partition}, y esta
+sección aporta el traslacional y el rotacional. La factorización es una aproximación, ya que una
+molécula que vibra gira con un momento de inercia ligeramente distinto, como mostraron las dos
+constantes rotacionales de los dos niveles vibracionales de la sección~\ref{sec-ch22-bands}.
+
+\subsection{La traslación y la longitud de onda térmica}
+
+Una molécula en un recipiente se mueve como la partícula en una caja de la
+sección~\ref{sec-ch15-box}. En un cubo de lado $L$, su movimiento a lo largo de $x$ tiene los niveles
+$n^2h^2/(8mL^2)$ de la ecuación~\ref{eq-ch15-box-energy}, donde $m$ es la masa de la molécula y $n=1$,
+2, 3, y así sucesivamente. Las energías de las tres direcciones se suman, como mostró la
+ecuación~\ref{eq-ch15-tun-2d} para dos. Por el argumento anterior, $q_\mathrm{T}=q_xq_yq_z$, y en un
+cubo los tres factores son iguales. El factor de una dirección es
+\[
+  q_x=\sum_{n=1}^{\infty}\exp\left(-\frac{n^2h^2}{8mL^2k_\mathrm{B}T}\right).
+\]
+
+Los términos de esta suma disminuyen lentamente para cualquier molécula en un recipiente de tamaño
+ordinario. Para el nitrógeno a \SI{\val{s253-T}}{\kelvin} en un cubo de \SI{\val{s253-ex-L}}{\centi\metre}
+de lado, con un volumen de un litro, la constante del exponente es
+$h^2/(8mL^2k_\mathrm{B}T)=\val{s253-astep-m}\times10^{\val{s253-astep-e}}$. Un término baja a la
+mitad del primero solo cuando $n$ llega a aproximadamente $\val{s253-nhalf-m}\times10^{\val{s253-nhalf-e}}$.
+
+\begin{mathnote}
+Cuando los términos de una suma cambian poco de un $n$ al siguiente, la suma es casi un área. Cada
+término $f(n)$ es una barra de anchura 1 y altura $f(n)$, y juntas las barras cubren casi el área
+bajo la curva suave $f$, la integral de la sección~\ref{sec-ch00-calculus}, de modo que
+$\sum_nf(n)\approx\int f(n)\,\mathrm{d}n$. Las dos difieren en aproximadamente medio término en los
+extremos, algo despreciable frente a miles de millones de términos. La condición es que el exponente
+cambie mucho menos que 1 de un término al siguiente, en los términos que contribuyen apreciablemente.
+\end{mathnote}
+
+\begin{mathnote}
+Sustituir la suma por una integral de 0 a $\infty$ da la mitad del área bajo una campana de Gauss,
+$\int_0^\infty\mathrm{e}^{-an^2}\,\mathrm{d}n=\frac{1}{2}(\pi/a)^{1/2}$. La campana
+$\mathrm{e}^{-an^2}$ es la curva de la sección~\ref{sec-ch12-liquids} con $a=1/(2w^2)$. Su área sobre
+toda la recta, enunciada en la sección~\ref{sec-ch14-born}, es $w(2\pi)^{1/2}$, que es igual a
+$(\pi/a)^{1/2}$, ya que $w^2=1/(2a)$, y la parte de 0 a $\infty$ es la mitad, porque la campana es
+simétrica respecto de $n=0$.
+\end{mathnote}
+
+Sustituyendo $a=h^2/(8mL^2k_\mathrm{B}T)$ se obtiene el factor de una dirección,
+\[
+  q_x=\tfrac{1}{2}\left(\frac{8\pi mL^2k_\mathrm{B}T}{h^2}\right)^{1/2}.
+\]
+Como $\frac{1}{2}\times8^{1/2}=2^{1/2}$, esto es $q_x=(2\pi mk_\mathrm{B}T)^{1/2}L/h$. La combinación
+que acompaña a $L$ define la \term{longitud de onda térmica} (también longitud de onda térmica de
+De~Broglie),
+\begin{equation}
+  \Lambda=\frac{h}{(2\pi mk_\mathrm{B}T)^{1/2}},
+  \label{eq-ch25-trr-lambda}
+\end{equation}
+de modo que $q_x=L/\Lambda$. Las unidades son coherentes, porque $\mathrm{J\,s}/(\mathrm{kg\,J})^{1/2}$
+es $(\mathrm{J/kg})^{1/2}\,\mathrm{s}$, y con $1\ \mathrm{J}=1\ \mathrm{kg\,m^2\,s^{-2}}$ esto es un
+metro. Elevando $q_x$ al cubo, con $(ab)^3=a^3b^3$ y $L^3=V$, se obtiene la \term{función de
+partición traslacional},
+\begin{equation}
+  q_\mathrm{T}=\frac{V}{\Lambda^3}.
+  \label{eq-ch25-trr-qt}
+\end{equation}
+Nuestro cero de energía es el fondo de la caja, no el nivel más bajo. El nivel más bajo, $n=1$ en
+cada dirección, está en $3h^2/(8mL^2)$, así que mover el cero a ese nivel multiplicaría $q_\mathrm{T}$
+por $\mathrm{e}^{3a}$, que difiere de 1 en $\val{s253-zero-m}\times10^{\val{s253-zero-e}}$ para el
+nitrógeno en un litro.
+
+La longitud de onda térmica es aproximadamente la longitud de onda de De~Broglie
+(sección~\ref{sec-ch13-matterwaves}) de una molécula que se mueve a una velocidad térmica típica
+(sección~\ref{sec-ch01-speeds}). Es el tamaño cuántico de la molécula, y $q_\mathrm{T}$ cuenta cuántos
+cubos de lado $\Lambda$ caben en el recipiente. Para el nitrógeno a \SI{\val{s253-T}}{\kelvin},
+$\Lambda$ vale \SI{\val{s253-ex-lam}}{\pico\metre}, y el enlace de \SI{\val{s253-n2-re}}{\pico\metre}
+de la propia molécula mide \val{s253-n2-lamre} veces esa longitud. Esa comparación solo da una idea de
+la escala; que el movimiento sea clásico depende de cómo se compara $\Lambda^3$ con el volumen del que
+dispone cada molécula, la prueba del apartado siguiente.
+
+Las moléculas más pesadas y las temperaturas más altas acortan $\Lambda$, en proporción a
+$(mT)^{-1/2}$. A una temperatura lo bastante baja, o en un volumen lo bastante pequeño, $\Lambda^3$ ya
+no es pequeño comparado con $V$. Entonces el salto del exponente de un término al siguiente tampoco es
+pequeño, y la integral deja de ser válida.
+
+\subsection{Cuántos estados por molécula}
+
+Un gas contiene muchas moléculas, y lo que importa para cada una de ellas es cuántos estados
+traslacionales tiene para sí. Con $N$ moléculas en el volumen $V$ y la ley de los gases ideales
+$pV=Nk_\mathrm{B}T$ de la sección~\ref{sec-ch01-ideal}, el número de estados traslacionales por
+molécula es
+\[
+  \frac{q_\mathrm{T}}{N}=\frac{V}{N\Lambda^3}=\frac{k_\mathrm{B}T}{p\Lambda^3},
+\]
+el volumen por molécula medido en cubos de lado $\Lambda$. Para el nitrógeno del aire de una
+habitación, son varios millones (ejemplo~\ref{ex-ch25-trr-nitrogen}), por lo que el nitrógeno se mueve
+por su recipiente como una partícula clásica. Para un vapor frío y ligero, el cociente es pequeño.
+
+\begin{quick}
+El helio, que hierve a \SI{\val{s253-tb-he}}{\kelvin} bajo una presión de \val{s253-atm}~atm
+(\SI{\val{s253-atm-kpa}}{\kilo\pascal}), tiene átomos de masa
+$m=\val{s253-qk-m-m}\times10^{\val{s253-qk-m-e}}\ \mathrm{kg}$. Por la
+ecuación~\ref{eq-ch25-trr-lambda}, $\Lambda=\SI{\val{s253-qk-lam}}{\pico\metre}$ y
+$\Lambda^3=\val{s253-qk-lam3-m}\times10^{\val{s253-qk-lam3-e}}\ \mathrm{m^3}$, mientras que cada átomo
+del vapor dispone de $k_\mathrm{B}T/p=\val{s253-qk-v-m}\times10^{\val{s253-qk-v-e}}\ \mathrm{m^3}$. El
+cociente, $q_\mathrm{T}/N=\val{s253-qk-ratio}$, es el número de estados traslacionales por átomo.
+\end{quick}
+
+El hidrógeno en su punto de ebullición, \SI{\val{s253-tb-h2}}{\kelvin}, tiene una longitud de onda
+térmica de \SI{\val{s253-h2-lam}}{\pico\metre} y unos \val{s253-h2-ratio} estados traslacionales por
+molécula, más que el helio, pero todavía pocos frente a los
+$\val{s253-n2b-ratio-m}\times10^{\val{s253-n2b-ratio-e}}$ del nitrógeno en su propio punto de
+ebullición, \SI{\val{s253-tb-n2}}{\kelvin}. Estos recuentos cumplen lo prometido en la
+sección~\ref{sec-ch04-entropy}, que dejó como caso especial las moléculas ligeras que hierven a unos
+pocos kelvins. Al hervir, una molécula pasa del líquido a un vapor en el que solo puede repartirse
+entre unos pocos estados, y por eso gana poca entropía. El factor de
+$\val{s253-tr-ratio-m}\times10^{\val{s253-tr-ratio-e}}$ entre el nitrógeno y el helio en sus puntos de
+ebullición es el producto de dos partes. Una es el mayor volumen por molécula del vapor más caliente,
+un factor de \val{s253-tr-vol} a la misma presión; la sección~\ref{sec-ch04-entropy} corrigió este
+efecto para el nitrógeno expandiendo su vapor hasta el volumen por mol del vapor de benceno, y una
+corrección similar lo eliminaría para el helio. La otra, un factor de aproximadamente \val{s253-tr-lam}
+en $\Lambda^3$, proviene de la mayor longitud de onda térmica de un átomo frío y ligero, y
+probablemente explica buena parte del déficit restante.
+
+\subsection{La rotación}
+
+Una molécula lineal que gira tiene los niveles del rotor rígido de la sección~\ref{sec-ch16-rotor},
+que la sección~\ref{sec-ch22-rotation} escribió como $\varepsilon_J=hc\tilde{B}J(J+1)$
+(ec.~\ref{eq-ch22-rot-terms}), con $2J+1$ estados en el nivel $J$. La suma de sus factores de
+Boltzmann es la \term{función de partición rotacional},
+\begin{eqchain}
+  q_\mathrm{R}&=\sum_{J=0}^{\infty}(2J+1)\eqbreak
+  &\quad\times\mathrm{e}^{-J(J+1)\Theta_\mathrm{R}/T},
+  \label{eq-ch25-trr-qrsum}
+\end{eqchain}
+donde
+\begin{equation}
+  \Theta_\mathrm{R}=\frac{hc\tilde{B}}{k_\mathrm{B}}
+  \label{eq-ch25-trr-thetar}
+\end{equation}
+es la \term{temperatura característica rotacional}, a menudo llamada temperatura rotacional. El primer
+escalón de la escalera, de $J=0$ a $J=1$, es $2k_\mathrm{B}\Theta_\mathrm{R}$. Tomamos como $\tilde{B}$
+la constante rotacional de equilibrio $\tilde{B}_\mathrm{e}$ del rotor rígido, que difiere
+ligeramente de la $\tilde{B}_0$ de la tabla~\ref{tab-ch22-rot-constants}
+(sección~\ref{sec-ch22-rotation}). Con $hc/k_\mathrm{B}=\val{s253-c2}\ \mathrm{cm\,K}$, el nitrógeno
+tiene $\Theta_\mathrm{R}=\SI{\val{s253-tab-n2-th}}{\kelvin}$, mientras que el hidrógeno, el rotor más
+ligero, tiene \SI{\val{s253-h2-th}}{\kelvin}. Solo para el hidrógeno usamos
+$\tilde{B}_0=\val{s253-h2-b0}\ \mathrm{cm^{-1}}$, porque casi todas las moléculas están en el nivel
+vibracional fundamental, cuya constante $\tilde{B}_0$ es un \val{s253-h2-b0pct}\,\% menor que
+$\tilde{B}_\mathrm{e}$ en esta molécula ligera.
+
+Cuando $T$ es muchas veces $\Theta_\mathrm{R}$, los términos vuelven a cambiar poco de un $J$ al
+siguiente, y la suma se convierte en una integral por la primera “Nota de matemáticas” de esta sección.
+La sustitución $u=J(J+1)$ la convierte en $\int_0^\infty\mathrm{e}^{-u\Theta_\mathrm{R}/T}\,\mathrm{d}u$,
+porque la derivada de $J^2+J$ es $2J+1$, de modo que $(2J+1)\,\mathrm{d}J$ es exactamente
+$\mathrm{d}u$, y $u$ va de 0 a $\infty$ igual que $J$. Esta integral de una exponencial vale
+$T/\Theta_\mathrm{R}$ (sección~\ref{sec-ch00-calculus}), así que
+\[
+  q_\mathrm{R}\approx\frac{T}{\Theta_\mathrm{R}}
+\]
+para una molécula cuyos dos extremos son distintos. Por encima de unas pocas veces $\Theta_\mathrm{R}$,
+la suma y la integral corren paralelas (figura~\ref{fig-ch25-trr-qr}), con la suma ligeramente por
+encima. La integral queda un \val{s253-f1-r5}\,\% por debajo a $T=\val{s253-f1-t5}\Theta_\mathrm{R}$ y
+un \val{s253-f1-r10}\,\% por debajo a $\val{s253-f1-t10}\Theta_\mathrm{R}$, y para la mayoría de las
+moléculas la temperatura ambiente queda muy a la derecha en este eje. En el límite opuesto,
+$T\ll\Theta_\mathrm{R}$, solo está poblado $J=0$ y $q_\mathrm{R}$ se acerca a 1; a
+$T=\val{s253-f1-half}\,\Theta_\mathrm{R}$, la suma ya ha bajado a \val{s253-f1-low}.
+
+Leída como un recuento, $T/\Theta_\mathrm{R}$ es aproximadamente el número de estados rotacionales
+situados por debajo de $k_\mathrm{B}T$. Un nivel está bien poblado mientras $J(J+1)\Theta_\mathrm{R}$
+se mantenga por debajo de aproximadamente $T$, lo que se cumple hasta
+$J\approx(T/\Theta_\mathrm{R})^{1/2}$. Los niveles de 0 a $J$ contienen
+$1+3+5+\cdots+(2J+1)=(J+1)^2$ estados (la suma de números impares de la
+sección~\ref{sec-ch17-orbitals}), un número que para $J$ cercano a $(T/\Theta_\mathrm{R})^{1/2}$ es
+aproximadamente $T/\Theta_\mathrm{R}$. Así, la escalera rotacional ofrece muchos más estados que
+niveles poblados, porque cada nivel contiene más estados que el inferior.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch25_03_qr}{\val{s253-f1-alt}}{\val{s253-f1-long}}
+  \caption{La integral $T/\Theta_\mathrm{R}$ cuenta bien los estados rotacionales de una molécula lineal
+  en cuanto $T$ es varias veces $\Theta_\mathrm{R}$. Las curvas son la función de partición rotacional
+  de un rotor rígido heteronuclear en función de la temperatura reducida. La línea continua es la suma
+  sobre los niveles, ecuación~\ref{eq-ch25-trr-qrsum}, y la línea discontinua, la integral. La línea
+  punteada marca $q_\mathrm{R}=1$. En este eje, el nitrógeno a \SI{\val{s253-T}}{\kelvin} está en
+  $T/\Theta_\mathrm{R}=\val{s253-f1-n2}$, y el HCl, en \val{s253-f1-hcl}. Ambos quedan muy a la derecha.}
+  \label{fig-ch25-trr-qr}
+\end{figure}
+
+La fracción de moléculas en cada nivel se deduce de las poblaciones de la
+sección~\ref{sec-ch22-rotation}, que la ecuación~\ref{eq-ch22-rot-pop} da con respecto a $J=0$. Al
+dividir cada una por $q_\mathrm{R}$, la suma de todas ellas, se convierten en fracciones que suman 1,
+\[
+  \frac{N_J}{N}=\frac{(2J+1)\,\mathrm{e}^{-J(J+1)\Theta_\mathrm{R}/T}}{q_\mathrm{R}},
+\]
+donde $N_J$ es el número de moléculas en el nivel $J$. La fracción más grande está cerca del
+$J_\mathrm{max}$ de la ecuación~\ref{eq-ch22-rot-jmax} y, como mostró el recuadro “Idea errónea
+frecuente” de la sección~\ref{sec-ch22-rotation}, no en $J=0$. Al subir la temperatura, las moléculas
+se reparten entre más niveles, y la fracción del nivel más poblado disminuye, en proporción a
+$T^{-1/2}$.
+
+\subsection{Números de simetría}
+
+Para una molécula con dos núcleos idénticos, como el $\mathrm{N_2}$, la
+ecuación~\ref{eq-ch25-trr-qrsum} cuenta el doble de los estados que existen. Intercambiar los dos
+núcleos invierte el enlace, como lo haría media vuelta. Este intercambio conserva el signo de una
+función de onda rotacional de $J$ par y lo invierte para $J$ impar (sección~\ref{sec-ch22-bands}). Los
+núcleos idénticos solo admiten los productos de una función de onda rotacional y una de espín nuclear
+que tienen la simetría que exige su intercambio. En el $\mathrm{N_2}$, eso deja los niveles pares con
+el doble de estados de espín que los impares, y en el $\isotope{16}{O}_2$ falta uno de cada dos
+niveles. En promedio sobre muchos niveles, en ambos casos, una molécula homonuclear tiene la mitad de
+los estados rotacionales que una heteronuclear.
+
+La misma reducción a la mitad, generalizada, la cuenta el \term{número de simetría} $\sigma$, el
+número de rotaciones propias, incluida la identidad, que llevan una molécula a sí misma. Con él, la
+forma de alta temperatura se convierte en
+\begin{equation}
+  q_\mathrm{R}=\frac{T}{\sigma\Theta_\mathrm{R}}.
+  \label{eq-ch25-trr-qr}
+\end{equation}
+En una imagen clásica, $\sigma$ evita que contemos dos veces orientaciones que no pueden distinguirse,
+ya que una molécula de nitrógeno a la que se da media vuelta se ve exactamente igual que antes.
+
+Para una molécula lineal, los giros alrededor del eje molecular no cuentan, porque no mueven ningún
+átomo. Una molécula diatómica heteronuclear, del grupo puntual $C_{\infty\mathrm{v}}$
+(sección~\ref{sec-ch21-pointgroups}), solo tiene entonces la identidad, y $\sigma=\val{s253-tab-co-sig}$.
+Una homonuclear, del grupo $D_{\infty\mathrm{h}}$, añade la media vuelta alrededor de un eje
+perpendicular al enlace, así que $\sigma=\val{s253-tab-n2-sig}$, como para el $\mathrm{CO_2}$ lineal.
+El agua ($C_{2\mathrm{v}}$) tiene la identidad y su media vuelta, $\sigma=\val{s253-p5-sig}$. El
+amoníaco ($C_{3\mathrm{v}}$) tiene la identidad, $C_3$ y $C_3^2$, con lo que
+$\sigma=\val{s253-tab-nh3-sig}$. El metano ($T_\mathrm{d}$) tiene la identidad, $C_3$ y $C_3^2$
+alrededor de cada uno de sus \val{s253-ch4-c3axes} ejes ternarios, y \val{s253-ch4-c2} medias vueltas,
+así que $\sigma=\val{s253-tab-ch4-sig}$. Los planos de simetría y las rotaciones impropias no cuentan,
+porque ningún giro de una molécula puede producir una reflexión.
+
+Una molécula no lineal gira alrededor de tres ejes, con una constante rotacional para cada uno,
+$\tilde{A}$, $\tilde{B}$ y $\tilde{C}$. La misma integral sobre tres coordenadas da
+\begin{eqchain}
+  q_\mathrm{R}&=\frac{\pi^{1/2}}{\sigma}\left(\frac{k_\mathrm{B}T}{hc}\right)^{3/2}\eqbreak
+  &\quad\times\frac{1}{(\tilde{A}\tilde{B}\tilde{C})^{1/2}},
+  \label{eq-ch25-trr-qrnl}
+\end{eqchain}
+que enunciamos sin deducción. Cada eje aporta un factor $(k_\mathrm{B}T/(hc\tilde{B}))^{1/2}$, del
+mismo modo que los dos ejes de una molécula lineal dan $T/\Theta_\mathrm{R}$. Los valores de
+$\Theta_\mathrm{R}$, $\sigma$ y $q_\mathrm{R}$ a temperatura ambiente para siete moléculas se recogen
+en la tabla~\ref{tab-ch25-trr-rot}.
+
+\begin{table}[!tb]
+  \centering
+  \caption{El hidrógeno, el rotor más ligero, solo alcanza \val{s253-h2-qrex} estados rotacionales a
+  temperatura ambiente, mientras que las moléculas más pesadas alcanzan decenas, hasta
+  \val{s253-tab-qrmax} en el caso del CO. La tabla da la temperatura característica rotacional, obtenida
+  de la constante rotacional de equilibrio (para el $\mathrm{H_2}$, de $\tilde{B}_0$). También da el
+  número de simetría, obtenido del grupo puntual, y la función de partición rotacional a
+  \SI{\val{s253-T}}{\kelvin}.}
+  \label{tab-ch25-trr-rot}
+  \tablefont
+  \begin{tabular}{@{}llrrr@{}}
+    \toprule
+    Molécula & Grupo puntual & $\Theta_\mathrm{R}$/K & $\sigma$ & $q_\mathrm{R}$\\
+    \midrule
+    $\mathrm{H_2}$ & $D_{\infty\mathrm{h}}$ & \val{s253-tab-h2-th} & \val{s253-tab-h2-sig} & \val{s253-tab-h2-qr}\\
+    $\mathrm{N_2}$ & $D_{\infty\mathrm{h}}$ & \val{s253-tab-n2-th} & \val{s253-tab-n2-sig} & \val{s253-tab-n2-qr}\\
+    $\mathrm{O_2}$ & $D_{\infty\mathrm{h}}$ & \val{s253-tab-o2-th} & \val{s253-tab-o2-sig} & \val{s253-tab-o2-qr}\\
+    CO & $C_{\infty\mathrm{v}}$ & \val{s253-tab-co-th} & \val{s253-tab-co-sig} & \val{s253-tab-co-qr}\\
+    HCl & $C_{\infty\mathrm{v}}$ & \val{s253-tab-hcl-th} & \val{s253-tab-hcl-sig} & \val{s253-tab-hcl-qr}\\
+    $\mathrm{NH_3}$ & $C_{3\mathrm{v}}$ & ninguna & \val{s253-tab-nh3-sig} & \val{s253-tab-nh3-qr}\\
+    $\mathrm{CH_4}$ & $T_\mathrm{d}$ & ninguna & \val{s253-tab-ch4-sig} & \val{s253-tab-ch4-qr}\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{$q_\mathrm{R}$ a partir de la ecuación~\ref{eq-ch25-trr-qr} para las moléculas lineales
+  y de la ecuación~\ref{eq-ch25-trr-qrnl} para el $\mathrm{NH_3}$ y el $\mathrm{CH_4}$, cuyas tres
+  constantes sustituyen a una sola $\Theta_\mathrm{R}$. A \SI{\val{s253-T}}{\kelvin}, que es solo
+  \val{s253-h2-tt} veces la $\Theta_\mathrm{R}$ del hidrógeno, la suma sobre sus niveles con sus pesos
+  de espín, dividida por los cuatro estados de espín nuclear, da \val{s253-h2-qrex}, un
+  \val{s253-h2-pct}\,\% por encima de la forma de alta temperatura (figura~\ref{fig-ch25-trr-qr}).}
+\end{table}
+
+\begin{misconception}
+\textit{Es tentador leer el número de simetría como una simple corrección del recuento, de modo que
+todos los niveles rotacionales de una molécula homonuclear siguen existiendo y cada uno se cuenta con
+la mitad de su peso.} En el $\isotope{16}{O}_2$, cuyos núcleos no tienen espín, falta por completo uno
+de cada dos niveles (sección~\ref{sec-ch22-bands}). En el $\mathrm{H_2}$, los niveles se dividen en
+dos conjuntos con pesos de espín distintos, como muestra el apartado siguiente. El factor $1/\sigma$
+es lo que ambos casos dan en promedio una vez que hay muchos niveles poblados, y solo entonces.
+\end{misconception}
+
+\begin{example}{Estados al alcance de una molécula de nitrógeno del aire}
+\label{ex-ch25-trr-nitrogen}
+El aire seco a \SI{\val{s253-T}}{\kelvin} y \SI{\val{s253-pstd}}{\bar} tiene la fracción molar
+$x_\mathrm{N_2}=\val{s253-ex-x}$. Halle $q_\mathrm{T}$ para una molécula de $\mathrm{N_2}$ en un litro
+de este aire, el número de estados traslacionales por molécula de $\mathrm{N_2}$ y $q_\mathrm{R}$,
+sabiendo que $\tilde{B}_\mathrm{e}=\val{s253-ex-be}\ \mathrm{cm^{-1}}$.
+
+\step{Método} Hallamos $\Lambda$ con la ecuación~\ref{eq-ch25-trr-lambda}, con $m=M/N_\mathrm{A}$, y
+$q_\mathrm{T}$ con la ecuación~\ref{eq-ch25-trr-qt}. El litro contiene
+$N=x_\mathrm{N_2}pV/(k_\mathrm{B}T)$ moléculas de nitrógeno. Después, $\Theta_\mathrm{R}$ se obtiene
+de la ecuación~\ref{eq-ch25-trr-thetar}, y $q_\mathrm{R}$, de la ecuación~\ref{eq-ch25-trr-qr} con
+$\sigma=\val{s253-tab-n2-sig}$.
+
+\step{Resolución} Al dividir la masa molar, $\val{s253-ex-M}\times10^{-3}\ \mathrm{kg\,mol^{-1}}$, por
+$N_\mathrm{A}=\val{s253-na-m}\times10^{\val{s253-na-e}}\ \mathrm{mol^{-1}}$ se obtiene la masa de una
+molécula, $m=\val{s253-ex-m-m}\times10^{\val{s253-ex-m-e}}\ \mathrm{kg}$. El denominador de la
+ecuación~\ref{eq-ch25-trr-lambda} es
+\begin{align*}
+  &(2\pi mk_\mathrm{B}T)^{1/2}\\*
+  &\quad=(2\pi\times\val{s253-ex-m-m}\times10^{\val{s253-ex-m-e}}\ \mathrm{kg}\\*
+  &\qquad\times\val{s253-kb-m}\times10^{\val{s253-kb-e}}\ \mathrm{J\,K^{-1}}\\*
+  &\qquad\times\val{s253-T}\ \mathrm{K})^{1/2}\\*
+  &\quad=\val{s253-ex-den-m}\times10^{\val{s253-ex-den-e}}\ \mathrm{kg\,m\,s^{-1}},
+\end{align*}
+ya que $(\mathrm{kg\,J})^{1/2}=(\mathrm{kg^2\,m^2\,s^{-2}})^{1/2}$. Al dividir
+$h=\val{s253-h-m}\times10^{\val{s253-h-e}}\ \mathrm{J\,s}$ por este denominador se obtiene
+$\Lambda=\SI{\val{s253-ex-lam}}{\pico\metre}$. Entonces
+$\Lambda^3=\val{s253-ex-lam3-m}\times10^{\val{s253-ex-lam3-e}}\ \mathrm{m^3}$ y, con
+$V=10^{-3}\ \mathrm{m^3}$, $q_\mathrm{T}=\val{s253-ex-qt-m}\times10^{\val{s253-ex-qt-e}}$. Con
+$k_\mathrm{B}T=\val{s253-ex-kt-m}\times10^{\val{s253-ex-kt-e}}\ \mathrm{J}$, el litro contiene
+$N=\val{s253-ex-x}\times10^{5}\ \mathrm{Pa}\times10^{-3}\ \mathrm{m^3}/(k_\mathrm{B}T)$
+${}=\val{s253-ex-N-m}\times10^{\val{s253-ex-N-e}}$ moléculas de nitrógeno, así que
+$q_\mathrm{T}/N=\val{s253-ex-qtn-m}\times10^{\val{s253-ex-qtn-e}}$. Para la rotación,
+$\Theta_\mathrm{R}=\val{s253-c2}\ \mathrm{cm\,K}\times\val{s253-ex-be}\ \mathrm{cm^{-1}}$
+${}=\SI{\val{s253-ex-th}}{\kelvin}$ y
+$q_\mathrm{R}=\SI{\val{s253-T}}{\kelvin}/(\val{s253-tab-n2-sig}\times\SI{\val{s253-ex-th}}{\kelvin})$
+${}=\val{s253-ex-qr}$.
+
+La rotación ofrece muchos menos estados que la traslación, por dos razones. A lo largo de cada
+dirección de movimiento, la molécula tiene $L/\Lambda=\val{s253-ex-l1-m}\times10^{\val{s253-ex-l1-e}}$
+estados. Cada una de sus dos coordenadas rotacionales da solo unos
+$(T/\Theta_\mathrm{R})^{1/2}=\val{s253-ex-rootq}$, porque los escalones rotacionales son mucho mayores
+que los de una molécula en un litro. Además, la molécula tiene tres direcciones de movimiento, pero
+solo dos coordenadas rotacionales.
+
+\vspace{4pt}
+\step{Ahora usted} Repita el cálculo para fluoruro de hidrógeno puro, HF, a
+\SI{\val{s253-T}}{\kelvin} y \SI{\val{s253-pstd}}{\bar}, con $M=\SI{\val{s253-yt-M}}{\gram\per\mole}$ y
+$\tilde{B}_\mathrm{e}=\val{s253-yt-be}\ \mathrm{cm^{-1}}$.
+[Resultado: $\Lambda=\SI{\val{s253-yt-lam}}{\pico\metre}$,
+$q_\mathrm{T}=\val{s253-yt-qt-m}\times10^{\val{s253-yt-qt-e}}$ en un litro,
+$q_\mathrm{T}/N=\val{s253-yt-qtn-m}\times10^{\val{s253-yt-qtn-e}}$,
+$\Theta_\mathrm{R}=\SI{\val{s253-yt-th}}{\kelvin}$ y, con $\sigma=\val{s253-yt-sig}$,
+$q_\mathrm{R}=\val{s253-yt-qr}$.]
+\end{example}
+
+Los estados rotacionales que cuenta $q_\mathrm{R}$ se reparten entre muchos niveles, como dice del
+nitrógeno del aire la apertura del capítulo. Con los pesos de espín de la
+sección~\ref{sec-ch22-bands}, un nivel par del $\mathrm{N_2}$ contiene $\val{s253-wn2-even}$ de la
+fracción $(2J+1)\mathrm{e}^{-J(J+1)\Theta_\mathrm{R}/T}/q_\mathrm{R}$, y un nivel impar,
+$\val{s253-wn2-odd}$; el promedio de estos dos pesos es $1/\sigma$. A \SI{\val{s253-T}}{\kelvin}, el
+nivel más poblado, $J=\val{s253-ex-jpk}$, contiene solo el \val{s253-ex-fpk}\,\% de las moléculas, y
+hacen falta los \val{s253-ex-nlev} niveles de $J=0$ a $J=\val{s253-ex-j90}$ para contener el
+\val{s253-ex-cut}\,\%.
+
+\subsection{Dos formas del hidrógeno}
+
+El hidrógeno, cuyos núcleos son protones de espín un medio, muestra con especial claridad lo que
+representa el número de simetría. Los protones obedecen la misma antisimetría frente
+al intercambio que los electrones (sección~\ref{sec-ch18-pauli}), por lo que la función de onda del
+$\mathrm{H_2}$ debe cambiar de signo cuando se intercambian sus dos núcleos. Como la función de onda
+rotacional conserva su signo para $J$ par y lo invierte para $J$ impar, según se recordó más arriba,
+los niveles pares deben combinarse con el único estado de espín antisimétrico de los dos protones, y
+los niveles impares, con los tres simétricos, los recuentos de la sección~\ref{sec-ch18-pauli}. El caso
+opuesto, el $\mathrm{N_2}$, cuyos núcleos toman el signo más en el intercambio, es el que se desarrolló
+en la sección~\ref{sec-ch22-bands}.
+
+El hidrógeno en niveles pares es el \term{parahidrógeno}, con peso de espín \val{s253-w-para}, y el
+hidrógeno en niveles impares es el \term{ortohidrógeno}, con peso de espín \val{s253-w-ortho}. En el
+equilibrio, la fracción molar de parahidrógeno es la parte de $q_\mathrm{para}$ en el total, con cada
+suma multiplicada por su peso de espín,
+\begin{align*}
+  x_\mathrm{para}&=q_\mathrm{para}/(q_\mathrm{para}+q_\mathrm{orto}),\\*
+  q_\mathrm{para}&=\sum_{J\ \mathrm{par}}(2J+1)\,\mathrm{e}^{-J(J+1)\Theta_\mathrm{R}/T},\\*
+  q_\mathrm{orto}&=\val{s253-w-ortho}\sum_{J\ \mathrm{impar}}(2J+1)\,\mathrm{e}^{-J(J+1)\Theta_\mathrm{R}/T}.
+\end{align*}
+A alta temperatura, las dos sumas sobre $J$ se igualan, y el cociente entre orto y para se acerca al
+cociente de los números de estados de espín, \val{s253-ratio-hi}, es decir, a una fracción de para de
+\val{s253-xp-hi}. A baja temperatura solo está poblado $J=0$, y el hidrógeno en equilibrio es
+parahidrógeno puro (figura~\ref{fig-ch25-trr-para}). En su punto de ebullición, el hidrógeno es para
+en un \val{s253-xp-tb}\,\%. El cambio entre los dos límites ocurre donde $T$ es comparable con
+$\Theta_\mathrm{R}$, lo que para el hidrógeno, el rotor más ligero, sucede cerca del punto de
+ebullición del nitrógeno.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch25_03_para}{\val{s253-f2-alt}}{\val{s253-f2-long}}
+  \caption{El hidrógeno frío en equilibrio es casi todo parahidrógeno, mientras que el hidrógeno
+  caliente se estabiliza en un \val{s253-xp-hi-pct}\,\% de para, la proporción de los estados de espín.
+  La línea continua es el porcentaje de parahidrógeno en el equilibrio, calculado a partir de los
+  niveles del rotor rígido con $\tilde{B}_0$. La línea discontinua es su límite de alta temperatura. Los
+  círculos vacíos son valores tabulados calculados a partir de los niveles medidos. Se apartan de la
+  curva en aproximadamente \val{s253-f2-dev} puntos porcentuales como máximo. Las líneas punteadas
+  marcan los puntos de ebullición normales del hidrógeno y del nitrógeno.}
+  \label{fig-ch25-trr-para}
+\end{figure}
+
+El orto- y el parahidrógeno se comportan como dos gases y no como uno, porque convertir uno en el otro
+requiere que cambie un espín nuclear. Las fuerzas en una colisión actúan sobre los electrones y sobre
+las posiciones de los núcleos, y probablemente se acoplan solo débilmente a los espines nucleares. Por
+eso, las colisiones en hidrógeno puro casi nunca convierten una forma en la otra. El hidrógeno
+enfriado desde la temperatura ambiente conserva durante mucho tiempo su mezcla de alta temperatura, a
+menos que haya un catalizador; las sustancias paramagnéticas aceleran la conversión.
+
+\begin{practice}{Almacenamiento de hidrógeno líquido}
+El hidrógeno líquido obtenido a partir de gas a temperatura ambiente sin catalizador conserva la
+mezcla de alta temperatura de la figura~\ref{fig-ch25-trr-para}, con una fracción molar de
+ortohidrógeno de \val{s253-ip-xo}. En un tanque, sus moléculas orto caen lentamente de $J=1$ a $J=0$,
+y, según los niveles del rotor rígido, cada mol que se convierte libera
+$N_\mathrm{A}hc\times2\tilde{B}=\val{s253-ip-step}\ \mathrm{kJ\,mol^{-1}}$. Por lo tanto, la conversión
+completa del líquido libera $\val{s253-ip-xo}\times\val{s253-ip-step}$
+${}=\val{s253-ip-heat}\ \mathrm{kJ\,mol^{-1}}$, un \val{s253-ip-ratio-pct}\,\% más que los
+$\val{s253-dvaph-h2}\ \mathrm{kJ\,mol^{-1}}$ necesarios para hervirlo
+(sección~\ref{sec-ch04-entropy}). La constante de velocidad medida de la conversión no catalizada da
+una conversión inicial de aproximadamente el \val{s253-ip-rate}\,\% de las moléculas del líquido por
+hora, lo que, según nuestra estimación, evaporaría aproximadamente el \val{s253-ip-boil}\,\% del
+líquido por hora. Por eso, el hidrógeno destinado al almacenamiento se convierte en parahidrógeno
+sobre un catalizador paramagnético durante la licuefacción, antes de llegar a tanques como el de la
+figura~\ref{fig-ch25-trr-sphere}.
+\end{practice}
+
+\begin{figure}[!tb]
+  \centering
+  \figphoto{lh2_sphere_artemis2_lc39b_2026.jpg}{Fotografía de un gran tanque esférico blanco con el
+  rótulo de hidrógeno licuado y, al fondo, un cohete en su plataforma de lanzamiento.}{Una esfera
+  blanca de varios pisos de altura se alza sobre columnas blancas detrás de un bastidor de tuberías
+  grises marcadas como de hidrógeno. Unas letras rojas en la esfera anuncian, en inglés, hidrógeno
+  licuado y gas inflamable, y detrás de ella se ve en parte una segunda esfera. A la izquierda, al otro
+  lado de un campo de hierba seca y parda, el cohete Artemis II, naranja y blanco, está en su
+  plataforma de lanzamiento junto a su torre de servicio, entre torres de protección contra rayos y un
+  depósito de agua elevado, bajo un cielo azul despejado.}
+  \caption{El hidrógeno se convierte en parahidrógeno sobre un catalizador durante la licuefacción,
+  porque el calor que liberaría su lenta conversión en el tanque supera el calor necesario para hervir
+  el líquido. La foto muestra una esfera de almacenamiento de hidrógeno líquido en el Complejo de Lanzamiento 39B
+  del Centro Espacial Kennedy. Al fondo, el cohete Artemis II está en su plataforma.}
+  \label{fig-ch25-trr-sphere}
+\end{figure}

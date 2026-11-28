@@ -1,0 +1,483 @@
+% Kapitel 8, Abschnitt 8.4 Berechnung von Gleichgewichtszusammensetzungen (deutsche Übersetzung,
+% 2026-11-22; aus book/src/ch08_04.tex, commit 976908b). Jede Zahl kommt über \val{s84-...} aus
+% compute/ch08/ch08_04.py. Die Wortwerte s84-q-side1..3 (über/unter) und s84-q-nreal (zwei) erhalten
+% ihre deutsche Form in strings/ch08_04.py.
+\section{Berechnung von Gleichgewichtszusammensetzungen}\label{sec-ch08-compositions}
+\keyidea{Schreiben wir jede Stoffmenge als Funktion der Reaktionslaufzahl, so wird jede
+Gleichgewichtskonstante zu einer Gleichung in den Laufzahlen, und die Nullstelle im zulässigen
+Intervall liefert die Gleichgewichtszusammensetzung.}
+Bei \SI{\val{s84-T}}{\kelvin} beträgt die Gleichgewichtskonstante der Ammoniaksynthese nur
+$K=\val{s84-K700-mant}\times10^{\val{s84-K700-exp}}$, und doch besteht das Gleichgewichtsgemisch bei
+dieser Temperatur und \SI{\val{s84-p}}{\bar} zu \val{s84-y200pct}\,\% aus Ammoniak, wenn die Gase als
+ideal behandelt werden; behandelt man sie als reales Gasgemisch, ist der Anteil etwas größer. Die Konstante allein
+verrät das nicht, weil sie einen Quotienten von Partialdrücken festlegt, nicht die Stoffmengen
+selbst. Um von $K$ zu einer Zusammensetzung zu gelangen, brauchen wir eine Buchführung, in der sich die
+Stoffmenge jedes Stoffes durch eine einzige Unbekannte ausdrücken lässt: die Reaktionslaufzahl aus
+Abschnitt~\ref{sec-ch03-transitions}. In $K$ eingesetzt, ergeben die Stoffmengen eine Gleichung in
+dieser Unbekannten. In einfachen Fällen ist die Gleichung quadratisch, im Allgemeinen ein Polynom höheren Grades,
+dessen Nullstelle wir numerisch bestimmen. Zwei Reaktionen mit gemeinsamen Stoffen brauchen zwei
+Laufzahlen und zwei Gleichungen, die gemeinsam gelöst werden. Dieselbe Buchführung erklärt, warum die
+Ammoniakanlagen, deren Produkt etwa die halbe Welt ernährt, so betrieben werden, wie sie betrieben
+werden.
+
+\subsection{Buchführung mit der Reaktionslaufzahl}
+
+Während eine Reaktion fortschreitet, ändert sich jede Stoffmenge im Gleichschritt mit jeder anderen,
+proportional zu ihrem stöchiometrischen Koeffizienten: $\Delta n_\mathrm{B}=\nu_\mathrm{B}\Delta\xi$
+(Abschnitt~\ref{sec-ch03-transitions}). Ausgehend von den Stoffmengen $n_\mathrm{B}(0)$ bei
+$\xi=0$ ist die Stoffmenge jedes Stoffes bei der Laufzahl $\xi$ gleich
+\begin{equation}
+  n_\mathrm{B}=n_\mathrm{B}(0)+\nu_\mathrm{B}\xi,
+  \label{eq-ch08-cmp-amounts}
+\end{equation}
+wobei $\nu_\mathrm{B}$ für einen Reaktanten negativ und für ein Produkt positiv ist. Die Summe der
+Stoffmengen aller Gase ist die Gesamtstoffmenge $n$, die sich um $\Delta\nu_\mathrm{g}\,\xi$ ändert
+(Abschnitt~\ref{sec-ch03-transitions}). Der Stoffmengenanteil jedes Gases ist dann
+$x_\mathrm{B}=n_\mathrm{B}/n$ (Gl.~\ref{eq-ch01-ide-molefrac}) und sein Partialdruck
+$p_\mathrm{B}=x_\mathrm{B}p$ (Gl.~\ref{eq-ch01-ide-partial}). Jede Größe in der
+Gleichgewichtskonstante ist somit eine Funktion der einen Unbekannten $\xi$.
+
+Nicht jeder Wert von $\xi$ beschreibt ein reales Gemisch, weil keine Stoffmenge negativ sein kann.
+Ein Reaktant ist aufgebraucht, wenn $\xi$ seine Anfangsstoffmenge geteilt durch $|\nu_\mathrm{B}|$
+erreicht. Läuft die Reaktion rückwärts, so ist ein anfangs vorhandenes Produkt aufgebraucht, wenn
+$\xi$ auf minus seine Anfangsstoffmenge geteilt durch $\nu_\mathrm{B}$ fällt. Die physikalisch
+möglichen Laufzahlen liegen daher im Intervall
+\begin{align}
+  \xi&\ge-\min_\text{Produkte}\frac{n_\mathrm{B}(0)}{\nu_\mathrm{B}},\nonumber\\
+  \xi&\le\min_\text{Reaktanten}\frac{n_\mathrm{B}(0)}{|\nu_\mathrm{B}|},
+  \label{eq-ch08-cmp-limits}
+\end{align}
+wobei jedes Minimum über die darunter genannten Stoffe gebildet wird. Ist anfangs kein Produkt
+vorhanden, so ist die untere Grenze null.
+
+\begin{table}[!tb]
+  \centering
+  \caption{In einer Umsatztabelle ist jede Stoffmenge und mit ihr jeder Stoffmengenanteil eine
+  Funktion der einen Unbekannten $x=\xi/\mathrm{mol}$. Die Tabelle gilt für die Ammoniaksynthese,
+  $\mathrm{N_2}+3\,\mathrm{H_2}\rightleftharpoons2\,\mathrm{NH_3}$, ausgehend von einem
+  Einsatzgemisch aus \SI{1}{\mole} Stickstoff und \SI{3}{\mole} Wasserstoff.}
+  \label{tab-ch08-cmp-nh3}
+  \tablefont
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Stoff & $n_\mathrm{B}(0)$/mol & $n_\mathrm{B}$/mol & \textit{x}\textsubscript{B}\\
+    \midrule
+    N$_2$ & 1 & $1-x$ & $\dfrac{1-x}{4-2x}$\\[6pt]
+    H$_2$ & 3 & $3-3x$ & $\dfrac{3-3x}{4-2x}$\\[6pt]
+    NH$_3$ & 0 & $2x$ & $\dfrac{2x}{4-2x}$\\[6pt]
+    Summe & 4 & $4-2x$ & 1\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{Die stöchiometrischen Koeffizienten $\nu_\mathrm{B}$ sind $-1$, $-3$ und $+2$; die
+  Gesamtstoffmenge ändert sich um $\Delta\nu_\mathrm{g}\,x=-2x$.}
+\end{table}
+
+Als Tabelle mit einer Zeile pro Stoff angeordnet, ist diese Buchführung eine \term{Umsatztabelle}.
+Sie ist die allgemeine Form der Tabelle mit Anfangs-, Änderungs- und Gleichgewichtswerten aus der
+allgemeinen Chemie (engl. \engl{\textit{ICE table}}). Tabelle~\ref{tab-ch08-cmp-nh3} gibt sie für die
+Ammoniaksynthese aus einem Einsatzgemisch von \SI{1}{\mole} Stickstoff und \SI{3}{\mole} Wasserstoff
+an. Um die Algebra übersichtlich zu halten, schreiben wir die Laufzahl als reine Zahl
+$x=\xi/\mathrm{mol}$, ohne Index, was sie von einem Stoffmengenanteil $x_\mathrm{B}$ unterscheidet.
+Beide Reaktanten sind bei $x=1$ zugleich aufgebraucht, nach Gl.~\ref{eq-ch08-cmp-limits} liegen die
+möglichen Laufzahlen also zwischen 0 und 1. Die Gesamtstoffmenge nimmt von \SI{4}{\mole} in Richtung
+\SI{2}{\mole} ab, und diese schrumpfende Gesamtmenge ist der Grund, warum die Verdichtung die
+Produkte begünstigt, wie Abschnitt~\ref{sec-ch08-shifting} dargelegt hat.
+
+Dasselbe Gleichgewichtsgemisch lässt sich auch von der anderen Seite der Reaktion her erreichen. Ein
+Gefäß mit \SI{2}{\mole} reinem
+Ammoniak enthält anfangs nur Produkte; seine Laufzahl reicht nach Gl.~\ref{eq-ch08-cmp-limits} also
+von $-1$ bis 0. Das Ammoniak zersetzt sich, bis der Quotient $K$ erreicht. Seine Stoffmengen,
+$-x$, $-3x$ und $2+2x$, sind die von Tabelle~\ref{tab-ch08-cmp-nh3} mit um eins verschobenem $x$,
+weil beide Gefäße dieselben Atome enthalten. Beide enden daher bei derselben Zusammensetzung. Die
+Laufzahl selbst hängt davon ab, wo die Buchführung beginnt, das Gleichgewichtsgemisch dagegen nicht.
+
+\subsection{Eine Reaktion, eine quadratische Gleichung}
+
+Für ideale Gase ist die Aktivität jedes Gases sein Partialdruck geteilt durch $p^\circ$
+(Abschnitt~\ref{sec-ch08-constant}); mit $p_\mathrm{B}=x_\mathrm{B}p$ wird die
+Gleichgewichtskonstante also zu einem Quotienten von Stoffmengenanteilen mal einer Potenz des Drucks.
+Setzen wir die Stoffmengenanteile einer Umsatztabelle ein, so ergibt sich eine Gleichung allein in
+$x$. Die Dissoziation von Distickstofftetroxid,
+$\mathrm{N_2O_4(g)}$ ${}\rightleftharpoons2\,\mathrm{NO_2(g)}$, zeigt das Verfahren in seiner
+einfachsten Form, weil ihre Gleichung in der Laufzahl nur quadratisch ist.
+
+\begin{example}{Distickstofftetroxid unter einem Kolben}
+\label{ex-ch08-cmp-n2o4}
+Ein Zylinder mit Kolben enthält Distickstofftetroxid bei \SI{\val{s84-n-T}}{\kelvin}, und der
+Kolben hält den Gesamtdruck bei \SI{\val{s84-ex-pa}}{\bar}. Welcher Anteil des
+$\mathrm{N_2O_4}$ ist im Gleichgewicht dissoziiert, und wie groß ist der Stoffmengenanteil von
+$\mathrm{NO_2}$? Wiederholen Sie die Rechnung für einen Kolben, der den Druck bei
+\SI{\val{s84-ex-pb}}{\bar} hält.
+
+\step{Vorgehen} Die Umsatztabelle für \SI{1}{\mole} $\mathrm{N_2O_4}$ aufstellen, ihre
+Stoffmengenanteile in $K$ einsetzen und diejenige Nullstelle der entstehenden quadratischen Gleichung
+behalten, die zwischen 0 und 1 liegt. Die Gleichgewichtskonstante $K=\val{s84-n-K}$ stammt aus
+Beispiel~\ref{ex-ch08-rgk-n2o4}.
+
+\step{Lösung} Die Stoffmengen in Mol sind $1-x$ für $\mathrm{N_2O_4}$ und $2x$ für $\mathrm{NO_2}$,
+mit der Summe $1+x$; also ist $x_\mathrm{NO_2}=2x/(1+x)$ und $x_\mathrm{N_2O_4}=(1-x)/(1+x)$. Mit
+$\Delta\nu_\mathrm{g}=+1$ ist
+\begin{eqchain*}
+  K&=\frac{x_\mathrm{NO_2}^2}{x_\mathrm{N_2O_4}}\,\frac{p}{p^\circ}
+  =\frac{4x^2}{(1+x)(1-x)}\,\frac{p}{p^\circ}\eqbreak
+  &=\frac{4x^2}{1-x^2}\,\frac{p}{p^\circ},
+\end{eqchain*}
+wobei $(1+x)(1-x)=1-x^2$ verwendet wurde. Ausmultiplizieren ergibt die quadratische Gleichung
+$(4p/p^\circ+K)\,x^2-K=0$. Ihre Nullstellen, $x=\pm\sqrt{K/(4p/p^\circ+K)}$, unterscheiden sich nur im
+Vorzeichen, und nur die positive liegt zwischen 0 und 1. Bei \SI{\val{s84-ex-pa}}{\bar} lautet die
+quadratische Gleichung $\val{s84-ex-ca}\,x^2=\val{s84-n-K}$, also ist $x=\val{s84-ex-xa}$. Demnach sind
+\val{s84-ex-pcta}\,\% des $\mathrm{N_2O_4}$ dissoziiert, und es ist
+$x_\mathrm{NO_2}=2x/(1+x)=\val{s84-ex-ya}$. Bei \SI{\val{s84-ex-pb}}{\bar} lautet sie
+$\val{s84-ex-cb}\,x^2=\val{s84-n-K}$, also ist $x=\val{s84-ex-xb}$; dann sind \val{s84-ex-pctb}\,\%
+dissoziiert, und es ist $x_\mathrm{NO_2}=\val{s84-ex-yb}$.
+
+Die Laufzahl bei \SI{\val{s84-ex-pa}}{\bar} markiert das Minimum der freien Enthalpie, das
+Abschnitt~\ref{sec-ch08-constant} gegen $\xi$ aufgetragen hat; hier finden wir es ohne die Auftragung. Senken wir den Druck auf ein Zehntel, so wird der dissoziierte Anteil mehr als verdoppelt,
+weil die Reaktion aus einem Mol Gas zwei macht; das ist das Argument von
+Abschnitt~\ref{sec-ch08-shifting} in Zahlen.
+
+\medskip
+\step{Jetzt Sie} Bei welchem Gesamtdruck ist bei \SI{\val{s84-n-T}}{\kelvin} die Hälfte des
+$\mathrm{N_2O_4}$ dissoziiert? [Ergebnis: \SI{\val{s84-yt-p}}{\bar}]
+\end{example}
+
+\subsection{Ammoniak unter Reaktorbedingungen}
+
+Die Ammoniaksynthese folgt denselben Schritten wie das Beispiel, mit mehr Algebra. Wir nehmen die
+Reaktorbedingungen des Kapitels,
+\SI{\val{s84-T}}{\kelvin} und \SI{\val{s84-p}}{\bar}; dieser Druck ist typisch für den industriellen
+Bereich. Das Doppelte der freien Standardbildungsenthalpie von Ammoniak bei
+\SI{\val{s84-T}}{\kelvin} ergibt
+$\Delta_\mathrm{r}G^\circ=\SI{\val{s84-K700-dG}}{\kilo\joule\per\mole}$ und
+$K=\val{s84-K700-mant}\times10^{\val{s84-K700-exp}}$. Mit $\Delta\nu_\mathrm{g}=-2$ und den
+Stoffmengenanteilen aus Tabelle~\ref{tab-ch08-cmp-nh3} wird die Gleichgewichtsbedingung
+(Abschnitt~\ref{sec-ch08-constant}) zu
+\begin{eqchain}
+  K&=\frac{x_\mathrm{NH_3}^2}{x_\mathrm{N_2}\,x_\mathrm{H_2}^3}\left(\frac{p^\circ}{p}\right)^2\eqbreak
+  &=\frac{4x^2(4-2x)^2}{27(1-x)^4}\left(\frac{p^\circ}{p}\right)^2.
+  \label{eq-ch08-cmp-nh3}
+\end{eqchain}
+Die zweite Zeile folgt, weil jeder Stoffmengenanteil die Gesamtmenge $4-2x$ im Nenner hat, zweimal
+beim Ammoniak und viermal bei den Reaktanten, was $(4-2x)^2$ im Zähler übrig lässt, und weil
+$(3-3x)^3=27(1-x)^3$ ist.
+
+Ausmultipliziert ist Gl.~\ref{eq-ch08-cmp-nh3} eine Gleichung vierten Grades in $x$, für dieses
+Einsatzgemisch gibt es aber eine Abkürzung. Multiplizieren wir beide Seiten mit
+$27(p/p^\circ)^2(1-x)^4$ und schreiben $2x(4-2x)=4x(2-x)$, so ergibt sich
+\[
+  27K\left(\frac{p}{p^\circ}\right)^2(1-x)^4=\bigl[4x(2-x)\bigr]^2,
+\]
+wobei beide Seiten vollständige Quadrate sind. Ihre positiven Quadratwurzeln sind gleich, und mit
+$s=\sqrt{27K}\,p/p^\circ$ bleibt
+\[
+  4x(2-x)=s\,(1-x)^2.
+\]
+Ausmultiplizieren und Ordnen nach Potenzen von $x$ ergibt die quadratische Gleichung
+$(4+s)x^2-(8+2s)x+s=0$, deren Nullstellen sich mit der Lösungsformel für quadratische Gleichungen
+zu $x=1\pm2/\sqrt{4+s}$ vereinfachen. Bei \SI{\val{s84-p}}{\bar} ist
+$s=\val{s84-cl-s}$, und von den beiden Nullstellen, $x=\val{s84-cl-x}$ und $x=\val{s84-cl-x2}$,
+liegt nur die erste zwischen 0 und 1. Der Stoffmengenanteil des Ammoniaks ist dann
+$x_\mathrm{NH_3}=2x/(4-2x)=\val{s84-y200}$, und \val{s84-conv200}\,\% des Stickstoffs und
+Wasserstoffs haben reagiert. Bei \SI{\val{s84-plow}}{\bar} ergibt dieselbe Rechnung $x=\val{s84-x1}$
+und $x_\mathrm{NH_3}=\val{s84-y1}$.
+
+Die Näherung „$x$ ist klein“ der allgemeinen Chemie funktioniert beim niedrigeren Druck und versagt
+beim höheren. Für $x\ll1$ wird die Gleichung $4x(2-x)=s(1-x)^2$ zu
+$8x\approx s$. Bei \SI{\val{s84-plow}}{\bar} ist $s=\val{s84-sm-s1}$ und $x\approx\val{s84-sm-x1}$,
+in guter Übereinstimmung mit dem exakten Wert \val{s84-x1}. Bei \SI{\val{s84-p}}{\bar} ergibt
+dieselbe Näherung $x\approx\val{s84-sm-x200}$, mehr, als das Einsatzgemisch liefern kann. Eine
+genäherte Nullstelle sollte daher stets am Intervall von Gl.~\ref{eq-ch08-cmp-limits} und an der
+Größe der vernachlässigten Terme geprüft werden.
+
+\begin{misconception}
+\textit{Man meint leicht, dass eine Reaktion mit kleiner Gleichgewichtskonstante, etwa
+$K=\val{s84-K700-mant}\times10^{\val{s84-K700-exp}}$, fast kein Produkt liefert.} Bei einer Reaktion,
+bei der sich die Gasstoffmenge ändert, legt nicht $K$ allein die Zusammensetzung fest, sondern $K$ zusammen
+mit dem Druck, der über $(p/p^\circ)^{\Delta\nu_\mathrm{g}}$ eingeht. Die Ammoniaksynthese bei
+\SI{\val{s84-T}}{\kelvin} ergibt $x_\mathrm{NH_3}=\val{s84-y1}$ bei
+\SI{\val{s84-plow}}{\bar}, aber \val{s84-y200} bei \SI{\val{s84-p}}{\bar}, mit demselben $K$. Nur bei
+einer Reaktion mit $\Delta\nu_\mathrm{g}=0$, etwa der Wassergas-Shift-Reaktion,
+$\mathrm{CO}+\mathrm{H_2O}$ ${}\rightleftharpoons\mathrm{CO_2}+\mathrm{H_2}$, legt $K$ allein die
+Zusammensetzung für ein gegebenes Einsatzgemisch fest.
+\end{misconception}
+
+Dieser Anstieg des Ammoniakanteils auf das \val{s84-yratio}-Fache ist weit kleiner als der Faktor
+$(p/p^\circ)^2=\val{s84-pfac-mant}\times10^{\val{s84-pfac-exp}}$, mit dem dieselbe Verdichtung den
+Quotienten der Stoffmengenanteile im Gleichgewicht multipliziert (Abschnitt~\ref{sec-ch08-shifting}).
+Solange Ammoniak knapp ist, geht sein Stoffmengenanteil quadratisch in den Quotienten ein, während
+sich die Reaktanten kaum ändern; also wächst $x_\mathrm{NH_3}$ proportional zu $p$. Bei hohem Druck
+werden die Reaktanten selbst knapp, und das Wachstum verlangsamt sich.
+
+Auch mit einem inerten Gas im Einsatzgemisch bleibt der Weg über die Quadratwurzel offen. Geben wir dem Einsatzgemisch von
+Tabelle~\ref{tab-ch08-cmp-nh3} noch \SI{\val{s84-ar-a}}{\mole} Argon zu, so hat jeder Stoffmengenanteil
+die Gesamtmenge $\val{s84-ar-n0}-2x$ im Nenner, beide Seiten der Gleichung bleiben vollständige
+Quadrate, und die quadratische Gleichung ergibt bei \SI{\val{s84-T}}{\kelvin} und
+\SI{\val{s84-p}}{\bar} den Wert $x_\mathrm{NH_3}=\val{s84-ar-y}$ statt \val{s84-y200}. Das Argon
+verdünnt die reagierenden Gase und wirkt daher wie ein niedrigerer Druck
+(Abschnitt~\ref{sec-ch08-shifting}). Nur ein anderes Mengenverhältnis im Einsatzgemisch als das
+$1{:}3$ der Gleichung macht die Abkürzung zunichte. Ein wasserstoffarmes Einsatzgemisch,
+$1{:}\val{s84-q-h}$, ersetzt $3-3x$ in Tabelle~\ref{tab-ch08-cmp-nh3} durch $\val{s84-q-h}-3x$ und
+die Summe durch $3-2x$, und Gl.~\ref{eq-ch08-cmp-nh3} wird zu
+\begin{align*}
+  K&=\frac{4x^2(3-2x)^2}{(1-x)(2-3x)^3}\left(\frac{p^\circ}{p}\right)^2,
+\end{align*}
+einer echten Gleichung vierten Grades. Jetzt ist der Wasserstoff zuerst aufgebraucht, bei
+$x=\val{s84-q-hi}$, und die Gleichung muss numerisch gelöst werden.
+
+\begin{mathnote}
+Abschnitt~\ref{sec-ch01-vdw} hat eine Nullstelle durch Intervallhalbierung bestimmt: Ein
+Intervall, in dem eine Funktion das Vorzeichen wechselt, wurde immer wieder halbiert. Für ein
+Gleichgewicht ist das Intervall durch Gl.~\ref{eq-ch08-cmp-limits} gegeben, und die Funktion ist
+$Q-K$, wobei $Q$ der Reaktionsquotient ist. Für ideale Gase steigt $Q(\xi)$ monoton von null am
+unteren Ende, wo ein Produkt fehlt, bis unendlich am oberen Ende, wo ein Reaktant aufgebraucht ist;
+$Q-K$ wechselt also genau einmal das Vorzeichen, und die Intervallhalbierung findet stets die eine
+physikalische Nullstelle. Eine Routine, die alle Nullstellen des Polynoms liefert, etwa
+\texttt{numpy.roots}, gibt auch Nullstellen außerhalb des Intervalls zurück; sie würden eine
+Stoffmenge negativ machen und werden verworfen.
+\end{mathnote}
+
+Für das Einsatzgemisch $1{:}\val{s84-q-h}$ bei \SI{\val{s84-T}}{\kelvin} und \SI{\val{s84-p}}{\bar}
+reicht das Intervall von 0 bis \val{s84-q-hi}. Seine Enden werden nie ausgewertet, weil $Q$ am einen
+null und am anderen unendlich ist; man weiß also, dass $Q-K$ bei $x=0$ negativ und bei
+$x=\val{s84-q-hi}$ positiv ist. In der Mitte, bei $x=\val{s84-q-m1}$, ist
+$Q=\val{s84-q-Q1-mant}\times10^{\val{s84-q-Q1-exp}}$ und liegt damit \val{s84-q-side1} $K$; also
+ist $Q-K$ positiv, und die Nullstelle liegt in der unteren Hälfte. Bei $x=\val{s84-q-m2}$ ist
+$Q=\val{s84-q-Q2-mant}\times10^{\val{s84-q-Q2-exp}}$ und liegt \val{s84-q-side2} $K$, und bei
+$x=\val{s84-q-m3}$ ist $Q=\val{s84-q-Q3-mant}\times10^{\val{s84-q-Q3-exp}}$, noch immer
+\val{s84-q-side3} $K$; die Nullstelle liegt also zwischen \val{s84-q-m3} und \val{s84-q-m1}. Jeder
+Schritt halbiert das Intervall, $n$ Schritte verkleinern es also um den Faktor $2^n$. Nach
+\val{s84-q-n} Schritten (einem Faktor von \val{s84-q-2n}) ist das Intervall nur noch
+$\val{s84-q-w-mant}\times10^{\val{s84-q-w-exp}}$ breit; damit ist die Nullstelle $x=\val{s84-q-x}$
+genauer festgelegt, als es die zwei signifikanten Stellen von $K$ rechtfertigen, und weitere Schritte
+fügten nur bedeutungslose Ziffern hinzu.
+
+Setzen wir die Nullstelle wieder ein, so ergibt sich
+$Q=\val{s84-q-back-mant}\times10^{\val{s84-q-back-exp}}$. Auf die beiden Stellen genau, die $K$ trägt,
+ist das gleich $K$. Die Gleichung vierten Grades hat \val{s84-q-nreal} reelle Nullstellen, und die zweite,
+\val{s84-q-out}, liegt jenseits des Punkts, an dem der Wasserstoff aufgebraucht ist. Der
+Stoffmengenanteil des Ammoniaks beträgt $x_\mathrm{NH_3}=2x/(3-2x)=\val{s84-q-y}$, etwas weniger als
+der Wert \val{s84-y200} beim Einsatzgemisch $1{:}3$. Für
+ideale Gase liefert das stöchiometrische Einsatzgemisch am meisten Ammoniak, wie
+\ref{prc-ch08-cmp-ratio} zeigt.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch08_04_ammonia}{\val{s84-fig-alt}}{\val{s84-fig-long}}
+  \caption{Der Gleichgewichtsanteil des Ammoniaks steigt mit dem Druck und fällt mit der Temperatur.
+  Aufgetragen ist der Stoffmengenanteil des Ammoniaks für ein Einsatzgemisch $1{:}3$ aus Stickstoff
+  und Wasserstoff. Er ist für ideale Gase mit $K$ aus den freien Bildungsenthalpien der
+  JANAF-Tabellen berechnet, wie in Abbildung~\ref{fig-ch08-shf-ammonia}. Die durchgezogene Kurve
+  gilt für \SI{\val{s84-fT1}}{\kelvin} ($K={\val{s84-K600-mant}\times10^{\val{s84-K600-exp}}}$), die
+  gestrichelte für \SI{\val{s84-T}}{\kelvin}
+  ($K={\val{s84-K700-mant}\times10^{\val{s84-K700-exp}}}$) und die strichpunktierte für
+  \SI{\val{s84-fT3}}{\kelvin} ($K={\val{s84-K800-mant}\times10^{\val{s84-K800-exp}}}$). Der gefüllte
+  Kreis markiert die Reaktorbedingungen dieses Kapitels, \SI{\val{s84-T}}{\kelvin} und
+  \SI{\val{s84-p}}{\bar}, und das schattierte Band die Drücke industrieller Reaktoren. Die
+  Druckachse ist logarithmisch.}
+  \label{fig-ch08-cmp-ammonia}
+\end{figure}
+
+Wiederholen wir die Rechnung bei anderen Drücken und Temperaturen, so ergibt sich
+Abbildung~\ref{fig-ch08-cmp-ammonia}. Bei \SI{\val{s84-p}}{\bar} fällt der Ammoniakanteil von
+\val{s84-f-y600-200} bei \SI{\val{s84-fT1}}{\kelvin} auf \val{s84-f-y800-200} bei
+\SI{\val{s84-fT3}}{\kelvin}, weil
+die exotherme Reaktion bei höherer Temperatur ein kleineres $K$ hat (Abschnitt~\ref{sec-ch08-shifting}).
+Jede Kurve steigt mit dem Druck. Auf der logarithmischen Achse beginnt jede fast flach, wo
+$x_\mathrm{NH_3}$ proportional zu $p$ wächst, und steigt dann immer steiler an; nur die Kurve für
+\SI{\val{s84-fT1}}{\kelvin} flacht innerhalb des gezeigten Bereichs ab, weil die Reaktanten knapp
+werden.
+
+\subsection{Gekoppelte Gleichgewichte}
+
+Der meiste Wasserstoff für die Ammoniaksynthese stammt aus der Dampfreformierung von Erdgas, bei der
+Methan und Wasserdampf an einem Katalysator reagieren. Zwei Reaktionen laufen zugleich ab: die
+Reformierung selbst,
+$\mathrm{CH_4(g)}+\mathrm{H_2O(g)}$ ${}\rightleftharpoons\mathrm{CO(g)}+3\,\mathrm{H_2(g)}$
+(Reaktion 1), und die Wassergas-Shift-Reaktion,
+$\mathrm{CO(g)}+\mathrm{H_2O(g)}$ ${}\rightleftharpoons\mathrm{CO_2(g)}+\mathrm{H_2(g)}$
+(Reaktion 2), die das von der ersten gebildete Kohlenstoffmonoxid verbraucht. Jede Reaktion
+ändert die Stoffmengen, die in den Quotienten der anderen eingehen, sodass sich keine allein lösen
+lässt. Reaktionen, die gemeinsame Stoffe haben und zusammen ins Gleichgewicht kommen, bilden
+\term{gekoppelte Gleichgewichte}. Jede braucht ihre eigene Laufzahl ($\xi_1$ und $\xi_2$), und die
+Stoffmenge jedes Stoffes sammelt die Beiträge beider:
+$n_\mathrm{B}=n_\mathrm{B}(0)+\nu_\mathrm{B,1}\xi_1$
+${}+\nu_\mathrm{B,2}\xi_2$, wobei $\nu_\mathrm{B,1}$ und $\nu_\mathrm{B,2}$ die stöchiometrischen
+Koeffizienten von B in den beiden Reaktionen sind. Das gilt nur für unabhängige Reaktionen. Die
+Bruttoreaktion der Reformierung, $\mathrm{CH_4(g)}+2\,\mathrm{H_2O(g)}$
+${}\rightleftharpoons\mathrm{CO_2(g)}+4\,\mathrm{H_2(g)}$, ist die Summe der Reaktionen 1 und 2, mit
+der Konstante $K_1K_2$ (Abschnitt~\ref{sec-ch08-constant}), und liefert daher keine weitere
+Bedingung.
+
+\begin{table}[!tb]
+  \centering
+  \caption{Bei zwei Reaktionen hängt jede Stoffmenge von zwei Laufzahlen ab, einer für jede
+  Reaktion. Die Tabelle gilt für Dampfreformierung (1) und Wassergas-Shift-Reaktion (2) aus einem
+  Einsatzgemisch von \SI{1}{\mole} Methan und \SI{\val{s84-r-steam}}{\mole} Wasserdampf. Die letzte
+  Spalte gibt die Stoffmengenanteile im Gleichgewicht bei \SI{\val{s84-r-T}}{\kelvin} und
+  \SI{\val{s84-r-p}}{\bar} an.}
+  \label{tab-ch08-cmp-reform}
+  \tablefont
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    Gas & $\nu_\mathrm{B}$ (1) & $\nu_\mathrm{B}$ (2) & $n_\mathrm{B}(0)$/mol & \textit{n}\textsubscript{B} & \textit{x}\textsubscript{B}\\
+    \midrule
+    CH$_4$ & $-1$ & 0 & 1 & $1\,\mathrm{mol}-\xi_1$ & \val{s84-r-y-ch4}\\
+    H$_2$O & $-1$ & $-1$ & \val{s84-r-steam} & $\val{s84-r-steam}\,\mathrm{mol}-\xi_1-\xi_2$ & \val{s84-r-y-h2o}\\
+    CO & 1 & $-1$ & 0 & $\xi_1-\xi_2$ & \val{s84-r-y-co}\\
+    H$_2$ & 3 & 1 & 0 & $3\xi_1+\xi_2$ & \val{s84-r-y-h2}\\
+    CO$_2$ & 0 & 1 & 0 & $\xi_2$ & \val{s84-r-y-co2}\\
+    Summe & 2 & 0 & \val{s84-r-n0tot} & $\val{s84-r-n0tot}\,\mathrm{mol}+2\xi_1$ & 1\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{In der Zeile „Summe“ geben die Spalten der stöchiometrischen Koeffizienten das
+  $\Delta\nu_\mathrm{g}$ jeder Reaktion an.}
+\end{table}
+
+Als Beispiel nehmen wir \SI{\val{s84-r-T}}{\kelvin} und \SI{\val{s84-r-p}}{\bar} mit
+\val{s84-r-steam} Mol Wasserdampf pro Mol Methan (Tabelle~\ref{tab-ch08-cmp-reform}). Die freien
+Bildungsenthalpien bei dieser Temperatur ergeben
+$\Delta_\mathrm{r}G_1^\circ=\SI{\val{s84-r-dG1}}{\kilo\joule\per\mole}$ und
+$\Delta_\mathrm{r}G_2^\circ=\SI{\val{s84-r-dG2}}{\kilo\joule\per\mole}$, also $K_1=\val{s84-r-K1}$
+und $K_2=\val{s84-r-K2}$. Mit den Stoffmengenanteilen $n_\mathrm{B}/n$ aus der Tabelle lauten die
+beiden Gleichgewichtsbedingungen
+\begin{align}
+  K_1&=\frac{x_\mathrm{CO}\,x_\mathrm{H_2}^3}{x_\mathrm{CH_4}\,x_\mathrm{H_2O}}
+  \left(\frac{p}{p^\circ}\right)^2\nonumber\\
+  &=\frac{(\xi_1-\xi_2)(3\xi_1+\xi_2)^3}{1\,\mathrm{mol}-\xi_1}\nonumber\\
+  &\qquad{}\times\frac{1}{\val{s84-r-steam}\,\mathrm{mol}-\xi_1-\xi_2}\nonumber\\
+  &\qquad{}\times\frac{1}{(\val{s84-r-n0tot}\,\mathrm{mol}+2\xi_1)^2}\nonumber\\
+  &\qquad{}\times\left(\frac{p}{p^\circ}\right)^2,\nonumber\\
+  K_2&=\frac{x_\mathrm{CO_2}\,x_\mathrm{H_2}}{x_\mathrm{CO}\,x_\mathrm{H_2O}}\nonumber\\
+  &=\frac{\xi_2(3\xi_1+\xi_2)}{\xi_1-\xi_2}\nonumber\\
+  &\qquad{}\times\frac{1}{\val{s84-r-steam}\,\mathrm{mol}-\xi_1-\xi_2}.
+  \label{eq-ch08-cmp-two}
+\end{align}
+Die Shift-Reaktion hat $\Delta\nu_\mathrm{g}=0$, also fallen ihre Gesamtstoffmenge und der Druck
+heraus. Keine Stoffmenge darf negativ sein; das beschränkt $\xi_1$ auf das Intervall von 0 bis
+\SI{1}{\mole} und $\xi_2$ bei gegebenem $\xi_1$ auf das Intervall von 0 bis $\xi_1$, wo das
+Kohlenstoffmonoxid aufgebraucht ist.
+
+Die beiden Gleichungen lassen sich lösen, indem man die Intervallhalbierung aus dem Mathe-Hinweis
+verschachtelt. Für jeden Probewert von $\xi_1$ findet eine innere Intervallhalbierung das $\xi_2$,
+das die zweite Gleichung erfüllt; die äußere Intervallhalbierung passt dann $\xi_1$ an, bis auch die
+erste Gleichung gilt. Beide haben einen Vorzeichenwechsel, an dem sie ansetzen können, weil für jedes
+$\xi_1$ der Shift-Quotient von null bei $\xi_2=0$ bis unendlich bei $\xi_2=\xi_1$ steigt und der
+Reformierungsquotient von null bis unendlich läuft, wenn $\xi_1$ von 0 bis \SI{1}{\mole} geht.
+Bibliotheksroutinen für Gleichungssysteme wie \texttt{scipy.optimize.fsolve} lösen das Paar
+schneller, können jedoch auch bei einem Startwert innerhalb des zulässigen Bereichs zu einer
+Lösung außerhalb dieses Bereichs konvergieren; ihr Ergebnis ist daher nur gültig, wenn jede Stoffmenge nichtnegativ ist. Die
+verschachtelte Intervallhalbierung, die den Bereich nicht verlassen kann, ergibt
+$\xi_1=\SI{\val{s84-r-x1}}{\mole}$ und $\xi_2=\SI{\val{s84-r-x2}}{\mole}$, und \texttt{fsolve}
+stimmt damit überein. Setzen wir diese Werte wieder in Gl.~\ref{eq-ch08-cmp-two} ein, so erhalten
+wir \val{s84-r-Q1} und \val{s84-r-Q2}; das sind die beiden Konstanten, auf so viele Stellen genau, wie sie
+tragen.
+
+Nur \val{s84-r-ch4-left}\,\% des Methans sind übrig, und Wasserstoff macht mehr als die Hälfte des
+Gases aus (Tabelle~\ref{tab-ch08-cmp-reform}); jedes Mol Methan hat also
+\SI{\val{s84-r-h2-per-ch4}}{\mole} Wasserstoff geliefert. Die Kopplung wirkt nicht immer in der
+erwarteten Richtung. Lösen wir die Reformierungsgleichung allein, mit $\xi_2=0$, so bleiben
+\val{s84-r-alone-left}\,\% des Methans unumgesetzt, etwas weniger als die
+\val{s84-r-ch4-left}\,\%, die übrig bleiben, wenn auch die Shift-Reaktion abläuft. Die
+Shift-Reaktion entfernt Kohlenstoffmonoxid, was den Reformierungsquotienten senkt. Sie fügt aber
+auch Wasserstoff hinzu, der in dritter Potenz in diesen Quotienten eingeht, und verbraucht
+Wasserdampf, der im Nenner dieses Quotienten steht. Bei \SI{\val{s84-r-p}}{\bar}, wo fast das ganze
+Methan reagiert hat, überwiegen die beiden letzten Wirkungen. Bei \SI{\val{s84-r-p10}}{\bar}, wo viel
+mehr Methan übrig bleibt, treibt die Shift-Reaktion die Reformierung dagegen voran: Das übrige Methan sinkt von
+\val{s84-r-alone-left10}\,\% bei alleiniger Reformierung auf
+\val{s84-r-ch4-left10}\,\%. Bei \SI{\val{s84-r-p}}{\bar} erhöht die Shift-Reaktion die
+Wasserstoffausbeute von \SI{\val{s84-r-alone-h2}}{\mole} auf \SI{\val{s84-r-h2-per-ch4}}{\mole} pro
+Mol Methan.
+
+Der Druck geht explizit in den Reformierungsquotienten ein, weil die Reformierung zwei zusätzliche
+Mol Gas bildet, während die Shift-Reaktion keines bildet und ihr Quotient keinen Druckfaktor hat. Das
+Shift-Gleichgewicht verschiebt sich trotzdem mittelbar mit dem Druck, weil beide Reaktionen
+Kohlenstoffmonoxid, Wasser und Wasserstoff gemeinsam haben. Eine Druckerhöhung von
+\SI{\val{s84-r-p}}{\bar} auf
+\SI{\val{s84-r-p10}}{\bar} lässt demnach \val{s84-r-ch4-left10}\,\% des Methans übrig statt
+\val{s84-r-ch4-left}\,\%. Nur die Temperatur zieht die beiden Reaktionen in entgegengesetzte
+Richtungen. Die Reformierung ist endotherm, und $K_1$ steigt von
+$\val{s84-r-K1-800-mant}\times10^{\val{s84-r-K1-800-exp}}$ bei \SI{\val{s84-r-Tlo}}{\kelvin} auf
+$\val{s84-r-K1-1200-mant}\times10^{\val{s84-r-K1-1200-exp}}$ bei \SI{\val{s84-r-Thi}}{\kelvin}. Die
+Shift-Reaktion ist exotherm, und im selben Bereich fällt $K_2$ von \val{s84-r-K2-800} auf
+\val{s84-r-K2-1200}. Keine einzelne Temperatur passt für beide; deshalb folgt in Wasserstoffanlagen
+auf den Reformer eine eigene Shift-Stufe bei tieferer Temperatur (\ref{chl-ch08-cmp-shift}).
+
+\begin{practice}{Das Haber-Bosch-Verfahren}
+Die industrielle Ammoniaksynthese, das \term{Haber-Bosch-Verfahren}, läuft an einem Katalysator
+bei \val{s84-tlo}--\SI{\val{s84-thi}}{\degreeCelsius}
+(\val{s84-tlo-K}--\SI{\val{s84-thi-K}}{\kelvin}) und \val{s84-plo}--\SI{\val{s84-phi}}{\bar}. Die Temperatur ist für die Geschwindigkeit nötig
+(Abschnitt~\ref{sec-ch08-shifting}), und der Druck gewinnt einen Teil der Ausbeute zurück, den die
+Temperatur kostet (Abbildung~\ref{fig-ch08-cmp-ammonia}). Selbst wenn das Gas bei
+\SI{\val{s84-T}}{\kelvin} und \SI{\val{s84-p}}{\bar} das Gleichgewicht erreichte, reagierten bei
+idealen Gasen in einem Durchgang nur \val{s84-conv200}\,\% des Einsatzgemischs. Ein realer Reaktor
+bleibt hinter seinem eigenen Gleichgewichtsumsatz zurück, wenn das Gas zu kurz am Katalysator
+verweilt.
+
+Weil ein einzelner Durchgang mehr als die Hälfte des Einsatzgemischs unumgesetzt lässt, arbeitet die
+Anlage als Kreislauf. Das Gas, das den Reaktor verlässt, wird abgekühlt, bis der größte Teil des
+Ammoniaks kondensiert; das geschieht leicht, weil seine kritische Temperatur von
+\SI{\val{s84-nh3-Tc}}{\kelvin} (Abschnitt~\ref{sec-ch01-vdw}) weit über Raumtemperatur liegt. Der
+unumgesetzte Stickstoff und Wasserstoff werden zusammen mit frischem Einsatzgemisch verdichtet und
+wieder in den Reaktor geleitet; diese \term{Rückführung} setzt schließlich fast das ganze Einsatzgemisch um. Die
+Entnahme des Produkts hält den Reaktionsquotienten bei jedem Eintritt des Gases in den Reaktor
+unter $K$, sodass die Reaktion weiter vorwärts läuft (Abschnitt~\ref{sec-ch08-shifting}). Gase, die
+nicht reagieren, etwa Argon aus der Luft und Methan aus dem Reformer, kondensieren nicht mit dem
+Ammoniak. Sie reichern sich im Kreislauf an und mindern die Ausbeute, so wie das Argon oben den
+Ammoniakanteil im Gleichgewicht von \val{s84-y200} auf \val{s84-ar-y} gesenkt hat; ein kleiner
+Gasstrom wird daher abgezogen, um sie zu entfernen.
+
+Das Verfahren läuft in einem Maßstab, den nur wenige andere erreichen: Die Weltproduktion lag im Jahr
+\val{s84-prod-year} bei \val{s84-prod} Millionen Tonnen Ammoniak. Das meiste geht in Düngemittel,
+von denen die Ernährung etwa der Hälfte der Weltbevölkerung abhängt. Die Synthese verbraucht etwa
+\val{s84-energy-pct}\,\% der weltweiten Energieerzeugung, den größten Teil davon für die Herstellung
+des Wasserstoffs durch Dampfreformierung.
+
+Fritz Haber zeigte in seinem Labor in Karlsruhe, dass sich Stickstoff und Wasserstoff bei hohem Druck
+an einem Katalysator direkt zu Ammoniak verbinden. Ab \val{s84-hist-bosch} machte ein Team der BASF
+unter der Leitung von Carl Bosch aus seinem Laborverfahren ein industrielles, und die erste Anlage
+zur Ammoniaksynthese ging \val{s84-hist-plant} in Oppau nördlich von Ludwigshafen in Betrieb.
+\end{practice}
+
+\subsection{Reale Gase bei Reaktordrücken}
+
+Bei \SI{\val{s84-p}}{\bar} sind sich die Moleküle so nahe, dass die Gase nicht mehr ideal sind, und
+die Aktivität jedes Gases ist seine Fugazität geteilt durch $p^\circ$ (Abschnitt~\ref{sec-ch08-constant}).
+Schreiben wir die Fugazität jedes Gases im Gemisch mit seinem eigenen Fugazitätskoeffizienten,
+$f_\mathrm{B}=\varphi_\mathrm{B}x_\mathrm{B}p$ (Gl.~\ref{eq-ch05-fug-phi}), so erhält die
+Gleichgewichtsbedingung der Ammoniaksynthese einen zusätzlichen Faktor,
+\begin{align}
+  K&=K_\varphi\,\frac{x_\mathrm{NH_3}^2}{x_\mathrm{N_2}\,x_\mathrm{H_2}^3}
+  \left(\frac{p^\circ}{p}\right)^2,\nonumber\\
+  K_\varphi&=\frac{\varphi_\mathrm{NH_3}^2}{\varphi_\mathrm{N_2}\,\varphi_\mathrm{H_2}^3}.
+  \label{eq-ch08-cmp-real}
+\end{align}
+Die Konstante $K$ ist dieselbe wie zuvor, weil sie nur von den Standardzuständen abhängt. Ist
+$K_\varphi<1$, so muss der Quotient der Stoffmengenanteile größer sein als bei idealen Gasen, und es
+bildet sich mehr Ammoniak.
+
+Der zweite Virialkoeffizient liefert eine Abschätzung jedes $\varphi_\mathrm{B}$, nämlich
+$\ln\varphi_\mathrm{B}\approx B p/(RT)$ (Gl.~\ref{eq-ch05-fug-virial}). Wir erhalten $B$ aus den
+Van-der-Waals-Konstanten, $B=b-a/(RT)$ (Gl.~\ref{eq-ch01-vdw-B}), wobei $a$ und $b$ aus den
+kritischen Größen berechnet werden (Gl.~\ref{eq-ch01-vdw-ab}). Außerdem nehmen wir an, dass jedes Gas
+im Gemisch den Fugazitätskoeffizienten hat, den es allein bei derselben Temperatur und demselben
+Gesamtdruck hätte; das behandelt seine andersartigen Nachbarn so, als wären es Moleküle seiner eigenen
+Art. Bei \SI{\val{s84-T}}{\kelvin} ergibt das
+$B=+\val{s84-fug-B-n2}\ \mathrm{cm^3\,mol^{-1}}$ für Stickstoff und
+$+\val{s84-fug-B-h2}\ \mathrm{cm^3\,mol^{-1}}$ für Wasserstoff, bei denen die Abstoßung überwiegt,
+aber $-\val{s84-fug-B-nh3}\ \mathrm{cm^3\,mol^{-1}}$ für Ammoniak, dessen Moleküle einander stark
+anziehen. Bei \SI{\val{s84-p}}{\bar} ist $\varphi_\mathrm{N_2}=\val{s84-fug-phi-n2}$,
+$\varphi_\mathrm{H_2}=\val{s84-fug-phi-h2}$ und $\varphi_\mathrm{NH_3}=\val{s84-fug-phi-nh3}$, also
+$K_\varphi=\val{s84-fug-Kphi}$. Der Quotient der Stoffmengenanteile muss daher
+\val{s84-fug-inv}-mal so groß sein wie bei idealen Gasen, und Gl.~\ref{eq-ch08-cmp-nh3} mit
+$K/K_\varphi$ anstelle von $K$ ergibt $x_\mathrm{NH_3}=\val{s84-fug-y}$ statt \val{s84-y200}.
+
+Die Richtung dieser Korrektur folgt aus den Vorzeichen von $B$, ihre Größe ist dagegen nur eine grobe
+Abschätzung. Die Anziehung senkt das chemische Potential des Ammoniaks, und die Abstoßung erhöht die
+von Stickstoff und Wasserstoff, sodass das reale Gemisch zum Produkt hin verschoben wird. Der
+Hauptfehler liegt in den Van-der-Waals-Werten von $B$ selbst, die für jedes Gas grob sind. Das
+polare Ammoniak gehört zudem zu den Molekülen, die von der Van-der-Waals-Gleichung am schlechtesten
+beschrieben werden (Abschnitt~\ref{sec-ch01-vdw}); bei \SI{\val{s84-p}}{\bar} fallen die
+vernachlässigten höheren Virialterme weniger ins Gewicht. Die Mischungsregel fügt einen eigenen
+Fehler hinzu, weil sie jedes Ammoniakmolekül in einem wasserstoffreichen Gas mit ammoniakartigen
+Nachbarn umgibt und so seine Anziehung überschätzt. Für eine genaue Ausbeute müssen die
+Fugazitätskoeffizienten aus einer an Messdaten angepassten Zustandsgleichung stammen.

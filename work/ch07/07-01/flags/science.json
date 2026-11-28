@@ -1,0 +1,103 @@
+{
+  "checker": "science",
+  "section": "7.1",
+  "model": "claude-opus-5-5",
+  "prompt": "work/prompts/checker_common_v2.md + orchestrator brief (science, s71)",
+  "date": "2026-11-12",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "c242c0a5c0e9f09982d0f3472698ebb381ab8918e61cfdbc6fc9609693a0289e",
+    "spec/style_guide.md": "f509b7da681d6e27c1fabf72bbe6b6095e60e4c6435c8eeda2dd7735cb86a0ea",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v2.md": "9e6dd51c85e253d51087055b43449a613a51938da3a5b1f75f394c82cfce3ed2",
+    "work/ch07/07-01/packet.md": "bd82e118b8b60d0d3ccdd508c9c603bc7d7c2f9dafc6413cb851d442c42844f9"
+  },
+  "checked_and_correct": [
+    "Eq. pmq-vb, pmq-vsum (filling argument), pmq-mu, pmq-dg, pmq-gsum, the Gibbs-Duhem derivation (product rule, subtraction, mole-fraction form, volume form, units) and the general form S dT - V dp + sum n dmu = 0 with its single-substance reduction to dmu = -S_m dT + V_m dp (consistent with 5.4's slopes).",
+    "Tangent-intercept formulas V_B = Vm + x_A dVm/dx_B, V_A = Vm - x_B dVm/dx_B (re-derived; also P1 solution part (a)); the claim that the two intercepts move in opposite directions (d/dx of the intercepts is (1-x)Vm'' and -x Vm'').",
+    "(dmu_B/dp)_{T,nA,nB} = V_B from mixed second derivatives; P2 numbers (578 and 587 J mol-1).",
+    "Direction of transfer of B between two mixtures and E6(b) sign; E6(a) RT ln x values; mixing argument that at least one mu_J falls.",
+    "All ethanol-water values recomputed independently from the registry OIML formula by a different route (tangent intercepts of Vm(x) instead of partial specific volumes): V_m* 18.07 and 58.69, infinite-dilution 55.1 and 13.8, minimum of V_B 53.06 at x_B = 0.0645 coinciding with the maximum of V_A 18.11, V_A > V_A* only for x_B < 0.10, V_B < V_B* everywhere, lead 96.5 mL, slopes 6.60 and -2.83 at x_B = 0.30, example V_A, V_B at x_B = 0.477, P1 intercepts 17.31 and 57.00, excess molar volume -1.04 at 0.30, In practice 63.4 mL of water at 15.56 degC.",
+    "Writer's registry additions: Onuk et al., Sci. Rep. 15, 29005 (2025), Table 1 read through Europe PMC: NaCl 16.37 (0.09), MgSO4 -4.74 (0.10), linear-model row; literature columns as recorded; abstract confirms MgSO4 is the only salt of the 16 with a negative value. The misconception box's sign claims and consequence follow. Electrostriction is the standard explanation (the paper itself speaks of the kosmotropic effect of Mg2+; both describe tighter hydration water), acceptable as stated.",
+    "US proof definition (27 CFR 5.1, 60 degF, twice percent by volume) and its use: 40 mL of ethanol per 100 mL of spirit, measured at the reference temperature.",
+    "Figure: two panels match the caption (ethanol solid garnet in (a), water dashed blue in (b), dotted pure-liquid lines, minimum and maximum at the same composition)."
+  ],
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s71/compute/ch07/ch07_01.py",
+      "line": 228,
+      "quote": "then falls ever more steeply to {dec(VA_INF, 1)} cm³ mol⁻¹ in nearly pure ethanol",
+      "problem": "The long description misstates the water curve. Its slope dV_A/dx_B (from the same OIML fit) is -4.6 at x_B = 0.15, eases to about -2.8 between 0.3 and 0.5, and only then steepens (-4.7 at 0.7, -8.3 at 0.9); the figure shows this shoulder. A screen-reader user would picture a different curve from the one sighted readers see.",
+      "rule": "figures_and_accessibility.md §5 (long description gives each curve's trend); checker_science.md (figure against caption and description)",
+      "suggested_fix": "\"then falls, first steeply near a mole fraction of 0.15, then more gently through the middle of the range, and most steeply above 0.7, to 13.8 cm³ mol⁻¹ in nearly pure ethanol\" (or simply \"then falls to ...\").",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s71/src/ch07_01.tex",
+      "line": 355,
+      "quote": "Because volumes do not add, the alcohol content cannot be found by measuring out the liquids.",
+      "problem": "As written this is not true: measuring out 40 mL of ethanol and making it up to 100 mL with water gives exactly 40% by volume. What non-additivity rules out is finding the content by adding the volumes of the liquids that went in, and it is the reason the density tables must be built from measured mixtures rather than computed from the pure-liquid densities.",
+      "rule": "checker_science.md (true as stated)",
+      "suggested_fix": "\"Because volumes do not add, the alcohol content cannot be found by adding the volumes of the ethanol and water that went in. It is found instead from the density, ... converted with official tables built from measured mixtures.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s71/src/ch07_01_solutions.tex",
+      "line": 27,
+      "quote": "so $\\Delta V=n_\\mathrm{B}V_\\mathrm{B}$, whatever the volume of water.",
+      "problem": "Delta V = n_B V_B with the infinite-dilution value holds only while the solution stays very dilute, so it is not independent of the volume of water. The exercise's 5.00 g of MgSO4 per liter is about 0.04 mol kg-1, where for a 2:2 salt the Debye-Hueckel volume term (about S_v sqrt(c) = 15 x 0.2, roughly +3 cm3 mol-1) is already comparable with -4.74, so the computed -0.197 mL overstates the real contraction severalfold; the stated approximation covers the exercise, but the phrase teaches a wrong generalization.",
+      "rule": "checker_science.md (approximation must state its condition)",
+      "suggested_fix": "Replace \"whatever the volume of water\" with \"as long as the solution stays very dilute\"; optionally use a smaller mass of salt so that the infinite-dilution treatment is closer to the truth.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s71/src/ch07_01.tex",
+      "line": 84,
+      "quote": "Two limiting cases fix the ends of the scale for any pair of liquids. In pure B the partial molar volume of B is the molar volume of pure B, ... The other limit is a mixture whose partial molar volumes equal the pure molar volumes at every composition",
+      "problem": "The second case is not a limit or an end of any scale: volumes that add (the ideal mixture) sit between mixtures that contract and mixtures that expand on mixing. Calling it \"the other limit\" suggests that real mixtures can only depart from it in one direction, which is the ethanol-water direction.",
+      "rule": "checker_science.md (misleading statement)",
+      "suggested_fix": "\"One limiting case fixes the end of each curve: in pure B the partial molar volume of B is the molar volume of pure B ... A useful reference is a mixture whose partial molar volumes equal the pure molar volumes at every composition ...\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S5",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s71/src/ch07_01.tex",
+      "line": 319,
+      "quote": "${}=-\\val{s71-gd-dVA}\\ \\mathrm{cm^3\\,mol^{-1}}$, in agreement with the slope of the water curve there.",
+      "problem": "Both curves of the figure are derivatives of one fitted density function, so they obey the Gibbs-Duhem equation identically; the agreement is guaranteed by construction, not a confirmation. \"In agreement with\" reads like a test passed, while the next paragraph rightly reserves the consistency test for independently measured partial molar volumes.",
+      "rule": "checker_science.md (misleading statement)",
+      "suggested_fix": "\"..., which is the slope of the water curve there, as it must be for two curves derived from one fit.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S6",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s71/figures/ch07_01_vpartial.pdf",
+      "quote": "(a)",
+      "problem": "Outside my categories: in panel (a) the panel label \"(a)\" sits on the dotted pure-ethanol line at 58.69 cm³ mol⁻¹, which runs through the label.",
+      "rule": "figures_and_accessibility.md §3 (labels must not overlap lines)",
+      "suggested_fix": "Move \"(a)\" below the dotted line (for example to the lower right of the panel) or raise the panel's upper y-limit.",
+      "confidence": "high"
+    }
+  ]
+}

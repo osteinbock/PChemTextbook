@@ -1,0 +1,58 @@
+{
+  "checker": "build",
+  "section": "21.3",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "ce643c2e2a1f3d7fb138af2f83e542e657ff2ce9bf6ff0e6479558d3bc666009",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d",
+    "work/prompts/writer_part4_2026-11-15.md": "040b27882461ce4ed95f93b27db9a87db369a9d8e99287474ef47876502d2ff1",
+    "work/prompts/part4_checks/21.3_build.md": "2a0cfd44e483345f95fc57eefef8270a684ea9be2ad10cddfded70ecb2110ce1"
+  },
+  "summary": "Checked the writer's final builds without rebuilding (sources and figures last written 12:21:59; book_print.pdf 12:24:38; HTML 12:32:32). veraPDF 1.30.4 --flavour ua2 on sandboxes/s213/book_print.pdf: PASS. Headless axe (tools/axe/audit_all.js, all 39 pages of the short book, 320 and 1000 px, details closed and open, 156 runs): 0 violations, 0 pages wider than 320 px. column_gaps.py pages 9-13 (section and practice) and 17-18 (solutions): 0 columns over 10%. si_comma_check.py: 0 hits. Print log: no overfull boxes; underfull boxes only in ch22_opener and credits (not this section). LaTeXML log: one warning (no image module for SVG sizing), benign. Figure 21.1 looked at in print (300 dpi), as the SVG (text kept as text) and in the HTML page at 320 px: no overlapping labels, phases by fill and printed signs, alt text 127 characters, long description present (schematic, so no CSV). Table 21.1 has a header row (thead/th) in HTML. Index entries from all six \\term uses present. Every solution ends with an Answer line.",
+  "flags": [
+    {
+      "id": "B1",
+      "category": "build",
+      "severity": "should-fix",
+      "file": "sandboxes/s213/compute/ch21/ch21_03.py (the -t values in compute/out/ch21_03.tex) and their uses in src/ch21_03.tex, ch21_03_practice.tex, ch21_03_solutions.tex",
+      "line": 176,
+      "quote": "\\opchemsetval{s213-w-red3n-t}{$3\\mathrm{A}_1$ ${}+\\mathrm{A}_2$ ${}+2\\mathrm{B}_1$ ${}+3\\mathrm{B}_2$}",
+      "problem": "Splitting the species sums at every plus sign makes each piece start with the plus, so LaTeXML writes <mrow><mo>+</mo>...</mrow>, a prefix plus: the HTML shows \"3A₁ +A₂ +2B₁ +3B₂\" (no space after the plus, so the terms read like signed quantities) and the print shows an uneven gap before each plus (\"4A₁  + A₂\"), with C21.3 starting a line with \" + 2B₂\". It affects every -t value: Γ3N and Γvib of water (ch21_03.tex 176), formaldehyde (238-239), the Your turn (261), methane (303), C21.3, and the SO2, methane, CHCl3 and CH2Cl2 solutions. The sums are short (the longest, Γvib = 4A₁ + A₂ + 2B₁ + 2B₂, is about 200 px at the HTML body size), so they fit a 320 px line whole.",
+      "rule": "formatting.md (equations must reflow at 320 px: split long inline chains at relation signs, $a=b$ ${}=c$)",
+      "suggested_fix": "Use the -m values in one math piece, split only at the equals sign where needed: $\\Gamma_{3N}$ ${}=\\val{s213-w-red3n-m}$ (and likewise for the others); rerun the headless axe audit to confirm no page wider than 320 px. If a split inside a sum is kept, break after the plus (\"$3\\mathrm{A}_1+{}$ $\\mathrm{A}_2$\") rather than before it, and check the MathML again.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s213/src/ch21_03.tex (Table 21.1); the fix belongs in the shared print setup (opchem-print.sty or book_print.tex), outside this section's files",
+      "line": 203,
+      "quote": "Mode & Species & Infrared & Raman & $\\tilde{\\nu}$/\\si{\\per\\centi\\metre}\\\\",
+      "problem": "In the tagged print PDF the header row of Table 21.1 is tagged TD, not TH: the structure tree of book_print.pdf has 2 Table elements, 8 TR, 28 TD and 0 TH. The HTML edition marks the row correctly (thead/th), and veraPDF UA-2 passes because it does not require TH, but the spec requires a marked header row for screen readers. This is book-wide: book/book_print.tex sets table/header-rows={1} only inside \\opchemconstantstable, so every body table in the print edition lacks TH.",
+      "rule": "formatting.md §8 (every table has a marked header row); figures_and_accessibility.md §7",
+      "suggested_fix": "Orchestrator: set \\tagpdfsetup{table/header-rows={1}} once for all body tables in the print style (the key the book already uses for the constants page), rebuild, and confirm TH in the structure tree and PDF/UA-2 PASS. Nothing for the section editor to change.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s213/figures/src/ch21_03_salc.tex",
+      "line": 95,
+      "quote": "\\node[anchor=west,align=left,font=\\scriptsize] at (0.9,-5.68) {Molecule in the $yz$ plane (the page);",
+      "problem": "The key under Figure 21.1 (axis convention and \"Filled lobes +, open lobes −\") is set in \\scriptsize and prints at 7.1 pt (measured in book_print.pdf, page 10), below the 8-9 pt minimum at final size; its + and − are the smallest marks in the figure. At 320 px in the HTML it is about 8 CSS px. The other labels print at 8.1 pt and pass.",
+      "rule": "figures_and_accessibility.md §3 (fonts 8-9 pt at final size)",
+      "suggested_fix": "Set the key in \\footnotesize like the other labels; to keep it within the figure width, shorten it (for example \"Molecule in the yz plane; x toward the reader.\" and \"Filled lobes +, open lobes −.\"), since the caption already states the sign convention. Rebuild the figure and look at it at column width.",
+      "confidence": "medium"
+    }
+  ]
+}

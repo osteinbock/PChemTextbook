@@ -1,0 +1,99 @@
+{
+  "checker": "numbers",
+  "section": "10.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "9b4823455bad91361fc3bab40c412b58abb43dcc8744c58555dee52d883d775b",
+    "spec/style_guide.md": "6c8bcb0a880608112b28147c5a1e78ad3d42060c66567d5a4b66a15dc6a70a27",
+    "spec/formatting.md": "2bb274a1b49b95100d543a16ac8ee086bfd874bef49ded00aa14b669575bb67c",
+    "spec/notation.md": "3a38d1cbad8a2259a85cbc2f08f80b94759bda09c3cd07f0bc1f03677d43461c",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "a75fd9395ac28cca76b24aefa0a4ae8e730de72a960cde6ce156f7f285fd94b2"
+  },
+  "summary": "Numbers checker, 2026-11-13. Reran compute/ch10/ch10_02.py with python -I: runs cleanly, and compute/out/ch10_02.tex and both CSVs are byte-identical to the writer's (SHA-256 unchanged), so the generated data are exact (no seed, no noise) and reproducible. Every \\val key used in the section, practice and solutions files is defined (7 defined keys are unused: s102-amx-kt, -c2-thi, -eth-c0gl, -eth-tzero, -no-thsum, -p6-c0-m, -p6-t0). No hand-typed values beyond exact counts, exponents and fractions (1/2, 1/4, ten half-lives). Registry entries used are identical in the sandbox and book registries and match their entries: amoxicillin 61.3 min (adults, FDA label; k, 8-h fraction 4.39e-3 and 7.83 half-lives reproduce the registry derive), ethanol 20, 10-25, >=30 mg dL-1 h-1 and the 1-3 mM / 4.6-13.8 mg dL-1 switch (Marek and Kraft 2014), NO + O3 1.8e-14 cm3 molecule-1 s-1 (converted to 1.1e7 L mol-1 s-1 with N_A), N2O5 kinf_298 = 6.9e-2 s-1 (checked in the script against the stored expression), nuclides.C-14 5700 +/- 30 a, ethanol molar mass printed 46.07 as in Section 3.3. Registry flags: N2 handled (high-pressure kinf, 'in nitrogen at high pressure', NO3 removed by excess NO stated in the text, P10.3 and P10.6; the overall 2 N2O5 -> 4 NO2 + O2 gets no number); N3 handled (no NO2 dimerization anywhere; 2A -> products in symbols, numbers from NO + O3); N4 handled (nuclides.C-14 read, kinetics.C14_decay not read, no Libby half-life). No enthalpy or Gibbs energy is printed, so the 0.1 kJ/mol rule does not apply. Independent recomputation (scratch script) reproduces every half-life and rate constant: amoxicillin k 0.0113 min-1 / 0.678 h-1, 204 min per decade; N2O5 t1/2 10 s, 90% in 33 s; NO + O3 t1/2 57 s, then 114 s and 228 s; pseudo-first-order 53 s at 30 ppb O3; C10.1 39 s and 40 s; charcoal 8630 a, linen 0.784 and 2040 a; ethanol 5.3-5.8 h, 3.0/1.5/0.75 h; first-minute ln-fit deviation 4.0% (3.95), 35% over 300 s; slope readout 0.0108 L nmol-1 s-1 = 1.08e7 L mol-1 s-1. Printed results follow from printed inputs throughout. The print PDF was mid-rebuild (0 pages) during this check, so printed values were checked from the sources and compute output, not from the PDF.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "error",
+      "file": "sandboxes/s102/src/ch10_02.tex",
+      "line": 452,
+      "quote": "(circles, every \\SI{\\val{s102-f2-dt}}{\\second} for \\val{s102-f2-n} half-lives)",
+      "problem": "s102-f2-n = 5.2 is 300 s divided by the first half-life (k[O3]0 x 300 s), not the number of half-lives. For second order each half-life is twice the one before (as the Common misconception box says), so over 300 s the ozone falls only to 0.16 of its start (the CSV: 1.614 to 0.258 nmol L-1), about 2.6 half-lives (log2(1 + 5.25) = 2.64). The caption contradicts the section's own point.",
+      "rule": "checker_numbers.md (each printed number must be right); spec/formatting.md §7",
+      "suggested_fix": "In the script compute the number of halvings, sig(math.log2(1 + 300 * k_fig * c0_fig), 2) = 2.6, and print 'for 300 s, about 2.6 half-lives' (or keep 5.2 and write 'for 5.2 times the first half-life').",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s102/src/ch10_02_solutions.tex",
+      "line": 110,
+      "quote": "${}=\\val{s102-c2-tmid}$~years. (b) The same calculation gives \\val{s102-c2-tlo}~years with $t_{1/2}=\\val{s102-c2-thlo}$~years and \\val{s102-c2-thhi}~years with $t_{1/2}=\\val{s102-c2-thhi}$~years, about \\val{s102-c2-dlo} years younger and \\val{s102-c2-dhi} years older. The age is proportional to the half-life for a given fraction, so both change by the same factor",
+      "problem": "C10.2(a) prints the age as 9902 years, four significant figures from a fraction given as 0.300 (three), more precise than the input. The four-figure ages are also built from ln 2 = 0.6931 and ln(1/0.300) = 1.204, so the last digit drifts (exact: 9849, 9901, 9953 years), and the printed differences come out 53 and 52 years, an asymmetry that is a rounding artifact (both are 52.1 years) and sits awkwardly next to 'both change by the same factor'.",
+      "rule": "checker_numbers.md (results not more precise than their inputs); spec/formatting.md §7",
+      "suggested_fix": "Answer (a) to three figures (9900 years); in (b) compute the two ages and their differences from unrounded values and print the differences (52 years each, 0.53%), saying in one clause that the ages are carried to four figures only to show the shift.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s102/src/ch10_02_solutions.tex",
+      "line": 118,
+      "quote": "${}=\\SI{\\val{s102-c3-k}}{\\per\\hour}$, with a half-life $\\ln 2/k=\\SI{\\val{s102-c3-th}}{\\hour}$. (b) The zero-order stage takes ... ${}=\\SI{\\val{s102-c3-t1}}{\\hour}$ ... The total is \\SI{\\val{s102-c3-tot}}{\\hour}. (c) ... adds \\SI{\\val{s102-c3-extra}}{\\hour}.",
+      "problem": "C10.3 carries three significant figures (k = 1.45 h-1, 6.81 h, 1.81 h, 8.62 h, 7.45 h, 1.17 h) and a 149.0 and 136.2 mg dL-1 drop, from the registry rate 'approximately 20 mg/dL/h' (two figures) and the chosen 150 mg dL-1. P10.5 and the In practice box round the same kind of quotient (drop over this rate) to two figures (3.3 h, 5.3 h), so the chapter is inconsistent and C10.3 is more precise than its inputs.",
+      "rule": "checker_numbers.md (results not more precise than their inputs); spec/formatting.md §7",
+      "suggested_fix": "Round the C10.3 results to two figures (k = 1.4 h-1, 6.8 h, 1.8 h, total 8.6 h, 7.5 h), keeping intermediate values unrounded in the script, and give (c) as about 1.1 h; or state in the challenge that the rates are to be taken as exact model values.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s102/src/ch10_02_practice.tex",
+      "line": 31,
+      "quote": "(c) \\SI{\\val{s102-eth-hab}}{\\milli\\gram\\per\\deci\\litre\\per\\hour}, typical of habitual drinkers?",
+      "problem": "The registry entry kinetics.ethanol_elimination.zero_order_rate_habitual is a lower bound (unit 'mg dL-1 h-1 (lower bound)'; the source says habitual drinkers 'can have elimination rates of >=30 mg/dL/h'). It does not support calling 30 'typical'; the In practice box words it correctly ('30 or more').",
+      "rule": "checker_numbers.md (a source must support the value as used)",
+      "suggested_fix": "'(c) 30 mg dL-1 h-1, a rate habitual drinkers can reach or exceed?'",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s102/src/ch10_02.tex",
+      "line": 393,
+      "quote": "so the time to clear the same level differs \\val{s102-eth-fold}-fold between the slowest and the fastest of these.",
+      "problem": "The fastest rate is stored as a lower bound (30 or more), so 30/10 = 3 is the smallest ratio, not the ratio between the slowest and the fastest.",
+      "suggested_fix": "'differs at least 3-fold between the slowest of these and a habitual drinker'.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s102/src/ch10_02_solutions.tex",
+      "line": 17,
+      "quote": "(a) The fraction left is $\\mathrm{e}^{-kt}$; setting it to $1/\\val{s102-p3-rem}$ and taking logarithms gives $kt=\\ln\\val{s102-p3-rem}=\\val{s102-p2-ln}$",
+      "problem": "The amoxicillin solution (P10.2) takes its '10' from s102-p3-rem, the N2O5 item's key, while its own question uses s102-p2-pct and its logarithm s102-p2-ln. The values agree now, but changing P10.3's percentage would silently break P10.2's solution.",
+      "suggested_fix": "Add a key s102-p2-rem (100/s102-p2-pct) in the script and use it in the P10.2 solution.",
+      "confidence": "high"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s102/compute/ch10/ch10_02.py",
+      "line": 405,
+      "quote": "bx.annotate(\"next dose, 8 h\", xy=(8, math.exp(-k_h * 8)), xytext=(6.0, 0.035)",
+      "problem": "The figure label and the time of the marked point type the dosing interval (8 h) by hand instead of using s_yt_h, the key the caption and Your turn print; the long description likewise types the axis end '8 hours'. Same value today, but a change of the chosen interval would leave the figure behind.",
+      "suggested_fix": "Use F(s_yt_h) for the point, the label text and the long description.",
+      "confidence": "high"
+    }
+  ]
+}

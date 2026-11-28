@@ -1,0 +1,111 @@
+{
+  "checker": "science",
+  "section": "17.2",
+  "status": "complete (2026-11-15). Re-derived with SymPy (scratch sci172_check.py, python -I): normalization and <r> of all six radial functions in Table 17.2 against Eq. eq-ch17-orb-mean (exact); every stationary point of P(r) for 1s-3d (1s at 1; 2s at 0.764, 2, 5.236; 2p at 4; 3s nodes 1.902, 7.098, peaks 0.740, 4.186, 13.07; 3p 3, 6, 12; 3d 9); the derivatives printed for 1s, 2p and l = n - 1; F(rho) of P17.4 and F(1), F(2); 1s 90% radius 2.661; 3s node roots; C17.1 integral; Quick example (sphere 9e-6, shell 0.0102); Rydberg frequencies (26.64 and 25.47 MHz; 6.482 and 6.580 GHz; 6.570 and 26.16 MHz at n = 1000); C17.3; the 3dz2 cone angle 54.74 degrees. Boundary surfaces recomputed independently by (r, theta) integration: 2p threshold reach 9.13 a0 on the axis (text 9.1), 3dz2 negative ring does lie inside the 90% surface (figure correct), 3dxy reach 18.2 a0 from the nucleus (long description says about 15, see S5). Rendered and inspected all three figures: they show what captions and long descriptions say except S5. Checked the Condon-Shortley sign of 16.3's draft Y_1^{+-1} against Eq. eq-ch17-orb-real (S2). Cited sections read in their drafts: 14.1 (Euler), 14.3, 15.1, 15.2, 16.1, 16.2, 16.3, 17.1 (radial equation, effective potential, E_n). No history entries are needed; the section makes no dated or named historical claim.",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch17/17-02/packet.md": "cb4435443fb89c99872d27f60325766b3d8d2559d1c1521bab5f3b04f6414b4c",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "error",
+      "file": "sandboxes/s172/src/ch17_02.tex",
+      "line": 229,
+      "quote": "The angular part adds nodes of its own, because the spherical harmonic $Y_l^{m_l}$ vanishes on $l$ surfaces through the nucleus, planes or cones, called \\term{angular nodes}. An orbital thus has $n-l-1$ radial and $l$ angular nodes, $n-1$ in all.",
+      "problem": "False for the complex spherical harmonics with m_l != 0, which is what Y_l^{m_l} denotes here and in 16.3. Y_l^{m_l} has only l - |m_l| nodal planes or cones; for |m_l| > 0 it vanishes otherwise only on the z axis (a line, not a surface), so Y_1^{+-1} (density proportional to sin^2 theta, the ring this section itself describes at line 407) has no angular nodal surface at all, and Y_2^{+-2} none either. 16.3's draft says exactly this ('In general Y_l^{m_l} has l - |m_l| angular nodes ... a function with m_l != 0 also vanishes along the z axis'). The count l, and with it 'n - 1 in all', holds for the real orbitals of the last subsection, not for the complex ones. A student would learn a wrong node count for psi_{2,1,+1}.",
+      "rule": "agents/checker_science.md (true as stated)",
+      "suggested_fix": "Tie the count to the real orbitals, for example: 'The angular part adds nodes of its own. Each real orbital built from the spherical harmonics at the end of this section vanishes on l planes or cones through the nucleus, called angular nodes, so it has n - l - 1 radial and l angular nodes, n - 1 in all.' (Optionally one clause: the complex Y_l^{m_l} have l - |m_l| such surfaces, Section 16.3.)",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s172/src/ch17_02.tex",
+      "line": 410,
+      "quote": "We take the $m_l=\\pm1$ functions with the same positive constant in front of $\\sin\\theta\\,\\mathrm{e}^{\\pm \\mathrm{i}\\phi}$. ... \\psi_{2\\mathrm{p}_x}&=\\frac{1}{\\sqrt{2}}\\left(\\psi_{2,1,+1}+\\psi_{2,1,-1}\\right)",
+      "problem": "The section cites 16.3 for the spherical harmonics, but 16.3's draft (eq-ch16-rot-ylm) writes Y_1^{+-1} = -+(3/8pi)^{1/2} sin theta e^{+-i phi} (Condon-Shortley sign) and calls the sign a convention. With 16.3's functions, Eq. eq-ch17-orb-real gives (psi_{+1} + psi_{-1})/sqrt2 proportional to -i y and (psi_{+1} - psi_{-1})/(i sqrt2) proportional to +i x (checked with SymPy): the formula labeled 2p_x returns an imaginary p_y. The text is self-consistent only because it silently drops 16.3's sign; a student combining the two sections gets the wrong orbital. The writer note anticipates this.",
+      "rule": "agents/checker_science.md (right equation for the situation); packet §9 (phase convention of 16.3)",
+      "suggested_fix": "Either adopt 16.3's convention: psi_2px = (psi_{2,1,-1} - psi_{2,1,+1})/sqrt2 and psi_2py = i(psi_{2,1,+1} + psi_{2,1,-1})/sqrt2 (and adjust C17.2 and its solution), or keep the present form and say in a clause that it drops the sign -+ that Section 16.3 puts in front of Y_1^{+-1}, a convention that changes no density. The chapter reader settles which.",
+      "confidence": "high"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s172/src/ch17_02.tex",
+      "line": 429,
+      "quote": "Only the complex ones, however, have a sharp component of angular momentum along $z$ (Section~\\ref{sec-ch16-angmom}), and a $2\\mathrm{p}_x$ electron is an equal mixture of $m_l=+1$ and $m_l=-1$.",
+      "problem": "2p_z (and 3d_z2) are real and are eigenfunctions of L_z with the sharp value 0, as the section itself says (2p_z is the m_l = 0 function). The trade applies only to the real combinations of m_l = +1 and -1 (and +-2). As written, a student learns that real orbitals never have a sharp L_z.",
+      "rule": "agents/checker_science.md (true as stated)",
+      "suggested_fix": "'Only the complex ones, however, have a sharp component of angular momentum along z (Section 16.2): a 2p_x or 2p_y electron is an equal mixture of m_l = +1 and m_l = -1, while 2p_z, the m_l = 0 function, keeps L_z = 0.'",
+      "confidence": "high"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s172/src/ch17_02.tex",
+      "line": 247,
+      "quote": "Each step up in $n$ moves the distribution outward and adds one node, a point where $P(r)$ falls to zero.",
+      "problem": "True only at fixed l. From 1s to 2p to 3d (the l = n - 1 curves the figure marks with dots) n rises with no radial node added, which the next sentence states; the general wording, repeated in the caption headline of Figure 17.2 ('Each step up in n moves the electron outward and adds a node'), invites the reading that every orbital of a higher shell has one more radial node.",
+      "suggested_fix": "'For the same l, each step up in n moves the distribution outward and adds one node ...'; caption: 'Each step up in n moves the electron outward and, for the same l, adds a node.'",
+      "confidence": "medium"
+    },
+    {
+      "id": "S5",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s172/compute/ch17/ch17_02.py",
+      "line": 526,
+      "quote": "four lobes between the axes, ... reaching about {ex['3dxy']} Bohr radii (prints 15)",
+      "problem": "The long description of Figure 17.3 says the 3d_xy lobes reach about 15 Bohr radii, but the script's 'extent' is the largest x or y coordinate inside the contour (15.4), not the distance from the nucleus. The lobes lie along the diagonals and reach 18.2 a0 from the nucleus (independent integration of the 90% threshold; same result from the plotted contour), so a reader of the long description gets a size that disagrees with the 2p entry ('reaching about 9.1 Bohr radii from the nucleus'), which is a true radial reach because those lobes lie on an axis.",
+      "suggested_fix": "Compute the reach as the largest sqrt(u^2 + v^2) inside the contour (about 18 a0 for 3d_xy), or say 'to about 15 Bohr radii along x and y'.",
+      "confidence": "high"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s172/src/ch17_02.tex",
+      "line": 177,
+      "quote": "s for $l=0$, p for $l=1$, d for $l=2$, and f for $l=3$, after which the letters continue alphabetically.",
+      "problem": "The convention after f is g, h, i, k, l, ..., skipping j (IUPAC Green Book), so 'continue alphabetically' is not quite right.",
+      "suggested_fix": "'after which the letters continue alphabetically from g (skipping j)', or simply end at f.",
+      "confidence": "high"
+    },
+    {
+      "id": "S7",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s172/src/ch17_02.tex",
+      "line": 409,
+      "quote": "so any combination of them is again a solution with that energy (Section~\\ref{sec-ch14-operators})",
+      "problem": "Pointer check: 14.3's draft only says that degenerate eigenfunctions 'fall outside the Derivation' and can be combined into orthogonal ones; the rule that any combination of degenerate solutions is again a solution with the same energy is stated in 15.2 (sec-ch15-tunneling, 'Because the Schrodinger equation is linear, any sum of two solutions with the same energy ...') and applied to e^{+-i m_l phi} -> cos, sin in 16.1 (sec-ch16-ring), the exact analog of this step.",
+      "suggested_fix": "Cite Section 15.2 (or 16.1, whose ring functions give the same cosine and sine combinations).",
+      "confidence": "medium"
+    },
+    {
+      "id": "S8",
+      "category": "notation",
+      "severity": "suggestion",
+      "file": "sandboxes/s172/src/ch17_02.tex",
+      "line": 125,
+      "quote": "\\psi_{nlm_l}(r,\\theta,\\phi)=R_{nl}(r)\\,Y_l^{m_l}(\\theta,\\phi)",
+      "problem": "Outside my categories: 16.3's draft writes the azimuthal angle as \\varphi (and e^{i m_l \\varphi}), while 17.1 and 17.2 write \\phi; the same angle prints in two glyphs across the chapter boundary. Also 16.3 already \\term's 'angular node', which 17.2 terms again. For the chapter reader.",
+      "suggested_fix": "Settle one glyph for the azimuth in Part III and one \\term location for angular node.",
+      "confidence": "high"
+    }
+  ]
+}

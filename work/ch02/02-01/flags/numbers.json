@@ -1,0 +1,90 @@
+{
+  "checker": "numbers",
+  "section": "2.1",
+  "rule_hashes": {
+    "CLAUDE.md": "a4f068873f53dea5",
+    "spec/voice_textbook.md": "f4f9cc230ec55510",
+    "spec/style_guide.md": "9be3d7834d76b6b1",
+    "spec/formatting.md": "b48ded90719714c4",
+    "spec/notation.md": "ed6e97041d499a08",
+    "spec/figures_and_accessibility.md": "2eb7eabf8b5cb67f",
+    "agents/README.md": "0908e7554b566b9d",
+    "agents/checker_numbers.md": "8c4424b43e9d5a13",
+    "agents/flag_schema.json": "a51b3932c182f81b",
+    "work/ch02/02-01/packet.md (sha256sum, first 16)": "ef66f0110520e91d"
+  },
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "error",
+      "file": "design_samples/book_test_s21/src/ch02_01.tex",
+      "line": 153,
+      "quote": "$q=+\\SI{580}{\\joule}$ and $w=-\\SI{\\val{s21-qe-wby}}{\\joule}$, the first law gives",
+      "problem": "Hand-typed value, and it is wrong: two lines earlier the same heat is \\SI{\\val{s21-qe-q}}{\\joule} = 850 J, and the printed result \\val{s21-qe-dU} = 530 J follows from 850 J, not 580 J (580 - 320 = 260). The quick example contradicts itself as printed.",
+      "rule": "CLAUDE.md hard rule 1; formatting.md §7",
+      "suggested_fix": "$q=+\\SI{\\val{s21-qe-q}}{\\joule}$",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "science",
+      "severity": "error",
+      "file": "design_samples/book_test_s21/src/ch02_01.tex",
+      "line": 135,
+      "quote": "\\Delta U=q-w.",
+      "problem": "Outside my categories: the numbered first law has the wrong sign. With w as work done on the system (notation.md §1, Figure 2.1, line 64) it is ΔU = q + w; every later use of this equation (lines 146, 154, 161, 206, and the solutions that cite Eq. eq-ch02-sys-firstlaw) uses q + w, and the numbers there only work with q + w.",
+      "rule": "notation.md §1 (First law: ΔU = q + w)",
+      "suggested_fix": "\\Delta U=q+w.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "notation",
+      "severity": "error",
+      "file": "design_samples/book_test_s21/src/ch02_01.tex",
+      "line": 167,
+      "quote": "While $\\Delta E$ depends only on the initial and final states",
+      "problem": "Outside my categories: ΔE is an undefined symbol here (E is the cell potential in notation.md §3); the quantity meant is the change in internal energy, ΔU, as in the rest of the paragraph (\"the same $\\Delta U$\", line 174).",
+      "rule": "CLAUDE.md hard rule 2; notation.md §3",
+      "suggested_fix": "While $\\Delta U$ depends only on the initial and final states",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "us-english",
+      "severity": "error",
+      "file": "design_samples/book_test_s21/src/ch02_01_exercises.tex",
+      "line": 35,
+      "quote": "the gas in an idealised engine absorbs",
+      "problem": "Outside my categories: British spelling \"idealised\".",
+      "rule": "CLAUDE.md hard rule 9; style_guide.md §7",
+      "suggested_fix": "idealized",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "design_samples/book_test_s21/compute/ch02/ch02_01.py",
+      "line": 77,
+      "quote": "val.add(\"s21-ex-t\", \"300\")",
+      "problem": "\"300 s\" (and \"300 K\" for s21-e5-T, line 129) does not show its precision, yet the script treats it as three significant figures and prints 7.20 kJ and 1.87 kJ. The other times in the section mark three figures explicitly (\"90.0\" s, \"60.0\" s), so a reader cannot tell whether 7.20 kJ is justified.",
+      "rule": "formatting.md §7 (significant figures follow from the inputs); checker_numbers.md",
+      "suggested_fix": "Choose inputs whose precision is visible, for example a time of 250 s or 3.00 min converted in the script, and a temperature such as 298 K for E2.5; or accept 300 as three figures, as many texts do.",
+      "confidence": "low"
+    },
+    {
+      "id": "N6",
+      "category": "style",
+      "severity": "suggestion",
+      "file": "design_samples/book_test_s21/src/ch02_01.tex",
+      "line": 50,
+      "quote": "Section~2.2 shows how to calculate",
+      "problem": "Hand-typed section number although the label exists in the sandbox (sec-ch02-work in src/ch02_02.tex); a typed number drifts if sections move. The same applies to \"(Section~1.2)\" at line 98, which in this test book would point to \"The compression factor\", not to the molecular picture of a gas.",
+      "rule": "formatting.md §9 (Section~\\ref{sec-…})",
+      "suggested_fix": "Section~\\ref{sec-ch02-work}; for 1.2, use \\ref to the kinetic-theory section's label once it exists.",
+      "confidence": "medium"
+    }
+  ]
+}

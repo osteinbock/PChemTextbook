@@ -1,0 +1,387 @@
+% Section 25.1 The Boltzmann distribution (Part V wave, writer draft 2026-11-15).
+% Every number comes from compute/ch25/ch25_01.py through \val{s251-...}.
+\section{The Boltzmann distribution}\label{sec-ch25-boltzmann}
+\keyidea{Of all the ways that many molecules can share a fixed energy, the configuration whose
+populations fall exponentially with energy has by far the most microstates, and two states hold
+molecules in the ratio $\mathrm{e}^{-\Delta\varepsilon/k_\mathrm{B}T}$.}
+Four earlier sections relied on a rule that none of them proved, namely that a state of energy
+$\varepsilon$ holds molecules in proportion to $\exp(-\varepsilon/k_\mathrm{B}T)$. The rule set the
+share of energetic collisions in Section~\ref{sec-ch11-collisions} and the energy of an oscillator
+in Section~\ref{sec-ch13-photons}. It also set the populations of the levels of carbon monoxide in
+Section~\ref{sec-ch22-light} and the small excess of protons that an NMR spectrometer detects in
+Section~\ref{sec-ch24-nuclear}. Two questions remain open: why populations should fall exponentially
+with energy rather than in some other way, and why the same factor should hold for molecules, atoms
+and nuclear spins alike. Both answers come from counting. Among all the ways in which many molecules
+can share a fixed energy, one configuration has overwhelmingly the most microstates. Its shape is set
+by the surroundings, whose number of microstates falls by the factor
+$\exp(-\Delta\varepsilon/k_\mathrm{B}T)$ each time a molecule takes the energy $\Delta\varepsilon$
+from them.
+
+\subsection{Two dice}
+
+A pair of dice shows the counting in its simplest form. We make the dice distinguishable, one red
+and one blue, so that a red \val{s251-dice-ex-r} with a blue \val{s251-dice-ex-b} differs from a red
+\val{s251-dice-ex-b} with a blue \val{s251-dice-ex-r}. The ordered pair of faces is then the
+microstate of this small system, in the language of Section~\ref{sec-ch04-spontaneous}. The sum of
+the faces is its macrostate, the only thing recorded by a player who reads the total. Each die has
+\val{s251-dice-faces} faces, so by the multiplication rule of that section the two dice can land in
+$\val{s251-dice-faces}\times\val{s251-dice-faces}=\val{s251-dice-pairs}$ ordered pairs. For fair
+dice every ordered pair is equally likely. This is the dice's version of the basic assumption of
+statistical thermodynamics, that every microstate of an isolated system is equally probable.
+
+The sums run from \val{s251-dice-lo} to \val{s251-dice-hi}, but they are far from equally likely.
+A sum of \val{s251-dice-lo} needs a \val{s251-dice-f1} on each die, a single ordered pair. A sum of
+\val{s251-dice-top} can be made in \val{s251-dice-top-w} ways, from red \val{s251-dice-f1} and blue
+\val{s251-dice-faces} to red \val{s251-dice-faces} and blue \val{s251-dice-f1}. The number of
+ordered pairs that give a sum is its multiplicity, and its probability is the multiplicity divided
+by the \val{s251-dice-pairs} pairs. A sum of \val{s251-dice-top} thus
+turns up with probability $\val{s251-dice-top-w}/\val{s251-dice-pairs}=\val{s251-dice-top-p}$, while
+a sum of \val{s251-dice-lo} or \val{s251-dice-hi} turns up with only
+$\val{s251-dice-end-w}/\val{s251-dice-pairs}=\val{s251-dice-end-p}$. The middle sum wins not because
+any face is favored but rather because it can be made in the most ways.
+
+The step to molecules replaces each part of the dice by its molecular counterpart. The dice become
+molecules, and the faces become the energy levels that each molecule can occupy
+(Section~\ref{sec-ch13-discrete}). The total energy of an isolated system is fixed, which is like
+keeping only the throws with one given sum. Among the arrangements that remain, we record only how
+many molecules occupy each level, and these populations play the role that the sum played for the
+dice. Their number of microstates, $W$, decides which set of populations wins, just as the number
+of ordered pairs decided which sum won. The molecules in the two halves of a box of
+Figure~\ref{fig-ch04-spo-four} were counted in the same way, and their even split won for the same
+reason as the middle sum of the dice.
+
+\subsection{Molecules on a ladder of levels}
+
+A \term{configuration} says how many molecules occupy each level, and many microstates belong to
+each configuration. We take $N$ molecules, each with the energy levels $\varepsilon_0$, $\varepsilon_1$,
+$\varepsilon_2$, and so on. The population $N_i$ of level $i$ is the number of molecules in it; the
+levels carry the index $i$ where Eq.~\ref{eq-ch04-spo-binom} wrote $N_\mathrm{L}$ for the left half
+of the box. The set of populations $N_0$, $N_1$,
+$N_2,\ldots$ specifies the configuration. A microstate says in addition which molecule is
+in which level, just as a microstate of the dice says which die shows which face. Three molecules
+sharing one quantum of energy, for example, have the single configuration (\val{s251-tiny-c}), with two
+molecules in the ground level and one in the next. It has \val{s251-tiny-w} microstates, one for each
+molecule that could hold the quantum. We count the molecules as distinguishable, as the dice were
+by their colors; molecules in a crystal or on the sites of a surface can be told apart by where they
+sit.
+
+Not every configuration is allowed, because two conditions restrict the populations. They must add
+up to the number of molecules, and the energies of the molecules must add up to the fixed total
+energy $E$,
+\begin{align*}
+  \sum_i N_i &= N,\\
+  \sum_i N_i\varepsilon_i &= E.
+\end{align*}
+The number of microstates that realize a configuration is its \term{weight},
+\begin{align}
+  W&=\frac{N!}{N_0!\,N_1!\,N_2!\cdots}\notag\\
+   &=\frac{N!}{\prod_i N_i!},
+  \label{eq-ch25-bol-weight}
+\end{align}
+where the product symbol $\prod_i$ is to multiplication what $\sum_i$ is to addition. The count
+follows the argument for Eq.~\ref{eq-ch04-spo-binom}. We line the $N$ molecules up in any of
+$N!=1\times2\times\cdots\times N$ orders and place the first $N_0$ of them in level 0, the next
+$N_1$ in level 1, and so on. Orders that differ only within one level give the same microstate, so
+we divide by $N_0!$, by $N_1!$, and so on. An empty level contributes $0!=1$ and drops out. The
+count tells only which molecule is in which level, so it equals the number of microstates when each
+level is a single state, as on the evenly spaced ladder of an oscillator. For two levels, with $N_1=N-N_0$,
+Eq.~\ref{eq-ch25-bol-weight} becomes $N!/[N_0!\,(N-N_0)!]$, the count of
+Eq.~\ref{eq-ch04-spo-binom} with level 0 in place of the left half of the box.
+
+\subsection{One configuration outweighs the rest}
+
+The configurations that share one total energy carry widely different weights, even in a system of a
+few molecules. A model small enough to count by hand, seven molecules sharing four quanta of energy
+on an evenly spaced ladder, has five configurations. Example~\ref{ex-ch25-bol-ladder} counts their
+microstates, and Figure~\ref{fig-ch25-bol-weights} draws the result.
+
+\begin{example}{Seven molecules sharing four quanta}
+\label{ex-ch25-bol-ladder}
+Seven molecules sit on the sites of a model crystal, and each has an evenly spaced ladder of levels,
+$0$, $\Delta\varepsilon$, $2\Delta\varepsilon$, and so on. Together they hold four quanta, the energy
+$\val{s251-we-Q}\,\Delta\varepsilon$. Which configuration has the most microstates, and how close are
+its populations to an exponential?
+
+\step{Method} List every way of dealing the four quanta out among the molecules, write down the
+populations of each configuration, and count its microstates with Eq.~\ref{eq-ch25-bol-weight}.
+Then compare the populations of successive levels in the heaviest configuration.
+
+\step{Answer} One molecule can hold all four quanta (populations \val{s251-we-c1}, from level 0 up),
+or one can hold three and another one (\val{s251-we-c2}). Two can hold two each (\val{s251-we-c3}),
+one can hold two and two others one each (\val{s251-we-c4}), or four can hold one each
+(\val{s251-we-c5}). With $\val{s251-we-N}!=\val{s251-we-Nfact}$,
+\begin{align*}
+  W(\val{s251-we-c1}) &= \frac{\val{s251-we-N}!}{\val{s251-we-den1}} = \val{s251-we-w1},\\
+  W(\val{s251-we-c2}) &= \frac{\val{s251-we-N}!}{\val{s251-we-den2}} = \val{s251-we-w2},\\
+  W(\val{s251-we-c3}) &= \frac{\val{s251-we-N}!}{\val{s251-we-den3}} = \val{s251-we-w3},\\
+  W(\val{s251-we-c4}) &= \frac{\val{s251-we-N}!}{\val{s251-we-den4}} = \val{s251-we-w4},\\
+  W(\val{s251-we-c5}) &= \frac{\val{s251-we-N}!}{\val{s251-we-den5}} = \val{s251-we-w5}.
+\end{align*}
+The weights add up to \val{s251-we-tot} microstates, and the configuration (\val{s251-we-best}) alone
+holds \val{s251-we-best-w} of them, a probability of \val{s251-we-best-p}. That is
+\val{s251-we-factor} times the weight of the configuration in which one molecule holds all the
+energy. The populations of the heaviest configuration, \val{s251-we-best-n0}, \val{s251-we-best-n1}
+and \val{s251-we-best-n2}, fall by the same factor of \val{s251-we-best-ratio-frac} at each step, as
+an exponential does. The match is only rough, however. The next level up is empty where an
+exponential would place half a molecule, and seven whole molecules cannot follow a smooth curve.
+
+\step{Your turn} The same seven molecules hold one more quantum, five in all. Which configuration is
+the heaviest, and with what probability is it found?
+[Answer: (\val{s251-yt-best}), with $W=\val{s251-yt-best-w}$ of \val{s251-yt-tot} microstates, a
+probability of \val{s251-yt-best-p}]
+\end{example}
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch25_01_weights}{\val{s251-fig2-alt}}{\val{s251-fig2-long}}
+  \caption{One configuration of seven molecules sharing four quanta outweighs the other four. Weight
+  $W$ of each configuration, labeled by its populations $N_0$, $N_1$, $N_2,\ldots$ from the ground
+  level up, computed from Eq.~\ref{eq-ch25-bol-weight}; the most probable configuration is the dark
+  bar.}
+  \label{fig-ch25-bol-weights}
+\end{figure}
+
+The heaviest configuration is a compromise between two tendencies that pull in opposite directions.
+Spreading the molecules over many
+levels raises $W$, because the factorials in the denominator of Eq.~\ref{eq-ch25-bol-weight} are
+smallest when no level holds many molecules. Every molecule in a higher level, however, uses up part
+of the fixed energy, and the energy runs out quickly if many molecules climb high. The heaviest
+configuration therefore keeps most molecules low and thins out the higher levels step by step. In the
+Worked example, concentrating the energy in one molecule leaves \val{s251-we-c1-n0} molecules
+crowded in the ground level. Spreading it as single quanta over \val{s251-we-c5-n1} molecules crowds
+them all into the first level instead, and both configurations lose to the compromise.
+
+The dominance grows rapidly with the number of molecules, and a logarithm shows why. By the rules
+for the logarithm of a quotient and of a product, $\ln(a/b)=\ln a-\ln b$ and
+$\ln(ab)=\ln a+\ln b$, Eq.~\ref{eq-ch25-bol-weight} gives $\ln W=\ln N!-\sum_i\ln N_i!$. For
+large populations every factorial can then be replaced by a smooth function.
+\begin{mathnote}
+Stirling's approximation, $\ln N!\approx N\ln N-N$ (Section~\ref{sec-ch07-ideal}), errs by
+\val{s251-st-7-pct}\% for $N=\val{s251-st-N0}$, by \val{s251-st-70-pct}\% for
+$N=\val{s251-st-N1}$, and by \val{s251-st-700-pct}\% for $N=\val{s251-st-N2}$, so it is poor only
+for the few molecules of the Worked example.
+\end{mathnote}
+Applied to every factorial, as in the mixing count of Section~\ref{sec-ch07-ideal}, it gives the
+first two lines below. The terms $-N$ and $+\sum_iN_i$ cancel because $\sum_iN_i=N$, which leaves
+the third line. Writing $N\ln N$ as $\sum_iN_i\ln N$ and joining each pair of logarithms by
+$\ln a-\ln b=\ln(a/b)$ gives the fourth, and $N_i=(N_i/N)\,N$ the fifth,
+\begin{align*}
+  \ln W &\approx N\ln N-N\\
+        &\quad-\sum_i\left(N_i\ln N_i-N_i\right)\\
+        &= N\ln N-\sum_i N_i\ln N_i\\
+        &= -\sum_i N_i\ln\frac{N_i}{N}\\
+        &= -N\sum_i\frac{N_i}{N}\ln\frac{N_i}{N}.
+\end{align*}
+For fixed fractions $N_i/N$ the sum in the last line does not change, so $\ln W$ grows in
+proportion to $N$. The values of $\ln W$ of two configurations with different fractions hence
+differ by an amount proportional to $N$. Because $W=\mathrm{e}^{\ln W}$, the ratio of their weights
+grows exponentially with the number of molecules.
+
+The consequence for the population of the ground level appears in
+Figure~\ref{fig-ch25-bol-narrow}. Systems of \val{s251-nar-n70} molecules sharing
+\val{s251-nar-q70} quanta and of \val{s251-nar-n700} molecules sharing \val{s251-nar-q700} have the
+same energy per molecule as the Worked example. For \val{s251-nar-n70} molecules,
+\val{s251-nar-share70}\% of all microstates have a fraction $N_0/N$ in the ground level within
+\val{s251-nar-band} of the most probable one. For \val{s251-nar-n700} molecules, all but
+\val{s251-nar-miss700}\% of them do. For a mole of molecules, the microstates whose ground
+population falls short of the most probable one by \val{s251-mole-dev}\% of the molecules are fewer
+than those at the peak by a factor of $10^{\val{s251-mole-lg-m}\times10^{\val{s251-mole-lg-e}}}$. The
+same narrowing appeared for molecules in two halves of a box in Figure~\ref{fig-ch04-spo-narrow};
+here it fixes how the molecules of a sample are spread over their energy levels.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch25_01_narrow}{\val{s251-fig3-alt}}{\val{s251-fig3-long}}
+  \caption{As the number of molecules grows, the population of the ground level becomes sharp.
+  Number of microstates with $N_0$ of the $N$ molecules in the ground level, relative to its largest
+  value, against $N_0/N$, for \val{s251-nar-q7} quanta per \val{s251-nar-n7} molecules on an evenly
+  spaced ladder; computed from Eq.~\ref{eq-ch25-bol-weight} summed over configurations, for
+  $N=\val{s251-nar-n7}$ (solid, circles), \val{s251-nar-n70} (dashed) and \val{s251-nar-n700}
+  (dash-dotted). The dotted line marks the fraction that the Boltzmann distribution,
+Eq.~\ref{eq-ch25-bol-dist}, gives at the same energy. The
+  narrowing in two halves of a box is Figure~\ref{fig-ch04-spo-narrow}.}
+  \label{fig-ch25-bol-narrow}
+\end{figure}
+
+Accordingly, the populations of a macroscopic sample are sharp, because the configuration with the
+largest weight and the configurations close to it hold nearly all the microstates. That
+configuration is the \term{most probable configuration}, and for every measurement we can make it is
+the equilibrium state. What remains is to find its shape without listing the configurations of a mole of molecules.
+
+\subsection{Populations from a ratio}
+
+The shape follows from a shortcut that never lists configurations at all. We follow a single molecule
+and treat everything it exchanges energy with as its surroundings. For a molecule in a gas these are
+all the other molecules, and for a solute they include the solvent. A molecule that moves up from
+level $j$ to level $i$ takes the energy difference from the surroundings, and the surroundings'
+number of microstates falls by the factor $\exp(-\Delta\varepsilon/k_\mathrm{B}T)$. The steps of
+Derivation~\ref{der-ch25-bol-ratio} turn this factor into the ratio of two populations,
+\begin{equation}
+  \frac{N_i}{N_j}=\frac{g_i}{g_j}\,\mathrm{e}^{-(\varepsilon_i-\varepsilon_j)/k_\mathrm{B}T},
+  \label{eq-ch25-bol-ratio}
+\end{equation}
+where $g_i$ is the degeneracy of level $i$ (Section~\ref{sec-ch15-tunneling}), the number of states
+that share its energy, and $T$ is the temperature of the surroundings.
+
+\begin{derivation}{Two populations from the surroundings' count}
+\label{der-ch25-bol-ratio}
+We assume three things. (1)~The molecule and its surroundings together are isolated, with a fixed
+energy $E$, and every microstate of the whole is equally probable (Section~\ref{sec-ch04-spontaneous}).
+(2)~The surroundings are so large that taking up or giving up the energy of one molecule's step
+leaves their temperature $T$ unchanged; they stay in internal equilibrium, and the exchange is
+reversible for them. (3)~Each state of the molecule can be combined with each microstate of the
+surroundings (the multiplication rule of Section~\ref{sec-ch04-spontaneous}).
+
+We take first two levels $i$ and $j$ of one state each. With the molecule in the state of energy
+$\varepsilon_i$, the surroundings hold the energy $E-\varepsilon_i$ and have
+$W_\mathrm{sur}(E-\varepsilon_i)$ microstates. Because each state of the molecule combines with
+each of them (assumption~3), the whole has as many microstates with the molecule in that state.
+Every microstate of the whole is equally probable (assumption~1), so the probability of finding the
+molecule there is proportional to that number. Each molecule of a large sample spends this share of
+its time in the state, so at any instant the probability is also the fraction $N_i/N$ of the
+molecules in it, and
+\[
+  \frac{N_i}{N_j}=\frac{W_\mathrm{sur}(E-\varepsilon_i)}{W_\mathrm{sur}(E-\varepsilon_j)}.
+\]
+When the molecule moves up from the state at $\varepsilon_j$ to the one at $\varepsilon_i$, the
+surroundings give up the energy $\Delta\varepsilon=\varepsilon_i-\varepsilon_j$ as heat. Being
+large, they give it up reversibly and at the constant temperature $T$ (assumption~2), so
+Eq.~\ref{eq-ch04-ent-def}, with the heat taken up by the surroundings equal to $-\Delta\varepsilon$,
+gives their entropy change as $\Delta S_\mathrm{sur}=-\Delta\varepsilon/T$.
+\begin{mathnote}
+The exponential and the natural logarithm undo each other, so $S=k_\mathrm{B}\ln W$
+(Eq.~\ref{eq-ch04-spo-boltzmann}) can be solved for the count, $W=\exp(S/k_\mathrm{B})$. Because
+$\mathrm{e}^a/\mathrm{e}^b=\mathrm{e}^{a-b}$, a change $\Delta S$ multiplies $W$ by
+$\exp(\Delta S/k_\mathrm{B})$, whatever $W$ was before.
+\end{mathnote}
+The surroundings' count is therefore multiplied by
+$\exp(\Delta S_\mathrm{sur}/k_\mathrm{B})$ ${}=\exp(-\Delta\varepsilon/k_\mathrm{B}T)$, and
+\[
+  \frac{N_i}{N_j}=\mathrm{e}^{-(\varepsilon_i-\varepsilon_j)/k_\mathrm{B}T}.
+\]
+Assumption~(2) matters here. In small surroundings the temperature would change while they give up
+the step, so the factor would no longer be a single exponential of the step. A level $i$ of $g_i$
+states of the same energy holds $g_i$ times the population of one of its states, because each of
+its states is found with the same probability, which gives Eq.~\ref{eq-ch25-bol-ratio}. The exponent is an energy divided by
+$k_\mathrm{B}T$, in $\mathrm{J}/(\mathrm{J\,K^{-1}}\times\mathrm{K})$, a pure number as an exponent
+must be.
+\end{derivation}
+
+The ratio of Eq.~\ref{eq-ch25-bol-ratio} behaves as it should in its limits. Two levels of the same
+energy hold molecules in the ratio of their numbers of states, $g_i/g_j$. As $T\to\infty$ the
+exponent tends to zero and the ratio approaches $g_i/g_j$ for any spacing, while as $T\to0$ the
+exponential vanishes and the upper level empties. Because the ratio depends only on the difference of
+the two energies, the zero from which energies are measured drops out.
+
+\subsection{Where the \texorpdfstring{$1/T$}{1/T} comes from}
+
+The temperature in the exponent is that of the surroundings, and it enters through
+Eq.~\ref{eq-ch04-ent-def}, the entropy that the surroundings lose with the heat they give up. Read as
+a count, the Derivation says that each $k_\mathrm{B}T$ of energy the surroundings give up divides
+their number of microstates by the factor $\mathrm{e}$, whatever they are made of. In
+Section~\ref{sec-ch04-spontaneous} we stated that the entropy gained by the surroundings depends on
+their temperature exactly as $1/T$, and this division by $\mathrm{e}$ per $k_\mathrm{B}T$ is what
+that statement means in terms of counts. A step of one $k_\mathrm{B}T$ costs
+the factor \val{s251-cost-1}, and a step of \val{s251-cost-5x}~$k_\mathrm{B}T$ costs the factor
+\val{s251-cost-5}. In cold surroundings a given step $\Delta\varepsilon$ is many times
+$k_\mathrm{B}T$, and the upper level stays nearly empty. In hot surroundings the same step is a small
+fraction of $k_\mathrm{B}T$, and the populations approach the ratio of the numbers of states.
+
+The combination $1/k_\mathrm{B}T$ recurs throughout statistical mechanics, and it has its own
+symbol,
+\begin{equation}
+  \beta=\frac{1}{k_\mathrm{B}T},
+  \label{eq-ch25-bol-beta}
+\end{equation}
+with units of $\mathrm{J^{-1}}$. The entropy of the surroundings is $k_\mathrm{B}\ln W_\mathrm{sur}$,
+and each joule of heat they take up raises it by $1/T$. Accordingly, $\beta$ is the increase of
+$\ln W_\mathrm{sur}$ per joule of energy that the surroundings take up, a measure of how steeply their
+count rises with their energy. With it, Eq.~\ref{eq-ch25-bol-ratio} reads
+$N_i/N_j=(g_i/g_j)\,\mathrm{e}^{-\beta(\varepsilon_i-\varepsilon_j)}$.
+
+\begin{misconception}
+\textit{It is tempting to think of temperature as a property of each molecule, so that a fast molecule
+in a gas is a hot one.}
+A single molecule has an energy, not a temperature. In Eq.~\ref{eq-ch25-bol-ratio}, $T$ describes the
+surroundings with which the molecule exchanges energy, and through them how a large number of
+molecules are spread over their levels. The same molecule sits in a high level now and in a low one
+after its next collision, and $T$ fixes only the fractions of time it spends in each. This is the
+molecular side of the point made about speeds in Section~\ref{sec-ch01-speeds}.
+\end{misconception}
+
+\subsection{Ratios of many populations}
+
+Because Eq.~\ref{eq-ch25-bol-ratio} holds for every pair of levels, it fixes all the populations at
+once. Each population is proportional to $g_i\mathrm{e}^{-\beta\varepsilon_i}$, with the same
+constant of proportionality for all levels. Dividing by the sum of these terms over all levels makes
+the fractions add up to 1, and the fraction of the molecules in level $i$ is
+\begin{equation}
+  \frac{N_i}{N}=\frac{g_i\mathrm{e}^{-\beta\varepsilon_i}}{\sum_j g_j\mathrm{e}^{-\beta\varepsilon_j}},
+  \label{eq-ch25-bol-dist}
+\end{equation}
+where the sum in the denominator, written out, runs over all levels from the ground level up,
+\begin{align*}
+  \sum_j g_j\mathrm{e}^{-\beta\varepsilon_j}
+  &=g_0\mathrm{e}^{-\beta\varepsilon_0}+g_1\mathrm{e}^{-\beta\varepsilon_1}\\
+  &\quad+g_2\mathrm{e}^{-\beta\varepsilon_2}+\cdots.
+\end{align*}
+This is the \term{Boltzmann distribution}. Its denominator, the normalizing sum, depends only on the
+molecule and the temperature, and Section~\ref{sec-ch25-partition} names it the partition function.
+
+Per state, the populations of the Boltzmann distribution always fall with energy; per level they
+need not, as the rotational levels of Section~\ref{sec-ch22-rotation} showed.
+
+The rule of the four earlier sections is this distribution. The factor that
+Section~\ref{sec-ch11-collisions} called a Boltzmann factor has the form of
+$\mathrm{e}^{-\beta\varepsilon_i}$, with a molar energy over $RT$ in place of
+$\varepsilon_i/k_\mathrm{B}T$. There it is not the population of one state, however, but rather the
+fraction of collisions whose energy along the line of centers exceeds a threshold. The oscillator of Section~\ref{sec-ch13-photons} has the evenly spaced ladder of the
+Worked example, one state per level, and its populations fall by the factor
+$\mathrm{e}^{-\beta\Delta\varepsilon}$ per step. The population ratio of Eq.~\ref{eq-ch22-lig-pop} is
+Eq.~\ref{eq-ch25-bol-ratio}, with the numbers of states of the two levels in the roles of $g_i$ and
+$g_j$. The Derivation never asked what kind of levels it was dealing with. Nuclear spins in a magnet
+(Eq.~\ref{eq-ch24-nuc-excess}), rotating molecules and atoms with several electronic levels all
+exchange energy with surroundings at the temperature $T$. The same factor hence sets their
+populations, which answers the second question of the opening.
+
+The populations that the ratio predicts agree with those found by counting. We take the evenly
+spaced ladder of the Worked example at $k_\mathrm{B}T=\val{s251-dist-kT}\,\Delta\varepsilon$, the
+temperature at which the fractions of the molecules in the levels, each multiplied by its number of
+quanta, add up to the \val{s251-we-Q} quanta per \val{s251-we-N} molecules of the Worked example.
+There $\mathrm{e}^{-\beta\Delta\varepsilon}=\val{s251-dist-x}$, and the normalizing sum, added term
+by term, is \val{s251-dist-sum}. Eq.~\ref{eq-ch25-bol-dist} then puts the fraction
+\val{s251-dist-f0} in the ground level and \val{s251-dist-f1} in the first excited level. The first
+of these is the dotted line of Figure~\ref{fig-ch25-bol-narrow}, where the peak for
+\val{s251-nar-n700} molecules sits. Our script also finds the most probable configuration of
+\val{s251-nar-n700} molecules sharing \val{s251-nar-q700} quanta by comparing exact weights. Its
+ground level holds \val{s251-big-n0} molecules against the
+$\val{s251-nar-n700}/\val{s251-dist-sum}=\val{s251-big-b0}$ that the Boltzmann distribution
+predicts, and none of its four lowest populations differs from the prediction by more
+than \val{s251-big-maxdiff} molecules, in good agreement with the distribution. The seven molecules of the Worked
+example, with their factor of \val{s251-we-best-ratio-frac} per step, were too few to show the
+factor \val{s251-dist-x}.
+
+\begin{figure}[!tb]
+  \centering
+  \figphoto[0.55]{boltzmann_grave_vienna_2021.jpg}{Photograph of a white marble bust of Boltzmann on a
+  pillar, with the formula S = k log W carved in gold letters above it.}{A bearded man's bust in
+  white marble rests on a narrow white pillar in front of a pale stone wall, framed by tall green
+  hedges on both sides. High on the wall above the bust, in gold letters, is the inscription
+  S = k. log W, with a period after the k. The pillar carries the name Ludwig Boltzmann and the years
+  of his life, and names of family members are carved on the wall to either side. Flowering plants
+  grow at the foot of the pillar.}
+  \caption{The formula for entropy in terms of a count is carved above Boltzmann's bust on his
+  tombstone. In $S=k\log W$ the constant $k$ is $k_\mathrm{B}$, and $\log$ means the natural
+  logarithm, as was usual in Boltzmann's time; this book writes it $\ln$.}
+  \label{fig-ch25-bol-grave}
+\end{figure}
+
+\begin{lookback}{Boltzmann's count}
+In 1877 Ludwig Boltzmann related the entropy of a gas to the number of ways in which its molecules
+can be distributed over their states. He counted the arrangements that belong to each distribution,
+as this section does with Eq.~\ref{eq-ch25-bol-weight}, and identified entropy with the probability
+of the state. The formula $S=k\log W$ is engraved on his tombstone (Figure~\ref{fig-ch25-bol-grave}),
+although Boltzmann never wrote it in this form. It is Eq.~\ref{eq-ch04-spo-boltzmann} with $k$ for
+$k_\mathrm{B}$. The inscription records the idea of
+this chapter, that the properties of matter in bulk follow from counting the states of its molecules.
+\end{lookback}

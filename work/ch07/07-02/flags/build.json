@@ -1,0 +1,67 @@
+{
+  "checker": "build",
+  "section": "7.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "c242c0a5c0e9f09982d0f3472698ebb381ab8918e61cfdbc6fc9609693a0289e",
+    "spec/style_guide.md": "f509b7da681d6e27c1fabf72bbe6b6095e60e4c6435c8eeda2dd7735cb86a0ea",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_build.md": "2cf99a0fbd52ef4a26dfc5bc5f3631ad508a1efefb6b6c853db49883a0d13233",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a",
+    "work/prompts/checker_common_v2.md": "9e6dd51c85e253d51087055b43449a613a51938da3a5b1f75f394c82cfce3ed2"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "error",
+      "file": "sandboxes/s72/compute/ch07/ch07_02.py",
+      "line": 457,
+      "quote": "ax.set_ylabel(\"Partial pressure relative to the\\npure liquid, $p_\\\\mathrm{J}/p_\\\\mathrm{J}^{\\\\ast}$\")",
+      "problem": "The y-axis label of Figure 7.3 (ch07_02_deviation) prints a currency sign instead of the asterisk in the HTML edition. Arial has no \\ast glyph (U+2217), so matplotlib falls back to cmsy10 and writes the character as U+00A4. With svg.fonttype none the SVG holds <tspan style=\"font-family: 'cmsy10'\">¤</tspan>, and the browser (no cmsy10 installed) draws a visible ¤: the label reads p_J/p_J¤ (seen in the browser pane at 5x). In the PDF the glyph looks right, but its text extracts as ¤ (PyMuPDF: 'pJ/p\\n¤\\nJ'), so copy and search give the wrong character.",
+      "rule": "figures_and_accessibility.md §3 (look at the rendered image), §5 (literal Unicode)",
+      "suggested_fix": "Write the superscript as a plain asterisk: $p_\\mathrm{J}/p_\\mathrm{J}^{*}$. Tested with this script's rcParams: ^{*} (or ^{\\mathrm{*}}) renders as an Arial '*' in the SVG; ^{\\ast} gives cmsy10 '¤'.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s72/compute/ch07/ch07_02.py",
+      "line": 197,
+      "quote": "ax.text(0.5, -math.log(2) - 0.035, \"minimum, $-$ln 2\", ha=\"center\", va=\"top\", ...)  with ax.set_ylim(-0.78, 0.05)",
+      "problem": "In Figure 7.1 (ch07_02_mixing) the label \"minimum, −ln 2\" sits on the x-axis line, and the inward ticks at 0.4 and 0.6 cut through it (between \"mi\" and \"nimum\", and through \"ln\"), visible in a 600 dpi render of the figure PDF and on printed page 97. Less serious: the dash-dot curve grazes the descender of the left label y_B ln y_B, and the blue dashed curve nearly touches the right label y_A ln y_A.",
+      "rule": "figures_and_accessibility.md §3 (labels must not overlap curves, each other or the axes)",
+      "suggested_fix": "Put the label beside the dot (for example at y = -0.69, to the right of x = 0.53, with va=\"center\") or lower the y limit (about -0.85) so the label clears the axis and the ticks. Nudge the two term labels about 0.02 up, then render again and look.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s72/compute/ch07/ch07_02.py",
+      "line": 227,
+      "quote": "dips to its lowest value, -0.368, ... (its slope at a mole fraction of B of 0.01 is already -4.60)",
+      "problem": "The long description of Figure 7.1 (s72-fig1-long) prints two negative numbers with an ASCII hyphen-minus, because sig() of a negative number returns '-'. The same description uses the true minus elsewhere ('−0.78', '−ln 2 = −0.693'). Screen readers may read the hyphen as 'dash' or skip it, which turns these values into positive numbers.",
+      "rule": "figures_and_accessibility.md §5 (literal Unicode, minus −); formatting.md §7 (true minus sign)",
+      "suggested_fix": "Build these two values as \"−\" + sig(math.exp(-1), 3) and \"−\" + sig(abs(slope01), 3), or replace '-' by '\\u2212' in the finished string.",
+      "confidence": "high"
+    },
+    {
+      "id": "B4",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s72/compute/ch07/ch07_02.py",
+      "line": 342,
+      "quote": "Graph of vapor pressures over benzene–toluene solutions at 353.15 K: both partial pressures and their sum are straight lines, and the measured totals lie on the sum.",
+      "problem": "This alt text (s72-fig2-alt) is 165 characters, above the limit of about 150. The long description of Figure 7.3 (s72-fig3-long) is 160 words, above the range of 50–150. Both read well, so this is a matter of length only.",
+      "rule": "figures_and_accessibility.md §5",
+      "suggested_fix": "For the alt text, drop \"at 353.15 K\" (the caption and long description give it). For the long description, shorten one clause, for example \"one rising from 0 to 1 for ethanol and one falling from 1 to 0 for water\" to \"one for each component\".",
+      "confidence": "medium"
+    }
+  ]
+}

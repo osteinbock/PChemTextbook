@@ -1,0 +1,62 @@
+% Figure for Section 20.1: schematic Walsh diagram for an AH2 molecule. Qualitative orbital
+% energies (arbitrary units) against the H-A-H angle from 90 to 180 degrees. Curve points, the
+% markers at the measured angles of H2O and H2S and the axis positions come from
+% compute/ch20/ch20_01.py through ch20_01_values.tex.
+\documentclass[border=3pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,
+  ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{unicode-math}
+\setmathfont{FiraMath-Regular.otf}% sans math, letters from the label font (OS 2026-11-11)
+\setmathfont[range=it/{latin,Latin}]{texgyreheros-italic.otf}
+\setmathfont[range=up/{latin,Latin,num}]{texgyreheros-regular.otf}
+\setmathfont[range={"03BD,"1D708}]{STIXTwoMath-Regular.otf}% D30: the Greek nu from STIX Two Math, as in the text (OS, 2026-11-21)
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{garnet}{HTML}{782F40}
+\definecolor{steel}{HTML}{2E6DA4}
+\definecolor{dgold}{HTML}{946A00}
+\definecolor{navy}{HTML}{1B3A5C}
+\definecolor{slate}{HTML}{2C2A29}
+\definecolor{slateB}{HTML}{565554}
+\input{ch20_01_values.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,color=slate,
+  c3a/.style={garnet,line width=1.5pt},
+  c1b2/.style={steel,line width=1.3pt,dash pattern=on 5pt off 2pt},
+  c1b1/.style={dgold,line width=1.3pt,dash pattern=on 6pt off 2pt on 1.5pt off 2pt},
+  c2a/.style={navy,line width=1.3pt,dash pattern=on 1.2pt off 1.6pt},
+  anglemark/.style={slateB,line width=0.6pt,dash pattern=on 2pt off 1.5pt}]
+  % angle axis
+  \draw[slate,line width=0.6pt] (0,\walshYbot) -- (\walshXmax,\walshYbot);
+  \foreach \x/\t in {\walshTa/90,\walshTb/120,\walshTc/150,\walshTd/180} {
+    \draw[slate,line width=0.6pt] (\x,\walshYbot) -- (\x,\walshYbot+0.1);
+    \node[anchor=north] at (\x,\walshYbot-0.03) {\t};
+  }
+  \node[anchor=north] at (\walshTd,\walshYbot-0.38) {(linear)};
+  \node[anchor=north] at (\walshXmax/2,\walshYbot-0.42) {H–A–H angle, $\theta$/°};
+  % energy axis, without numbers
+  \draw[slate,line width=0.6pt,-{Stealth[length=4pt,width=3.5pt]}]
+    (-1.0,\walshYbot) -- (-1.0,\walshYtop+0.15);
+  \node[rotate=90,anchor=south] at (-1.0,{(\walshYbot+\walshYtop)/2}) {Orbital energy};
+  % markers at the measured angles of H2S and H2O
+  \draw[anglemark] (\walshXs,\walshYbot) -- (\walshXs,\walshYtop);
+  \draw[anglemark] (\walshXw,\walshYbot) -- (\walshXw,\walshYtop);
+  \node[anchor=south east,inner sep=1pt] at (\walshXs+0.08,\walshYtop) {H$_2$S};
+  \node[anchor=south west,inner sep=1pt] at (\walshXw-0.08,\walshYtop) {H$_2$O};
+  % the four orbital energies
+  \draw[c2a] plot[smooth] coordinates {\walshAtwo};
+  \draw[c1b2] plot[smooth] coordinates {\walshBtwo};
+  \draw[c1b1] plot[smooth] coordinates {\walshBone};
+  \draw[c3a] plot[smooth] coordinates {\walshAthree};
+  % labels at the bent end (water's names)
+  \node[navy,anchor=east] at (-0.1,\walshAtwoL) {$2\mathrm{a}_1$};
+  \node[steel,anchor=east] at (-0.1,\walshBtwoL) {$1\mathrm{b}_2$};
+  \node[garnet,anchor=east] at (-0.1,\walshAthreeL) {$3\mathrm{a}_1$};
+  \node[dgold,anchor=east] at (-0.1,\walshBoneL) {$1\mathrm{b}_1$};
+  % labels at the linear end, in words
+  \node[anchor=west,align=left] at (\walshXmax+0.1,\walshAthreeR) {two A p,\\nonbonding};
+  \node[anchor=west,align=left] at (\walshXmax+0.1,\walshBtwoR) {A p along\\the axis + H};
+  \node[anchor=west,align=left] at (\walshXmax+0.1,\walshAtwoR) {A s + H};
+\end{tikzpicture}
+\end{document}

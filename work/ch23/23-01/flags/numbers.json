@@ -1,0 +1,127 @@
+{
+  "checker": "numbers",
+  "section": "23.1",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "ce643c2e2a1f3d7fb138af2f83e542e657ff2ce9bf6ff0e6479558d3bc666009",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d",
+    "work/prompts/writer_part4_2026-11-15.md": "040b27882461ce4ed95f93b27db9a87db369a9d8e99287474ef47876502d2ff1",
+    "work/ch23/23-01/packet.md": "8f9a2e197e189575d30ab19df7059996b69ae267277daf5630f48e04a6395cd5"
+  },
+  "summary": "Numbers checker, 2026-11-15. Ran a copy of compute/ch23/ch23_01.py in a scratch folder, with the sandbox registry: all asserts pass, and compute/out/ch23_01.tex and both figure CSVs match the sandbox byte for byte. The PDF (12:51) postdates the values (12:43). Every \\val key exists. Every printed chain was recomputed by hand from its printed inputs (Worked example, Your turn, the six Practice items, the three Challenges, the table ratios 43, 66,000 and 1600, the time scales 1.50 fs, 156 fs and about 100, the beta-carotene half-width 408-491 nm, 83 nm and the 1200 cm-1 spacing). Every Answer: line matches its solution. No hand-typed numbers in the .tex files. Values shared with earlier chapters print as those chapters print them: 451.0 nm (15.1, 20.2), 254.8 nm (16.1, 20.2), 0.982 and 1.64 eV (19.3), 111.6, 107.4 and 117.5 pm and 2207.0 cm-1 (19.3), 214.502 cm-1 (15.3), m_u 1.6605 (15.3). Figures say computed or measured as they should. Registry additions checked against their sources: (1) beta-carotene spectrum, all 840 rows 350.24-559.99 nm read from omlc.org 041-abs.txt in 10 chunks and compared by script: 840/840 identical, 0.25 nm steps, 450.99 nm row = 139500; (2) azobenzene rows 420.0-475.0 nm, 221/221 identical with 117-abs.txt; (3) McBeath et al. 2020: title, authors, journal, volume, article number and DOI match the Spiral record, and the abstract gives 3340 M-1 cm-1 at 525 nm, neutral pH; (4) Cook and Michaels 2017: the p. 3 passage matches the stored quote (Y band 4A2g to 4T1g, about 25 000 cm-1, blue; U band to 4T2g, about 18 000 cm-1, yellow-green; red window about 16 000 cm-1 and less). Registry-check findings: N2 handled by smoothing the stored rows (446 nm, 520, ratio 43, reproduced). N5: angstroms converted to pm. N3 and N8 are handled as the writer's note says. N1, N4, N6 and N7 do not touch this section.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "units",
+      "severity": "should-fix",
+      "file": "sandboxes/s231/src/ch23_01.tex",
+      "line": 311,
+      "quote": "with $\\varepsilon_\\mathrm{max}=\\val{s231-tab-car-eps}\\ \\mathrm{L\\,mol^{-1}\\,cm^{-1}}$ (also lines 345-346: $\\val{s231-ruby-y-cm}\\ \\mathrm{cm^{-1}}$, $\\val{s231-ruby-u-cm}\\ \\mathrm{cm^{-1}}$)",
+      "problem": "These three values carry a thousands comma inside math mode, where TeX treats the comma as punctuation and adds a thin space. The PDF prints \"139, 500\", \"25, 000\" and \"18, 000\" (measured: a 1.66 pt gap after each comma, none in the text-mode 139,500 of Table 1). The HTML MathML splits them into <mn>139</mn><mo>,</mo><mn>500</mn> and <mn>25</mn><mo>,</mo><mn>000</mn>, which a screen reader reads as two numbers. The si_comma_check rule covers \\SI and \\num, not plain math.",
+      "rule": "formatting.md §7 (commas for thousands; units in math mode so that they read correctly); writer_part4 (thousands commas)",
+      "suggested_fix": "Keep the number in text mode and put only the unit in math, as the rule for \\SI already does: \"$\\varepsilon_\\mathrm{max}={}$\\val{s231-tab-car-eps}~$\\mathrm{L\\,mol^{-1}\\,cm^{-1}}$\" and \"near \\val{s231-ruby-y-cm}~$\\mathrm{cm^{-1}}$\". The same applies to any other Part IV section with a \\val value of 10,000 or more inside $...$.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s231/src/ch23_01.tex",
+      "line": 261,
+      "quote": "The A state of $\\mathrm{N_2^+}$ has a bond \\SI{\\val{s231-ex-na-re-up}}{\\pico\\metre} long. ... [Answer: the exponent is \\val{s231-ex-na-expo}, and the factor is \\val{s231-ex-na-fc}]",
+      "problem": "The Your turn answer does not follow from the printed inputs. A student takes 117.5 pm minus the printed 111.6 pm, which gives 5.9 pm, and with the printed 4.583e22 m-2 finds an exponent of 0.798 and a factor of 0.45. The bracket prints 0.784 and 0.46, which the script computes from the unrounded stored bond lengths (117.49 and 111.642 pm, so 5.848 pm).",
+      "rule": "checker brief: printed results follow from printed inputs; style_guide.md §12",
+      "suggested_fix": "In the script, compute dre for this case from the printed r_e strings (sig(up, 4) and sig(low, 4)), which gives 0.798 and 0.45. Alternatively, print both bond lengths to 0.01 pm (117.49 and 111.64 pm), but then they differ from the 117.5 and 111.6 pm that 19.3 prints.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s231/src/ch23_01.tex",
+      "line": 214,
+      "quote": "the bond shortens from \\SI{\\val{s231-ex-n-re-low}}{\\pico\\metre} to \\SI{\\val{s231-ex-n-re-up}}{\\pico\\metre} ... With $|\\Delta R_\\mathrm{e}|=\\SI{\\val{s231-ex-n-dre}}{\\pico\\metre}$ ... With $\\Delta R_\\mathrm{e}=\\SI{\\val{s231-ex-i-dre}}{\\pico\\metre}$",
+      "problem": "The Worked example prints the bond lengths to 0.1 pm (111.6 and 107.4 pm; 266.6 and 302.5 pm, also in lines 138-139) and then uses displacements of 4.222 pm and 35.84 pm, taken from the unrounded stored values. The printed bond lengths give 4.2 pm and 35.9 pm. With those, a student reproducing the example finds exponents of 0.404 and 26.0 and factors of 0.67 and 5.1e-12, against the printed 0.408, 0.66, 25.9 and 5.6e-12. Practice item prc-ch23-ele-i2b and both Challenges reuse 35.84 pm, 25.9 and 4.222 pm.",
+      "rule": "checker brief: printed results follow from printed inputs",
+      "suggested_fix": "The simplest fix keeps 19.3's printing: say in a clause that the displacement comes from the stored bond lengths, which carry two more digits than the four-figure values printed (\"from the stored bond lengths, 4.222 pm\"), as the four-figure constants rule allows for a chain that needs more digits. Alternatively, print the bond lengths in the example to 0.01 pm.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s231/compute/ch23/ch23_01.py",
+      "line": 172,
+      "quote": "\"through a shoulder near 430 nm\" ... \"falls steeply to near zero by 520 nm\" ... \"Beyond 520 nm\" ... \"above 520 nm\"; line 396: \"they are negligible below v′ = 10\"; axis ranges \"350 to 560 nm\", \"0 to 16.5\", \"0 to 2.85\", \"235 to 480 pm\"",
+      "problem": "These numbers in the long descriptions are typed into the script's strings, not computed or taken from the variables that set the axes. All of them agree with the data: the smoothed band's flattest slope between 415 and 445 nm is at 428 nm, at 520 nm the smoothed coefficient is 2.7% of the maximum, the largest factor below v′ = 10 is 2.7e-4, and the ranges match set_xlim and set_ylim (whose y range starts at -0.5, not 0). So nothing is wrong now, but the numbers can drift if a limit changes.",
+      "rule": "figures_and_accessibility.md §5 (numbers in a long description come from the compute script); CLAUDE.md hard rule 1",
+      "suggested_fix": "Format the axis ranges from the same constants that set the limits, and derive 430, 520 and 10 from the data (the slope minimum, the first wavelength where the smoothed band falls below about 3% of its maximum, and the first v′ whose factor exceeds 1e-3).",
+      "confidence": "medium"
+    },
+    {
+      "id": "N5",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s231/compute/ch23/ch23_01.py",
+      "line": 179,
+      "quote": "Beyond 520 nm the curve is baseline noise around zero. The orange and red light above 520 nm passes.",
+      "problem": "Outside my categories. Light from 520 to about 590 nm is green to yellow, not orange and red. The main text (line 358) says correctly that the band lets the yellow, orange and red light pass.",
+      "suggested_fix": "\"The green, yellow, orange and red light above 520 nm passes.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s231/src/ch23_01.tex",
+      "line": 25,
+      "quote": "measured in hexane at room temperature (Figure 2 caption); \"at the maximum of one band of each compound, at room temperature\" (Table 1 caption, line 284)",
+      "problem": "No source states a temperature. The registry entries say \"room temperature (not stated)\" for the PhotochemCAD spectra, and the McBeath abstract and the Euser preprint give none. The captions turn an assumption into a measured condition.",
+      "rule": "checker_numbers.md: a value or condition must be supported by its source",
+      "suggested_fix": "Drop \"at room temperature\" from both captions. Nothing else depends on it.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s231/src/ch23_01.tex",
+      "line": 293,
+      "quote": "lambda_max column: 451.0, 319.0, 446, 254.8, 452.0, 525, 720",
+      "problem": "The wavelength column mixes 0.1 nm and 1 nm precision, against formatting.md §8 (consistent precision within a column). Each entry is printed as its source gives it, and 451.0 and 254.8 must match 15.1, 16.1 and 20.2, so the fix is not obvious.",
+      "rule": "formatting.md §8",
+      "suggested_fix": "Leave the column as is (each value is as precise as its source), or let the editor decide. No change to the numbers.",
+      "confidence": "low"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s231/registry/data.json",
+      "quote": "species.C12H10N2.uv_vis_absorption_benzene_photochemcad n_pi_star: {\"lambda_max\": 447.5, \"epsilon\": 567}; derive: \"22387/567 = 39 times stronger\"",
+      "problem": "The writer added the rows and smoothed them (446 nm, 520, ratio 43), as registry flag N2 asks, but left the registry agent's entry as it was. At the merge the registry will hold two answers for one band: 567 at 447.5 nm with a ratio of 39, and 520 at 446 nm with a ratio of 43. The data collections print the first.",
+      "rule": "registry flag N2 (work/ch23/flags_registry.json)",
+      "suggested_fix": "At the merge, the registry agent changes the n_pi_star entry to the smoothed band (about 446 nm, 520 L mol-1 cm-1, smoothing stated) or points it to the new rows property. No change to the section.",
+      "confidence": "high"
+    },
+    {
+      "id": "N9",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s231/src/ch23_01.tex",
+      "line": 219,
+      "quote": "\\val{s231-ex-mn}~u ($^{14}\\mathrm{N}$) (prints 14.0031)",
+      "problem": "Section 16.3 prints the same nuclide mass as 14.00307 (s163-p4-mn). Both are correct roundings of the stored 14.00307400443, but the book then shows two precisions for one input. 15.3's Table 15.3 prints no atomic masses, so neither is the established form.",
+      "rule": "checker brief: values shared with Chapters 0-20 print as those chapters print them",
+      "suggested_fix": "Optional: use sig(m_n, 7) (14.00307) so that the value prints as in 16.3. The printed reduced mass then changes in its last digit (7.001535 u, printed with seven figures). The value in kg (1.163e-26 kg) and every later step stay the same.",
+      "confidence": "low"
+    }
+  ]
+}

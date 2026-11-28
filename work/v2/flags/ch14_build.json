@@ -1,0 +1,79 @@
+{
+  "checker": "build",
+  "section": "Chapter 14",
+  "scope": "Build checker (Opus 5.5, claude-opus-5-5), 2026-11-22, about 00:34-00:50 ET, sandbox sandboxes/v2c14 (short book, Chapter 14 only). Audited the existing outputs, no rebuild: every input is older than the outputs (latest src/ch14_01.tex 00:21:55, figures and compute/out 00:18:44; HTML build 00:28:56, LaTeXML Status:conversion:1; print build 00:33:15, 64 pages; src/data.tex 00:29 is written by the build itself). Checks: book_print.log has no undefined or multiply defined references and no overfull boxes; veraPDF 1.30.4 PDF/UA-2: PASS; tools/column_gaps.py on the whole PDF: 0 columns. axe-core 4.14 (tools/axe/headless_axe.mjs with audit_all.js) on all 31 HTML pages at 320 and 1000 px, details closed and open, 124 runs: 0 violations; page overflow at 320 px on Ch14.S2, Ch14.S3, Chx6.Sx1. tools/v2_reflow_check.py on Ch14, Ch14.S1-S4, Ch14.Sx1, Ch14.Sx2, Chx6.Sx1, Chx3.Sx4, Chx7, idx: FAIL 6, OVERHANG 5, OK-SCROLL 3, 3 pages with page-level overflow. The six failures are exactly the displays the v2 edit joined onto one line (pass 15, OS [083], OS [088]); the same check on the v1 build (book/html, Ch14.S1-S4 and the Chx6 solution pages) gives FAIL 0, so all six are regressions. Table 14.1 (PC-035): OK-SCROLL in a focusable scroll region, 416 px in 298 px, the same width as in v1, so the longer cells did not widen it; in print it sits at the top of p. 19 before Practice and challenges, header row present, no overfull box. Changed figures: Fig. 14.3 redrawn, rendered and inspected on print p. 8: the three-line label sits inside the shaded area, no line crosses the dotted lines, no overlaps; alt 117 characters; long description and CSV unchanged, CSV in html/ identical to figures/. Fig. 14.4 long description carries the PC-316 wording 'exp(−x²/4σ²), with σ = 0.10 nanometers' in the HTML; alt 148 characters; CSV identical. Index: 'time-independent Schrödinger equation', 'Schrödinger equation' and 'phase (of a wave)' present in print (book_print.ind) and in idx.html. Regression: compare.py, 60 differences, 0 untraced. axe.min.js was copied into html/ for the audit and removed afterward.",
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "error",
+      "file": "sandboxes/v2c14/src/ch14_02.tex",
+      "line": 150,
+      "quote": "N=I^{-1/2}=\\bigl[\\sigma(2\\pi)^{1/2}\\bigr]^{-1/2}=(2\\pi\\sigma^2)^{-1/4},",
+      "problem": "The exponent chain for N, joined into one display (OS [088], D39), does not fit at 320 px: it is 368 px wide in a 298 px column and widens Ch14.S2 to 379 px, so the page scrolls sideways on a phone. Tool output: 'FAIL [closed+open] equation table.ltx_equation.ltx_eqn_table #Ch14.Ex32: widens the page; element 368 px (scroll 368, client 368, right edge 379), container 298 px (right edge 309), viewport 320 px'. v1 (four lines) had no failure.",
+      "rule": "spec/formatting.md (Equations must reflow at 320 px); work/v2/triage/book.md item 15 (break a display only where one line would not fit the print column or a 320 px screen)",
+      "suggested_fix": "Keep the shortened chain but break it once at the second relation sign: '\\begin{align*} N=I^{-1/2}&=\\bigl[\\sigma(2\\pi)^{1/2}\\bigr]^{-1/2}\\\\ &=(2\\pi\\sigma^2)^{-1/4}, \\end{align*}'; rerun tools/v2_reflow_check.py on Ch14.S2.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "error",
+      "file": "sandboxes/v2c14/src/ch14_02.tex",
+      "line": 154,
+      "quote": "\\psi(x)=(2\\pi\\sigma^2)^{-1/4}\\exp\\left(-\\frac{x^2}{4\\sigma^2}\\right).",
+      "problem": "Eq. 14.9, set on one line by pass 15, is 334 px wide in a 298 px column and widens Ch14.S2 at 320 px (36 px too wide). Tool output: 'FAIL [closed+open] equation table.ltx_equation.ltx_eqn_table #Ch14.E9 (14.9): widens the page; element 334 px (scroll 334, client 334, right edge 345), container 298 px (right edge 309), viewport 320 px'. The triage listed it only as a candidate 'to measure at 320 px'; it does not fit. v1 had no failure.",
+      "rule": "spec/formatting.md (Equations must reflow at 320 px); work/v2/triage/book.md item 15",
+      "suggested_fix": "Restore the v1 two-line align (v1 ch14_02.tex:158-162, '\\notag' on the first line, label unchanged), and correct the pass 15 row of the changelog. If the editor prefers one line, the slash form exp(−x²/4σ²) used in the next sentence may fit, but only if the reflow check confirms it.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "error",
+      "file": "sandboxes/v2c14/src/ch14_02.tex",
+      "line": 189,
+      "quote": "N=(\\val{s142-ex-2ps2}\\ \\mathrm{nm^2})^{-1/4}=\\val{s142-ex-N}\\ \\mathrm{nm^{-1/2}},",
+      "problem": "Example 14.2's display for N, joined by pass 15, is 321 px wide inside the example box, whose column is 266 px, and widens Ch14.S2 to 348 px. Tool output: 'FAIL [closed+open] equation table.ltx_equation.ltx_eqn_table #Ch14.Ex33: widens the page; element 321 px (scroll 321, client 321, right edge 348), container 266 px (right edge 293), viewport 320 px'. v1 had no failure.",
+      "rule": "spec/formatting.md (Equations must reflow at 320 px); work/v2/triage/book.md item 15",
+      "suggested_fix": "Restore the v1 two-line align (v1 ch14_02.tex:194-197), break at the second equals sign, and correct the pass 15 row of the changelog.",
+      "confidence": "high"
+    },
+    {
+      "id": "B4",
+      "category": "accessibility",
+      "severity": "error",
+      "file": "sandboxes/v2c14/src/ch14_03.tex",
+      "line": 53,
+      "quote": "\\hat{A}(c_m\\psi_m+c_n\\psi_n)=c_m\\hat{A}\\psi_m+c_n\\hat{A}\\psi_n,",
+      "problem": "The linearity display joined for OS [083] is 316 px wide in a 298 px column and widens Ch14.S3 to 327 px at 320 px. The triage's premise that it is 'short enough for 320 px' does not hold. Tool output: 'FAIL [closed+open] equation table.ltx_equation.ltx_eqn_table #Ch14.Ex34: widens the page; element 316 px (scroll 316, client 316, right edge 327), container 298 px (right edge 309), viewport 320 px'. v1 (break before the plus sign) had no failure.",
+      "rule": "spec/formatting.md (Equations must reflow at 320 px); work/v2/triage/book.md item 15",
+      "suggested_fix": "OS [083] objects to the break before the plus sign; break at the relation sign instead, which reads naturally and fits: '\\begin{align*} \\hat{A}(c_m\\psi_m+c_n\\psi_n)&\\\\ &=c_m\\hat{A}\\psi_m+c_n\\hat{A}\\psi_n, \\end{align*}' (or the equivalent with the left side alone on line 1). Rerun the reflow check on Ch14.S3; tell the editor-in-chief in the letter that one line does not fit a phone screen.",
+      "confidence": "high"
+    },
+    {
+      "id": "B5",
+      "category": "accessibility",
+      "severity": "error",
+      "file": "sandboxes/v2c14/src/ch14_02_solutions.tex",
+      "line": 87,
+      "quote": "P=\\int_{-\\sigma}^{\\sigma}(2\\pi\\sigma^2)^{-1/2}\\exp\\left(-\\frac{x^2}{2\\sigma^2}\\right)\\mathrm{d}x.",
+      "problem": "The C14.4(a) solution display, joined by pass 15, is 313 px wide in a 298 px column and widens the Chapter 14 solutions page (Chx6.Sx1) at 320 px. Tool output: 'FAIL [closed+open] equation table.ltx_equation.ltx_eqn_table #Chx6.Ex1: widens the page; element 313 px (scroll 313, client 313, right edge 324), container 298 px (right edge 309), viewport 320 px'. v1 had no failure on its solutions page.",
+      "rule": "spec/formatting.md (Equations must reflow at 320 px); work/v2/triage/book.md item 15",
+      "suggested_fix": "Restore the v1 two-line align (v1 ch14_02_solutions.tex:81-84) and correct the pass 15 row of the changelog.",
+      "confidence": "high"
+    },
+    {
+      "id": "B6",
+      "category": "accessibility",
+      "severity": "error",
+      "file": "sandboxes/v2c14/src/ch14_02_solutions.tex",
+      "line": 119,
+      "quote": "P(x>0)=\\tfrac12+\\val{s142-c3-A}\\cos[(E_2-E_1)t/\\hbar].",
+      "problem": "The C14.5(c) solution display, joined by pass 15, is 341 px wide in a 298 px column and widens Chx6.Sx1 to 352 px at 320 px. Tool output: 'FAIL [closed+open] equation table.ltx_equation.ltx_eqn_table #Chx6.Ex3: widens the page; element 341 px (scroll 341, client 341, right edge 352), container 298 px (right edge 309), viewport 320 px'. v1 had no failure.",
+      "rule": "spec/formatting.md (Equations must reflow at 320 px); work/v2/triage/book.md item 15",
+      "suggested_fix": "Restore the v1 two-line align (v1 ch14_02_solutions.tex:114-117) and correct the pass 15 row of the changelog.",
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,366 @@
+% Capítulo 14, sección 14.4 Incertidumbre, postulados y notación de Dirac (traducción al español, 2026-11-24; de book/src/ch14_04.tex, commit 0130b9a0).
+% Cada número llega por \val{s144-...} desde compute/ch14/ch14_04.py.
+% Los brackets de Dirac se escriben con \langle, \vert y \rangle (sin macro en los archivos de estilo).
+\section{Incertidumbre, postulados y notación de Dirac}\label{sec-ch14-uncertainty}
+\keyidea{Como los operadores de posición y de momento no conmutan, ningún estado tiene a la vez una
+posición y un momento bien definidos; el producto de sus dispersiones es como mínimo $\hbar/2$.}
+Si tomamos como tamaño de un átomo el radio de Bohr, \SI{\val{s144-a0-pm}}{\pico\metre}, un electrón
+confinado a menos de esa distancia del núcleo, con una dispersión de posición de como máximo un radio de Bohr,
+tiene una velocidad que no puede fijarse con una dispersión menor que
+$\val{s144-ex-dv-m}\times10^{\val{s144-ex-dv-e}}\ \mathrm{m\,s^{-1}}$, hagamos lo que hagamos con él.
+Para una pelota de béisbol cuya posición se conoce con una precisión de un micrómetro, la menor
+dispersión de velocidad posible es de solo $\val{s144-bb-dv-m}\times10^{\val{s144-bb-dv-e}}\ \mathrm{m\,s^{-1}}$, demasiado
+pequeña para detectarla. Ambos números provienen de una sola desigualdad, y esa desigualdad se
+deduce, a su vez, de algo que la sección~\ref{sec-ch14-operators} observó sin explicarlo: que los
+operadores de posición y de momento dan resultados distintos según el orden en que actúan. Expresada
+con precisión, esa diferencia es una constante, y una diferencia constante impide que un estado tenga
+a la vez una posición y un momento bien definidos. Las reglas de las que se deduce todo esto,
+introducidas una a una en este capítulo, caben en una tabla, y buena parte de la bibliografía las
+escribe en una notación abreviada propia.
+
+\subsection{Cuando importa el orden de dos operaciones}
+
+Dos operaciones realizadas una tras otra no siempre dan el mismo resultado en ambos órdenes. Girar un
+libro un cuarto de vuelta alrededor de un eje vertical y después un cuarto de vuelta alrededor de uno
+horizontal lo deja orientado de otra manera que los mismos dos giros hechos en el orden inverso. Los
+operadores pueden comportarse del mismo modo; la sección~\ref{sec-ch14-operators} encontró que
+$\hat{x}\hat{p}$ y $\hat{p}\hat{x}$ actúan de forma distinta sobre una misma función. El
+\term{conmutador} de dos operadores $\hat{A}$ y $\hat{B}$ mide esta diferencia,
+\begin{equation}
+  [\hat{A},\hat{B}]=\hat{A}\hat{B}-\hat{B}\hat{A},
+  \label{eq-ch14-unc-comm}
+\end{equation}
+donde $\hat{A}\hat{B}$ significa que $\hat{B}$ actúa primero y $\hat{A}$ actúa después sobre el
+resultado. Dos operadores \opchemterm{conmutan}\index{conmutar} cuando su conmutador es cero, de modo que el orden no
+importa. La multiplicación por $x$ y la multiplicación por $x^2$ conmutan, por ejemplo, porque ambas
+son simples multiplicaciones. Un conmutador es también un operador, y, como todo operador, se conoce
+por lo que hace a una función.
+
+\begin{mathnote}
+Para evaluar $[\hat{x},\hat{p}]$, hacemos actuar ambos productos sobre una función arbitraria $f(x)$.
+Con $\hat{p}=-\mathrm{i}\hbar\,\mathrm{d}/\mathrm{d}x$ se tiene
+$\hat{x}\hat{p}f=-\mathrm{i}\hbar x\,\mathrm{d}f/\mathrm{d}x$, mientras que $\hat{p}$, al actuar sobre
+el producto $xf$, requiere la regla del producto (sección~\ref{sec-ch00-calculus}) y da
+$\hat{p}\hat{x}f=-\mathrm{i}\hbar\,\mathrm{d}(xf)/\mathrm{d}x$
+${}=-\mathrm{i}\hbar\,(f+x\,\mathrm{d}f/\mathrm{d}x)$. Restando el segundo resultado del primero se
+obtiene
+$\hat{x}\hat{p}f-\hat{p}\hat{x}f=-\mathrm{i}\hbar x\,\mathrm{d}f/\mathrm{d}x$
+${}+\mathrm{i}\hbar f+\mathrm{i}\hbar x\,\mathrm{d}f/\mathrm{d}x$ ${}=\mathrm{i}\hbar f$, sea cual
+sea $f$, porque los términos en $x\,\mathrm{d}f/\mathrm{d}x$ se cancelan. Un operador que convierte
+toda función $f$ en $\mathrm{i}\hbar f$ es la multiplicación por la constante $\mathrm{i}\hbar$.
+\end{mathnote}
+
+Por consiguiente, el conmutador de la posición y el momento es
+\begin{equation}
+  [\hat{x},\hat{p}]=\mathrm{i}\hbar.
+  \label{eq-ch14-unc-xp}
+\end{equation}
+No es cero, sino una constante, la misma para toda función sobre la que actúa, y el principio de
+incertidumbre se desprende de esta única línea. Al actuar sobre $x^2$, el conmutador da
+$\mathrm{i}\hbar x^2$, la diferencia de los dos resultados $-2\mathrm{i}\hbar x^2$ y
+$-3\mathrm{i}\hbar x^2$ que obtuvo la sección~\ref{sec-ch14-operators}. Las unidades concuerdan, ya
+que una posición por un momento, un metro por un $\mathrm{kg\,m\,s^{-1}}$, es un $\mathrm{J\,s}$, la
+unidad de $\hbar$.
+
+Cuando dos operadores conmutan, los dos observables pueden tener valores bien definidos a la vez. Los
+operadores que conmutan comparten un conjunto completo de funciones propias, algo que enunciamos sin
+demostración, y en una función propia compartida una medición de cualquiera de los dos observables da
+su valor propio con certeza (sección~\ref{sec-ch14-operators}). La posición y el momento, en cambio,
+no tienen ninguna función propia en común. Si alguna función $f$ fuera función propia de ambos, con
+$\hat{x}f=x_0f$ y $\hat{p}f=p_0f$, entonces $\hat{x}\hat{p}f$ y $\hat{p}\hat{x}f$ serían ambos
+iguales a $x_0p_0f$, y su diferencia se anularía. Por la ecuación~\ref{eq-ch14-unc-xp}, sin embargo,
+la diferencia es $\mathrm{i}\hbar f$, que no es cero, así que ningún estado tiene a la vez una
+posición y un momento bien definidos.
+
+\subsection{Por qué no pueden definirse a la vez posición y momento}
+
+Para decir cuánto deben alejarse ambos de estar bien definidos, necesitamos una medida de cuánto se
+dispersan los resultados de una medición. Una medición de un observable $A$, repetida en muchos
+sistemas preparados en el mismo estado $\psi$, da valores cuya media es el valor esperado
+$\langle A\rangle$ (sección~\ref{sec-ch14-operators}). Cuánto se alejan de la media lo mide la
+\term{dispersión}, la desviación cuadrática media respecto de la media, que en estadística se llama
+desviación estándar,
+\[
+  (\Delta A)^2=\left\langle(A-\langle A\rangle)^2\right\rangle.
+\]
+Elevar al cuadrado las desviaciones antes de promediarlas evita que se cancelen las desviaciones a
+uno y otro lado de la media, igual que la velocidad cuadrática media de la
+sección~\ref{sec-ch01-speeds} eleva al cuadrado las velocidades antes de promediarlas. Desarrollando
+el cuadrado y sacando la constante $\langle A\rangle$ de cada promedio se obtiene
+$\langle A^2\rangle-2\langle A\rangle^2+\langle A\rangle^2$, de modo que
+\begin{equation}
+  \Delta A=\left(\langle A^2\rangle-\langle A\rangle^2\right)^{1/2},
+  \label{eq-ch14-unc-spread}
+\end{equation}
+donde $\langle A^2\rangle=\int_{-\infty}^{\infty}\psi^*\hat{A}^2\psi\,\mathrm{d}x$ es la media de los
+cuadrados de los resultados y $\hat{A}^2$ significa que $\hat{A}$ actúa dos veces. Conviene notar que
+aquí $\Delta$ es una dispersión, no un cambio como en $\Delta U$ o en $\Delta_\mathrm{r}H$.
+
+Las dispersiones no describen una sola medición, sino muchas, hechas en copias idénticas de un
+sistema. Para hallar $\Delta x$ y $\Delta p$ en un estado, prepararíamos muchas copias en ese estado y
+mediríamos la posición en unas y el momento en las otras; las dos desviaciones estándar se obtienen
+entonces de las dos listas de resultados. Cada medición individual da un valor definido. En un estado
+propio de $\hat{A}$, toda medición da el mismo valor propio, así que
+$\langle A^2\rangle=\langle A\rangle^2$ y $\Delta A=0$. Cuando $\langle x\rangle=0$, la dispersión de
+la posición es la distancia cuadrática media al centro, $\Delta x=\langle x^2\rangle^{1/2}$, la misma
+medida de anchura que usó la sección~\ref{sec-ch12-liquids} para una capa que se difunde.
+
+Para la posición y el momento, las dispersiones cumplen el \term{principio de incertidumbre de
+Heisenberg} (también relación de indeterminación de Heisenberg),
+\begin{equation}
+  \Delta x\,\Delta p\ge\frac{\hbar}{2}.
+  \label{eq-ch14-unc-heis}
+\end{equation}
+Ningún estado, se prepare como se prepare, tiene un producto menor. Werner Heisenberg publicó las
+relaciones de incertidumbre en \val{s144-heis-year}; su Premio Nobel de Física de
+\val{s144-heis-prize}, concedido en \val{s144-heis-award}, distinguió la creación de la mecánica
+cuántica. El principio tiene una forma general para dos observables cualesquiera, que también
+enunciamos sin demostración; vincula la cota con el conmutador,
+\begin{equation}
+  \Delta A\,\Delta B\ge\tfrac{1}{2}\left\lvert\langle[\hat{A},\hat{B}]\rangle\right\rvert,
+  \label{eq-ch14-unc-general}
+\end{equation}
+donde $\langle[\hat{A},\hat{B}]\rangle$ es el valor esperado del conmutador y las barras verticales
+indican el módulo de este número complejo. Para la posición y el momento, el conmutador se limita a
+multiplicar por $\mathrm{i}\hbar$, de modo que su valor esperado es $\mathrm{i}\hbar$ multiplicado por
+$\int_{-\infty}^{\infty}\psi^*\psi\,\mathrm{d}x=1$ en todo estado normalizado. Su módulo es
+$\hbar$, y la ecuación~\ref{eq-ch14-unc-general} se convierte en la ecuación~\ref{eq-ch14-unc-heis}.
+Para dos observables cuyos operadores conmutan, la cota es cero, y nada en la
+ecuación~\ref{eq-ch14-unc-general} impide que ambos estén bien definidos.
+
+La función de onda gaussiana que usan las secciones~\ref{sec-ch14-born} y~\ref{sec-ch14-operators},
+$\psi(x)=(2\pi\sigma^2)^{-1/4}\exp(-x^2/(4\sigma^2))$, está exactamente en la cota. Su dispersión de
+posición es $\Delta x=\sigma$, ya que $\langle x\rangle=0$ y $\langle x^2\rangle=\sigma^2$. Su momento
+medio es cero, porque $\psi$ es real (sección~\ref{sec-ch14-operators}), y
+$\langle p^2\rangle=\hbar^2/(4\sigma^2)$ (\ref{chl-ch14-unc-gauss} desarrolla la integral), así que
+$\Delta p=\hbar/(2\sigma)$. El producto $\Delta x\,\Delta p=\hbar/2$ es el mínimo que permite el
+principio. Comprimir el paquete a la mitad de su anchura duplica, por tanto, su dispersión de momento,
+como muestra la figura~\ref{fig-ch14-unc-packets} para $\sigma=\SI{\val{s144-f1-s1}}{\nano\metre}$ y
+\SI{\val{s144-f1-s2}}{\nano\metre}.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch14_04_packets}{\val{s144-fig1-alt}}{\val{s144-fig1-long}}
+  \caption{Comprimir un paquete gaussiano en la posición lo ensancha en el momento, mientras que el
+  producto de las dos dispersiones sigue siendo $\hbar/2$. (a) Las curvas son la densidad de
+  probabilidad $\lvert\psi\rvert^2$ de la función de onda gaussiana con
+  $\sigma=\SI{\val{s144-f1-s1}}{\nano\metre}$ (línea continua) y \SI{\val{s144-f1-s2}}{\nano\metre}
+  (discontinua). (b) Las densidades de probabilidad del momento de los mismos dos estados son gaussianas
+  con $\Delta p=\hbar/(2\sigma)$, es decir, $\val{s144-f1-dp1}\times10^{-24}$ y
+  $\val{s144-f1-dp2}\times10^{-24}\ \mathrm{kg\,m\,s^{-1}}$. Los puntos marcan una dispersión a cada
+  lado del centro. Las curvas se calcularon a partir de la función de onda. Las curvas del momento
+  coinciden con una descomposición numérica de cada paquete en ondas planas.}
+  \label{fig-ch14-unc-packets}
+\end{figure}
+
+Las curvas del momento de la figura~\ref{fig-ch14-unc-packets} tienen un origen sencillo. Una onda
+plana $\mathrm{e}^{\mathrm{i}kx}$ tiene el momento bien definido $p=\hbar k$
+(secciones~\ref{sec-ch13-matterwaves} y~\ref{sec-ch14-schrodinger}), y un paquete es una
+superposición de muchas ondas planas. Los cuadrados de los módulos de sus pesos dan la densidad de
+probabilidad del momento, igual que los $\lvert c_n\rvert^2$ dan las probabilidades para una
+superposición de funciones propias (sección~\ref{sec-ch14-operators}). Una onda de longitud de onda
+única se extiende sin cambio por todo el espacio, y por eso un paquete confinado a un tramo corto de
+$x$ necesita muchas longitudes de onda que se refuercen entre sí en ese tramo y se cancelen en el
+resto. Cuanto más corto es el tramo, más amplio es el intervalo de longitudes de onda, y por tanto de
+momentos, que necesita. Esta imagen es una manera de ver el principio más que una demostración, pero
+reproduce bien la tendencia.
+
+Los dos límites de la cota, un momento perfectamente definido y una posición perfectamente definida,
+son ambos idealizaciones. Una onda plana tiene un momento bien definido, $\Delta p=0$, y la misma
+amplitud en todas partes, así que $\Delta x$ es infinito, y por eso la sección~\ref{sec-ch14-born} la
+trató como un estado que no puede normalizarse. En el otro extremo, un paquete comprimido hacia un
+punto, $\Delta x\rightarrow0$, necesita ondas planas de todas las longitudes de onda, y su dispersión
+de momento crece sin límite. El confinamiento en una región y una dispersión de momento distinta de
+cero siempre van juntos.
+
+\subsection{De los átomos a las pelotas de béisbol}
+
+El principio de incertidumbre restringe el momento, pero sus consecuencias se aprecian mejor en
+términos de velocidades. Para una partícula de masa $m$, la dispersión de su velocidad a lo largo de
+$x$, que llamaremos simplemente dispersión de velocidad, es $\Delta v=\Delta p/m$, de modo que la
+ecuación~\ref{eq-ch14-unc-heis} da $\Delta v\ge\hbar/(2m\,\Delta x)$. Para una partícula confinada en
+una región de longitud $L$, necesitamos la mayor dispersión que permite la región, que es $L/2$ y la
+alcanza una partícula que se encuentra la mitad de las veces en cada extremo; por tanto,
+$\Delta x\le L/2$ y $\Delta v\ge\hbar/(mL)$. Una masa pequeña retenida en una región pequeña debe
+tener una amplia dispersión de velocidades, y el electrón en un átomo es el caso que más importa en
+química.
+
+\begin{example}{¿A qué velocidad debe moverse un electrón en un átomo?}
+\label{ex-ch14-unc-atom}
+Tome como tamaño de un átomo el radio de Bohr,
+$a_0=\val{s144-a0-m}\times10^{\val{s144-a0-e}}\ \mathrm{m}$, de modo que el electrón está confinado a
+menos de $a_0$ del núcleo, en una región de $2a_0$ de ancho, y fije $\Delta x=a_0$, la mayor
+dispersión que permite esta región. (Un átomo no tiene un borde nítido, así que esto es una
+elección.) Halle la menor dispersión de momento y de velocidad que puede tener un electrón así, y
+compare la dispersión de velocidad con la velocidad de la luz. Después, halle la menor energía
+cinética que corresponde a esta dispersión de momento, en electronvoltios.
+
+\step{Método} La menor dispersión de momento se obtiene de la ecuación~\ref{eq-ch14-unc-heis} como
+$\Delta p=\hbar/(2\Delta x)$, y al dividir por $m_\mathrm{e}$ se obtiene la dispersión de velocidad.
+Para la energía, reordenamos la ecuación~\ref{eq-ch14-unc-spread} en la forma
+$\langle p^2\rangle=(\Delta p)^2+\langle p\rangle^2$, así que $\langle p^2\rangle$ nunca es menor
+que $(\Delta p)^2$, y la energía cinética media $\langle p^2\rangle/(2m_\mathrm{e})$ es como mínimo
+$(\Delta p)^2/(2m_\mathrm{e})$.
+
+\step{Resolución} Con $\hbar=\val{s144-hbar-m}\times10^{\val{s144-hbar-e}}\ \mathrm{J\,s}$,
+\begin{eqchain*}
+  \Delta p&=\frac{\val{s144-hbar-m}\times10^{\val{s144-hbar-e}}\ \mathrm{J\,s}}
+                 {2\times\val{s144-a0-m}\times10^{\val{s144-a0-e}}\ \mathrm{m}}\eqbreak
+  &=\val{s144-ex-dp-m}\times10^{\val{s144-ex-dp-e}}\ \mathrm{kg\,m\,s^{-1}},
+\end{eqchain*}
+porque un $\mathrm{J\,s\,m^{-1}}$ es un $\mathrm{kg\,m\,s^{-1}}$. Con
+$m_\mathrm{e}=\val{s144-me-m}\times10^{\val{s144-me-e}}\ \mathrm{kg}$, la dispersión de velocidad es
+$\Delta v=\Delta p/m_\mathrm{e}$
+${}=\val{s144-ex-dv-m}\times10^{\val{s144-ex-dv-e}}\ \mathrm{m\,s^{-1}}$, que es el
+\val{s144-ex-frac-pct}\,\% de la velocidad de la luz,
+$\val{s144-c-m}\times10^{\val{s144-c-e}}\ \mathrm{m\,s^{-1}}$. Con todas las magnitudes en unidades
+SI, la energía cinética es como mínimo
+\begin{eqchain*}
+  \frac{(\Delta p)^2}{2m_\mathrm{e}}
+  &=\frac{(\val{s144-ex-dp-m}\times10^{\val{s144-ex-dp-e}})^2}
+         {2\times\val{s144-me-m}\times10^{\val{s144-me-e}}}\ \mathrm{J}\eqbreak
+  &=\val{s144-ex-ke-m}\times10^{\val{s144-ex-ke-e}}\ \mathrm{J}.
+\end{eqchain*}
+Dividiendo por $\val{s144-e-m}\times10^{\val{s144-e-e}}\ \mathrm{J}$ por electronvoltio se obtienen
+\SI{\val{s144-ex-ke-ev}}{\electronvolt}. Para un mol de electrones, al multiplicar la energía en
+joules por $N_\mathrm{A}=\val{s144-na-m}\times10^{\val{s144-na-e}}\ \mathrm{mol^{-1}}$ se obtienen
+\SI{\val{s144-ex-ke-kjmol}}{\kilo\joule\per\mole}.
+
+\vspace{4pt}
+\step{Ahora usted} Un protón confinado a la misma distancia tiene la misma dispersión mínima de
+momento. Halle su menor dispersión de velocidad y la energía cinética correspondiente, en meV, con
+$m_\mathrm{p}=\val{s144-mp-m}\times10^{\val{s144-mp-e}}\ \mathrm{kg}$. [Resultado:
+$\Delta v=\SI{\val{s144-yt-dv}}{\metre\per\second}$ y \SI{\val{s144-yt-ke-mev}}{\milli\electronvolt},
+menores que para el electrón en un factor igual al cociente de masas $m_\mathrm{p}/m_\mathrm{e}$, de
+aproximadamente \val{s144-yt-ratio}.]
+\end{example}
+
+La respuesta a la pregunta del título es una dispersión de velocidades, no una velocidad que el
+electrón tenga. La cota no dice que el electrón gire alrededor del núcleo a un millón de metros por
+segundo; la mecánica cuántica no le asigna ninguna órbita. Dice que ningún estado de un electrón
+confinado en un átomo tiene una velocidad definida con más precisión que esta, haga lo que haga el
+electrón. La energía es el resultado más revelador. Unos pocos electronvoltios,
+\SI{\val{s144-ex-ke-kjmol}}{\kilo\joule\per\mole}, son comparables a las energías de enlace covalente
+de la figura~\ref{fig-ch00-uni-energies}, lo que sugiere que el confinamiento por sí solo fija la
+escala de las energías de la química. La estimación da solo un orden de magnitud, porque depende de
+la elección de $\Delta x$. Como la energía varía como $1/(\Delta x)^2$, una región del doble o de la
+mitad de tamaño la cambia en un factor de cuatro, lo que la deja en la misma escala.
+
+Para una pelota de béisbol, cuya masa es unas $10^{\val{s144-bb-me-e}}$ veces la de un electrón, la
+misma cota da un número demasiado pequeño para observarlo. Con la masa que la
+sección~\ref{sec-ch13-matterwaves} tomó para la pelota, $m=\SI{\val{s144-bb-m}}{\kilo\gram}$, y una
+posición conocida con una precisión de \SI{\val{s144-bb-dx-um}}{\micro\metre}, un valor elegido como
+ilustración, su menor dispersión de velocidad es $\Delta v=\hbar/(2m\,\Delta x)$
+${}=\val{s144-bb-dv-m}\times10^{\val{s144-bb-dv-e}}\ \mathrm{m\,s^{-1}}$. Una velocidad tan pequeña
+desplazaría la pelota $\val{s144-bb-drift-m}\times10^{\val{s144-bb-drift-e}}\ \mathrm{m}$ en un año,
+una distancia menor que el radio de Bohr en un factor de aproximadamente
+$\val{s144-bb-ratio-m}\times10^{\val{s144-bb-ratio-e}}$. Su longitud de onda de De~Broglie
+(sección~\ref{sec-ch13-matterwaves}) está igualmente lejos del alcance de cualquier medición. El
+principio es válido para todo objeto, pero importa solo para masas pequeñas.
+
+\begin{misconception}
+\textit{Es tentador pensar que el principio de incertidumbre refleja la torpeza de los instrumentos,
+y que una medición lo bastante delicada podría hallar con exactitud la posición y el momento de
+un electrón.}
+Las dispersiones de la ecuación~\ref{eq-ch14-unc-heis} no provienen del aparato de medida, sino del
+propio estado. Los paquetes gaussianos de la figura~\ref{fig-ch14-unc-packets} tienen
+$\Delta x\,\Delta p=\hbar/2$ antes de que nada los mida, y ningún estado tiene un producto menor, de
+modo que el principio limita lo que puede prepararse, no solo lo que puede medirse. Una medición
+puede perturbar un sistema, ya que lo deja en un estado propio (sección~\ref{sec-ch14-operators}),
+pero esa es otra cuestión. Bohr respondió uno por uno a los experimentos mentales que ideó Einstein
+para burlar el límite (sección~\ref{sec-ch14-born}).
+\end{misconception}
+
+\subsection{Las reglas en una página}
+
+Las tres primeras secciones de este capítulo introdujeron las reglas de la mecánica cuántica una a
+una, cada una donde se necesitó por primera vez, y la tabla~\ref{tab-ch14-unc-postulates} las reúne.
+Se llaman \term{postulados} de la mecánica cuántica, porque no se deducen de nada más básico; se
+aceptan porque las predicciones hechas con ellas han concordado con todos los experimentos que las
+han puesto a prueba. Cinco filas bastan para todo lo que ha hecho este capítulo, y los capítulos
+siguientes aplican las mismas reglas a partículas en cajas, a moléculas que vibran y rotan, y a
+átomos.
+
+\begin{table*}[!tb]
+  \centering
+  \caption{Las reglas de la mecánica cuántica caben en cinco filas. Cada regla se enuncia en palabras
+  y en símbolos para una partícula que se mueve a lo largo de $x$, con la sección que la introdujo.}
+  \label{tab-ch14-unc-postulates}
+  \tablefont
+  \begin{tabular}{@{}lp{0.37\textwidth}p{0.3\textwidth}l@{}}
+    \toprule
+    Regla & En palabras & En símbolos & Sección\\
+    \midrule
+    1. Estado & La función de onda, aceptable y normalizada, contiene todo lo que puede predecirse
+      sobre el sistema & $\int_{-\infty}^{\infty}\lvert\Psi(x,t)\rvert^2\,\mathrm{d}x=1$
+      & \ref{sec-ch14-schrodinger}, \ref{sec-ch14-born}\\
+    2. Observables & Cada observable corresponde a un operador hermítico & $\hat{x}=x$,
+      $\hat{p}=-\mathrm{i}\hbar\,\mathrm{d}/\mathrm{d}x$ & \ref{sec-ch14-operators}\\
+    3. Resultados & Una medición de $A$ da uno de los valores propios $a_n$ de $\hat{A}$, con
+      probabilidad $\lvert c_n\rvert^2$, sumada sobre las funciones propias que comparten $a_n$; la
+      probabilidad de encontrar la partícula entre $x$ y $x+\mathrm{d}x$ es
+      $\lvert\psi\rvert^2\,\mathrm{d}x$ & $\hat{A}\psi_n=a_n\psi_n$,
+      $\psi=\sum_n c_n\psi_n$, $P_n=\lvert c_n\rvert^2$ & \ref{sec-ch14-born}, \ref{sec-ch14-operators}\\
+    4. Tras una medición & Una medición que da $a_n$ deja el sistema en el estado propio $\psi_n$;
+      cuando varias funciones propias comparten $a_n$, conserva la parte de $\psi$ que corresponde a
+      $a_n$, normalizada de nuevo & $\psi\rightarrow\psi_n$ & \ref{sec-ch14-operators}\\
+    5. Evolución temporal & Entre mediciones, la función de onda cambia como prescribe la ecuación de
+      Schrödinger dependiente del tiempo & $\mathrm{i}\hbar\,\partial\Psi/\partial t=\hat{H}\Psi$
+      & \ref{sec-ch14-schrodinger}\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{$\Psi(x,t)$ es la función de onda en el instante $t$; $\psi$ la representa en el
+  instante de una medición.}
+\end{table*}
+
+El electrón que la sección~\ref{sec-ch14-operators} colocó en una superposición de las ondas planas
+$\mathrm{e}^{\mathrm{i}kx}$ y $\mathrm{e}^{-\mathrm{i}kx}$ muestra las reglas trabajando juntas: las
+reglas 2 y 3 dieron sus dos momentos posibles y sus probabilidades, y la regla 4 dice que una segunda
+medición hecha de inmediato repite el primer resultado. La regla 5 añade que la onda plana que deja la
+medición es un estado estacionario de la partícula libre (sección~\ref{sec-ch14-schrodinger}), así
+que su momento sigue bien definido hasta la siguiente medición.
+
+El principio de incertidumbre no figura entre las reglas de la tabla~\ref{tab-ch14-unc-postulates},
+aunque forma parte de la mecánica cuántica tanto como cualquiera de ellas. Es una consecuencia de las
+reglas 2 y 3 junto con el conmutador de la ecuación~\ref{eq-ch14-unc-xp}, que se deduce de los
+operadores que la regla 2 asigna a la posición y al momento. El valor esperado
+$\langle A\rangle=\int_{-\infty}^{\infty}\psi^*\hat{A}\psi\,\mathrm{d}x$ tampoco es una regla aparte,
+ya que es la media de los resultados que predice la regla 3, ni lo es la ecuación de Schrödinger
+independiente del tiempo, que se deduce de la regla 5 para todo estado estacionario
+(deducción~\ref{der-ch14-sch-separate}). La tabla dice cómo calcular; qué es la función de onda más
+allá de una herramienta de cálculo es la pregunta de las interpretaciones de la
+sección~\ref{sec-ch14-born}, sobre la que los físicos siguen sin ponerse de acuerdo.
+
+\subsection{Funciones de onda como vectores}
+
+Muchos libros y artículos de investigación escriben las integrales de este capítulo en una notación
+abreviada y compacta, la \term{notación de Dirac} (también notación bra-ket), que se basa en una
+imagen de las funciones de onda como vectores.
+
+\begin{mathnote}
+Un vector $\vect{a}$ es una lista de componentes $a_1$, $a_2$ y $a_3$ a lo largo de ejes
+perpendiculares, y el producto escalar $\vect{a}\cdot\vect{b}=a_1b_1+a_2b_2+a_3b_3$ se anula para
+vectores perpendiculares, mientras que $\vect{a}\cdot\vect{a}$ es el cuadrado de la longitud de
+$\vect{a}$. Una función $\psi(x)$ puede leerse del mismo modo, como una lista de valores, uno para
+cada $x$. La integral $\int_{-\infty}^{\infty}\phi^*\psi\,\mathrm{d}x$ es entonces la misma suma de
+productos, con el índice $x$ recorriendo un continuo en lugar de 1, 2 y 3. El complejo conjugado hace
+que $\int_{-\infty}^{\infty}\psi^*\psi\,\mathrm{d}x$ sea real y positiva, como debe serlo el cuadrado
+de una longitud.
+\end{mathnote}
+
+En esta imagen, las funciones de onda aceptables de un sistema forman un espacio de vectores, su
+\term{espacio de Hilbert}, en el que la integral de solapamiento desempeña el papel del producto
+escalar. La notación de Dirac escribe la función de onda $\psi$ como un \term{ket},
+$\vert\psi\rangle$, y su compañera compleja conjugada como un \term{bra}, $\langle\psi\vert$, las dos
+mitades de la palabra inglesa \en{bracket} (“paréntesis”). Un bra seguido de un ket forma un
+\term{bracket}, la integral de solapamiento
+\begin{equation}
+  \langle\phi\vert\psi\rangle=\int_{-\infty}^{\infty}\phi^*\psi\,\mathrm{d}x,
+  \label{eq-ch14-unc-bracket}
+\end{equation}
+donde $\phi$ es una segunda función de onda, de modo que la normalización se escribe
+$\langle\psi\vert\psi\rangle=1$. Un operador colocado entre las dos mitades actúa sobre el ket de su
+derecha, y el valor esperado se convierte en $\langle\psi\vert\hat{A}\vert\psi\rangle$
+${}=\int_{-\infty}^{\infty}\psi^*\hat{A}\psi\,\mathrm{d}x$ ${}=\langle A\rangle$. La notación cambia
+la manera de escribir las integrales, no su significado, y este libro sigue escribiéndolas
+completas.

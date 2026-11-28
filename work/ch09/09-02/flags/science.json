@@ -1,0 +1,146 @@
+{
+  "checker": "science",
+  "section": "9.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "d2174e417d4fda4ae27a0181d2e28e58897ea70e9a827413be073af691437cef",
+    "spec/style_guide.md": "5de0824fb225ab24c7a430177c46df3275fe62be668f564905353d7d51457f61",
+    "spec/formatting.md": "e1e9905d9a69cc37661e5561c6bf25ce3bdb004b621992a6f6440ad0926a08e0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch09/09-02/packet.md": "66c9cd6b16564aa1140ce8d6b35282a22e000a0583a04d20cb78836ab3edbe12",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v3.md": "1034fe954e71b8889de0aaa4bbbf73929d6bad05ac2751522826b94e85ecf7a3"
+  },
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s92/src/ch09_02.tex",
+      "line": 396,
+      "quote": "whose standard potential falls almost linearly over the whole range measured",
+      "problem": "The Bates-Bower data the figure plots are visibly curved: the slope of their fit steepens from -0.486 mV/K at 273 K to -0.959 mV/K at 363 K, a factor of two, so the reaction entropy F dE/dT runs from about -47 to -93 J/(K mol) over the range. 'Almost linearly over the whole range' is contradicted by the figure itself and by its own long description ('separate at the ends of the range'), and it suggests that the reaction entropy is constant. The caption (line 410, 'falls almost linearly as the cell is warmed') says the same.",
+      "rule": "checker_science.md (figure against caption; true as stated)",
+      "suggested_fix": "Text: 'whose standard potential falls steadily over the whole range measured, nearly linearly near room temperature'. Caption: 'The standard potential of the hydrogen-silver chloride cell falls steadily as the cell is warmed, and the slope times F is the reaction entropy.' Optionally one clause with the slopes at the two ends, from the script.",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s92/compute/ch09/ch09_02.py",
+      "line": 454,
+      "quote": "A solid fit curve passes through all of them and bends slightly downward.",
+      "problem": "The fit is drawn only to 363 K (90 degC), as the caption says ('a fit to them up to 363 K'); the last measured point, at 368 K, lies beyond the end of the line. The long description contradicts the caption and the figure.",
+      "rule": "figures_and_accessibility.md §5; checker_science.md (figure against caption and long description)",
+      "suggested_fix": "'A solid fit curve, drawn up to 363 kelvin, passes through all the points it spans and bends slightly downward.' (temperatures through the script)",
+      "confidence": "high"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s92/src/ch09_02.tex",
+      "line": 326,
+      "quote": "A phosphate buffer with equal molalities of $\\mathrm{KH_2PO_4}$ and $\\mathrm{Na_2HPO_4}$ has a pH of \\val{s92-buf-phos25} at \\val{s92-T25C}~°C (\\val{s92-T25K}~K), and a potassium hydrogen phthalate buffer has \\val{s92-buf-phth25}.",
+      "problem": "The certified pH(S) values belong to fixed molalities (0.025 mol/kg of each phosphate, 0.05 mol/kg of phthalate; registry conditions). The pH of an equimolal phosphate buffer depends on its ionic strength through the activity coefficients and rises toward pKa2 (about 7.2) on dilution, so 'equal molalities' alone states a wrong rule, in the very paragraph that explains why activities matter.",
+      "rule": "checker_science.md (true as stated, with conditions)",
+      "suggested_fix": "'A phosphate buffer with \\SI{\\val{...}}{\\mole\\per\\kilo\\gram} each of KH2PO4 and Na2HPO4 has a pH of ..., and a \\SI{\\val{...}}{\\mole\\per\\kilo\\gram} potassium hydrogen phthalate buffer has ...' (molalities from the registry through the script).",
+      "confidence": "high"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s92/src/ch09_02.tex",
+      "line": 8,
+      "quote": "a single table of standard electrode potentials, each measured against the same reference, gives the standard Gibbs energy",
+      "problem": "Bratsch's table is computed mostly from the NBS thermochemical tables (registry table_source), and several of its couples (F2/F-, Mg2+/Mg, Al3+/Al) cannot be measured reversibly in water at all. 'Each measured' is not true, and the K+/K paragraph later relies on the table value being a separate compilation, not a measurement.",
+      "rule": "checker_science.md (statements of fact true as stated)",
+      "suggested_fix": "'each referred to the same reference electrode'",
+      "confidence": "medium"
+    },
+    {
+      "id": "S5",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s92/src/ch09_02.tex",
+      "line": 290,
+      "quote": "$\\ln K=\\val{s92-yt-lnK}$, and $K=\\val{s92-yt-Km}\\times10^{\\val{s92-yt-Ke}}$",
+      "problem": "Outside my categories. E(Fe2+/Fe) is printed to two decimals, so E° of the iron(II) disproportionation is known to 0.01 V; with z = 2 one unit in that digit moves K by a factor of exp(2 x 0.01/0.025693) = 2.2. K = 1.2 x 10^-41 and ln K = -94.2 claim precision the input lacks, and contradict the box's own rule two paragraphs earlier ('Two significant figures are what E° supports, because one millivolt moves K by about 4%').",
+      "rule": "formatting.md §7 (significant figures follow from the inputs)",
+      "suggested_fix": "Give K to one significant figure or as an order of magnitude ('about 10^-41'), ln K to the nearest unit, with one clause that the two-decimal potential allows no more.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s92/src/ch09_02.tex",
+      "line": 272,
+      "quote": "Two significant figures are what $E^\\circ$ supports, because one millivolt moves $K$ by about \\val{s92-k-1mV}\\%.",
+      "problem": "The source states that its potentials are uncertain by up to ten units in the last digit (registry uncertainty), so E° of the cell may be uncertain by several millivolts and K by tens of percent. The sentence justifies the printed digit, not the accuracy of E°, and says the latter.",
+      "rule": "checker_science.md (claims the book cannot back)",
+      "suggested_fix": "'Two significant figures match the last printed digit of E°, because one millivolt moves K by about 4%.'",
+      "confidence": "medium"
+    },
+    {
+      "id": "S7",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s92/src/ch09_02.tex",
+      "line": 46,
+      "quote": "The potassium couple puts the convention to a test, because tables of formation enthalpies and entropies predict its potential.",
+      "problem": "A convention cannot be tested, and Bratsch's K+/K value is itself derived from thermochemical (NBS) data, so the comparison checks that two compilations agree under the same convention; the paragraph's own last sentence says as much ('the spread between two compilations').",
+      "suggested_fix": "'The potassium couple shows the convention at work, because tables of formation enthalpies and entropies predict its potential.'",
+      "confidence": "medium"
+    },
+    {
+      "id": "S8",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s92/src/ch09_02.tex",
+      "line": 370,
+      "quote": "We assume constant pressure, a cell reaction with a fixed equation and so a fixed $z$, and zero current",
+      "problem": "(∂ΔrG/∂T)_p = -ΔrS also needs fixed composition (fixed molalities); the list of assumptions omits it, although the derivative is taken at constant composition throughout.",
+      "suggested_fix": "'We assume constant pressure and fixed composition, a cell reaction with a fixed equation ...'",
+      "confidence": "medium"
+    },
+    {
+      "id": "S9",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s92/src/ch09_02.tex",
+      "line": 257,
+      "quote": "A copper(I) salt dissolved in water gives $\\mathrm{Cu^+(aq)}$, which might disproportionate",
+      "problem": "The common copper(I) salts, CuCl and CuI, are nearly insoluble and keep in water (CuI is the product of the iodometric copper determination); the conclusion 'A solution of a copper(I) salt in water hence does not keep' (line 281) holds for soluble salts such as copper(I) sulfate. A student who knows CuI may be confused.",
+      "suggested_fix": "'A soluble copper(I) salt, such as copper(I) sulfate, dissolved in water gives Cu+(aq) ...'",
+      "confidence": "medium"
+    },
+    {
+      "id": "S10",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s92/src/ch09_02.tex",
+      "line": 127,
+      "quote": "On the standard pressure of \\SI{\\val{s92-pstd}}{\\bar} each value would be lower by",
+      "problem": "The basis (1 atm, Bratsch p. 1) and the size (0.17 mV for couples without a gas of their own, 0.25 mV for O2, 0.34 mV for Cl2 and F2) are right; only the hydrogen couple stays at zero by convention, so 'each value' is slightly too broad.",
+      "suggested_fix": "'each value other than the hydrogen couple's would be lower by ...'",
+      "confidence": "high"
+    },
+    {
+      "id": "S11",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s92/src/ch09_02_solutions.tex",
+      "line": 96,
+      "quote": "The two routes agree, as they must, since both rest on the same two potentials",
+      "problem": "Route (b) also uses E° at 298.15 K, and the two routes are different finite-difference approximations; they agree closely (both -40.2 kJ/mol) but not by necessity.",
+      "suggested_fix": "'The two routes agree, as they should, since both rest on the slope between the same two potentials'",
+      "confidence": "medium"
+    }
+  ]
+}

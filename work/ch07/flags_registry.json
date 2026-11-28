@@ -1,0 +1,66 @@
+{
+  "checker": "numbers",
+  "section": "registry ch07",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_numbers.md": "8c4424b43e9d5a13994bd40177ac9f124cceb39339e5df25a81149754eefcc6d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb"
+  },
+  "summary": "Final (numbers checker, 2026-11-12). All 27 Chapter 7 entries (1 constant, 15 species properties, 11 data sets under 5 materials keys) checked against independently downloaded sources: every stored value, unit, convention and condition matches, every row of the ThermoML sets (Kamihama, Lee, Tsuji, Matsuda) and of Hamer-Wu Table 16, Archer Table 5, Fernandez Tables 12 and 17, the OIML 25 degC column (all 21 rows), Sander's three Burkholder et al. (2019) rows (Hscp = c/p, mol m-3 Pa-1), Dickson Ch. 5 Eqs. 2-4, UNESCO TP 44 p. 29-30, the SWRO sentence, WebBook vapor pressures and molar masses, cyclohexane dHfus and CODATA epsilon_0. The OIML formula reproduces the table at -20, 20, 25 and 40 degC. All derivations in registry_values.md reproduce. No errors; two should-fix and three suggestions below.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "book/registry/data.json",
+      "quote": "\"uncertainty\": \"ThermoML combined expanded uncertainty of p: 0.2-0.3 kPa (95%)\"",
+      "problem": "materials.benzene_toluene.vle_isothermal_lee: the ThermoML file (data set 1) gives 0.2-0.3 kPa only for the 333.15 K rows; the 353.15 K rows carry 0.3-0.5 kPa (0.4 at x = 0.096, 0.207 and 1; 0.5 at x = 0.301-0.894). The stored range understates the uncertainty of the isotherm the notes compare with Raoult's law.",
+      "rule": "CLAUDE.md hard rule 1; checker_numbers.md (value supported by its source)",
+      "suggested_fix": "\"0.2-0.3 kPa at 333.15 K and 0.3-0.5 kPa at 353.15 K (95%)\"",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "book/registry/data.json",
+      "quote": "\"derive\": \"Raoult's law line p = x_B p_B* + (1 - x_B) p_T* through the pure-component end points; compare with species.C6H6.vapor_pressure_webbook and species.C7H8.vapor_pressure_webbook at the same T\"",
+      "problem": "The WebBook vapor-pressure entries have no row near 333.15 K (only 298.15 K and 350-385 K), so comparing Lee's 333.15 K isotherm 'at the same T' forces ln p-1/T interpolation across 298-350 K, which the vapor_pressure_webbook derive notes prescribe. That interpolation gives 51.58 kPa (benzene) and 18.28 kPa (toluene) against the WebBook's own 52.249 and 18.540 kPa at 333.15 K (fetched 2026-11-12 with the same query form): -1.3% and -1.4%, the same size as the Raoult deviations the comparison is meant to show.",
+      "rule": "checker_numbers.md (derivations reproduce from the stored values)",
+      "suggested_fix": "Registry agent adds a 333.15 K row (and, for symmetry, 353.15 K) to species.C6H6.vapor_pressure_webbook and species.C7H8.vapor_pressure_webbook from the WebBook SatP query, or the derive note restricts the comparison to the 353.15 K isotherm.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "quote": "37 items were added: 1 constant, 15 properties of existing species keys (no new species keys), and 5 new `materials` keys holding 11 data sets",
+      "problem": "In work/ch07/registry_values.md (not the registry itself): the parts listed sum to 27 entries (1 + 15 + 11; 32 with the five _name lines), and the merged registry holds exactly 27 entries with added_by 'Chapter 7'. 37 matches nothing; the ledger or diary should not repeat it.",
+      "suggested_fix": "\"27 entries were added\"",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "quote": "**Cyclohexane ΔfusH** has three significant figures and is a compilation value (Domalski and Hearing); the WebBook gives no more precise row.",
+      "problem": "In work/ch07/registry_values.md: the stored species.C6H12.dHfus = 2.68 kJ mol-1 at 279.8 K is correct, but the claim is not: the same WebBook page (Mask=4), table 'Enthalpy of phase transition', lists crystal I -> liquid 2.6769 kJ mol-1 at 279.82 K (Ruehrwein and Huffman, 1943, DH) and 2.628 at 279.84 K ('Aston, Szasa, et al., 1943' as printed). Benzene's dHfus is a calorimetric DH row (Oliver et al. 1948, 9.8663), so the two K_f values rest on different kinds of source.",
+      "suggested_fix": "Either keep 2.68 and correct the note, or let the registry agent store the Ruehrwein and Huffman row (consistent with 2.68 at three figures) so K_f of cyclohexane carries four figures like benzene's.",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "quote": "\"conditions\": \"valid from -20 to +40 degC, all compositions, atmospheric pressure\"",
+      "problem": "materials.ethanol_water.density_formula_oiml: OIML R 22 p. 5 says Table I runs from the minimum permissible strength, 'corresponding to the freezing of the mixture', to 100%; at -20 degC the table starts near 30% (checked, p. 16). The formula is fitted to liquid mixtures only, so 'all compositions' overstates its range below 0 degC.",
+      "suggested_fix": "\"valid from -20 to +40 degC for liquid mixtures (all compositions at and above 0 degC; below 0 degC only strengths above the freezing composition), atmospheric pressure\"",
+      "confidence": "medium"
+    }
+  ]
+}

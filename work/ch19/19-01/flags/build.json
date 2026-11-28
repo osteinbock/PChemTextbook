@@ -1,0 +1,67 @@
+{
+  "checker": "build",
+  "section": "19.1",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch19/19-01/packet.md": "b5d0b67896a142f24ac0d0e7ec3d986b8f1871dbf1ade976c015edd002f278c4",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "build",
+      "severity": "should-fix",
+      "file": "sandboxes/s191/src/ch19_01.tex",
+      "line": 200,
+      "quote": "\\psi &= \\varphi_\\mathrm{A}(1)\\,\\varphi_\\mathrm{B}(2)\\notag\\\\",
+      "problem": "In the print PDF, Eq. 19.4 is split across a page break. Its first line, psi = phi_A(1) phi_B(2), is the last line of the right column of printed page 10 (PDF page 16). The second line, + phi_A(2) phi_B(1) (19.4), is on page 11 below Figure 19.2, so the reader meets half an equation at the foot of a page. opchem-print.sty sets \\allowdisplaybreaks[1], which lets an align break between lines, and the two-line split made for the 320 px reflow gave it a place to break.",
+      "rule": "formatting.md §5 (a broken element never leaves a single line alone); §6 (a display equation is part of the sentence)",
+      "suggested_fix": "End the first line with \\notag\\\\* instead of \\notag\\\\ (amsmath's starred line break forbids a page break there). The HTML is unaffected.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s191/src/ch19_01.tex",
+      "line": 88,
+      "quote": "the slope $\\mathrm{d}V/\\mathrm{d}R$ is zero (also line 92: $\\tfrac{1}{2}(\\mathrm{d}^2V/\\mathrm{d}R^2)(R-R_\\mathrm{e})^2$; line 93: $\\mathrm{d}^2V/\\mathrm{d}R^2$; ch19_01_practice.tex line 21, P19.3: $\\mathrm{d}^2V/\\mathrm{d}R^2$)",
+      "problem": "These inline derivatives reach the HTML MathML with the wrong grouping, the e/2m pattern: dV/dR becomes ((d V)/d)·R, and d²V/dR² becomes ((d² V)/d)·R². Ch19.S1.html: mrow[mrow[mrow[mi d, mi V] mo / mi d] mo &InvisibleTimes; mi R]. Ch19.Sx2.html has the same structure for P19.3. A screen reader then reads the derivative as d V over d, times R squared. Wrapping numerator and denominator in braces does not help; I tested {\\mathrm{d}V}/{\\mathrm{d}R} with latexmlmath, and LaTeXML ignores the braces.",
+      "rule": "orchestrator brief (inline fractions like e/2m reaching MathML as (e/2)·m are flagged); figures_and_accessibility.md §7",
+      "suggested_fix": "Write the four derivatives as \\tfrac{\\mathrm{d}V}{\\mathrm{d}R} and \\tfrac{\\mathrm{d}^2V}{\\mathrm{d}R^2}. In latexmlmath this gives <mfrac> with (d V) over (d R). The PDF then shows a small stacked fraction, like the \\tfrac{1}{2} already in the same Math note.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s191/compute/ch19/ch19_01.py",
+      "quote": "parabola, k_f (label in figures/ch19_01_curve.pdf and .svg)",
+      "problem": "In Figure 19.1 the upper right end of the dashed harmonic parabola runs into the start of its label. The last dash touches the 'p', and in both the PDF (rendered at 300 dpi) and the SVG (headless Edge at 3x) the label reads as '.parabola, k_f'. The label 'paired spins' in Figure 19.2 also sits very close to the dashed curve near 140 pm, but it does not touch it.",
+      "rule": "figures_and_accessibility.md §3 (labels must not overlap curves; look at the rendered image)",
+      "suggested_fix": "Stop the parabola a little lower (for example at about -3.2 eV), or move the label a few pm to the right or up, then render the figure again and look at it.",
+      "confidence": "high"
+    },
+    {
+      "id": "B4",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s191/src/ch19_opener.tex",
+      "line": 5,
+      "quote": "Overfull \\hbox (95.22734pt too wide) in paragraph at lines 5--5",
+      "problem": "This concerns the chapter opener stub, not the section's files. The Chapter 19 title band overflows by 95 pt, and the printed title is cut off at 'valence-bond and molecular-orb' (PDF page 15). Chapter 20's opener overflows by 27 pt as well.",
+      "rule": "formatting.md §11 (chapter band: the title in white, centered on the number's height)",
+      "suggested_fix": "For the chapter editor or the style file: let the band's title wrap to two lines, or shorten the running title.",
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,536 @@
+% Section 4.3 Heat engines and the Carnot cycle (Chapter 4 wave, writer draft 2026-11-12).
+% Every number comes from compute/ch04/ch04_03.py through \val{s43-...}.
+\section{Heat engines and the Carnot cycle}\label{sec-ch04-carnot}
+\keyidea{An engine that runs in cycles between two reservoirs can turn at most the fraction
+$1-T_\mathrm{cold}/T_\mathrm{hot}$ of the heat it absorbs into work, because the total entropy of
+the reservoirs cannot fall.}
+In 2025 the coal-fired power plants of the United States turned \val{s43-fl-coal-pct}\% of the
+heat released by their fuel into electricity, the nuclear plants \val{s43-fl-nuc-pct}\%, and the
+gas-fired plants \val{s43-fl-gas-pct}\%. The rest, more than half of all the heat released, left the plants as
+warm water and warm air. The first law has no objection to an engine that converts all of its heat
+into work, so the loss is not a matter of energy bookkeeping but rather of entropy. Any engine
+working between a hot and a cold body must hand part of its heat to the cold one, and the largest
+fraction it can convert depends on nothing but the two temperatures. Applied to an engine run
+backward, the same reasoning sets the limit on refrigerators and heat pumps.
+
+\subsection{Heat engines and their efficiency}
+
+A \term{heat engine} is a device that runs in cycles and turns part of the heat it absorbs from a
+hot body into work. A steam power plant is one, and so are the diesel engine of
+Section~\ref{sec-ch02-adiabatic} and the engine of a car. In each the working substance, steam or
+a mixture of air and fuel, returns to its initial state at the end of every cycle, or is replaced by
+fresh substance in that state. The hot body is idealized as a \term{heat reservoir}, a body so large
+that its temperature does not change when it gives up or takes in heat. A second reservoir at a lower
+temperature receives the heat the engine does not convert. We write $T_\mathrm{hot}$ and
+$T_\mathrm{cold}$ for the temperatures of the two reservoirs, and $q_\mathrm{hot}$ and
+$q_\mathrm{cold}$ for the heat that the working substance receives from each in one cycle. For an
+engine $q_\mathrm{hot}>0$ and $q_\mathrm{cold}<0$.
+
+In a steam power plant the cycle can be followed through the hardware. Water is pumped at high pressure into a boiler,
+where the heat of burning fuel turns it into hot steam. The steam expands through a turbine, which
+drives the generator, and leaves it at low pressure and temperature. In the condenser it gives up
+heat to cooling water from a river, a lake, or a cooling tower and turns back into liquid, which
+the pump returns to the boiler. The boiler is where $q_\mathrm{hot}$ enters, the turbine where the
+work leaves, and the condenser where $q_\mathrm{cold}$ leaves, while the water itself goes around
+the loop again and again.
+
+The reason an engine needs the cold body lies in the return half of its cycle. A gas that expands
+against a piston does work, but to run again it must be compressed back to its starting volume, and
+that compression costs work. If the gas were compressed at the same temperature at which it
+expanded, it would follow the same isotherm back, and the compression would cost exactly the work
+the expansion delivered (Section~\ref{sec-ch02-work}). Cooling the gas before compressing it lowers
+its pressure at every volume, so the compression costs less than the expansion gave, and the
+difference is the net work. Cooling the gas, however, means handing heat to something colder, and
+that heat is $q_\mathrm{cold}$.
+
+Because the internal energy is a state function, it returns to its initial value at the end of
+each cycle, and $\Delta U=0$. The first law then requires $q_\mathrm{hot}+q_\mathrm{cold}+w=0$, so
+the work done by the engine in one cycle is
+\begin{equation}
+  -w=q_\mathrm{hot}+q_\mathrm{cold},
+  \label{eq-ch04-car-firstlaw}
+\end{equation}
+the heat taken in minus the heat given out (Figure~\ref{fig-ch04-car-flows}a). What we pay for is
+$q_\mathrm{hot}$, typically the heat released by burning fuel, and what we want is the work. The
+\term{efficiency} of a heat engine is their ratio,
+\begin{equation}
+  \eta=\frac{-w}{q_\mathrm{hot}}=1+\frac{q_\mathrm{cold}}{q_\mathrm{hot}},
+  \label{eq-ch04-car-eff}
+\end{equation}
+where the second form follows from Eq.~\ref{eq-ch04-car-firstlaw}. Notice the minus sign in the
+first form. In this book $w$ is the work done \emph{on} the system (Section~\ref{sec-ch02-systems}),
+so an engine that delivers work has $w<0$, and $-w$ is the positive amount it delivers. A student
+who drops this sign finds a negative efficiency, which is the usual warning that the sign has been
+lost.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch04_03_flows}{\val{s43-flow-alt}}{\val{s43-flow-long}}
+  \caption{The work of an engine or a heat pump is the difference between the heat exchanged with
+  the two reservoirs. (a) A supercritical coal plant turns \val{s43-fa-w}\% of the heat released by
+  its coal, $q_\mathrm{hot}$, into work and rejects the other \val{s43-fa-c}\% to its surroundings,
+  most of it to the cooling water and the rest with the flue gas. (b) An
+  air-source heat pump with the average performance measured in a field trial uses work equal to
+  \val{s43-fb-w}\% of the heat it delivers and draws the other \val{s43-fb-c}\% from the outdoor
+  air. Arrow widths are proportional to the energies. Schematic, not to scale.}
+  \label{fig-ch04-car-flows}
+\end{figure}
+
+Equation~\ref{eq-ch04-car-eff} already shows where the losses of a power plant go. An efficiency of
+1 would need $q_\mathrm{cold}=0$, an engine that rejects no heat at all. The supercritical coal plant
+of Figure~\ref{fig-ch04-car-flows}a, a reference design of the US Department of Energy, reaches
+$\eta=\val{s43-pl-eta}$, and the other \val{s43-pl-rej-pct}\% of the heat released by its coal is
+rejected, most of it to the cooling water and the rest with the flue gas. No engine can do without
+this second arrow, and the Carnot cycle shows both why and how narrow it can be made.
+
+\subsection{The Carnot cycle}
+
+Sadi Carnot took up this question in 1824, in his short book \emph{Réflexions sur la puissance
+motrice du feu}. He wanted to know whether the work obtainable from heat has an upper limit and
+whether some agent other than steam could produce more of it. He reasoned with the caloric theory,
+in which heat is a weightless fluid, yet his central result survived the theory's fall. The
+efficiency of his ideal engine depends only on the temperatures of the hot and cold bodies and not
+on the substance that does the work. The plate of his book (Figure~\ref{fig-ch04-car-plate}) shows
+the engine he imagined, air in a cylinder with a piston, placed in turn against a hot body A and a
+cold body B. The book became widely known only after Clapeyron recast its argument in
+mathematical form in 1834, and Carnot's ideas later became part of the thermodynamics of Clausius
+and of William Thomson, who was made Baron Kelvin in 1892.
+
+\begin{figure}[!tb]
+  \centering
+  \figphoto{carnot_reflexions_plate_1824.jpg}{Engraved plate from Carnot's 1824 book: a gas
+  cylinder with a piston and two bodies, A hot and B cold, the engine he imagined.}{Five numbered drawings on an
+  old, slightly stained page. Fig. 1, at the upper left, is a tall vertical cylinder closed at the
+  bottom, with a piston on a long rod; the corners are lettered a, b at the base and c, d at the
+  piston, and dashed lines mark other piston positions, e f, g h and i k. Below it sit two
+  L-shaped hatched blocks labeled A and B. Figs. 2 and 3, at the upper right, are two cylinders of
+  different widths whose pistons stand at the same height, joined by dotted lines. Fig. 4 shows a
+  cylinder with the piston at the very bottom, and Fig. 5 one with the piston in the upper part and
+  a dashed line ef below it.}
+  \caption{Carnot's engine works by placing a gas against a hot body and then a cold one. In
+  Fig. 1 of the plate, air fills the cylinder abcd under the piston cd and is brought in turn into
+  contact with body A, kept at the higher temperature, and body B, kept at the lower one; the
+  dashed lines mark the positions of the piston during the cycle. The folding plate of Sadi
+  Carnot's \emph{Réflexions sur la puissance motrice du feu}, 1824.}
+  \label{fig-ch04-car-plate}
+\end{figure}
+
+In modern form the \term{Carnot cycle} takes an ideal gas through four reversible steps between
+two reservoirs (Figure~\ref{fig-ch04-car-cycle}). First, the gas expands isothermally at
+$T_\mathrm{hot}$ from state~1 to state~2 while in contact with the hot reservoir, and absorbs the
+heat $q_\mathrm{hot}$. Then, insulated from both reservoirs, it expands adiabatically from state~2
+to state~3 and cools to $T_\mathrm{cold}$. Third, in contact with the cold reservoir, it is
+compressed isothermally at $T_\mathrm{cold}$ to state~4 and releases heat, so that
+$q_\mathrm{cold}<0$. Finally, insulated again, it is compressed adiabatically back to state~1, which
+warms it to $T_\mathrm{hot}$. Every step is reversible, so the gas exchanges heat with each
+reservoir only while its own temperature equals that of the reservoir.
+
+The two adiabatic steps are what keep the cycle reversible throughout. A gas at $T_\mathrm{hot}$ cannot be put directly in
+contact with the cold reservoir, because heat would then flow across the finite difference
+$T_\mathrm{hot}-T_\mathrm{cold}$, an irreversible change (Section~\ref{sec-ch04-spontaneous}). The
+adiabatic expansion instead lowers the temperature of the gas by letting it do work, with no heat
+crossing the boundary, until the gas matches the cold reservoir. The adiabatic compression at the
+end raises the temperature again until it matches the hot one, and the gas is ready for the next
+cycle.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch04_03_cycle}{\val{s43-fig-cycle-alt}}{\val{s43-fig-cycle-long}}
+  \caption{A Carnot cycle turns part of the heat absorbed at the high temperature into work and
+  rejects the rest at the low temperature. Reversible cycle of \SI{\val{s43-cy-n}}{\mole} of a
+  monatomic ideal gas between \SI{\val{s43-cy-Th}}{\kelvin} and \SI{\val{s43-cy-Tc}}{\kelvin},
+  computed from the ideal gas law and Eq.~\ref{eq-ch02-adi-tv}. Solid curve, isotherm at
+  $T_\mathrm{hot}$; dashed curve, isotherm at $T_\mathrm{cold}$; dash-dot curves, adiabats. The
+  arrows give the direction of the cycle, and the shaded area enclosed by the four curves is the net
+  work done by the gas.}
+  \label{fig-ch04-car-cycle}
+\end{figure}
+
+The cycle in Figure~\ref{fig-ch04-car-cycle} runs between \SI{\val{s43-cy-Th}}{\kelvin} and
+\SI{\val{s43-cy-Tc}}{\kelvin}, and its first step expands the gas by a factor of
+\val{s43-cy-r}, from
+\SI{\val{s43-cy-V1}}{\litre} to \SI{\val{s43-cy-V2}}{\litre}. Along the hot isotherm the internal
+energy of the ideal gas stays constant, so $q=-w$, and Eq.~\ref{eq-ch02-wrev} gives
+$q_\mathrm{hot}=nRT_\mathrm{hot}\ln(V_2/V_1)$ ${}=\SI{\val{s43-cy-qh}}{\kilo\joule}$. The adiabatic
+expansion then does $nC_{V,\mathrm{m}}(T_\mathrm{hot}-T_\mathrm{cold})$
+${}=\SI{\val{s43-cy-wad}}{\kilo\joule}$ of work by Eq.~\ref{eq-ch02-adi-w}, and the adiabatic
+compression at the end takes exactly the same amount back, because it spans the same two
+temperatures. Along the cold isotherm the gas releases
+$q_\mathrm{cold}=\SI{\val{s43-cy-qc}}{\kilo\joule}$. By Eq.~\ref{eq-ch04-car-firstlaw} the gas does
+the net work $-w=\SI{\val{s43-cy-w-mag}}{\kilo\joule}$ in one cycle, and its efficiency is
+$\eta=\val{s43-cy-eta}$. The net work is the area enclosed by the cycle
+(Section~\ref{sec-ch02-work}). The work done by the gas during the expansions is the area under the
+upper curves, and the work done on it during the compressions is the smaller area under the lower
+ones.
+
+\begin{mathnote}
+Section~\ref{sec-ch02-systems} wrote $\oint\mathrm{d}U=0$ for the sum of the small changes of a state
+function around a closed path. The same holds for every state function, including the entropy, so
+$\oint\mathrm{d}S=0$. Heat and work are not changes of a state function, and their sums around a
+cycle need not vanish. For the cycle of Figure~\ref{fig-ch04-car-cycle} the net work is
+$w=\oint\dbar w=\SI{\val{s43-cy-w}}{\kilo\joule}$, not zero. A cyclic integral that comes out zero
+for every cycle hence marks the change of a state function.
+\end{mathnote}
+
+The same accounting holds for any temperatures and volumes, and it leads to an efficiency that
+depends on the two temperatures alone. Two rules for logarithms and powers carry the derivation.
+
+\begin{mathnote}
+Exchanging the numerator and denominator of a ratio changes the sign of its logarithm,
+$\ln(a/b)=-\ln(b/a)$, and two positive ratios raised to the same nonzero power are equal only if
+the ratios themselves are equal.
+\end{mathnote}
+
+\begin{derivation}{Efficiency of the Carnot cycle of an ideal gas}
+\label{der-ch04-car-eta}
+We assume a closed system ($n$ constant) of ideal gas whose molar heat capacity $C_{V,\mathrm{m}}$
+stays constant between $T_\mathrm{cold}$ and $T_\mathrm{hot}$, taken reversibly through the four
+steps of the Carnot cycle. On the two isotherms $\Delta U=0$, so $q=-w$, and Eq.~\ref{eq-ch02-wrev}
+gives
+\begin{align*}
+  q_\mathrm{hot} &= nRT_\mathrm{hot}\ln\frac{V_2}{V_1},\\
+  q_\mathrm{cold} &= nRT_\mathrm{cold}\ln\frac{V_4}{V_3}\\
+                  &= -nRT_\mathrm{cold}\ln\frac{V_3}{V_4}.
+\end{align*}
+The adiabats link the volumes. Applying Eq.~\ref{eq-ch02-adi-tv} to step 2 to 3, which takes the
+gas from $T_\mathrm{hot}$ to $T_\mathrm{cold}$, and to step 4 to 1, which takes it back, we obtain
+\begin{align*}
+  \frac{T_\mathrm{cold}}{T_\mathrm{hot}} &= \left(\frac{V_2}{V_3}\right)^{R/C_{V,\mathrm{m}}},\\
+  \frac{T_\mathrm{hot}}{T_\mathrm{cold}} &= \left(\frac{V_4}{V_1}\right)^{R/C_{V,\mathrm{m}}}.
+\end{align*}
+Turning the second equation upside down, which replaces each ratio by its reciprocal and keeps the
+power, gives $T_\mathrm{cold}/T_\mathrm{hot}=(V_1/V_4)^{R/C_{V,\mathrm{m}}}$, so $(V_2/V_3)^{R/C_{V,\mathrm{m}}}$
+${}=(V_1/V_4)^{R/C_{V,\mathrm{m}}}$, and the ratios themselves are equal, $V_2/V_3=V_1/V_4$.
+Multiplying both sides by $V_3/V_1$ gives
+\[
+  \frac{V_3}{V_4}=\frac{V_2}{V_1}.
+\]
+The two logarithms in the heats are therefore the same, and dividing $q_\mathrm{cold}$ by
+$q_\mathrm{hot}$ cancels them along with $nR$,
+\[
+  \frac{q_\mathrm{cold}}{q_\mathrm{hot}}=-\frac{T_\mathrm{cold}}{T_\mathrm{hot}}.
+\]
+With Eq.~\ref{eq-ch04-car-eff}, $\eta=1+q_\mathrm{cold}/q_\mathrm{hot}$
+${}=1-T_\mathrm{cold}/T_\mathrm{hot}$. The dimensions check out, because the efficiency is a ratio of
+two energies and $T_\mathrm{cold}/T_\mathrm{hot}$ a ratio of two temperatures, both pure numbers.
+\end{derivation}
+
+The efficiency of a Carnot engine is accordingly
+\begin{equation}
+  \eta=1-\frac{T_\mathrm{cold}}{T_\mathrm{hot}}.
+  \label{eq-ch04-car-eta}
+\end{equation}
+For the cycle of Figure~\ref{fig-ch04-car-cycle}, $1-\SI{\val{s43-cy-Tc}}{\kelvin}/\SI{\val{s43-cy-Th}}{\kelvin}$
+${}=\val{s43-cy-eta}$, in agreement with the heats and works we added up step by step. Neither the
+amount of gas, nor the volumes, nor $C_{V,\mathrm{m}}$ appears in Eq.~\ref{eq-ch04-car-eta}. The two
+limiting cases show what the temperatures do. As $T_\mathrm{cold}$ approaches $T_\mathrm{hot}$ the
+efficiency falls to zero, because the gas then returns along nearly the same path it came and
+encloses no area. As $T_\mathrm{cold}$ approaches zero the efficiency approaches 1, a limit that
+no real cold reservoir reaches.
+
+The ratio of the heats from the Derivation also says something about entropy. Rearranged, it reads
+$q_\mathrm{hot}/T_\mathrm{hot}+q_\mathrm{cold}/T_\mathrm{cold}=0$, and no heat crosses the boundary
+on the adiabats. Each heat was exchanged reversibly at a single temperature, so each term is the
+entropy change of the gas on its isotherm, $+\SI{\val{s43-cy-qhT}}{\joule\per\kelvin}$ on the hot
+one for our cycle and the same amount with a minus sign on the cold one. Around the whole cycle,
+then, $\oint\dbar q_\mathrm{rev}/T=0$, which confirms for this cycle the claim of
+Section~\ref{sec-ch04-entropy} that $\mathrm{d}S=\dbar q_\mathrm{rev}/T$ is the change of a state
+function.
+
+Seen through entropy, the result needs no ideal gas at all. On the hot isotherm any working
+substance gains the entropy $\Delta S=q_\mathrm{hot}/T_\mathrm{hot}$, and on the reversible
+adiabats, where no heat flows, its entropy stays constant. To return to its initial state it must
+lose the same $\Delta S$ on the cold isotherm, so $q_\mathrm{cold}=-T_\mathrm{cold}\Delta S$, and
+Eq.~\ref{eq-ch04-car-eff} gives $\eta=1-T_\mathrm{cold}/T_\mathrm{hot}$ for steam or any other
+working substance, just as for the ideal gas.
+
+\subsection{Why no engine can do better}
+
+The Carnot cycle used reversible steps between two reservoirs, so it may seem that a cleverer cycle
+could do better. Carnot's own conclusion, and the second law, say that
+none can. The argument needs only the entropy of the two reservoirs and the fact that the engine
+returns to its initial state. Over one cycle the entropy of the working substance comes back to its
+initial value, so the whole entropy change lies in the reservoirs. The hot reservoir gives up the
+heat $q_\mathrm{hot}$ and the cold one receives $-q_\mathrm{cold}$, each at its own fixed
+temperature, so by Section~\ref{sec-ch04-spontaneous}
+\[
+  \Delta S_\mathrm{tot}=-\frac{q_\mathrm{hot}}{T_\mathrm{hot}}-\frac{q_\mathrm{cold}}{T_\mathrm{cold}}\geq0.
+\]
+Multiplying by $T_\mathrm{cold}/q_\mathrm{hot}$, which is positive, and moving the first term to
+the right gives $-q_\mathrm{cold}/q_\mathrm{hot}\geq T_\mathrm{cold}/T_\mathrm{hot}$. An engine must
+hence reject at least the fraction $T_\mathrm{cold}/T_\mathrm{hot}$ of the heat it takes in, and by
+Eq.~\ref{eq-ch04-car-eff}
+\[
+  \eta\leq1-\frac{T_\mathrm{cold}}{T_\mathrm{hot}}.
+\]
+
+Nothing in this argument refers to the working substance, the design of the engine, or the
+mechanism by which it turns heat into work. The equal sign holds only when $\Delta
+S_\mathrm{tot}=0$, that is, for a reversible engine, and every reversible engine between the same
+two reservoirs has the same efficiency, the Carnot efficiency of Eq.~\ref{eq-ch04-car-eta}. A real
+engine falls short for two reasons. Friction turns some of the work back into heat, and heat that
+flows across a finite temperature difference, from a flame into a boiler tube or from steam into
+cooling water, creates entropy that must also be dumped into the cold reservoir. Both raise
+$-q_\mathrm{cold}$ above its minimum and lower $\eta$.
+
+Because every reversible engine between two reservoirs has the same efficiency, the ratio of its
+heats, $-q_\mathrm{cold}/q_\mathrm{hot}=T_\mathrm{cold}/T_\mathrm{hot}$, depends on the reservoirs
+alone and on no property of any substance. Thomson proposed in 1848 to base an absolute temperature
+scale on Carnot's theory. In the form this idea took later, the thermodynamic temperature of
+Section~\ref{sec-ch01-ideal} can be defined as the scale on which the ratio of two temperatures equals the ratio
+of the heats a reversible engine exchanges with bodies at those temperatures. The Derivation showed
+that this engine scale and the ideal-gas scale agree, which is why the $T$ of the ideal gas law and
+the $T$ of Eq.~\ref{eq-ch04-car-eta} are the same quantity.
+
+The cycle of Figure~\ref{fig-ch04-car-cycle} also puts a number on the cost of a temperature gap.
+Suppose its gas absorbs heat at \SI{\val{s43-gp-Tgas}}{\kelvin}
+rather than at the \SI{\val{s43-cy-Th}}{\kelvin} of the hot reservoir, so that the heat can flow
+in at a useful rate. The gas then runs a Carnot cycle between \SI{\val{s43-gp-Tgas}}{\kelvin} and
+\SI{\val{s43-cy-Tc}}{\kelvin}, and its efficiency falls from \val{s43-cy-eta} to
+\val{s43-gp-eta}. Each \SI{\val{s43-gp-q}}{\kilo\joule} that crosses the gap lowers the entropy of
+the reservoir by less than it raises that of the gas, and creates
+\SI{\val{s43-gp-dS}}{\joule\per\kelvin} of entropy, which leaves with extra heat at the cold end.
+A real engine hence trades efficiency for speed, since a reversible one would run infinitely
+slowly.
+
+\begin{misconception}
+\textit{Many students expect that a better engine design, with less friction, a different working
+gas, or better materials, could beat the Carnot efficiency.}
+The limit does not come from the gas or the machinery but rather from the entropy that the two
+reservoirs exchange, and the argument above holds for any engine whatever. Better design can only
+bring an engine closer to the limit, by cutting friction and temperature differences. The only
+levers on the limit itself are the two temperatures. Between reservoirs at
+\SI{\val{s43-cy-Th}}{\kelvin} and \SI{\val{s43-cy-Tc}}{\kelvin}, as for the cycle of
+Figure~\ref{fig-ch04-car-cycle}, no engine of any design can exceed \val{s43-cy-eta-pct}\%. A plant
+designer who wants more must make the steam
+hotter or the condenser colder.
+\end{misconception}
+
+A real power plant is the place to compare an engine with its limit. In the steam loop described at
+the start of the section, the hot reservoir is effectively the steam entering the turbine, and the cold reservoir is the condensing steam, which stays at the
+saturation temperature that the condenser pressure fixes.
+
+\begin{example}{The Carnot limit of a coal-fired power plant}
+\label{ex-ch04-car-plant}
+In a supercritical coal plant designed by the US Department of Energy as a reference case, steam
+enters the turbine at \SI{\val{s43-pl-steam-C}}{\degreeCelsius}. The exhaust condenses at
+\SI{\val{s43-pl-pcond-kPa}}{\kilo\pascal}, where water boils at \SI{\val{s43-pl-Tc}}{\kelvin}. The
+plant turns \val{s43-pl-eta-pct}\% of the heat released by burning its coal into electricity.
+Calculate its Carnot limit, the fraction of that limit it reaches, and the heat it rejects for each
+megajoule of electricity, and compare that heat with the least any engine between the same
+temperatures must reject.
+
+\step{Method} Convert the steam temperature to kelvin and use Eq.~\ref{eq-ch04-car-eta} for the
+limit. For each unit of work, the heat taken in is $1/\eta$, and by Eq.~\ref{eq-ch04-car-firstlaw}
+the heat rejected is $1/\eta-1=(1-\eta)/\eta$.
+
+\step{Answer} The steam temperature is \SI{\val{s43-pl-Th}}{\kelvin}, so the Carnot limit is
+\begin{align*}
+  1-\frac{T_\mathrm{cold}}{T_\mathrm{hot}}
+   &= 1-\frac{\SI{\val{s43-pl-Tc}}{\kelvin}}{\SI{\val{s43-pl-Th}}{\kelvin}}\\
+   &= 1-\val{s43-pl-ratio}\\
+   &= \val{s43-pl-etaC},
+\end{align*}
+or \val{s43-pl-etaC-pct}\%. The plant reaches
+$\val{s43-pl-eta-pct}\%/\val{s43-pl-etaC-pct}\%$ ${}=\val{s43-pl-frac}\%$ of its limit. For each
+megajoule of electricity it takes in \SI{\val{s43-pl-in}}{\mega\joule} of heat and rejects
+\[
+  \frac{1-\eta}{\eta}=\frac{\val{s43-pl-1meta}}{\val{s43-pl-eta}}
+  =\val{s43-pl-rej}
+\]
+megajoules. A Carnot engine between the same temperatures would reject only
+$\val{s43-pl-1metaC}/\val{s43-pl-etaC}$ ${}=\val{s43-pl-rejC}$ megajoules, so the real plant rejects
+\val{s43-pl-rejx} times the minimum. Part of the gap does not arise in the turbine at all, because
+the plant's efficiency counts the heat released by the coal, and some of that heat leaves with the
+flue gas before it reaches the steam.
+
+\step{Your turn} The cooling water enters the condenser at
+\SI{\val{s43-pl-cw-in}}{\degreeCelsius}. Calculate the Carnot limit if the exhaust steam could be
+condensed at that temperature. [Answer: \val{s43-yt-etaC-pct}\%]
+\end{example}
+
+Notice that the exhaust steam condenses at \SI{\val{s43-pl-Tc-C}}{\degreeCelsius}, well above the
+cooling water, which warms only from \SI{\val{s43-pl-cw-in}}{\degreeCelsius} to
+\SI{\val{s43-pl-cw-out}}{\degreeCelsius}. Heat flows through the condenser tubes only because of
+this temperature difference, and the price of the difference, together with the warming of the
+cooling water, is the \val{s43-yt-gain} percentage points between the limit of the Example and that
+of Your turn. The same holds at the hot end, where the flame is far hotter than the steam. The
+average coal plant of the US fleet, at \val{s43-fl-coal-pct}\% of the heat released by its fuel,
+falls further still below the limit of this reference design.
+
+Of the two levers on the limit, the cold end is the stronger one, kelvin for kelvin. A condenser
+\SI{\val{s43-lv-d}}{\kelvin} colder would raise the Carnot limit of the plant from
+\val{s43-pl-etaC-pct}\% to \val{s43-lv-cold-pct}\%, while steam \SI{\val{s43-lv-d}}{\kelvin} hotter
+would raise it only to \val{s43-lv-hot-pct}\%. The reason lies in the ratio
+$T_\mathrm{cold}/T_\mathrm{hot}$ of Eq.~\ref{eq-ch04-car-eta}. The same
+\SI{\val{s43-lv-d}}{\kelvin} is a larger fraction of the smaller temperature, so it changes the
+numerator by a larger fraction than it changes the denominator. The condenser, however, cannot be colder than the river, lake, or air that cools it, so designers push
+on the hot end instead.
+
+\subsection{Refrigerators and heat pumps}
+
+Because every step of the Carnot cycle is reversible, the cycle can be run backward. The gas then
+absorbs heat from the cold reservoir, receives work, and releases a larger amount of heat to the hot
+reservoir. A \term{refrigerator} uses this reversed cycle to remove heat from a cold space, and a
+\term{heat pump} uses it to deliver heat to a warm one, such as a house in winter. The two are the
+same machine (Figure~\ref{fig-ch04-car-flows}b), and they differ only in which heat we want. Each is
+rated by its \term{coefficient of performance}, the heat we want divided by the work we pay for. Now
+$w>0$, $q_\mathrm{cold}>0$ and $q_\mathrm{hot}<0$, so for a refrigerator
+$\mathrm{COP}=q_\mathrm{cold}/w$ and for a heat pump $\mathrm{COP}=-q_\mathrm{hot}/w$.
+
+A household refrigerator runs such a cycle with a refrigerant that circulates in a closed loop. The
+refrigerant evaporates at low pressure in coils inside the cold compartment and takes up heat from
+the food as it boils. A compressor then raises its pressure, and with it the temperature, and in
+coils outside the cabinet the refrigerant condenses and releases heat into the kitchen before it
+passes through a narrow valve back to the low-pressure side. The compressor supplies the work, and
+the warm coils behind or beneath the cabinet are where $-q_\mathrm{hot}$ leaves. A heat pump uses
+the same loop with the cold coils outdoors and the warm ones inside the house.
+
+The limits follow from the same entropy balance as for the engine. Over one cycle the cold reservoir
+gives up $q_\mathrm{cold}$ and the hot one receives $-q_\mathrm{hot}$, so
+\[
+  \Delta S_\mathrm{tot}=-\frac{q_\mathrm{cold}}{T_\mathrm{cold}}-\frac{q_\mathrm{hot}}{T_\mathrm{hot}}\geq0.
+\]
+Multiplying by $T_\mathrm{hot}/q_\mathrm{cold}$, which is positive and so keeps the direction of the
+inequality, gives $-q_\mathrm{hot}/q_\mathrm{cold}\geq T_\mathrm{hot}/T_\mathrm{cold}$, with the
+equal sign for a reversed Carnot cycle. The first law gives the work,
+$w=-q_\mathrm{hot}-q_\mathrm{cold}$. Because $-q_\mathrm{hot}$ is at least
+$q_\mathrm{cold}T_\mathrm{hot}/T_\mathrm{cold}$, and $q_\mathrm{cold}$ is at most
+$-q_\mathrm{hot}T_\mathrm{cold}/T_\mathrm{hot}$, the work obeys
+\begin{align*}
+  w &\geq q_\mathrm{cold}\left(\frac{T_\mathrm{hot}}{T_\mathrm{cold}}-1\right)\\
+    &= q_\mathrm{cold}\,\frac{T_\mathrm{hot}-T_\mathrm{cold}}{T_\mathrm{cold}},\\
+  w &\geq -q_\mathrm{hot}\left(1-\frac{T_\mathrm{cold}}{T_\mathrm{hot}}\right)\\
+    &= -q_\mathrm{hot}\,\frac{T_\mathrm{hot}-T_\mathrm{cold}}{T_\mathrm{hot}}.
+\end{align*}
+We divide the wanted heat by the work, and because a larger divisor gives a smaller result, the
+coefficient of performance of a refrigerator obeys
+\begin{equation}
+  \mathrm{COP}\leq\frac{T_\mathrm{cold}}{T_\mathrm{hot}-T_\mathrm{cold}},
+  \label{eq-ch04-car-cop-ref}
+\end{equation}
+and that of a heat pump
+\begin{equation}
+  \mathrm{COP}\leq\frac{T_\mathrm{hot}}{T_\mathrm{hot}-T_\mathrm{cold}}.
+  \label{eq-ch04-car-cop-hp}
+\end{equation}
+Both limits grow without bound as the two temperatures approach each other, because lifting heat
+through a small temperature step costs little work. A freezer at
+\SI{\val{s43-fz-Tc-C}}{\degreeCelsius} (\SI{\val{s43-fz-Tc}}{\kelvin}) in a kitchen at
+\SI{\val{s43-fz-Th-C}}{\degreeCelsius} (\SI{\val{s43-fz-Th}}{\kelvin}) has a limit of
+$\SI{\val{s43-fz-Tc}}{\kelvin}/\SI{\val{s43-fz-dT}}{\kelvin}$ ${}=\val{s43-fz-cop}$, so removing
+each joule from its contents needs at least \SI{\val{s43-fz-wmin}}{\joule} of work. In the other
+limiting case,
+as $T_\mathrm{cold}$ approaches zero, the coefficient of performance of a refrigerator falls to zero,
+and each joule removed costs more and more work.
+
+\begin{practice}{Heating a house with a heat pump}
+A heat pump delivers more heat than the electrical work it uses, and a field trial in new
+single-family houses in Germany puts a number on it. Over a year, air-source heat pumps delivered on
+average \val{s43-hp-spf} times as much heat as the electricity they used (individual units ranged
+from \val{s43-hp-spf-lo} to \val{s43-hp-spf-hi}), and ground-source heat pumps
+\val{s43-hp-spf-gnd} times. An electric resistance heater, by contrast, delivers exactly the
+electrical energy it uses. Neither law of thermodynamics is broken. For each
+\SI{\val{s43-hp-w}}{\kilo\joule} of work, the average air-source pump draws
+\SI{\val{s43-hp-qc}}{\kilo\joule} from the outdoor air and delivers the sum,
+\SI{\val{s43-hp-qh}}{\kilo\joule}, to the house. If the heat is delivered to floor heating at
+\SI{\val{s43-hp-Th-C}}{\degreeCelsius} (\SI{\val{s43-hp-Th}}{\kelvin}) from outdoor air at
+\SI{\val{s43-hp-Tc-C}}{\degreeCelsius} (\SI{\val{s43-hp-Tc}}{\kelvin}),
+Eq.~\ref{eq-ch04-car-cop-hp} allows a coefficient of performance of up to
+$\SI{\val{s43-hp-Th}}{\kelvin}/\SI{\val{s43-hp-dT}}{\kelvin}$ ${}=\val{s43-hp-copC}$, so the
+average unit reaches about \val{s43-hp-frac}\% of the Carnot limit. Ground-source units do better
+because they draw heat from the ground, which in winter stays warmer than the air. With the ground at
+\SI{\val{s43-hp-gnd-C}}{\degreeCelsius} (\SI{\val{s43-hp-gnd}}{\kelvin}) the limit rises to
+\val{s43-hp-copC-gnd}, of which the measured \val{s43-hp-spf-gnd} is about
+\val{s43-hp-frac-gnd}\%.
+\end{practice}
+
+\subsection{The second law in three forms}
+
+The second law, which Section~\ref{sec-ch04-spontaneous} stated as $\Delta S_\mathrm{tot}\geq0$,
+also has two classic statements in terms of engines and refrigerators, and each follows from
+$\Delta S_\mathrm{tot}\geq0$ in a line. The
+\term{Kelvin statement} says that no process running in cycles can have as its only result the
+absorption of heat from a single reservoir and its conversion entirely into work. An engine that
+broke it, a ``perpetual motion machine of the second kind,'' would create no energy, unlike the
+machine of the first kind ruled out in Section~\ref{sec-ch02-systems}. It would, however, have
+$q_\mathrm{cold}=0$ and so take the entropy $q_\mathrm{hot}/T_\mathrm{hot}$ out of its one
+reservoir, while the work it delivers carries no entropy anywhere. The total entropy would fall,
+which the second law forbids. A ship accordingly cannot drive its propeller with heat drawn from the
+sea alone, however much internal energy the sea holds, because it has no colder body to take up
+part of that heat.
+
+The \term{Clausius statement} says that no process can have as its only result the transfer of heat
+from a colder body to a hotter one. If \SI{\val{s43-cs-q}}{\kilo\joule} of heat passed by itself
+from the inside of a freezer at \SI{\val{s43-fz-Tc}}{\kelvin} to a kitchen at
+\SI{\val{s43-fz-Th}}{\kelvin}, the entropy of the freezer's contents would change by
+$-\SI{\val{s43-cs-q}}{\kilo\joule}/\SI{\val{s43-fz-Tc}}{\kelvin}$
+${}=\SI{\val{s43-cs-dSc}}{\joule\per\kelvin}$, and that of the kitchen by only
+$+\SI{\val{s43-cs-dSh}}{\joule\per\kelvin}$. The total would change by
+\SI{\val{s43-cs-dS}}{\joule\per\kelvin}, which is impossible.
+
+The two statements also imply each other, and each implies $\Delta S_\mathrm{tot}\geq0$ for the
+reservoirs. Suppose that a device could move heat from a cold body to a hot one with no other
+effect. An ordinary engine between the same two bodies could then take $q_\mathrm{hot}$ from the
+hot body, deliver work, and reject $-q_\mathrm{cold}$ to the cold body, and the device could carry
+that heat straight back. The pair together would draw heat from the hot body alone and turn it
+entirely into work, which the Kelvin statement forbids. In the same way, an engine that broke the
+Kelvin statement could drive a refrigerator and so break the Clausius statement. Conversely, an
+engine that beat the Carnot efficiency could drive a reversed Carnot cycle between the same two
+bodies, which would return more heat to the hot body than the engine took from it, and the pair
+would move heat from the cold body to the hot one with no other effect. The Clausius statement
+hence limits every engine to $\eta\leq1-T_\mathrm{cold}/T_\mathrm{hot}$, which is
+$\Delta S_\mathrm{tot}\geq0$ for its reservoirs. The two statements and
+$\Delta S_\mathrm{tot}\geq0$ are accordingly three forms of one law.
+
+\subsection{The Clausius inequality}
+
+The engine argument rested on one idea, and it can be stated for any small step of any process. A
+system that takes in the heat $\dbar q$ from surroundings at the temperature $T_\mathrm{sur}$ lowers
+their entropy by $\dbar q/T_\mathrm{sur}$, because the surroundings keep their temperature
+(Section~\ref{sec-ch04-spontaneous}). The total entropy cannot fall, so
+$\mathrm{d}S-\dbar q/T_\mathrm{sur}\geq0$, or
+\begin{equation}
+  \mathrm{d}S\geq\frac{\dbar q}{T_\mathrm{sur}}.
+  \label{eq-ch04-car-clausius}
+\end{equation}
+This is the \term{Clausius inequality}. The equal sign holds for a reversible change, where
+$T_\mathrm{sur}$ equals the temperature of the system and Eq.~\ref{eq-ch04-car-clausius} becomes
+$\mathrm{d}S=\dbar q_\mathrm{rev}/T$ of Section~\ref{sec-ch04-entropy}. For an irreversible change
+$\mathrm{d}S$ exceeds $\dbar q/T_\mathrm{sur}$, and the excess is the entropy that the change itself
+creates. Notice that the temperature in
+Eq.~\ref{eq-ch04-car-clausius} is that of the surroundings that supply the heat, not that of the
+system. During a sudden expansion or a fast reaction the system may not even have a single
+temperature, while the surroundings, a bath or the atmosphere, always do.
+
+The one-step expansion of Section~\ref{sec-ch02-work} shows the inequality at work. Let
+\SI{\val{s43-ir-n}}{\mole} of an ideal gas in a bath at \SI{\val{s43-ir-T}}{\kelvin} double its
+volume against a constant external pressure equal to its final pressure. Its internal energy does
+not change, so it absorbs as heat the work it does,
+$q=p_\mathrm{f}(V_\mathrm{f}-V_\mathrm{i})$ ${}=nRT(1-V_\mathrm{i}/V_\mathrm{f})$
+${}=\SI{\val{s43-ir-q}}{\kilo\joule}$, and $q/T_\mathrm{sur}=\SI{\val{s43-ir-qT}}{\joule\per\kelvin}$.
+Its entropy, a state function, changes by the same amount as on the reversible path between the
+same states, $nR\ln(V_\mathrm{f}/V_\mathrm{i})=\SI{\val{s43-ir-dS}}{\joule\per\kelvin}$
+(Section~\ref{sec-ch04-entropy}). The entropy of the gas hence rises by
+\SI{\val{s43-ir-gen}}{\joule\per\kelvin} more than the heat it received divided by the temperature
+of the bath, and this excess is the entropy created as the gas rushed out of equilibrium.
+
+For a system that exchanges no heat, isolated or inside adiabatic walls, the inequality reduces to
+$\mathrm{d}S\geq0$, so its entropy can only stay the same or rise. Around a complete cycle, in
+which the entropy of the system returns to its initial value, the inequality becomes
+$\oint\dbar q/T_\mathrm{sur}\leq0$, and every real engine must obey it. For the plant of
+Example~\ref{ex-ch04-car-plant}, suppose that each \SI{\val{s43-cl-qh}}{\mega\joule} of heat
+released by its coal entered at the steam temperature and that the
+\SI{\val{s43-cl-qc-mag}}{\mega\joule} it does not turn into electricity left at the condenser
+temperature, $q_\mathrm{cold}=\SI{\val{s43-cl-qc}}{\mega\joule}$. Then
+\begin{align*}
+  \oint\frac{\dbar q}{T_\mathrm{sur}}
+  &=\frac{\SI{\val{s43-cl-qh}}{\mega\joule}}{\SI{\val{s43-pl-Th}}{\kelvin}}
+   +\frac{\SI{\val{s43-cl-qc}}{\mega\joule}}{\SI{\val{s43-pl-Tc}}{\kelvin}}\\
+  &=\SI{\val{s43-cl-t1}}{\joule\per\kelvin}\SI{\val{s43-cl-t2}}{\joule\per\kelvin}\\
+  &=\SI{\val{s43-cl-sum}}{\joule\per\kelvin}.
+\end{align*}
+The sum is negative, as it must be. The coal in fact burns far hotter than the steam, and the
+rejected heat ends up in cooling water and air colder than the condenser, so the true sum is more
+negative still. The plant hence creates at least \SI{\val{s43-cl-sum-mag}}{\joule\per\kelvin} of
+entropy for every megajoule of heat released by its coal. A Carnot engine between the same two temperatures would create none.

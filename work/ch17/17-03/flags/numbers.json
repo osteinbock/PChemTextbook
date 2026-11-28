@@ -1,0 +1,127 @@
+{
+  "checker": "numbers",
+  "section": "17.3",
+  "status": "complete (2026-11-15). Compute script rerun on a copy (scratch folder nc173_run, python -I): compute/out/ch17_03.tex and figures/ch17_03_levels.csv byte-identical to the sandbox's; every \\val key used in ch17_03.tex, _practice.tex and _solutions.tex exists. Every printed number traced to a \\val key; every registry value used (constants mu_B, g_e, alpha, R_inf, h, c, e, m_e, epsilon_0, k_B; H and Na ASD levels; Na D-line A values; Ag and Na IE rows; the three Stern-Gerlach history entries) checked against data.json; every arithmetic step of the text, Example 17.1, Your turn, P17.1-P17.6 and C17.1-C17.3 recomputed. Shared values print as earlier sections print them: Na levels, 17.196/17.19594 cm-1 splitting and photon energies 2.1044/2.1023 eV and 2.10 eV agree with 13.3 final and 13.2; hbar 1.055e-34 J s; k_BT 25.7 meV at 298 K; hc 1.9864e-23 J cm as in 15.1; mu_B 9.27e-24 J T-1 and g_e -2.0023 as the registry gives them (CODATA sign). Registry-check findings: N1 (sign) handled correctly in text and asserted in script; N2, N4, N8, N10 handled as the writer note says; N7 handled in the text ('about 0.1 to 0.2 mm'), though the registry entry itself still records only width b (0.20 mm) plus Schmidt-Bocking's 'about 0.1 mm', which supports the wording. tools/si_comma_check.py: 0 hits. Split equation lines in the PDF (Eqs. 17.2, 17.5, l.s, j.j, Example 17.1, solutions P17.3, P17.4, P17.6, C17.3) keep every factor.",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "error",
+      "file": "sandboxes/s173/src/ch17_03_solutions.tex",
+      "line": 68,
+      "quote": "so their wavelengths are \\SI{\\val{s173-p6-b1}}{\\nano\\metre} and \\SI{\\val{s173-p6-b2}}{\\nano\\metre}, only \\SI{\\val{s173-p6-b12}}{\\nano\\metre} apart (prints 819.708 nm and 819.704 nm, only 0.004 nm apart)",
+      "problem": "Difference of two rounded numbers, the very loss P17.4 warns about. The two lines (12199.47 and 12199.52 cm-1, as printed) are 1e7/12199.47 - 1e7/12199.52 = 0.00336 nm apart (registry levels give the same, 0.00336 nm); 0.004 comes from subtracting 819.708 - 819.704 after rounding and is 20% too large. The script's own comment expects 0.003.",
+      "rule": "agents/checker_numbers.md (results not more precise than inputs; printed results correct); spec/formatting.md §7",
+      "suggested_fix": "In the script compute the separation from the unrounded wavelengths (or as lambda^2 * delta-nu~ with delta-nu~ = 0.05 cm-1) and print it as 0.003 nm (one figure, since the printed wavenumber difference 0.05 cm-1 has one); optionally print the two wavelengths to four decimals, 819.7077 and 819.7043 nm, so that the printed difference follows from them.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s173/src/ch17_03.tex",
+      "line": 383,
+      "quote": "both in vacuum, so the lines lie \\SI{\\val{s173-d-sep}}{\\nano\\metre} apart (prints 0.598 nm)",
+      "problem": "Same difference-of-rounded-values artifact: the vacuum wavelengths from the stored levels are 589.75581 and 589.15833 nm, 0.59749 nm apart, which rounds to 0.597 nm at three decimals; 0.598 comes from 589.756 - 589.158. The packet's figure is 0.5975 nm in vacuum, and 13.3 prints the air pair to four decimals (588.9950, 589.5924, 0.5974 nm apart).",
+      "rule": "agents/checker_numbers.md; packet §2 (Vacuum and air: 0.5975 nm in vacuum)",
+      "suggested_fix": "Print the vacuum wavelengths to four decimals, 589.1583 and 589.7558 nm (s173-d2-vac, s173-d1-vac; also in the Figure 17.2 labels and long description), and the separation as 0.5975 nm; then the printed difference follows from the printed wavelengths, matches 13.3's four-decimal style, and differs from 13.3's air value only in the fourth figure, as the packet says. s173-d-sep1 (0.6 nm) is unaffected.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "units",
+      "severity": "error",
+      "file": "sandboxes/s173/compute/ch17/ch17_03.py",
+      "line": 419,
+      "quote": "w.writerow([\"Atom\", \"Level\", \"Measured level/cmâˆ’1\", \"Relative to the p mean/cmâˆ’1\"])",
+      "problem": "The unit in both CSV column headings is mojibake (UTF-8 minus sign double-encoded: bytes c3 a2 cb 86 e2 80 99). The garbled heading reaches readers: the HTML data table of Figure 17.2 in html/Ch17.S3.html reads 'Measured level/cmâˆ’1', and the CSV download carries it too.",
+      "rule": "spec/formatting.md §7 (units); spec/figures_and_accessibility.md §5 (CSV table in the HTML)",
+      "suggested_fix": "Write the headings as 'Measured level/cm−1' and 'Relative to the p mean/cm−1' with a real U+2212 minus (or plain 'cm-1'), and rerun the script and the HTML build.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s173/src/ch17_03.tex",
+      "line": 300,
+      "quote": "where $R_\\infty$ is the Rydberg constant of Section~\\ref{sec-ch17-hydrogen}. With $R_\\infty=\\SI{\\val{s173-rinf-cm}}{\\per\\centi\\metre}$ (prints 109,737 cm-1)",
+      "problem": "A value shared with 17.1 prints differently: the 17.1 draft prints the same constant as 109,737.32 cm-1 (s171-Rinf-cm), and this sentence cites 17.1 for it. The Dirac estimate does not change (109737.32/137.036^2/16 = 0.36523 cm-1, still 0.365).",
+      "rule": "orchestrator brief: values shared with 17.1-17.2 print the same way",
+      "suggested_fix": "Print R_inf as 17.1 does (109,737.32 cm-1, from the script with sig(RINF/100, 7)) and compute the Dirac value from that printed input; recheck against 17.1's final when it lands.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s173/src/ch17_03.tex",
+      "line": 305,
+      "quote": "in good agreement with the measured \\SI{\\val{s173-h-split}}{\\per\\centi\\metre}; the remaining \\val{s173-h-dirac-pct}\\% lies beyond this book (0.365 against 0.366 cm-1; 0.2%)",
+      "problem": "The 0.2% does not follow from the printed numbers: (0.366 - 0.365)/0.365 is 0.3%. It is right from the unrounded values (0.36589 against 0.36523 cm-1, 0.18%), but neither 0.36523 nor the comparison at that precision is printed.",
+      "rule": "packet §2 (printed results follow from printed inputs)",
+      "suggested_fix": "Print the estimate to four figures, 0.3652 cm-1, and compare it with the five-figure measured 0.36589 cm-1 that the Your turn already prints, or write 'a few tenths of a percent'.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N6",
+      "category": "units",
+      "severity": "suggestion",
+      "file": "sandboxes/s173/compute/ch17/ch17_03.py",
+      "line": 433,
+      "quote": "Level diagrams: sodium's 3p splits into two levels 17.2 reciprocal centimeters apart, hydrogen's 2p into two levels 0.366 apart.",
+      "problem": "The alt text of Figure 17.2 gives the hydrogen splitting without its unit; a screen-reader user hears a bare 0.366.",
+      "rule": "spec/formatting.md §7 (a number with its unit)",
+      "suggested_fix": "'... hydrogen's 2p into two levels 0.366 reciprocal centimeters apart.'",
+      "confidence": "high"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s173/src/ch17_03.tex",
+      "line": 280,
+      "quote": "by \\SI{\\val{s173-h-split}}{\\per\\centi\\metre}, or \\SI{\\val{s173-h-ghz}}{\\giga\\hertz} as a frequency (prints 0.366 cm-1, or 10.97 GHz)",
+      "problem": "The same quantity is printed to three figures as a wavenumber and four as a frequency in one clause. Not wrong (the levels support either), but it reads as if the conversion added a figure; the packet suggested 11.0 GHz.",
+      "rule": "spec/formatting.md §7 (significant figures follow from the inputs)",
+      "suggested_fix": "Print the frequency as 11.0 GHz (sig(..., 3)), or the wavenumber to four figures.",
+      "confidence": "low"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s173/compute/ch17/ch17_03.py",
+      "line": 334,
+      "quote": "val.add(\"s173-c-ms\", \"299792458\")  # exact; val.add(\"s173-kB-m\", \"1.380649\"); val.add(\"s173-T\", \"298\"); long description 'from minus 24 to plus 10' and 'from minus 0.3 to plus 0.2'",
+      "problem": "A few printed strings are typed into the script rather than derived: c for C17.2 is not taken from const('c') and not asserted (k_B is asserted), s173-T is typed separately from T_room, and the axis ranges in the long description are typed separately from YB_A and set_ylim. All are correct now, but they can drift.",
+      "rule": "CLAUDE.md hard rule 1",
+      "suggested_fix": "Derive them: val.add('s173-c-ms', str(int(C))), val.add('s173-T', f'{T_room:.0f}'), and build the long description's ranges from YB_A and the ylim values.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N9",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s173/src/ch17_03_practice.tex",
+      "line": 19,
+      "quote": "calculate the photon energies of the D2 and D1 lines in electronvolts to five significant figures",
+      "problem": "Outside my categories: P17.4(a) repeats 13.3's own calculation with the same inputs and results (book/src/ch13_03.tex: the same levels times hc give 2.1044 and 2.1023 eV); the packet asks not to repeat 13.1's or 13.3's photon-energy calculation. Part (b), the loss of figures in a difference of rounded energies, is new and worth keeping. The numbers agree with 13.3, so nothing conflicts.",
+      "rule": "work/prompts/checker_common_v4.md (book map: do not reuse an earlier section's worked case); packet §10",
+      "suggested_fix": "Keep (b) and give (a)'s two energies as Section 13.3's results to be checked, or switch the item to another pair of levels (for example 4p to 3s).",
+      "confidence": "medium"
+    }
+  ]
+}

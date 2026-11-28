@@ -1,0 +1,38 @@
+{
+  "checker": "numbers",
+  "section": "Chapter 25 (version 2, sandbox sandboxes/v2c25)",
+  "rule_hashes": {
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "work/v2/prompts/checkers.md": "4210bccad23f3099e835cfb08e96574dad7c8f3e0da508fe9189f5e94482fc31",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05ea895c4a9f28b9b6c352079a2ba70cecf7224e4d1c921854",
+    "spec/formatting.md": "cac7f46d71128147999ee9be698ff968e8bcbb2cd57bd2ce297b814ad2c87421",
+    "work/v2/decisions.md": "874794a355cf865b76eceb97b4adb52d38e10b275c2a0e48c22bdde6d037f087"
+  },
+  "method": "Regression (compare.py, --chapters 25, with the changelog): 130 differences, 0 untraced. The four scripts were rerun in a scratch copy of the sandbox (with a copy of book/compute/out for the cross-chapter asserts): all exit 0, compute/out/ch25_0[1-4].tex byte-identical to the sandbox, the CSVs identical, the SVGs identical apart from the date and the generated ids. Every \\val key used in src/ch25*.tex exists (795 keys, no duplicates). No hand-typed value in the added lines. Every changed value in the changelog recomputed by hand or by script from its printed inputs (Examples 25.2 and 25.4, Quick examples, P25.3, P25.8, P25.10 to P25.14, P25.19, P25.20, C25.3, C25.7, C25.8, Fig. 25.9 overshoot 1.1R at 2.32 K, the 8.7e28 of the Your turn of Example 25.3, the 1.92 of the Table 25.2 note); all reproduce except the two in N1. Lysozyme: 14305.1 g/mol checked against the formula C613H951N193O185S10 with the stated atomic weights (14305.117); identical to sandboxes/v2c07. Cropped photograph measured: 1200 x 1440 px, as images.json and the changelog say.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c25/compute/ch25/ch25_02.py",
+      "line": 129,
+      "quote": "def theta(wn):\n    \"\"\"Theta = (hc/k_B) * wavenumber with the printed six-figure constant; ...\"\"\"\n    th = C2P * wn",
+      "problem": "Version 2 makes P() return the unrounded value, so C2P, and with it theta(), now uses the full hc/k_B, not the printed 1.43878 K cm that the docstring and both solutions show. With the new five-figure printing this breaks the displayed step in two solutions: P25.11 (ch25_02_solutions.tex:49-50) shows (1.43878 K cm) x (1580.193 cm-1) = 2273.5 K, but the printed product is 2273.550, which rounds to 2273.6 K; P25.12 (lines 68-71) gives the bend Theta_V = 959.66 K, but 1.43878 x 667 = 959.666, which rounds to 959.67 K (and 959.67/298 gives x = 3.2204, against the printed 3.2203). The four-figure Theta values elsewhere are unaffected (the assert in theta() still holds at four figures).",
+      "rule": "formatting.md section 7 (D24: printed steps reproduce); changelog rows PC-031/D24 for P25.11 and P25.12",
+      "suggested_fix": "In theta() multiply by the printed constant, float(sig(C2, 6)), as version 1 did and the docstring says (or let C2P keep the printed value). Rerun: O2 gives 2273.6 K with x = 7.629 and 1.0826 unchanged; the CO2 bend gives 959.67 K and x = 3.2204, with e^-x = 3.99e-2, factor 1.0416, 1.0849 and q_V = 1.087 unchanged.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c25/compute/ch25/ch25_02.py",
+      "line": 213,
+      "quote": "hc_p = h_p * 1e-34 * c_p * 1e10                            # J cm, from the printed h and c",
+      "problem": "Because P() now returns unrounded values, h_p and c_p are the full constants, so hc_p is no longer 'from the printed h and c', and the new asserts at lines 217 and 504 compare the full-constant gap with itself; they do not check the printed chain they were written for. I checked that chain by hand: 6.6261 x 2.9979 x 882.35 gives 1.7527e-20 J and x 7603.0 gives 1.5103e-19 J, as printed, so no printed value is wrong.",
+      "rule": "checker_numbers.md (the printed value matches its script)",
+      "suggested_fix": "Build hc_p from float(sig(H * 1e34, 5)) and float(sig(C * 100 / 1e10, 5)) so the two asserts test the printed factors.",
+      "confidence": "high"
+    }
+  ]
+}

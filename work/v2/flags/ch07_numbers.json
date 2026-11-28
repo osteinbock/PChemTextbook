@@ -1,0 +1,88 @@
+{
+  "checker": "numbers",
+  "section": "Chapter 7 (version 2 edit, sandbox sandboxes/v2c07)",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "05672ad60e3a7705ffdcfc4f38324076048aed66c4989a512f2f097447c54ba2",
+    "spec/formatting.md": "cac7f46d71128147999ee9be698ff968e8bcbb2cd57bd2ce297b814ad2c87421",
+    "spec/notation.md": "9dbec84246290b168810166024f03ca155f2a5ee6de2186585ce7f37759c146a",
+    "spec/figures_and_accessibility.md": "f0953a02d23e0c7aa88ec031aa548494f85091e37971942430fe509aeb4982cb",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05ea895c4a9f28b9b6c352079a2ba70cecf7224e4d1c921854",
+    "work/v2/prompts/checkers.md": "4210bccad23f3099e835cfb08e96574dad7c8f3e0da508fe9189f5e94482fc31",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "work/v2/decisions.md": "874794a355cf865b76eceb97b4adb52d38e10b275c2a0e48c22bdde6d037f087",
+    "process_diary_v2.md": "9ff7d27fe122d49d6733b7cf14d3821cdfce23e9fe5243d390e26f36bd62474a"
+  },
+  "checks_run": [
+    "All five scripts (compute/ch07/ch07_01.py ... ch07_05.py) rerun with python -I in a scratch copy of the sandbox (compute, registry): exit 0; compute/out/ch07_0[1-5].tex byte-identical to the sandbox's; all ten figure CSVs identical to the sandbox's. Against v1.0 only ch07_02_mixing.csv differs, in its header (yA ln yA -> xA ln xA, OS [055]).",
+    "Every \\val key used in the sandbox's Chapter 7 source exists in compute/out (none missing).",
+    "Regression: compare.py work/v2/regression/v1 sandboxes/v2c07 --chapters 7 --changelog work/v2/changelog/ch07.md: 126 differences, 0 untraced. 54 value changes: 5 long descriptions, 47 printed numbers, 2 keys not printed anywhere (s72-yt-co2mol-mant, s75-na-dev1).",
+    "Changed values recomputed independently where it mattered: Example 7.2 (8.469 mg/L against the measured 8.263, 2.48%, so 2 is right), P7.10 (0.469 and 0.636 mg/L), C7.4 (34.248 kJ/mol), C7.5 (31.6%), CO2 box ratios (3.66 and 3.95), Example 7.4 (x_A 0.34639, y_A 0.56510, n(g) 0.245 mol), 7.4 vapor at 360 K (0.71734), lysozyme (Pi 3465.8 Pa -> 3.47 kPa; column 35.49 cm; c 1.40 mol/m3; M 14,300 g/mol).",
+    "PC-857 registry value checked: the 129-residue HEWL sequence summed with the CIAAW conventional weights the registry names gives C613H951N193O185S10 = 14305.117 g/mol with four disulfides, as stored. The data card's section list (3.3, 4.2, 7.3, 25.3) covers the whole lysozyme card; only 7.3 and 25.3 use the molar mass, and the changelog's Needed elsewhere names Chapter 25.",
+    "Data a prompt states are used as stated in every changed function checked (P7.1 molar volumes, P7.14/P7.15 K_f and K_b from the stated data, P7.15(b) benzene K_f 5.11, P7.17 plasma 7.29 bar, P7.18 3.47 kPa and 298 K, Example 7.4 vapor pressures, C7.7 25.9 bar, C7.9 ratio 2.54, P7.26 vapor pressures, C7.12 A_DH 0.510).",
+    "No hand-typed numbers in the added or changed source lines (only exponents, equation constants, 1887 and Chapter 8). The two new conceptual items print no number."
+  ],
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c07/compute/ch07/ch07_05.py",
+      "line": 553,
+      "quote": "val.add(\"s75-e6-RT\", \"{:,.0f}\".format(RT).replace(\",\", \"{,}\"))  -> printed \"RT = 2,479 J mol^-1\" (ch07_05_solutions.tex:17, 19, 72, 74)",
+      "problem": "D25 is not applied in Chapter 7. A four-digit number is grouped with a comma (2,479) four times in the solutions of P7.29 and P7.34 (prc-ch07-act-solute, prc-ch07-act-share). formatting.md section 7 (D25) now leaves 1000-9999 ungrouped, and Chapter 5 fixed exactly this pattern (s54-e3-RT 2{,}494 -> 2494). It is the only grouped four-digit value in Chapter 7's output.",
+      "rule": "formatting.md section 7 (D25, OS 2026-11-21)",
+      "suggested_fix": "Print it as f\"{RT:.0f}\" (2479) and record it as D25 in the changelog and letter.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "units",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c07/compute/ch07/ch07_05.py",
+      "line": 380,
+      "quote": "at a CaCl2 molality of 0.05 mol per kilogram (ionic strength 0.15) they reach ... The last squares, at molality 0.1 (ionic strength 0.3), reach −0.286.",
+      "problem": "The PC-328 rewrite of the Fig. 7.10 long description leaves three quantities without units: the two ionic strengths (0.15, 0.3) and the molality 0.1. The changelog (ch07.md:29) and the letter (line 86) quote it as \"(ionic strength 0.15 mol per kilogram)\", which is not what the text says.",
+      "rule": "formatting.md section 7 (a number carries its unit); agents/checker_numbers.md (units in every numerical result)",
+      "suggested_fix": "\"(ionic strength 0.15 mol per kilogram)\" and \"at a molality of 0.1 mol per kilogram (ionic strength 0.3 mol per kilogram)\". Check the 150-word assert afterward.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "work/v2/letter/ch07.md",
+      "line": 222,
+      "quote": "so in a few places the last digit of a printed sum differs from the sum of its printed parts (for example 140.0 + 439.1 → 579.2 mL in Example 7.1), as the rule implies",
+      "problem": "This is not a few places. The full-precision rule is applied correctly, but in about 20 places a step shown with printed numbers now gives a result other than the one printed. One is off by three units in the last digit, and several are in worked examples and running prose. OS called D24 a \"hesitant yes\", so the letter should give him the full list. Displays where the arithmetic of the printed operands disagrees: Ex. 7.1 140.0 + 439.1 = 579.2 (579.1); P7.1 38.86 × 17.91 = 695.9 (696.0); P7.2 1073.89 − 1062.16 = 11.72 (11.73); Ex. 7.2 4.8e-6 × 55.34 = 2.65e-4 (2.66e-4), and \"2% above\" 8.26 from 8.5 (2.9%); P7.8 0.00934 × 4.673 = 0.0437 (0.0436); C7.4 2.479 × 13.82 = 34.2 (34.3); 7.3 P7.15 0.513 × 0.342 = 0.176 (0.175); P7.16 1.34 × 58.443 = 78.6 g (78.3 g); C7.7 25.9 × 1.39 = 35.9 bar (36.0); Ex. 7.4 0.346 × 1.653/1.01325 = 0.565 (0.564); P7.20 0.311/0.678 = 0.458 (0.459); C7.9 99.0/0.111 = 891 (892); 7.5 lead 0.753/0.819 = 0.920 (0.919); Ex. 7.5 0.879 against 0.889 = 1.0% (1.1%), 10^−0.177 = 0.666 (0.665); Your turn 0.920 against 0.928 = 0.83% (0.86%); P7.26 0.575/1.181 = 0.486 (0.487), 0.439/0.5186 = 0.846 (0.847); P7.30 10^−0.228 = 0.591 (0.592); C7.12 0.510 × 0.141 = 0.0721 (0.0719). Item numbers are v1's. Every printed result equals the unrounded value rounded once, so none of these is a computational error.",
+      "rule": "formatting.md section 7 (D24); work/v2/prompts/common.md rule 2 (traceable, explained changes)",
+      "suggested_fix": "Replace \"in a few places\" with the count (about 20 steps, P7.16 the largest at 78.3 → 78.6 g) and the list above, or a pointer to it, so that OS can decide whether worked steps should show a guard digit. No value needs to change.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "work/v2/changelog/ch07.md",
+      "line": 65,
+      "quote": "Example 7.4 y_A 0.564 → 0.565, y − x 0.218 → 0.219 (n(g) 0.35 mol unchanged)",
+      "problem": "Example 7.4 prints n(g) = 0.25 mol (s74-ex-ng; 0.245 unrounded), not 0.35. The value counts are also off. s72-yt-co2mol-mant (changelog line 63, \"Your turn intermediate 2.16 → 2.17 × 10⁻⁴\") and s75-na-dev1 (line 66, \"0.10% → 0.15%\" at 0.00100 mol/kg) are not printed anywhere, so 47 printed numbers changed, not the 49 that the changelog build section and the letter (line 221) report.",
+      "rule": "work/v2/prompts/common.md rule 2",
+      "suggested_fix": "Write 0.25 mol. Mark the two keys as not printed, or drop them, and give 47 printed values (plus five long descriptions).",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c07/src/ch07_05.tex",
+      "line": 7,
+      "quote": "Air sealed above a saturated solution of sodium chloride at \\SI{\\val{s75-T}}{\\kelvin} settles at a relative humidity of 75.3% (renders 298.15 K)",
+      "problem": "D24(c) is applied only in part. The five running-prose uses in 7.2, including its lead, now say 298 K. The lead of 7.5 still says 298.15 K for an everyday humidity fact, and so does 7.5:251 (\"For water at 298.15 K, it is 78.4\"), where the permittivity is a 25 °C datum (registry key 298.144 K). At 7.5:286 (A_DH = 0.510) the standard temperature arguably matters, so it can stay.",
+      "rule": "formatting.md section 7 (298.15 K only where the exact standard temperature is meant; D24, OS 2026-11-21)",
+      "suggested_fix": "Write 298 K (or 25 °C) at 7.5:7 and 7.5:251 through a rounded key such as the s72-T-r pattern. The computations keep 298.15 K.",
+      "confidence": "medium"
+    }
+  ]
+}

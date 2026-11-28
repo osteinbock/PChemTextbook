@@ -1,0 +1,19 @@
+{
+  "checker": "build",
+  "section": "Chapter 15",
+  "scope": "Build checker (Opus 5.5, claude-opus-5-5), 2026-11-22, about 00:50-01:20 ET, sandbox sandboxes/v2c15 (short book, Chapter 15 only). Rebuilt both editions, because src/ch15_01-03.tex (00:48:27) were newer than the existing HTML build (00:45) and the existing print build was a single lualatex pass. Print: build_print.ps1, 60 pages; book_print.log has no undefined or multiply defined references and no overfull boxes (eight underfull hboxes, badness 1038-5908, none an overflow); veraPDF 1.30.4 PDF/UA-2: PASS; tools/column_gaps.py on the whole PDF: 0 columns. HTML: build_html.ps1, LaTeXML Status:conversion:1, 6 warnings (image sizing only). axe-core 4.14 (tools/axe/headless_axe.mjs with audit_all.js) on all 30 HTML pages at 320 and 1000 px, details closed and open, 120 runs: 0 violations, 0 page overflow at 320 px (axe.min.js copied into html/ for the audit and removed afterward). tools/v2_reflow_check.py on Ch15, Ch15.S1-S3, Ch15.Sx1, Ch15.Sx2, Chx6.Sx1, Chx3.Sx4, Chx7, idx, index: 0 page-level overflow, FAIL 1, OVERHANG 0, OK-SCROLL 5 (figure data tables and Table 15.3 in focusable scroll regions). The four displays joined onto one line for OS [092] / pass 15 (2D Schrödinger equation in 15.2; the block energy, the oscillator Schrödinger equation and the collected equation of Derivation 15.1 in 15.3) all fit at 320 px and in the print column. The one FAIL (Eq. 15.6) is untouched by v2 and fails identically in the v1 build (book/html), so it is not a regression. Changed figures: Fig. 15.1 alt text 143 characters with the serial comma in the HTML img alt; the PC-317 sentence on the arbitrary curve scale is in the long descriptions of Figs. 15.1 and 15.6 in the HTML; every Chapter 15 CSV in html/ is identical to figures/. New index subentry 'zero-point energy, harmonic oscillator' present in print (book_print.ind, p. 14) and in idx.html. New titles appear in the HTML navigation and page titles; no page keeps the old chapter title. The two D47 conceptual items appear on the Practice page (Ch15.Sx2) and their answers on the solutions page (Chx6.Sx1). Regression: compare.py, 102 differences, 0 untraced.",
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c15/src/ch15_02.tex",
+      "line": 326,
+      "quote": "\\text{fraction transmitted}\\approx\\mathrm{e}^{-2\\kappa d}.",
+      "problem": "Pre-existing, not a regression (the v1 build fails the same way): at 320 px the content of Eq. 15.6 is 224 px wide in a 210 px cell and runs into the equation number. Tool output: 'FAIL [closed+open] equation td.ltx_eqn_cell.ltx_align_center #~Ch15.E6 (15.6): a cell's content spills over the next cell (\"(15.6)\"); element 210 px (scroll 224, client 210, right edge 241), container 298 px (right edge 309), viewport 320 px'.",
+      "rule": "spec/formatting.md (equations reflow at 320 px); WCAG 2.1 SC 1.4.10",
+      "suggested_fix": "Leave for the book-level display pass (work/v2/triage/book.md item 15) unless the editor-in-chief wants it now; a shorter text label (for example 'transmitted fraction') or the fraction defined in the sentence before, with a symbol from spec/notation.md, would fit. Rerun tools/v2_reflow_check.py on Ch15.S2.",
+      "confidence": "high"
+    }
+  ]
+}

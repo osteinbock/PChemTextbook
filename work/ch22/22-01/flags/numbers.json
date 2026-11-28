@@ -1,0 +1,94 @@
+{
+  "checker": "numbers",
+  "section": "22.1",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "ce643c2e2a1f3d7fb138af2f83e542e657ff2ce9bf6ff0e6479558d3bc666009",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d",
+    "work/prompts/writer_part4_2026-11-15.md": "040b27882461ce4ed95f93b27db9a87db369a9d8e99287474ef47876502d2ff1",
+    "work/prompts/part4_checks/22.1_numbers.md": "9fe173f81f68bda55df09d6630d6feacef41fbd0f42f2218186a814fe872cf06",
+    "work/ch22/22-01/packet.md": "046e04b7acb0af17b0622f72985e173d98b8ebe8b20ce747d2c952e00a3276f4"
+  },
+  "summary": "Script rerun on a copy (scratch num221_run, python -I): compute/out/ch22_01.tex and figures/ch22_01_absorbance.csv byte-identical to the sandbox; SVG differs only in its dc:date. Every \\val key used in ch22_01.tex, _practice.tex and _solutions.tex exists (the only 'missing' key is the s221-... placeholder in a comment); no hand-typed data values in the three source files (remaining digits are exponents, counts, the 1 and 2 of the Math note, mass numbers, Delta l = 2, 10^-3 and 10^-6 scale factors). Every printed chain recomputed by hand from its printed inputs: all follow except the C22.3 denominator (N1). Values shared with Chapters 0-20 print as those chapters print them: 298 K (s153-T, s163-T), CO dipole 0.112 D (s194-mu-co), ln 10 = 2.303 (s02-ln10), beta-carotene 451.0 nm (s151, s202), benzene 254.8 nm (s161-vweak-nm), HCl rotational step against k_BT 0.102 (s163-ex-ratio), c = 2.998e8 m/s; CO's step/k_BT 0.0186 is consistent with 16.3's one-figure 0.02 and its vibrational 10.35 with Table 15.3's harmonic 10.5 ('close to', as the text says). Registry entries used (CO A state, CO lines, CO X constants, CO dipole, beta-carotene, benzene, tryptophan, hemoglobin, pulse-oximeter wavelengths, Earth 288 K, HCl X and higher-order constants, nuclides, constants) all carry full sources; the writer added none. Registry-check findings N1-N7 (work/ch21/flags_registry.json) concern 22.2-22.5 only; the note's 1.7e4 correction is applied and asserted; the 300 K Doppler value of the note is not used. Computed band shape (Figure 22.2) and computed vibrational step (Table 22.1 note) are labeled as such. All nine Answer lines match their solutions. The script uses the shared sig() throughout (f-strings only reformat registry values at their stored precision).",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s221/src/ch22_01_solutions.tex",
+      "line": 139,
+      "quote": "the denominator is $\\val{s221-c3-d1}-\\val{s221-c3-R}\\times(\\val{s221-c3-d2})=\\val{s221-c3-den}$",
+      "problem": "The printed chain reads 2907.0 - 0.500 x (-520.56) = 3167.2, but the printed inputs give 2907.0 + 260.28 = 3167.28, which rounds to 3167.3. The script rounds the unrounded denominator (3167.24) while it prints d1 already rounded (2906.96 -> 2907.0), so the printed result does not follow from the printed inputs. The saturation 0.909 is unaffected.",
+      "rule": "CLAUDE.md hard rule 1; packet section 2 (printed results follow from printed inputs)",
+      "suggested_fix": "In compute/ch22/ch22_01.py compute s221-c3-den from the printed d1 and d2 (sig(float(sig(eD_r - eO_r, 5)) - R_C3 * float(sig(eD_i - eO_i, 5)), 5) = 3167.3), or print d1 with six figures (2906.96); s = 2879.8/3167.3 = 0.909 either way.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s221/compute/ch22/ch22_01.py",
+      "line": 142,
+      "quote": "for tag, x, xp, n in ((\"rot\", rot, rot_p, 3), (\"vib\", vib, vib_p, 4), (\"uv\", uv, uv_p, 3)):",
+      "problem": "Table 22.1's ratio column prints 0.0186, 10.35 and 313 (three, four and three figures), although each comes from four-figure inputs (3.845, 2143, 64,748 over 207.1). The precision within the column is inconsistent, and the rotational and electronic ratios carry one figure fewer than their inputs justify.",
+      "rule": "spec/formatting.md section 8 (consistent precision within a column); style_guide.md section 4",
+      "suggested_fix": "Use four figures for all three (0.01857, 10.35, 312.6). Every downstream chain still holds: exp(-0.01857) = 0.9816, 3 x 0.9816 = 2.94, 1 - 0.9816 = 1.8%, 312.6/ln 10 gives 10^-136; the sentence 'here 0.0186' then prints 0.01857.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s221/compute/ch22/ch22_01.py",
+      "line": 442,
+      "quote": "\"Graph of absorbance against wavelength: one band peaking at A = 0.800 at 451.0 nm, which \"",
+      "problem": "The alt text of Figure 22.2 types the absorbance and the peak wavelength by hand inside a string literal, while the long description and the figure labels format them from A_EX and lam_bc. The values agree now but would not follow a change of the chosen absorbance or of the registry entry.",
+      "rule": "spec/figures_and_accessibility.md section 5 (numbers in alt text and long descriptions come from the script); CLAUDE.md hard rule 1",
+      "suggested_fix": "Build the alt text with an f-string: f\"... peaking at A = {A_EX:.3f} at {lam_bc:.1f} nm, ...\".",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s221/src/ch22_01_practice.tex",
+      "line": 4,
+      "quote": "A spectrophotometer reports the absorbances \\val{s221-p1-ina}, \\val{s221-p1-inb} and \\val{s221-p1-inc} for three samples.",
+      "problem": "The absorbances are printed as 0.1, 1 and 3, but the solution and Answer line give the transmitted fractions to three figures (0.794, 0.100, 0.00100). An absorbance of 0.1 read to one decimal does not justify 0.794, and the book teaches significant figures from the inputs.",
+      "rule": "spec/formatting.md section 7 (significant figures follow from the inputs); agents/checker_numbers.md",
+      "suggested_fix": "Print the inputs as 0.100, 1.00 and 3.00 (s221-p1-ina/inb/inc in the script); the answers stay as they are.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s221/src/ch22_01_solutions.tex",
+      "line": 28,
+      "quote": "Answer: $\\varepsilon={}$\\val{s221-p2-eps2}~$\\mathrm{L\\,mol^{-1}\\,cm^{-1}}$;",
+      "problem": "The protein's coefficient is printed as 11,158, five figures from the four-figure 5579 times 2; the solution itself already uses the justified 1.116 x 10^4 in the chain. The Answer line, which is what the print book will carry, shows the over-precise form.",
+      "rule": "spec/formatting.md section 7 (significant figures); agents/checker_numbers.md (results not more precise than their inputs)",
+      "suggested_fix": "Use s221-p2-eps2s-m/-e (1.116 x 10^4 L mol-1 cm-1) in the Answer line, and drop or keep 'which is 11,158' in the solution as the editor prefers.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N6",
+      "category": "notation",
+      "severity": "should-fix",
+      "file": "sandboxes/s221/src/ch22_01_practice.tex",
+      "line": 55,
+      "quote": "blood holds a total hemoglobin concentration $c$, of which the fraction $s$ carries oxygen",
+      "problem": "Outside my categories: the total hemoglobin concentration is a bare c, the speed of light, which appears in this section (Eqs. 22.4 and 22.5, the Quick example, P22.6). notation.md and the packet require a concentration to carry a species label; the solution repeats it ($cL$, solutions lines 121 and 123).",
+      "rule": "spec/notation.md sections 2 and 3 (c is the speed of light; concentration c_B or [B] always with a species label); packet section 4",
+      "suggested_fix": "Write [Hb]_total (or c_Hb) in C22.3 and its solution, for example $A_\\mathrm{red}=[\\varepsilon_\\mathrm{O,red}s+\\varepsilon_\\mathrm{D,red}(1-s)]\\,[\\mathrm{Hb}]_\\mathrm{total}L$.",
+      "confidence": "high"
+    }
+  ]
+}

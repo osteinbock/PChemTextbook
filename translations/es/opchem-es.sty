@@ -1,0 +1,185 @@
+%=====================================================================
+%  opchem-es.sty: Spanish overlay for the print edition, loaded right after the English
+%  opchem-print.sty (unchanged). Adapted from the German overlay (translations/de/opchem-de.sty,
+%  2026-11-22) by the build (infrastructure agent, 2026-11-23).
+%  - babel: the wrapper passes the options of strings_es.BABEL_OPTIONS before opchem-print loads
+%    babel (spanish.ldf with es-noshorthands, es-nolayout, es-tabla; estilo_es.md R55), so there
+%    are no active characters, "." in math stays a point, and the book's layout is kept.
+%  - Words: no Spanish word is written here. The wrapper inputs build/gen/<job>_words.tex first
+%    (\opchemesDerivation, \opchemesKeyIdea, ..., from strings_es.NAMES), so a name that changes
+%    in estilo_es.md §9 changes in strings_es.py only.
+%  - Numbers (R13, R14): \opchemesmarker (from the words file) is the decimal marker of this build,
+%    "." by default and "," in the comma build (build_es.ps1 -Comma). Outside siunitx \val prints
+%    the Spanish form written by tools/es_values.py (\opchemsetvales{key}{text}{math}): digit groups
+%    with a thin space from five digits, and in the comma build a decimal comma.
+%  The definitions below copy the English ones of book/opchem-print.sty (v2) with only the words
+%  changed, as the German overlay does; when the English definition changes, change the copy here.
+%=====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{opchem-es}[2026/11/23 Open physical chemistry textbook, Spanish overlay]
+\makeatletter
+\providecommand{\opchemesmarker}{.}
+
+%---------------------------------------------------------------------
+%  Language: captions, operators, English insertions
+%---------------------------------------------------------------------
+% captions (babel sets them at \begin{document}; "Tabla" comes from es-tabla)
+\addto\captionsspanish{\def\contentsname{\opchemesContents}\def\indexname{\opchemesIndex}%
+  \def\figurename{\opchemesFigure}\def\tablename{\opchemesTable}\def\partname{\opchemesPart}%
+  \def\chaptername{\opchemesChapter}}
+% lim, max, min without accents (R46; babel-spanish would print lím, máx, mín)
+\unaccentedoperators
+% sine as "sen" (R46): \sin and \arcsin print the Spanish names; the English source is unchanged.
+% The names come from the wrapper (\opchemessin, \opchemesarcsin; strings_es.OPERATORS).
+\AtBeginDocument{%
+  \ifdefined\opchemessin\renewcommand{\sin}{\operatorname{\opchemessin}}\fi
+  \ifdefined\opchemesarcsin\renewcommand{\arcsin}{\operatorname{\opchemesarcsin}}\fi}
+% \en{...}: English words in the Spanish text (an English term named once, stopped-flow, a title):
+% English hyphenation and a tagged Span with /Lang en-US, so screen readers switch voice (WCAG 3.1.2;
+% estilo_es.md R54). In bookmarks the text alone.
+\ExplSyntaxOn
+\NewDocumentCommand\en{m}{\mode_leave_vertical:\tag_mc_end_push:
+  \tag_struct_begin:n{tag=Span,lang=en-US}\tag_mc_begin:n{}\foreignlanguage{american}{#1}%
+  \tag_mc_end:\tag_struct_end:\tag_mc_begin_pop:n{}}
+\ExplSyntaxOff
+\pdfstringdefDisableCommands{\let\en\@firstofone}
+
+%---------------------------------------------------------------------
+%  Numbers (estilo_es.md R13, R14, R17)
+%---------------------------------------------------------------------
+% siunitx: the build's decimal marker; groups of three with a thin space from five digits (the
+% English style groups integers with a comma). Set again at the end of \begin{document}, after
+% babel and siunitx have read the language.
+\sisetup{output-decimal-marker={\opchemesmarker},group-separator={\,},group-minimum-digits=5}
+\AddToHook{begindocument/end}{\sisetup{output-decimal-marker={\opchemesmarker},
+  group-separator={\,},group-minimum-digits=5}}
+% \val: the stored values (compute/out) stay English. Inside \SI, \num and \qty, \val gives the
+% English value (siunitx parses it and prints the build's marker); elsewhere the Spanish form
+% (tools/es_values.py), in math with \opchemdecsep: an ordinary comma (\mathord{,}) in the comma
+% build, so that the comma is not punctuation and MathML keeps one number.
+\protected\def\opchemdecsep{\mathord{,}}
+\newif\ifopchem@insi
+\newcommand{\opchemsetvales}[3]{\@namedef{opchemest@#1}{#2}\@namedef{opchemesm@#1}{#3}}
+\renewcommand{\val}[1]{\ifcsname opchemval@#1\endcsname
+  \ifopchem@insi\csname opchemval@#1\endcsname
+  \else\ifcsname opchemest@#1\endcsname
+    \csname opchemes\ifmmode m\else t\fi @#1\endcsname
+  \else\csname opchemval@#1\endcsname\fi\fi
+  \else\opchemmissingval{#1}\fi}
+\NewCommandCopy\opchem@SI\SI
+\RenewDocumentCommand\SI{O{}mom}{\begingroup\opchem@insitrue
+  \IfNoValueTF{#3}{\opchem@SI[#1]{#2}{#4}}{\opchem@SI[#1]{#2}[#3]{#4}}\endgroup}
+\NewCommandCopy\opchem@num\num
+\RenewDocumentCommand\num{O{}m}{\begingroup\opchem@insitrue\opchem@num[#1]{#2}\endgroup}
+\NewCommandCopy\opchem@qty\qty
+\RenewDocumentCommand\qty{O{}mm}{\begingroup\opchem@insitrue\opchem@qty[#1]{#2}{#3}\endgroup}
+
+%---------------------------------------------------------------------
+%  References outside the build (build/gen/extlabels_<job>.tex, written by tools/make_wrappers.py
+%  from the English book_print.aux): \opchemextlabel{label}{number} prints the number as plain
+%  text, without a link. A label this build defines always wins.
+%---------------------------------------------------------------------
+\newcommand{\opchemextlabel}[2]{\@namedef{opchemext@#1}{#2}}
+\def\opchem@esref#1#2{\ifcsname r@#2\endcsname\opchem@origref#1{#2}%
+  \else\ifcsname opchemext@#2\endcsname\@nameuse{opchemext@#2}%
+  \else\opchem@origref#1{#2}\fi\fi}
+\AddToHook{begindocument/end}{\NewCommandCopy\opchem@origref\ref
+  \DeclareRobustCommand\ref{\@ifstar{\opchem@esref*}{\opchem@esref{}}}}
+
+%---------------------------------------------------------------------
+%  Index: letter groups with a heading (tools/index_es.ist; sort keys by tools/index_es.py)
+%---------------------------------------------------------------------
+\newcommand{\opchemindexform}[2]{\expandafter\gdef\csname opchemidx@\detokenize{#1}\endcsname{#2}}
+\def\opchem@esindex#1{\index{#1}}
+\renewcommand{\term}[2][]{\opchemterm{#2}%
+  \if\relax\detokenize{#1}\relax
+    \ifcsname opchemidx@\detokenize{#2}\endcsname
+      \expandafter\expandafter\expandafter\opchem@esindex\expandafter\expandafter\expandafter
+        {\csname opchemidx@\detokenize{#2}\endcsname}%
+    \else\index{#2}\fi
+  \else\index{#1@#2}\fi}
+\newcommand{\opchemindexletter}[1]{\par\addvspace{2pt}\noindent
+  {\sffamily\bfseries\color{garnet}#1}\par\nobreak\vspace{1pt}}
+
+%---------------------------------------------------------------------
+%  Words (estilo_es.md §9; the names are macros from strings_es.NAMES)
+%---------------------------------------------------------------------
+\renewcommand{\chapteropener}[4]{%
+  \clearpage
+  \setcounter{chapter}{\numexpr#1-1\relax}%
+  \gdef\opchem@summary{}%
+  \twocolumn[{%
+    \chapter{#2}%
+    \begin{tcolorbox}[enhanced,colback=goldC,boxrule=0pt,arc=0pt,
+      left=8pt,right=8pt,top=4pt,bottom=4pt,fontupper=\small,
+      borderline west={1.5pt}{0pt}{gold},before skip=0pt,after skip=8pt]
+    \openerfield{\opchemesWhyItMatters}#3\par\smallskip
+    {\raggedright\openerfield{\opchemesSections}\opchem@sectionlist{\thechapter}\par}\smallskip
+    \openerfield{\opchemesBeforeYouStart}#4
+    \end{tcolorbox}\vspace{12pt}}]%
+  \markboth{\thechapter\quad #2}{\thechapter\quad #2}%
+  \thispagestyle{opener}}
+\renewcommand{\opchem@sectionlist}[1]{%
+  \gdef\opchem@secsep{}\@ifundefined{opchem@seclist@#1}{(\opchemesRunLatexAgain)}%
+    {\@nameuse{opchem@seclist@#1}}}
+\renewcommand{\keyidea}[1]{%
+  \par\noindent{\small\textsf{\textbf{\color{garnet}\opchemesKeyIdea}}}\enspace\textit{#1}\par
+  \smallskip\g@addto@macro\opchem@summary{\item #1}\@afterindentfalse\@afterheading}
+\renewcommand{\chaptersummary}{%
+  \section*{\opchemesChapterSummary}\begin{itemize}\opchem@summary\end{itemize}}
+\renewcommand{\thepracticeitem}{\opchemesP\thechapter.\arabic{practiceitem}}
+\renewcommand{\thechallengeitem}{\opchemesC\thechapter.\arabic{challengeitem}}
+\renewcommand{\practiceheading}{\section*{\opchemesPracticeAndChallenges}}
+\renewcommand{\practicegroup}[1]{\par\addvspace{6pt}\noindent
+  \textsf{\textbf{\normalsize\color{slateB}\opchemesSection~\ref{#1}}}\par\nobreak\vspace{2pt}}
+\renewcommand{\opchem@setpclabelwd}{{\SuspendTagging{pclabel}%
+  \sbox0{\textsf{\textbf{\small\opchemesP\thechapter.88}}}%
+  \sbox2{\textsf{\textbf{\small\opchemesC\thechapter.88}}}%
+  \ResumeTagging{pclabel}%
+  \global\opchem@pclabelwd\ifdim\wd0>\wd2 \wd0\else\wd2\fi
+  \global\advance\opchem@pclabelwd 0.45em}}
+\renewcommand{\solutionschapter}[1]{\section*{\opchemesChapter\ #1}}
+\edef\opchem@yourturn{\opchemesYourTurn}
+\renewcommand{\tryit}[2]{%
+  \begin{tcolorbox}[base,colback=white,borderline west={1.5pt}{0pt}{garnet,dashed},
+    title={\opchemesTryItInTheWebEdition},attach title to upper={\quad}]#2\end{tcolorbox}}
+% boxes: the English definitions with Spanish titles
+\renewtcolorbox{derivation}[1]{base,breakable,colback=offwhite,
+  borderline west={1.2pt}{0pt}{slateB},
+  code={\LinkTargetOff\refstepcounter{derivation}\LinkTargetOn},
+  title={\MakeLinkTarget{derivation}\opchemesDerivation~\thederivation\opchem@titlesep{#1}}}
+\renewtcolorbox{example}[1]{base,breakable,colback=goldC,
+  borderline north={0.8pt}{0pt}{garnet},borderline south={0.8pt}{0pt}{garnet},
+  code={\LinkTargetOff\refstepcounter{example}\LinkTargetOn},
+  title={\MakeLinkTarget{example}\opchemesExample~\theexample\opchem@titlesep{#1}}}
+\renewtcolorbox{quick}{base,colback=white,borderline west={1.5pt}{0pt}{gold},
+  title={\opchemesQuickExample},attach title to upper={\quad}}
+\renewtcolorbox{misconception}{base,breakable,colback=white,
+  borderline west={2pt}{0pt}{garnet},title={\opchemesCommonMisconception}}
+\renewtcolorbox{practice}[1]{base,breakable,colback=goldC,borderline west={2pt}{0pt}{garnet},
+  title={\opchemesInPractice\opchem@titlesep{#1}}}
+\renewtcolorbox{lookback}[1]{base,breakable,colback=white,
+  borderline north={0.8pt}{0pt}{gold},borderline south={0.8pt}{0pt}{gold},
+  title={\opchemesALookBack\opchem@titlesep{#1}}}
+\renewtcolorbox{mathnote}{enhanced,breakable,frame hidden,colback=white,opacityback=0,boxrule=0pt,
+  arc=0pt,borderline west={0.8pt}{0pt}{gold},left=6pt,right=0pt,top=1pt,bottom=1pt,
+  before skip=5pt,after skip=5pt,
+  before upper={\clubpenalty=10000\widowpenalty=10000%
+    \textsf{\textbf{\small\color{garnet}\opchemesMath}}\enspace}}
+% semester pages (book build): the English \semester of opchem-print.sty with the word from the
+% words file (\opchemesSemester, strings_es.NAMES); infrastructure agent, 2026-11-24
+\renewcommand{\semester}[2]{%
+  \clearpage\onecolumn\opchem@edgestrip{garnet}\thispagestyle{empty}%
+  \def\opchem@accent{garnet}%
+  \vspace*{0.26\textheight}%
+  \part*{\opchemesSemester\ #1}%
+  \addtocontents{toc}{\protect\opchemtocsemestersize}%
+  {\def\toclevel@part{-2}\addcontentsline{toc}{part}{\opchemesSemester\ #1}}%
+  \addtocontents{toc}{\protect\opchemtocpartsize}%
+  \begin{opchem@dividerlist}#2\end{opchem@dividerlist}%
+  \clearpage\twocolumn}
+% A blank verso left by \cleardoublepage carries no running head or page number (as German B24)
+\renewcommand{\cleardoublepage}{\clearpage\if@twoside\ifodd\c@page\else
+  \hbox{}\thispagestyle{empty}\newpage\if@twocolumn\hbox{}\newpage\fi\fi\fi}
+\makeatother
+\endinput

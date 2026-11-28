@@ -1,0 +1,91 @@
+{
+  "checker": "numbers",
+  "section": "24.1",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06 (first 16 hex of SHA-256)",
+    "spec/voice_textbook.md": "b3ccdfd48e042615",
+    "spec/style_guide.md": "c48f883626382b81",
+    "spec/formatting.md": "ce643c2e2a1f3d7f",
+    "spec/notation.md": "4535883afcbe83ff",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2",
+    "agents/README.md": "fad347ab1f9884be",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3",
+    "agents/flag_schema.json": "68668c2407e70d56",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc33"
+  },
+  "status": "complete (numbers checker, 2026-11-15). compute/ch24/ch24_01.py rerun on a copy (scratch n241_rerun, with SB's registry.py and data.json): all asserts pass; compute/out/ch24_01.tex and figures/ch24_01_levels.csv byte-identical to SB's. Every \\val key used in ch24_01.tex, _practice.tex and _solutions.tex exists; no hand-typed values in the three files (only quantum numbers, 1/2, 2I+1, exponents 10^6, 10^7, 10^9 and equation constants). Every printed chain re-derived from printed inputs (scratch n241_check.py); every Answer: line matches its solution and its item. Shared values agree with Chapters 0-20: m_p/m_e 1836 (14.4, 15.1, 16.1, 19.1), g_e -2.0023 (s173-ge), D_0(H2) 432.1 kJ/mol (s191-D0-kJ), cone 54.7 deg (16.2, 16.3), water 55.34 mol/L (6.4, 7.2, 12.2), RT 2.478 kJ/mol at 298 K (10.1, 11.1, 13.3, 15.3); the exception is k_BT (flag N1). Registry: the writer added no values; constants mu_N, g_p, gamma_p, the nine nmr_ground_state_iaea entries, H2O amount density and H dHf_0 are read as stored. Registry-check findings: N1 (gamma_p uncertainty) is fixed in both book and SB registry and unused here; N7 (IAEA 'bare nucleus' wording) is handled by the caption's 'computed from the measured moment of each nucleus'; N2-N6, N8 do not touch this section. Table 24.1 renders correctly in the print PDF (page 7 of the chapter, inspected).",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "error",
+      "file": "sandboxes/s241/compute/ch24/ch24_01.py",
+      "line": 199,
+      "quote": "kT = p_kB * T_ROOM  ->  k_\\mathrm{B}T=4.115\\times10^{-21}\\ \\mathrm{J} (ch24_01.tex lines 277 and 324; x = 6.44e-5 at line 278)",
+      "problem": "k_BT at 298 K is computed from the four-figure k_B (1.381e-23 x 298 = 4.115e-21) instead of the exact k_B (4.1143e-21 J); Sections 1.2, 4.1, 15.1, 15.3 and 16.3 all print k_BT at 298 K as 4.114e-21 J (15.1's script notes a chapter-reader flag that settled this). The double rounding carries into x: 2.652e-25/4.115e-21 prints 6.44e-5, but the correct x at 298 K is 6.4456e-5, i.e. 6.45e-5 (the registry check's 6.44e-5 was at 298.15 K). It also makes the visible-light contrast inconsistent: from the printed k_BT a reader gets x = hc/lambda k_BT = 96.5, while the script prints 96.6 (from exact constants).",
+      "rule": "checker_common_v4.md numbers role: values shared with earlier chapters print as those chapters print them; printed results follow from printed inputs; formatting.md section 7 (the text never re-rounds by hand)",
+      "suggested_fix": "kT = KB * T_ROOM (unrounded), giving 4.114e-21. Then x = 2.652e-25/4.114e-21 = 6.446e-5: print it as 6.45e-5 (or to four figures, 6.446e-5, so that x/2 = 3.223e-5 still prints 3.22e-5 without a half-up tie), and keep 32 per million, 500,016 and 499,984 (unchanged). vis-x stays 96.6 and now follows from the printed k_BT. The Worked example's x (9.67e-6) and the Your turn (4.55) are unchanged.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s241/compute/ch24/ch24_01.py",
+      "line": 241,
+      "quote": "p_ex_exc = add_sci(\"s241-ex-exc\", p_ex_x / 2, 3)  ->  'x/2 = 4.84 x 10^-6, or 4.84 protons per million' and '= 3.23 x 10^17 are in excess' (Example 24.1); P24.3 '9.90 x 10^-6' and '6.60 x 10^14'",
+      "problem": "Halving a three-figure x creates a half-up tie: 9.67e-6/2 = 4.835e-6 prints 4.84e-6, but the excess at 1.41 T and 298 K is 4.834e-6 (4.83 per million), and the excess protons are 6.665e22 x 4.834e-6 = 3.22e17, not 3.23e17. The same happens in P24.3: x = 1.98e-5 (true 1.9775e-5) halves to 9.90e-6 (true 9.89e-6) and gives 6.60e14 excess protons (true 6.59e14). The printed chain is self-consistent, but the headline results are off in the last printed digit; the script's own comment says 4.83.",
+      "rule": "style_guide.md section 4 and formatting.md section 7 (results rounded to the figures the inputs justify, no re-rounding in a chain)",
+      "suggested_fix": "Print x to four figures where it is halved (9.668e-6 in the Example, 1.977e-5 in P24.3), so x/2 = 4.834e-6 and 9.887e-6 print 4.83e-6 and 9.89e-6 from printed inputs; then 3.22e17 and 6.59e14 excess protons, 4.83 per million in the Example. Update the writer note's 4.84.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s241/src/ch24_01_solutions.tex",
+      "line": 98,
+      "quote": "$\\tanh(\\val{s241-c1-y})=\\val{s241-c1-tanh}$, which falls short of \\val{s241-c1-y} by \\val{s241-c1-chk}\\%  (prints tanh(0.1732) = 0.171, ... by 0.988%)",
+      "problem": "The check does not follow from its printed inputs: (0.1732 - 0.171)/0.1732 = 1.27%, not 0.988%. tanh(0.1732) = 0.171489, and the shortfall of 0.988% needs at least five figures of tanh to be seen.",
+      "rule": "checker_common_v4.md numbers role: printed results follow from printed inputs",
+      "suggested_fix": "Print tanh to five figures: val.add(\"s241-c1-tanh\", sig(math.tanh(p_y1), 5)) -> 0.17149, so (0.1732 - 0.17149)/0.1732 = 0.987-0.988%; or print the ratio tanh(y)/y = 0.99012 directly.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s241/src/ch24_01.tex",
+      "line": 284,
+      "quote": "The approximation of the Math note holds as long as $x$ stays well below 1; in the \\SI{\\val{s241-B}}{\\tesla} magnet its error reaches \\val{s241-c1-pct}\\% only at \\SI{\\val{s241-c1-T}}{\\kelvin}",
+      "problem": "The 0.0554 K belongs to Eq. 24.5 as a whole (x/2 against the exact tanh(x/2), C24.1), where the two approximations (e^-x ~ 1 - x and N_alpha ~ N/2) partly cancel and leave a relative error x^2/12. The Math note's approximation alone, 1 - e^-x ~ x, errs by about x/2 and reaches 1% at x ~ 0.02, about 0.96 K at 9.40 T. As written, the number is attached to the wrong approximation, by a factor of about 17 in temperature.",
+      "rule": "checker_numbers.md: each number must be the result it claims to be",
+      "suggested_fix": "\"... the error of Eq.~\\ref{eq-ch24-nuc-excess} reaches 1% only at 0.0554 K (C24.1)\" (no new number needed).",
+      "confidence": "medium"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s241/compute/ch24/ch24_01.py",
+      "line": 428,
+      "quote": "\"... those of carbon-13 four times more slowly.\" (s241-fig-alt); \"from minus 3.6 to plus 3.6\" (s241-fig-long)",
+      "problem": "Two numbers in the alt text and long description are typed into the strings rather than taken from script variables: 'four times' stands for the slope ratio 3.98 (computed two lines below for the long description), and 'minus 3.6 to plus 3.6' repeats the literal ax.set_ylim(-3.6, 3.6). Both are right today but would not follow a change in the code.",
+      "rule": "figures_and_accessibility.md section 5 (numbers in a long description come from the compute script)",
+      "suggested_fix": "Use a YMAX variable for set_ylim and the long description, and write 'about {sig(ratio, 1)} times more slowly' in the alt text.",
+      "confidence": "high"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s241/compute/ch24/ch24_01.py",
+      "line": 218,
+      "quote": "p_xvis = ... sig(x_vis, 3)))  # 48.3; val.add(\"s241-c1-chk\", ...)  # 0.993 percent; val.add(\"s241-c1-tanh\", ...)  # 0.172; val.add(\"s241-ex-ppm\", ...)  # 4.83; p3_dE ... # 8.462e-26 J",
+      "problem": "Several value comments do not match what the script prints (96.6, 0.988, 0.171, 4.84, 8.461), and the docstring says the IAEA and CODATA proton moments agree to 7 digits while the assert and its comment say 8. Nothing printed is affected, but the comments mislead an editor checking values against them.",
+      "rule": "agents/checker_numbers.md (every number traceable to the script)",
+      "suggested_fix": "Refresh the comments after the N1-N3 fixes.",
+      "confidence": "high"
+    }
+  ]
+}

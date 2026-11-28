@@ -1,0 +1,53 @@
+{
+  "checker": "build",
+  "section": "5.1",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_build.md": "2cf99a0fbd52ef4a26dfc5bc5f3631ad508a1efefb6b6c853db49883a0d13233",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a",
+    "work/ch05/05-01/packet.md": "03737820f2f0754259d55d50488c8781ff4bb1a337eb7e6eccc388e46e61ae43"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "build",
+      "severity": "error",
+      "file": "sandboxes/s51/src/ch05_01_exercises.tex",
+      "line": 62,
+      "quote": "from \\ref{exr-ch05-gib-methane} to find",
+      "problem": "In the HTML edition this reference does not resolve: P5.2(b) reads \"for methane from LABEL:exr-ch05-gib-methane to find ...\" (Ch5.Sx2.html, span class ltx_missing_label). LaTeXML log: \"Warning:expected:ids Missing Target for Label: LABEL:exr-ch05-gib-methane\". Print renders E5.6 correctly. It is the only ltx_missing_label in the whole sandbox HTML, so it is this section's form of the exercise-reference problem: the other chapters write exercise references as plain text.",
+      "rule": "formatting.md §9 (Exercise: written as E3.4, plain text)",
+      "suggested_fix": "Write the reference as plain text, \"from E5.6\", as formatting.md §9 prescribes, or use whatever exercise-reference command the orchestrator's book-wide fix provides.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s51/compute/ch05/ch05_01.py",
+      "line": 320,
+      "quote": "f\"dotted vertical line marks the crossing, and reaches {fG[-1]:.1f} kJ per mole at {TMAX} K. \"",
+      "problem": "The long description ends up with a hyphen-minus: \"... and reaches -61.3 kJ per mole at 1500 K\" (checked in the PDF /Alt and in the HTML details element). The same description writes the axis limit as \"minus 80\", so a screen reader gets two different forms, and the hyphen may be read as \"dash\" or skipped.",
+      "rule": "figures_and_accessibility.md §5 (alt text and long descriptions are literal text; write Unicode minus)",
+      "suggested_fix": "Format negative values in the long description as \"minus 61.3\" (matching \"minus 80\") or with U+2212.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s51/compute/ch05/ch05_01.py",
+      "line": 309,
+      "quote": "Graph of reaction enthalpy, T times reaction entropy, and their difference against temperature for the decomposition of calcium carbonate: the difference crosses zero at 1117 K.",
+      "problem": "The rendered alt text is 177 characters, above the limit of about 150.",
+      "rule": "figures_and_accessibility.md §5 (alt text at most about 150 characters)",
+      "suggested_fix": "Shorten, for example \"Graph against temperature for calcium carbonate decomposition: T times the reaction entropy overtakes the reaction enthalpy at 1117 K.\" (number still from the script).",
+      "confidence": "medium"
+    }
+  ]
+}

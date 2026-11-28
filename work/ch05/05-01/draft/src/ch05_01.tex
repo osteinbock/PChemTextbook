@@ -1,0 +1,510 @@
+% Section 5.1 Helmholtz and Gibbs energies (sprint, Chapter 5 wave, writer draft 2026-11-12).
+% Every number comes from compute/ch05/ch05_01.py through \val{s51-...}.
+\section{Helmholtz and Gibbs energies}\label{sec-ch05-gibbs}
+\keyidea{At constant temperature and pressure a change can run only if it lowers the Gibbs energy
+$G=H-TS$, and the decrease $-\Delta G$ is the most non-expansion work the change can deliver.}
+A mole of hydrogen burned in a flame to liquid water releases \SI{\val{s51-fc-H}}{\kilo\joule} of
+heat at \SI{\val{s51-T}}{\kelvin}. The same mole consumed in a fuel cell can deliver at most
+\SI{\val{s51-fc-G}}{\kilo\joule} as electrical work, however well the cell is built. The gap between
+the two follows from the second law, but the law in the form of Chapter~4 makes us keep track of the entropy
+of the surroundings as well as that of the system. Two functions of the system alone remove that
+double bookkeeping, the Helmholtz energy for changes at constant temperature and volume and the
+Gibbs energy for changes at constant temperature and pressure. Each tells whether a change can run
+under its conditions, and its decrease sets the most work the change can deliver. Tabulated
+standard Gibbs energies of formation then give both answers for any reaction among the listed
+compounds.
+
+\subsection{Judging a change by the system alone}
+
+The second law decides the direction of a change through the total entropy,
+$\Delta S_\mathrm{tot}=\Delta S+\Delta S_\mathrm{sur}\ge0$ (Section~\ref{sec-ch04-spontaneous}),
+where the plain $\Delta S$ is the entropy change of the system. For a reaction in a flask,
+$\Delta S$ follows from tabulated molar entropies (Section~\ref{sec-ch04-thirdlaw}), while
+$\Delta S_\mathrm{sur}$ concerns everything around the flask. In chemistry the surroundings are
+usually large, a laboratory or a water bath that keeps its temperature while it exchanges heat
+with the system. For such surroundings at the temperature $T$, the entropy change is
+$\Delta S_\mathrm{sur}=-q/T$ (Section~\ref{sec-ch04-spontaneous}), where $q$ is the heat taken up
+by the system, so the surroundings lose exactly the heat that the system gains.
+
+Substituting this expression into the second law and multiplying by $T$, which is positive and so
+leaves the inequality unchanged, gives
+\begin{equation}
+  T\Delta S_\mathrm{tot}=T\Delta S-q\ge0.
+  \label{eq-ch05-gib-tq}
+\end{equation}
+The heat depends on the path, but under two common sets of conditions it equals the change of a
+state function. At constant volume, with no work of any kind, $q=\Delta U$
+(Eq.~\ref{eq-ch02-cap-qv}); at constant pressure, with expansion work only, $q=\Delta H$
+(Eq.~\ref{eq-ch02-cap-qp}). In these two cases Eq.~\ref{eq-ch05-gib-tq} turns into
+\[
+  \Delta U-T\Delta S\le0
+\]
+at constant temperature and volume, and into
+\[
+  \Delta H-T\Delta S\le0
+\]
+at constant temperature and pressure. Every quantity on the left now belongs to the system. The
+surroundings enter only through their temperature, which equals that of the system at the start
+and at the end of the change.
+
+The equal sign holds for a reversible change, in which the total entropy stays constant, and the
+inequality for a spontaneous one. A change for which the left side would be positive cannot run
+by itself in the direction written, although its reverse can. The two combinations $U-TS$ and
+$H-TS$ are hence worth naming as functions of their own, because the second law then becomes
+a condition on a single property of the system, one that tables can list.
+
+\subsection{The Helmholtz energy}
+
+The \term{Helmholtz energy}, also called the Helmholtz free energy, is
+\begin{equation}
+  A=U-TS,
+  \label{eq-ch05-gib-a}
+\end{equation}
+where $U$ is the internal energy, $T$ the temperature, and $S$ the entropy of the system. Since $U$,
+$T$, and $S$ are state functions, so is $A$, and it carries the unit of energy. For a change that
+starts and ends at the same temperature, the product $TS$ changes by $T\Delta S$, so that
+$\Delta A=\Delta U-T\Delta S$. The first criterion of the previous subsection accordingly reads
+\begin{equation}
+  \Delta A\le0.
+  \label{eq-ch05-gib-acrit}
+\end{equation}
+At constant temperature and volume, and with no work done on or by the system, a spontaneous change
+lowers the Helmholtz energy, and the system reaches equilibrium when $A$ can fall no further.
+
+\begin{mathnote}
+Subtracting $TS$ from $U$ is the step that Section~\ref{sec-ch02-heatcap} took when it added $pV$
+to $U$ and obtained the enthalpy, whose change equals the heat at constant pressure, as $\Delta U$
+equals the heat at constant volume. Adding or subtracting the product of two paired quantities,
+here $T$ and $S$, changes the variables a function is suited to, and mathematicians call such a
+step a \term{Legendre transform}. The internal energy suits fixed entropy and volume, and entropy
+is hard to hold fixed in a laboratory, while $A=U-TS$ suits fixed temperature and volume, and the
+Gibbs energy below suits fixed temperature and pressure. Section~\ref{sec-ch05-maxwell} makes
+this precise and calls these the natural variables of each function.
+\end{mathnote}
+
+The Helmholtz energy also limits the work that a change can deliver. For any change at constant
+temperature, reversible or not, the work done on the system obeys
+\begin{equation}
+  w\ge\Delta A,
+  \label{eq-ch05-gib-wmax}
+\end{equation}
+with the equal sign for the reversible path (Derivation~\ref{der-ch05-gib-criteria}). Because $w$
+is the work done on the system (Eq.~\ref{eq-ch02-sys-firstlaw}), the work the system does on its
+surroundings is $-w$, and it cannot exceed $-\Delta A$. The decrease of the Helmholtz energy is
+the \term{maximum work} of a change at constant temperature, reached only when the change runs
+reversibly. The bound covers all work together, expansion work included, and it holds whether or
+not the volume changes. An irreversible path between the same two states has the same $\Delta A$,
+because $A$ is a state function, but delivers less.
+
+The word ``free'' in the older name refers to this result. Of the change in internal energy, only
+$\Delta A$ is free to become work, while the rest, $T\Delta S$, is exchanged with the surroundings
+as heat even on the reversible path. When the entropy of the system falls, part of the energy
+released must leave as heat to raise the entropy of the surroundings, and less than $-\Delta U$
+is available as work. When the entropy of the system rises, the system can draw heat from its
+surroundings and deliver more work than its own internal energy loses.
+
+An ideal gas expanding at constant temperature is the extreme case of the second kind. Its
+internal energy stays the same (Section~\ref{sec-ch02-dependence}) while its entropy rises by
+$\Delta S=nR\ln(V_\mathrm{f}/V_\mathrm{i})$ (Section~\ref{sec-ch04-entropy}), and so
+$\Delta A=-nRT\ln(V_\mathrm{f}/V_\mathrm{i})$. This is the reversible work of
+Eq.~\ref{eq-ch02-wrev}, as Eq.~\ref{eq-ch05-gib-wmax} requires with its equal sign. When
+\SI{\val{s51-ig-n}}{\mole} of gas doubles its volume at \SI{\val{s51-ig-T}}{\kelvin}, it can
+deliver at most \SI{\val{s51-ig-A}}{\kilo\joule} of work with no change at all in its internal
+energy. All of this energy comes in as heat from the surroundings, which lose
+\SI{\val{s51-ig-S}}{\joule\per\kelvin} of entropy while the gas gains the same amount. Expanded
+into a vacuum instead, the same gas has the same $\Delta A$ but does no work at all
+(Section~\ref{sec-ch02-work}), and the work it could have done is lost as entropy created inside
+it.
+
+In chemistry the Helmholtz energy serves mainly for changes in closed rigid vessels, such as a
+reaction in the sealed bomb of Section~\ref{sec-ch03-calorimetry}. Most reactions in the
+laboratory, in industry, and in living cells run instead at the constant pressure of the
+atmosphere, and for them a second function plays the same role.
+
+\subsection{The Gibbs energy}
+
+The \term{Gibbs energy}, also called the Gibbs free energy, is
+\begin{equation}
+  G=H-TS,
+  \label{eq-ch05-gib-g}
+\end{equation}
+where $H=U+pV$ is the enthalpy (Eq.~\ref{eq-ch02-cap-h}). It is a state function with the unit of
+energy, and because $H=U+pV$, it is also $G=A+pV$. For a change that starts and ends at the same
+temperature,
+\begin{equation}
+  \Delta G=\Delta H-T\Delta S,
+  \label{eq-ch05-gib-dghs}
+\end{equation}
+and the second criterion of the first subsection becomes
+\begin{equation}
+  \Delta G\le0.
+  \label{eq-ch05-gib-gcrit}
+\end{equation}
+At constant temperature and pressure, and with expansion work as the only work, a spontaneous change
+lowers the Gibbs energy, and equilibrium is reached when $G$ can fall no further. These are the
+conditions of an open flask in a room, and Eq.~\ref{eq-ch05-gib-gcrit} is the form of the second
+law that chemists use most.
+
+The two functions differ by $pV$, and for many changes that difference is small. Liquids and solids
+change their volume little, so for reactions among them $\Delta G$ and $\Delta A$ nearly coincide.
+For an ideal gas $pV=nRT$, so $\Delta(pV)$ vanishes for any change at constant temperature that
+keeps the amount of gas, and $\Delta G=\Delta A$ for the isothermal expansion above. A reaction that
+changes the amount of gas has $\Delta_\mathrm{r}G-\Delta_\mathrm{r}A=\Delta\nu_\mathrm{g}RT$, by the
+argument that gave Eq.~\ref{eq-ch03-trn-hu}, and at \SI{\val{s51-T}}{\kelvin} each mole of gas
+formed adds $RT=\SI{\val{s51-RT3}}{\kilo\joule\per\mole}$.
+
+The Gibbs energy is the total entropy in another form. At constant pressure the heat is $\Delta H$,
+and Eq.~\ref{eq-ch05-gib-tq} then gives $T\Delta S_\mathrm{tot}=T\Delta S-\Delta H$, which is
+$-\Delta G$ by Eq.~\ref{eq-ch05-gib-dghs}, or
+\begin{equation}
+  \Delta G=-T\Delta S_\mathrm{tot}.
+  \label{eq-ch05-gib-gtot}
+\end{equation}
+A decrease in $G$ is an increase in the entropy of system and surroundings together, multiplied by
+$T$ and so expressed in units of energy. The two terms of Eq.~\ref{eq-ch05-gib-dghs} are the two
+parts of that total. The term $\Delta H$ stands for the surroundings, whose entropy changes by
+$-\Delta H/T$ as they take up the heat $-\Delta H$, and the term $-T\Delta S$ stands for the system
+itself. A reaction that releases heat raises the entropy of its surroundings, one that forms gas
+from solids or liquids usually raises its own, and $\Delta G$ weighs the two at the temperature of
+the change.
+
+A falling Gibbs energy is often pictured as a ball rolling down into a valley, and the picture
+serves as long as we remember what the valley is. A reaction at constant temperature and pressure
+runs not because it lowers the energy of the system but rather because it raises the entropy of
+the system and its surroundings. The Gibbs energy is that entropy counted from the side of the
+system. A
+reaction with $\Delta H>0$ can hence run by itself whenever $T\Delta S$ exceeds $\Delta H$, as
+limestone does when it gives off carbon dioxide in a hot kiln (Figure~\ref{fig-ch05-gib-lime}).
+
+\subsection{Maximum non-expansion work}
+
+At constant pressure a change that alters the volume of the system does expansion work against the
+atmosphere, or the atmosphere does work on it, whether we want it or not. A reaction that forms gas
+in an open vessel pushes back the air, and that work is lost for any other purpose. The useful work
+is the rest, such as the electrical work of a battery or a fuel cell or the mechanical work of a
+muscle. We call it the \term{non-expansion work} $w_\mathrm{nonexp}$, the work done on the system
+other than expansion work, so that the total work at constant pressure is
+$w=-p\Delta V+w_\mathrm{nonexp}$. At constant temperature and pressure it obeys
+\begin{equation}
+  w_\mathrm{nonexp}\ge\Delta G,
+  \label{eq-ch05-gib-wnonexp}
+\end{equation}
+with the equal sign for a reversible change (Derivation~\ref{der-ch05-gib-criteria}). The most
+non-expansion work that a change can deliver, the largest possible $-w_\mathrm{nonexp}$, is
+accordingly $-\Delta G$.
+
+Read in the other direction, Eq.~\ref{eq-ch05-gib-wnonexp} also says what it takes to drive a
+change with $\Delta G>0$, which cannot run by itself. Non-expansion work done on the system must
+supply at least $\Delta G$. Ozone forms from oxygen, $3\,\mathrm{O_2(g)}\rightarrow2\,\mathrm{O_3(g)}$,
+with $\Delta_\mathrm{r}G^\circ=+\SI{\val{s51-oz-G-m}}{\kilo\joule\per\mole}$ at
+\SI{\val{s51-T}}{\kelvin}, so an ozone generator must supply at least that much electrical work,
+through an electric discharge, for every two moles of ozone it makes. This is more than the
+reaction enthalpy, \SI{\val{s51-ozr-H}}{\kilo\joule\per\mole}, because three moles of gas become
+two and the entropy of the system falls, and the excess leaves as heat.
+
+\begin{derivation}{The criteria and the limits on work}
+\label{der-ch05-gib-criteria}
+We assume a closed system in contact with surroundings at a constant temperature $T$, and a change
+that starts and ends with the system at that temperature; in between, the system need not have a
+uniform temperature. The Clausius inequality of Section~\ref{sec-ch04-carnot},
+$\mathrm{d}S\ge\dbar q/T_\mathrm{sur}$, then has $T_\mathrm{sur}=T$ at every stage. Because $T$ is
+constant, it can be taken outside the sum of all the small heats $\dbar q$, which add up to $q$,
+so the inequality for the whole change is $\Delta S\ge q/T$. Multiplying by $T>0$ keeps the
+direction of the inequality and gives
+\[
+  q\le T\Delta S.
+\]
+
+Combined with the first law, $\Delta U=q+w$ (Eq.~\ref{eq-ch02-sys-firstlaw}), which gives
+$w=\Delta U-q$, this bound on the heat becomes a bound on the work. Replacing
+$q$ by the quantity $T\Delta S$, which is at least as large, can only make the right side smaller,
+and so
+\[
+  w\ge\Delta U-T\Delta S=\Delta A,
+\]
+where the last step uses Eq.~\ref{eq-ch05-gib-a} with $\Delta(TS)=T\Delta S$, because the
+temperature is the same at both ends. This is Eq.~\ref{eq-ch05-gib-wmax}. If the volume stays
+constant and no other work is done, $w=0$, and the same line gives $0\ge\Delta A$, which is
+Eq.~\ref{eq-ch05-gib-acrit}.
+
+For the Gibbs energy we split the work into expansion work and the rest,
+$w=w_\mathrm{exp}+w_\mathrm{nonexp}$. We now also hold the external pressure constant and equal to
+the pressure $p$ of the system at the start and at the end. The expansion work is then
+$w_\mathrm{exp}=-p\Delta V$ (Section~\ref{sec-ch02-work}), and
+\[
+  w_\mathrm{nonexp}=w+p\Delta V\ge\Delta A+p\Delta V.
+\]
+Since $G=A+pV$ and $p$ is the same at both ends, $\Delta G=\Delta A+p\Delta V$, and the right side
+is $\Delta G$. This is Eq.~\ref{eq-ch05-gib-wnonexp}. With no non-expansion work,
+$w_\mathrm{nonexp}=0$, and $0\ge\Delta G$ is Eq.~\ref{eq-ch05-gib-gcrit}.
+
+As a check of the dimensions, every term in these inequalities is an energy. The heat and the
+work are energies in joules, and $T\Delta S$ is a
+temperature times an entropy, $\mathrm{K}\times\mathrm{J\,K^{-1}}=\mathrm{J}$, as is $p\Delta V$,
+$\mathrm{Pa}\times\mathrm{m^3}=\mathrm{N\,m}=\mathrm{J}$.
+\end{derivation}
+
+As with the Helmholtz energy, the sign of $\Delta S$ decides whether the most work, $-\Delta G$, falls
+short of the heat that the same reaction releases in a flame, $-\Delta H$, or exceeds it. The
+oxidation of glucose, the main fuel of our cells, is a case in which it exceeds it. The reaction to
+carbon dioxide and liquid water,
+$\mathrm{C_6H_{12}O_6(s)}+6\,\mathrm{O_2(g)}$ ${}\rightarrow6\,\mathrm{CO_2(g)}+6\,\mathrm{H_2O(l)}$,
+has $\Delta_\mathrm{c}H^\circ=-\SI{\val{s51-gl-H}}{\kilo\joule\per\mole}$ and a reaction entropy
+of $+\SI{\val{s51-gl-S}}{\joule\per\kelvin\per\mole}$, because six moles of gas are exchanged for
+six and a solid becomes six moles of liquid. At \SI{\val{s51-T}}{\kelvin} the entropy term adds
+\SI{\val{s51-gl-TS}}{\kilo\joule\per\mole}, and $\Delta_\mathrm{c}G^\circ$ is
+$-\SI{\val{s51-gl-G}}{\kilo\joule\per\mole}$, \val{s51-gl-pct}\% more work than the heat of
+combustion. A muscle, which turns part of this energy into mechanical work, is bound by the larger
+number.
+
+\begin{practice}{Fuel cells and the Carnot limit}
+A hydrogen fuel cell runs the reaction $\mathrm{H_2(g)}+\tfrac{1}{2}\,\mathrm{O_2(g)}$
+${}\rightarrow\mathrm{H_2O(l)}$ at two electrodes and passes the energy to an electric circuit. The
+most electrical work and the heat of combustion of the opening paragraph give the cell a
+thermodynamic efficiency limit of
+$\Delta_\mathrm{r}G^\circ/\Delta_\mathrm{r}H^\circ=\val{s51-fc-eff}\%$ at \SI{\val{s51-T}}{\kelvin}.
+The rest of the energy, $-T\Delta_\mathrm{r}S^\circ=\SI{\val{s51-fc-TS}}{\kilo\joule\per\mole}$,
+must leave as heat even in a perfect cell. One and a half moles of gas become a liquid, the
+reaction entropy is $-\SI{\val{s51-fc-S}}{\joule\per\kelvin\per\mole}$, and the heat must raise
+the entropy of the surroundings by at least as much. A heat
+engine that burned the same hydrogen and ran between \SI{\val{s51-carnot-hot}}{\kelvin} and
+\SI{\val{s51-carnot-cold}}{\kelvin} could convert at most \val{s51-carnot}\% of the heat into work
+(Section~\ref{sec-ch04-carnot}). The fuel cell is not bound by the Carnot limit, because it never
+turns heat into work; the energy passes from the reacting molecules directly to the electrons,
+and only the entropy balance of the reaction limits it.
+\end{practice}
+
+\subsection{Four combinations of signs}
+
+The signs of $\Delta H$ and $\Delta S$ decide how the sign of $\Delta G$ depends on temperature.
+In what follows we take $\Delta H$ and $\Delta S$ as independent of temperature, an approximation
+whose reach Section~\ref{sec-ch05-gtp} examines; $\Delta G$ is then a straight line in $T$ with
+slope $-\Delta S$. Table~\ref{tab-ch05-gib-signs} lists the four cases with two pairs of reactions,
+each pair a reaction and its reverse. When $\Delta H<0$ and $\Delta S>0$, both terms favor the
+change, and $\Delta G<0$ at every temperature. The decomposition of ozone to oxygen is such a
+reaction, with $\Delta_\mathrm{r}G^\circ=-\SI{\val{s51-oz-G-m}}{\kilo\joule\per\mole}$ at
+\SI{\val{s51-T}}{\kelvin}. Its reverse has both signs against it and cannot run by itself at any
+temperature, which is why the ozone generator above needs electrical work.
+
+\begin{table*}[!t]
+  \centering
+  \caption{The signs of the reaction enthalpy and entropy decide whether a reaction can run at
+  every temperature, at none, or only on one side of a crossover temperature. Values at
+  \SI{\val{s51-T}}{\kelvin}, from Table~\ref{tab-ch05-gib-table} and standard molar entropies; the
+  crossover temperatures assume that both are independent of temperature.}
+  \label{tab-ch05-gib-signs}
+  \tablefont
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    Reaction, and when $\Delta_\mathrm{r}G^\circ<0$ & $\Delta_\mathrm{r}H^\circ$/(\si{\kilo\joule\per\mole}) & $\Delta_\mathrm{r}S^\circ$/(\si{\joule\per\kelvin\per\mole})\\
+    \midrule
+    Ozone to oxygen, always & \num{\val{s51-oz-H}} & \num{\val{s51-oz-S}}\\
+    Oxygen to ozone, never & \num{\val{s51-ozr-H}} & \num{\val{s51-ozr-S}}\\
+    Lime to calcite, below \SI{\val{s51-lm-T}}{\kelvin} & \num{\val{s51-lmr-H}} & \num{\val{s51-lmr-S}}\\
+    Calcite to lime, above \SI{\val{s51-lm-T}}{\kelvin} & \num{\val{s51-lm-H}} & \num{\val{s51-lm-S}}\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{Ozone to oxygen is $2\,\mathrm{O_3(g)}\rightarrow3\,\mathrm{O_2(g)}$, and lime to
+  calcite is $\mathrm{CaO(s)}+\mathrm{CO_2(g)}$ ${}\rightarrow\mathrm{CaCO_3(s)}$; the other two
+  rows are their reverses.}
+\end{table*}
+
+The other two cases have the two terms in opposition, and the temperature decides which wins. The
+reason lies in the entropy of the surroundings, $-\Delta H/T$. A given amount of heat raises the
+entropy of cold surroundings more than that of hot ones, so the enthalpy term counts most at low
+temperature. The entropy of the system, $\Delta S$, does not depend on the temperature of the
+surroundings at all, and it takes over when they are hot.
+
+$\Delta G$ changes sign where $\Delta H=T\Delta S$, at the crossover temperature
+\begin{equation}
+  T=\frac{\Delta H}{\Delta S}.
+  \label{eq-ch05-gib-cross}
+\end{equation}
+When both $\Delta H$ and $\Delta S$ are positive, the entropy term wins above this temperature, and
+the change runs only when the system is hot. The decomposition of calcium carbonate in a lime kiln
+belongs here (Figure~\ref{fig-ch05-gib-lime}; Example~\ref{ex-ch05-gib-lime} finds its crossover).
+When both are negative, the enthalpy term wins below the crossover, and quicklime exposed to carbon
+dioxide at room temperature turns back into calcium carbonate. A change of phase follows the same pattern, since melting and boiling take up
+heat and raise the entropy, and Eq.~\ref{eq-ch05-gib-cross} then estimates the temperature of the
+transition.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch05_01_lime}{\val{s51-fig-alt}}{\val{s51-fig-long}}
+  \caption{Above \SI{\val{s51-lm-T}}{\kelvin} the entropy term outweighs the reaction enthalpy, and
+  the decomposition of calcium carbonate into lime and carbon dioxide becomes favorable. The solid
+  line is $\Delta_\mathrm{r}H^\circ$, the dashed line $T\Delta_\mathrm{r}S^\circ$, and the dash-dot
+  line their difference $\Delta_\mathrm{r}G^\circ$; the dotted lines mark zero and the crossover.
+  Computed with $\Delta_\mathrm{r}H^\circ$ and $\Delta_\mathrm{r}S^\circ$ held at their values at
+  \SI{\val{s51-T}}{\kelvin}.}
+  \label{fig-ch05-gib-lime}
+\end{figure}
+
+\subsection{Standard Gibbs energies of formation}
+
+Like enthalpies, Gibbs energies have no absolute zero that an experiment could fix, and tables
+use the device of Section~\ref{sec-ch03-formation}. The \term{standard Gibbs energy of formation}
+of a compound, $\Delta_\mathrm{f}G^\circ$, is the change in Gibbs energy when one mole of the
+compound in its standard state forms from its elements, each in its reference state. For an element
+in its reference state it is zero, because forming the element from itself changes nothing. By
+Eq.~\ref{eq-ch05-gib-dghs}, $\Delta_\mathrm{f}G^\circ$ follows from the standard enthalpy of
+formation and the entropy of formation, the standard molar entropy of the compound minus those of
+its elements. For carbon dioxide the entropy of formation is
+$S^\circ_\mathrm{m}(\mathrm{CO_2})-S^\circ_\mathrm{m}(\mathrm{graphite})-S^\circ_\mathrm{m}(\mathrm{O_2})$
+${}=\SI{\val{s51-co2-dS}}{\joule\per\kelvin\per\mole}$. With $T\Delta_\mathrm{f}S^\circ$ only
+\SI{\val{s51-co2-TS}}{\kilo\joule\per\mole}, $\Delta_\mathrm{f}G^\circ(\mathrm{CO_2,g})=\SI{\val{s51-tab-co2-G}}{\kilo\joule\per\mole}$
+differs little from $\Delta_\mathrm{f}H^\circ$.
+
+\begin{table}[!tb]
+  \centering
+  \caption{Most compounds lie below their elements in Gibbs energy, while a few that persist
+  regardless, such as nitric oxide, benzene, and diamond, lie above them. Standard Gibbs energies
+  and enthalpies of formation at \SI{\val{s51-T}}{\kelvin} and \SI{\val{s51-p}}{\bar}.}
+  \label{tab-ch05-gib-table}
+  \tablefont
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    Substance & $\Delta_\mathrm{f}H^\circ$/(\si{\kilo\joule\per\mole}) & $\Delta_\mathrm{f}G^\circ$/(\si{\kilo\joule\per\mole})\\
+    \midrule
+    Water, H$_2$O(l) & \num{\val{s51-tab-h2ol-H}} & \num{\val{s51-tab-h2ol-G}}\\
+    Water vapor, H$_2$O(g) & \num{\val{s51-tab-h2og-H}} & \num{\val{s51-tab-h2og-G}}\\
+    Carbon dioxide, CO$_2$(g) & \num{\val{s51-tab-co2-H}} & \num{\val{s51-tab-co2-G}}\\
+    Carbon monoxide, CO(g) & \num{\val{s51-tab-co-H}} & \num{\val{s51-tab-co-G}}\\
+    Methane, CH$_4$(g) & \num{\val{s51-tab-ch4-H}} & \num{\val{s51-tab-ch4-G}}\\
+    Ammonia, NH$_3$(g) & \num{\val{s51-tab-nh3-H}} & \num{\val{s51-tab-nh3-G}}\\
+    Calcite, CaCO$_3$(s) & \num{\val{s51-tab-caco3-H}} & \num{\val{s51-tab-caco3-G}}\\
+    Calcium oxide, CaO(s) & \num{\val{s51-tab-cao-H}} & \num{\val{s51-tab-cao-G}}\\
+    Nitric oxide, NO(g) & \num{\val{s51-tab-no-H}} & \num{\val{s51-tab-no-G}}\\
+    Acetylene, C$_2$H$_2$(g) & \num{\val{s51-tab-c2h2-H}} & \num{\val{s51-tab-c2h2-G}}\\
+    Benzene, C$_6$H$_6$(l) & \num{\val{s51-tab-c6h6-H}} & \num{\val{s51-tab-c6h6-G}}\\
+    Diamond, C(s) & \num{\val{s51-tab-dia-H}} & \num{\val{s51-tab-dia-G}}\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{Each $\Delta_\mathrm{f}G^\circ$ is calculated with Eq.~\ref{eq-ch05-gib-dghs} from
+  $\Delta_\mathrm{f}H^\circ$ and the standard molar entropies of the compound and its elements, so
+  that the two columns and the tabulated entropies agree exactly. All values are rounded to
+  \SI{\val{s51-round}}{\kilo\joule\per\mole}, and every calculation in this section uses the rounded
+  values. Calcite is the stable form of calcium carbonate; carbon in its reference state is graphite.}
+\end{table}
+
+Table~\ref{tab-ch05-gib-table} sets the two quantities side by side, and their difference shows
+the entropy at work. Ammonia forms from two moles of gas, half a mole of nitrogen and one and a half
+of hydrogen, and ends as one, so its entropy of formation is negative. Its
+$\Delta_\mathrm{f}G^\circ$, \SI{\val{s51-tab-nh3-G}}{\kilo\joule\per\mole}, lies well
+above its $\Delta_\mathrm{f}H^\circ$, \SI{\val{s51-tab-nh3-H}}{\kilo\joule\per\mole}. Carbon
+monoxide shows the opposite, because half a mole of oxygen gives a whole mole of gas, and its
+$\Delta_\mathrm{f}G^\circ$, \SI{\val{s51-tab-co-G}}{\kilo\joule\per\mole}, lies below its
+$\Delta_\mathrm{f}H^\circ$, \SI{\val{s51-tab-co-H}}{\kilo\joule\per\mole}.
+
+With these entries the standard reaction Gibbs energy of any reaction among the listed compounds
+follows by the same route through the elements that gave reaction enthalpies in
+Section~\ref{sec-ch03-formation}. The \term{standard reaction Gibbs energy} is
+\begin{equation}
+  \Delta_\mathrm{r}G^\circ=\sum_\mathrm{B}\nu_\mathrm{B}\,\Delta_\mathrm{f}G^\circ(\mathrm{B}),
+  \label{eq-ch05-gib-rg}
+\end{equation}
+where $\nu_\mathrm{B}$ is the stoichiometric number of species B, negative for reactants and
+positive for products, and the result is per mole of reaction as written.
+
+\begin{mathnote}
+As in Section~\ref{sec-ch03-transitions}, the signs of the stoichiometric numbers turn the sum into
+the products minus the reactants, each weighted by its coefficient, and reversing an equation
+reverses the sign of $\Delta_\mathrm{r}G^\circ$.
+\end{mathnote}
+
+Note that $\Delta_\mathrm{r}G^\circ$ compares the pure reactants with the pure products, each in
+its standard state, and so it does not by itself say that a reaction goes to completion. A real mixture holds reactants and products together at other pressures and
+concentrations, and its direction is decided by the reaction Gibbs energy at its actual
+composition, which Section~\ref{sec-ch08-constant} relates to $\Delta_\mathrm{r}G^\circ$. The
+standard value is the reference point for that calculation, and it also fixes the work limit of
+any device that runs the reaction between standard states.
+
+\begin{example}{Lime from limestone}
+\label{ex-ch05-gib-lime}
+Quicklime, CaO, is made by heating limestone in a kiln, where the calcium carbonate gives off
+carbon dioxide, $\mathrm{CaCO_3(s)}\rightarrow\mathrm{CaO(s)}+\mathrm{CO_2(g)}$. Calculate $\Delta_\mathrm{r}G^\circ$
+at \SI{\val{s51-T}}{\kelvin} from Table~\ref{tab-ch05-gib-table}, and check the result with
+$\Delta_\mathrm{r}H^\circ$ and $\Delta_\mathrm{r}S^\circ$, using the standard molar entropies
+$S_\mathrm{m}^\circ(\mathrm{CaCO_3})=\SI{\val{s51-S-caco3}}{\joule\per\kelvin\per\mole}$,
+$S_\mathrm{m}^\circ(\mathrm{CaO})=\SI{\val{s51-S-cao}}{\joule\per\kelvin\per\mole}$, and
+$S_\mathrm{m}^\circ(\mathrm{CO_2})=\SI{\val{s51-S-co2}}{\joule\per\kelvin\per\mole}$. Above what
+temperature does the decomposition become favorable at a carbon dioxide pressure of
+\SI{\val{s51-p}}{\bar}?
+
+\step{Method} Apply Eq.~\ref{eq-ch05-gib-rg} to the $\Delta_\mathrm{f}G^\circ$ column of the
+table, with the stoichiometric numbers of the equation as written. For the
+check, find $\Delta_\mathrm{r}H^\circ$ in the same way from the $\Delta_\mathrm{f}H^\circ$ column
+and $\Delta_\mathrm{r}S^\circ$ from the entropies (Section~\ref{sec-ch04-thirdlaw}), and combine
+them with Eq.~\ref{eq-ch05-gib-dghs}. The crossover follows from Eq.~\ref{eq-ch05-gib-cross} if we
+take $\Delta_\mathrm{r}H^\circ$ and $\Delta_\mathrm{r}S^\circ$ as independent of temperature.
+
+\step{Answer} From the table,
+\begin{align*}
+  \Delta_\mathrm{r}G^\circ &= \Delta_\mathrm{f}G^\circ(\mathrm{CaO})+\Delta_\mathrm{f}G^\circ(\mathrm{CO_2})\\
+  &\quad-\Delta_\mathrm{f}G^\circ(\mathrm{CaCO_3})\\
+  &= \SI{\val{s51-tab-cao-G}}{\kilo\joule\per\mole}\\
+  &\quad+(\SI{\val{s51-tab-co2-G}}{\kilo\joule\per\mole})\\
+  &\quad-(\SI{\val{s51-tab-caco3-G}}{\kilo\joule\per\mole})\\
+  &= +\SI{\val{s51-ex-G}}{\kilo\joule\per\mole}.
+\end{align*}
+For the check, the same sum over the $\Delta_\mathrm{f}H^\circ$ column gives
+$\Delta_\mathrm{r}H^\circ=+\SI{\val{s51-lm-H}}{\kilo\joule\per\mole}$, and the entropies give, in
+$\mathrm{J\,K^{-1}\,mol^{-1}}$, $\Delta_\mathrm{r}S^\circ=\num{\val{s51-S-cao}}$
+${}+\num{\val{s51-S-co2}}$ ${}-\num{\val{s51-S-caco3}}$ ${}=+\num{\val{s51-lm-S}}$. Then
+$T\Delta_\mathrm{r}S^\circ=\SI{\val{s51-T}}{\kelvin}$
+${}\times\SI{\val{s51-lm-S}}{\joule\per\kelvin\per\mole}$
+${}=\SI{\val{s51-ex-TS}}{\kilo\joule\per\mole}$, and
+$\Delta_\mathrm{r}G^\circ=\SI{\val{s51-lm-H}}{\kilo\joule\per\mole}$
+${}-\SI{\val{s51-ex-TS}}{\kilo\joule\per\mole}$
+${}=+\SI{\val{s51-ex-Ghs}}{\kilo\joule\per\mole}$, the same value. At room temperature limestone
+does not decompose into lime and carbon dioxide at \SI{\val{s51-p}}{\bar}. The crossover lies at
+\[
+  T=\frac{\SI{\val{s51-ex-Hk}}{\joule\per\mole}}{\SI{\val{s51-lm-S}}{\joule\per\kelvin\per\mole}}
+  =\SI{\val{s51-lm-T}}{\kelvin},
+\]
+or \SI{\val{s51-ex-Tc}}{\celsius}, and above it the decomposition is favorable. The joules per mole
+cancel and leave kelvins. Because the heat capacities of products and reactants differ, the
+reaction enthalpy and entropy drift between \SI{\val{s51-T}}{\kelvin} and the kiln, so the
+crossover is an estimate, which Section~\ref{sec-ch05-gtp} refines.
+
+\step{Your turn} The water-gas reaction,
+$\mathrm{C(graphite)}+\mathrm{H_2O(g)}$ ${}\rightarrow\mathrm{CO(g)}+\mathrm{H_2(g)}$, makes the
+synthesis gas of Section~\ref{sec-ch03-formation} from coal and steam. Calculate
+$\Delta_\mathrm{r}G^\circ$ at \SI{\val{s51-T}}{\kelvin} from Table~\ref{tab-ch05-gib-table}, and
+estimate the temperature above which the reaction becomes favorable, with
+$\Delta_\mathrm{r}S^\circ=+\SI{\val{s51-yt-S}}{\joule\per\kelvin\per\mole}$.
+[Answer: $+\SI{\val{s51-yt-G}}{\kilo\joule\per\mole}$; \SI{\val{s51-yt-T}}{\kelvin}]
+\end{example}
+
+The same table answers a question that Section~\ref{sec-ch03-formation} left open, whether a
+compound with a positive enthalpy of formation can decompose into its elements. A compound with
+$\Delta_\mathrm{f}G^\circ<0$ is stable with respect to its elements at \SI{\val{s51-T}}{\kelvin}.
+Nitric oxide, acetylene, benzene, and diamond all have $\Delta_\mathrm{f}G^\circ>0$, so for each of
+them the decomposition into its elements has $\Delta_\mathrm{r}G^\circ<0$ and is allowed by the
+second law.
+That none of them falls apart on the shelf is the subject of the box below.
+
+\begin{misconception}
+\textit{Many students read a negative $\Delta_\mathrm{r}G^\circ$ as a promise that the reaction
+will happen, and soon.}
+Diamond has $\Delta_\mathrm{f}G^\circ=+\SI{\val{s51-mc-dia}}{\kilo\joule\per\mole}$, so its
+conversion to graphite at \SI{\val{s51-T}}{\kelvin} and \SI{\val{s51-p}}{\bar} has
+$\Delta_\mathrm{r}G^\circ=-\SI{\val{s51-mc-dia}}{\kilo\joule\per\mole}$. Diamonds nonetheless keep
+their form in jewelry for generations. Nitric oxide is a starker case, since
+$2\,\mathrm{NO(g)}\rightarrow\mathrm{N_2(g)}+\mathrm{O_2(g)}$ has
+$\Delta_\mathrm{r}G^\circ=-\SI{\val{s51-mc-no2}}{\kilo\joule\per\mole}$, yet the nitric oxide formed
+in an engine leaves with the exhaust instead of falling back to nitrogen and oxygen. A negative
+$\Delta_\mathrm{r}G^\circ$ says that a change can run and how much work it can deliver at most. It
+says nothing about how fast the change runs, which depends on how the atoms rearrange on the way.
+\end{misconception}
+
+The work limits of Eq.~\ref{eq-ch05-gib-wnonexp} also follow from the table, because
+$-\Delta_\mathrm{r}G^\circ$ is the most electrical work that a fuel cell running the reaction can
+deliver. Liquid methanol, with $\Delta_\mathrm{f}G^\circ=\SI{\val{s51-tab-meoh-G}}{\kilo\joule\per\mole}$
+from its enthalpy of formation and entropy, burns to carbon dioxide and liquid water with
+$\Delta_\mathrm{c}H^\circ=\SI{\val{s51-mo-H}}{\kilo\joule\per\mole}$ and
+$\Delta_\mathrm{c}G^\circ=\SI{\val{s51-mo-G}}{\kilo\joule\per\mole}$. One and a half moles of
+oxygen give one mole of carbon dioxide, so the reaction entropy,
+$\SI{\val{s51-mo-S}}{\joule\per\kelvin\per\mole}$, is half that of the hydrogen cell. A methanol fuel cell can accordingly turn up to
+\val{s51-mo-eff}\% of the heat of combustion of its fuel into electrical work, against
+\val{s51-fc-eff}\% for hydrogen.

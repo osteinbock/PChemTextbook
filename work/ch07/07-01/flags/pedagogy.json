@@ -1,0 +1,127 @@
+{
+  "checker": "pedagogy",
+  "section": "7.1",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "c242c0a5c0e9f09982d0f3472698ebb381ab8918e61cfdbc6fc9609693a0289e",
+    "spec/style_guide.md": "f509b7da681d6e27c1fabf72bbe6b6095e60e4c6435c8eeda2dd7735cb86a0ea",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch07/07-01/packet.md": "bd82e118b8b60d0d3ccdd508c9c603bc7d7c2f9dafc6413cb851d442c42844f9",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_pedagogy.md": "2871d506c3a429b4b9163113ddbc6ba42c6b6e51bd9198a2568a3344499c72d1",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v2.md": "9e6dd51c85e253d51087055b43449a613a51938da3a5b1f75f394c82cfce3ed2"
+  },
+  "flags": [
+    {
+      "id": "P1",
+      "category": "math-scaffold",
+      "severity": "should-fix",
+      "file": "sandboxes/s71/src/ch07_01.tex",
+      "line": 106,
+      "quote": "The tangent to this curve at any composition meets the vertical line at $x_\\mathrm{B}=1$ at height $V_\\mathrm{B}$ and the line at $x_\\mathrm{B}=0$ at height $V_\\mathrm{A}$, both for that composition,",
+      "problem": "With no figure, the text states the intercept result and two formulas but never connects them. The link is one line (the tangent at x_B rises by dVm/dx_B per unit of x_B, so at x_B = 1, a distance x_A away, it stands at Vm + x_A dVm/dx_B, which is V_B), and it appears only in the back-matter solution to P (exr-ch07-pmq-tangent). A student reading the text has to take the construction on faith, which is what the section avoids everywhere else (the filling argument). The geometric sentence that follows ('As the point of contact moves ... its two intercepts move in opposite directions') also needs a picture the student does not have. The writer's reason for dropping the figure holds for a data plot (the curve sags only s71-p1-dVid cm3 mol-1 below the line at x_B = 0.30), not for a schematic.",
+      "rule": "style_guide.md §5 (derivations show every step) and §5a; packet §10 figure (2): state in the text why the intercepts are the partial molar volumes in two sentences, or leave it to a problem",
+      "suggested_fix": "Add one sentence after the align* evaluating the tangent line Vm + (x' - x_B) dVm/dx_B at x' = 1 and x' = 0 (the solution's last two sentences of part (a)), and give the sag as a number through \\val{s71-p1-dVid}, which also tells the reader why no figure is shown. Either drop the 'opposite directions' sentence or ground it in algebra (differentiating the two formulas gives slopes x_A Vm'' and -x_B Vm'', of opposite sign). A schematic with exaggerated curvature ('Schematic, not to scale') would be the alternative if the word budget allows.",
+      "confidence": "high"
+    },
+    {
+      "id": "P2",
+      "category": "math-scaffold",
+      "severity": "suggestion",
+      "file": "sandboxes/s71/src/ch07_01.tex",
+      "line": 113,
+      "quote": "which follow from $V=n\\Vm$ by the chain rule (\\ref{exr-ch07-pmq-tangent}).",
+      "problem": "The step uses the product rule, the chain rule for a function of x_B(n_A, n_B), and the quotient rule (the solution names all three). Naming only the chain rule, without a section, undersells the step; this is the chain rule's first use in Chapter 7, and Section 2.5 is where its multivariable form was explained.",
+      "rule": "style_guide.md §5 (name the rule an elementary step uses); formatting.md §5a",
+      "suggested_fix": "'... by the product rule and the chain rule (Section~\\ref{sec-ch02-dependence}; \\ref{exr-ch07-pmq-tangent})'.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P3",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s71/src/ch07_01.tex",
+      "line": 84,
+      "quote": "Two limiting cases fix the ends of the scale for any pair of liquids. In pure B the partial molar volume of B is the molar volume of pure B, $V_{\\mathrm{m,B}}^*$, where the asterisk marks a pure substance, as in Chapter~6. The separate pure liquids thus occupy $n_\\mathrm{A}V_{\\mathrm{m,A}}^*+n_\\mathrm{B}V_{\\mathrm{m,B}}^*$. The other limit is a mixture whose partial molar volumes equal the pure molar volumes",
+      "problem": "The paragraph mixes two different kinds of limit: a composition limit (pure B, an end of the x_B scale) and a model (a mixture whose volumes add), which is not an end of any scale. 'Thus' in the third sentence does not follow: the volume of the separate pure liquids is n V* by definition of the molar volume, not because V_B tends to V*_m,B in pure B. A student is left unsure what the 'two limiting cases' are.",
+      "rule": "style_guide.md §5 (limiting cases); voice_textbook.md §6.5",
+      "suggested_fix": "Separate the two ideas: one sentence for the composition limit (in pure B, V_B equals V*_m,B; the asterisk as in Chapter 6), then 'The separate pure liquids occupy n_A V*_m,A + n_B V*_m,B, and a mixture whose partial molar volumes equal these at every composition has volumes that add, as in an ideal mixture (Section 7.2).' Drop 'fix the ends of the scale' and 'thus'.",
+      "confidence": "high"
+    },
+    {
+      "id": "P4",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s71/src/ch07_01_exercises.tex",
+      "line": 28,
+      "quote": "Use the Gibbs--Duhem equation in its mole-fraction form to estimate the change in the partial molar volume of ethanol over the same step, and state whether it rises or falls.",
+      "problem": "The answer depends on where the mole fractions are taken. The solution uses the midpoint (x_B = s71-e4-xm), giving s71-e4-dVB; a student who uses the start of the step (x_B = s71-e4-x1, the natural first reading) gets a different value in the second figure. An exercise must have one unambiguous answer.",
+      "rule": "style_guide.md §12; checker_pedagogy.md (exercises unambiguous)",
+      "suggested_fix": "Add 'taking the mole fractions at the middle of the step' to the question.",
+      "confidence": "high"
+    },
+    {
+      "id": "P5",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s71/src/ch07_01.tex",
+      "line": 313,
+      "quote": "so the equation requires $\\mathrm{d}V_\\mathrm{A}/\\mathrm{d}x_\\mathrm{B}=-(\\val{s71-gd-x}/\\val{s71-gd-xA})$ ... in agreement with the slope of the water curve there.",
+      "problem": "Both curves in the figure come from one fitted density function, so they obey the Gibbs-Duhem equation by construction (the writer note says the script asserts it). Presenting the match with the verdict phrase 'in agreement with', and the integration at line 326 as reproducing 'the value of the water curve there', invites students to read an identity as an experimental confirmation; no number for the water slope is given either. The next sentence then (correctly) says that the real test is on independently measured data, which sits awkwardly with the preceding 'agreement'.",
+      "rule": "voice_textbook.md §1.10 (calibrated hedging, candor about what a model shows)",
+      "suggested_fix": "Say once that both curves come from the same fitted function and so must obey the equation, and present the slope and the integration as showing how the link works rather than as agreement with data.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P6",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s71/src/ch07_01.tex",
+      "line": 331,
+      "quote": "\\textit{Many students picture the partial molar volume of a substance as the room its molecules take up in the mixture, a quantity that could never be negative.}",
+      "problem": "The box addresses a misconception about the partial molar volume but sits at the end of the section, after the Gibbs-Duhem material, about 250 lines from where the student forms the picture (the definition and the 'tank' paragraphs). Placed there, it corrects the idea long after it was formed and interrupts nothing it relates to.",
+      "rule": "formatting.md §5 (boxes near what they serve); checker_pedagogy.md (misconceptions)",
+      "suggested_fix": "Move the box into the 'Measuring partial molar volumes' subsection, directly after the figure discussion (line 142), where the student has just seen partial molar volumes below the pure values. That keeps it away from the Worked example and the In practice box. E7.3's reference to the box is unaffected.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P7",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s71/src/ch07_01_exercises.tex",
+      "line": 4,
+      "quote": "A liqueur base is blended from \\SI{\\val{s71-e1-mB}}{\\gram} of ethanol and \\SI{\\val{s71-e1-mA}}{\\gram} of water",
+      "problem": "E7.1 repeats the Worked example and its Your turn with a third set of masses; the forward calculation of V = n_A V_A + n_B V_B is practiced three times, while the reverse question the packet suggested (how much of one liquid to add to reach a stated volume) is not practiced at all.",
+      "rule": "checker_pedagogy.md (the set covers the section's content); packet §10",
+      "suggested_fix": "Turn E7.1 into the reverse question, for example the mass of water to add to a stated mass of ethanol to make a stated volume at a given composition, with V_A and V_B supplied.",
+      "confidence": "low"
+    },
+    {
+      "id": "P8",
+      "category": "math-scaffold",
+      "severity": "suggestion",
+      "file": "sandboxes/s71/src/ch07_01_solutions.tex",
+      "line": 56,
+      "quote": "${}=\\val{s71-e6-nA}\\times(-\\val{s71-e6-dmuA})+\\val{s71-e6-nB}\\times(-\\val{s71-e6-dmuB})\\ \\mathrm{kJ}$ ${}=-\\SI{\\val{s71-e6-dG}}{\\kilo\\joule}$",
+      "problem": "Two small skipped steps in the E7.6 solution: the two products are not shown (the key s71-e6-nAdmuA exists but is unused), and in (b) kJ mol-1 times mol is set equal to a value in J without the conversion. Section 5a asks that no 'obvious' algebra be skipped.",
+      "rule": "style_guide.md §5a",
+      "suggested_fix": "Show the two products before the sum, and write the kJ result before converting to J in (b).",
+      "confidence": "medium"
+    },
+    {
+      "id": "P9",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s71/src/ch07_01.tex",
+      "line": 54,
+      "quote": "The large tank of the previous paragraph measures this slope directly,",
+      "problem": "The tank is introduced two paragraphs and a Math note earlier, not in the previous paragraph; a student looking back for it lands on the definition paragraph.",
+      "rule": "style_guide.md §5 (clear reference)",
+      "suggested_fix": "'The large tank at the start of this subsection measures this slope directly,'.",
+      "confidence": "high"
+    }
+  ]
+}

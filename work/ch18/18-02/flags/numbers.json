@@ -1,0 +1,110 @@
+{
+  "checker": "numbers",
+  "section": "18.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "summary": "Script rerun on a scratch copy (python -I): compute/out/ch18_02.tex and both CSVs byte-identical to SB. Every \\val key exists; every printed chain in text, table, Example 18.1, captions, alt text, long descriptions, P18.1-P18.6, C18.1-C18.3 and solutions recomputed by hand and by script and follows from printed inputs (exceptions below). Registry inputs (He I, He II, Li I, Li II, Li III, Na I IEs; Li I levels; H electron affinity; constants) identical to book/registry/data.json. si_comma_check: 0 hits. Split displays in the PDF (Hamiltonian, E_exp, first-order sum, E(Z_eff), variational E) keep every factor. Registry findings: N3 handled (no Li level beyond four figures, no source in text), N5 handled for helium, N6 handled (no He I level; 0.01 percent holds for both isotopes), N11 not used.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s182/src/ch18_02.tex",
+      "line": 60,
+      "quote": "where the hartree is $E_\\mathrm{h}=\\SI{\\val{s182-Eh-eV}}{\\electronvolt}$ (prints 27.2114 eV); line 336 $hcR_\\infty=E_\\mathrm{h}/2$ ${}=\\SI{\\val{s182-hcR-eV}}{\\electronvolt}$ (13.6057 eV)",
+      "problem": "The hartree prints as 27.2114 eV here but as 27.211 eV in 17.1 (s171-Eh-eV), 18.1 (s181-ehev), 18.3 (s183-c2-eh), 19.2 and 20.3 (s203-EheV). The writer's reason (printed-from-printed chains) does not require the sixth figure: with E_h = 27.211 eV and hcR_inf = 13.606 eV every printed result of the section is unchanged (79.005/27.211 = 2.9034; 108.8, 74.8, 77.5, 79.0, 34.0, 2.66, 28.7, 0.74, 0.5277, 23.07 eV; Z_eff 1.26, 1.02, 1.00, 1.84; n* 2.596, 2.956, 2.999; H n = 3 1.512), checked in a scratch script. hcR_inf is 13.6057 in 17.1 but 13.606 in 18.3; with E_h = 27.211 the display 'E_h/2 = 13.6057' would no longer follow from the printed E_h.",
+      "rule": "brief: values shared with Chapters 0-17 and the other Chapter 18 drafts print the same way; constants to four figures unless a chain needs more",
+      "suggested_fix": "In ch18_02.py print EH_P = sig(EH, 5) (27.211) and HCR_P = 27.211/2 to five figures (13.606, as 18.3), and change the printed-from-printed asserts to those values (all still pass by my check). The chapter reader decides whether 17.1's 13.6057 should become 13.606 too.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s182/compute/ch18/ch18_02.py",
+      "line": 370,
+      "quote": "Figure 18.2 long description: \"The 2s curve has a small inner maximum at 0.77 Bohr radii\"",
+      "problem": "Wrong last digit. For the hydrogen-like 2s function with charge 1 the radial distribution peaks at r = (3 - sqrt 5) a_0 = 0.764 a_0, which rounds to 0.76. The script takes the argmax on a 0.005 grid (0.765) and rounds that half up to 0.77. The outer maximum and the 2p maximum are asserted against their analytic values; the inner one is not.",
+      "rule": "agents/checker_numbers.md (each printed value correct); spec/figures_and_accessibility.md §5 (numbers in long descriptions come from the script)",
+      "suggested_fix": "inner = (3 - 5**0.5) / Z_OUT (assert the grid value is within 0.005), printed 0.76.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s182/src/ch18_02.tex",
+      "line": 242,
+      "quote": "Repeat the calculation for the two-electron ion $\\mathrm{Li^+}$ ($Z=3$), whose measured energy is $-\\val{s182-li-Eexp}\\,E_\\mathrm{h}$ ... comes within \\val{s182-li-dev-var}\\% of experiment (line 310); P18.2 'has the measured energy'; solution P18.2 'from experiment'",
+      "problem": "Both inputs of the Li+ energy, the Li II and Li III ionization energies, carry ASD's '(' flag in the registry ('determined from an ab-initio calculation'), so -7.27984 E_h is a calculated value, not a measurement. Registry finding N5 allowed 'measured' for helium only because He I is measured; for Li+ neither term is. The number is fine; the word is not supported by the source.",
+      "rule": "agents/checker_numbers.md (flag a value with a source that does not support it); work/ch17/flags_registry.json N5",
+      "suggested_fix": "Call it 'the accurate energy' (or 'the energy from accurate calculations of its two ionization energies') in the Your turn, line 310, P18.2 and its solution, and 'from the accurate energy' for the deviations; keep 'measured' for helium.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s182/src/ch18_02.tex",
+      "line": 379,
+      "quote": "In hydrogen the level with $n=3$ is bound by \\SI{\\val{s182-h-n3}}{\\electronvolt} (1.512 eV)",
+      "problem": "1.512 eV is hcR_inf/9, the infinite-nuclear-mass model. Real hydrogen, from the stored H I levels (limit 109678.772 minus the n = 3 row 97492.304 cm-1), is bound by 1.511 eV. The sentence sets the measured lithium 3d binding (1.513 eV) beside 'hydrogen', so a reader who checks against hydrogen's spectrum finds a different last digit. The point (3d is hydrogen-like) holds either way.",
+      "suggested_fix": "Either 'A hydrogen-like level with n = 3 and a charge of 1 is bound by hcR_inf/9 = 1.512 eV', or compute 1.511 eV from species.H.energy_levels_asd.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s182/src/ch18_02_solutions.tex",
+      "line": 68,
+      "quote": "(b) For helium the kinetic energy is $\\val{s182-var-exact}\\,E_\\mathrm{h}=\\val{s182-ex-kin}\\,E_\\mathrm{h}$ and the potential energy $-\\val{s182-c2-V-frac}\\,E_\\mathrm{h}=-\\val{s182-c2-V}\\,E_\\mathrm{h}$",
+      "problem": "Part (a) has just shown that the potential energy is 2E; with E printed as -2.8477 E_h a student gets -5.6954 E_h, while the solution prints -5.6953 E_h (correct rounding of -729/128 = -5.6953125). The printed result does not follow from the printed input in the last digit.",
+      "suggested_fix": "Print the exact decimals, which are short here (729/256 = 2.84765625, 729/128 = 5.6953125), or add 'twice -729/256 E_h' so that the reader works from the fraction.",
+      "confidence": "high"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s182/compute/ch18/ch18_02.py",
+      "line": 429,
+      "quote": "long description: \"its main maximum at {fix(outer2s, 2)}\" (5.24) against text line 370 \"at $\\val{s182-f2-outer2s}\\,a_0$\" (5.2)",
+      "problem": "The same quantity prints with two precisions in one section (5.24 in the Figure 18.2 long description, 5.2 a_0 in the text). The writer's own rule is one printed value per quantity.",
+      "suggested_fix": "Use s182-f2-outer2s (5.2) in the long description, or print 5.24 in both.",
+      "confidence": "high"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s182/src/ch18_02.tex",
+      "line": 51,
+      "quote": "first ionization energy, \\SI{\\val{s182-ie1}}{\\electronvolt} (24.587 eV); lithium 5.392 eV, sodium 5.139 eV, 2p level 1.848 eV",
+      "problem": "For the chapter reader, no change needed here: 18.3 prints the same measured quantities to 0.01 eV (He 24.59, Li 5.39, Na 5.14, Li 2s-2p 1.85 eV) and 20.3 prints He 24.59 eV, while 18.2 prints three decimals (as 17.1 does for He II, 54.418, and 19.4 for Li 5.392 and Na 5.139). 18.2's precision is forced by its chains: 24.59 + 54.42 = 79.01 eV gives -2.9036 E_h, not the -2.9034 E_h that 20.3 prints, and 1.513 against hydrogen's 1.512 needs the third decimal.",
+      "suggested_fix": "Chapter reader: accept the difference (a two-decimal IE table in 18.3) or print 18.3's He, Li and Na values to 0.001 eV.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s182/compute/ch18/ch18_02.py",
+      "line": 467,
+      "quote": "val.add(\"s182-p5-frac\", f\"{100 * repv / E_exp:.0f}\"); also s182-p5-frac-fo, s182-p6-pct, s182-f2-ratio, s182-f2-corepct, s182-p1-kJ (\",.0f\")",
+      "problem": "Six printed values are rounded with Python's format (round-half-even on the binary value) instead of the shared sig() or the script's fix() (half up on the decimal string). All six are correct now (36.33, 43.05, 63.64, 9.64, 90, 7622.8; none sits on a half), but the section's rounding then has two rules. The local fix() is a decimal-place companion of sig(), not a copy of it, and is fine.",
+      "suggested_fix": "Use fix(x, 0) or sig() for these keys (and format 7,623 from the rounded string).",
+      "confidence": "medium"
+    }
+  ]
+}

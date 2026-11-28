@@ -1,0 +1,84 @@
+{
+  "checker": "numbers",
+  "section": "registry 21-22",
+  "status": "complete (2026-11-15). Every new entry was checked against its source page: CCCBDB (SO2, CO2, NH3, CH4, CH2O, OCS, HCN, CH3OH, acetone, formic acid, C2H2, C2H4, C2H6, N2, O2, I2, I), WebBook Huber-Herzberg (HBr, HI, Cl2 with note 17, HCl notes 27/29/30/35, CO A state with notes 50/51/53), the CDMS catalog c028503.cat (all 40 lines compared by script: no mismatch) and its documentation, CDMS 'Molecules in Space', JPL d017002, NIST AWIC (Br), OMLC hemoglobin, Jubran 2015, NOAA AGGI, NASA Earth Fact Sheet. All values, units and conditions agree with their sources. NUBASE2020 could not be opened (HTTP 402 at IAEA); the stored spins are the standard values. No new history entries were added. Derivations re-run in a scratch script: all reproduce except N1 and N2.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "work/ch21/registry_values.md",
+      "line": 126,
+      "quote": "Straight line through the first 5 intervals extrapolates to 28045 cm⁻¹ (40% too high, the \"six lowest levels\" view); through all 40 intervals, zero at v + 1 = 66.5 and an area of 19178 cm⁻¹ (4% below D_0 = 20001 cm⁻¹)",
+      "problem": "The two Birge–Sponer areas do not reproduce with the standard rule D_0 = sum of Delta G(v + 1/2) from v = 0: they integrate the fitted line from v + 1 = 1, which drops half an interval at the start. Summing the line from v = 0 (equivalently, the area under Delta G against v + 1/2 from 0) gives 19471 cm⁻¹ (2.6% below D_0) for all 40 intervals and 28323 cm⁻¹ (42% high) for the first five. Intercept 594.25 cm⁻¹, slope -8.9323 cm⁻¹, zero at v + 1 = 66.5, G(0) = 279.17, Delta G(1/2) = 554.35, Delta G(39 1/2) = 182.78 and G(40) - G(0) = 16446 cm⁻¹ (82.2% of D_0) all reproduce.",
+      "suggested_fix": "Let the 22.3 script compute the area as the sum of the fitted Delta G(v + 1/2) from v = 0 (or the triangle under Delta G against v + 1/2 from 0) and state that convention in the Derivation box.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "work/ch21/registry_values.md",
+      "line": 163,
+      "quote": "Wien peak at 288 K = 10.06 µm (994 cm⁻¹); the CO2 bend at 667 cm⁻¹ is 14.99 µm, on the long-wavelength flank of the outgoing infrared",
+      "problem": "994 cm⁻¹ is 1/lambda_max, not the peak of the Planck curve per wavenumber, which lies at 2.821 k_B T/(hc) = 565 cm⁻¹ at 288 K (500 cm⁻¹ at 255 K). Figure 22.5-2 is planned on a wavenumber axis with the band at 667 cm⁻¹; there the bend sits close to the maximum of the emission, not on a flank. A writer copying '994 cm⁻¹' would misplace the peak.",
+      "suggested_fix": "Have the script print the per-wavenumber peak (565 cm⁻¹ at 288 K) for a wavenumber axis and keep 10.06 µm only for a wavelength axis; never convert lambda_max into a wavenumber peak.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "work/ch21/registry_values.md",
+      "line": 85,
+      "quote": "J = 1–0 115271.2018; J = 40–39 4675679.3077",
+      "problem": "4675679.3077 MHz is the J = 41–40 line (41st line of c028503.cat). The J = 40–39 line is 4564005.6399 MHz, which is what the registry stores as its last line (J_upper 40, g_upper 81). The registry is right; the note is wrong, and writers read the note.",
+      "suggested_fix": "Read the end of the range from the registry: J = 40–39 at 4564005.6399 MHz.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "work/ch21/registry_values.md",
+      "line": 162,
+      "quote": "Black body from those inputs 255.1 K, not the printed 254.0 K.",
+      "problem": "Confirmed on the fact sheet (last updated 15 November 2024): Bond albedo 0.294, solar irradiance 1361.0 W/m2, black-body temperature 254.0 K. The printed 254.0 K follows from A = 0.306 (254.03 K), apparently an earlier albedo that the sheet did not recompute. The registry values match the source; this only explains the 1 K gap.",
+      "suggested_fix": "In the 22.5 energy-balance figure, compute T from S and A (255.1 K) and do not print 254.0 K beside them.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "work/ch21/registry_values.md",
+      "line": 213,
+      "quote": "HBr, HI, Br and NO 0 K enthalpies were not fetched (CCCBDB rate limit, error 1015), so D_0 of HBr and HI is not derivable from the registry.",
+      "problem": "The CCCBDB pages open now. Hfg(0 K), all CODATA: HBr -28.44 ± 0.16, HI 28.68 ± 0.10, Br 117.93 ± 0.12 kJ/mol (https://cccbdb.nist.gov/exp2x.asp?casno=10035106, casno=10034852, casno=10097322). With the stored H (216.04) and I (107.16): D_0(HBr) = 362.41 kJ/mol (3.756 eV), D_0(HI) = 294.52 kJ/mol (3.052 eV).",
+      "suggested_fix": "A registry agent can add the three dHf_0_g_cccbdb entries if Table 1 of 22.3 needs D_0 for HBr and HI.",
+      "confidence": "high"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "work/ch21/registry_values.md",
+      "line": 201,
+      "quote": "Earth's outgoing infrared spectrum (Figure 22.5-2): no open data set checked.",
+      "problem": "A measured open data set exists: 'Aqua AIRS Level 3 Spectral Outgoing Longwave Radiation (OLR) Monthly' (Huang et al.), NASA GES DISC, doi:10.5067/5P7KQ31XI7XJ, all-sky and clear-sky OLR in 10 cm⁻¹ bands, 2002 to 2026, listed on data.nasa.gov as public, U.S. government work. Download probably needs a free Earthdata login (not tried). A CC BY 4.0 IASI-based spectral flux data set is listed at WDC Climate (not opened).",
+      "suggested_fix": "Editor-in-chief decides whether Figure 22.5-2 shows measured AIRS data or stays computed.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "work/ch21/registry_values.md",
+      "line": 204,
+      "quote": "Raman spectroscopy in a museum or pharmacy (22.4 In practice): no open peer-reviewed source with a number found (only vendor pages).",
+      "problem": "A candidate exists: K. Retko et al., 'Material characterisation of a painted beehive panel by advanced spectroscopic and chromatographic techniques in combination with hyperspectral imaging', Heritage Science 8, 120 (2020), doi:10.1186/s40494-020-00468-y, CC BY 4.0 (license from Crossref). Its Figure 4 caption identifies ultramarine by its Raman band at 547 cm⁻¹ (785 nm excitation). I read the caption only through a search snippet; the full text is behind a cookie wall, so a registry agent must read it before use.",
+      "suggested_fix": "Registry agent: read the article and store the band with figure and page locator if the box goes ahead.",
+      "confidence": "medium"
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "checker": "style",
+  "section": "Chapter 12 (v2 diff, sandbox sandboxes/v2c12)",
+  "rule_hashes": {
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "05672ad60e3a7705ffdcfc4f38324076048aed66c4989a512f2f097447c54ba2",
+    "spec/formatting.md": "cac7f46d71128147999ee9be698ff968e8bcbb2cd57bd2ce297b814ad2c87421",
+    "work/v2/decisions.md": "40f8f05a103397d01f4e4d3bcbf10295989ead1bf4958fc8abf44a21016cc767",
+    "agents/checker_style.md": "de5ce57099e45b6f4cbd41ebd58e714135e65ed74ff8ffc2391981c9c402fdbf",
+    "agents/checker_pedagogy.md": "695aa8c44e54e4d991bcc4b785f2895fb8867b1252109384eb818068a5b65ba0",
+    "work/v2/prompts/checkers.md": "4210bccad23f3099e835cfb08e96574dad7c8f3e0da508fe9189f5e94482fc31"
+  },
+  "notes": "prose_stats.py, v1 -> v2: 12.1 words 3411 -> 3422, median 18 -> 18, short sentences 4.7 -> 4.7 per 1k, short openers 0 -> 0, colons 0.3 -> 0.3 per 1k; 12.2 words 3745 -> 3797, median 20 -> 20, short 3.7 -> 3.7 per 1k, short openers 1 -> 1 (unchanged v1 sentence), colons 0.3 -> 0.3 per 1k. Regression compare: 38 differences, 0 untraced. D23 scan of all chapter files: one missed site, in new text (S2). No British forms in the book files. Every triage change item has a letter entry; PC-861, PC-862 (second half) and PC-894 are deferred with reasons.",
+  "flags": [
+    {
+      "id": "S1",
+      "category": "style",
+      "severity": "should-fix",
+      "file": "work/v2/letter/ch12.md",
+      "line": 129,
+      "quote": "Seven printed values change in their last digit: in the Your turn of Example 12.1 the denominator 5.573 → 5.574 × 10⁻¹⁴ N and the mean free path of argon 7.432 → 7.431 × 10⁻⁸ m; …",
+      "problem": "s121-yt-den-m and s121-yt-lam-m appear only in compute/out/ch12_01.tex. No source file prints them, neither in the sandbox nor in v1.0 (the Your turn prints only d, the measured D, the answer D and the ratio). So five printed values change, not seven. The changelog row for compute/ch12/ch12_01.py (\"Printed values changed: s121-yt-den-m …; s121-yt-lam-m …\") makes the same mistake.",
+      "rule": "work/v2/prompts/checkers.md (letter accurate to the diff)",
+      "suggested_fix": "\"Five printed values change in their last digit: in the In practice box … (two unprinted intermediates of the Your turn of Example 12.1, the denominator and the mean free path of argon, also change).\" Reword the changelog row the same way.",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "style",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c12/src/ch12_02.tex",
+      "line": 115,
+      "quote": "Suppose that at $t=0$ a thin layer of B is placed across the plane $x=0$ of a column of still liquid long enough that its ends play no part, for example …",
+      "problem": "The PC-124 rewording moved \"at t=0\" to the front of the clause. It now runs straight into \"a thin layer\" with no comma, the \"For l=0 the …\" case that D23 removes everywhere else in the chapter. The D23 pass was done before this edit and did not catch it.",
+      "rule": "style_guide.md §7 (D23)",
+      "suggested_fix": "\"Suppose that at $t=0$, a thin layer of B is placed across the plane $x=0$ of a column of still liquid long enough that its ends play no part, for example …\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S3",
+      "category": "voice",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c12/src/ch12_02.tex",
+      "line": 34,
+      "quote": "its solution is not a number but a whole profile that changes in time, fixed by the profile at the start and by what happens at the ends of the column or tube that holds the solution.",
+      "problem": "The new clause gives \"solution\" two meanings in one sentence: the solution of the equation, then the liquid. A student meets the second one just as the Math note explains the first.",
+      "rule": "voice_textbook.md §6.8 (odd word choices); style_guide.md §1 (precise, plain)",
+      "suggested_fix": "\"… fixed by the profile at the start and by what happens at the ends of the column or tube that holds the liquid.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S4",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c12/src/ch12_02_practice.tex",
+      "line": 19,
+      "quote": "(a) How long does it take to diffuse \\SI{\\val{s122-p2-x}}{\\milli\\metre} along one direction?",
+      "problem": "PC-061 reworded P12.10(b) (v1) because \"How long does a water molecule take … to wander 1 mm along one direction?\" reads as an arrival time. The next item, P12.11(a) (v1), asks the same question in the same form and is unchanged. The letter says P12.11(a) \"already define[s] [its] time as t=x²/2D\", but only its solution does, not the prompt. Two neighboring items now treat one question differently.",
+      "rule": "checker_pedagogy.md (items unambiguous); checkers.md (e), letter accurate",
+      "suggested_fix": "Either \"(a) After what time does the root-mean-square displacement along one direction reach 1 mm?\" (the same edit as P12.10(b), with no change to the numbers), or keep the prompt and correct the letter to say that the solution of P12.11(a), not its prompt, uses t=x²/2D.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S5",
+      "category": "voice",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c12/src/ch12_02.tex",
+      "line": 254,
+      "quote": "We estimate the time at which the one-dimensional root-mean-square displacement, along the axis across the cleft, equals the cleft height. … an exact arrival time would also depend on what the membranes do.",
+      "problem": "The comma-flanked insertion sits between subject and verb, the construction style_guide.md §3 advises against. \"What the membranes do\" is vague where one concrete phrase would teach the point (absorbing versus reflecting walls).",
+      "rule": "style_guide.md §3; voice_textbook.md §1.10 (say what a model misses)",
+      "suggested_fix": "\"We estimate the time at which the root-mean-square displacement along the axis across the cleft equals the cleft height. By Eq. 12.9, with x equal to the height, this time is t=x²/2D; an exact arrival time would also depend on whether the membranes take up the molecules or turn them back.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S6",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c12/src/ch12_02.tex",
+      "line": 250,
+      "quote": "Estimate the time a glutamate molecule needs to cross a cleft \\SI{\\val{s122-ex-h}}{\\nano\\metre} high",
+      "problem": "The opener was changed from \"A glutamate molecule diffuses across\" to \"Glutamate molecules spread across\" so that it no longer reads as one molecule's arrival time (letter, PC-061). The example's own prompt, which delivers that number, keeps the one-molecule reading. The new Method answers it, so this is minor.",
+      "rule": "checkers.md (e), ripple of a change",
+      "suggested_fix": "Leave as is (the Method now says what is computed), or write \"Estimate the time glutamate needs to spread across a cleft … high\".",
+      "confidence": "low"
+    },
+    {
+      "id": "S7",
+      "category": "voice",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c12/src/ch12_01_solutions.tex",
+      "line": 125,
+      "quote": "(the \\val{s121-tab-he-r1} of helium is for $^{3}\\mathrm{He}$ in $^{4}\\mathrm{He}$, whose different masses raise it)",
+      "problem": "\"whose different masses raise it\" is awkward: the antecedents of \"whose\" and \"it\" are unclear. It also lands in the middle of a sentence that is already about 45 words long.",
+      "rule": "voice_textbook.md §1 (rhythm); style_guide.md §3",
+      "suggested_fix": "\"… for nitrogen; the \\val{s121-tab-he-r1} of helium is for the lighter $^{3}\\mathrm{He}$ diffusing in $^{4}\\mathrm{He}$, which raises it. The measured $\\kappa M/(\\eta C_{V,\\mathrm{m}})$ is …\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S8",
+      "category": "voice",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c12/src/ch12_01_solutions.tex",
+      "line": 3,
+      "quote": "Both rise, by the same factor. In the sealed vessel, the number density, and with it the mean free path of hard spheres, stays fixed, so only the mean speed grows, as $T^{1/2}$, and $D$ and $\\eta$ both follow it.",
+      "problem": "The second sentence of the new D47 answer has six commas around two nested insertions and reads choppy. The comma in \"Both rise, by the same factor\" is not needed.",
+      "rule": "voice_textbook.md §1.12 (rhythm); style_guide.md §3",
+      "suggested_fix": "\"Both rise by the same factor. In the sealed vessel, the number density stays fixed and so does the mean free path of hard spheres; only the mean speed grows, as $T^{1/2}$, and $D$ and $\\eta$ follow it.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S9",
+      "category": "voice",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c12/src/ch12_02.tex",
+      "line": 493,
+      "quote": "Most cells of an animal consume oxygen, … Most cells of a large animal must instead lie close to a capillary",
+      "problem": "After PC-671 and NEW-ch12-1, two of the six sentences of the short In practice box both open on \"Most cells of …\", which reads mechanical.",
+      "rule": "voice_textbook.md §1.12",
+      "suggested_fix": "Keep the first sentence. Make the second \"In a large animal, most cells must instead lie close to a capillary, …\"",
+      "confidence": "low"
+    },
+    {
+      "id": "S10",
+      "category": "style",
+      "severity": "suggestion",
+      "file": "work/v2/letter/ch12.md",
+      "line": 141,
+      "quote": "Commas after introductory phrases … in about twenty sentences of the text, practice items and solutions",
+      "problem": "Several small inaccuracies and slips in the letter. (1) The diff has 27 D23 commas (8 in 12.1, 7 in its solutions, 8 in 12.2, 4 in its solutions), not about twenty. (2) The PC-777 entry says the solution of P12.12(c) \"is now two sentences\", but part (c) has three (the old semicolon sentence became two, followed by the unchanged closing sentence). (3) Serial commas are missing in \"Fig. 12.4, P12.11(a) and C12.5(c)\", \"the 7.6% rise in viscosity and the 8% smaller radius\", \"the compression of nitrogen and the caption\", and \"text, practice items and solutions\". (4) The changelog uses single quotes: \"In practice 'Argon between the panes'\" (changelog line 41).",
+      "rule": "checkers.md (letter accurate, plain); style_guide.md §7, §7a; CLAUDE.md rule 9",
+      "suggested_fix": "\"in 27 sentences\"; \"the old semicolon sentence is now two sentences\"; add the serial commas; use double quotation marks in the changelog row.",
+      "confidence": "high"
+    }
+  ]
+}

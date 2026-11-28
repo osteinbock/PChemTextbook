@@ -1,0 +1,43 @@
+{
+  "checker": "build",
+  "section": "Chapter 24",
+  "scope": "Build checker (Opus 5.5, claude-opus-5-5), 2026-11-22, about 01:37-03:05 ET, sandbox sandboxes/v2c24 (short book, Chapter 24 only), as it stood after the lead's fix step (sources and compute/out 01:36; compute/out postdates every source). The lead's print PDF (01:34) predated the fix-step edits and there was no HTML build, so both editions were rebuilt: build_print.ps1 (01:39-01:59, 58 pages) and build_html.ps1 (01:40-01:51, 30 pages, Conversion complete, leftovers 0 on every page). Print: book_print.log has no undefined or multiply defined references and no overfull boxes (underfull boxes only); veraPDF 1.30.4 PDF/UA-2: PASS; tools/column_gaps.py on the whole PDF: 0 columns. Pages 6, 12 and 46 inspected: Figure 24.2 floats to the top of the column beside the start of 24.2; Eq. 24.12 on one line fits the print column; the C24.7(a) align renders cleanly. axe-core 4.14 (tools/axe/headless_axe.mjs, audit_all.js filtered to the changed pages Ch24, Ch24.S1-S3, Ch24.Sx1-Sx2, Chx6.Sx1 solutions, Chx5.Sx1 data collection (registry change), Chx3.Sx4, Chx7, idx, index; 12 pages, 48 runs at 320 and 1000 px, details closed and open): 0 violations; page overflow at 320 px on Ch24.S3 and Chx6.Sx1 (flags B1, B2). tools/v2_reflow_check.py on the same pages: 2 pages with page-level overflow, FAIL 2, OVERHANG 1 (Eq. 24.11, as in v1), OK-SCROLL 3 (Table 24.1 and the data tables of Figs. 24.1 and 24.3, as in v1). The same check on v1 (book/html, Ch24 pages): 0 page overflow, FAIL 0, OVERHANG 2 (24.11 and the split T1 equation), OK-SCROLL 3. The 90-degree pulse display (OS [133]) has no hit. Figure 24.2 (OS [061]): alt text 146 characters, says what and the message; long description 137 words, matches the CSV and the rendered figure (OH at 2.60 ppm, triplet panel alone); no overlapping labels in the PDF; CSV identical in figures/ and html/; no palette change. Index (PC-753): 'FID, see free-induction decay', 'T1, see longitudinal relaxation', 'T2, see transverse relaxation' in book_print.ind and idx.html. Regression compare.py: 77 differences, 2 untraced (flag B3). The axe audit of the whole folder first stalled because the shared server on port 8770 stopped; a private server on port 8794 was used and stopped afterward. axe.min.js was copied into html/ and removed afterward. One orphaned headless Chrome (pid 25136) and its node runner (pid 35744) from the stalled audit could not be stopped (permission denied); they are idle.",
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "error",
+      "file": "sandboxes/v2c24/src/ch24_03.tex",
+      "line": 177,
+      "quote": "M_z(t)=M_0-\\bigl[M_0-M_z(0)\\bigr]\\mathrm{e}^{-t/T_1},",
+      "problem": "Eq. 24.12, joined onto one line by pass 15, is 357 px wide in the HTML and widens Ch24.S3 to 368 px at 320 px (reflow failure, closed and open). The changelog says it fits 320 px; it does not. In v1 the split form stayed inside the viewport (OVERHANG only), so this is a regression.",
+      "rule": "figures_and_accessibility.md (320 px reflow, WCAG 1.4.10); checkers.md build scope",
+      "suggested_fix": "Break it again, but not before the lone factor: for example an align with M_z(t)&=M_0\\nonumber\\\\ &\\quad-\\bigl[M_0-M_z(0)\\bigr]\\mathrm{e}^{-t/T_1}, and confirm with tools/v2_reflow_check.py; if that still passes the viewport, the v1 break is the one known to fit.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "error",
+      "file": "sandboxes/v2c24/src/ch24_03_solutions.tex",
+      "line": 91,
+      "quote": "D(t)&=\\exp\\left(-\\frac{t}{T_{1,\\mathrm{g}}}\\right)-\\exp\\left(-\\frac{t}{T_{1,\\mathrm{w}}}\\right),\\\\",
+      "problem": "The new C24.7(a) align (PC-876) is 313 px wide in the HTML and widens the Chapter 24 solutions page (Chx6.Sx1) to 324 px at 320 px (reflow FAIL, closed and open; axe audit overflow too). The widest row is the D(t) line with its two exp terms.",
+      "rule": "figures_and_accessibility.md (320 px reflow, WCAG 1.4.10)",
+      "suggested_fix": "Break the D(t) row before its minus sign as the dD/dt row already is (D(t)&=\\exp(...)\\\\ &\\quad-\\exp(...)), then rerun tools/v2_reflow_check.py on Chx6.Sx1.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c24/src/ch24_03_solutions.tex",
+      "line": 28,
+      "quote": "After a 90° pulse, $M_z(0)=0$ ... By Eq.~\\ref{eq-ch24-pul-gradient}, the frequency changes by",
+      "problem": "compare.py now reports 77 differences, 2 untraced: solutions prc-ch24-pul-recover (line 28) and prc-ch24-pul-head (line 38) gained introductory commas (D23, pass 2) in the fix step, but the changelog has no row for them (the other checkers saw 0 untraced).",
+      "rule": "common.md rule 2 (no unexplained change)",
+      "suggested_fix": "Add the two D23 comma changes to the ch24_03_solutions.tex row of work/v2/changelog/ch24.md.",
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,519 @@
+% Capítulo 19, sección 19.2 Un electrón, dos núcleos (traducción al español, 2026-11-24; de book/src/ch19_02.tex, commit 0130b9a0).
+% Cada número llega por \val{s192-...} desde compute/ch19/ch19_02.py.
+\section{Un electrón, dos núcleos}\label{sec-ch19-lcao}
+\keyidea{La suma y la diferencia de los orbitales 1s de dos átomos dan un orbital enlazante, que
+mantiene unido el $\mathrm{H_2^+}$, y un orbital antienlazante, que sube más de lo que baja el
+enlazante, porque los orbitales se solapan.}
+Si quitamos un electrón a una molécula de hidrógeno, los dos protones siguen unidos. El ion
+$\mathrm{H_2^+}$ necesita $D_0=\SI{\val{s192-D0-ev}}{\electronvolt}$
+(\SI{\val{s192-D0-kj}}{\kilo\joule\per\mole}) para separarse en un átomo de hidrógeno y un protón,
+con $D_0$ definida como en la sección~\ref{sec-ch19-pairbond}. Es el \val{s192-D0-pct}\,\% de los
+\SI{\val{s192-D0-H2-ev}}{\electronvolt} (\SI{\val{s192-D0-H2-kj}}{\kilo\joule\per\mole}) que
+necesita el $\mathrm{H_2}$. Un solo electrón compartido forma, por tanto, más de medio enlace, y no
+hace falta ningún par de electrones, aunque el enlace es más laxo: mide unos
+\SI{\val{s192-re-spec}}{\pico\metre}, frente a los \SI{\val{s192-r-H2-pm}}{\pico\metre} del
+$\mathrm{H_2}$, ambos valores obtenidos por espectroscopia. Con un electrón y dos núcleos, el
+$\mathrm{H_2^+}$ es la molécula más sencilla que existe, y el orbital de su electrón es toda su
+función de onda electrónica.
+
+Construimos ahora el orbital molecular más sencillo para este electrón, una suma de los orbitales
+1s de los dos átomos, y dejamos que el principio variacional de la sección~\ref{sec-ch18-approx}
+elija cuánto contiene de cada uno. El cálculo da dos orbitales con dos energías: un orbital
+enlazante, que mantiene unido el ion, y un orbital antienlazante, que lo separa y sube más de lo que
+baja el enlazante. Este modelo de dos orbitales es también el primer peldaño de una escalera de
+funciones de prueba mejores, cuyos pozos se profundizan hacia el medido sin llegar nunca a
+sobrepasarlo.
+
+\subsection{Un orbital de prueba a partir de dos átomos}
+
+Cuando los dos protones están muy separados, el electrón ocupa el orbital 1s de uno de ellos,
+$\varphi_\mathrm{A}$ en el núcleo A o $\varphi_\mathrm{B}$ en el núcleo B, con la energía
+$E_\mathrm{1s}=-E_\mathrm{h}/2$ de un átomo de hidrógeno, donde
+$E_\mathrm{h}=\SI{\val{s192-Eh-eV}}{\electronvolt}$ es el hartree de la
+sección~\ref{sec-ch17-hydrogen}. Cuando los protones se acercan, el electrón pertenece a ambos, pero
+cerca de cada núcleo su función de onda debería seguir pareciéndose al orbital 1s de ese núcleo,
+porque allí domina la atracción del protón más cercano. La función más sencilla con ambas
+propiedades es una suma ponderada de los dos orbitales atómicos,
+\begin{equation}
+  \psi=c_\mathrm{A}\varphi_\mathrm{A}+c_\mathrm{B}\varphi_\mathrm{B},
+  \label{eq-ch19-lca-trial}
+\end{equation}
+una \term{combinación lineal de orbitales atómicos} (\term{CLOA}; también LCAO, por sus siglas en
+inglés), en la que $c_\mathrm{A}$ y $c_\mathrm{B}$ son números.
+
+Una función de onda de un electrón que se extiende por toda una molécula es un \term{orbital
+molecular}. Como en la sección~\ref{sec-ch19-pairbond}, $\varphi$ designa un orbital centrado en un
+átomo, y $\psi$, un orbital de la molécula. Los núcleos permanecen fijos a una distancia $R$, como
+permite la aproximación de Born-Oppenheimer (sección~\ref{sec-ch19-pairbond}), y repetimos el
+cálculo para cada $R$. Con un solo electrón, la energía orbital $E$ es la energía electrónica de la
+molécula.
+
+La función de prueba de la ecuación~\ref{eq-ch19-lca-trial} es una conjetura, y el principio
+variacional permite contrastarla. La energía calculada con cualquier función de prueba es
+igual o superior a la verdadera energía del estado fundamental, por lo que los mejores coeficientes
+son los que hacen mínima la energía. Como los dos núcleos son iguales, cabría esperar que el
+electrón se compartiera por igual, con $c_\mathrm{A}=c_\mathrm{B}$. Igualar a cero las pendientes de
+la energía confirma que esta es la energía más baja, pero encuentra también una segunda solución,
+$c_\mathrm{A}=-c_\mathrm{B}$, la energía más alta que permiten los dos orbitales, y esta segunda
+combinación sube más de lo que baja la primera.
+
+\subsection{Tres integrales que determinan el enlace}
+
+La energía de la función de prueba depende del hamiltoniano, y el nuestro es el hamiltoniano
+electrónico del $\mathrm{H_2^+}$, formado por la energía cinética del electrón y su atracción hacia
+ambos núcleos,
+\begin{eqchain*}
+  \hat{H}&=-\frac{\hbar^2}{2m_\mathrm{e}}\nabla^2-\frac{e^2}{4\pi\varepsilon_0r_\mathrm{A}}\eqbreak
+  &\quad{}-\frac{e^2}{4\pi\varepsilon_0r_\mathrm{B}},
+\end{eqchain*}
+donde $r_\mathrm{A}$ y $r_\mathrm{B}$ son las distancias del electrón a los dos núcleos. La repulsión
+de los dos núcleos, $e^2/(4\pi\varepsilon_0R)=E_\mathrm{h}a_0/R$, no depende de dónde esté el
+electrón. La dejamos fuera de $\hat{H}$ y la sumamos al final, donde convierte la energía electrónica
+en la curva de energía potencial de la sección~\ref{sec-ch19-pairbond}. Los libros difieren en esta
+elección, y mezclar los dos convenios es una fuente frecuente de errores de signo. Con este
+hamiltoniano, tres integrales sobre todas las posiciones del electrón determinan todo lo que sigue.
+
+La primera indica cuánto ocupan los dos orbitales atómicos el mismo espacio. Es la
+\term{integral de solapamiento} (también integral de traslape)
+\begin{eqchain}
+  S&=\int\varphi_\mathrm{A}\varphi_\mathrm{B}\,\mathrm{d}\tau\eqbreak
+  &=\mathrm{e}^{-R/a_0}\left(1+\frac{R}{a_0}+\frac{R^2}{3a_0^2}\right),
+  \label{eq-ch19-lca-s}
+\end{eqchain}
+donde la segunda línea vale para orbitales 1s del hidrógeno y se obtiene integrando en coordenadas
+adecuadas a dos centros. El producto $\varphi_\mathrm{A}\varphi_\mathrm{B}$ es grande solo donde
+ambos orbitales son grandes, así que $S$ compara las dos funciones, de modo muy parecido a como lo hace la integral
+de ortogonalidad de la sección~\ref{sec-ch14-operators}, y dos orbitales ortogonales tendrían $S=0$.
+Cuando los núcleos coinciden, los dos orbitales son la misma función, y $S=1$ porque cada uno está
+normalizado. Cuando los núcleos se separan, la exponencial se impone al polinomio y $S$ cae hacia
+cero: a \SI{\val{s192-S-R1}}{\pico\metre} vale \val{s192-S-100}, y a
+\SI{\val{s192-S-R2}}{\pico\metre}, apenas \val{s192-S-300}.
+
+La segunda integral, la \term{integral de Coulomb} (también integral coulómbica), es la energía del
+electrón en $\varphi_\mathrm{A}$ en el campo de ambos núcleos. Dividimos $\hat{H}$ en el
+hamiltoniano del átomo de hidrógeno A, que transforma $\varphi_\mathrm{A}$ en
+$E_\mathrm{1s}\varphi_\mathrm{A}$, y la atracción del electrón hacia el núcleo B. Al multiplicar por
+$\varphi_\mathrm{A}$ e integrar, la primera parte da $E_\mathrm{1s}$, porque $\varphi_\mathrm{A}$
+está normalizada, y solo queda la atracción hacia el núcleo B,
+\begin{eqchain}
+  \alpha&=\int\varphi_\mathrm{A}\hat{H}\varphi_\mathrm{A}\,\mathrm{d}\tau\eqbreak
+  &=E_\mathrm{1s}-\frac{e^2}{4\pi\varepsilon_0}\int\frac{\varphi_\mathrm{A}^2}{r_\mathrm{B}}
+  \,\mathrm{d}\tau.
+  \label{eq-ch19-lca-alpha}
+\end{eqchain}
+La integral de Coulomb es, por tanto, la energía 1s rebajada por la atracción del electrón,
+distribuido sobre el átomo A, hacia el segundo protón, y lo mismo vale para $\varphi_\mathrm{B}$ con
+los rótulos intercambiados.
+
+Vista desde un núcleo B lejano, la nube electrónica de A parece una carga puntual situada en A, así
+que la atracción es cercana a $e^2/(4\pi\varepsilon_0R)$ y casi cancela la repulsión de los núcleos
+que sumamos después. A \SI{\val{s192-S-R2}}{\pico\metre}, la atracción queda por debajo de la
+repulsión en apenas \SI{\val{s192-net-R2-meV}}{\milli\electronvolt}. A
+\SI{\val{s192-S-R1}}{\pico\metre}, la nube de A se extiende más allá del núcleo B, y la parte de la
+nube que está más lejos de A que el núcleo B atrae a B más débilmente de lo que lo haría la misma
+carga situada en A. La atracción es entonces de \SI{\val{s192-att-R1}}{\electronvolt}, frente a una
+repulsión de \SI{\val{s192-rep-R1}}{\electronvolt}. La atracción queda por debajo de la repulsión a
+cualquier distancia (\ref{chl-ch19-lca-coulomb}), así que un átomo de hidrógeno sin deformar y un
+protón desnudo se repelen, de forma imperceptible cuando están lejos y con fuerza cuando están cerca,
+y el enlace no puede proceder solo de $\alpha$.
+
+Procede de la tercera integral, la \term{integral de resonancia}, un término cruzado entre los dos
+orbitales. Aquí dividimos $\hat{H}$ al revés, en el hamiltoniano del átomo B, que transforma
+$\varphi_\mathrm{B}$ en $E_\mathrm{1s}\varphi_\mathrm{B}$, y la atracción hacia el núcleo A. Al
+multiplicar por $\varphi_\mathrm{A}$ e integrar, la primera parte da $E_\mathrm{1s}$ por la integral
+de solapamiento,
+\begin{eqchain}
+  \beta&=\int\varphi_\mathrm{A}\hat{H}\varphi_\mathrm{B}\,\mathrm{d}\tau\eqbreak
+  &=E_\mathrm{1s}S\eqbreak
+  &\quad{}-\frac{e^2}{4\pi\varepsilon_0}\int\frac{\varphi_\mathrm{A}\varphi_\mathrm{B}}
+  {r_\mathrm{A}}\,\mathrm{d}\tau.
+  \label{eq-ch19-lca-beta}
+\end{eqchain}
+El nombre es histórico y no tiene nada que ver con la resonancia de las estructuras del enlace de
+valencia de la sección~\ref{sec-ch19-pairbond}. Ambos términos de $\beta$ contienen el producto
+$\varphi_\mathrm{A}\varphi_\mathrm{B}$, que es grande solo donde los dos orbitales se solapan, así
+que $\beta$ se anula cuando no se solapan. Ambos términos son, además, negativos. Conviene notar que
+$\beta$ no tiene equivalente en una imagen clásica de dos nubes de carga; existe porque el electrón
+se describe con una única función de onda que tiene amplitud en ambos átomos a la vez. Las dos
+integrales de atracción de las ecuaciones~\ref{eq-ch19-lca-alpha} y~\ref{eq-ch19-lca-beta} tienen
+también formas cerradas en $R/a_0$, que se dan en \ref{chl-ch19-lca-united}.
+
+\subsection{Dos ecuaciones, dos energías}
+
+El principio variacional busca los coeficientes que hacen mínima la energía de la
+ecuación~\ref{eq-ch19-lca-trial}. Como mostró la sección~\ref{sec-ch18-approx} para dos funciones
+ortonormales, el mínimo conduce a dos ecuaciones lineales. Nuestros dos orbitales se solapan, y el
+solapamiento añade términos en $S$ (deducción~\ref{der-ch19-lca-secular}),
+\begin{align}
+  (\alpha-E)c_\mathrm{A}+(\beta-ES)c_\mathrm{B}&=0,\nonumber\\
+  (\beta-ES)c_\mathrm{A}+(\alpha-E)c_\mathrm{B}&=0.
+  \label{eq-ch19-lca-secular}
+\end{align}
+Cada par de coeficientes que las resuelve, junto con su energía $E$, describe un orbital. Ambas
+ecuaciones son lineales en $c_\mathrm{A}$ y $c_\mathrm{B}$, y el miembro derecho de cada una es cero.
+
+\begin{derivation}{Lo que el solapamiento añade a las dos ecuaciones}
+\label{der-ch19-lca-secular}
+Suponemos que $\varphi_\mathrm{A}$ y $\varphi_\mathrm{B}$ son reales y están normalizadas, que los
+dos núcleos son iguales, de modo que también
+$\int\varphi_\mathrm{B}\hat{H}\varphi_\mathrm{B}\,\mathrm{d}\tau=\alpha$, y que $R$ está fija. Los
+pasos son los de la sección~\ref{sec-ch18-approx}, con $\alpha$ para las dos integrales diagonales y
+$\beta$ para la integral cruzada; los dos términos cruzados del numerador son iguales porque
+$\hat{H}$ es hermítico y los orbitales son reales (sección~\ref{sec-ch14-operators}). Solo cambia el
+denominador del cociente de la energía. Como $\varphi_\mathrm{A}$ y $\varphi_\mathrm{B}$ se
+solapan, la integral de normalización de la función de prueba ya no es
+$c_\mathrm{A}^2+c_\mathrm{B}^2$, sino $c_\mathrm{A}^2+2c_\mathrm{A}c_\mathrm{B}S+c_\mathrm{B}^2$, de
+modo que
+\begin{eqchain*}
+  &E\,(c_\mathrm{A}^2+2c_\mathrm{A}c_\mathrm{B}S+c_\mathrm{B}^2)\eqbreak
+  &\qquad{}=c_\mathrm{A}^2\alpha+2c_\mathrm{A}c_\mathrm{B}\beta+c_\mathrm{B}^2\alpha.
+\end{eqchain*}
+Derivamos ambos miembros respecto de $c_\mathrm{A}$, con $c_\mathrm{B}$ constante
+(sección~\ref{sec-ch02-dependence}), aplicando la regla del producto en el miembro izquierdo, e
+igualamos a cero la derivada parcial de $E$, una condición que se cumple en el mínimo de la energía e
+igualmente en su máximo. Queda
+$E\,(2c_\mathrm{A}+2c_\mathrm{B}S)=2c_\mathrm{A}\alpha+2c_\mathrm{B}\beta$, donde el término
+$2c_\mathrm{B}S$ es el nuevo. Dividir entre 2 y pasar todo a un miembro da
+$(\alpha-E)c_\mathrm{A}+(\beta-ES)c_\mathrm{B}=0$, la primera de las
+ecuaciones~\ref{eq-ch19-lca-secular}, donde $-ES$ aparece ahora junto a $\beta$. Derivar respecto de
+$c_\mathrm{B}$ da la segunda. Como $S$ y los coeficientes son números puros, cada término es una
+energía por un coeficiente, y las unidades son coherentes.
+\end{derivation}
+
+\begin{mathnote}
+Dos ecuaciones $ax+by=0$ y $cx+dy=0$ tienen siempre la solución $x=y=0$, que aquí significaría que no
+hay ningún orbital. Existe otra solución solo cuando una ecuación es un múltiplo de la otra, de modo
+que ambas dicen lo mismo, y eso ocurre exactamente cuando $ad-bc$, el determinante de $2\times2$ de
+los coeficientes (sección~\ref{sec-ch18-pauli}), es cero. Si $c=ka$ y $d=kb$, por ejemplo, entonces
+$ad-bc=akb-bka=0$. Para las ecuaciones~\ref{eq-ch19-lca-secular}, esta condición contiene solo la
+incógnita $E$. Cada una de sus raíces, sustituida en cualquiera de las dos ecuaciones, fija el
+cociente $c_\mathrm{A}/c_\mathrm{B}$, y la normalización fija después el tamaño de los dos
+coeficientes.
+\end{mathnote}
+
+La condición es el \term{determinante secular} igualado a cero,
+\begin{equation}
+  \begin{vmatrix}
+    \alpha-E & \beta-ES\\
+    \beta-ES & \alpha-E
+  \end{vmatrix}=0.
+  \label{eq-ch19-lca-det}
+\end{equation}
+Al evaluarlo se obtiene $(\alpha-E)^2-(\beta-ES)^2=0$, y dos números con cuadrados iguales son
+iguales u opuestos, así que $\alpha-E=\pm(\beta-ES)$. Con el signo menos, $\alpha-E=-\beta+ES$, de
+modo que $\alpha+\beta=E(1+S)$; con el signo más, $\alpha-\beta=E(1-S)$. Las dos raíces son
+\begin{equation}
+  E_\pm=\frac{\alpha\pm\beta}{1\pm S}.
+  \label{eq-ch19-lca-epm}
+\end{equation}
+Conviene notar que los subíndices siguen al signo que precede a $\beta$, no al orden de las raíces;
+$E_+$ resultará ser la más baja, la que la sección~\ref{sec-ch18-approx} llama $E_-$. Al sustituir
+$E_+$ en la primera de las ecuaciones~\ref{eq-ch19-lca-secular}, donde $\alpha-E_+=-(\beta-E_+S)$,
+queda $(\beta-E_+S)(c_\mathrm{B}-c_\mathrm{A})=0$, con lo que $c_\mathrm{A}=c_\mathrm{B}$. El mismo
+paso con $E_-$ da $c_\mathrm{A}=-c_\mathrm{B}$.
+
+Con $c_\mathrm{B}=\pm c_\mathrm{A}$, la integral de normalización de cualquiera de los dos orbitales
+es
+$\int\psi^2\,\mathrm{d}\tau=c_\mathrm{A}^2\int(\varphi_\mathrm{A}\pm\varphi_\mathrm{B})^2\,\mathrm{d}\tau$
+${}=c_\mathrm{A}^2(1\pm2S+1)$, porque cada orbital atómico está normalizado y el término cruzado
+integra a $2S$. Igualarla a 1 da
+\begin{equation}
+  \psi_\pm=\frac{\varphi_\mathrm{A}\pm\varphi_\mathrm{B}}{(2\pm2S)^{1/2}}.
+  \label{eq-ch19-lca-psi}
+\end{equation}
+Al multiplicar en cruz las dos raíces de la ecuación~\ref{eq-ch19-lca-epm} se ve que $E_+$ queda por
+debajo de $E_-$ exactamente cuando $\beta-\alpha S$ es negativo, y las formas cerradas de las
+integrales dan un $\beta-\alpha S$ negativo a cualquier distancia, así que $E_+$ es la energía más
+baja. El orbital $\psi_+$, la suma de los dos orbitales atómicos, es el \term{orbital enlazante}
+(también orbital de enlace), y $\psi_-$, su diferencia, es el \term{orbital antienlazante} (también
+orbital de antienlace). El solapamiento aparece en los dos factores de normalización con signos
+opuestos, de modo que el orbital antienlazante necesita los coeficientes mayores.
+
+Los dos orbitales se construyen con los mismos orbitales atómicos y difieren solo en el signo
+relativo de las dos partes. Por analogía con dos ondas que se encuentran
+(sección~\ref{sec-ch13-waves}), la suma refuerza la amplitud donde ambas partes son grandes, entre
+los núcleos, mientras que la diferencia la cancela allí. El signo global de una función de onda no
+tiene significado físico, porque solo se observa $\psi^2$ (sección~\ref{sec-ch14-born}), pero el signo
+relativo de las dos partes determina dónde se encuentra el electrón y, a través de $\beta$, cuál es
+su energía.
+
+\subsection{Por qué el orbital antienlazante sube más}
+
+Las dos energías de la ecuación~\ref{eq-ch19-lca-epm} se comparan mejor tomando como referencia
+$\alpha$, la energía que tendría el electrón en cualquiera de los dos orbitales atómicos sin mezcla.
+Restar $\alpha$ y poner cada diferencia sobre un denominador común da
+\begin{align*}
+  E_+-\alpha&=\frac{\alpha+\beta-\alpha-\alpha S}{1+S}\\
+  &=\frac{\beta-\alpha S}{1+S},\\
+  E_--\alpha&=\frac{\alpha-\beta-\alpha+\alpha S}{1-S}\\
+  &=-\frac{\beta-\alpha S}{1-S}.
+\end{align*}
+Ambos desplazamientos tienen el mismo numerador negativo, $\beta-\alpha S$, así que el nivel
+enlazante queda por debajo de $\alpha$ y el antienlazante por encima. Difieren en el denominador, y
+el nivel antienlazante sube más de lo que baja el nivel enlazante, en un factor de $(1+S)/(1-S)$.
+Restar el primer desplazamiento del segundo da la separación entre los dos niveles,
+$E_--E_+=-2(\beta-\alpha S)/(1-S^2)$. Por lo tanto, el solapamiento es la causa de la asimetría, y
+tanto la asimetría como la separación crecen a medida que los núcleos se acercan. Solo en el límite
+$S\rightarrow0$, a grandes distancias, los dos desplazamientos se vuelven iguales y opuestos, y
+entonces ambos se anulan, porque $\beta-\alpha S$ cae a cero con el solapamiento. Con los núcleos muy separados,
+ambos orbitales tienen la energía $E_\mathrm{1s}$ de un átomo de hidrógeno aislado, porque un
+electrón en el átomo A tiene entonces la misma energía que uno en el átomo B, y solo el acoplamiento
+$\beta-\alpha S$, que requiere el solapamiento de los dos orbitales, los separa en dos niveles.
+
+Los factores de normalización de la ecuación~\ref{eq-ch19-lca-psi} ofrecen una manera de interpretar
+la asimetría. La suma $\varphi_\mathrm{A}+\varphi_\mathrm{B}$ gana amplitud en la región de
+solapamiento, y su cuadrado integra a $2+2S$, así que hay que reducirla, y con ella se reduce su
+ganancia de energía. La diferencia $\varphi_\mathrm{A}-\varphi_\mathrm{B}$ pierde amplitud allí, y su
+cuadrado integra solo a $2-2S$, así que hay que ampliarla, y con ella crece su costo energético. El
+mismo solapamiento que hace posible el enlace hace, por tanto, que el orbital antienlazante sea el
+más costoso de los dos.
+
+Sumar la repulsión de los núcleos a cada energía da las dos curvas de energía potencial,
+\begin{equation}
+  V_\pm(R)=E_\pm+\frac{e^2}{4\pi\varepsilon_0R},
+  \label{eq-ch19-lca-curve}
+\end{equation}
+que la figura~\ref{fig-ch19-lca-curves} muestra respecto de un átomo de hidrógeno y un protón lejano,
+cuya energía es $E_\mathrm{1s}$. La curva enlazante tiene un pozo, y con las definiciones de la
+sección~\ref{sec-ch19-pairbond} el modelo de dos orbitales predice una longitud de enlace
+$R_\mathrm{e}=\val{s192-lcao-Re-a0}\,a_0$, es decir, \SI{\val{s192-lcao-Re-pm}}{\pico\metre}, y una
+profundidad del pozo $D_\mathrm{e}=\SI{\val{s192-lcao-De2}}{\electronvolt}$. La curva antienlazante
+no tiene ningún mínimo, y un electrón en $\psi_-$ separa los protones a cualquier distancia. A
+distancias cortas, también la curva enlazante sube de forma pronunciada y pasa por cero cerca de
+\SI{\val{s192-f1-cross}}{\pico\metre}, porque la repulsión de los núcleos crece sin límite mientras
+que la energía electrónica sigue siendo finita (\ref{chl-ch19-lca-united}). El punto de la figura
+marca el mínimo de un cálculo con un conjunto grande de funciones, mínimo que es más profundo y está a menor
+distancia. El modelo de dos orbitales capta el enlace, pero su pozo es demasiado poco profundo y está
+a una distancia demasiado grande.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch19_02_curves}{\val{s192-f1-alt}}{\val{s192-f1-long}}
+  \caption{La curva enlazante del $\mathrm{H_2^+}$ tiene un pozo, mientras que la curva antienlazante
+  queda por encima del átomo y el protón separados a cualquier distancia y sube de forma más
+  pronunciada. Las energías se dan respecto de un átomo de hidrógeno y un protón lejano. Se calcularon
+  con el modelo de dos orbitales de la ecuación~\ref{eq-ch19-lca-curve}, con orbitales 1s del hidrógeno
+  sin escalar. La curva continua es la enlazante, y la discontinua, la antienlazante. La línea punteada
+  marca el cero. El punto es un cálculo con un conjunto grande de funciones, tomado de una base de datos de
+  referencia.}
+  \label{fig-ch19-lca-curves}
+\end{figure}
+
+\begin{example}{¿Qué separación hay entre los dos niveles del ion cerca de su longitud de enlace?}
+\label{ex-ch19-lca-energies}
+Calcule las energías de los orbitales enlazante y antienlazante del $\mathrm{H_2^+}$, y las dos
+curvas de la ecuación~\ref{eq-ch19-lca-curve} respecto de un átomo de hidrógeno y un protón lejano,
+en $R=\val{s192-ex-R}\,a_0$ (\SI{\val{s192-ex-Rpm}}{\pico\metre}). La distancia se elige cerca del
+mínimo del cálculo con el conjunto de funciones más grande. ¿Cuánto más sube el nivel antienlazante
+por encima de $\alpha$ de lo que baja el nivel enlazante por debajo?
+
+\step{Método} Evaluamos $S$ con la forma cerrada de la ecuación~\ref{eq-ch19-lca-s} a la distancia
+elegida. Las dos integrales de atracción de las ecuaciones~\ref{eq-ch19-lca-alpha}
+y~\ref{eq-ch19-lca-beta} valen, a esta distancia, $\val{s192-ex-j}\,E_\mathrm{h}$ y
+$\val{s192-ex-k}\,E_\mathrm{h}$ (según sus formas cerradas). Después hallamos $\alpha$, $\beta$,
+$E_\pm$ y $V_\pm$, trabajando en $E_\mathrm{h}$ y convirtiendo al final con
+$E_\mathrm{h}=\SI{\val{s192-Eh-eV}}{\electronvolt}$.
+
+\step{Resolución} La integral de solapamiento depende solo de $R/a_0=\val{s192-ex-R}$, y la
+ecuación~\ref{eq-ch19-lca-s} da
+$S=\mathrm{e}^{-\val{s192-ex-R}}(1+\val{s192-ex-R}+\val{s192-ex-R}^2/3)$
+${}=\val{s192-ex-S}$. Con $E_\mathrm{1s}=\val{s192-ex-E1s}\,E_\mathrm{h}$,
+\begin{align*}
+  \alpha&=(\val{s192-ex-E1s}-\val{s192-ex-j})\,E_\mathrm{h}\\
+  &=\val{s192-ex-al}\,E_\mathrm{h},\\
+  \beta&=\val{s192-ex-E1s}\times\val{s192-ex-S}\,E_\mathrm{h}\\
+  &\quad{}-\val{s192-ex-k}\,E_\mathrm{h}\\
+  &=\val{s192-ex-be}\,E_\mathrm{h}.
+\end{align*}
+Las dos energías orbitales se obtienen entonces de la ecuación~\ref{eq-ch19-lca-epm},
+\begin{align*}
+  E_+&=\frac{\val{s192-ex-alpbe}\,E_\mathrm{h}}{\val{s192-ex-S1}}=\val{s192-ex-Ep}\,E_\mathrm{h},\\
+  E_-&=\frac{\val{s192-ex-almbe}\,E_\mathrm{h}}{\val{s192-ex-S2}}=\val{s192-ex-Em}\,E_\mathrm{h},
+\end{align*}
+que están separadas por $\val{s192-ex-gap}\,E_\mathrm{h}$, es decir,
+\SI{\val{s192-ex-gap-ev}}{\electronvolt}. La repulsión de los núcleos es
+$E_\mathrm{h}a_0/R=\val{s192-ex-rep}\,E_\mathrm{h}$, y medir desde $E_\mathrm{1s}$ suma otros
+$\val{s192-ex-half}\,E_\mathrm{h}$, así que
+\begin{align*}
+  V_+-E_\mathrm{1s}&=\val{s192-ex-Vp}\,E_\mathrm{h}\\
+  &=\SI{\val{s192-ex-Vp-ev}}{\electronvolt},\\
+  V_--E_\mathrm{1s}&=\val{s192-ex-Vm}\,E_\mathrm{h}\\
+  &=\SI{\val{s192-ex-Vm-ev}}{\electronvolt}.
+\end{align*}
+Con su electrón en el orbital enlazante, el ion queda \SI{\val{s192-ex-Vp-ev-abs}}{\electronvolt}
+por debajo de un átomo de hidrógeno y un protón lejano a esta distancia, así que se mantiene unido.
+Con el electrón en el orbital antienlazante, queda \SI{\val{s192-ex-Vm-ev}}{\electronvolt} por
+encima de ellos, y los protones se separan violentamente. Medido desde $\alpha$, el nivel enlazante
+queda $\val{s192-ex-fall}\,E_\mathrm{h}$ por debajo y el antienlazante
+$\val{s192-ex-rise}\,E_\mathrm{h}$ por encima: una subida que es \val{s192-ex-ratio} veces la
+bajada, como predice el factor $(1+S)/(1-S)=\val{s192-ex-fac}$.
+
+\step{Ahora usted} Repita el cálculo en $R=\val{s192-yt-R}\,a_0$
+(\SI{\val{s192-yt-Rpm}}{\pico\metre}), donde las dos integrales de atracción valen
+$\val{s192-yt-j}\,E_\mathrm{h}$ y $\val{s192-yt-k}\,E_\mathrm{h}$. [Resultado: $S=\val{s192-yt-Sr}$;
+los niveles están separados por \SI{\val{s192-yt-gap-ev}}{\electronvolt};
+$V_+-E_\mathrm{1s}=\SI{\val{s192-yt-Vp-ev}}{\electronvolt}$ y
+$V_--E_\mathrm{1s}=\SI{\val{s192-yt-Vm-ev}}{\electronvolt}$; la subida es \val{s192-yt-ratio}
+veces la bajada.]
+\end{example}
+
+\begin{misconception}
+\textit{Algunos estudiantes piensan que el orbital antienlazante sube exactamente lo mismo que baja
+el orbital enlazante, de modo que un electrón en cada uno dejaría la energía como estaba.} Como
+mostraron los dos desplazamientos respecto de $\alpha$, la subida es $(1+S)/(1-S)$ veces
+la bajada siempre que los orbitales se solapan. En el mínimo de la curva de dos orbitales, donde
+$S=\val{s192-mc-S}$, el factor $(1+S)/(1-S)$ vale \val{s192-mc-fac}. Un electrón en cada orbital
+ganaría \SI{\val{s192-mc-fall}}{\electronvolt} en el nivel enlazante y perdería
+\SI{\val{s192-mc-rise}}{\electronvolt} en el antienlazante, con un costo neto de
+\SI{\val{s192-mc-net}}{\electronvolt} frente a dos electrones con la energía $\alpha$. Por tanto, el
+orbital antienlazante no es simplemente un orbital enlazante al revés, sino el de efecto más fuerte
+de los dos. Llenar por igual orbitales enlazantes y antienlazantes tiene un costo neto de energía.
+\end{misconception}
+
+\subsection{Mejores funciones de prueba, energías más bajas}
+
+El principio variacional que fijó los coeficientes también clasifica las funciones de prueba,
+porque una energía más baja está más cerca de la verdadera. Cada profundidad del pozo de la
+tabla~\ref{tab-ch19-lca-ladder} se mide desde la energía exacta de un átomo de hidrógeno y un protón
+lejano, $-E_\mathrm{h}/2$, así que ninguna función de prueba puede hacer el pozo demasiado profundo,
+y una función que contiene otra más sencilla como caso particular solo puede profundizarlo. La
+escalera lleva del modelo de dos orbitales al valor obtenido por medición. Sus peldaños están
+ordenados por energía, y cada uno enlaza el ion con más fuerza que el anterior.
+
+\begin{table}[!tb]
+  \centering
+  \caption{Cada función de prueba más flexible enlaza el $\mathrm{H_2^+}$ con más fuerza, y ninguna
+  sobrepasa el valor obtenido por medición. Longitud de enlace y profundidad del pozo del
+  $\mathrm{H_2^+}$ obtenidas con funciones de prueba de calidad creciente.}
+  \label{tab-ch19-lca-ladder}
+  \tablefont
+  \begin{tabular}{@{}lrrl@{}}
+    \toprule
+    Función de prueba & $R_\mathrm{e}$/pm & $D_\mathrm{e}$/eV & Origen\\
+    \midrule
+    Dos orbitales 1s & \val{s192-lcao-Re-pm} & \val{s192-lcao-De} & esta sección\\
+    Conjunto gaussiano mínimo & \val{s192-db-sto-R} & \val{s192-db-sto-De} & base de datos\\
+    Dos orbitales 1s escalados & \val{s192-zeff-Re-pm} & \val{s192-zeff-De} & esta sección\\
+    Conjunto grande de funciones & \val{s192-db-tz-R} & \val{s192-db-tz-De} & base de datos\\
+    Conjunto mayor de funciones & \val{s192-db-aqz-R} & \val{s192-db-aqz-De} & base de datos\\
+    A partir de mediciones & \val{s192-re-spec} & \val{s192-De-meas} & medido\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{En los orbitales 1s escalados, el exponente varía como una carga nuclear efectiva. En el
+  conjunto gaussiano mínimo, unas pocas funciones gaussianas ajustadas a un orbital 1s contraído
+  sustituyen a cada orbital 1s. Las filas de la base de datos son cálculos de un electrón tomados de
+  una base de datos de referencia, con $D_\mathrm{e}$ medida desde la energía de un átomo de
+  hidrógeno con un núcleo infinitamente pesado, $-E_\mathrm{h}/2$. Fila medida: $R_\mathrm{e}$
+  obtenida por espectroscopia, redondeada al picómetro; $D_\mathrm{e}\approx D_0$ más la energía del
+  punto cero $hc(\tilde{\nu}/2-\tilde{\nu}x_\mathrm{e}/4)$ calculada con las constantes vibracionales
+  medidas.}
+\end{table}
+
+La primera mejora conserva los dos orbitales 1s, pero deja variar su tamaño. Si escribimos el
+exponente de cada orbital como una carga nuclear efectiva $Z_\mathrm{eff}$, en el sentido de la
+sección~\ref{sec-ch18-helium}, y minimizamos la energía respecto de $Z_\mathrm{eff}$ y de $R$,
+obtenemos $Z_\mathrm{eff}=\val{s192-zeff}$, un pozo de \SI{\val{s192-zeff-De}}{\electronvolt} de
+profundidad y un enlace de \SI{\val{s192-zeff-Re-pm}}{\pico\metre}. Los orbitales se contraen hacia
+sus núcleos, como si cada protón atrajera con más que su propia carga. El valor está entre los dos
+límites de la molécula: $Z_\mathrm{eff}=1$ para los átomos separados y $Z_\mathrm{eff}=2$ para el
+ion de helio que formarían los dos protones si se fusionaran (\ref{chl-ch19-lca-united}). Los
+orbitales 1s sin escalar del modelo sencillo están, por tanto, demasiado extendidos para un electrón
+que siente dos protones a la vez, y esta es probablemente la razón principal de que ese modelo dé un
+enlace demasiado débil y demasiado largo. El conjunto mínimo de funciones gaussianas de una base de
+datos queda entre las dos filas CLOA, porque está ajustado a un orbital 1s ya contraído para su uso
+en moléculas.
+
+Los conjuntos de funciones más grandes dan a la función de prueba más formas que combinar, y la
+energía sigue bajando. Para un electrón, el método de la base de datos es exacto dentro de su
+conjunto de funciones, por lo que, con el conjunto más grande, se acerca a la energía exacta de la
+curva de Born-Oppenheimer. El pozo se profundiza hasta \SI{\val{s192-db-tz-De}}{\electronvolt} y
+luego hasta \SI{\val{s192-db-aqz-De}}{\electronvolt}, y el enlace se estabiliza en
+\SI{\val{s192-db-aqz-R1}}{\pico\metre}. El último paso gana solo
+\SI{\val{s192-db-step-meV}}{\milli\electronvolt}, señal de que la energía está cerca de su valor
+verdadero.
+
+La escalera muestra también por qué las energías de enlace son difíciles de calcular. En su mínimo,
+el modelo de dos orbitales da una energía total de $\val{s192-lcao-Emin}\,E_\mathrm{h}$, frente a
+$\val{s192-db-aqz-E4}\,E_\mathrm{h}$ con el conjunto de funciones más grande, un error de apenas el
+\val{s192-Etot-pct}\,\%. La profundidad del pozo, sin embargo, es la pequeña diferencia entre esta
+energía y la del átomo y el protón separados, y todo el error recae sobre ella, de modo que el modelo
+no capta el \val{s192-De-pct-err}\,\% de $D_\mathrm{e}$. Por eso, una función de prueba buena para
+las energías totales puede seguir siendo deficiente para los enlaces.
+
+El valor obtenido por medición se basa en un ciclo termoquímico construido con energías de ionización
+medidas. Ionizar el $\mathrm{H_2}$ y luego disociar el $\mathrm{H_2^+}$ lleva a H y $\mathrm{H^+}$, y
+lo mismo ocurre si se disocia el $\mathrm{H_2}$ y luego se ioniza uno de los átomos. Según la ley de
+Hess (sección~\ref{sec-ch03-transitions}), ambos caminos cuestan la misma energía, así que
+$D_0(\mathrm{H_2^+})$ es igual a $D_0(\mathrm{H_2})$ más la energía de ionización del átomo menos la
+de la molécula. Con una cifra más en los dos términos mejor conocidos,
+\begin{align*}
+  D_0(\mathrm{H_2^+})&=\SI{\val{s192-D0-H2-ev4}}{\electronvolt}+\SI{\val{s192-IE-H4}}{\electronvolt}\\
+  &\quad{}-\SI{\val{s192-IE-H2}}{\electronvolt}\\
+  &=\SI{\val{s192-D0-ev4}}{\electronvolt},
+\end{align*}
+es decir, \SI{\val{s192-D0-ev}}{\electronvolt} con la precisión de la energía de ionización del
+$\mathrm{H_2}$.
+
+Es el valor citado en el primer párrafo, y se mide desde el nivel vibracional más bajo del ion. La
+energía del punto cero de la vibración del ion, \SI{\val{s192-zpe-ev}}{\electronvolt} según sus
+constantes vibracionales medidas, se suma a $D_0$ para dar la profundidad del pozo,
+$D_\mathrm{e}\approx\SI{\val{s192-De-meas}}{\electronvolt}$ (la sección~\ref{sec-ch15-oscillator}
+explica la parte armónica). El cálculo más grande queda por debajo de ella en apenas
+\SI{\val{s192-gap-meV}}{\milli\electronvolt}, en buena concordancia, y ningún peldaño de la escalera
+la sobrepasa, como exige el principio variacional. En sentido estricto, ese principio acota la
+energía de la curva de Born-Oppenheimer, y el valor obtenido por medición la sustituye solo dentro de
+los pocos meV que permite la energía del punto cero aproximada. La longitud de enlace
+espectroscópica, \SI{\val{s192-re-spec}}{\pico\metre}, que se obtiene indirectamente del espectro del
+$\mathrm{H_2}$, difiere en menos de un picómetro del mínimo calculado.
+
+\subsection{Dónde se sitúa el electrón}
+
+Los dos orbitales de la ecuación~\ref{eq-ch19-lca-psi} difieren con mayor claridad en dónde sitúan el
+electrón. Sus cuadrados, las densidades de probabilidad, se representan en la
+figura~\ref{fig-ch19-lca-orbitals} a lo largo de la recta que pasa por ambos núcleos, en
+$R=\SI{\val{s192-ex-Rpm}}{\pico\metre}$. Cada uno se compara con el promedio de las dos densidades
+1s atómicas, la densidad que tendría el electrón si cada átomo conservara su orbital 1s sin
+perturbar. En el orbital enlazante, la densidad en el punto medio es de
+$\val{s192-f2-midp}\,a_0^{-3}$, un \val{s192-f2-midpct}\,\% más que el promedio atómico, de
+$\val{s192-f2-midavg}\,a_0^{-3}$. En cada núcleo es menor: $\val{s192-f2-nucp}\,a_0^{-3}$, frente a
+$\val{s192-f2-nucavg}\,a_0^{-3}$. Las dos curvas quedan muy juntas en la escala de las densidades,
+así que la figura~\ref{fig-ch19-lca-orbitals}(b) representa su diferencia, que es positiva en torno
+al punto medio y negativa en los núcleos. La densidad enlazante y el promedio atómico describen
+ambos un electrón e integran a 1 en todo el espacio, así que sumar los dos orbitales solo ha
+trasladado parte de la densidad desde los alrededores de los núcleos a la región entre ellos.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch19_02_orbitals}{\val{s192-f2-alt}}{\val{s192-f2-long}}
+  \caption{El orbital enlazante concentra el electrón entre los núcleos, mientras que el orbital
+  antienlazante lo retira del punto medio. Las curvas son densidades de probabilidad a lo largo del eje
+  internuclear en $R=\SI{\val{s192-ex-Rpm}}{\pico\metre}$, calculadas con la
+  ecuación~\ref{eq-ch19-lca-psi} y orbitales 1s del hidrógeno. (a) La curva continua es la del orbital
+  enlazante. (b) La curva es la densidad enlazante menos el promedio de las dos densidades atómicas, en
+  su propia escala. (c) La curva discontinua es la del orbital antienlazante. La línea de trazo y punto en
+  (a) y (c) es el promedio de las dos densidades atómicas. Los triángulos en (a) y (c) y las líneas
+  verticales punteadas en (b) marcan los núcleos A y B.}
+  \label{fig-ch19-lca-orbitals}
+\end{figure}
+
+El orbital antienlazante hace lo contrario, porque restar $\varphi_\mathrm{B}$ de
+$\varphi_\mathrm{A}$ cancela exactamente ambas funciones dondequiera que son iguales. Así ocurre en
+todo el plano situado a medio camino entre los núcleos y perpendicular al eje. Este \term{plano
+nodal} no contiene ninguna densidad electrónica, y la densidad se desplaza en cambio hacia los
+núcleos y más allá de ellos, hasta alcanzar $\val{s192-f2-nucm}\,a_0^{-3}$ en cada uno.
+
+Ninguna de las dos densidades cambia con una rotación en torno al eje, así que los perfiles de la
+figura~\ref{fig-ch19-lca-orbitals} transmiten también sus formas en el espacio. La densidad
+enlazante forma una sola nube que encierra ambos núcleos, con un leve estrechamiento en el punto
+medio, y la densidad antienlazante forma dos lóbulos separados, uno en torno a cada núcleo, divididos
+por el plano nodal. La figura muestra dónde está el electrón, no por qué la densidad desplazada
+cambia la energía. La imagen de la sección~\ref{sec-ch19-pairbond}, la de electrones compartidos
+entre dos núcleos que los atraen a ambos, es útil, aunque la explicación completa también incluye la
+energía cinética del electrón y va más allá de esta sección.
+
+Un segundo electrón puede unirse al primero en el orbital enlazante si su espín es opuesto
+(sección~\ref{sec-ch18-pauli}), y la sección~\ref{sec-ch19-diatomics} llena orbitales como estos con
+los electrones de átomos más pesados. El ion del primer párrafo necesita solo uno. En el orbital
+enlazante, ese único electrón baja la energía lo suficiente para mantener unidos dos protones, e
+incluso la función de prueba más sencilla recupera el \val{s192-lcao-pct}\,\% de la profundidad del
+pozo que implican las mediciones.

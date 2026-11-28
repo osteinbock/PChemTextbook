@@ -1,0 +1,150 @@
+{
+  "checker": "science",
+  "section": "13.4",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "65d0986ccb1a77c7dd8999b41d99dee633aab5881d597dca7c5fb96fbf9650bf",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "error",
+      "file": "sandboxes/s134/src/ch13_04.tex",
+      "line": 212,
+      "quote": "Visible light, from\n\\val{s134-vis-lo} to \\SI{\\val{s134-vis-hi}}{\\nano\\metre}, can therefore never show a single\nmolecule.",
+      "problem": "False as an absolute. Single molecules are routinely detected and located with visible light (single-molecule fluorescence; super-resolved fluorescence microscopy, Nobel Prize in Chemistry 2014). What the diffraction limit forbids is resolving the details of a molecule, not seeing one. A chemistry student who knows of single-molecule imaging would read this as wrong, and one who does not would learn it wrongly.",
+      "rule": "agents/checker_science.md (true as stated)",
+      "suggested_fix": "\"... can therefore never resolve the atoms of a molecule.\" (or \"never show the shape of a single molecule\")",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s134/src/ch13_04.tex",
+      "line": 217,
+      "quote": "Their wavelength lies well below the distance\nbetween bonded atoms, so the wave itself no longer limits how fine a detail an electron image can\nhold.",
+      "problem": "Misleading. The diffraction limit is set by the wavelength divided by the aperture angle, and electron lenses work at aperture angles of order 10 mrad, so at 10 kV (lambda = 12 pm) the diffraction-limited resolution is still about 0.6 lambda/alpha, roughly 0.7 nm, several bond lengths. A 12 pm wavelength makes atomic detail possible in principle; it does not remove the wave as a limit.",
+      "rule": "agents/checker_science.md (true as stated, conditions)",
+      "suggested_fix": "\"Their wavelength lies well below the distance between bonded atoms, short enough in principle for an electron image to show single atoms.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s134/src/ch13_04.tex",
+      "line": 141,
+      "quote": "The same condition tells us why a crystal, and not a ruled grating of the kind used for light,\ncan show the electron's wave.",
+      "problem": "Overstated, and contradicted by the section itself. The next sentence says a grating far coarser than the wavelength crowds its beams near the straight-back direction \"where they merge\", but the 2013 slits are 5,600 wavelengths apart (line 230) and their fringes, 179 microradians apart, are resolved and shown in Figures 13.2 and 13.3. Fabricated gratings far coarser than the wavelength do diffract electrons measurably. What the crystal gave Davisson and Germer was beams at large angles, easy to measure with 1927 apparatus, not the only possible evidence.",
+      "rule": "agents/checker_science.md (true as stated)",
+      "suggested_fix": "\"The same condition tells us why a crystal suited Davisson and Germer's experiment.\" and \"A grating far coarser than the wavelength crowds its beams within tiny angles of the straight-back direction, ...\" (drop \"where they merge\"); keep \"Only rows spaced by about one wavelength send the beams out at large angles\".",
+      "confidence": "high"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s134/src/ch13_04.tex",
+      "line": 46,
+      "quote": "A larger momentum means a shorter wave, and a particle at rest has no wavelength at\nall.",
+      "problem": "The limiting case is stated wrongly. As p goes to 0, lambda = h/p grows without bound; a particle at rest has an unboundedly long wavelength, not none. \"No wavelength\" also suggests that a resting particle has no wave character, the opposite of the section's message.",
+      "rule": "style_guide.md §5 (limiting cases); agents/checker_science.md",
+      "suggested_fix": "\"A larger momentum means a shorter wave, and as a particle slows toward rest its wavelength grows without limit.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S5",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s134/src/ch13_04.tex",
+      "line": 342,
+      "quote": "Duality does not mean that some electrons are waves and others particles, or that one electron\nswitches between the two.",
+      "problem": "The paragraph contradicts itself and the next one. It denies that an electron switches between wave and particle, then gives as the plainest reading that the wave belongs to the passage and the particle to the arrival, which is a switch. The complementarity paragraph (line 351) then defines the particle side as \"the particle that takes a definite path\" through a slit, so the particle is no longer only the arrival, and \"no single arrangement needs both at once\" (line 353) clashes with \"In a single experiment, electrons thus show two behaviors\" (line 335). The two meanings of \"particle\" (a localized arrival, and a definite path) are never told apart, so a student cannot tell what complementarity excludes.",
+      "rule": "agents/checker_science.md (misleading)",
+      "suggested_fix": "Drop \"or that one electron switches between the two\", and in the complementarity paragraph say which particle property is excluded: \"... each shows one side of the electron, a definite path through one slit or the fringes of a wave. This is complementarity: knowledge of the path and the fringes complement each other, and no single arrangement shows both at once.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s134/src/ch13_04.tex",
+      "line": 390,
+      "quote": "Classical mechanics accordingly describes the flight of a ball\nor a planet without error, not because the wave is absent but rather because its wavelength lies\nfar below anything a measurement can resolve.",
+      "problem": "\"Without error\" is too strong: classical mechanics does not describe planetary orbits without error (the perihelion advance of Mercury needs general relativity). The point here is only that the de Broglie wave has no measurable effect.",
+      "rule": "agents/checker_science.md (true as stated)",
+      "suggested_fix": "\"Classical mechanics accordingly describes the flight of a ball or a planet with no measurable trace of the wave, not because ...\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S7",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s134/src/ch13_04.tex",
+      "line": 290,
+      "quote": "In the computed pattern, about\n\\val{s134-ds-cfrac}\\% of the electrons land in the central bright fringe.",
+      "problem": "Outside my categories. The script integrates the ideal pattern only over the plotted range of plus or minus 1,200 microradians (ch13_04.py lines 504-507), which leaves out about 9.5% of the electrons in the side lobes of the envelope. Over all angles the same model puts 17.8% in the central fringe (my check), which prints as 18, not 20. The text says \"of the electrons\", not \"of the arrivals in the figure\".",
+      "rule": "agents/checker_science.md; spec/formatting.md §7 (results follow from the inputs)",
+      "suggested_fix": "Integrate over all angles (for example to plus or minus 0.2 rad) and print 18%, or say \"of the electrons in the range of Figure 13.2\".",
+      "confidence": "high"
+    },
+    {
+      "id": "S8",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s134/src/ch13_04.tex",
+      "line": 189,
+      "quote": "Electrons with de Broglie's wavelength were found a second time in the same year.",
+      "problem": "The registry cannot back this as stated. history.thomson-reid-electron-diffraction-1927 says Thomson and Reid worked \"at the same time\" (Davisson's Nobel lecture) and recorded diffraction rings; it stores no comparison of their rings with de Broglie's wavelength (the letter was not read), and it gives no order of discovery.",
+      "rule": "style_guide.md §10 (history only with a checked source); spec/figures_and_accessibility.md §1a",
+      "suggested_fix": "\"Electron diffraction was found independently in the same year.\" (then the Aberdeen sentence as written)",
+      "confidence": "medium"
+    },
+    {
+      "id": "S9",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s134/src/ch13_04.tex",
+      "line": 292,
+      "quote": "No rule tells where the\nnext electron will land, only how likely each place is.",
+      "problem": "An interpretation stated as a fact about nature. The experiment shows that the arrivals look random and follow the pattern; that no rule exists is the standard quantum reading (and denied by hidden-variable theories). The section otherwise hedges such readings (lines 344, 363).",
+      "rule": "voice_textbook.md §1 item 10 (interpretations hedged)",
+      "suggested_fix": "\"Nothing in the experiment tells where the next electron will land, only how likely each place is.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S10",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s134/src/ch13_04.tex",
+      "line": 384,
+      "quote": "fringes at a measurable angle would need openings spaced not much wider than the wavelength,\n$10^{\\val{s134-bb-ratio-e}}$ of the ball's size,",
+      "problem": "\"Not much wider than the wavelength\" disagrees with the section's own electrons, whose slits were 5,600 wavelengths apart and gave measurable fringes. The conclusion (no wall can be cut so finely) survives with the correct statement. In the next sentence the angle for a single opening 1 m wide is written lambda/d, although d is the slit spacing; the spreading of one opening goes with its width (w, as in C13.3).",
+      "rule": "agents/checker_science.md",
+      "suggested_fix": "\"... would need openings spaced within a few thousand wavelengths, still some 10^-30 of the ball's size, ...\" (computed in the script), and write the angle as lambda/w or in words (\"the wavelength divided by the width\").",
+      "confidence": "medium"
+    },
+    {
+      "id": "S11",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s134/compute/ch13/ch13_04.py",
+      "line": 615,
+      "quote": "The dashed curve, one slit closed, is a single smooth hump with a maximum of 171 electrons near the center",
+      "problem": "Figure 13.3 as rendered does not match this: the dashed curve of 7,000 sampled arrivals carries counting noise of about plus or minus 15 per bin, with visible bumps near plus or minus 150 and 400 microradians that a reader could take for weak fringes. The long description calls it smooth.",
+      "rule": "agents/checker_science.md (figure against caption and long description)",
+      "suggested_fix": "Describe it as \"a single broad hump with random scatter of about 15 electrons per bin\", or overlay the ideal one-slit curve scaled to 7,000 arrivals.",
+      "confidence": "medium"
+    }
+  ]
+}

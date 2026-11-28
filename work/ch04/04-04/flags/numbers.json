@@ -1,0 +1,115 @@
+{
+  "checker": "numbers",
+  "section": "4.4",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8",
+    "spec/voice_textbook.md": "c242c0a5c0e9f099",
+    "spec/style_guide.md": "f509b7da681d6e27",
+    "spec/formatting.md": "13178699cb3dcd9c",
+    "spec/notation.md": "7ce46e3172372278",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2",
+    "agents/README.md": "6b4a2f7b0c226f13",
+    "agents/checker_numbers.md": "8c4424b43e9d5a13",
+    "agents/flag_schema.json": "68668c2407e70d56",
+    "work/ch04/04-04/packet.md": "67b75e297115550a"
+  },
+  "summary": "2026-11-12. compute/ch04/ch04_04.py rerun with python -I: compute/out/ch04_04.tex is byte-identical to the writer's; every \\val key used in ch04_04.tex, _exercises.tex and _solutions.tex exists. No hand-typed values (only counts, stoichiometric numbers, exponents and three years, which the edited Chapters 1-2 also type). Every printed value and every displayed calculation was recomputed from the printed inputs (scratch script num44_check.py). n-heptane third-law integration reproduced independently: trapezoid over the crystal 20 K to 182.562 K = 144.70 (the paper's S difference 144.77; Simpson 144.77), fusion 14022/182.56 = 76.81 (paper 76.80), liquid to the 298.16 K row 102.01 (paper 102.00); T^3 law from Cp(20 K) = 11.80 gives 3.93 against the paper's Debye-function 4.41, so the text's statement that nearly all of the 0.5 shortfall lies below 20 K holds (0.48 of 0.53). The paper (open PDF, Section 2.4) confirms that measurements start at 20 K and that the rows below 20 K are a Debye fit to the 20 and 30 K results. Writer's registry additions checked against sources: diamond 2.3782 J K-1 mol-1 (DeSorbo 1953) matches the WebBook page, which also lists 2.448 and 0.0720 as the note says; ice 0.82(5) cal/deg/mole matches Berg, Muguruma and Okamoto, arXiv:cond-mat/0609211v2, Eq. (4), with Pauling 0.80574 in Eq. (3); the three history entries are supported by the NAS memoir of Giauque (pp. 47-48: S = R ln 2 for CO oriented C-O or O-C; Pauling's R ln 3/2; 'Giauque and Stout confirmed this value experimentally'; the bibliography lists the 1936 paper 'The heat capacity of ice from 15 to 273 K'). The JACS originals were not read (paywalled). Registry-check findings: N1-N10 do not touch this section's numbers; N6 (1 atm vs 1 bar) does not enter because no measured CO entropy is used. The script's local sig() never rounds values of 10**n or more, but every call here has a value below 10, so no printed number is affected. The script asserts against registry-agent numbers (144.704, 76.807) and hard-coded answers (242.870, 262.308), which is harmless.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "error",
+      "file": "sandboxes/s44/src/ch04_04_solutions.tex",
+      "line": 38,
+      "quote": "this is $\\val{s44-e4-co2}+2\\times\\val{s44-e4-h2ol}$ ${}-\\val{s44-e4-ch4}-2\\times\\val{s44-e4-o2}$ ${}=-\\val{s44-e4}$",
+      "problem": "With the values the exercise prints (213.79, 69.95, 186.25, 205.15), the displayed sum is 213.79 + 139.90 - 186.25 - 410.30 = -242.86, but the solution prints -242.87, computed from the unrounded registry values (213.785, 205.152). A student who works the exercise as worded gets -242.86 and the solution's own arithmetic does not add up.",
+      "rule": "agents/checker_numbers.md (each solution answers its exercise as worded, with the same numbers)",
+      "suggested_fix": "In the script, compute s44-e4 from the two-decimal values that the exercise prints (as the Quick example already does for ammonia), giving 242.86; or print the inputs with three decimals (CH4 and H2O(l) values permitting).",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s44/src/ch04_04_solutions.tex",
+      "line": 29,
+      "quote": "$S_\\mathrm{m}=\\SI{\\val{s44-e3-Scr}}{\\joule\\per\\kelvin\\per\\mole}$ ${}+\\SI{\\val{s44-hep-Sfus}}{\\joule\\per\\kelvin\\per\\mole}$ ${}=\\SI{\\val{s44-e3-Sl}}{\\joule\\per\\kelvin\\per\\mole}$",
+      "problem": "The solution adds 149.18 + 76.8 and prints 225.99; the printed terms give 225.98, and a sum with a one-decimal term cannot carry two decimals. The 225.99 comes from the unrounded 76.808.",
+      "rule": "spec/style_guide.md §4 and agents/checker_numbers.md (significant figures; solution numbers consistent)",
+      "suggested_fix": "Add a key with the fusion entropy to two decimals (76.81) for E3, so the solution reads 149.18 + 76.81 = 225.99, in agreement with the tabulated 225.98.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s44/compute/ch04/ch04_04.py",
+      "line": 97,
+      "quote": "cp_298 = lC_all[k295] + (lC_all[k2981] - lC_all[k295]) * (T298 - 295.0) / (298.16 - 295.0)",
+      "problem": "The heptane table is on the 1948 scale, where the 298.16 K row is 25 °C, and the registry entry says to use that row as 298.15 K; S_298_l = 327.98 is the value of that row. The script instead stops the integral at 298.15 on the paper's scale (24.99 °C), 0.01 K short of the temperature of the value it compares with, contradicting its own docstring ('compared with the paper's value at 25 degC'). The effect is 0.008 J K-1 mol-1, but it flips the rounding of the total: to the 298.16 row the sum is 327.453, printed 327.5, not 327.4.",
+      "rule": "registry/data.json species.C7H16.heat_capacity_liquid note ('the 298.16 row is 25 °C on the 1948 scale (use it as 298.15 K)')",
+      "suggested_fix": "Integrate over the measured rows up to the 298.16 row and drop the interpolated point (the figure, CSV and long description then show only measured points). Note that the one-decimal parts (3.9 + 144.7 + 76.8 + 102.0 = 327.4) then no longer sum to the one-decimal total, and the script's assert at line 112 will fire; print the parts and the total with two decimals (3.93, 144.70, 76.81, 102.01, 327.45) or let the text say the parts are rounded.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s44/src/ch04_04.tex",
+      "line": 473,
+      "quote": "The difference is the entropy of vaporization of water at \\SI{\\val{s44-T}}{\\kelvin}, the same \\SI{\\val{s44-water-vap-diff}}{\\joule\\per\\kelvin\\per\\mole}",
+      "problem": "The 118.9 J K-1 mol-1 is the standard entropy of vaporization (liquid to the ideal gas at 1 bar). The entropy of vaporization at 298.15 K in the sense of Section 4.2, Delta_vap H/T at the equilibrium vapor pressure, is about 44.0 kJ mol-1 / 298.15 K, near 147.5 J K-1 mol-1; a student checking the number against Section 4.2 will not find it. (Outside my categories in part: it is the identity of the number.)",
+      "rule": "spec/style_guide.md §4 (a number must be the quantity the text says it is)",
+      "suggested_fix": "Write 'the standard entropy of vaporization of water at 298.15 K'.",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s44/src/ch04_04.tex",
+      "line": 222,
+      "quote": "\\SI{\\val{s44-hep-diff}}{\\joule\\per\\kelvin\\per\\mole} or \\val{s44-hep-diff-pct}\\% below the reported value",
+      "problem": "The text prints the total as 327.4 and the reported value as 327.98, so a reader subtracts 0.58 (0.6), but the text says 0.5, computed from the unrounded 327.445.",
+      "rule": "spec/formatting.md §7 (the text never re-rounds by hand; printed numbers should reproduce from each other)",
+      "suggested_fix": "Print the total with two decimals (327.45, difference 0.53, then 0.5 holds), or compute the difference from the printed total. Coordinate with N3.",
+      "confidence": "high"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s44/src/ch04_04.tex",
+      "line": 294,
+      "quote": "Water vapor has \\SI{\\val{s44-water-vap-diff}}{\\joule\\per\\kelvin\\per\\mole} more entropy than liquid water",
+      "problem": "Differences stated next to printed table values do not reproduce from them: water vapor 188.8 - liquid 70.0 = 118.8, text 118.9 (line 294, and line 474 says 'the same ... by which water vapor exceeds the liquid in Table'); argon 154.8 - helium 126.2 = 28.6, text 28.7 (line 304); and in the P1 solution -228.0 - (-236.0) = 8.0, text 7.9 (solutions line 76). Each comes from unrounded registry values.",
+      "rule": "spec/formatting.md §7",
+      "suggested_fix": "Compute s44-water-vap-diff, s44-ar-he-diff and s44-p1-gap from the printed (rounded) values, or print the table with two decimals; 118.9 can stay for the reaction difference (-44.4 - (-163.3) = 118.9) if the table sentence is reworded.",
+      "confidence": "high"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s44/src/ch04_04_solutions.tex",
+      "line": 86,
+      "quote": "${}+\\val{s44-p2-H-caco3}$ ${}=\\val{s44-p2-H}$",
+      "problem": "The formation enthalpies carry two decimals (-634.92, -393.51, -1207.40), so Delta_r H = 178.97 kJ mol-1 is justified, but the script prints 179.0. A student then gets 179.0 kJ / 298.15 K = 600.4 J K-1 mol-1 for the surroundings, where the solution prints 600.3 (from the unrounded 178.97).",
+      "rule": "spec/style_guide.md §4 (computed results rounded to the figures the inputs justify)",
+      "suggested_fix": "Print s44-p2-H with two decimals (178.97); 600.3, 440.1 and 1117 K then follow from the printed numbers.",
+      "confidence": "high"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s44/compute/ch04/ch04_04.py",
+      "line": 64,
+      "quote": "def sig(x, n=3):\n    if x == 0:\n        return \"0\"\n    d = max(n - 1 - int(math.floor(math.log10(abs(x)))), 0)",
+      "problem": "A local copy of the rounding helper with the known defect: max(..., 0) means values of 10**n or more are never rounded (1045 stays 1045 at n = 3). No printed value is affected now (all five calls have values below 10), but the shared registry.sig() exists for this reason and its docstring asks scripts to use it.",
+      "rule": "compute/registry.py sig() docstring (2026-11-12)",
+      "suggested_fix": "Import sig from registry and delete the local copy; the five current outputs (0.2, 1, 4.8, 3, 2.9) are unchanged.",
+      "confidence": "high"
+    }
+  ]
+}

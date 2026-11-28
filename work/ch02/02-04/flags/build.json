@@ -1,0 +1,67 @@
+{
+  "checker": "build",
+  "section": "2.4",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "f4f9cc230ec55510a25be4941ad36ca0acdb0c62fbcdf52f90bac1056961cf81",
+    "spec/style_guide.md": "db4f4ae36a09c17ba14e892d9197079d46d05f334bd395b15a91e782a5f0d396",
+    "spec/formatting.md": "006a8a4968794bdffbe0e966f376123f807ae0300829a23365e72a6803da90df",
+    "spec/notation.md": "9ceeb7b8f877c03f3a2c5215f470220325a59c0164554cac176612fe30753337",
+    "spec/figures_and_accessibility.md": "c18dccfb66ff54adb4b1b6a59642974c128fbd1accced0657a11b57a22ec88d2",
+    "work/ch02/02-04/packet.md": "57eff3735aa090189c8bd110c32b8a981d863f6d80ec3f33d0e2841645c11b93",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_build.md": "2cf99a0fbd52ef4a26dfc5bc5f3631ad508a1efefb6b6c853db49883a0d13233",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "error",
+      "file": "sandboxes/s24/src/ch02_04_solutions.tex",
+      "line": 25,
+      "quote": "${}=\\SI{\\val{s24-e3-n}}{\\mole}\\times\\SI{\\val{s24-cvm-mono}}{\\joule\\per\\kelvin\\per\\mole}\n\\times(\\SI{\\val{s24-e3-dT}}{\\kelvin})$",
+      "problem": "This single inline math piece in the solution to E2.19 (exr-ch02-adi-argon) renders 327 px wide, so the solutions page Chx1.Sx1.html scrolls horizontally at 320 px (WCAG 1.4.10). Tool output: audit_all.js over 7 pages, 28 runs, viol [], overflow [\"Chx1.Sx1.html\"]; at 320 px document scrollWidth 337, the only element past the edge is math id p25.m8 (width 327 px, right edge 338 px). It is the only overflow in the audited pages.",
+      "rule": "formatting.md, Equations must reflow at 320 px (WCAG 1.4.10)",
+      "suggested_fix": "Break the product into shorter inline pieces, for example end the piece after the heat capacity and start a new one with ${}\\times(\\ldots\\,\\mathrm{K})$ ${}=\\ldots$, or set the step as an align* display as Example 2.4 does for w/n.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s24/compute/ch02/ch02_04.py",
+      "line": 408,
+      "quote": "The solid adiabat is steeper everywhere.",
+      "problem": "The long description of Figure 2.7 (s24-fig-long) states something the plot does not show. At the same volume the adiabat is steeper than the isotherm only up to V = V_i γ^(1/(γ−1)), about 11.6 L; beyond that it is flatter. From the figure's own CSV at 19.95 L, the adiabat slope is −γp/V = −1.4 × 0.718/19.95 ≈ −0.050 bar/L and the isotherm slope −1.250/19.95 ≈ −0.063 bar/L, and between 15 and 20 L the isotherm visibly drops more (0.38 bar against 0.32 bar). A screen-reader user is told the opposite of what a sighted reader sees on the right half of the plot.",
+      "rule": "figures_and_accessibility.md §5 (long description gives the trends a sighted reader would take from the figure)",
+      "suggested_fix": "Say what the text says: the adiabat is steeper where the two curves cross at state i, rises above the isotherm on compression and falls below it on expansion; drop \"everywhere\".",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "style",
+      "severity": "should-fix",
+      "file": "sandboxes/s24/src/ch02_04.tex",
+      "line": 49,
+      "quote": "When \\SI{\\val{s24-mc-n}}{\\mole} of argon inside adiabatic walls pushes\nout a piston and does \\SI{\\val{s24-mc-wmag}}{\\joule} of work, so that $w=-\\SI{\\val{s24-mc-wmag}}{\\joule}$.",
+      "problem": "Outside my categories: the sentence in the Common misconception box has no main clause (\"When … does 500 J of work, so that w = −500 J.\"); it reads as a fragment in both the PDF and the HTML.",
+      "rule": "style_guide.md §3 (no fragments)",
+      "suggested_fix": "Drop \"When\" (\"1.00 mol of argon … does 500 J of work, so that w = −500 J.\") or join it to the next sentence.",
+      "confidence": "high"
+    },
+    {
+      "id": "B4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s24/compute/ch02/ch02_04.py",
+      "line": 391,
+      "quote": "\"Isotherm (300 K), pressure/bar\"",
+      "problem": "The CSV column heading, which becomes the header of the HTML data table, types the isotherm temperature by hand instead of formatting it from fg_T, as the long description and figure label do. It is correct now but would drift if fg_T changed.",
+      "rule": "CLAUDE.md hard rule 1",
+      "suggested_fix": "Build the heading with f\"Isotherm ({fg_T:.0f} K), pressure/bar\".",
+      "confidence": "medium"
+    }
+  ]
+}

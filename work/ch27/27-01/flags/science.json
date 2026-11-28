@@ -1,0 +1,99 @@
+{
+  "checker": "science",
+  "section": "27.1",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "ce643c2e2a1f3d7fb138af2f83e542e657ff2ce9bf6ff0e6479558d3bc666009",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch27/27-01/packet.md": "5f7151877e2ee72572a1f4151bb29779854a15f12e3615c915cb1c0c7664eb2f",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d",
+    "work/prompts/writer_part5_2026-11-15.md": "85cbd8b2bba39e23f0e170ed1904178f6b95d2f621bc16ccd1cf471aa254f639",
+    "work/prompts/part5_checks/27.1_science.md": "4d1f4f9062cac6d4d5a5957deea81968f3f4f00c38e3b6d4be1048a8b15122f2"
+  },
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s271/src/ch27_01.tex",
+      "line": 310,
+      "quote": "Because each hydrogen atom of the target offers its own pass, we finally multiply by the number of hydrogen atoms the attacker can take, a count that replaces the symmetry numbers here.",
+      "problem": "For OH + CH4 the count of 4 is not what the symmetry numbers give and is inconsistent with the Worked example's own assumption (line 396, \"a twist about the C--H--O line, all taken as stiff, q_V,new = 1\"). The HO...H...CH3 complex is Cs (symmetry number 1), so with a stiff twist each H atom has three distinct passes (the three positions of the OH hydrogen), 12 in all = sigma(OH) sigma(CH4)/sigma(complex) = 12/1; the count of 4 is right only if the twist is a free internal rotation spanning the three positions, but then its partition function (about 5 at 298 K for this light top) multiplies P instead of 1. Either consistent treatment gives P about 3 to 6 times the printed 0.0092. For F + H2 (2/1) and F + CH4 (12/3) the H-atom count does equal the symmetry-number ratio, so the claim \"replaces the symmetry numbers\" fails only for the reaction the Worked example uses. Consequences of the stiff-twist count (12/433): P = 0.028, 3.7 times the measured 0.0075, still of order 10^-2 and inside the table's 'factor of about 5'; but the lead's 'within a factor of 1.2' (line 16), 'The agreement is better than the method deserves' (line 410) and the counted F/OH ratio of 11 (line 372, becomes 3.6 against 71 measured) all rest on the factor of 3.",
+      "rule": "checker_science.md (a result must follow from its stated assumptions); notation and symmetry numbers of Section 25.3",
+      "suggested_fix": "Define the factor as the number of equivalent passes, the ratio of the reactants' symmetry numbers to the complex's (2, 4 and 12 for the three rows; for OH + CH4, four H atoms times three positions of the OH hydrogen), and let the script print P = 0.028 for OH + CH4; drop 'better than the method deserves' and let the lead and the F/OH comparison print what the script then gives. If the editor prefers to keep 4, the Worked example must not call the twist stiff with q_V = 1; say in one clause that the twist is treated as free, so its three positions form one pass, and that its states (a factor of several) are left out.",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s271/src/ch27_01.tex",
+      "line": 419,
+      "quote": "Count the steric factor of $\\mathrm{F}+\\mathrm{CH_4}$, with a complex linear along F--H--C, and compare it with the measured value.",
+      "problem": "The counting rule (line 307) says the complex keeps 'two [rotations] if it is linear, three if not'. F...H...CH3 is a nonlinear molecule (a C3v symmetric top with three rotations) whose F, H and C atoms happen to lie on a line. A student who applies the rule to 'a complex linear along F--H--C' counts two rotations of the complex, three lost, and gets P = 4/39.52^1.5 = 0.016 instead of the bracketed 0.10. The table note (line 363, 'linear along F--H--C') has the same wording.",
+      "suggested_fix": "Write 'with a nonlinear complex (a symmetric top that keeps three rotations) in which F, H and C lie on one line', and the same in the table note.",
+      "confidence": "high"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s271/src/ch27_01_practice.tex",
+      "line": 7,
+      "quote": "By what factor is the crossing of the pass faster in the flame?",
+      "problem": "k_BT/h is not the rate at which a complex crosses the pass. In the section's own picture each complex crosses at about nu-dagger, and in C27.1 at (k_BT/2 pi m)^(1/2)/delta, which grows only as T^(1/2); k_BT/h, proportional to T, is that crossing rate times the number of states of the motion along the reaction coordinate. Saying the crossing is 6.77 times faster teaches the reading that the Common misconception box argues against. The solution's ratio of temperatures is right for the factor k_BT/h itself.",
+      "suggested_fix": "Ask 'By what factor does k_BT/h rise in the flame?' (the solution can stay as written).",
+      "confidence": "high"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s271/src/ch27_01.tex",
+      "line": 455,
+      "quote": "The universal prefactor is the crossing rate of a loose motion, and the Gibbs energy of activation is a ratio of partition functions in disguise.",
+      "problem": "In the section's derivation the crossing rate of the loose motion is nu-dagger, which cancels; k_BT/h is that rate times the motion's partition function k_BT/h nu-dagger. Calling k_BT/h 'the crossing rate of a loose motion' contradicts the misconception box ('The only frequency of the complex that enters the argument ... cancels') two pages earlier. The lead's 'which carries it across the top at a rate fixed by k_BT/h' (line 20) leans the same way but is softer and matches the approved Key idea.",
+      "suggested_fix": "'The universal prefactor is what the loose motion over the pass leaves once its frequency cancels, and ...'",
+      "confidence": "medium"
+    },
+    {
+      "id": "S5",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s271/src/ch27_01.tex",
+      "line": 466,
+      "quote": "Transition-state theory appeared in print in \\val{s271-hist-year}, in a paper by Henry Eyring and in one by M. G. Evans and M. Polanyi. In February of that year Eyring formulated the rate of a reaction",
+      "problem": "History beyond the registry: 'appeared in print in 1935' is a first-appearance claim, and the registry entries support only that these two papers were published in 1935 (the Evans and Polanyi title itself speaks of applying 'the transition state method', and transition-state calculations such as Pelzer and Wigner's of 1932 predate both in the standard account). 'In February of that year Eyring formulated' dates the formulation by the issue date (Feb. 1, 1935); the source supports publication in February, not formulation.",
+      "rule": "style_guide.md §10 (names, dates and 'first' only with a checked source); checker_common_v4 (history against the registry)",
+      "suggested_fix": "'In \\val{s271-hist-year} Henry Eyring published a paper that formulated the rate of a reaction as ...; in the same year M. G. Evans and M. Polanyi published applications of the transition-state method ...' (no 'appeared in print', no month attached to 'formulated').",
+      "confidence": "medium"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s271/src/ch27_01.tex",
+      "line": 376,
+      "quote": "The steric factor is the count of orientations lost, expressed as the rotational states that the reactants give up.",
+      "problem": "Stated flat, this overclaims what the section itself shows: the F + CH4 count misses by 5.3 and in the wrong order, C27.2 and C27.3 show that the moment of inertia and the electronic factor move P by factors of about 2, and Section 11.1 says a steric factor 'measures more than geometry alone'. In transition-state theory P is the whole ratio of partition functions, of which the lost rotations are the largest part in this count.",
+      "suggested_fix": "'In this count, the steric factor is the orientations lost, expressed as ...'",
+      "confidence": "medium"
+    },
+    {
+      "id": "S7",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s271/figures/src/ch27_01_pass.tex",
+      "quote": "\\draw[line width=0.9pt,steel,{Stealth[length=5pt,width=3.5pt]}-{Stealth[length=5pt,width=3.5pt]}, domain=-0.8:0.8,samples=40,smooth] plot (\\x,{\\V(\\x)+0.11});",
+      "problem": "The 'motion over the pass' arrow is drawn just above the bare curve and below the lowest level of the complex, so the picture places the motion over the top at an energy the complex cannot have once its vibrations across the pass keep their zero-point energy, the point the figure's caption makes. Caption, long description and figure otherwise agree (rendered and checked).",
+      "suggested_fix": "Draw the double arrow at or just above the lowest ladder level (a short arc or horizontal double arrow there), and adjust 'just above the top of the curve' in the long description.",
+      "confidence": "low"
+    }
+  ]
+}

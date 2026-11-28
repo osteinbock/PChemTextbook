@@ -1,0 +1,89 @@
+{
+  "checker": "build",
+  "section": "22.4",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "ce643c2e2a1f3d7fb138af2f83e542e657ff2ce9bf6ff0e6479558d3bc666009",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb"
+  },
+  "summary": "Checked the writer's final builds without rebuilding (book_print.pdf 12:44:17 and html 12:47:43 are newer than every section source, the latest at 12:41:19). veraPDF 1.30.4 --flavour ua2 on sandboxes/s224/book_print.pdf: PASS. Headless axe (tools/axe/audit_all.js, all pages): 39 pages, 156 runs, 0 violations, no page wider than 320 px. column_gaps.py printed pages 4-8 and 11-12: 0 columns over 10%. si_comma_check.py: 0 hits. No overfull boxes in the section, practice or solutions. Both figures inspected in print (250 dpi) and as SVG; alt texts 133-140 characters, long descriptions about 115-130 words, CSV tables with marked header rows; Table 22.1 has a th header row and th row headers in HTML. Equations 22.1 and 22.2 reflow as aligned lines at 320 px; MathML reads R(J) and P(J) as function application.",
+  "flags": [
+    {
+      "id": "B1",
+      "category": "build",
+      "severity": "should-fix",
+      "file": "sandboxes/s224/src/ch22_04_solutions.tex",
+      "line": 39,
+      "quote": "$1/(\\val{s224-lam-g}\\times10^{-7}\\ \\mathrm{cm})=\\val{s224-nu-g}$~$\\mathrm{cm^{-1}}$",
+      "problem": "The five-digit key s224-nu-g (18,797) sits inside math mode, so the print solution of P22.3 reads \"18, 797 cm−1\" with a math-comma space, and the HTML MathML is <mn>18</mn><mo>,</mo><mn>797</mn> (Chx4.Sx1.html), read aloud as \"18 comma 797\". si_comma_check.py does not catch this because it only looks inside \\SI and \\num; it is the only comma-valued key used in math in the section, practice or solutions (checked all eight such keys).",
+      "rule": "packet §2 chapter-wide rule on thousands commas; formatting.md §7",
+      "suggested_fix": "Close the math before the value: $1/(\\val{s224-lam-g}\\times10^{-7}\\ \\mathrm{cm})={}$\\val{s224-nu-g}~$\\mathrm{cm^{-1}}$, as the text already writes the same key on line 269 of ch22_04.tex.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s224/compute/ch22/ch22_04.py",
+      "line": 537,
+      "quote": "axb.annotate(\"H$^{37}$Cl\", xy=(xr1b, pr1b * 0.6), xytext=(xr1 + 3.2, pr1b * 0.5), ...)",
+      "problem": "In Figure 22.1b the two isotope labels sit at the right edge of the panel: the right axis spine runs through both labels (between the superscript and \"Cl\" of H35Cl and H37Cl), and the blue leader of H37Cl crosses the garnet R(1) stick of H35Cl on its way to the dashed stick on the left. Seen in the print PDF at 250 dpi and in the SVG; it reads as \"H35 | Cl\" with a line through it.",
+      "rule": "figures_and_accessibility.md §3 (labels must not overlap curves, each other or the axes)",
+      "suggested_fix": "Move the two labels inside the axes, for example to the left of the R(1) pair (or widen xlim to about 2945), and give H37Cl a leader that reaches its dashed stick from the left so it crosses no other stick.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s224/compute/ch22/ch22_04.py",
+      "line": 596,
+      "quote": "ax.annotate(\"\", xy=(x9, hh), xytext=(x8, hh), arrowprops=dict(arrowstyle=\"<->\", ...))",
+      "problem": "The 4B̃ marker in Figure 22.2 spans one spacing, 7.96 cm−1, about 2 mm at print size; the two default arrowheads overlap into a small X, so the reader cannot see which two lines the span joins (print and SVG alike). The 6B̃ marker beside it is clear.",
+      "rule": "figures_and_accessibility.md §3 (look at the rendered image; labels and marks must be legible)",
+      "suggested_fix": "Use a bracket-style marker (arrowstyle \"|-|\" with a small mutation_scale, or two short vertical ticks joined by a line) placed between the tops of the J = 6 and J = 7 Stokes lines, or mark several spacings at once and label them.",
+      "confidence": "high"
+    },
+    {
+      "id": "B4",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s224/compute/ch22/ch22_04.py",
+      "line": 501,
+      "quote": "DASH = (0, (2.2, 1.2))",
+      "problem": "The steel-blue H37Cl series uses a dash pattern (2.2, 1.2) instead of the palette's series-2 pattern (5, 2). The short sticks still read as dashed and carry open circles in panel b, so this is a consistency point, not a legibility fault.",
+      "rule": "figures_and_accessibility.md §3 (each palette color with its matching dash pattern)",
+      "suggested_fix": "Use (0, (5, 2)) unless the editor accepts a shorter dash for short sticks.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B5",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s224/src/ch22_04.tex",
+      "line": 155,
+      "quote": "$\\tilde{\\nu}$/$\\mathrm{cm^{-1}}$, $\\mathrm{H^{35}Cl}$",
+      "problem": "Book-wide, not this section's fault: $\\mathrm{H^{35}Cl}$ becomes MathML <msup><mi>H</mi><mn>35</mn></msup><mo>⁢</mo><mi>Cl</mi>, so a screen reader attaches the mass number to H as an exponent (\"H to the 35, Cl\") in the text, the table headers and the captions. The same markup is used since Sections 15.3 and 16.3.",
+      "rule": "figures_and_accessibility.md §7 (math read correctly by assistive technology)",
+      "suggested_fix": "For the orchestrator: decide one isotope markup for the whole book (for example \\mathrm{H{}^{35}Cl}, or a \\nuclide macro mapped to mmultiscripts in the LaTeXML binding); no change in this section alone.",
+      "confidence": "low"
+    },
+    {
+      "id": "B6",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s224/compute/ch22/ch22_04.py",
+      "line": 608,
+      "quote": "wtr.writerow([side, str(J), f\"{x:.2f}\", f\"{h:.3f}\"])",
+      "problem": "The Figure 22.2 CSV, and with it the HTML data table under the figure, writes negative Stokes positions with a hyphen-minus (\"-123.35\"), while the long description and the text use a true minus.",
+      "rule": "formatting.md §7 (negative values with a true minus sign)",
+      "suggested_fix": "Write the plotted value with a true minus in the CSV (replace \"-\" by \"\\u2212\"), or let the post-processor convert it in the HTML table book-wide.",
+      "confidence": "low"
+    }
+  ]
+}

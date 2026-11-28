@@ -1,0 +1,151 @@
+{
+  "checker": "science",
+  "section": "26.3",
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "error",
+      "file": "sandboxes/s263/src/ch26_03.tex",
+      "line": 359,
+      "quote": "$hc\\Delta E_0/N_\\mathrm{A}k_\\mathrm{B}T=\\val{s263-x-arg}$",
+      "problem": "Dimensionally wrong. Delta E0 is a molar energy (the text just wrote Delta E0/(N_A hc) = 54.76 cm-1), so hc Delta E0/(N_A k_B T) has units of J m, not a pure number. The pure number is Delta E0/(N_A k_B T) = Delta E0/RT = (hc/k_B)(Delta E0/N_A hc)/T = 1.439 K cm x 54.76 cm-1 / 298.15 K = 0.264.",
+      "rule": "agents/checker_science.md (derivations and units must follow)",
+      "suggested_fix": "Write $\\Delta E_0/RT=\\val{s263-x-arg}$ (or $(hc/k_\\mathrm{B})(\\Delta E_0/N_\\mathrm{A}hc)/T$).",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "error",
+      "file": "sandboxes/s263/src/ch26_03_solutions.tex",
+      "line": 60,
+      "quote": "The zero-point term is $hc\\Delta E_0/N_\\mathrm{A}k_\\mathrm{B}T$ ${}=\\SI{\\val{s263-hck}}{\\kelvin\\centi\\metre}\\times\\SI{\\val{s263-x-dE0}}{\\per\\centi\\metre}$",
+      "problem": "Same dimensional error as S1 (P5 solution): with Delta E0 molar, hc Delta E0/(N_A k_B T) is not dimensionless; the chain that follows actually computes (hc/k_B)(Delta E0/N_A hc)/T.",
+      "rule": "agents/checker_science.md",
+      "suggested_fix": "The zero-point term is $\\Delta E_0/RT=(hc/k_\\mathrm{B})(\\Delta E_0/N_\\mathrm{A}hc)/T$ ${}=1.439\\ \\mathrm{K\\,cm}\\times\\ldots$ (keeping the \\val keys).",
+      "confidence": "high"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s263/src/ch26_03.tex",
+      "line": 116,
+      "quote": "It places the standard molar Gibbs energy \\SI{\\val{s263-co-G}}{\\kilo\\joule\\per\\mole} below the energy of the lowest level",
+      "problem": "s263-co-G is -50.24, so the sentence prints \"-50.24 kJ/mol below the energy of the lowest level\", a double negative that literally places G_m° 50 kJ/mol above H_m°(0). The sign of G_m°(T) - H_m°(0) is the point of the sentence.",
+      "suggested_fix": "\"It gives $G_\\mathrm{m}^\\circ-H_\\mathrm{m}^\\circ(0)=\\SI{\\val{s263-co-G}}{\\kilo\\joule\\per\\mole}$\", or print the magnitude with \"below\".",
+      "confidence": "high"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s263/src/ch26_03.tex",
+      "line": 11,
+      "quote": "that fraction can be computed from four numbers alone: the mass of an iodine atom, the vibrational wavenumber of the molecule, ..., its rotational constant, ..., and its dissociation energy",
+      "problem": "Not true as stated: K also needs the iodine atom's ground-level degeneracy (2P3/2, 2J+1 = 4), which enters K squared, a factor of 16 (P4 makes exactly this point: K falls from 3.18e-3 to 1.99e-4 without it), and the symmetry number of I2. A student learns that the atoms' electronic states do not matter. The Figure 1 caption (line 309, \"A vibrational wavenumber, a rotational constant, and a dissociation energy predict the equilibrium constant\") repeats the claim.",
+      "suggested_fix": "Add the atom's electronic levels to the list (\"from the masses, the vibrational wavenumber and rotational constant of the molecule, the atom's electronic levels, and the dissociation energy\"), or drop \"four numbers alone\"; in the caption, \"Spectroscopic constants and a dissociation energy predict ...\".",
+      "confidence": "high"
+    },
+    {
+      "id": "S5",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s263/compute/ch26/ch26_03.py",
+      "line": 562,
+      "quote": "The dashed translation and rotation line stays near 0.06.",
+      "problem": "Figure 2 vs its long description: with the full rotational sums the translation + rotation term is 0.105 at 150 K and 0.074 at 195 K, falling to 0.060 only near room temperature (visible in the rendered figure as the dashed line rising at the left edge). The long description misstates the curve a non-sighted reader cannot see.",
+      "suggested_fix": "\"The dashed translation and rotation line falls from 0.11 at 150 kelvin to 0.06 at room temperature and stays there\" (values from the script).",
+      "confidence": "high"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s263/compute/ch26/ch26_03.py",
+      "line": 306,
+      "quote": "for J in range(30):\n        Fj = B * J * (J + 1) - Dd * (J * (J + 1)) ** 2",
+      "problem": "For H2 the truncated term formula F = BJ(J+1) - D[J(J+1)]^2 reaches its maximum at J(J+1) = B/2D = 630 (J about 25) and then decreases, so J = 25-29 enter the sum as spurious levels near 16,000 cm-1 (real levels at that J lie above 30,000 cm-1). At 3000 K this inflates q_R(H2) and lowers K by 0.18%: 3.995 instead of 4.002 when the sum stops at the turnover (no effect at or below 1000 K). The printed \"3.99 at 3000 K\" (s263-x-K3000) and the long description's \"1.385 at 3000 kelvin, just below ln 4\" rest on this artifact.",
+      "suggested_fix": "Stop each rotational sum where F(J) stops increasing (as qvib already does for G(v)), then let the script print whatever K(3000 K) and the long-description value come out.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S7",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s263/src/ch26_03.tex",
+      "line": 465,
+      "quote": "An isotope-exchange equilibrium constant differs from its symmetry-number value by a zero-point term that shrinks as the temperature rises",
+      "problem": "The section itself shows that at ordinary temperatures K also differs from the symmetry-number value by the translational and rotational mass factors (1.193 x 0.889 for HD, which do not cancel while the vibrations are frozen). Stating that the difference is the zero-point term alone contradicts the subsection on HD and the packet's change 2 (no sentence may imply that the masses drop out at ordinary temperatures).",
+      "suggested_fix": "\"differs from its symmetry-number value mainly by a zero-point term ...\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S8",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s263/src/ch26_03.tex",
+      "line": 297,
+      "quote": "The gap grows with temperature because the harmonic oscillator is only an approximation for $\\mathrm{I_2}$ ... The rest comes from smaller effects that the tables include, such as the change of the rotational constant with the vibrational level.",
+      "problem": "Re-computed from the registry constants: the anharmonic sum removes 1.9 of the 3.8% gap at 1000 K, and B_v = B_e - alpha_e(v + 1/2) removes another 1.1% (so the \"smaller\" rest is about as large as the anharmonic part); at 2500 K the anharmonic sum removes only about 5 of the 15 percentage points and B_v another 3. The growth of the gap is thus due to the rigid rotor as much as to the harmonic oscillator. The claims are not wrong in direction, but the attribution to the oscillator alone overstates it.",
+      "suggested_fix": "\"because the harmonic oscillator and the rigid rotor are only approximations ...\"; \"The rest comes mostly from the change of the rotational constant with the vibrational level, which the tables include.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S9",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s263/src/ch26_03.tex",
+      "line": 285,
+      "quote": "The numbers of the example also show where the dissociation sets in. ... A bond does not need thermal energies comparable to its strength to break; the states that the free atoms gain pay for most of it.",
+      "problem": "K = 1 (near 1450 K) is not where dissociation sets in: at 1 bar it means 45% dissociated, and 2.8% is already dissociated at 1000 K. And at K = 1 the logarithm of the count equals Delta E0/RT exactly, so the states pay for all of the energy term, not most of it.",
+      "suggested_fix": "\"... show where the balance tips\"; \"the states that the free atoms gain pay for it.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S10",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s263/src/ch26_03.tex",
+      "line": 393,
+      "quote": "open square is the measured value at \\SI{\\val{s263-x-Tm}}{\\kelvin}, with a bar spanning the three measurements.",
+      "problem": "In the rendered Figure 2 the bar (ln 3.24 to ln 3.32) lies inside the marker and cannot be seen, so the caption describes something the reader does not find. The figure also has an uncaptioned thin solid line at zero, while the caption names only one solid line (ln K).",
+      "suggested_fix": "\"the open square is the mean of three measurements at ..., whose spread is smaller than the marker\"; mention the zero line or drop it.",
+      "confidence": "high"
+    },
+    {
+      "id": "S11",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s263/src/ch26_03.tex",
+      "line": 475,
+      "quote": "Most shells and other natural carbonates grow too fast to reach this equilibrium, so their calibrations differ, although they change with temperature at nearly the same rate.",
+      "problem": "The registry source (materials.calcite_water_18O_daeron2019, note) says \"most Earth-surface calcites\" are about 1.5 per mil away from equilibrium and that \"many of these calibrations\" have similar temperature sensitivities; \"shells\" and the cause \"grow too fast\" go beyond the stored statement (the source ties equilibrium to the extremely slow growth of the two cave calcites, which supports the inference only loosely).",
+      "suggested_fix": "\"Most calcite formed at Earth's surface does not reach this equilibrium, so its calibrations differ, although many change with temperature at nearly the same rate.\"",
+      "confidence": "low"
+    },
+    {
+      "id": "S12",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s263/src/ch26_03.tex",
+      "line": 469,
+      "quote": "for about seven decades the ratio $^{18}\\mathrm{O}/^{16}\\mathrm{O}$ of carbonates has been read as a record of past climates",
+      "problem": "\"About seven decades\" is the 2019 source's count; written in present perfect in a 2026 book after \"In 1947\", it reads as 1947 + 70 = 2017. Harmless if read loosely, but the source's time frame is 2019.",
+      "suggested_fix": "\"and since then the ratio ... has been read as a record of past climates\".",
+      "confidence": "low"
+    },
+    {
+      "id": "S13",
+      "category": "notation",
+      "severity": "suggestion",
+      "file": "sandboxes/s263/src/ch26_03.tex",
+      "line": 245,
+      "quote": "electronic factor is $4+2\\,\\mathrm{e}^{-hc\\tilde{\\nu}/k_\\mathrm{B}T}=\\val{s263-we-qE}$",
+      "problem": "The bare wavenumber here is the atom's fine-structure splitting (7603 cm-1), but it is not defined at this point, and the paragraph's other wavenumber is the vibrational one; a student can plug in 214.5 cm-1. Same form in the P3 solution (line 35).",
+      "suggested_fix": "Write the splitting by name or as $\\Delta\\tilde{\\nu}$ with \"where ... is the splitting of the two levels\".",
+      "confidence": "medium"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "checker": "build",
+  "section": "9.3",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "d2174e417d4fda4ae27a0181d2e28e58897ea70e9a827413be073af691437cef",
+    "spec/style_guide.md": "5de0824fb225ab24c7a430177c46df3275fe62be668f564905353d7d51457f61",
+    "spec/formatting.md": "e1e9905d9a69cc37661e5561c6bf25ce3bdb004b621992a6f6440ad0926a08e0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v3.md": "1034fe954e71b8889de0aaa4bbbf73929d6bad05ac2751522826b94e85ecf7a3",
+    "work/ch09/09-03/packet.md": "1e92419dcfa0acc625703da73e21fb821ce88e63f271d05ce5fa28ca67757578"
+  },
+  "build_summary": {
+    "date": "2026-11-13",
+    "figures": "build_figures.ps1 ran clean (all compute scripts and TikZ figures); ch09_03_nerve PDF and SVG rendered and inspected: labels clear of each other and of the bars, Unicode minus signs, garnet solid for computed and steel-blue dashed for measured levels, direct labels, no color-only coding.",
+    "print": "build_print.ps1: no undefined references, 0 overfull boxes; veraPDF 1.30.4: PASS sandboxes\\s93\\book_print.pdf ua2.",
+    "html": "build_html.ps1: Conversion complete, 1 warning (not_parsed, ch09_03_solutions.tex line 27, see B5).",
+    "axe": "audit_all.js, FILTER /^(Ch9\\.S3|Ch9|Ch9\\.Sx\\d+|Chx\\d+(\\.Sx\\d+)?|idx)\\.html$/: {pages: 15, runs: 60, viol: [], overflow: []}. Extra 320 px check on Ch9.S3, Ch9.Sx2 and Chx1.Sx8: no math element beyond the viewport, no inner horizontal scrollers.",
+    "column_gaps": "python -I tools/column_gaps.py sandboxes/s93/book_print.pdf --pages 137-144: 0 column(s) with a gap over 10% of the text height. The section runs from p. 138 to p. 141, exercises to p. 142 (the chapter's last page, which the tool skips; it looks normal). The sandbox opchem-print.sty is identical to book/opchem-print.sty and already has the breakable boxes and \\allowdisplaybreaks[1].",
+    "figure_text": "Alt text 150 characters, one sentence, kind and message; long description about 100 words through \\val, axes, range, every level and the two key differences; CSV present and shown as a table in the HTML details element."
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "src/ch09_03.tex",
+      "line": 244,
+      "quote": "${}\\,\\|\\,\\mathrm{Ag^+}(a_\\mathrm{right})\\,|\\,\\mathrm{Ag(s)}$",
+      "problem": "In the HTML MathML the double bar and the single bar of this math piece pair up as fences: LaTeXML outputs <mrow><mo>‖</mo> Ag⁺(a_right) <mo>|</mo></mrow> followed by an invisible times and Ag(s), so assistive technology reads the cell diagram as a fenced (norm-like) group multiplied by Ag(s) instead of a sequence of phase boundaries. The print MathML (luamml) is flat and unaffected. The first piece on line 243, with a single bar, comes out as a non-fence infix bar and reads acceptably.",
+      "rule": "figures_and_accessibility.md §7 (math read correctly by assistive MathML); finding of the Section 9.1 build check",
+      "suggested_fix": "Write the bars as relations: ${}\\mathrel{\\|}\\mathrm{Ag^+}(a_\\mathrm{right})\\mathrel{|}\\mathrm{Ag(s)}$ (and \\mathrel{|} on line 243 for consistency; \\mathrel supplies the thin spaces, so the \\, can go).",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "src/ch09_03_exercises.tex",
+      "line": 30,
+      "quote": "${}\\,\\|\\,\\mathrm{Cu^{2+}}(\\SI{\\val{s93-e5-hi}}{\\mole\\per\\kilo\\gram})\\,|\\,\\mathrm{Cu(s)}$",
+      "problem": "Same as B1 in E9.6 (page Ch9.Sx2.html): the HTML MathML groups ‖ Cu²⁺(0.100 mol kg⁻¹) | into one fenced mrow and attaches Cu(s) with an invisible times. Line 29 (single bar) is an infix bar and reads acceptably.",
+      "rule": "figures_and_accessibility.md §7; finding of the Section 9.1 build check",
+      "suggested_fix": "${}\\mathrel{\\|}\\mathrm{Cu^{2+}}(\\SI{\\val{s93-e5-hi}}{\\mole\\per\\kilo\\gram})\\mathrel{|}\\mathrm{Cu(s)}$, and \\mathrel{|} on line 29.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "build",
+      "severity": "should-fix",
+      "file": "src/ch09_03_exercises.tex",
+      "line": 55,
+      "quote": "\\val{s93-p2-gf-atp}, \\val{s93-p2-gf-adp}, \\val{s93-p2-gf-pi}, and \\SI{\\val{s93-p2-gf-h2o}}{\\kilo\\joule\\per\\mole}",
+      "problem": "Three negative values are set in text mode, so both editions print a hyphen instead of a minus: the PDF (p. 142, P9.2) shows \"-2102.88, -1231.48, -1059.55, and −155.66 kJ mol−1\" and the HTML text is the same, with ASCII hyphens that a screen reader announces as dashes. The fourth value, inside \\SI, has a true minus.",
+      "rule": "formatting.md §7 (negative values use a true minus sign, math mode)",
+      "suggested_fix": "Put each value in math or \\SI: $\\val{s93-p2-gf-atp}$, ... or \\SI{\\val{s93-p2-gf-atp}}{\\kilo\\joule\\per\\mole} for each.",
+      "confidence": "high"
+    },
+    {
+      "id": "B4",
+      "category": "build",
+      "severity": "should-fix",
+      "file": "src/ch09_03_exercises.tex",
+      "line": 28,
+      "quote": "\\exercise{exr-ch09-app-conccell}{A copper concentration cell,\n$\\mathrm{Cu(s)}\\,|\\,\\mathrm{Cu^{2+}}(\\SI{\\val{s93-e5-lo}}{\\mole\\per\\kilo\\gram})$",
+      "problem": "In print (p. 142, E9.6) the first line reads \"A copper concentration cell,\" stretched across the full column width with very wide word spaces, because the next math piece is too wide to fit on that line and cannot break (log: Underfull \\hbox, badness 10000). The writer split the diagram to cure an overfull box; the split leaves this loose line.",
+      "rule": "formatting.md §11 (page design); visual quality of the print edition",
+      "suggested_fix": "Set the cell diagram as a short unnumbered display (two pieces fit on one display line at column width), or reword so that the diagram does not follow three short words, for example \"A concentration cell built from copper electrodes in two copper(II) solutions, ... , is held at ...\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "B5",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "src/ch09_03_solutions.tex",
+      "line": 24,
+      "quote": "${}\\times\\SI{\\val{s93-e2-V}}{\\volt}=\\SI{\\val{s93-e2-w}}{\\kilo\\joule\\per\\mole}$",
+      "problem": "The only LaTeXML warning of the HTML build: \"not_parsed:MULOP.ATOM>RELOP MathParser failed to match rule 'Anything'\" for this piece (it starts with × and then holds a relation). The MathML falls back to a flat, unstructured row; it still reads in order, so this is minor.",
+      "rule": "formatting.md (equations reflow at 320 px by splitting at relation signs)",
+      "suggested_fix": "Split at the relation rather than at the operator: end the previous piece after \\SI{\\val{s93-F}}{\\coulomb\\per\\mole}\\times\\SI{\\val{s93-e2-V}}{\\volt}, or make this piece ${}\\times\\SI{\\val{s93-e2-V}}{\\volt}$ and the next ${}=\\SI{\\val{s93-e2-w}}{\\kilo\\joule\\per\\mole}$.",
+      "confidence": "high"
+    },
+    {
+      "id": "B6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "compute/ch09/ch09_03.py",
+      "line": 372,
+      "quote": "w.writerow([\"Sodium ion equilibrium potential\", \"computed, Nernst equation, 310 K\", f\"{EQ['Na+']:.0f}\"])",
+      "problem": "Outside my categories: the temperature in the figure CSV's \"How obtained\" column (shown as the HTML data table of Figure 9.1) is a hand-typed \"310 K\" in three rows, not formatted from the script's body-temperature variable, so it would not follow a change of that input.",
+      "rule": "CLAUDE.md hard rule 1",
+      "suggested_fix": "Format the string from the variable that writes s93-TB.",
+      "confidence": "medium"
+    }
+  ]
+}

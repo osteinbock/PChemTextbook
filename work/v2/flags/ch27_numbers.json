@@ -1,0 +1,76 @@
+{
+  "checker": "numbers",
+  "section": "27 (version 2 edit, sandboxes/v2c27)",
+  "rule_hashes": {
+    "work/v2/prompts/checkers.md": "4210bccad23f3099e835cfb08e96574dad7c8f3e0da508fe9189f5e94482fc31",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05ea895c4a9f28b9b6c352079a2ba70cecf7224e4d1c921854",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "spec/formatting.md": "cac7f46d71128147999ee9be698ff968e8bcbb2cd57bd2ce297b814ad2c87421",
+    "work/v2/decisions.md": "874794a355cf865b76eceb97b4adb52d38e10b275c2a0e48c22bdde6d037f087",
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756"
+  },
+  "notes": "Both compute scripts rerun in a scratch copy (sandbox compute + registry, current book/compute/out for the cross-chapter asserts): every assert passes, and compute/out/ch27_01.tex, ch27_02.tex, figures/ch27_02_temperature.csv and ch27_02_zpe.csv are byte-identical to the sandbox. Regression (compare.py against work/v2/regression/v1): 81 differences, 0 untraced. Every changed value in the changelog matches the script output; no \\val key is missing; no hand-typed number in the new text (the 1000 in '1000 K/T' is the axis scaling; the Math note's integrals carry only symbols). Every printed step of the changed chains was recomputed from its printed inputs (P27.2, P27.4, C27.1(a), Example 27.2 and its Your turn, P27.8, P27.9, P27.10, C27.4): all finals reproduce; the exceptions are N1-N3. Units: exp[-Delta E_0/(RT)] with molar Delta E_0 and the per-molecule zero-point shift with Eq. 27.9 are now dimensionally consistent; Eq. 27.2 and Derivation 27.1 reduce to k_BT/h in s^-1, and the stretch partition function is dimensionless.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c27/src/ch27_02_solutions.tex",
+      "line": 63,
+      "quote": "$\\tilde\\nu(\\text{O--D})=\\val{s272-p3-nuoh}/\\val{s272-p3-r}$ ... ${}=\\SI{\\val{s272-p3-nuod}}{\\per\\centi\\metre}$ (prints 3657/1.374 = 2662.3)",
+      "problem": "The printed step is false: 3657/1.374 = 2661.6, not 2662.3. The guard figure 2662.3 comes from the unrounded ratio 1.37361, but the ratio is printed with four figures. The script asserts this step for Example 27.2 (nu_cd) but not for P27.9. v1 printed 2662, which did reproduce. The final 5.95 kJ/mol and the limit 10.1 still follow.",
+      "rule": "formatting.md §7 (D24: steps carry guard figures so that a reader reproduces the arithmetic); PC-031",
+      "suggested_fix": "Print the ratio s272-p3-r with a guard figure, 1.3736 (3657/1.3736 = 2662.3), and add the same assert as for nu_cd. Note that the printed reduced masses 1.789/0.9481 give 1.3737, so mu(O-D) may need a guard figure too (1.7888).",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c27/src/ch27_02_solutions.tex",
+      "line": 125,
+      "quote": "$3.41\\times10^{-14}$ and $8.25\\times10^{-15}\\ \\mathrm{cm^3\\,molecule^{-1}\\,s^{-1}}$, a ratio of 4.14",
+      "problem": "The printed rate constants give 3.41/0.825 = 4.13, but the solution and its Answer print 4.14, now taken from the unrounded rate constants (4.137). In v1 this step reproduced (4.13). The script's near() check accepts the one-unit gap, but a reader checking the arithmetic gets a different answer.",
+      "rule": "formatting.md §7 (D24: steps carry guard figures so that a reader reproduces the arithmetic)",
+      "suggested_fix": "Print the two rate constants of part (b) with a guard figure (3.415e-14 and 8.254e-15, ratio 4.137 -> 4.14; at 298 K 6.398e-15 and 9.153e-16, ratio 6.99), or keep three figures and drop the claim that the ratio comes from these two numbers.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c27/src/ch27_02.tex",
+      "line": 274,
+      "quote": "$\\val{s272-dzpe}/\\val{s272-w-RT}=\\val{s272-w-x}$ (prints 4.637/2.436 = 1.903)",
+      "problem": "Three guard figures are one unit off what their printed inputs give. Example 27.2: 4.637/2.436 = 1.9035, so 1.904, but 1.903 is printed. P27.2 (ch27_01_solutions.tex:27): Lambda from the printed m = 3.489e-26 kg is 22.063 pm, but 22.062 is printed. P27.8 (ch27_02_solutions.tex:49-50): 6.21e12 s^-1 x e^-14.30 = 3.825e6, but 3.826e6 L mol^-1 s^-1 is printed. The finals (6.71, 9.31e31, 6.35e-15) reproduce either way. chain_exp and near() allow one unit by design, but a reader who checks the step finds the mismatch.",
+      "rule": "formatting.md §7 (guard figures for reproducible steps)",
+      "suggested_fix": "Where the printed-input quotient and the unrounded value differ in the guard figure and both give the same final, print the value that the printed step gives (1.904, 22.063), or give k_BT/h a guard figure in P27.8 (6.209e12 gives 3.825e6). This needs no change to any final.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c27/src/ch27_01_solutions.tex",
+      "line": 130,
+      "quote": "$\\val{s271-p2-I-m}/\\val{s271-c2-I2-m}=\\val{s271-c2-ratio}$ (1.18/2.54 = 0.46)",
+      "problem": "At full precision the ratio in C27.2 is 1.1828/2.5408 = 0.4655, which rounds to 0.47; the printed 0.46 comes from the rounded 1.18 and 2.54. The v2 script now states this choice outright ('from the printed I of P2'), feeding a printed value back into a later calculation. That is against formatting.md §7 as now worded, even though C27.2 is not a PC-031 site. The corrected P, 0.27, is unchanged (0.2747).",
+      "rule": "formatting.md §7 (a printed value is never fed back into a later calculation)",
+      "suggested_fix": "Editor's call: either leave it (D24 applied only at the PC-031 sites, as the changelog says) or compute the ratio from the unrounded I and I2 (0.47) and print the step as 1.183/2.541 = 0.47, which reproduces.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c27/src/ch27_02_solutions.tex",
+      "line": 41,
+      "quote": "$\\Delta^\\ddagger H=\\val{s272-p2-Ea}-\\val{s272-2RT}\\ \\mathrm{kJ\\,mol^{-1}}$ (14.76 - 4.96)",
+      "problem": "The prompt of P27.8 prints E_a = R x 1775 K = 14.8 kJ/mol, but the solution starts from 14.76 without saying where that number comes from, so it seems to contradict the item's own number.",
+      "rule": "checker_numbers.md (each solution answers its item with the same numbers)",
+      "suggested_fix": "Open the step with 'E_a = R x 1775 K = 14.76 kJ/mol (a guard figure)' or similar.",
+      "confidence": "medium"
+    }
+  ]
+}

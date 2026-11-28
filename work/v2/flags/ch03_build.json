@@ -1,0 +1,39 @@
+{
+  "checker": "build",
+  "section": "Chapter 3",
+  "scope": "Version 2 edit of Chapter 3 in sandboxes/v2c03 (short book, Chapter 3), built as it stood after the lead's fix step (src and compute/out last written 2026-11-21 22:58-22:59). Changelog work/v2/changelog/ch03.md. Build checker, Opus 5.5 (claude-opus-5-5), 2026-11-21. Figure files (PDF, SVG, CSV) of Chapter 3 unchanged from v1.0 (ch03_03_dsc.csv byte-identical to git show v1.0).",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06",
+    "spec/voice_textbook.md": "b3ccdfd48e042615",
+    "spec/style_guide.md": "05672ad60e3a7705",
+    "spec/formatting.md": "cac7f46d71128147",
+    "spec/notation.md": "9dbec84246290b16",
+    "spec/figures_and_accessibility.md": "f0953a02d23e0c7a",
+    "agents/checker_build.md": "366e13353647409f",
+    "agents/flag_schema.json": "68668c2407e70d56",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05",
+    "work/v2/prompts/checkers.md": "4210bccad23f3099",
+    "work/v2/decisions.md": "40f8f05a103397d0"
+  },
+  "checks": {
+    "regression": "python -I work/v2/regression/compare.py work/v2/regression/v1 sandboxes/v2c03 --chapters 03 --changelog work/v2/changelog/ch03.md: 'Differences: 38; untraced: 0.'",
+    "print_build": "build_print.ps1 ran to completion (20 min 34 s, with many other sandbox builds running at the same time): 56 PDF pages (8 roman front matter + 2 cover pages, arabic 1-46). Chapter 3 is printed pp. 3-16 (PDF 13-26), 14 pages, the same length as in the v1.0 full book (pp. 52-65); Data pp. 17-42, Solutions pp. 43-44, Image credits p. 45, Index p. 46. No undefined references, no Overfull box. Only warnings: the pre-existing duplicate destinations page.1 and page.2. Underfull boxes in the ch03 files are the v1 set at shifted line numbers (compared with book/book_print.log of the v1 build), plus two mild ones new in ch03_03.tex lines 135-144 (Example 3.3 answer, badness 2142 and 1735); looked at on p. 12, the spacing is acceptable, no flag.",
+    "page_count_note": "The task brief gives 38 pages for the v1 short book of this sandbox. This build has 56 PDF pages, of which the chapter is 14 printed pages, unchanged from v1. The 18-page difference is not in Chapter 3; the short book carries the whole 26-page Data part (make_data.py reads the full book's registry in a sandbox). For comparison, the Section 2.1 short book (v2c02, Chapter 2, 19 chapter pages) had 61 pages, consistent with 56 here. I could not find where 38 comes from.",
+    "verapdf_ua2": "PASS sandboxes\\v2c03\\book_print.pdf ua2",
+    "column_gaps": "python -I tools/column_gaps.py sandboxes/v2c03/book_print.pdf --pages 3-16: '0 column(s) with a gap over 10% of the text height'; --pages 43-44 (Chapter 3 solutions): also 0.",
+    "html_build": "build_html.ps1 ran to completion (12 min 18 s): LaTeXML 'Conversion complete: No obvious problems'; postprocess: Ch3.S1/S2/S3 'h1: 1 box titles: 4 leftovers: 0', every other page 'leftovers: 0'. Only other output: 5 'No image processing module found for image sizing' warnings, as in earlier builds. Changed passages found: Plimsoll sentence (Ch3.S1), both new Key ideas (Ch3.S1, Ch3.S2 and summary Ch3.Sx1), P3.1, P3.16 and P3.19 with 28.5 (Ch3.Sx2 and Solutions Chx6.Sx1), 'which recovers' (Ch3.S3), bomb caption comma and new Fig. 3.5 long description (Ch3.S3).",
+    "axe": "axe-core 4.14.0, tags wcag2a, wcag2aa, wcag21a, wcag21aa, best-practice; widths 320 and 1000 px; details closed and open; the 8 changed pages Ch3, Ch3.S1, Ch3.S2, Ch3.S3, Ch3.Sx1, Ch3.Sx2, Chx6 and Chx6.Sx1: 32 runs, 0 violations, no page wider than 320 px. Result: {\"pages\":8,\"runs\":32,\"viol\":[],\"overflow\":[]}.",
+    "reflow_320_per_element": "python -I tools/v2_reflow_check.py on Ch3, Ch3.S1, Ch3.S2, Ch3.S3, Ch3.Sx1, Ch3.Sx2, Chx6.Sx1: 'SUMMARY: 7 pages checked in 6 s (0 missing, 0 errors); 0 with page-level overflow; FAIL 0, OVERHANG 4, OK-SCROLL 3'. The 4 OVERHANG (an aligned display 7-9 px into the paragraph padding in Ch3.S1 and Ch3.S2; Eq. 3.7 cells in Ch3.S2) and 3 OK-SCROLL (figure data tables of Figs. 3.3 and 3.5 and Table 3.3, in focusable scroll regions) are identical, element for element and pixel for pixel, to the same run on v1 book/html; none comes from a Chapter 3 change.",
+    "fig_3_5": "Changed long description only (s33-fig-dsc-long); image, alt text, caption and CSV unchanged. Long description about 125 words (within 50-150), literal Unicode (minus sign U+2212), values through \\val. Print: the tagged Figure's /Alt is alt text + new long description (886 characters, ends 'the enthalpy of unfolding.'). HTML: img alt present, new sentence 'Above the dashed curve the peak is 57 ...' in the Long description and data details, CSV link present. Rendered p. 13 looked at, no overlap.",
+    "fig_3_4": "Caption comma only ('In a bomb calorimeter, the sample burns'); alt text and long description unchanged, present in /Alt and in HTML.",
+    "contrast_tables": "No CSS, style file or figure change in this edit; no new table. axe color-contrast: no violation."
+  },
+  "flags": [],
+  "notes": [
+    "Exact commands, axe: (1) a copy of tools/axe/audit_all.js with its FILTER line changed to const FILTER = /^(Ch3|Chx6)/; saved as <scratchpad>/audit_ch03.js; (2) Copy tools/axe/axe.min.js into sandboxes/v2c03/html/ (removed again afterward); (3) python -m http.server 8783 --bind 127.0.0.1 --directory sandboxes\\v2c03 (stopped afterward); (4) from the repository root: node tools/axe/headless_axe.mjs http://127.0.0.1:8783/html/index.html <scratchpad>/audit_ch03.js <scratchpad>/axe_ch03.json",
+    "Exact command, reflow: from the repository root, python -I tools/v2_reflow_check.py sandboxes/v2c03/html Ch3 Ch3.S1 Ch3.S2 Ch3.S3 Ch3.Sx1 Ch3.Sx2 Chx6.Sx1 --json <scratchpad>/reflow_ch03.json ; the v1 comparison: python -I tools/v2_reflow_check.py book/html Ch3 Ch3.S1 Ch3.S2 Ch3.S3 Ch3.Sx1 Ch3.Sx2",
+    "Builds: from sandboxes/v2c03, powershell -NoProfile -ExecutionPolicy Bypass -File .\\build_print.ps1 (includes veraPDF --flavour ua2), then powershell -NoProfile -ExecutionPolicy Bypass -File .\\build_html.ps1, run one after the other (both regenerate the same data and credits files). book_print.pdf and html/ are left in place for the lead's final gate.",
+    "<scratchpad> = <scratchpad>",
+    "Not a change of this edit, no flag: the Fig. 3.5 alt text says the peak is 'near 335 K' while the long description says 'at 336 K' (both as in v1)."
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "checker": "build",
+  "section": "23.2",
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s232/figures/src/ch23_02_jablonski.tex",
+      "quote": "Phosphorescence (rotated arrow label in Figure 23.1)",
+      "problem": "The rotated label \"Phosphorescence\" runs the full height between T1 and the top S0 vibrational line and touches both: in the figure PDF its text box spans y = 123.2 to 179.0 pt, while the 1.2 pt thick T1 line sits at y = 124.1 pt and the S0 vibrational line at 179.4 pt. At 600 dpi the final \"e\" visibly sits on the T1 line. The same holds in the SVG.",
+      "rule": "figures_and_accessibility.md §3 (labels must not overlap curves or each other)",
+      "suggested_fix": "Shorten the label's span, for example by setting it in two lines or starting it a few points below T1, or move it lower so that it clears both lines. Then render again and look.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s232/figures/src/ch23_02_jablonski.tex",
+      "quote": "Figure 23.1 labels IC, ISC, VR, Absorption, Fluorescence, Phosphorescence, singlets, triplet",
+      "problem": "The schematic is 265.4 pt wide and \\figimage scales it to the column width (249.6 pt in book_print.pdf), so its labels print smaller than the rule allows. Measured on page 5 of book_print.pdf, the arrow and group labels are 6.5 pt, the state letters S and T about 7.5 pt and their subscripts about 5.6 pt. Figures 23.2 and 23.3 print at about 9 pt.",
+      "rule": "figures_and_accessibility.md §3 (fonts 8–9 pt at final size)",
+      "suggested_fix": "Raise the label font to about 8.5 pt (state letters about 9 pt) in the TikZ source, or draw the figure at column width, so the labels print at 8–9 pt. Check that B1's label still fits.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s232/compute/ch23/ch23_02.py",
+      "quote": "[Q]/(mol L-1),\"PhiF0/PhiF, NATA in water\",\"PhiF0/PhiF, native spectrin\"",
+      "problem": "In the HTML data table under Figure 23.2 these CSV headers become the column headers. \"PhiF0/PhiF\" is a transliteration that a screen reader reads letter by letter, and the figure's own label is \"Yield ratio\". The Figure 23.3 CSV has the same pattern (\"PhiT (R0 = 6.26 nm)\"). The \"mol L-1\" form is the book's usual CSV convention and is fine.",
+      "rule": "figures_and_accessibility.md §5 (long description and data table readable)",
+      "suggested_fix": "Use words that match the axis labels, for example \"Yield ratio, NATA in water\", \"Yield ratio, native spectrin\" and \"Transfer efficiency (R0 = 6.26 nm)\".",
+      "confidence": "medium"
+    }
+  ]
+}

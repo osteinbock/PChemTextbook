@@ -1,0 +1,83 @@
+% Path difference for two rows of atoms struck head-on (Section 13.4). Schematic, not to scale.
+% Redrawn at the editor-in-chief's request (2026-11-15): the incoming wave arrives along the
+% normal with wavefronts parallel to the crystal face, so it reaches both rows in step; the two
+% scattered rays leave at the angle theta from the normal, and the ray from the left row travels
+% the extra distance d sin(theta), the short leg of the right triangle whose hypotenuse is d.
+% This is not Bragg's 2d sin(theta) for reflection from planes.
+% Version 2 (OS [018], decision D16, 2026-11-21): simplified to two incoming and two outgoing
+% rays that do not cross, without the wavefront and crest lines; the outgoing rays end on one line
+% at right angles to them, so beyond the dotted line both visibly travel the same distance; the
+% extra path is labeled with the book's path-difference symbol, Delta s = d sin(theta).
+% Release-candidate round (OS 2026-11-22): a two-panel version with Bragg's reflection by planes
+% as panel (b) was tried; OS kept this head-on drawing alone, without a panel label. The Bragg
+% drawing is set aside in work/v2/samples/os_fixes/bragg_panel/.
+\documentclass[border=3pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,
+  ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{unicode-math}
+\setmathfont{FiraMath-Regular.otf}% sans math, letters from the label font (OS 2026-11-11)
+\setmathfont[range=it/{latin,Latin}]{texgyreheros-italic.otf}
+\setmathfont[range=up/{latin,Latin,num}]{texgyreheros-regular.otf}
+\setmathfont[range={"03BD,"1D708}]{STIXTwoMath-Regular.otf}% D30: the Greek nu from STIX Two Math, as in the text (OS, 2026-11-21)
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{garnet}{HTML}{782F40}
+\definecolor{blue}{HTML}{2E6DA4}
+\definecolor{slate}{HTML}{2C2A29}
+\definecolor{slateB}{HTML}{565554}
+\definecolor{goldA}{HTML}{DACAA6}
+\definecolor{goldB}{HTML}{E7DCC4}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,color=slate,
+  ray/.style={line width=0.8pt,slate,-{Stealth[length=4.5pt]}},
+  inray/.style={line width=0.8pt,blue,-{Stealth[length=4.5pt]}},
+  dim/.style={line width=0.5pt,slateB,{Stealth[length=3.5pt]}-{Stealth[length=3.5pt]}},
+  lead/.style={line width=0.45pt,slate}]
+  \pgfmathsetmacro{\th}{40}                 % the angle theta, in degrees (drawing only)
+  \pgfmathsetmacro{\d}{3.2}                 % the spacing d
+  \pgfmathsetmacro{\ds}{\d*sin(\th)}        % the path difference d sin(theta)
+  \pgfmathsetmacro{\out}{1.35}              % length of both rays beyond the dotted line
+  \pgfmathsetmacro{\top}{3.3}               % start of the incoming rays
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (\d,0);
+  \coordinate (u) at ({sin(\th)},{cos(\th)});   % direction of the outgoing rays
+  \coordinate (F) at ($(A)+\ds*(u)$);       % foot of the perpendicular from B
+  % the right triangle A-F-B, lightly filled
+  \fill[goldB] (A) -- (F) -- (B) -- cycle;
+  % the crystal face with two rows of atoms
+  \fill[goldA] (-0.6,-0.14) rectangle (\d+1.9,0.0);
+  \draw[slateB,line width=0.6pt] (-0.6,0) -- (\d+1.9,0);
+  \node[anchor=north east,font=\scriptsize] at (\d+1.9,-0.16) {crystal face};
+  % incoming wave: two rays along the normal, in step at both rows
+  \draw[inray] (0,\top) -- (0,0.07);
+  \draw[inray] (\d,\top) -- (\d,0.07);
+  \node[blue,anchor=south,align=center] at (\d/2,\top-0.05) {incoming wave, in step\\at both rows};
+  % the outgoing rays toward the distant detector; both end on one line at right angles to them
+  \draw[ray] (A) -- ($(A)+{\ds+\out}*(u)$);
+  \draw[ray] (B) -- ($(B)+{\out}*(u)$);
+  \node[anchor=west,align=left] at ($(B)+{\out}*(u)+(0.12,0.02)$) {to a distant\\detector};
+  % the extra path of the left ray, and the line of equal path through B
+  \draw[garnet,line width=2.2pt] (A) -- (F);
+  \draw[slateB,line width=0.6pt,dash pattern=on 1pt off 1.5pt] (B) -- (F);
+  % right-angle mark at F
+  \draw[slateB,line width=0.45pt] ($(F)+0.16*(u)$) -- ($(F)+0.16*(u)+0.16*({cos(\th)},{-sin(\th)})$)
+    -- ($(F)+0.16*({cos(\th)},{-sin(\th)})$);
+  % label of the extra path, inside the triangle, right beside the thick segment
+  \node[garnet,anchor=west,inner sep=1pt] at (0.64,0.62) {$\Delta s=d\sin\theta$};
+  % theta between the normal (the incoming direction) and the outgoing ray at B
+  \draw[slateB,line width=0.5pt] ($(B)+(0,0.75)$) arc[start angle=90,end angle={90-\th},radius=0.75];
+  \node at ($(B)+({90-\th/2}:1.0)$) {$\theta$};
+  % theta inside the triangle, between the face and the dotted line
+  \draw[slateB,line width=0.5pt] ($(B)+(-0.5,0)$) arc[start angle=180,end angle={180-\th},radius=0.5];
+  \node at ($(B)+({180-\th/2}:0.72)$) {$\theta$};
+  % the spacing d below the face
+  \draw[dim] (0,-0.5) -- (\d,-0.5);
+  \node[anchor=north] at (\d/2,-0.54) {$d$};
+  \draw[lead] (A) ++(0,-0.17) -- ++(0,-0.42);
+  \draw[lead] (B) ++(0,-0.17) -- ++(0,-0.42);
+  % the two rows of atoms, drawn last so that they sit on top
+  \fill[slate] (A) circle (0.06);
+  \fill[slate] (B) circle (0.06);
+\end{tikzpicture}
+\end{document}

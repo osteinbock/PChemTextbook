@@ -1,0 +1,571 @@
+% Kapitel 00, Abschnitt 0.2 Funktionen, Ableitungen und Integrale (deutsche Übersetzung, 2026-11-22; aus book/src/ch00_02.tex, commit 976908b).
+% Jede Zahl kommt über \val{s02-...} aus compute/ch00/ch00_02.py. Erste Verwendung von v_rms und
+% der Indizes i, f im Buch: einmal erklärt (stil_de.md §4a).
+\section{Funktionen, Ableitungen und Integrale}\label{sec-ch00-calculus}
+\keyidea{Eine exponentielle Abnahme beschreibt eine Größe, die in gleichen Zeiten um gleiche Anteile
+fällt; eine Ableitung ist die Steigung, die eine Änderungsrate angibt, und ein Integral ist
+die Fläche, die kleine Beiträge aufsummiert.}
+Eine Probe von Iod-131 verliert alle \SI{\val{s02-i-th}}{\day} die Hälfte ihrer Kerne, und die
+Menge an Ibuprofen im Blut eines Patienten halbiert sich in rund \SI{\val{s02-b-th}}{\hour}. Ein
+ideales Gas, das sich bei konstanter Temperatur langsam ausdehnt, verrichtet eine Arbeit, die nur
+vom Verhältnis seines End- und Anfangsvolumens abhängt. Jede dieser Aussagen ist ein Stück
+Mathematik mit physikalischer Bedeutung. Die Exponentialfunktion beschreibt die ersten beiden, ihr
+Logarithmus macht aus ihnen Geraden, die Ableitung gibt an, wie schnell sie sich ändern, und das
+Integral summiert die Arbeit auf.
+
+\subsection{Exponentialfunktion und Potenzgesetze}
+
+Das radioaktive Iodisotop Iod-131 wird in der Medizin eingesetzt. Seine Kerne
+zerfallen einzeln und zufällig, und doch verhält sich eine große Probe sehr regelmäßig. In jedem
+Zeitraum von \SI{\val{s02-i-th}}{\day} zerfällt die Hälfte der Kerne, die zu Beginn des Zeitraums
+vorhanden sind; nach \SI{\val{s02-i-2th}}{\day} ist also noch ein Viertel der ursprünglichen Kerne
+übrig und nach \SI{\val{s02-i-3th}}{\day} ein Achtel. Die Menge fällt in jedem gleich langen
+Zeitraum um denselben Anteil, nicht um dieselbe Zahl von Kernen. Dieser Zeitraum ist die
+Halbwertszeit $t_{1/2}$. Hat die Konzentration von Ibuprofen im Blut ihr Maximum überschritten, so
+fällt sie fast auf dieselbe Weise. Wir behandeln diesen Abfall als exponentiell, was nur eine
+Näherung ist, solange der Wirkstoff noch aufgenommen wird; die Packungsbeilage nennt eine
+Serumhalbwertszeit von \val{s02-b-thlo} bis \SI{\val{s02-b-th}}{\hour}, und wir setzen
+\SI{\val{s02-b-th}}{\hour} an.
+
+Die gleichen Anteile folgen aus dem Verhalten eines einzelnen Kerns. Jeder Kern hat dieselbe
+Wahrscheinlichkeit, am nächsten Tag zu zerfallen, gleichgültig, wie alt er ist und wie viele seiner
+Nachbarn schon zerfallen sind. Eine doppelt so große Probe verliert an einem Tag doppelt so viele
+Kerne, aber denselben Anteil. Ein Wirkstoff, dessen Konzentration eine feste Halbwertszeit hat, wird
+auf dieselbe Weise aus dem Blut entfernt: Jedes Molekül hat pro Stunde dieselbe Wahrscheinlichkeit,
+entfernt zu werden, gleichgültig, wie hoch die Konzentration ist.
+
+Die Menge einmal pro Halbwertszeit zu halbieren heißt, sie für jede verstrichene Halbwertszeit mit
+$1/2$ zu multiplizieren. Nach einer Zeit $t$, die $t/t_{1/2}$ Halbwertszeiten umfasst, ist die Zahl
+der Kerne $N=N_0\, 2^{-t/t_{1/2}}$, wobei $N_0$ die Zahl bei $t=0$ ist. Die physikalische Chemie
+schreibt dasselbe Gesetz mit der Eulerschen Zahl $\mathrm{e}=\val{s02-e}$\dots{} als Basis,
+\begin{equation}
+  N=N_0\,\mathrm{e}^{-kt},
+  \label{eq-ch00-clc-exp}
+\end{equation}
+wobei $k$, die Zerfallskonstante, die Einheit einer reziproken Zeit hat. Die Funktion $\mathrm{e}^x$
+heißt \term{Exponentialfunktion} und wird bei langem Argument auch $\exp x$ geschrieben. Ihr Argument
+muss eine reine Zahl sein (Abschnitt~\ref{sec-ch00-units}); $kt$ hat also keine Einheit: Ist $k$
+in reziproken Tagen angegeben, so ist $t$ in Tagen einzusetzen. Bei $t=0$ ist $\mathrm{e}^0=1$ und $N=N_0$, und mit
+wachsendem $t$ nähert sich der Faktor $\mathrm{e}^{-kt}$ der Null, ohne sie je zu erreichen.
+
+Die Regeln, die Abschnitt~\ref{sec-ch00-units} für Zehnerpotenzen angegeben hat, gelten für jede
+positive Basis, weil sie aus dem Zählen von Faktoren folgen. Für positive Basen $a$ und $b$ und
+beliebige Zahlen $x$ und $y$ gilt
+\begin{align*}
+  a^x a^y&=a^{x+y}, & \frac{a^x}{a^y}&=a^{x-y},\\
+  (a^x)^y&=a^{xy}, & (ab)^x&=a^xb^x,\\
+  a^{-x}&=\frac{1}{a^x}, & \left(\frac{a}{b}\right)^x&=\frac{a^x}{b^x},\\
+  a^0&=1.
+\end{align*}
+Die Regel für die Potenz eines Quotienten folgt aus der für ein Produkt, weil $a/b=ab^{-1}$ und
+$(b^{-1})^x=1/b^x$ ist. Die erste und die dritte Regel haben unmittelbare Anwendungen beim Zerfall.
+Warten wir erst eine Zeit $t_1$ und dann $t_2$, so wird die Menge erst mit $\mathrm{e}^{-kt_1}$ und
+dann mit $\mathrm{e}^{-kt_2}$ multipliziert. Nach der ersten Regel ergeben die beiden Faktoren zusammen
+den Faktor $\mathrm{e}^{-k(t_1+t_2)}$ für die ganze Zeit. Die Probe zerfällt demnach auf
+dieselbe Weise, wann immer wir die Uhr starten. Die dritte Regel besagt, dass $n$ Halbwertszeiten die
+Menge mit $(1/2)^n$ ${}=2^{-n}$ multiplizieren. Dieselben Regeln gelten für die Basis 10 der
+pH-Skala und für Potenzen einer physikalischen Größe, etwa für das $T^{1/2}$, das wir weiter unten
+ableiten.
+
+\begin{quick}
+Mit einer Halbwertszeit von \SI{\val{s02-b-th}}{\hour} für Ibuprofen umfasst eine Zeit von
+\SI{\val{s02-qe-t}}{\hour} nach dem Maximum $\val{s02-qe-t}/\val{s02-b-th}=\val{s02-qe-n}$
+Halbwertszeiten. Der verbliebene Anteil der Maximalkonzentration ist
+$2^{-\val{s02-qe-n}}=1/\val{s02-qe-2n}$ ${}=\val{s02-qe-m}\times10^{\val{s02-qe-e}}$ oder
+\val{s02-qe-pct}\,\%. Das stimmt mit der Angabe der Packungsbeilage überein, dass die Ausscheidung
+einen Tag nach der letzten Dosis „praktisch vollständig“ ist.
+\end{quick}
+
+\subsection{Natürlicher Logarithmus und Logarithmengesetze}
+
+Die Umkehrung der Exponentialfunktion heißt \term{natürlicher Logarithmus}; er macht rückgängig, was die
+Exponentialfunktion bewirkt, und mit ihm können wir eine
+Zerfallskonstante aus einer Halbwertszeit oder eine Zeit aus einem verbliebenen Anteil bestimmen. Die
+Zahl $\ln x$ ist der Exponent, mit dem $\mathrm{e}$ potenziert werden muss, um $x$ zu ergeben, sodass
+\[
+  \mathrm{e}^{\ln x}=x\quad(x>0),\qquad \ln\mathrm{e}^y=y.
+\]
+Wegen $\mathrm{e}^0=1$ ist $\ln1=0$. Der Logarithmus nimmt mit wachsendem $x$ ständig zu; er ist also positiv für
+$x>1$ und negativ für $0<x<1$, und für null oder negative Zahlen ist er nicht definiert. Wie bei der
+Exponentialfunktion muss sein Argument eine reine Zahl sein.
+
+Jedes der Potenzgesetze liefert ein passendes Logarithmengesetz. Für positive $x$ und $y$ und eine
+beliebige Zahl $n$ gilt
+\begin{align*}
+  \ln(xy)&=\ln x+\ln y,\\
+  \ln(x/y)&=\ln x-\ln y,\\
+  \ln x^n&=n\ln x,\\
+  \ln(1/x)&=-\ln x.
+\end{align*}
+Das erste gilt, weil $\mathrm{e}^a\mathrm{e}^b=\mathrm{e}^{a+b}$ ist; der Exponent, der ein Produkt
+ergibt, ist also die Summe der Exponenten, aus denen sich seine Faktoren ergeben. Das zweite folgt ebenso aus
+$\mathrm{e}^a/\mathrm{e}^b=\mathrm{e}^{a-b}$, das dritte aus
+$(\mathrm{e}^a)^n=\mathrm{e}^{na}$. Das vierte ist das zweite mit 1 anstelle von $x$, weil
+$\ln1=0$ ist. Ein Logarithmus macht also aus Produkten Summen und aus Potenzen Faktoren, und deshalb
+taucht er überall auf, wo eine Exponentialfunktion nach ihrem Argument aufgelöst werden muss.
+
+So folgt die Zerfallskonstante aus der Halbwertszeit. Nach einer Halbwertszeit ist die Menge gleich
+$N_0/2$; Gl.~\ref{eq-ch00-clc-exp} ergibt also $\mathrm{e}^{-kt_{1/2}}=1/2$. Logarithmieren beider
+Seiten, links mit $\ln\mathrm{e}^y=y$ und rechts mit $\ln(1/x)=-\ln x$, ergibt $-kt_{1/2}=-\ln2$
+und damit
+\[
+  k=\frac{\ln2}{t_{1/2}}.
+\]
+Für Iod-131 ist $k=\val{s02-ln2}/\SI{\val{s02-i-th}}{\day}$
+${}=\SI{\val{s02-i-k}}{\per\day}$. Für Ibuprofen mit einer Halbwertszeit von
+\SI{\val{s02-b-th}}{\hour} ist $k=\SI{\val{s02-b-k}}{\per\hour}$; für die folgenden Schritte geben wir
+eine dritte Stelle an. Eine kurze Halbwertszeit bedeutet eine große Zerfallskonstante, wie es die
+reziproke Beziehung verlangt.
+
+Dieselbe Beziehung folgt aus der Form des Zerfallsgesetzes zur Basis 2. Schreiben wir
+$2=\mathrm{e}^{\ln2}$ und wenden die Regel für die Potenz einer Potenz an, so ergibt sich
+\begin{eqchain*}
+  2^{-t/t_{1/2}}&=\bigl(\mathrm{e}^{\ln2}\bigr)^{-t/t_{1/2}}\eqbreak
+  &=\mathrm{e}^{-(\ln2)\,t/t_{1/2}},
+\end{eqchain*}
+also $\mathrm{e}^{-kt}$ mit $k=\ln2/t_{1/2}$. Die beiden Formen des Gesetzes beschreiben daher dieselbe
+Funktion, nur mit zwei verschiedenen Basen geschrieben. Jede Basis lässt sich auf dieselbe Weise in $\mathrm{e}$
+umwandeln, da $a=\mathrm{e}^{\ln a}$ für jedes positive $a$ gilt.
+
+\begin{example}{Abklinglagerung von Iod-131}
+\label{ex-ch00-clc-iodine}
+Ein Krankenhaus lagert das Iod-131, das von einer Behandlung übrig geblieben ist, bis seine
+Aktivität auf \val{s02-ex-pct}\,\% ihres Anfangswerts gefallen ist. Die Aktivität ist der Zahl
+der Kerne proportional. Wie lange muss es gelagert werden?
+
+\step{Vorgehen} Der Anteil der Kerne, der nach einer Zeit $t$ übrig ist, beträgt
+$N/N_0=\mathrm{e}^{-kt}$ (Gl.~\ref{eq-ch00-clc-exp}). Diesen Anteil gleich \val{s02-ex-frac}
+setzen, beide Seiten logarithmieren und mit $k$ aus der Halbwertszeit nach $t$ auflösen. Das Ergebnis
+durch Abzählen von Halbwertszeiten prüfen.
+
+\step{Lösung} Nach der Regel, dass der Logarithmus die Exponentialfunktion rückgängig macht, wird die
+linke Seite zu $\ln\mathrm{e}^{-kt}=-kt$. Rechts ist
+$\ln\val{s02-ex-frac}=\ln(1/\val{s02-ex-ratio})$ ${}=-\ln\val{s02-ex-ratio}$
+${}=-\val{s02-ex-ln}$, nach der Regel $\ln(1/x)=-\ln x$. Also ist $kt=\val{s02-ex-ln}$ und
+\[
+  t=\frac{\val{s02-ex-ln}}{\SI{\val{s02-i-k}}{\per\day}}=\SI{\val{s02-ex-t}}{\day}.
+\]
+Die Einheiten stimmen, denn eine reine Zahl, geteilt durch eine reziproke Zeit, ist eine Zeit. Zur
+Probe: Nach \val{s02-ex-n6} Halbwertszeiten (\SI{\val{s02-ex-t6}}{\day}) ist noch
+$1/\val{s02-ex-2n6}=\val{s02-ex-f6}\,\%$ übrig, nach \val{s02-ex-n7} Halbwertszeiten
+(\SI{\val{s02-ex-t7}}{\day}) noch $1/\val{s02-ex-2n7}=\val{s02-ex-f7}\,\%$; \val{s02-ex-pct}\,\%
+müssen also zwischen \val{s02-ex-t6} und \SI{\val{s02-ex-t7}}{\day} erreicht sein, und dort liegt das
+Ergebnis.
+
+\medskip
+\step{Jetzt Sie} Nehmen Sie für Ibuprofen eine Halbwertszeit von \SI{\val{s02-b-th}}{\hour} an. Wie
+lange nach dem Maximum ist seine Serumkonzentration auf \val{s02-yt-pct}\,\% des Maximalwerts
+gefallen? [Ergebnis: \SI{\val{s02-yt-t}}{\hour}]
+\end{example}
+
+\subsection{Natürlicher und dekadischer Logarithmus}
+
+Die allgemeine Chemie verwendet den dekadischen Logarithmus $\log_{10}x$, den Exponenten, mit dem 10
+potenziert werden muss, um $x$ zu ergeben. Die beiden Logarithmen unterscheiden sich nur um einen
+konstanten Faktor. Warum, zeigt eine Zehnerpotenz: Der dekadische Logarithmus von $10^n$ ist der
+Exponent $n$ selbst, während die Regel $\ln x^n=n\ln x$ ihren natürlichen Logarithmus als $n\ln10$
+liefert. Dasselbe gilt für jedes positive $x$, das ja gleich 10 hoch $\log_{10}x$ ist; dieselbe
+Regel, auf $\ln\bigl(10^{\log_{10}x}\bigr)$ angewandt, ergibt also
+\begin{eqchain}
+  \ln x&=(\ln10)\log_{10}x\eqbreak
+  &=\val{s02-ln10}\,\log_{10}x.
+  \label{eq-ch00-clc-ln10}
+\end{eqchain}
+Der Faktor \val{s02-ln10}, der in vielen Formeln auftaucht, ist $\ln10$. Ein Faktor zehn in $x$
+erhöht $\log_{10}x$ um 1 und $\ln x$ um \val{s02-ln10}, ein Faktor zwei erhöht sie um
+\val{s02-log2} bzw. \val{s02-ln2}. Dasselbe Argument liefert den Logarithmus zu einer beliebigen
+positiven Basis $a\neq1$ als $\ln x/\ln a$. Die dekadische Form erscheint dort, wo ein Ergebnis aus einer
+Tabelle oder einem Diagramm abgelesen wird.
+
+Die pH-Skala ist der bekannteste dekadische Logarithmus der Chemie. Die allgemeine Chemie definiert
+den pH-Wert als den negativen dekadischen Logarithmus der Wasserstoffionenkonzentration in Mol pro
+Liter, $\mathrm{pH}=-\log_{10}\{[\mathrm{H^+}]/(\mathrm{mol\,L^{-1}})\}$, und die genaue Definition
+verwendet eine Aktivität anstelle der Konzentration. Umgekehrt ergibt die Definition
+$[\mathrm{H^+}]=10^{-\mathrm{pH}}\ \mathrm{mol\,L^{-1}}$, und nach Gl.~\ref{eq-ch00-clc-ln10} ist
+der natürliche Logarithmus dieser Konzentration
+$\ln\{[\mathrm{H^+}]/(\mathrm{mol\,L^{-1}})\}=-\val{s02-ln10}\,\mathrm{pH}$. Ein Schritt um eine
+pH-Einheit bedeutet daher einen Faktor zehn in der Wasserstoffionenkonzentration. Nach der Regel
+$a^x/a^y=a^{x-y}$ multipliziert eine Änderung um $\Delta\mathrm{pH}$ die
+Wasserstoffionenkonzentration mit $10^{-\Delta\mathrm{pH}}$, gleichgültig, wie hoch der pH-Wert
+anfangs ist.
+
+\begin{practice}{Der enge pH-Bereich des Bluts}
+Das arterielle Blut gesunder erwachsener Frauen hat einen pH-Wert zwischen \val{s02-bl-lo} und
+\val{s02-bl-hi}; der Bereich für Männer, \val{s02-bl-mlo} bis \val{s02-bl-mhi}, ist ebenso breit.
+Der Bereich umfasst nur \val{s02-bl-span} pH-Einheiten, doch weil der pH-Wert ein Logarithmus ist,
+ist die Wasserstoffionenkonzentration an seinem sauren Ende um den Faktor
+$10^{\val{s02-bl-span}}=\val{s02-bl-fac}$ größer als an seinem anderen Ende, also um etwa
+\val{s02-bl-pct}\,\% höher. Ein Abfall des pH-Werts um \val{s02-bl-fall} (\val{s02-bl-fallx} Mal so
+viel wie die Breite des Bereichs) multipliziert die Konzentration mit
+$10^{\val{s02-bl-fall}}=\val{s02-bl-fallfac}$. Eine logarithmische Skala macht aus solchen Faktoren
+kleine Differenzen, und deshalb eignet sich der pH-Wert gut, um den Säuregrad des Bluts anzugeben.
+\end{practice}
+
+\subsection{Die Ableitung als Steigung und Änderungsrate}
+
+Ein Stein, der aus der Ruhe fallen gelassen wird, legt in jeder Sekunde eine größere Strecke zurück
+als in der vorigen. Seine Geschwindigkeit in jedem Augenblick ist die Steigung der Kurve der
+Fallstrecke $x$ gegen die Zeit. Bei einem Stein, der sich mit konstanter Geschwindigkeit bewegte,
+ergäbe sich eine Gerade. Teilten wir die Strecke $\Delta x$, die er in einer beliebigen Zeit $\Delta t$
+zurücklegt, durch diese Zeit, so ergäbe sich dieselbe Geschwindigkeit, gleichgültig, welche zwei
+Augenblicke wir wählten. Der fallende Stein ergibt stattdessen eine Kurve, und die Geschwindigkeit,
+die wir aus einer Sekante zwischen zwei Augenblicken erhalten, hängt davon ab, wie weit diese
+auseinanderliegen. Die Geschwindigkeit in einem Augenblick ist der Grenzwert der Steigung der
+Sekante, wenn das Intervall schrumpft,
+\[
+  v=\frac{\mathrm{d}x}{\mathrm{d}t}=\lim_{\Delta t\to0}\frac{\Delta x}{\Delta t},
+\]
+wobei $v$ die Geschwindigkeit ist.
+
+Die \term{Ableitung} $\mathrm{d}y/\mathrm{d}x$ einer beliebigen Funktion $y(x)$ ist auf dieselbe
+Weise als Steigung der Tangente an die Kurve im Punkt $x$ definiert. Sie hat die Einheit von $y$,
+geteilt durch die von $x$, also Meter pro Sekunde für eine Geschwindigkeit. Das Symbol bezeichnet
+eine einzige Größe, die Steigung, auch wenn es sich in den folgenden Regeln wie das Verhältnis
+zweier kleiner Änderungen verhält.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch00_02_decay}{\val{s02-f1-alt}}{\val{s02-f1-long}}
+  \caption{Eine exponentiell abnehmende Größe fällt auf einer linearen Achse immer langsamer ab, ist
+  auf einer logarithmischen aber eine Gerade. Gezeigt ist die Serumkonzentration von Ibuprofen,
+  bezogen auf ihr Maximum, $c_\mathrm{ibu}/c_{\mathrm{ibu},0}=\mathrm{e}^{-kt}$. Sie ist für eine
+  Halbwertszeit von \SI{\val{s02-b-th}}{\hour} berechnet, das obere Ende des Bereichs aus der
+  Packungsbeilage. Die Zeit ist ab dem Maximum gezählt, das \val{s02-b-peak-lo} bis
+  \SI{\val{s02-b-peak-hi}}{\hour} nach einer Dosis erreicht wird. (a) Die Achse ist linear. Die
+  gestrichelte Tangente bei \SI{\val{s02-tan-t}}{\hour} hat die Steigung
+  $-\SI{\val{s02-tan-slope}}{\per\hour}$, also die Geschwindigkeit, mit der die relative
+  Konzentration fällt, mit negativem Vorzeichen. (b) Die Achse ist dekadisch logarithmisch. Punkte
+  markieren jede Halbwertszeit, und die gepunkteten Stufen sind alle gleich breit und gleich hoch.}
+  \label{fig-ch00-clc-decay}
+\end{figure}
+
+Wie schnell sich eine Konzentration ändert, lesen wir auf dieselbe Weise an ihrer Kurve ab.
+Abbildung~\ref{fig-ch00-clc-decay}(a) zeigt die Serumkonzentration $c_\mathrm{ibu}$ von Ibuprofen,
+geteilt durch ihren Maximalwert $c_{\mathrm{ibu},0}$, gegen die vom Maximum an gezählte Zeit. Die
+Geschwindigkeit, mit der die relative Konzentration fällt, ist die negative Steigung,
+$-\mathrm{d}(c_\mathrm{ibu}/c_{\mathrm{ibu},0})/\mathrm{d}t$. Bei \SI{\val{s02-tan-t}}{\hour},
+zwei Halbwertszeiten nach dem Maximum, beträgt die relative Konzentration \val{s02-tan-y}. Eine
+Sekante von dort zu einem Punkt \SI{\val{s02-ch1-dt}}{\hour} später hat die Steigung
+$-\SI{\val{s02-ch1-slope}}{\per\hour}$, eine Sekante zu einem Punkt \SI{\val{s02-ch01-dt}}{\hour}
+später die Steigung $-\SI{\val{s02-ch01-slope}}{\per\hour}$, und die Tangente selbst hat die
+Steigung $-\SI{\val{s02-tan-slope}}{\per\hour}$. In diesem Augenblick fällt die Konzentration pro
+Stunde um \val{s02-tan-pct}\,\% ihres Maximalwerts. Weil das aufgetragene Verhältnis eine reine Zahl
+ist, hat die Steigung die Einheit einer reziproken Stunde.
+
+Die Steigung dieser Kurve ist keine Konstante, sondern eine Funktion der Zeit, steil kurz nach dem
+Maximum und flach einige Stunden später. Sie ist selbst eine Kurve, die Ableitung der ersten, und
+lässt sich ihrerseits ableiten. Die Ableitungsregeln liefern sie, ohne dass wir eine einzige Tangente
+zeichnen müssen.
+
+\subsection{Ableitungsregeln}
+
+Die Ableitung einer Summe ist die Summe der Ableitungen, und ein konstanter Faktor bleibt davor
+stehen,
+\[
+  \frac{\mathrm{d}}{\mathrm{d}x}(au+bw)=a\frac{\mathrm{d}u}{\mathrm{d}x}+b\frac{\mathrm{d}w}{\mathrm{d}x},
+\]
+wobei $u$ und $w$ Funktionen von $x$ sind und $a$ und $b$ Konstanten. Eine Konstante allein hat die
+Steigung null. Die \term{Potenzregel},
+\[
+  \frac{\mathrm{d}x^n}{\mathrm{d}x}=nx^{n-1},
+\]
+gilt für jede Zahl $n$, ganz, gebrochen oder negativ. Der Stein fällt in einer Zeit $t$ die Strecke
+$x=\tfrac12gt^2$, mit $g=\SI{\val{s02-g}}{\metre\per\second\squared}$; wenden wir also die Potenzregel mit $t$ als
+Variable an, so ergibt sich seine Geschwindigkeit zu $v=\tfrac12g\times2t=gt$. Nach
+\SI{\val{s02-st-t}}{\second} ist er \SI{\val{s02-st-x}}{\metre} gefallen und bewegt sich mit
+\SI{\val{s02-st-v}}{\metre\per\second}. Eine Anfangshöhe, die zu $x$ addiert wird, ist eine Konstante
+und ändert die Geschwindigkeit nicht. Mit dem Exponenten $-1$ hat der Druck eines idealen Gases bei
+konstanter Temperatur, $p=nRT/V=nRT\,V^{-1}$, die Steigung $\mathrm{d}p/\mathrm{d}V=-nRT/V^2$, die
+negativ ist, weil der Druck mit wachsendem Volumen fällt.
+
+Die Exponentialfunktion und der Logarithmus haben eigene Ableitungen,
+\[
+  \frac{\mathrm{d}\,\mathrm{e}^{ax}}{\mathrm{d}x}=a\,\mathrm{e}^{ax},\qquad
+  \frac{\mathrm{d}\ln x}{\mathrm{d}x}=\frac{1}{x}.
+\]
+Die zweite folgt aus der ersten. Ist $y=\ln x$, so ist $x=\mathrm{e}^y$ und
+$\mathrm{d}x/\mathrm{d}y=\mathrm{e}^y=x$, und die Steigung in umgekehrter Richtung ist
+$\mathrm{d}y/\mathrm{d}x=1/x$. Die Exponentialfunktion ist die Funktion, deren Steigung der Funktion
+selbst proportional ist. Für den Zerfall nach Gl.~\ref{eq-ch00-clc-exp} ist mit $a=-k$
+\[
+  \frac{\mathrm{d}N}{\mathrm{d}t}=-kN_0\mathrm{e}^{-kt}=-kN,
+\]
+die Zahl der Kerne, die pro Zeiteinheit zerfallen, ist also $k$ mal die vorhandene Zahl; bei Iod-131 ist das \SI{\val{s02-i-k}}{\per\day} mal diese Zahl. Weil die Steigung mit der Menge schrumpft, wird die
+Kurve in Abbildung~\ref{fig-ch00-clc-decay}(a) beim Abfallen flacher. Für die Ibuprofenkurve bei
+\SI{\val{s02-tan-t}}{\hour} ergibt dieselbe Regel die Steigung
+$-\SI{\val{s02-b-k}}{\per\hour}\times\val{s02-tan-y}=-\SI{\val{s02-tan-slope}}{\per\hour}$; das ist die
+Steigung der in der Abbildung eingezeichneten Tangente. Die Ableitung des Logarithmus bedeutet, dass
+ein kleiner Schritt $\mathrm{d}x$ den Wert von $\ln x$ um $\mathrm{d}\ln x=\mathrm{d}x/x$ ändert, also um
+den Schritt, gemessen als Bruchteil von $x$.
+
+Produkte und Quotienten zweier Funktionen haben eigene Regeln, die die Steigungen der beiden Teile
+verknüpfen. Die \term{Produktregel} lautet
+\[
+  \frac{\mathrm{d}(uw)}{\mathrm{d}x}=u\frac{\mathrm{d}w}{\mathrm{d}x}+w\frac{\mathrm{d}u}{\mathrm{d}x}.
+\]
+Für ein ideales Gas bei konstanter Temperatur bleibt das Produkt $pV$ konstant; ändert sich das
+Volumen mit der Zeit, so ist also $\mathrm{d}(pV)/\mathrm{d}t$
+${}=p\,\mathrm{d}V/\mathrm{d}t+V\,\mathrm{d}p/\mathrm{d}t$ ${}=0$.
+Division durch $pV$ ergibt $(1/p)\,\mathrm{d}p/\mathrm{d}t=-(1/V)\,\mathrm{d}V/\mathrm{d}t$; ein
+Volumen, das pro Sekunde um \val{s02-pv-pct}\,\% wächst, lässt also den Druck pro Sekunde um
+\val{s02-pv-pct}\,\% fallen. Die Quotientenregel ist die Produktregel, angewandt auf $u\,w^{-1}$. Mit
+der Ableitung $\mathrm{d}(w^{-1})/\mathrm{d}x=-w^{-2}\,\mathrm{d}w/\mathrm{d}x$, die weiter unten aus der
+Kettenregel folgt, ergibt sich
+\begin{eqchain*}
+  \frac{\mathrm{d}}{\mathrm{d}x}\left(\frac{u}{w}\right)
+  &=\frac{1}{w}\frac{\mathrm{d}u}{\mathrm{d}x}-\frac{u}{w^2}\frac{\mathrm{d}w}{\mathrm{d}x}\eqbreak
+  &=\frac{w\,\mathrm{d}u/\mathrm{d}x-u\,\mathrm{d}w/\mathrm{d}x}{w^2}.
+\end{eqchain*}
+Für ein Gas, das in einem Zylinder mit beweglichem Kolben erwärmt wird, ist $p=nRT/V$, wobei sich
+sowohl $T$ als auch $V$ ändern, und die Quotientenregel ergibt
+$\mathrm{d}p/\mathrm{d}t$
+${}=nR\,(V\,\mathrm{d}T/\mathrm{d}t-T\,\mathrm{d}V/\mathrm{d}t)/V^2$. Der Druck bleibt konstant,
+wenn Temperatur und Volumen pro Zeiteinheit um denselben Anteil steigen.
+
+Mit Ableitungen finden wir auch ein Maximum, etwa die höchste Serumkonzentration von Ibuprofen, die
+der Wirkstoff \val{s02-b-peak-lo} bis \SI{\val{s02-b-peak-hi}}{\hour} nach einer Dosis erreicht. Über
+ein glattes Maximum hinweg geht die Steigung von positiven zu negativen Werten über und ist am
+höchsten Punkt null; ein Maximum liegt also dort, wo $\mathrm{d}y/\mathrm{d}x=0$ ist. Die zweite
+Ableitung, $\mathrm{d}^2y/\mathrm{d}x^2$, ist die Steigung der Steigung. Ist sie negativ, so
+kennzeichnet sie ein solches Maximum, weil die Steigung fällt; ist sie positiv, so kennzeichnet sie
+ein Minimum. Wo die zweite Ableitung das Vorzeichen wechselt, hat die Kurve einen Wendepunkt.
+
+\subsection{Die Kettenregel}
+
+Viele Größen hängen von der Temperatur ab, und die Temperatur hängt oft von der Zeit ab. Ein
+verschlossenes Gefäß mit Stickstoff auf einer Heizplatte erwärmt sich gleichmäßig um
+\SI{\val{s02-ch-rate}}{\kelvin\per\minute}. Die quadratisch gemittelte Geschwindigkeit $v_\mathrm{rms}$ seiner
+Moleküle (Index rms von engl. \engl{\textit{root mean square}}) steigt mit der Temperatur. Nach der allgemeinen
+Chemie ist $v_\mathrm{rms}$ gleich $(3RT/M)^{1/2}$ mit der molaren Masse $M$. Wie schnell die
+Geschwindigkeit mit der Zeit steigt, ist ein Produkt zweier Ableitungen. Hängt eine
+Größe $f$ von $T$ ab und $T$ von $t$, so besagt die \term{Kettenregel}
+\begin{equation}
+  \frac{\mathrm{d}f}{\mathrm{d}t}=\frac{\mathrm{d}f}{\mathrm{d}T}\,\frac{\mathrm{d}T}{\mathrm{d}t}.
+  \label{eq-ch00-clc-chain}
+\end{equation}
+Die Größe ändert sich um $\mathrm{d}f/\mathrm{d}T$ pro Kelvin, und die Temperatur ändert sich in jeder
+Zeiteinheit um $\mathrm{d}T/\mathrm{d}t$ Kelvin; die beiden Ableitungen multiplizieren
+sich also, wie die Einheiten bestätigen. Die Regel gilt, solange $T$ der einzige Weg ist, auf dem die
+Zeit in $f$ eingeht.
+
+Für die Geschwindigkeit schreiben wir $v_\mathrm{rms}=(3R/M)^{1/2}\,T^{1/2}$ und wenden die
+Potenzregel mit dem Exponenten $1/2$ an,
+\begin{eqchain*}
+  \frac{\mathrm{d}v_\mathrm{rms}}{\mathrm{d}T}
+  &=\left(\frac{3R}{M}\right)^{1/2}\tfrac12T^{-1/2}\eqbreak
+  &=\frac{v_\mathrm{rms}}{2T}.
+\end{eqchain*}
+Stickstoff ($M=\SI{\val{s02-ch-M}}{\kilo\gram\per\mole}$) hat bei \SI{\val{s02-ch-T}}{\kelvin} die
+Geschwindigkeit $v_\mathrm{rms}=\SI{\val{s02-ch-v}}{\metre\per\second}$; also ist
+$\mathrm{d}v_\mathrm{rms}/\mathrm{d}T=\val{s02-ch-v}/(2\times\val{s02-ch-T})$
+${}=\SI{\val{s02-ch-dvdT}}{\metre\per\second\per\kelvin}$. Nach Gl.~\ref{eq-ch00-clc-chain} nimmt
+die Geschwindigkeit um
+$\SI{\val{s02-ch-dvdT}}{\metre\per\second\per\kelvin}\times\SI{\val{s02-ch-rate}}{\kelvin\per\minute}$
+${}=\SI{\val{s02-ch-dvdt}}{\metre\per\second\per\minute}$ zu.
+
+Die Kettenregel steckt auch hinter Regeln, die wir schon verwendet haben. Die Ableitung von
+$\mathrm{e}^{ax}$ ist die Ableitung von $\mathrm{e}^u$ nach $u=ax$, also $\mathrm{e}^u$, mal
+$\mathrm{d}u/\mathrm{d}x=a$. Ebenso ist die Ableitung von $w^{-1}$ in der Quotientenregel gleich
+$-w^{-2}\,\mathrm{d}w/\mathrm{d}x$, und der Logarithmus einer Funktion $u(x)$ hat die Steigung
+$\mathrm{d}\ln u/\mathrm{d}x=(1/u)\,\mathrm{d}u/\mathrm{d}x$. Für die zerfallende Probe ergibt das
+$\mathrm{d}\ln N/\mathrm{d}t=(1/N)\,\mathrm{d}N/\mathrm{d}t$ ${}=-k$, eine Konstante. Die Ableitung
+einer Potenz zu einer anderen Basis ergibt sich, wenn wir $a=\mathrm{e}^{\ln a}$ schreiben, sodass
+$a^x=\mathrm{e}^{(\ln a)x}$ und $\mathrm{d}a^x/\mathrm{d}x=(\ln a)\,a^x$ ist. Für die Basis 10 trägt
+die Steigung den Faktor \val{s02-ln10}, und nur die Basis $\mathrm{e}$ macht den Faktor zu 1; deshalb
+heißt sie die natürliche Basis.
+
+\subsection{Das Integral als Fläche}
+
+Ein Gas, das in einem Zylinder auf konstanter Temperatur gehalten wird, drückt einen Kolben nach
+außen. Dehnt es sich so langsam aus, dass sein Druck in jedem Augenblick gleich $nRT/V$ ist, so
+verrichtet es bei jedem kleinen Schritt $\mathrm{d}V$ an seiner Umgebung die Arbeit
+$p\,\mathrm{d}V$. Diese Arbeit ist die Fläche eines schmalen Streifens der Höhe $p$ und der Breite
+$\mathrm{d}V$ unter der Kurve von $p$ gegen $V$ (Abbildung~\ref{fig-ch00-clc-area}). Summieren wir
+die Streifen zwischen dem Anfangsvolumen $V_\mathrm{i}$ und dem Endvolumen $V_\mathrm{f}$ (Indizes i
+und f von engl. \engl{\textit{initial}} und \engl{\textit{final}}) und lassen ihre Breite gegen null gehen, so
+erhalten wir das \term{Integral}
+\[
+  \int_{V_\mathrm{i}}^{V_\mathrm{f}}p\,\mathrm{d}V,
+\]
+die Fläche unter der Kurve, und sie ist die Arbeit, die das Gas an seiner Umgebung verrichtet. Das
+Integralzeichen ist ein gestrecktes S (für „Summe“), und $\mathrm{d}V$ erinnert an die Breite der
+Streifen. Wird das Gas stattdessen komprimiert, so läuft das Integral vom größeren Volumen zum
+kleineren, jeder Streifen hat eine negative Breite, und die Fläche zählt negativ, weil jetzt die
+Umgebung Arbeit am Gas verrichtet.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch00_02_area}{\val{s02-f2-alt}}{\val{s02-f2-long}}
+  \caption{Die Arbeit, die ein Gas verrichtet, während sich sein Volumen bei konstanter Temperatur
+  langsam verdoppelt, ist die Fläche unter seiner Druckkurve. Die Kurve zeigt den Druck von
+  \SI{\val{s02-ar-n}}{\mole} eines idealen Gases bei \SI{\val{s02-ar-T}}{\kelvin}, berechnet mit
+  $p=nRT/V$. Die schattierte Fläche von \val{s02-ar-V1} bis \SI{\val{s02-ar-V2}}{\litre} beträgt
+  $nRT\ln2=\SI{\val{s02-ar-w}}{\kilo\joule}$. Der dunklere Streifen der Höhe $p$ und der Breite
+  $\mathrm{d}V$ ist einer der schmalen Streifen, deren Flächen sich zum Integral addieren.}
+  \label{fig-ch00-clc-area}
+\end{figure}
+
+Bevor wir es auswerten, grenzt das Bild das Ergebnis schon ein. Für \SI{\val{s02-ar-n}}{\mole} eines
+idealen Gases bei \SI{\val{s02-ar-T}}{\kelvin}, das sich von \val{s02-ar-V1} auf
+\SI{\val{s02-ar-V2}}{\litre} ausdehnt, fällt der Druck von \val{s02-ar-p1} auf
+\SI{\val{s02-ar-p2}}{\bar}. Die Fläche liegt daher zwischen
+\SI{\val{s02-ar-rlo}}{\kilo\joule} und \SI{\val{s02-ar-rhi}}{\kilo\joule}, den Flächen der Rechtecke der Breite
+\SI{\val{s02-ar-dV}}{\litre} unter dem niedrigeren und unter dem höheren Druck, denn
+\SI{1}{\bar\litre} ist gleich \SI{\val{s02-ar-barL}}{\joule}.
+
+Die genaue Fläche folgt daraus, dass die Integration die Differentiation umkehrt. Ist $F(x)$ eine
+Funktion, deren Ableitung $f(x)$ ist, so gilt
+\[
+  \int_a^b f(x)\,\mathrm{d}x=F(b)-F(a),
+\]
+weil die Fläche $f\,\mathrm{d}x$ jedes Streifens die Änderung von $F$ über diesen Streifen ist und
+sich die Änderungen zur Gesamtänderung zwischen den Grenzen addieren. Eine solche Funktion heißt
+\term{Stammfunktion} und wird ohne Grenzen als $\int f\,\mathrm{d}x$ geschrieben. Sie ist nur bis auf eine additive Konstante
+festgelegt, weil eine Konstante keine Steigung ändert, so wie die Geschwindigkeit des Steins dieselbe
+ist, ob seine Höhe vom Dach oder von der Straße aus gezählt wird. Ein \term{bestimmtes Integral},
+also eines mit Grenzen, hängt von dieser Wahl nicht ab, denn eine Konstante $C$, die zu $F$ addiert
+wird, fällt aus $[F(b)+C]-[F(a)+C]=F(b)-F(a)$ heraus. Drei Ableitungsregeln, jede umgekehrt gelesen,
+ergeben
+\begin{align*}
+  \int x^n\,\mathrm{d}x&=\frac{x^{n+1}}{n+1}+C\quad(n\neq-1),\\
+  \int\frac{\mathrm{d}x}{x}&=\ln x+C\quad(x>0),\\
+  \int\mathrm{e}^{ax}\,\mathrm{d}x&=\frac{\mathrm{e}^{ax}}{a}+C\quad(a\neq0),
+\end{align*}
+wobei $C$ die Konstante ist. Nach der Potenzregel für Ableitungen ist die Steigung von $x^{n+1}/(n+1)$
+gleich $(n+1)x^n/(n+1)=x^n$. Die Steigung von $\ln x$ ist $1/x$; $\ln x$ ist also die Funktion, deren
+Steigung $1/x$ ist. Die Steigung von $\mathrm{e}^{ax}/a$ ist $a\mathrm{e}^{ax}/a=\mathrm{e}^{ax}$.
+Die erste Regel ist die Potenzregel für Integrale; sie versagt für $n=-1$, wo sie durch null teilen
+würde, und die zweite schließt diese Lücke. Rückwärts gelesen, besagt die Regel für die Ableitung
+einer Summe, dass die Fläche unter der Summe zweier Kurven die Summe ihrer einzelnen Flächen ist und
+dass die Fläche unter einer mit einer Konstante multiplizierten Kurve das Produkt aus dieser
+Konstante und der ursprünglichen Fläche ist.
+
+Die Potenzregel für Integrale macht aus der Geschwindigkeit des fallenden Steins wieder die Strecke,
+die er zurücklegt. Seine Geschwindigkeit ist $gt$; die Strecke, die er aus der Ruhe in einer Zeit $t$
+fällt, ist also die Fläche unter der Geschwindigkeitskurve,
+\begin{eqchain*}
+  \int_0^t gt'\,\mathrm{d}t'&=g\left[\frac{t'^2}{2}\right]_0^t\eqbreak
+  &=g\left(\frac{t^2}{2}-0\right)=\tfrac12gt^2,
+\end{eqchain*}
+die Strecke, von der wir ausgegangen sind. Die eckigen Klammern bedeuten den Wert an der oberen
+Grenze minus den Wert an der unteren, und $t'$ ist die laufende Zeit, die einen eigenen Buchstaben
+braucht, weil $t$ eine Grenze ist.
+
+Zwischen den Grenzen $a$ und $b$ mit $0<a<b$ ergibt die Regel für $1/x$
+\begin{equation}
+  \int_a^b\frac{\mathrm{d}x}{x}=\ln b-\ln a=\ln\frac{b}{a},
+  \label{eq-ch00-clc-lnint}
+\end{equation}
+wobei der letzte Schritt $\ln x-\ln y=\ln(x/y)$ verwendet.
+
+Für das Gas sind die Stoffmenge $n$, die Gaskonstante $R$ und die Temperatur $T$ Konstanten und treten
+vor das Integral. Schreiben wir $V'$ für das laufende Volumen, wie wir $t'$ für die Zeit geschrieben
+haben, so ist die Fläche von $V$ bis $2V$ nach Gl.~\ref{eq-ch00-clc-lnint} gleich
+\begin{align*}
+  \int_V^{2V}\frac{nRT}{V'}\,\mathrm{d}V'
+  &=nRT\int_V^{2V}\frac{\mathrm{d}V'}{V'}\\
+  &=nRT\ln\frac{2V}{V}\\
+  &=nRT\ln2,
+\end{align*}
+wobei die Volumina in einer beliebigen gemeinsamen Einheit gemessen sind, die sich im Verhältnis
+wegkürzt. Für \SI{\val{s02-ar-n}}{\mole} bei \SI{\val{s02-ar-T}}{\kelvin} ist $nRT$ gleich
+\SI{\val{s02-ar-RT}}{\kilo\joule}, und die Arbeit beträgt
+$\SI{\val{s02-ar-RT}}{\kilo\joule}\times\val{s02-ln2}=\SI{\val{s02-ar-w}}{\kilo\joule}$; sie liegt
+zwischen den beiden Schranken. Nur das Verhältnis der Volumina geht ein; dasselbe Gas verrichtet also
+dieselbe Arbeit, wenn es sein Volumen ausgehend von einem Anfangsvolumen verdoppelt, das nur ein
+Zehntel so groß ist. Bei den kleineren Volumina liegt die Kurve höher, und die Streifen sind in genau
+demselben Verhältnis schmaler.
+
+Das Integral der Exponentialfunktion ergibt die Fläche unter der Ibuprofenkurve. Vom Maximum bis
+lange danach ergibt die Regel für $\mathrm{e}^{ax}$ mit $a=-k$
+\begin{align*}
+  &\int_0^\infty c_{\mathrm{ibu},0}\,\mathrm{e}^{-kt}\,\mathrm{d}t\\
+  &=c_{\mathrm{ibu},0}\left[-\frac{\mathrm{e}^{-kt}}{k}\right]_0^\infty\\
+  &=c_{\mathrm{ibu},0}\left[0-\left(-\frac{1}{k}\right)\right]\\
+  &=\frac{c_{\mathrm{ibu},0}}{k},
+\end{align*}
+wobei die obere Grenze $\infty$ bedeutet, dass $t$ unbegrenzt wächst, sodass
+$\mathrm{e}^{-kt}$ auf null fällt, und an der unteren Grenze $\mathrm{e}^0=1$ ist. Mit
+$k=\SI{\val{s02-b-k}}{\per\hour}$ ist die Fläche gleich $c_{\mathrm{ibu},0}$ mal
+\SI{\val{s02-auc}}{\hour}, so groß, als hätte die Maximalkonzentration \SI{\val{s02-auc}}{\hour} lang
+angehalten und wäre dann auf null gefallen. Die Fläche unter der gesamten Konzentrationskurve ab der
+Dosis nehmen wir als Maß dafür, wie stark ein Patient einem Arzneimittel insgesamt ausgesetzt ist.
+Die hier berechnete Fläche nach dem Maximum lässt den Anstieg zum Maximum weg und ist nur ein Teil
+davon.
+
+Dasselbe Integral zählt auch die Zerfälle in einer radioaktiven Probe, und die Zählung prüft das
+Ergebnis. Die Zahl der Zerfälle pro Zeiteinheit ist $kN=kN_0\mathrm{e}^{-kt}$, und die Summe der
+Zerfälle von $t=0$ bis zu einer langen Zeit ergibt
+\[
+  \int_0^\infty kN_0\,\mathrm{e}^{-kt}\,\mathrm{d}t=kN_0\times\frac{1}{k}=N_0.
+\]
+Jeder Kern zerfällt, wie es sein muss, genau einmal, gleichgültig, wie groß die Halbwertszeit ist.
+
+\subsection{Ein erster Blick auf partielle Ableitungen}
+
+Der Druck einer festen Gasmenge hängt von zwei Variablen ab: ihrer Temperatur und ihrem Volumen.
+Eine Steigung einer solchen Funktion muss angeben, welche Variable sich ändert und welche festgehalten
+wird. Für Stickstoff in einem geschlossenen, starren Stahlbehälter kann sich das Volumen nicht ändern,
+und Erwärmen erhöht den Druck des Gases. Die Steigung von $p$ gegen $T$ bei konstantem $V$ ist die
+\term{partielle Ableitung}
+\[
+  \left(\frac{\partial p}{\partial T}\right)_V,
+\]
+wobei das geschwungene $\partial$ anzeigt, dass $p$ von mehr als einer Variablen abhängt, und der
+Index die festgehaltene Variable nennt. Für ein ideales Gas ist $p=nRT/V$, und bei festem $n$ und $V$
+ist der Faktor $nR/V$ eine Konstante vor $T$, sodass $(\partial p/\partial T)_V=nR/V$ ist. Halten
+wir stattdessen $T$ fest, so erhalten wir die andere Steigung, $(\partial p/\partial V)_T=-nRT/V^2$,
+das Ergebnis der Potenzregel von oben.
+
+Für Stickstoff mit einer Stoffmengenkonzentration $n/V$ von \SI{\val{s02-pd-rho}}{\mole\per\litre}
+ist die Steigung $nR/V$ des idealen Gases gleich \SI{\val{s02-pd-ideal}}{\bar\per\kelvin}. Ein reales
+Gas gehorcht keiner so einfachen Formel. Seine Steigung wird mit einer kurzen Sekante aus gemessenen
+Drücken bestimmt, so wie wir uns der Steigung der Ibuprofenkurve in
+Abbildung~\ref{fig-ch00-clc-decay}(a) mit Sekanten genähert haben. Die gemessenen Drücke bei dieser
+Stoffmengenkonzentration betragen \SI{\val{s02-pd-p1}}{\bar} bei \SI{\val{s02-pd-T1}}{\kelvin} und
+\SI{\val{s02-pd-p2}}{\bar} bei \SI{\val{s02-pd-T2}}{\kelvin}. Die Sekante über dieses Intervall,
+mit der Mitte bei \SI{\val{s02-pd-T}}{\kelvin}, hat die Steigung
+$\SI{\val{s02-pd-dp}}{\bar}/\SI{\val{s02-pd-dT}}{\kelvin}$
+${}=\SI{\val{s02-pd-meas}}{\bar\per\kelvin}$, also \val{s02-pd-pct}\,\% mehr als der Wert des
+idealen Gases. Der Unterschied spiegelt die zwischenmolekularen Kräfte wider, die das ideale Gas
+vernachlässigt. Abschnitt~\ref{sec-ch02-dependence} behandelt partielle Ableitungen ausführlich.
+
+\subsection{Halblogarithmische Diagramme}
+
+Der Logarithmus macht aus einer exponentiellen Abnahme eine Gerade, und so werden Zerfallsdaten meist
+aufgetragen und geprüft. Logarithmieren von Gl.~\ref{eq-ch00-clc-exp} mit
+$\ln(xy)=\ln x+\ln y$ und $\ln\mathrm{e}^y=y$ ergibt
+\begin{equation}
+  \ln N=\ln N_0-kt,
+  \label{eq-ch00-clc-lin}
+\end{equation}
+eine Auftragung von $\ln N$ gegen $t$ ist also eine Gerade mit der Steigung $-k$ und dem
+Achsenabschnitt $\ln N_0$. Eine solche Auftragung des Logarithmus einer Größe gegen eine
+Variable auf einer gewöhnlichen linearen Achse heißt \term{halblogarithmisches Diagramm}
+(einfach-logarithmische Darstellung). Hier ist $N$ eine Anzahl von Kernen und daher eine reine Zahl;
+bei einer Konzentration logarithmieren wir die Konzentration, geteilt durch ihre Einheit. Eine Gerade
+in einem solchen Diagramm zeigt, dass der Zerfall einer einzigen Exponentialfunktion folgt, und eine
+gekrümmte Kurve zeigt, dass er ihr nicht folgt.
+
+In der Praxis wird ein halblogarithmisches Diagramm oft mit der Größe selbst auf einer
+dekadisch-logarithmischen Achse gegen eine lineare Zeitachse gezeichnet, wie in
+Abbildung~\ref{fig-ch00-clc-decay}(b). Auf einer logarithmischen Achse ist jeder beschriftete
+Teilstrich das Zehnfache des darunterliegenden; gleiche Abstände stehen also für gleiche Faktoren. Mit
+Gl.~\ref{eq-ch00-clc-ln10} wird aus Gl.~\ref{eq-ch00-clc-lin} die Gleichung
+$\log_{10}N=\log_{10}N_0-(k/\ln10)\,t$, und die Gerade fällt um $k/\ln10$ Größenordnungen pro
+Zeiteinheit, für Iod-131 um $\val{s02-i-k}/\val{s02-ln10}=\val{s02-sl}$ Größenordnungen pro Tag.
+Jede Halbwertszeit entspricht im Diagramm derselben waagerechten Strecke und einem Abfall um
+$\log_{10}2=\val{s02-log2}$ Größenordnungen, wie die gleichen Stufen in
+Abbildung~\ref{fig-ch00-clc-decay}(b) zeigen. Ein Abfall um den Faktor zehn dauert demnach
+$\SI{\val{s02-i-th}}{\day}/\val{s02-log2}=\SI{\val{s02-sl-dec}}{\day}$.
+
+\begin{misconception}
+\textit{Manche Studierende lesen die Steigung eines dekadischen halblogarithmischen Diagramms als
+$-k$.} Die Steigung von $\log_{10}N$ gegen $t$ ist $-k/\ln10$, und wer sie für $-k$ hält, verwechselt
+einen dekadischen mit einem natürlichen Logarithmus. Für Iod-131 fällt die Gerade um \val{s02-sl}
+Größenordnungen pro Tag. Als $k$ gelesen, ergibt das eine Halbwertszeit von
+$\val{s02-ln2}/\SI{\val{s02-sl}}{\per\day}=\SI{\val{s02-mc-th}}{\day}$, das $\ln10$-Fache der
+wahren \SI{\val{s02-i-th}}{\day}. Das Diagramm ist nicht falsch, sondern zur falschen Basis gelesen.
+Mit \val{s02-ln10} multipliziert, ergibt der Betrag der Steigung $k$; die Halbwertszeit lässt sich
+auch direkt als die Zeit ablesen, in der die Gerade um \val{s02-log2} Größenordnungen fällt.
+\end{misconception}

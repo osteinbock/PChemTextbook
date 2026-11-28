@@ -1,0 +1,189 @@
+{
+  "checker": "science",
+  "section": "19.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch19/19-02/packet.md": "0b3743e9a5236ca1ddc5c6fcbb4b2a057fe3d6edbaffe1b99be11f48b3b70d3f",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "error",
+      "file": "sandboxes/s192/src/ch19_02.tex",
+      "line": 405,
+      "quote": "A database's minimal set of Gaussian\nfunctions fitted to a hydrogen orbital lands between the two LCAO rows, since a fit only imitates\nthe orbital it replaces.",
+      "problem": "The reason given cannot explain the placement. A Gaussian fit to the hydrogen 1s orbital (exponent 1) would do no better than the exact 1s orbitals of the first row, yet the minimal set binds 0.49 eV more strongly. It does so because the database's minimal set for hydrogen is fitted to a 1s orbital already contracted for molecules (the standard molecular exponent, 1.24), which is why it lands just above the scaled-1s row (2.250 vs 2.354 eV). The sentence leaves students believing that an imitation of an orbital can beat the orbital itself.",
+      "rule": "checker_science.md (true as stated)",
+      "suggested_fix": "Without a number (none is in the registry): \"...fitted to a 1s orbital that is already contracted for use in molecules, lands just above the row of scaled 1s orbitals, since a fit only imitates the orbital it replaces.\" Alternatively drop the explanation and keep only the ordering.",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "error",
+      "file": "sandboxes/s192/src/ch19_02_solutions.tex",
+      "line": 63,
+      "quote": "the smaller set below the larger, as the variation principle requires.",
+      "problem": "The two database sets of P19.5 (6-31G** and cc-pVDZ) have the same size for hydrogen (two s functions and one set of p functions each), and neither contains the other. The variation principle orders only nested trial functions (18.1: \"because the larger family contains the smaller one\"), so it requires nothing here, and neither set is the smaller.",
+      "rule": "checker_science.md; 18.1's statement of the principle",
+      "suggested_fix": "\"(b) Both lie between the two scaled 1s orbitals (2.354 eV) and the large set (2.782 eV), consistent with their intermediate size.\" Drop \"the smaller set below the larger, as the variation principle requires.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s192/src/ch19_02.tex",
+      "line": 218,
+      "quote": "Because $\\beta$ is negative, $E_+$ is the lower energy.",
+      "problem": "With overlap, β < 0 is not enough: E+ < E− holds exactly when β − αS < 0, i.e. β is more negative than αS (α is negative too; at 2.00 a0, β = −0.699 and αS = −0.570 Eh). The correct condition appears 14 lines later (\"β − αS, which is negative at every distance\"), so the first justification teaches a wrong sufficient condition, which is only right when S is neglected.",
+      "rule": "checker_science.md (true as stated)",
+      "suggested_fix": "\"Because $\\beta-\\alpha S$ is negative at every distance, as the next subsection shows, $E_+$ is the lower energy.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s192/src/ch19_02.tex",
+      "line": 51,
+      "quote": "Every\npotential-energy curve we compute this way therefore lies on or above the true curve at each $R$, and\nits well can be too shallow but never too deep.",
+      "problem": "Lying above the true curve at each R bounds the well depth only when the depth is measured from the exact energy of the separated atom and proton. That holds here (the LCAO becomes the exact 1s atom as R grows; the table note measures database depths from −Eh/2), but the condition is not stated, and the general rule is false: a variational curve whose own dissociation limit is too high can have a well that is too deep relative to that limit. The same unstated condition sits in line 363–364 (\"the well of the bonding curve can only deepen as the trial function improves\"), which also needs the trial functions to be nested (18.1).",
+      "rule": "checker_science.md: an approximation must state its condition",
+      "suggested_fix": "Line 53: \"...and, because at large R the trial function becomes the exact hydrogen atom, its well can be too shallow but never too deep.\" Line 363: \"A function with more freedom, one that contains the simpler function as a special case, can only lower the minimum energy...\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S5",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s192/src/ch19_02.tex",
+      "line": 444,
+      "quote": "The spectroscopic bond length,\n\\SI{\\val{s192-re-spec}}{\\pico\\metre}, agrees with the calculated minimum to within its stated\nprecision.",
+      "problem": "Printed, the claim is 105 pm agreeing with 105.7 pm, which lies outside ±0.5 pm, and Table 19.x shows 105 against 106 in adjacent rows. The stored value is 1.052 Å, 0.5 pm below the Born–Oppenheimer minimum (registry note: \"0.005 Å below\"; WebBook note 7 gives the theoretical r_e 1.0569 Å and note 4 says the spectroscopic r_e comes from Rydberg-series limits), so it does not agree to its own stated precision either.",
+      "rule": "checker_science.md (true as stated); registry_values.md H2+ r_e note",
+      "suggested_fix": "\"The spectroscopic bond length, 105 pm, derived indirectly from the spectrum of H2, lies within a picometer of the calculated minimum.\" or drop the sentence.",
+      "confidence": "high"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s192/src/ch19_02.tex",
+      "line": 109,
+      "quote": "A neutral hydrogen atom and a bare\nproton hardly attract one another, and at short distances they repel, so the bond cannot come\nfrom $\\alpha$ alone.",
+      "problem": "In the α-only picture the paragraph has just computed (an undistorted 1s cloud plus nuclear repulsion), the net interaction is (e²/4πε0R)(1 + R/a0)e^(−2R/a0) > 0, a repulsion at every distance, tiny far apart (the 0.4 meV at 300 pm is a net repulsion) and large close in (0.95 eV at 100 pm). \"Hardly attract\" suggests a weak attraction that α does not contain; the real long-range attraction comes from the polarization of the atom, which is not in α.",
+      "rule": "checker_science.md (true as stated)",
+      "suggested_fix": "\"An undistorted hydrogen atom and a bare proton repel one another at every distance, imperceptibly when far apart and strongly when close, so the bond cannot come from $\\alpha$ alone.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S7",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s192/src/ch19_02.tex",
+      "line": 413,
+      "quote": "Each step gains less than the one before,\nas expected when the trial function approaches the true wavefunction from above.",
+      "problem": "Read against Table 19.x, the gains are 0.486, 0.104, 0.428 and 0.008 eV, so the steps do not shrink one after the other; only the last two quoted values do. Diminishing returns are also not something the variation principle predicts, which \"as expected\" implies.",
+      "suggested_fix": "\"The last step gains only a few meV, a sign that the trial function is close to the true wavefunction.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S8",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s192/src/ch19_02.tex",
+      "line": 55,
+      "quote": "The minimization confirms this but finds a second way of sharing as\nwell, with $c_\\mathrm{A}=-c_\\mathrm{B}$",
+      "problem": "Setting the derivatives to zero finds stationary points: c_A = c_B is the minimum of the energy quotient, while c_A = −c_B is its maximum within the two-function family, not a second minimum. Students may take both orbitals as variational minima.",
+      "suggested_fix": "\"Setting the slopes to zero confirms this, the lowest energy, but also finds a second solution, with $c_\\mathrm{A}=-c_\\mathrm{B}$, the highest energy the two orbitals allow...\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S9",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s192/src/ch19_02.tex",
+      "line": 134,
+      "quote": "As Section~\\ref{sec-ch18-approx} showed for linear trial\nfunctions in general, the minimum leads to a set of linear equations",
+      "problem": "18.1 (draft) derives the secular equations for two orthonormal functions only (no overlap integral); the ES terms here are new. \"In general\" overstates what 18.1 delivers, though the Derivation supplies the missing step.",
+      "suggested_fix": "\"As Section 18.1 showed for two orthonormal functions, the minimum leads to linear equations; with overlapping orbitals they gain terms in S (Derivation ...)\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S10",
+      "category": "notation",
+      "severity": "suggestion",
+      "file": "sandboxes/s192/src/ch19_02.tex",
+      "line": 205,
+      "quote": "E_\\pm=\\frac{\\alpha\\pm\\beta}{1\\pm S}.",
+      "problem": "Outside my categories: 18.1 (draft) names the lower root of its 2 × 2 secular problem E− and the upper E+; here E+ is the lower (bonding) energy. A student going from 18.1 to 19.2 meets the same symbols with the opposite meaning. The packet fixes 19.2's form, so this is for the chapter reader or part editor.",
+      "suggested_fix": "Align one of the two sections, or add a clause here that the subscript now names the sign in the orbital, not the order of the roots.",
+      "confidence": "high"
+    },
+    {
+      "id": "S11",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s192/src/ch19_02.tex",
+      "line": 107,
+      "quote": "the part of it farther from A than B is attracts B more weakly\nthan the same charge at A would",
+      "problem": "Correct as meant (by the shell theorem, the charge at distances from A greater than R acts on B as if at its own radius), but it is easily read as \"farther from A than from B\", which would be false: charge closer to B than to A attracts B more strongly than the same charge at A.",
+      "suggested_fix": "\"the part of it lying farther from nucleus A than nucleus B does attracts B more weakly...\" or \"the part of the cloud outside a sphere of radius R around A...\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S12",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s192/src/ch19_02.tex",
+      "line": 329,
+      "quote": "An electron in the bonding orbital is better off than in a hydrogen atom far from the proton, by\n\\SI{\\val{s192-ex-Vp-ev}}{\\electronvolt} at this distance, so the ion holds together.",
+      "problem": "V+ − E1s includes the repulsion of the nuclei, so it is the energy of the whole ion relative to H + H+, not of the electron; the electron's own energy E+ lies 15.1 eV below E1s at this distance. The sentence attributes the molecule's energy to the electron.",
+      "suggested_fix": "\"With its electron in the bonding orbital, the ion lies 1.46 eV below a hydrogen atom and a distant proton at this distance, so it holds together. With the electron in the antibonding orbital it lies 9.23 eV above...\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S13",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s192/figures/ch19_02_curves.pdf",
+      "quote": "Energy relative to H + H+, V/eV",
+      "problem": "The axis symbol is V, but the plotted quantity is V± − E1s (Eq. 19.x defines V± without the shift, and the Example writes V+ − E1s). Quantity calculus then reads as V itself in eV, which is off by 13.6 eV.",
+      "suggested_fix": "Axis label \"Energy relative to H + H+, (V − E1s)/eV\", or the words without a symbol.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S14",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s192/src/ch19_02_solutions.tex",
+      "line": 8,
+      "quote": "At\n\\SI{\\val{s192-p1b-R}}{\\pico\\metre}, $R/a_0=\\val{s192-p1b-rho}$",
+      "problem": "Outside my categories: P19.1 asks for twice the printed 74.1 pm, i.e. 148.2 pm, but the solution uses 148.3 pm (twice the unrounded 74.14 pm). S is 0.390 either way.",
+      "suggested_fix": "Compute the doubled distance from the printed 74.1 pm (148.2 pm, R/a0 = 2.800).",
+      "confidence": "high"
+    },
+    {
+      "id": "S15",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s192/src/ch19_02.tex",
+      "line": 249,
+      "quote": "Far apart, the two orbitals have the same energy $E_\\mathrm{1s}$, as they must when an\nelectron on A and an electron on B are equally likely",
+      "problem": "The reason is off: the two levels coincide because an electron in the 1s orbital of A and one in the 1s orbital of B have the same energy (identical atoms), not because the two are equally likely.",
+      "suggested_fix": "\"as they must, because an electron on atom A has the same energy as one on atom B\"",
+      "confidence": "medium"
+    }
+  ]
+}

@@ -1,0 +1,476 @@
+% Capítulo 25, sección 25.1 La distribución de Boltzmann (traducción al español, 2026-11-24; de book/src/ch25_01.tex, commit 0130b9a0).
+% Cada número viene de compute/ch25/ch25_01.py a través de \val{s251-...}, con el punto decimal del inglés.
+\section{La distribución de Boltzmann}\label{sec-ch25-boltzmann}
+\keyidea{Cuando muchas moléculas comparten una energía fija, casi todos los microestados quedan cerca
+de una sola configuración, cuyas poblaciones disminuyen exponencialmente con la energía; el cociente
+de las poblaciones de dos estados es $\mathrm{e}^{-\Delta\varepsilon/(k_\mathrm{B}T)}$.}
+Cuatro secciones anteriores se apoyaron en una regla que ninguna de ellas demostró: la población de un
+estado de energía $\varepsilon$ es proporcional a $\exp(-\varepsilon/(k_\mathrm{B}T))$. La regla
+fijó la fracción de colisiones con energía suficiente en la sección~\ref{sec-ch11-collisions} y la energía de un
+oscilador en la sección~\ref{sec-ch13-photons}. También fijó las poblaciones de los niveles del
+monóxido de carbono en la sección~\ref{sec-ch22-light} y el pequeño exceso de protones que detecta un
+espectrómetro de resonancia magnética nuclear (RMN) en la sección~\ref{sec-ch24-nuclear}. Quedan
+abiertas dos preguntas: por qué las poblaciones deberían disminuir exponencialmente con la energía y
+no de otra manera, y por qué el mismo factor debería valer por igual para moléculas, átomos y espines
+nucleares. Ambas respuestas provienen de contar. Entre todas las maneras en que muchas moléculas
+pueden repartirse una energía fija, casi todos los microestados quedan cerca de una sola
+configuración. Su forma la fija el entorno, cuyo número de microestados disminuye, multiplicándose por el
+factor $\exp(-\Delta\varepsilon/(k_\mathrm{B}T))$ cada vez que una molécula le toma la energía
+$\Delta\varepsilon$.
+
+\subsection{Dos dados}
+
+Un par de dados muestra el recuento en su forma más simple. Hacemos distinguibles los dados, uno rojo
+y otro azul, de modo que un \val{s251-dice-ex-r} en el rojo con un \val{s251-dice-ex-b} en el azul
+difiere de un \val{s251-dice-ex-b} en el rojo con un \val{s251-dice-ex-r} en el azul. El par ordenado
+de caras es entonces el microestado de este pequeño sistema, en el lenguaje de la
+sección~\ref{sec-ch04-spontaneous}. La suma de las caras es su macroestado, lo único que anota un
+jugador que lee el total. Cada dado tiene \val{s251-dice-faces} caras, así que, por la regla de la
+multiplicación de esa sección, los dos dados pueden caer en
+$\val{s251-dice-faces}\times\val{s251-dice-faces}=\val{s251-dice-pairs}$ pares ordenados. Con dados
+no cargados, todos los pares ordenados son igualmente probables. Esta es la versión para dados de la
+suposición básica de la termodinámica estadística: todos los microestados de un sistema aislado son
+igualmente probables.
+
+Las sumas van de \val{s251-dice-lo} a \val{s251-dice-hi}, pero distan mucho de ser igualmente
+probables. Una suma de \val{s251-dice-lo} requiere un \val{s251-dice-f1} en cada dado, un único par
+ordenado. Una suma de \val{s251-dice-top} puede obtenerse de \val{s251-dice-top-w} maneras, desde un
+\val{s251-dice-f1} en el rojo y un \val{s251-dice-faces} en el azul hasta un \val{s251-dice-faces} en
+el rojo y un \val{s251-dice-f1} en el azul. El número de pares ordenados que dan una suma es su
+multiplicidad, y su probabilidad es la multiplicidad dividida por los \val{s251-dice-pairs} pares.
+Así, una suma de \val{s251-dice-top} sale con probabilidad
+$\val{s251-dice-top-w}/\val{s251-dice-pairs}=\val{s251-dice-top-p}$, mientras que una suma de
+\val{s251-dice-lo} o de \val{s251-dice-hi} sale con una probabilidad de solo
+$\val{s251-dice-end-w}/\val{s251-dice-pairs}=\val{s251-dice-end-p}$. La suma central no gana porque se
+favorezca alguna cara, sino porque es la que puede obtenerse de más maneras.
+
+El paso a las moléculas sustituye cada elemento de los dados por su equivalente molecular. Los dados
+se convierten en moléculas, y las caras, en los niveles de energía que puede ocupar cada molécula
+(sección~\ref{sec-ch13-discrete}). La energía total de un sistema aislado es fija, una condición que
+los dados no tenían. Entre las disposiciones que la cumplen, anotamos solo cuántas moléculas ocupan
+cada nivel, y estas poblaciones desempeñan el papel que la suma desempeñaba para los dados. Su número
+de microestados, $W$, decide qué conjunto de poblaciones gana, igual que el número de pares ordenados
+decidía qué suma ganaba. Las moléculas de las dos mitades de una caja de la
+figura~\ref{fig-ch04-spo-four} se contaron de la misma manera, y su reparto equitativo ganó por la
+misma razón que la suma central de los dados.
+
+\subsection{Moléculas en una escalera de niveles}
+
+Una \term{configuración} indica cuántas moléculas ocupan cada nivel, y a cada configuración pertenecen
+muchos microestados. Tomamos $N$ moléculas, cada una con los niveles de energía $\varepsilon_0$,
+$\varepsilon_1$, $\varepsilon_2$, y así sucesivamente. La población $N_i$ del nivel $i$ es el número
+de moléculas que hay en él; los niveles llevan el índice $i$ donde la
+ecuación~\ref{eq-ch04-spo-binom} escribía $N_\mathrm{L}$ para la mitad izquierda de la caja. El
+conjunto de poblaciones $N_0$, $N_1$, $N_2,\ldots$ especifica la configuración. Un microestado indica
+además qué molécula está en qué nivel, igual que un microestado de los dados indica qué dado muestra
+qué cara. Por ejemplo, tres moléculas que comparten un cuanto de energía tienen una sola
+configuración, (\val{s251-tiny-c}), con dos moléculas en el nivel fundamental y una en el siguiente.
+Esa configuración tiene \val{s251-tiny-w} microestados, uno por cada molécula que podría tener el
+cuanto. Contamos las moléculas como distinguibles, como lo eran los dados por sus colores; las
+moléculas de un cristal o las que ocupan los sitios de una superficie pueden distinguirse por el lugar
+en que se encuentran.
+
+No toda configuración está permitida, porque dos condiciones restringen las poblaciones. Su suma debe
+ser igual al número de moléculas, y la suma de las energías de las moléculas debe ser igual a la
+energía total fija $E$,
+\begin{align*}
+  \sum_i N_i &= N,\\
+  \sum_i N_i\varepsilon_i &= E.
+\end{align*}
+El número de microestados que corresponden a una configuración es su \term{peso},
+\begin{eqchain}
+  W&=\frac{N!}{N_0!\,N_1!\,N_2!\cdots}\eqbreak
+   &=\frac{N!}{\prod_i N_i!},
+  \label{eq-ch25-bol-weight}
+\end{eqchain}
+donde el símbolo de producto $\prod_i$ es para la multiplicación lo que $\sum_i$ es para la suma. El
+recuento sigue el argumento de la ecuación~\ref{eq-ch04-spo-binom}. Alineamos las $N$ moléculas en
+cualquiera de $N!$ órdenes, donde $N!$, que se lee “$N$ factorial”, es el producto
+$1\times2\times\cdots\times N$, y colocamos las primeras $N_0$ en el nivel 0, las $N_1$ siguientes en
+el nivel 1, y así sucesivamente. Los órdenes que difieren solo dentro de un nivel dan el mismo
+microestado, así que dividimos por $N_0!$, por $N_1!$, y así sucesivamente. Un nivel vacío aporta
+$0!=1$ y desaparece del recuento. El recuento indica solo qué molécula está en qué nivel, por lo que
+es igual al número de microestados cuando cada nivel es un único estado, como en la escalera de
+niveles igualmente espaciados de un oscilador. Para dos niveles, con $N_1=N-N_0$, la
+ecuación~\ref{eq-ch25-bol-weight} se convierte en $N!/[N_0!\,(N-N_0)!]$, el recuento de la
+ecuación~\ref{eq-ch04-spo-binom} con el nivel 0 en lugar de la mitad izquierda de la caja.
+
+\subsection{Una configuración predomina sobre las demás}
+
+Las configuraciones que comparten una misma energía total tienen pesos muy distintos, incluso en un
+sistema de pocas moléculas. Un modelo lo bastante pequeño para contarlo a mano, siete moléculas que
+comparten cuatro cuantos de energía en una escalera de niveles igualmente espaciados, tiene cinco
+configuraciones. El ejemplo~\ref{ex-ch25-bol-ladder} cuenta sus microestados, y la
+figura~\ref{fig-ch25-bol-weights} representa el resultado.
+
+\begin{example}{Siete moléculas que comparten cuatro cuantos}
+\label{ex-ch25-bol-ladder}
+Siete moléculas ocupan los sitios de un cristal modelo, y cada una tiene una escalera de niveles
+igualmente espaciados, $0$, $\Delta\varepsilon$, $2\Delta\varepsilon$, y así sucesivamente. Entre
+todas tienen cuatro cuantos, la energía $\val{s251-we-Q}\,\Delta\varepsilon$. ¿Qué configuración tiene
+más microestados, y cuánto se acercan sus poblaciones a una exponencial?
+
+\step{Método} Enumeramos todas las maneras de repartir los cuatro cuantos entre las moléculas,
+anotamos las poblaciones de cada configuración y contamos sus microestados con la
+ecuación~\ref{eq-ch25-bol-weight}. Después comparamos las poblaciones de niveles sucesivos en la
+configuración de mayor peso.
+
+\step{Resolución} Una molécula puede tener los cuatro cuantos (poblaciones \val{s251-we-c1}, desde el
+nivel 0 hacia arriba), o una puede tener tres y otra uno (\val{s251-we-c2}). Dos pueden tener dos cada
+una (\val{s251-we-c3}), una puede tener dos y otras dos uno cada una (\val{s251-we-c4}), o cuatro
+pueden tener uno cada una (\val{s251-we-c5}). Con $\val{s251-we-N}!=\val{s251-we-Nfact}$,
+\begin{align*}
+  W(\val{s251-we-c1}) &= \frac{\val{s251-we-N}!}{\val{s251-we-den1}} = \val{s251-we-w1},\\
+  W(\val{s251-we-c2}) &= \frac{\val{s251-we-N}!}{\val{s251-we-den2}} = \val{s251-we-w2},\\
+  W(\val{s251-we-c3}) &= \frac{\val{s251-we-N}!}{\val{s251-we-den3}} = \val{s251-we-w3},\\
+  W(\val{s251-we-c4}) &= \frac{\val{s251-we-N}!}{\val{s251-we-den4}} = \val{s251-we-w4},\\
+  W(\val{s251-we-c5}) &= \frac{\val{s251-we-N}!}{\val{s251-we-den5}} = \val{s251-we-w5}.
+\end{align*}
+Los pesos suman en total \val{s251-we-tot} microestados, y la configuración (\val{s251-we-best}) por sí
+sola contiene \val{s251-we-best-w} de ellos, una probabilidad de \val{s251-we-best-p}. Eso es
+\val{s251-we-factor} veces el peso de la configuración en la que una molécula tiene toda la energía.
+Las poblaciones de la configuración de mayor peso, \val{s251-we-best-n0}, \val{s251-we-best-n1}
+y \val{s251-we-best-n2}, disminuyen en cada escalón, multiplicándose por el mismo factor,
+\val{s251-we-best-ratio-frac}, como lo hace una exponencial. Sin embargo, la coincidencia es solo aproximada. El nivel
+siguiente está vacío donde una exponencial pondría media molécula, y con solo siete moléculas las poblaciones,
+que son números enteros, no pueden seguir una curva suave.
+
+\step{Ahora usted} Las mismas siete moléculas tienen un cuanto más, cinco en total. ¿Cuál es la
+configuración de mayor peso, y con qué probabilidad se encuentra?
+[Resultado: (\val{s251-yt-best}), con $W=\val{s251-yt-best-w}$ de \val{s251-yt-tot} microestados, una
+probabilidad de \val{s251-yt-best-p}]
+\end{example}
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch25_01_weights}{\val{s251-fig2-alt}}{\val{s251-fig2-long}}
+  \caption{Una configuración de siete moléculas que comparten cuatro cuantos supera en peso a cada una
+  de las otras cuatro y contiene \val{s251-we-best-w} del total de \val{s251-we-tot} microestados. Las
+  barras dan el peso $W$ de cada configuración, calculado con la ecuación~\ref{eq-ch25-bol-weight}. Cada
+  configuración está rotulada por sus poblaciones $N_0$, $N_1$, $N_2,\ldots$ desde el nivel fundamental
+  hacia arriba. La configuración más probable es la barra oscura.}
+  \label{fig-ch25-bol-weights}
+\end{figure}
+
+La configuración de mayor peso es un compromiso entre dos tendencias que tiran en sentidos opuestos.
+Repartir las moléculas entre muchos
+niveles aumenta $W$, porque los factoriales del denominador de la ecuación~\ref{eq-ch25-bol-weight}
+son mínimos cuando ningún nivel contiene muchas moléculas. Sin embargo, cada molécula en un nivel más
+alto consume parte de la energía fija, y la energía se agota pronto si muchas moléculas suben mucho. Por
+eso, la configuración de mayor peso mantiene abajo a la mayoría de las moléculas y puebla cada vez
+menos los niveles superiores, escalón por escalón. En el ejemplo~\ref{ex-ch25-bol-ladder}, concentrar la energía
+en una molécula deja \val{s251-we-c1-n0} moléculas amontonadas en el nivel fundamental. Repartirla en
+cuantos sueltos entre \val{s251-we-c5-n1} moléculas las amontona, en cambio, a todas ellas en el primer
+nivel, y ambas configuraciones pierden frente al compromiso.
+
+El predominio crece rápidamente con el número de moléculas, y un logaritmo muestra por qué. Por las
+reglas del logaritmo de un cociente y de un producto, $\ln(a/b)=\ln a-\ln b$ y
+$\ln(ab)=\ln a+\ln b$, la ecuación~\ref{eq-ch25-bol-weight} da $\ln W=\ln N!-\sum_i\ln N_i!$. Para
+poblaciones grandes, cada factorial puede sustituirse entonces por una función suave.
+\begin{mathnote}
+La aproximación de Stirling, $\ln N!\approx N\ln N-N$ (sección~\ref{sec-ch07-ideal}), tiene un error
+del \val{s251-st-7-pct}\,\% para $N=\val{s251-st-N0}$, del \val{s251-st-70-pct}\,\% para
+$N=\val{s251-st-N1}$ y del \val{s251-st-700-pct}\,\% para $N=\val{s251-st-N2}$, de modo que es poco
+precisa para números pequeños, como las poblaciones del ejemplo~\ref{ex-ch25-bol-ladder}.
+\end{mathnote}
+Aplicada a cada factorial, como en el recuento de la mezcla de la sección~\ref{sec-ch07-ideal}, da
+\begin{align*}
+  \ln W &\approx N\ln N-N-\sum_i(N_i\ln N_i-N_i)\\
+        &= N\ln N-\sum_i N_i\ln N_i\\
+        &= -\sum_i N_i\ln\frac{N_i}{N}\\
+        &= -N\sum_i\frac{N_i}{N}\ln\frac{N_i}{N}.
+\end{align*}
+Los términos $-N$ y $+\sum_iN_i$ de la primera línea se cancelan porque $\sum_iN_i=N$, lo que
+deja la segunda línea. Escribir $N\ln N$ como
+$\sum_iN_i\ln N$ y unir cada par de logaritmos mediante $\ln a-\ln b=\ln(a/b)$ da la tercera, y
+$N_i=(N_i/N)\,N$ da la cuarta. Para fracciones $N_i/N$ fijas, la suma de la última línea no cambia,
+así que $\ln W$ crece en proporción a $N$. Si las fracciones de dos configuraciones dan valores
+distintos de esta suma, sus valores de $\ln W$ difieren, por tanto, en un valor proporcional a $N$.
+Como $W=\mathrm{e}^{\ln W}$, el cociente de sus pesos
+crece exponencialmente con el número de moléculas.
+
+La consecuencia para la población del nivel fundamental aparece en la
+figura~\ref{fig-ch25-bol-narrow}. Los sistemas de \val{s251-nar-n70} moléculas que comparten
+\val{s251-nar-q70} cuantos y de \val{s251-nar-n700} moléculas que comparten \val{s251-nar-q700} tienen
+la misma energía por molécula que el ejemplo~\ref{ex-ch25-bol-ladder}. Para \val{s251-nar-n70}
+moléculas, el \val{s251-nar-share70}\,\% de todos los microestados tiene una fracción $N_0/N$ en el
+nivel fundamental que no se aparta más de \val{s251-nar-band} de la más probable. Para
+\val{s251-nar-n700} moléculas, lo cumplen todos salvo el \val{s251-nar-miss700}\,\%. Para un mol de
+moléculas, los microestados cuya población del nivel fundamental queda por debajo de la más probable
+en un \val{s251-mole-dev}\,\% de las moléculas son menos numerosos que los del máximo en un factor de
+$10^{\val{s251-mole-lg-m}\times10^{\val{s251-mole-lg-e}}}$. El mismo estrechamiento apareció para las
+moléculas de las dos mitades de una caja en la figura~\ref{fig-ch04-spo-narrow}; aquí fija cómo se
+reparten las moléculas de una muestra entre sus niveles de energía.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch25_01_narrow}{\val{s251-fig3-alt}}{\val{s251-fig3-long}}
+  \caption{A medida que crece el número de moléculas, la población del nivel fundamental queda bien
+  definida. Las curvas dan el número de microestados con $N_0$ de las $N$ moléculas en el nivel
+  fundamental, relativo a su valor máximo, en función de $N_0/N$. Hay \val{s251-nar-q7} cuantos por cada
+  \val{s251-nar-n7} moléculas en una escalera de niveles igualmente espaciados. Las curvas se calcularon
+  con la ecuación~\ref{eq-ch25-bol-weight} sumada sobre las configuraciones. Corresponden a
+  $N=\val{s251-nar-n7}$ (línea continua, círculos), \val{s251-nar-n70} (discontinua) y
+  \val{s251-nar-n700} (de trazo y punto). La línea punteada marca la fracción que da la distribución de
+  Boltzmann (ec.~\ref{eq-ch25-bol-dist}) a la misma energía.}
+  \label{fig-ch25-bol-narrow}
+\end{figure}
+
+Por lo tanto, las poblaciones de una muestra macroscópica están bien definidas, porque la
+configuración de mayor peso y las configuraciones cercanas a ella contienen casi todos los
+microestados. Esa configuración es la \term{configuración más probable}, y para toda medición que
+podamos hacer es el estado de equilibrio. Queda por hallar su forma sin enumerar las configuraciones de
+un mol de moléculas. Un camino, el de la deducción~\ref{der-ch25-bol-lagrange}, hace $\ln W$ tan grande
+como lo permiten las dos condiciones, con el método de los multiplicadores de Lagrange. El resto de la
+sección llega a la misma forma por un camino más corto, a través del entorno de una sola molécula, y no
+necesita la deducción.
+
+\begin{derivation}{La configuración más probable mediante multiplicadores de Lagrange}
+\label{der-ch25-bol-lagrange}
+Tomamos cada nivel como un único estado, como supone la ecuación~\ref{eq-ch25-bol-weight}, y las
+poblaciones lo bastante grandes para usar la forma de Stirling de $\ln W$. La configuración más
+probable hace $\ln W$ tan grande como lo permiten las dos condiciones $\sum_iN_i=N$ y
+$\sum_iN_i\varepsilon_i=E$.
+
+Sin condiciones, una función de varias variables puede tener un máximo solo donde su derivada parcial
+(sección~\ref{sec-ch00-calculus}) respecto de cada variable es cero.
+\begin{mathnote}
+La derivada parcial $\partial F/\partial N_i$ es la derivada ordinaria de $F$ respecto de $N_i$,
+tomada mientras todas las demás poblaciones se mantienen fijas (sección~\ref{sec-ch00-calculus}).
+\end{mathnote}
+Aquí las poblaciones
+no pueden variar todas de forma independiente, porque todo cambio debe respetar ambas condiciones, así
+que las derivadas de $\ln W$ no tienen por qué anularse en el máximo. El método de Lagrange resta de la
+función cada condición multiplicada por una constante. Con los \term{multiplicadores de Lagrange}
+$\alpha$ para el número de moléculas y $\beta$ para la energía, formamos
+\begin{eqchain*}
+  F&=\ln W-\alpha\sum_iN_i\eqbreak
+   &\quad-\beta\sum_iN_i\varepsilon_i.
+\end{eqchain*}
+Toda configuración que cumple las condiciones tiene $F=\ln W-\alpha N-\beta E$, así que, entre estas
+configuraciones, $F$ y $\ln W$ difieren en una constante y alcanzan su máximo en el mismo lugar.
+Elegimos $\alpha$ y $\beta$ de modo que las derivadas parciales de $F$ respecto de $N_0$ y $N_1$ se
+anulen allí. Un cambio de cualquier otra población, con $N_0$ y $N_1$ ajustadas para respetar las
+condiciones, cambia entonces $F$ solo a través de la derivada de $F$ respecto de esa población, y en el
+máximo este cambio debe anularse. Por lo tanto, en el máximo se cumple $\partial F/\partial N_i=0$ para
+todo nivel $i$, con un multiplicador por cada condición.
+
+En la forma de Stirling, $\ln W=N\ln N-\sum_jN_j\ln N_j$, el total $N$ es a su vez la suma de las
+poblaciones, así que aumentar $N_i$ en uno aumenta $N$ en uno. Con
+$\mathrm{d}(x\ln x)/\mathrm{d}x=\ln x+1$, que se obtiene de la regla del producto,
+\begin{align*}
+  &\frac{\partial\ln W}{\partial N_i}\\
+  &\quad=(\ln N+1)-(\ln N_i+1)\\
+  &\quad=-\ln\frac{N_i}{N},
+\end{align*}
+y la condición $\partial F/\partial N_i=0$ se convierte en $-\ln(N_i/N)-\alpha-\beta\varepsilon_i=0$,
+o sea,
+\[
+  \frac{N_i}{N}=\mathrm{e}^{-\alpha}\,\mathrm{e}^{-\beta\varepsilon_i}.
+\]
+Las poblaciones de la configuración más probable disminuyen exponencialmente con la energía. La
+condición $\sum_iN_i=N$ fija $\mathrm{e}^{-\alpha}$ como $1/(\sum_j\mathrm{e}^{-\beta\varepsilon_j})$,
+y la condición de la energía fija $\beta$ para una energía por molécula dada.
+
+El multiplicador $\beta$ tiene además un significado propio. Cuando la energía aumenta en
+$\mathrm{d}E$ con $N$ fijo, la configuración más probable se desplaza, y $\ln W$ cambia en
+$\sum_i(\partial\ln W/\partial N_i)\,\mathrm{d}N_i$ ${}=\sum_i(\alpha+\beta\varepsilon_i)\,\mathrm{d}N_i$.
+Las condiciones dan $\sum_i\mathrm{d}N_i=0$ y $\sum_i\varepsilon_i\,\mathrm{d}N_i=\mathrm{d}E$, con lo
+que $\mathrm{d}\ln W=\beta\,\mathrm{d}E$, y $\beta$ es el aumento de $\ln W$ por joule. Para una
+muestra grande, casi todos los microestados están cerca de la configuración más probable, así que su
+$\ln W$ sirve como $S/k_\mathrm{B}$ (ec.~\ref{eq-ch04-spo-boltzmann}). Con los niveles fijos, y con
+ellos el volumen, la energía entra como calor, y $\mathrm{d}S=\mathrm{d}E/T$
+(ec.~\ref{eq-ch04-ent-def}). Por lo tanto, $k_\mathrm{B}\beta=1/T$, o sea, $\beta=1/(k_\mathrm{B}T)$,
+en $\mathrm{J^{-1}}$, de modo que cada exponente $\beta\varepsilon_i$ es un número puro. El camino de
+la deducción~\ref{der-ch25-bol-ratio} llega a la misma
+exponencial y al mismo $\beta$ a partir del entorno de una sola molécula.
+\end{derivation}
+
+\subsection{Poblaciones a partir de un cociente}
+
+La forma se deduce de un atajo que nunca enumera configuraciones. Seguimos una sola molécula y tratamos
+como su entorno todo aquello con lo que intercambia energía. Para una molécula de un gas, el entorno
+son todas las demás moléculas, y para un soluto incluye el solvente. Una molécula que sube del nivel
+$j$ al nivel $i$ toma del entorno la diferencia de energía, y el número de microestados del entorno
+disminuye, multiplicándose por el factor $\exp(-\Delta\varepsilon/(k_\mathrm{B}T))$. Los pasos de la
+deducción~\ref{der-ch25-bol-ratio} convierten este factor en el cociente de dos poblaciones,
+\begin{equation}
+  \frac{N_i}{N_j}=\frac{g_i}{g_j}\,\mathrm{e}^{-(\varepsilon_i-\varepsilon_j)/k_\mathrm{B}T},
+  \label{eq-ch25-bol-ratio}
+\end{equation}
+donde $g_i$ es la degeneración del nivel $i$ (sección~\ref{sec-ch15-tunneling}), el número de estados
+que comparten su energía, y $T$ es la temperatura del entorno.
+
+\begin{derivation}{Dos poblaciones a partir del recuento del entorno}
+\label{der-ch25-bol-ratio}
+Suponemos tres cosas. (1)~La molécula y su entorno, juntos, están aislados, con una energía fija $E$,
+y todo microestado del conjunto es igualmente probable (sección~\ref{sec-ch04-spontaneous}).
+(2)~El entorno es tan grande que tomar o ceder la energía del salto de una molécula deja su temperatura
+$T$ sin cambio; permanece en equilibrio interno, y el intercambio es reversible para él. (3)~Cada
+estado de la molécula puede combinarse con cada microestado del entorno (la regla de la multiplicación
+de la sección~\ref{sec-ch04-spontaneous}).
+
+Tomamos primero dos niveles $i$ y $j$ de un estado cada uno. Con la molécula en el estado de energía
+$\varepsilon_i$, el entorno tiene la energía $E-\varepsilon_i$ y cuenta con
+$W_\mathrm{ent}(E-\varepsilon_i)$ microestados. Como cada estado de la molécula se combina con cada uno
+de ellos (suposición~3), el conjunto tiene otros tantos microestados con la molécula en ese estado.
+Todo microestado del conjunto es igualmente probable (suposición~1), así que la probabilidad de
+encontrar la molécula en ese estado es proporcional a ese número. Cada molécula pasa esa fracción de su
+tiempo en el estado. En una muestra grande, la fracción $N_i/N$ de las moléculas que están en el estado
+está, por tanto, en cada instante cerca de esta probabilidad, como muestra el estrechamiento de la
+figura~\ref{fig-ch25-bol-narrow}, y
+\[
+  \frac{N_i}{N_j}=\frac{W_\mathrm{ent}(E-\varepsilon_i)}{W_\mathrm{ent}(E-\varepsilon_j)}.
+\]
+Cuando la molécula sube del estado de energía $\varepsilon_j$ al de energía $\varepsilon_i$, el
+entorno cede la energía $\Delta\varepsilon=\varepsilon_i-\varepsilon_j$ como calor. Por ser grande, la
+cede de forma reversible y a la temperatura constante $T$ (suposición~2), así que la
+ecuación~\ref{eq-ch04-ent-def}, con el calor absorbido por el entorno igual a $-\Delta\varepsilon$, da
+su variación de entropía, $\Delta S_\mathrm{ent}=-\Delta\varepsilon/T$.
+\begin{mathnote}
+La exponencial y el logaritmo natural se deshacen mutuamente, así que de $S=k_\mathrm{B}\ln W$
+(ec.~\ref{eq-ch04-spo-boltzmann}) puede despejarse el recuento, $W=\exp(S/k_\mathrm{B})$. Como
+$\mathrm{e}^a/\mathrm{e}^b=\mathrm{e}^{a-b}$, una variación $\Delta S$ multiplica $W$ por
+$\exp(\Delta S/k_\mathrm{B})$, cualquiera que fuera antes el valor de $W$.
+\end{mathnote}
+Por lo tanto, el recuento del entorno se multiplica por
+$\exp(\Delta S_\mathrm{ent}/k_\mathrm{B})$ ${}=\exp(-\Delta\varepsilon/(k_\mathrm{B}T))$, y
+\[
+  \frac{N_i}{N_j}=\mathrm{e}^{-(\varepsilon_i-\varepsilon_j)/k_\mathrm{B}T}.
+\]
+Aquí importa la suposición~(2). En un entorno pequeño, la temperatura cambiaría mientras el entorno
+cede la energía del salto, por lo que el factor ya no sería una sola exponencial del salto. Un nivel
+$i$ de $g_i$ estados de la misma energía tiene una población $g_i$ veces la de uno de sus estados,
+porque cada uno de sus estados se encuentra con la misma probabilidad, lo que da la
+ecuación~\ref{eq-ch25-bol-ratio}. El exponente es una energía dividida por
+$k_\mathrm{B}T$, en $\mathrm{J}/(\mathrm{J\,K^{-1}}\times\mathrm{K})$, un número puro, como debe serlo
+un exponente.
+\end{derivation}
+
+El cociente de la ecuación~\ref{eq-ch25-bol-ratio} se comporta como debe en sus límites. Para dos niveles
+de la misma energía, el cociente de las poblaciones es el de sus números de estados, $g_i/g_j$. Cuando
+$T\to\infty$, el exponente tiende a cero y el cociente se acerca a $g_i/g_j$ para cualquier separación
+entre los niveles, mientras que cuando $T\to0$ la exponencial se anula y el nivel superior se vacía.
+Como el cociente depende solo de la diferencia de las dos energías, el cero desde el que se miden las
+energías no interviene.
+
+\subsection{El origen de \texorpdfstring{$1/T$}{1/T}}
+
+La temperatura del exponente es la del entorno, y entra a través de la
+ecuación~\ref{eq-ch04-ent-def}, la entropía que pierde el entorno con el calor que cede. Leída como un
+recuento, la deducción~\ref{der-ch25-bol-ratio} dice que cada $k_\mathrm{B}T$ de energía que cede el
+entorno divide su número de microestados por el factor $\mathrm{e}$, sea cual sea su composición. En
+la sección~\ref{sec-ch04-spontaneous}, afirmamos que la entropía que gana el entorno depende de su
+temperatura exactamente como $1/T$, y esta división por $\mathrm{e}$ por cada $k_\mathrm{B}T$ es lo que
+esa afirmación significa en términos de recuentos. Así, en un salto de un $k_\mathrm{B}T$ el
+número de microestados del entorno se divide por el factor \val{s251-cost-1}, y en un salto de
+\val{s251-cost-5x}~$k_\mathrm{B}T$, por el factor \val{s251-cost-5}. En un entorno frío, un salto dado $\Delta\varepsilon$ es muchas veces
+$k_\mathrm{B}T$, y el nivel superior queda casi vacío. En un entorno caliente, el mismo salto es una
+pequeña fracción de $k_\mathrm{B}T$, y el cociente de las poblaciones se acerca al de los números
+de estados.
+
+La combinación $1/(k_\mathrm{B}T)$ aparece una y otra vez en la mecánica estadística, y tiene su
+propio símbolo,
+\begin{equation}
+  \beta=\frac{1}{k_\mathrm{B}T},
+  \label{eq-ch25-bol-beta}
+\end{equation}
+con unidades de $\mathrm{J^{-1}}$. La entropía del entorno es $k_\mathrm{B}\ln W_\mathrm{ent}$, y cada
+joule de calor que absorbe el entorno la aumenta en $1/T$. Por lo tanto, $\beta$ es el aumento de
+$\ln W_\mathrm{ent}$ por joule de energía que absorbe el entorno, una medida de cuán deprisa crece su
+recuento con su energía. Con este símbolo, la ecuación~\ref{eq-ch25-bol-ratio} se escribe
+$N_i/N_j=(g_i/g_j)\,\mathrm{e}^{-\beta(\varepsilon_i-\varepsilon_j)}$.
+
+\begin{misconception}
+\textit{Es tentador ver la temperatura como una propiedad de cada molécula, de modo que una molécula
+rápida de un gas sería una molécula caliente.}
+Una sola molécula tiene una energía, no una temperatura. En la ecuación~\ref{eq-ch25-bol-ratio}, $T$
+describe el entorno con el que la molécula intercambia energía y, a través de él, cómo se reparte un
+gran número de moléculas entre sus niveles. La misma molécula está ahora en un nivel alto y, tras su
+siguiente colisión, en uno bajo, y $T$ fija solo las fracciones del tiempo que pasa en cada uno. Este
+es el lado molecular de lo que se dijo sobre las velocidades en la sección~\ref{sec-ch01-speeds}.
+\end{misconception}
+
+\subsection{Cocientes entre muchas poblaciones}
+
+Como la ecuación~\ref{eq-ch25-bol-ratio} vale para todo par de niveles, fija todas las poblaciones a la
+vez. Cada población es proporcional a $g_i\mathrm{e}^{-\beta\varepsilon_i}$, con la misma constante de
+proporcionalidad para todos los niveles. Dividir por la suma de estos términos sobre todos los niveles
+hace que las fracciones sumen 1, y la fracción de las moléculas que están en el nivel $i$ es
+\begin{equation}
+  \frac{N_i}{N}=\frac{g_i\mathrm{e}^{-\beta\varepsilon_i}}{\sum_j g_j\mathrm{e}^{-\beta\varepsilon_j}},
+  \label{eq-ch25-bol-dist}
+\end{equation}
+donde la suma del denominador, escrita término a término, recorre todos los niveles desde el nivel
+fundamental hacia arriba,
+\begin{eqchain*}
+  \sum_j g_j\mathrm{e}^{-\beta\varepsilon_j}
+  &=g_0\mathrm{e}^{-\beta\varepsilon_0}+g_1\mathrm{e}^{-\beta\varepsilon_1}\eqbreak
+  &\quad+g_2\mathrm{e}^{-\beta\varepsilon_2}+\cdots.
+\end{eqchain*}
+Esta es la \term{distribución de Boltzmann} (también ley de distribución de Boltzmann). Su
+denominador, la suma de normalización, depende solo de la molécula y de la temperatura, y la
+sección~\ref{sec-ch25-partition} lo llama función de partición.
+
+Por estado, las poblaciones de la distribución de Boltzmann siempre disminuyen con la energía; por
+nivel no tienen por qué hacerlo, como mostraron los niveles rotacionales de la
+sección~\ref{sec-ch22-rotation}.
+
+La regla de las cuatro secciones anteriores es esta distribución. El factor que la
+sección~\ref{sec-ch11-collisions} llamó factor de Boltzmann tiene la forma de
+$\mathrm{e}^{-\beta\varepsilon_i}$, con una energía molar dividida por $RT$ en lugar de
+$\varepsilon_i/(k_\mathrm{B}T)$. Allí, sin embargo, no es la población de un estado, sino la fracción
+de las colisiones cuya energía a lo largo de la línea de centros supera un umbral. El oscilador de la
+sección~\ref{sec-ch13-photons} tiene la escalera de niveles igualmente espaciados del
+ejemplo~\ref{ex-ch25-bol-ladder}, con un estado por nivel, y sus poblaciones disminuyen en cada
+escalón, multiplicándose por el factor $\mathrm{e}^{-\beta\Delta\varepsilon}$. El cociente de poblaciones de la
+ecuación~\ref{eq-ch22-lig-pop} es la ecuación~\ref{eq-ch25-bol-ratio}, con los números de estados de
+los dos niveles en los papeles de $g_i$ y $g_j$. El argumento de la deducción~\ref{der-ch25-bol-ratio}
+nunca preguntó con qué tipo de niveles trataba. Los espines nucleares en un imán
+(ec.~\ref{eq-ch24-nuc-excess}), las moléculas en rotación y los átomos con varios niveles
+electrónicos intercambian todos energía con un entorno a la temperatura $T$. Por eso, el mismo factor
+fija sus poblaciones, lo que responde a la segunda pregunta del comienzo.
+
+Las poblaciones que predice el cociente concuerdan con las que se obtienen contando. Tomamos la
+escalera de niveles igualmente espaciados del ejemplo~\ref{ex-ch25-bol-ladder} a
+$k_\mathrm{B}T=\val{s251-dist-kT}\,\Delta\varepsilon$, la temperatura a la que las fracciones de las
+moléculas en los niveles, cada una multiplicada por su número de cuantos, suman los \val{s251-we-Q}
+cuantos por cada \val{s251-we-N} moléculas de ese ejemplo. A esa temperatura,
+$\mathrm{e}^{-\beta\Delta\varepsilon}=\val{s251-dist-x}$, y la suma de normalización, calculada término
+a término, vale \val{s251-dist-sum}. La ecuación~\ref{eq-ch25-bol-dist} asigna entonces la fracción
+\val{s251-dist-f0} al nivel fundamental y \val{s251-dist-f1} al primer nivel excitado. La primera de
+ellas es la línea punteada de la figura~\ref{fig-ch25-bol-narrow}, donde se sitúa el máximo para
+\val{s251-nar-n700} moléculas. Nuestro programa también encuentra la configuración más probable de
+\val{s251-nar-n700} moléculas que comparten \val{s251-nar-q700} cuantos comparando pesos exactos. Su
+nivel fundamental contiene \val{s251-big-n0} moléculas frente a las
+$\val{s251-nar-n700}/\val{s251-dist-sum}=\val{s251-big-b0}$ que predice la distribución de Boltzmann, y la
+población de ninguno de sus cuatro niveles más bajos difiere de la predicción en más de
+\val{s251-big-maxdiff} moléculas, en buena concordancia con la distribución. Las siete moléculas del
+ejemplo~\ref{ex-ch25-bol-ladder}, con su factor de \val{s251-we-best-ratio-frac} por escalón, eran
+demasiado pocas para mostrar el factor \val{s251-dist-x}.
+
+\begin{figure}[!tb]
+  \centering
+  \figphoto[0.61]{boltzmann_grave_vienna_2021.jpg}{Fotografía de un busto de Boltzmann de mármol
+  blanco sobre un pilar, con la fórmula S = k log W tallada en letras doradas encima.}{Un busto de
+  mármol blanco de un hombre con barba descansa sobre un pilar blanco y estrecho frente a una pared de
+  piedra clara, enmarcado a ambos lados por altos setos verdes. En lo alto de la pared, sobre el busto,
+  se lee en letras doradas la inscripción S = k. log W, con un punto después de la k. El pilar lleva el
+  nombre de Ludwig Boltzmann y los años de su vida, y a ambos lados hay nombres de familiares grabados
+  en la pared.}
+  \caption{La fórmula de la entropía en términos de un recuento está grabada sobre el busto de Boltzmann
+  en su tumba. En $S=k\log W$, la constante $k$ es $k_\mathrm{B}$, y $\log$ significa el logaritmo
+  natural, como era habitual en la época de Boltzmann. Este libro lo escribe $\ln$.}
+  \label{fig-ch25-bol-grave}
+\end{figure}
+
+\begin{lookback}{El recuento de Boltzmann}
+En 1877, Ludwig Boltzmann relacionó la entropía de un gas con el número de maneras en que sus
+moléculas pueden distribuirse entre sus estados. Contó las disposiciones que pertenecen a cada
+distribución, como hace esta sección con la ecuación~\ref{eq-ch25-bol-weight}, y tomó la entropía como
+proporcional al logaritmo de ese recuento. La fórmula $S=k\log W$ está grabada en su tumba
+(figura~\ref{fig-ch25-bol-grave}), aunque Boltzmann nunca la escribió de esta forma. Es la
+ecuación~\ref{eq-ch04-spo-boltzmann} con $k$ en lugar de $k_\mathrm{B}$. La inscripción recoge la idea
+de este capítulo: las propiedades de la materia macroscópica se deducen de contar los estados de sus
+moléculas.
+\end{lookback}

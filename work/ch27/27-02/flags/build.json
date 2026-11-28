@@ -1,0 +1,89 @@
+{
+  "checker": "build",
+  "section": "27.2",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "ce643c2e2a1f3d7fb138af2f83e542e657ff2ce9bf6ff0e6479558d3bc666009",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d",
+    "work/prompts/writer_part5_2026-11-15.md": "85cbd8b2bba39e23f0e170ed1904178f6b95d2f621bc16ccd1cf471aa254f639"
+  },
+  "summary": {
+    "builds_checked": "No rebuild: the writer's final outputs are newer than every section source (sources 17:41-17:43, compute out and figures 18:07, HTML 18:22, book_print.pdf 18:35 on 2026-11-15).",
+    "verapdf": "PASS sandboxes/s272/book_print.pdf ua2 (veraPDF 1.30.4, rerun by this checker on the existing PDF).",
+    "axe": "headless_axe.mjs with tools/axe/audit_all.js (all pages): 38 pages, 152 runs (320 px and 1000 px, details closed and open), 0 violations, no page wider than 320 px. axe.min.js removed afterward.",
+    "column_gaps": "Section 27.2 prints on pages 5-9 (running-head numbers; physical PDF pages 15-19). column_gaps.py --pages 5-9: 0 columns over 10% (largest 8.3%, page 6 L). The writer note reports --pages 15-19, which are printed-page numbers outside the section; the result on the correct range is also clean.",
+    "si_comma_check": "0 hits in siunitx; 1 plain-math hit in ch01_01_solutions.tex (not this section).",
+    "log": "No undefined references, missing characters or overfull boxes in ch27_02*.tex; a few underfull lines only.",
+    "html": "Ch27.S2.html: headings nested h1-h2-h3; both figures have alt text (131 and 149 characters), a long description and a CSV data table with th scope=col/row inside a focusable scroll region; MathML reads the double dagger as <mo>‡</mo> on Delta and K, C–H/C–D as <mtext> with an en dash; no raw TeX left in the text."
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s272/compute/ch27/ch27_02.py",
+      "line": 356,
+      "quote": "ax.text(XAD - 0.08, 0.5 * (VB + zpe_d), \"Δ‡$E_0$(D)\", color=BLUE, ha=\"right\", va=\"center\")",
+      "problem": "In Figure 27.1 the barrier labels collide with their arrows. In print (ch27_02_zpe.pdf, rendered at 300 dpi on page 7) the blue double arrow runs through the subscript 0 of \"Δ‡E0(D)\"; in the SVG of the HTML edition (rendered in Chrome) both arrows cross the subscripts of \"Δ‡E0(D)\" and \"Δ‡E0(H)\", and the \"0\" of \"C–H, v = 0\" and of \"C–D, v = 0\" touches the left wall of the curve, because the SVG text sets wider than the PDF text.",
+      "rule": "figures_and_accessibility.md §3 (labels must not overlap curves, each other or the axes); checker_build.md (no overlapping labels)",
+      "suggested_fix": "Move the D label farther left of its arrow (for example XAD - 0.14) and the H label farther right (XAH + 0.14), and shift the two level labels a little left of the well wall; then look at both the PDF and the SVG renders.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s272/compute/ch27/ch27_02.py",
+      "line": 428,
+      "quote": "w.writerow([\"T/K\", \"1000 K/T\", \"Zero-point limit (computed)\", \"Ethane, measured (evaluated)\"])",
+      "problem": "The CSV of Figure 27.2, and so the HTML data table under the figure, holds the two lines but not the plotted square, the measured 4.61 ± 0.56 at 293 K. The 293 K row shows 4.79, the evaluated fit, so a reader of the table alone cannot find the measured point the caption names.",
+      "rule": "figures_and_accessibility.md §1 and §5 (CSV of the plotted data for data plots)",
+      "suggested_fix": "Add the measured point to the CSV, for example two columns \"Ethane, measured at 293 K\" and \"Uncertainty\" filled only in the 293 K row.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B3",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s272/compute/ch27/ch27_02.py",
+      "line": 369,
+      "quote": "ax.set_ylabel(\"Molar energy/(kJ mol$^{-1}$)\")",
+      "problem": "The figure labels use matplotlib mathtext ($E_0$, $v$, $^{-1}$, $k_{\\mathrm{H}}$, $T$), while the packet (§5) asks for plain Unicode subscripts and superscripts in matplotlib labels, never mathtext. The visible effect is the axis label of Figure 27.1, which prints with a gap, \"mol⁻¹ )\", in both PDF and SVG; the fonts are Arial only, so PDF/UA is not affected. The same label also lacks the \"Name, symbol/unit\" form of §3.",
+      "rule": "packet §5 (plain Unicode in matplotlib labels); figures_and_accessibility.md §3 (axis labels in quantity-calculus form)",
+      "suggested_fix": "Write \"Molar energy/(kJ mol⁻¹)\" with Unicode superscripts (and E₀ as a Unicode subscript in the arrow labels); italic letters can stay in mathtext or use a fontstyle where needed.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B4",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s272/src/ch27_02.tex",
+      "line": 229,
+      "quote": "Estimate the largest primary isotope effect for breaking a C--H bond at",
+      "problem": "In print (page 7, Example 27.1) the line breaks after the en dash, so the formula prints as \"C–\" at the end of one line and \"H bond\" at the start of the next.",
+      "rule": "formatting.md §11 (print typesetting)",
+      "suggested_fix": "Write C\\nobreakdash--H here (or \\mbox{C--H}); the other C--H occurrences did not break in this build.",
+      "confidence": "high"
+    },
+    {
+      "id": "B5",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s272/src/ch27_02.tex",
+      "line": 246,
+      "quote": "${}/(\\val{s272-mC}+\\val{s272-mH})\\ \\mathrm{u}$",
+      "problem": "Splitting the inline chain at the slash (for 320 px reflow) leaves a visible interword space before the slash in print: \"12 × 1.00783 /(12 + 1.00783) u\" (page 7), likewise \"1.48×10⁹ /(7.389×6.21×10¹²)\" in the Quick example (line 152) and \"15.9949 × 1.00783 /(15.9949 + 1.00783) u\" in the P27.3 solution (ch27_02_solutions.tex line 51).",
+      "rule": "formatting.md §11 (no space around an inline slash)",
+      "suggested_fix": "Editor's choice: split at the relation signs only and shorten the piece instead (for example give the reduced-mass formula with symbols, then the number), keeping the 320 px reflow that the axe audit now confirms.",
+      "confidence": "low"
+    }
+  ]
+}

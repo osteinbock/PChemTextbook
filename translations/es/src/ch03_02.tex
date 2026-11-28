@@ -1,0 +1,449 @@
+% Capítulo 03, sección 3.2 Entalpías estándar de formación (traducción al español, 2026-11-24; de book/src/ch03_02.tex, commit 0130b9a0).
+% Cada número llega por \val{s32-...} desde compute/ch03/ch03_02.py, con el punto decimal de la
+% fuente inglesa; la construcción con coma decimal lo cambia.
+\section{Entalpías estándar de formación}\label{sec-ch03-formation}
+\keyidea{La entalpía estándar de cualquier reacción se obtiene de las entalpías estándar de
+formación de sus reactivos y productos; las entalpías medias de enlace dan estimaciones menos
+precisas para reacciones entre gases cuando no hay ningún valor tabulado.}
+Un gramo de hidrógeno quemado hasta agua líquida libera \SI{\val{s32-perg-h2}}{\kilo\joule}, un
+gramo de octano \SI{\val{s32-perg-c8h18}}{\kilo\joule} y un gramo de glucosa, el azúcar que
+alimenta nuestras células, solo \SI{\val{s32-perg-gluc}}{\kilo\joule}. Estos números se obtienen de una
+sola tabla breve, la misma que le dice a un ingeniero químico cuánto calor debe eliminar un
+reactor. Para cada compuesto, la tabla da la variación de entalpía cuando el compuesto se forma a
+partir de sus elementos y, como la entalpía es una función de estado, la entalpía de cualquier
+reacción entre los compuestos de la lista se obtiene de estos valores por suma. Cuando falta un
+compuesto, la fuerza de sus enlaces da una estimación menos precisa, que para la reacción del
+hidrógeno con el ciclohexeno se desvía un \val{s32-qe-pct}\,\%.
+
+\subsection{Formación a partir de los elementos}
+
+La \term{entalpía estándar de formación} de un compuesto, $\Delta_\mathrm{f}H^\circ$, a menudo
+llamada su calor de formación, es la entalpía estándar de reacción para obtener un mol del
+compuesto a partir de sus elementos, cada uno en su estado de referencia. Para el dióxido de
+carbono, la reacción de formación es
+\[
+  \mathrm{C(grafito)}+\mathrm{O_2(g)}\longrightarrow\mathrm{CO_2(g)},
+\]
+con $\Delta_\mathrm{f}H^\circ(\mathrm{CO_2,g})=\SI{\val{s32-tab-co2}}{\kilo\joule\per\mole}$ a
+\SI{\val{s32-T}}{\kelvin} y a la presión estándar de \SI{\val{s32-p}}{\bar}
+(sección~\ref{sec-ch03-transitions}). Para el agua líquida es
+\[
+  \mathrm{H_2(g)}+\tfrac{1}{2}\,\mathrm{O_2(g)}\longrightarrow\mathrm{H_2O(l)},
+\]
+con $\Delta_\mathrm{f}H^\circ(\mathrm{H_2O,l})=\SI{\val{s32-tab-h2ol}}{\kilo\joule\per\mole}$.
+Una reacción de formación siempre produce exactamente un mol del compuesto, y los coeficientes de
+los elementos son los que eso exija, aquí $\tfrac{1}{2}$ para el oxígeno.
+
+El \term{estado de referencia} de un elemento es, salvo raras excepciones como el fósforo, su forma
+más estable a la temperatura elegida y \SI{\val{s32-p}}{\bar}: el grafito para el carbono (no el
+diamante) y las moléculas gaseosas $\mathrm{H_2}$, $\mathrm{O_2}$ y $\mathrm{N_2}$ para el
+hidrógeno, el oxígeno y el nitrógeno. La entalpía estándar de formación de un elemento en su estado
+de referencia es cero, porque formarlo a partir de sí mismo no cambia nada. Este cero se deduce de
+la definición; la convención consiste en elegir los elementos en sus estados de referencia como el
+cero común de la escala de entalpías. Solo pueden medirse variaciones de entalpía y, como una
+reacción química no crea ni destruye elementos, ambos lados de toda ecuación balanceada contienen
+los mismos elementos en las mismas cantidades. Cualquier entalpía que asignemos a los elementos se cancela en
+toda entalpía de reacción, del mismo modo que la diferencia de altura entre dos cumbres no depende
+de que las altitudes se midan desde el nivel del mar o desde el fondo del valle. Conviene notar que
+un elemento en cualquier forma distinta de su estado de referencia tiene un valor no nulo; para los
+átomos de hidrógeno,
+$\Delta_\mathrm{f}H^\circ(\mathrm{H,g})=\SI{\val{s32-tab-H}}{\kilo\joule\per\mole}$, la entalpía
+necesaria para separar en átomos medio mol de $\mathrm{H_2}$.
+
+\begin{table}[!tb]
+  \centering
+  \caption{La mayoría de los compuestos están por debajo de sus elementos en entalpía, mientras que
+  los átomos libres, los radicales y unas pocas moléculas con enlaces múltiples están por encima.
+  Entalpías estándar de formación a \SI{\val{s32-T}}{\kelvin} y \SI{\val{s32-p}}{\bar}.}
+  \label{tab-ch03-frm-table}
+  \tablefont
+  \begin{tabular}{@{}lr@{}}
+    \toprule
+    Sustancia & $\Delta_\mathrm{f}H^\circ$/(\si{\kilo\joule\per\mole})\\
+    \midrule
+    Agua, H$_2$O(l) & \num{\val{s32-tab-h2ol}}\\
+    Vapor de agua, H$_2$O(g) & \num{\val{s32-tab-h2og}}\\
+    Dióxido de carbono, CO$_2$(g) & \num{\val{s32-tab-co2}}\\
+    Monóxido de carbono, CO(g) & \num{\val{s32-tab-co}}\\
+    Metano, CH$_4$(g) & \num{\val{s32-tab-ch4}}\\
+    Etano, C$_2$H$_6$(g) & \num{\val{s32-tab-c2h6}}\\
+    Propano, C$_3$H$_8$(g) & \num{\val{s32-tab-c3h8}}\\
+    Butano, C$_4$H$_{10}$(g) & \num{\val{s32-tab-c4h10}}\\
+    Octano, C$_8$H$_{18}$(l) & \num{\val{s32-tab-c8h18}}\\
+    Etileno, C$_2$H$_4$(g) & \num{\val{s32-tab-c2h4}}\\
+    Acetileno, C$_2$H$_2$(g) & \num{\val{s32-tab-c2h2}}\\
+    Ciclohexeno, C$_6$H$_{10}$(g) & \num{\val{s32-tab-c6h10}}\\
+    Ciclohexano, C$_6$H$_{12}$(g) & \num{\val{s32-tab-c6h12}}\\
+    Benceno, C$_6$H$_6$(l) & \num{\val{s32-tab-c6h6l}}\\
+    Benceno, C$_6$H$_6$(g) & \num{\val{s32-tab-c6h6g}}\\
+    Metanol, CH$_3$OH(l) & \num{\val{s32-tab-meohl}}\\
+    Metanol, CH$_3$OH(g) & \num{\val{s32-tab-meohg}}\\
+    Etanol, C$_2$H$_5$OH(l) & \num{\val{s32-tab-etoh}}\\
+    Glucosa, C$_6$H$_{12}$O$_6$(s) & \num{\val{s32-tab-gluc}}\\
+    Triestearina, C$_{57}$H$_{110}$O$_6$(s) & \num{\val{s32-tab-tris}}\\
+    Amoníaco, NH$_3$(g) & \num{\val{s32-tab-nh3}}\\
+    Monóxido de nitrógeno, NO(g) & \num{\val{s32-tab-no}}\\
+    Dióxido de nitrógeno, NO$_2$(g) & \num{\val{s32-tab-no2}}\\
+    Cloruro de hidrógeno, HCl(g) & \num{\val{s32-tab-hcl}}\\
+    Radical hidroxilo, OH(g) & \num{\val{s32-tab-OH}}\\
+    Átomos de hidrógeno, H(g) & \num{\val{s32-tab-H}}\\
+    Átomos de carbono, C(g) & \num{\val{s32-tab-C}}\\
+    Átomos de nitrógeno, N(g) & \num{\val{s32-tab-N}}\\
+    Átomos de oxígeno, O(g) & \num{\val{s32-tab-O}}\\
+    Átomos de cloro, Cl(g) & \num{\val{s32-tab-Cl}}\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{Los valores están redondeados a \SI{\val{s32-round}}{\kilo\joule\per\mole}, y todos
+  los cálculos con la ley de Hess de esta sección usan los valores redondeados; la
+  figura~\ref{fig-ch03-frm-fuels} usa las entalpías de combustión medidas del etanol, la glucosa y
+  la triestearina. El valor del metanol gaseoso es el del líquido más su entalpía de vaporización a
+  \SI{\val{s32-T}}{\kelvin}; los valores del etanol, la glucosa y la triestearina se calculan a
+  partir de sus entalpías de combustión medidas, mediante la ecuación~\ref{eq-ch03-frm-sum}.}
+\end{table}
+
+La mayoría de los valores de la tabla~\ref{tab-ch03-frm-table} son negativos, como los del dióxido
+de carbono y el agua. Un valor negativo significa que el compuesto tiene una entalpía menor que sus
+elementos, de modo que formarlo a partir de ellos a presión constante libera calor
+(ec.~\ref{eq-ch02-cap-qp}). Unos pocos valores son positivos,
+\SI{\val{s32-tab-c2h2}}{\kilo\joule\per\mole} para el acetileno y
+\SI{\val{s32-tab-no}}{\kilo\joule\per\mole} para el monóxido de nitrógeno (también óxido nítrico),
+y obtener estos compuestos a partir de sus elementos absorbe calor. Un valor positivo no significa
+por sí solo que un compuesto pueda descomponerse en sus elementos; esa cuestión requiere la energía
+libre de Gibbs, no solo la entalpía. El estado físico también importa. El agua líquida está
+\SI{\val{s32-dvap-h2o}}{\kilo\joule\per\mole} por debajo del vapor de agua, una diferencia igual a
+la entalpía de vaporización del agua a \SI{\val{s32-T}}{\kelvin}
+(sección~\ref{sec-ch03-transitions}), de modo que una fórmula sin su estado no basta para encontrar
+un valor en la tabla.
+
+\subsection{Entalpías de reacción a partir de la tabla}
+
+Podemos llevar a cabo cualquier reacción sobre el papel en dos fases: primero descomponemos cada
+reactivo en sus elementos en sus estados de referencia y luego formamos los productos a partir de
+esos elementos. Esta es la ley de Hess aplicada a un camino que pasa por los elementos, y da la
+entalpía estándar de reacción como
+\begin{equation}
+  \Delta_\mathrm{r}H^\circ=\sum_\mathrm{B}\nu_\mathrm{B}\,\Delta_\mathrm{f}H^\circ(\mathrm{B}),
+  \label{eq-ch03-frm-sum}
+\end{equation}
+donde $\nu_\mathrm{B}$ es el coeficiente estequiométrico con signo de la especie B, negativo para
+los reactivos y positivo para los productos (sección~\ref{sec-ch03-transitions}). En palabras: las
+entalpías de formación de los productos, cada una multiplicada por su coeficiente, menos las de los
+reactivos dan la entalpía de reacción por mol de reacción tal como está escrita
+(deducción~\ref{der-ch03-frm-sum}). Medida desde el cero común de los elementos,
+$\Delta_\mathrm{f}H^\circ(\mathrm{B})$ es la entalpía molar estándar de B, así que la
+ecuación~\ref{eq-ch03-frm-sum} es la ecuación~\ref{eq-ch03-trn-rh} con
+$\Delta_\mathrm{f}H^\circ(\mathrm{B})$ en lugar de $H_\mathrm{m}(\mathrm{B})$.
+
+\begin{derivation}{Entalpía de reacción a partir de entalpías de formación}
+\label{der-ch03-frm-sum}
+Suponemos que cada reactivo y cada producto está en su estado estándar a una misma temperatura,
+igual para todas las especies, de modo que cada uno tiene un valor de $\Delta_\mathrm{f}H^\circ$ a
+esa temperatura. Los reactivos A tienen $\nu_\mathrm{A}<0$ y los productos B tienen
+$\nu_\mathrm{B}>0$.
+
+En la primera fase, los reactivos se descomponen en sus elementos. Descomponer un mol de A es la
+inversa de su reacción de formación y cambia la entalpía en $-\Delta_\mathrm{f}H^\circ(\mathrm{A})$.
+Un mol de reacción consume $-\nu_\mathrm{A}$ moles de A, una cantidad positiva porque
+$\nu_\mathrm{A}$ es negativo, de modo que la primera fase cambia la entalpía en
+\begin{eqchain*}
+  \Delta H_1 &= \sum_\mathrm{A}(-\nu_\mathrm{A})\bigl(-\Delta_\mathrm{f}H^\circ(\mathrm{A})\bigr)\eqbreak
+             &= \sum_\mathrm{A}\nu_\mathrm{A}\,\Delta_\mathrm{f}H^\circ(\mathrm{A}),
+\end{eqchain*}
+usando $(-x)(-y)=xy$. En la segunda fase se forman a partir de los elementos $\nu_\mathrm{B}$
+moles de cada producto, y
+\[
+  \Delta H_2=\sum_\mathrm{B}\nu_\mathrm{B}\,\Delta_\mathrm{f}H^\circ(\mathrm{B}).
+\]
+La ecuación balanceada contiene la misma cantidad de cada elemento en ambos lados, de modo que la
+segunda fase consume exactamente lo que liberó la primera, y juntas las dos fases llevan de los
+reactivos a los productos. La entalpía es una función de estado (sección~\ref{sec-ch02-systems}),
+por lo que $\Delta_\mathrm{r}H^\circ=\Delta H_1+\Delta H_2$. Las dos sumas tienen la misma forma y
+se funden en una sola suma sobre todas las especies, que es la ecuación~\ref{eq-ch03-frm-sum}. Cada
+$\nu_\mathrm{B}$ es un número puro, de modo que cada término lleva la unidad de
+$\Delta_\mathrm{f}H^\circ$, $\mathrm{kJ\,mol^{-1}}$, ahora por mol de reacción.
+
+Para la combustión del metano hasta agua líquida (figura~\ref{fig-ch03-frm-route}), los
+coeficientes estequiométricos son $-1$ para el $\mathrm{CH_4}$, $-2$ para el $\mathrm{O_2}$, $+1$
+para el $\mathrm{CO_2}$ y $+2$ para el $\mathrm{H_2O}$. La primera fase da
+$\Delta H_1=-(\SI{\val{s32-tab-ch4}}{\kilo\joule\per\mole})$
+${}=+\SI{\val{s32-f-ch4}}{\kilo\joule\per\mole}$, ya que el $\mathrm{O_2(g)}$ es oxígeno en su
+estado de referencia, y la segunda,
+$\Delta H_2=\SI{\val{s32-tab-co2}}{\kilo\joule\per\mole}$ ${}+2(\SI{\val{s32-tab-h2ol}}{\kilo\joule\per\mole})$
+${}=\SI{\val{s32-ch4-prod}}{\kilo\joule\per\mole}$. Su suma es
+$\SI{\val{s32-dcH-ch4}}{\kilo\joule\per\mole}$.
+\end{derivation}
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch03_02_route}{\val{s32-fig-diag-alt}}{\val{s32-fig-diag-long}}
+  \caption{El camino a través de los elementos y la combustión directa del metano cambian la
+  entalpía en la misma cantidad. Las flechas discontinuas descomponen el metano y el oxígeno en sus
+  elementos en sus estados de referencia y forman con ellos dióxido de carbono y agua líquida. La
+  flecha continua es la entalpía estándar de combustión. Los niveles están dibujados a escala a
+  partir de la tabla~\ref{tab-ch03-frm-table}, con los elementos en cero.}
+  \label{fig-ch03-frm-route}
+\end{figure}
+
+Para la reacción de formación de un compuesto, la suma de la ecuación~\ref{eq-ch03-frm-sum} da el
+propio $\Delta_\mathrm{f}H^\circ$ del compuesto, porque todas las demás especies son elementos en
+su estado de referencia y contribuyen con cero. La entalpía estándar de combustión del metano
+obtenida de la tabla en la deducción~\ref{der-ch03-frm-sum},
+\SI{\val{s32-dcH-ch4}}{\kilo\joule\per\mole}, está en buena concordancia con el valor medido de la
+sección~\ref{sec-ch03-transitions}, \SI{\val{s32-ch4-meas}}{\kilo\joule\per\mole}; la diferencia,
+del \val{s32-ch4-diff-pct}\,\%, refleja las distintas fuentes de datos que hay detrás de los dos
+números, porque la ecuación~\ref{eq-ch03-frm-sum} es exacta. Muchos valores tabulados se obtuvieron
+a su vez a partir de entalpías de combustión medidas (sección~\ref{sec-ch03-calorimetry}), de modo
+que una concordancia así pone a prueba la coherencia de la tabla.
+
+\begin{example}{Calor liberado en un reactor de metanol}
+\label{ex-ch03-frm-methanol}
+El metanol se obtiene a partir del gas de síntesis, una mezcla de monóxido de carbono e hidrógeno,
+mediante la reacción $\mathrm{CO(g)}+2\,\mathrm{H_2(g)}\rightarrow\mathrm{CH_3OH(g)}$. Calcule la
+entalpía estándar de reacción a \SI{\val{s32-T}}{\kelvin} y el calor liberado por tonelada de
+metanol. ¿Con qué potencia debe eliminar este calor una planta que produce \val{s32-ex-plant}
+toneladas al día?
+
+\step{Método} Aplique la ecuación~\ref{eq-ch03-frm-sum} con los valores de la
+tabla~\ref{tab-ch03-frm-table}, tomando el metanol gaseoso que sale del reactor; el hidrógeno es un
+elemento en su estado de referencia. A presión constante, el calor es igual a $\Delta H$
+(ec.~\ref{eq-ch02-cap-qp}), de modo que el calor liberado por tonelada es la cantidad de metanol
+que contiene, $n=m/M$ con $m=\SI{\val{s32-ton}}{\gram}$, multiplicada por
+$-\Delta_\mathrm{r}H^\circ$, porque un mol de reacción produce un mol de metanol.
+
+\step{Resolución} La entalpía de reacción es
+\begin{align*}
+  \Delta_\mathrm{r}H^\circ &= \Delta_\mathrm{f}H^\circ(\mathrm{CH_3OH,g})\\
+  &\quad-\Delta_\mathrm{f}H^\circ(\mathrm{CO,g})\\
+  &\quad-2\,\Delta_\mathrm{f}H^\circ(\mathrm{H_2,g})\\
+  &= \SI{\val{s32-tab-meohg}}{\kilo\joule\per\mole}\\
+  &\quad+\SI{\val{s32-f-co}}{\kilo\joule\per\mole}-0\\
+  &= \SI{\val{s32-ex-dH}}{\kilo\joule\per\mole}.
+\end{align*}
+Una tonelada contiene $n=\SI{\val{s32-ton}}{\gram}/(\SI{\val{s32-M-meohl}}{\gram\per\mole})$
+${}=\SI{\val{s32-ex-n}}{\mole}$ de metanol, de modo que su producción libera
+$\SI{\val{s32-ex-n}}{\mole}\times\SI{\val{s32-ex-dHmag}}{\kilo\joule\per\mole}$
+${}=\SI{\val{s32-ex-qkJ}}{\kilo\joule}$ ${}=\SI{\val{s32-ex-q}}{\giga\joule}$ de calor. Una planta
+que produce \val{s32-ex-plant} toneladas al día libera \SI{\val{s32-ex-qday}}{\giga\joule} en los
+\SI{\val{s32-ex-day}}{\second} de un día, y su sistema de refrigeración debe evacuar este calor de
+forma continua, a razón de
+$\SI{\val{s32-ex-qdayJ}}{\joule}/(\SI{\val{s32-ex-day}}{\second})$
+${}=\SI{\val{s32-ex-Pw}}{\joule\per\second}$ ${}=\SI{\val{s32-ex-P}}{\mega\watt}$. El reactor
+funciona muy por encima de \SI{\val{s32-T}}{\kelvin}, y la sección~\ref{sec-ch03-calorimetry}
+muestra cómo cambia la entalpía de reacción con la temperatura.
+
+\step{Ahora usted} El metanol también puede obtenerse a partir de dióxido de carbono e hidrógeno,
+un camino que convierte un gas residual en un combustible,
+$\mathrm{CO_2(g)}+3\,\mathrm{H_2(g)}$ ${}\rightarrow\mathrm{CH_3OH(g)}+\mathrm{H_2O(g)}$. Calcule
+$\Delta_\mathrm{r}H^\circ$ y el calor liberado por tonelada de metanol.
+[Resultado: \SI{\val{s32-yt-dH}}{\kilo\joule\per\mole}; \SI{\val{s32-yt-q}}{\giga\joule}]
+\end{example}
+
+\subsection{Energía de los combustibles y los alimentos}
+
+La energía que libera un combustible por gramo es su entalpía estándar de combustión, cambiada de
+signo, dividida entre su masa molar, $-\Delta_\mathrm{c}H^\circ/M$. Para el octano, quemado hasta
+dióxido de carbono y agua líquida,
+$\mathrm{C_8H_{18}(l)}+\tfrac{25}{2}\,\mathrm{O_2(g)}$
+${}\rightarrow8\,\mathrm{CO_2(g)}+9\,\mathrm{H_2O(l)}$, la ecuación~\ref{eq-ch03-frm-sum} da
+\begin{align*}
+  \Delta_\mathrm{c}H^\circ &= 8(\SI{\val{s32-tab-co2}}{\kilo\joule\per\mole})\\
+  &\quad+9(\SI{\val{s32-tab-h2ol}}{\kilo\joule\per\mole})\\
+  &\quad-(\SI{\val{s32-tab-c8h18}}{\kilo\joule\per\mole})\\
+  &= \SI{\val{s32-dcH-c8h18}}{\kilo\joule\per\mole}.
+\end{align*}
+Dividir entre la masa molar, \SI{\val{s32-M-c8h18}}{\gram\per\mole}, cancela los moles,
+$\mathrm{kJ\,mol^{-1}}/(\mathrm{g\,mol^{-1}})=\mathrm{kJ\,g^{-1}}$, y deja
+$-\SI{\val{s32-perg-c8h18}}{\kilo\joule\per\gram}$, de modo que el octano libera
+\SI{\val{s32-perg-c8h18}}{\kilo\joule} por gramo.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch03_02_fuels}{\val{s32-fig-fuels-alt}}{\val{s32-fig-fuels-long}}
+  \caption{Cuanto más oxígeno contiene ya un combustible, menos energía libera por gramo, y el
+  hidrógeno es el que más libera. La gráfica da la energía liberada al quemar un gramo hasta dióxido
+  de carbono y agua líquida a \SI{\val{s32-T}}{\kelvin}. Se calcula a partir de la
+  tabla~\ref{tab-ch03-frm-table} con la ecuación~\ref{eq-ch03-frm-sum} (medida directamente para
+  el etanol, la glucosa y la triestearina). Cada rótulo indica la fracción másica de oxígeno en la
+  sustancia.}
+  \label{fig-ch03-frm-fuels}
+\end{figure}
+
+Comparados de este modo (figura~\ref{fig-ch03-frm-fuels}), los combustibles y los alimentos
+muestran dos tendencias. El hidrógeno va muy por delante, porque cada mol libera
+\SI{\val{s32-f-h2ol}}{\kilo\joule} y pesa solo \SI{\val{s32-M-h2-prose}}{\gram}. Entre las
+sustancias que contienen oxígeno, la energía por gramo disminuye a medida que aumenta la fracción
+de oxígeno. Una molécula que ya lleva oxígeno está parcialmente quemada, de modo que el metanol, que
+tiene la mitad de su masa en oxígeno, libera \SI{\val{s32-perg-meohl}}{\kilo\joule\per\gram}, menos de
+la mitad de los \SI{\val{s32-perg-ch4}}{\kilo\joule\per\gram} del metano.
+
+El papel del oxígeno se ve con más claridad cuando el calor se cuenta por mol de $\mathrm{O_2}$
+consumido en lugar de por gramo de combustible. El metano libera entonces
+\SI{\val{s32-o2-ch4}}{\kilo\joule}, el octano \SI{\val{s32-o2-c8h18}}{\kilo\joule}, la triestearina
+\SI{\val{s32-o2-tris}}{\kilo\joule} y la glucosa \SI{\val{s32-o2-gluc}}{\kilo\joule}, y todas las
+sustancias con carbono de la figura~\ref{fig-ch03-frm-fuels} quedan entre
+\SI{\val{s32-o2-min}}{\kilo\joule} y \SI{\val{s32-o2-max}}{\kilo\joule}. Por tanto, el calor de
+combustión sigue a la cantidad de oxígeno que consume un combustible, probablemente porque en todos
+los casos se forman los mismos enlaces fuertes del dióxido de carbono y del agua. Un gramo de
+glucosa, que aporta buena parte de su propio oxígeno, consume solo \SI{\val{s32-o2g-gluc}}{\gram}
+de $\mathrm{O_2}$, frente a \SI{\val{s32-o2g-c8h18}}{\gram} para un gramo de octano, y libera en
+proporción menos energía. Un compuesto que está por encima de sus elementos libera más de lo que
+predice esta regularidad. El acetileno libera \SI{\val{s32-o2-c2h2}}{\kilo\joule} por mol de
+$\mathrm{O_2}$, frente a \SI{\val{s32-o2-c2h6}}{\kilo\joule} para el etano, porque su entalpía de
+formación está \SI{\val{s32-tab-c2h2}}{\kilo\joule\per\mole} por encima del grafito y el hidrógeno,
+y esa diferencia se suma al calor de combustión.
+
+La misma tabla da también la energía de los azúcares y las grasas, porque el organismo los quema
+hasta los mismos productos que una llama. Oxida la glucosa a dióxido de carbono y agua en muchas
+etapas catalizadas por enzimas, a la temperatura corporal y sin llama. Como la entalpía es una
+función de estado, la variación entre los mismos estados inicial y final coincide, aun así, con la
+que se mide en un calorímetro, salvo por el efecto de la diferencia de temperatura
+(sección~\ref{sec-ch03-calorimetry}). La triestearina, una grasa típica, libera
+\SI{\val{s32-perg-tris}}{\kilo\joule\per\gram} y la glucosa
+\SI{\val{s32-perg-gluc}}{\kilo\joule\per\gram}, de modo que un gramo de grasa libera
+\val{s32-fat-sugar} veces la energía de un gramo de azúcar. Las etiquetas de los alimentos cuentan
+la energía en kilocalorías, y una kilocaloría equivale a \SI{\val{s32-cal}}{\kilo\joule}, con lo que
+estos valores son $\val{s32-kcal-tris}\ \mathrm{kcal\,g^{-1}}$ y
+$\val{s32-kcal-gluc}\ \mathrm{kcal\,g^{-1}}$. Son calores de combustión, no los factores que usan
+las etiquetas de los alimentos; esos factores tienen en cuenta la parte de un alimento que el organismo no
+absorbe. La grasa contiene solo un \val{s32-oxy-tris}\,\% de oxígeno en masa, y la glucosa un
+\val{s32-oxy-gluc}\,\%, lo que muestra de nuevo la tendencia de la figura~\ref{fig-ch03-frm-fuels}.
+
+Todos estos valores suponen que el agua formada se condensa a líquido. En un motor o una caldera,
+el agua sale como vapor, y el calor que el vapor liberaría al condensarse,
+\SI{\val{s32-dvap-h2o}}{\kilo\joule} por mol de agua, se pierde con los gases de escape. Para el
+octano, que forma \SI{\val{s32-oct-nwater}}{\mole} de agua por mol de octano,
+$\Delta_\mathrm{c}H^\circ$ con vapor de agua vale \SI{\val{s32-dcH-c8h18-v}}{\kilo\joule\per\mole},
+es decir, \SI{\val{s32-perg-c8h18-v}}{\kilo\joule\per\gram}, un \val{s32-oct-v-pct}\,\% menos que
+con agua líquida. Para el hidrógeno, cuyo único producto es el agua, la pérdida es del
+\val{s32-h2-v-pct}\,\%. Los ingenieros llaman a estos dos números poder calorífico superior y poder
+calorífico inferior, y una comparación de combustibles debe indicar cuál de los dos usa.
+
+\subsection{Entalpías de enlace}
+
+Muchos compuestos faltan en cualquier tabla y, para ellos, podemos estimar una entalpía de reacción
+contando los enlaces que se rompen y se forman. El caso más sencillo es una molécula diatómica que
+se descompone en fase gaseosa, $\mathrm{H_2(g)}\rightarrow2\,\mathrm{H(g)}$. Según la
+ecuación~\ref{eq-ch03-frm-sum}, su variación de entalpía es
+$2\,\Delta_\mathrm{f}H^\circ(\mathrm{H,g})=\SI{\val{s32-b-HH}}{\kilo\joule\per\mole}$. Esta es la
+\term{entalpía de disociación de enlace} del enlace H--H, la variación de entalpía estándar al
+romper un mol de un enlace determinado de una molécula gaseosa en fragmentos gaseosos. Siempre es
+positiva, porque un enlace mantiene unidos sus átomos y separarlos cuesta energía. Del mismo modo,
+el enlace O=O del oxígeno tiene una entalpía de disociación de
+\SI{\val{s32-b-OO}}{\kilo\joule\per\mole}.
+
+En una molécula con varios enlaces del mismo tipo, romper el primero y el segundo no tiene por qué
+costar lo mismo. El agua pierde su primer hidrógeno en
+$\mathrm{H_2O(g)}\rightarrow\mathrm{OH(g)}+\mathrm{H(g)}$ y el segundo en
+$\mathrm{OH(g)}\rightarrow\mathrm{O(g)}+\mathrm{H(g)}$, y la tabla da
+\SI{\val{s32-b-oh1}}{\kilo\joule\per\mole} para la primera etapa y
+\SI{\val{s32-b-oh2}}{\kilo\joule\per\mole} para la segunda. Ambos valores difieren en
+\SI{\val{s32-oh-split}}{\kilo\joule\per\mole}, porque el segundo enlace O--H no pertenece al agua,
+sino al radical hidroxilo, una molécula distinta. Su suma,
+\SI{\val{s32-at-h2o}}{\kilo\joule\per\mole}, es la \term{entalpía de atomización} del vapor de
+agua, $\Delta_\mathrm{at}H^\circ$, la variación de entalpía al descomponer por completo una
+molécula gaseosa en átomos gaseosos. La mitad, \SI{\val{s32-b-OH}}{\kilo\joule\per\mole}, es la
+\term{entalpía media de enlace} (también entalpía de enlace promedio) del enlace O--H en el agua, es
+decir, la entalpía de atomización repartida a partes iguales entre los enlaces de un mismo tipo.
+
+Las entalpías medias de enlace son útiles porque se trasladan de una molécula a otra. El metano
+tiene $\Delta_\mathrm{at}H^\circ=\SI{\val{s32-at-ch4}}{\kilo\joule\per\mole}$, así que su entalpía
+media del enlace C--H es la cuarta parte de ese valor, \SI{\val{s32-b-CHme}}{\kilo\joule\per\mole}.
+En los alcanos podemos separar los enlaces C--H y C--C. Primero, al pasar del etano al propano y
+del propano al butano se añade cada vez un grupo $\mathrm{CH_2}$, y ambas adiciones aumentan la
+entalpía de atomización en los mismos \SI{\val{s32-inc}}{\kilo\joule\per\mole}. Por tanto, este
+incremento es la entalpía de dos enlaces C--H y un enlace C--C. A continuación, el etano, con seis
+enlaces C--H y un enlace C--C, tiene
+$\Delta_\mathrm{at}H^\circ=\SI{\val{s32-at-c2h6}}{\kilo\joule\per\mole}$, y al restar el incremento
+queda la entalpía de cuatro enlaces C--H,
+$\SI{\val{s32-at-c2h6}}{\kilo\joule\per\mole}-\SI{\val{s32-inc}}{\kilo\joule\per\mole}$
+${}=\SI{\val{s32-4CH}}{\kilo\joule\per\mole}$. En consecuencia, la entalpía media del enlace C--H en
+los alcanos es \SI{\val{s32-b-CH}}{\kilo\joule\per\mole}. Por último, la entalpía del enlace C--C es
+el incremento menos dos enlaces C--H,
+$\SI{\val{s32-inc}}{\kilo\joule\per\mole}-\SI{\val{s32-2CH}}{\kilo\joule\per\mole}$
+${}=\SI{\val{s32-b-CC}}{\kilo\joule\per\mole}$. El valor C--H del metano difiere del de los demás
+alcanos en solo \SI{\val{s32-ch-spread}}{\kilo\joule\per\mole}.
+
+La misma contabilidad se extiende a los enlaces múltiples: al etileno, con
+$\Delta_\mathrm{at}H^\circ=\SI{\val{s32-at-c2h4}}{\kilo\joule\per\mole}$, le quedan
+\SI{\val{s32-b-CdC}}{\kilo\joule\per\mole} para su doble enlace una vez restados los cuatro enlaces
+C--H de los alcanos, \SI{\val{s32-4CH}}{\kilo\joule\per\mole}. Cada enlace C=O del dióxido de
+carbono recibe la mitad de $\Delta_\mathrm{at}H^\circ(\mathrm{CO_2,g})$, es decir,
+\SI{\val{s32-b-CdO}}{\kilo\joule\per\mole}. Hay que observar que el enlace C=C es más débil que dos
+enlaces C--C, \SI{\val{s32-2CC}}{\kilo\joule\per\mole}, de modo que el segundo enlace entre dos
+átomos de carbono añade solo \SI{\val{s32-pi}}{\kilo\joule\per\mole} al primero. Cuando el
+hidrógeno se adiciona a un enlace C=C, solo se rompen este segundo enlace débil y el enlace H--H,
+mientras que se forman dos enlaces C--H, y por eso estas adiciones liberan calor.
+
+Para una reacción entre gases, la entalpía de reacción se estima entonces como
+\begin{eqchain}
+  \Delta_\mathrm{r}H^\circ &\approx \sum(\text{enlaces rotos})\eqbreak
+  &\quad-\sum(\text{enlaces formados}),
+  \label{eq-ch03-frm-bonds}
+\end{eqchain}
+donde cada suma reúne las entalpías medias de enlace de los enlaces, contados por mol de reacción.
+La primera suma es la entalpía necesaria para descomponer los reactivos en átomos, y la segunda, la
+entalpía que se libera cuando los productos se forman a partir de esos átomos. Los enlaces que
+sobreviven a la reacción aparecen en ambas sumas y se cancelan, así que solo hay que contar los
+enlaces que cambian. El camino a través de los átomos es la misma idea que el camino a través de
+los elementos de la deducción~\ref{der-ch03-frm-sum}, con una diferencia. Las entalpías de
+atomización de las moléculas reales se sustituyen por sumas de entalpías de enlace promediadas
+sobre otras moléculas, y esa sustitución hace de la ecuación~\ref{eq-ch03-frm-bonds} una
+aproximación.
+
+\begin{misconception}
+\textit{Es tentador pensar que romper enlaces químicos libera energía, de modo que un combustible
+desprende energía a medida que se rompen sus enlaces.}
+Romper un enlace siempre cuesta energía, y toda entalpía de disociación de enlace es positiva. Un
+combustible libera energía porque los enlaces que se forman en sus productos son, en conjunto, más
+fuertes que los enlaces que se rompen. Para el metano quemado hasta vapor de agua, descomponer en
+átomos un mol de $\mathrm{CH_4}$ y dos de $\mathrm{O_2}$ requiere
+\SI{\val{s32-mc-broken}}{\kilo\joule}, mientras que formar $\mathrm{CO_2}$ y dos $\mathrm{H_2O}$ a
+partir de esos átomos libera \SI{\val{s32-mc-formed}}{\kilo\joule}. La diferencia,
+$-\SI{\val{s32-mc-net}}{\kilo\joule}$, es exactamente la entalpía de combustión que da la
+tabla~\ref{tab-ch03-frm-table} con vapor de agua como producto. La energía de la llama no procede
+de los enlaces del metano, sino de los enlaces fuertes del dióxido de carbono y del agua.
+\end{misconception}
+
+Lo bien que funcione la ecuación~\ref{eq-ch03-frm-bonds} depende de cuánto se parezcan los enlaces
+de una molécula a los de las moléculas que proporcionaron las entalpías de enlace. Para el butano,
+diez enlaces C--H y tres C--C dan \SI{\val{s32-bu-est}}{\kilo\joule\per\mole}, la entalpía de
+atomización de la tabla hasta la última cifra, ya que las entalpías de enlace se obtuvieron de los
+alcanos y sus entalpías de atomización crecen en el mismo incremento por cada grupo
+$\mathrm{CH_2}$. Para otras moléculas el error es mayor.
+
+\begin{quick}
+El hidrógeno se adiciona al ciclohexeno para dar ciclohexano; se rompen un enlace C=C y uno H--H,
+y se forman un enlace C--C y dos C--H. Con las entalpías medias de enlace anteriores,
+$\Delta_\mathrm{r}H^\circ\approx\SI{\val{s32-b-CdC}}{\kilo\joule\per\mole}+\SI{\val{s32-b-HH}}{\kilo\joule\per\mole}$
+${}-\SI{\val{s32-b-CC}}{\kilo\joule\per\mole}-2(\SI{\val{s32-b-CH}}{\kilo\joule\per\mole})$
+${}=\SI{\val{s32-qe-est}}{\kilo\joule\per\mole}$. Los valores de la tabla~\ref{tab-ch03-frm-table}
+dan $\SI{\val{s32-tab-c6h12}}{\kilo\joule\per\mole}-(\SI{\val{s32-tab-c6h10}}{\kilo\joule\per\mole})$
+${}=\SI{\val{s32-qe-tab}}{\kilo\joule\per\mole}$, de modo que la estimación es demasiado negativa en
+\SI{\val{s32-qe-diff}}{\kilo\joule\per\mole}, es decir, en un \val{s32-qe-pct}\,\%.
+\end{quick}
+
+Las entalpías de enlace fallan gravemente cuando los enlaces de una molécula no se comportan como
+unidades independientes, y el benceno es el caso clásico. La adición de hidrógeno al benceno
+gaseoso, $\mathrm{C_6H_6(g)}+3\,\mathrm{H_2(g)}$ ${}\rightarrow\mathrm{C_6H_{12}(g)}$, da
+$\Delta_\mathrm{r}H^\circ=\SI{\val{s32-bz-h}}{\kilo\joule\per\mole}$. Si el benceno tuviera tres
+dobles enlaces ordinarios, como tres moléculas de ciclohexeno, la entalpía de reacción sería el
+triple del valor del ciclohexeno, \SI{\val{s32-bz-3}}{\kilo\joule\per\mole}. Por tanto, el benceno
+está \SI{\val{s32-bz-diff}}{\kilo\joule\per\mole} más abajo en entalpía de lo que lo situaría una
+estructura con enlaces simples y dobles alternados. Sus seis enlaces carbono-carbono son todos
+equivalentes, ni simples ni dobles, y ningún valor para un enlace simple o doble ordinario los
+describe.
+
+Un segundo límite se refiere a la fase, porque las entalpías de enlace describen moléculas en fase
+gaseosa. Por eso, una estimación para una reacción que forma o consume un líquido debe incluir la
+entalpía de vaporización (sección~\ref{sec-ch03-transitions}): hay que restarla por cada mol de
+líquido formado y sumarla por cada mol de líquido consumido. El metano quemado hasta agua líquida
+libera \SI{\val{s32-liq-2}}{\kilo\joule\per\mole} más que el metano quemado hasta vapor de agua,
+porque los dos moles de agua también se condensan. Con el valor C--H de los alcanos, el recuento de
+enlaces da \SI{\val{s32-liq-gas}}{\kilo\joule\per\mole} con vapor de agua como producto, y al
+añadir la condensación se obtienen \SI{\val{s32-liq-est}}{\kilo\joule\per\mole}, que difieren
+del valor de la tabla en no más de \SI{\val{s32-liq-err}}{\kilo\joule\per\mole}, es decir, en un
+\val{s32-liq-pct}\,\%. Olvidar la condensación habría introducido un error mucho mayor que el de promediar los enlaces. Aunque son útiles
+siempre que no exista un valor en las tablas, las entalpías medias de enlace deben considerarse,
+por tanto, una primera estimación, que se desvía \SI{\val{s32-qe-diff}}{\kilo\joule\per\mole} en la
+hidrogenación del ciclohexeno. Una tabla de entalpías de formación da la respuesta siempre que
+incluya todas las especies de la reacción.

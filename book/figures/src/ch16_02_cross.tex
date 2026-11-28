@@ -1,0 +1,59 @@
+% The cross product a x b (Section 16.2). Schematic, not to scale.
+% a and b lie in the plane of the page and span a parallelogram (gold fill); a x b points out of
+% the page toward the reader (dot in a circle), which is the text's axis convention: x to the right,
+% y up the page, z out of the page (a right-handed frame, shown by the small axes at the upper left).
+% The curved arrow from a to b gives the sense of rotation that the right-hand rule turns into the
+% direction; the dashed line is the height b sin(theta) of the area argument.
+% Editor 2026-11-15: redrawn flat (the oblique view of the draft read as a x b lying in the page).
+\documentclass[border=3pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,
+  ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{unicode-math}
+\setmathfont{FiraMath-Regular.otf}% sans math, letters from the label font (OS 2026-11-11)
+\setmathfont[range=it/{latin,Latin}]{texgyreheros-italic.otf}
+\setmathfont[range=up/{latin,Latin,num}]{texgyreheros-regular.otf}
+\setmathfont[range=bfit/{latin,Latin}]{texgyreheros-bolditalic.otf}
+\setmathfont[range={"03BD,"1D708}]{STIXTwoMath-Regular.otf}% D30: the Greek nu from STIX Two Math, as in the text (OS, 2026-11-21)
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{garnet}{HTML}{782F40}
+\definecolor{steel}{HTML}{2E6DA4}
+\definecolor{navy}{HTML}{1B3A5C}
+\definecolor{slate}{HTML}{2C2A29}
+\definecolor{slateB}{HTML}{565554}
+\definecolor{goldB}{HTML}{E7DCC4}
+\begin{document}
+\begin{tikzpicture}[x=1.5cm,y=1.5cm,font=\footnotesize,color=slate,
+  vec/.style={line width=1.1pt,-{Stealth[length=6pt,width=4.5pt]}},
+  axis/.style={line width=0.6pt,-{Stealth[length=4pt,width=3pt]}},
+  edge/.style={line width=0.5pt,slateB}]
+  % the parallelogram spanned by a and b, in the page
+  \fill[goldB] (0,0) -- (2.6,0) -- (3.8,1.0) -- (1.2,1.0) -- cycle;
+  \draw[edge] (2.6,0) -- (3.8,1.0) -- (1.2,1.0);
+  \node[align=center] at (2.6,0.58) {area\\$ab\sin\theta$};
+  % its height, b sin theta
+  \draw[slateB,line width=0.6pt,dash pattern=on 2.5pt off 1.5pt] (1.2,1.0) -- (1.2,0);
+  \node[anchor=west] at (1.24,0.26) {$b\sin\theta$};
+  % the two vectors, starting at the rim of the symbol for a x b
+  \draw[vec,garnet] (0.1,0) -- (2.6,0);
+  \draw[vec,steel] (0.077,0.064) -- (1.2,1.0);
+  \node[garnet,anchor=north] at (2.45,-0.04) {$\symbfit{a}$};
+  \node[steel,anchor=south east] at (1.17,1.0) {$\symbfit{b}$};
+  % the angle from a to b, with the sense of rotation that the right-hand rule uses
+  \draw[line width=0.7pt,-{Stealth[length=4pt]}] (0.62,0) arc[start angle=0,end angle=38,radius=0.62];
+  \node at (0.8,0.22) {$\theta$};
+  % a x b, out of the page: a dot in a circle at the common starting point
+  \draw[navy,line width=0.9pt] (0,0) circle[radius=0.1];
+  \fill[navy] (0,0) circle[radius=0.032];
+  \node[navy,anchor=east,align=right] at (-0.14,0) {$\symbfit{a}\times\symbfit{b}$\\out of the page};
+  % the axes of the text, x to the right, y up, z out of the page
+  \draw[axis] (-1.3,0.62) -- (-0.82,0.62);
+  \draw[axis] (-1.3,0.62) -- (-1.3,1.1);
+  \draw[line width=0.6pt] (-1.3,0.62) circle[radius=0.065];
+  \fill (-1.3,0.62) circle[radius=0.022];
+  \node[anchor=west] at (-0.8,0.62) {$x$};
+  \node[anchor=south] at (-1.3,1.1) {$y$};
+  \node[anchor=east] at (-1.37,0.62) {$z$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,37 @@
+{
+  "checker": "science",
+  "section": "Chapter 11 (version 2 edit, sandbox sandboxes/v2c11)",
+  "rule_hashes": {
+    "work/v2/prompts/checkers.md": "4210bccad23f3099e835cfb08e96574dad7c8f3e0da508fe9189f5e94482fc31",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05ea895c4a9f28b9b6c352079a2ba70cecf7224e4d1c921854",
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb"
+  },
+  "notes": "Re-derived every changed equation and statement against v1.0: the Brusselator rescaling coefficient (PC-060, k2(k4/k2)^(3/2)/[k4(k4/k2)^(1/2)] = 1 and k4[X] -> scaled [X], correct); the relaxation rate constant k_f + k_r([glucose]eq + [fructose]eq) for a second-order reverse step (PC-121, correct linearization); catalytic proficiency (k_cat/K_M)/k_non = 8e15 L/mol and its reciprocal (PC-122); theta = bp/(1+bp) (PC-269); the critical bromide chain with the dish recipe (0.35 M bromate: 42 x 0.35 = 15, /3e6 = 4.9e-6 -> 5e-6; 88 mM/4.9e-6 = 2e4; 0.35/4.9e-6 = 7e4; half 2.45e-6 -> 2e-6; double 9.8e-6 -> 1e-5, 0.088/9.8e-6 = 9e3); trehalase (860/0.66 mM = 1.3e6; 7e9/1.3e6 = 5e3; 860/3.3e-15 = 2.6e17, ln = 40.1, 99.4 kJ/mol; the P11.12 verdict against invertase's 82 kJ/mol and 'turnover numbers differ far less than the uncatalyzed constants' (12-fold against 1.5e4-fold) still hold); E_a = Delta-H + RT taken at the measurement temperature (PC-688); the c-standard cancellation (PC-120); the PC-064 scopings (Lotka-Volterra positive quadrant, Brusselator global attraction, Math note on spirals); the two Concept items and keys (orientation, second law and open system), consistent with 11.1 and 11.3; ferroin/ferriin colors and the cerium mechanism. Regression script: 119 differences, 0 untraced. No science errors found.",
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c11/src/ch11_03.tex",
+      "line": 176,
+      "quote": "This picture also exposes the flaw of the model, because every starting point lies on a cycle of its own.",
+      "problem": "PC-064 scoped the Lotka-Volterra starts to 'anywhere else with both concentrations positive' at line 139, but this untouched sentence still says every starting point lies on a cycle; the steady state itself and the axes do not. The changelog's grep (pass 18) looked for 'every start' and missed 'every starting point'. The Fig. 11.6 caption's 'each start keeps its own cycle' has the same, milder, looseness.",
+      "rule": "checkers.md (c), (e); PC-064",
+      "suggested_fix": "\"... because every other starting point with both concentrations positive lies on a cycle of its own.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c11/src/ch11_02_solutions.tex",
+      "line": 49,
+      "quote": "As for the acid and for invertase, the ratio of two first-order rate constants at one temperature is $\\exp(\\text{lowering}/RT)$",
+      "problem": "PC-801 now prints that trehalase k_cat was measured at 35 degC, while k_non is at 25 degC, so the two constants are not at one temperature; the item covers this with 'taking both constants as valid near room temperature', but the key restates 'at one temperature' and prints the lowering to three figures (99.4 kJ/mol). A 10 K mismatch can shift the lowering by about 1-2 kJ/mol; the verdict against invertase is unaffected.",
+      "rule": "checker_science.md (conditions stated)",
+      "suggested_fix": "\"..., the ratio of two first-order rate constants, both taken as valid near room temperature, is ...\" (and leave the value).",
+      "confidence": "low"
+    }
+  ]
+}

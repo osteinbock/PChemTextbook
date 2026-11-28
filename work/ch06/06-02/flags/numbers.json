@@ -1,0 +1,100 @@
+{
+  "checker": "numbers",
+  "section": "6.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "c242c0a5c0e9f09982d0f3472698ebb381ab8918e61cfdbc6fc9609693a0289e",
+    "spec/style_guide.md": "f509b7da681d6e27c1fabf72bbe6b6095e60e4c6435c8eeda2dd7735cb86a0ea",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/checker_numbers.md": "8c4424b43e9d5a13994bd40177ac9f124cceb39339e5df25a81149754eefcc6d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb"
+  },
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s62/compute/ch06/ch06_02.py",
+      "line": 324,
+      "quote": "val.add(\"s62-vratio\", sig(float(D(vgb) * 1000 / D(vlb)), 2))",
+      "problem": "The value prints in running prose (ch06_02.tex line 270, \"about \\val{s62-vratio} times\") as \"1600\", without the thousands comma. Section 4.4 prints the corresponding gas-to-liquid ratio as \"1,400\" (s44-vol-ratio). The value itself is right: 30.14 L/18.80 cm3 = 1603.",
+      "rule": "formatting.md §7 (commas for thousands in prose)",
+      "suggested_fix": "Write the key as \"1,600\" (for example f\"{int(sig(...)):,}\"), as ch04_04.py does.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s62/src/ch06_02_exercises.tex",
+      "line": 5,
+      "quote": "standard molar entropy of liquid water is \\SI{\\val{s62-e1-Sl}}{\\joule\\per\\kelvin\\per\\mole} and that\nof water vapor \\SI{\\val{s62-e1-Sg}}",
+      "problem": "E1 prints S° of liquid water and water vapor at 298.15 K as 69.95 and 188.835 J K-1 mol-1 (registry precision, two and three decimals in one sentence). Section 4.4's table prints the same two registry values as 70.0 and 188.8 (s44-tab-water, s44-tab-watergas). The answers do not change: (188.8 - 70.0) x 5.00 = 594 J mol-1, as printed.",
+      "rule": "task brief (entropies agree with how Chapter 4 prints them); formatting.md §8 (consistent precision)",
+      "suggested_fix": "Print one decimal for both (70.0, 188.8), as Section 4.4 does; e1-dmul 350, e1-dmug 944 and e1-close 594 stay the same.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s62/src/ch06_02_exercises.tex",
+      "line": 37,
+      "quote": "$\\Delta_\\mathrm{fus}H=\\SI{\\val{s62-e5-dH}}{\\kilo\\joule\\per\\mole}$",
+      "problem": "E5 prints benzene's enthalpy of fusion as 9.8663 kJ mol-1 and its entropy of fusion (solution) as 35.402 J K-1 mol-1. Section 4.2 prints the same quantities as 9.866 kJ mol-1 (s42-bz-dfusH) and 35.40 J K-1 mol-1 (s42-bz-dfusS). They agree within rounding, but a reader sees two versions of one number. The melting point 278.69 K matches s42-bz-Tm.",
+      "rule": "task brief (transition data agree with how Chapters 3 and 4 print them)",
+      "suggested_fix": "Optional: print 9.866 and 35.40 as Section 4.2 does. The (a)/(b) comparison still works: 35.40 x 10.0 = 354, 9866 - 268.69 x 35.40 = 354.",
+      "confidence": "low"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s62/src/ch06_02.tex",
+      "line": 269,
+      "quote": "At the normal\nboiling point of water the vapor has $\\Vm(\\mathrm{g})=\\SI{\\val{s62-Vgb}}{\\litre\\per\\mole}$",
+      "problem": "This prints the measured (real-gas, IAPWS-95) molar volume of saturated steam at 1 atm, 30.14 L mol-1. Sections 3.1 (s31-w-Vg) and 4.2 (s42-w-Vvap) print the molar volume of the same vapor as 30.6 L, the ideal-gas value RT/p = 30.62 L mol-1. Both are right, but nothing here says this one is measured, and two lines later the text calls RT/p \"the molar volume of an ideal gas\".",
+      "rule": "task brief (volumes agree with how Chapters 3 and 4 print them)",
+      "suggested_fix": "Say \"a measured molar volume of 30.14 L mol-1\" (ratio unchanged), or use the ideal-gas 30.6 L mol-1 to match Sections 3.1 and 4.2 (ratio then about 1,600 as well: 30.62/0.01880 = 1629).",
+      "confidence": "medium"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s62/src/ch06_02.tex",
+      "line": 250,
+      "quote": "gains\n\\SI{\\val{s62-qe-dmus}}{\\joule\\per\\mole}, and the liquid, with",
+      "problem": "The Quick example prints 196.5 and 180.2 J mol-1 (four significant figures) from a pressure step of 100 bar, which counts as three significant figures. E3 does the same calculation and rounds to three (177, 162). The gap 16.3 J mol-1 is fine at three figures.",
+      "rule": "formatting.md §7 (300 K counts as three significant figures; results not more precise than inputs)",
+      "suggested_fix": "Print 197 and 180 J mol-1 with sig(..., 3), and the gap from (Vs - Vl) x 100 bar as 16.3 J mol-1; or state that 100 bar is an exact chosen step.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N6",
+      "category": "units",
+      "severity": "suggestion",
+      "file": "sandboxes/s62/src/ch06_02_exercises.tex",
+      "line": 30,
+      "quote": "\\SI{\\val{s62-e4-tcs}}{\\degreeCelsius}, water vapor has a pressure of",
+      "problem": "E4 (-10.0 °C) and P3 (line 66, -20.0 °C) state the temperature in Celsius only; the kelvin values (263.2 K, 253.2 K) appear only in the solutions.",
+      "rule": "formatting.md §7 (°C only for everyday conditions, with K alongside)",
+      "suggested_fix": "Add the kelvin value in parentheses in both statements: -10.0 °C (263.2 K), -20.0 °C (253.2 K), using s62-e4-T and s62-p3-T.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s62/src/ch06_02_solutions.tex",
+      "line": 90,
+      "quote": "Subtracting it leaves \\SI{\\val{s62-ex-curve}}{\\joule\\per\\mole}, in good agreement with the curves",
+      "problem": "The result of the subtraction 220 - 7.0 J mol-1 is printed with the key of the figure model's gap (ex-curve, 212.9 J mol-1 from the curves, which use a heat-capacity difference of 37.7, not P1's 38.2 J K-1 mol-1). Both round to 213 today, but the sentence then compares a number with itself, and the two would part if a registry value changed.",
+      "rule": "checker_numbers.md (printed results follow from printed inputs); formatting.md §10",
+      "suggested_fix": "Add a key for ex_gap - p1_corr10 (213) and print it here, then compare it with \\val{s62-ex-curve}.",
+      "confidence": "medium"
+    }
+  ]
+}

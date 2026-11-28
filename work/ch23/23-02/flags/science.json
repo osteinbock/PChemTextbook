@@ -1,0 +1,116 @@
+{
+  "checker": "science",
+  "section": "23.2",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06 (first 16 hex of SHA-256)",
+    "spec/voice_textbook.md": "b3ccdfd48e042615",
+    "spec/style_guide.md": "c48f883626382b81",
+    "spec/formatting.md": "ce643c2e2a1f3d7f",
+    "spec/notation.md": "4535883afcbe83ff",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2",
+    "work/ch23/23-02/packet.md": "c60c87ea5df59a8a",
+    "agents/README.md": "fad347ab1f9884be",
+    "agents/checker_science.md": "7fd4ff72a944d016",
+    "agents/flag_schema.json": "68668c2407e70d56",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc33",
+    "work/prompts/writer_part4_2026-11-15.md": "040b27882461ce4e"
+  },
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "error",
+      "file": "sandboxes/s232/src/ch23_02.tex",
+      "line": 335,
+      "quote": "A measured efficiency fixes the distance well between about half and twice $R_0$ (Figure~\\ref{fig-ch23-flu-fret}), \\val{s232-m-rlo} to \\SI{\\val{s232-m-rhi}}{\\nano\\metre} for this pair",
+      "problem": "At the edges of that range the efficiency is 0.985 (r = R0/2) and 0.015 (r = 2R0), the flat ends of the curve, so the distance is not fixed well there. With the benchmark's best inter-laboratory s.d. of 0.02 (stated in the In practice box), E + 0.02 exceeds 1 at R0/2 and E - 0.02 is negative at 2R0, so the distance is unbounded on one side; even one-sided, 0.02 in E moves r by about 20 percent (about 0.7 nm at 3.13 nm, about 2.8 nm at 12.5 nm). The next sentence ('Outside that range the curve is so flat...') then implies the curve is steep enough inside it. The R0/2 to 2R0 band is where the efficiency changes (the Math note's point, correct), not where it measures well; a student learns the ruler's range wrongly. The registry's own Hellenkamp note gives the measured range: 'any distance between 0.6 R_0 and 1.6 R_0 could be determined with an uncertainty of less than +/- 6 A'.",
+      "rule": "checker_science.md: true as stated; style_guide.md §4 (approximations state their condition)",
+      "suggested_fix": "Say that the efficiency changes between about half and twice R0, but that it fixes the distance well only nearer R0, about 0.6 to 1.6 R0 in the benchmark (materials.fret_dna_benchmark.forster_radii_hellenkamp note; values computed by the script, about 3.8 to 10.0 nm for this pair), and drop 'probably somewhat narrower in practice'.",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s232/src/ch23_02.tex",
+      "line": 276,
+      "quote": "At \\SI{\\val{s232-sv-qhalf}}{\\milli\\mole\\per\\litre}, an excited NATA molecule meets on average $k_\\mathrm{d}[\\mathrm{Q}]\\tau_0=\\val{s232-sv-enc}$ acrylamide molecules during its lifetime, and about one of these encounters quenches it.",
+      "problem": "At the half-quenching concentration the molecule does not live tau_0 but tau_0/2, so during its actual lifetime it meets about 0.65 acrylamide molecules, not 1.3; and 'about one of these encounters quenches it' reads as if every excited molecule is quenched, while by construction only half are (the light is halved). The quantity k_q[Q]tau_0 = 1 means that quenching is as fast as all other decay paths together, so the two compete on equal terms.",
+      "rule": "checker_science.md: true as stated",
+      "suggested_fix": "\"... meets on average k_d[Q]tau_0 = 1.3 acrylamide molecules in the time tau_0 it would live without quencher, and k_q[Q]tau_0 = 1 means that quenching then competes on equal terms with the molecule's own decay, so half the excited molecules are quenched.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s232/figures/src/ch23_02_jablonski.tex",
+      "line": 56,
+      "quote": "\\draw[nonrad] (1.45,6.0) -- (1.45,5.05); ... \\draw[nonrad] (3.70,4.0) -- (4.85,3.70);  (text, ch23_02.tex line 37: 'A molecule in $\\mathrm{S}_2$ passes without emission to an upper vibrational level of $\\mathrm{S}_1$ that has the same energy and then relaxes in turn.')",
+      "problem": "The text says correctly that internal conversion and intersystem crossing are radiationless passages to a level of the same energy, followed by vibrational relaxation. Figure 23.1 draws the S2 -> S1 IC arrow as a vertical drop from the bottom of S2 (6.0) to the top S1 vibrational level (5.05), and the S1 -> T1 ISC arrow sloping down from 4.0 to the T1 level at 3.70, so the figure shows both steps losing energy, against the text. (The S1 -> S0 and T1 -> S0 wavy arrows ending on the top drawn S0 level are the usual shorthand for crossing plus relaxation and can stay.) The long description repeats the figure.",
+      "rule": "checker_science.md: the figure shows what the text and caption say",
+      "suggested_fix": "Draw ISC horizontally from the bottom of S1 to the T1 vibrational level at 4.05 (already drawn, at almost the same height), and draw IC S2 -> S1 horizontally to an S1 vibrational level at the height of S2 (extend S1's vibrational ladder to about 6.0), with VR then running down within S1; update the long description ('a wavy arrow labeled IC leads across from S2 to an upper level of S1 at the same energy'). Alternatively, say in the caption that the wavy IC and ISC arrows include the relaxation that follows the crossing.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s232/src/ch23_02.tex",
+      "line": 121,
+      "quote": "Its absorption 0--0 band lies at \\SI{\\val{s232-an-a0}}{\\nano\\metre} and its emission 0--0 band at \\SI{\\val{s232-an-e0}}{\\nano\\metre}",
+      "problem": "Printed as 376 nm and 375 nm, the emission 0-0 band appears at shorter wavelength (higher energy) than the absorption 0-0 band, which a student who just read 'emission lies at longer wavelength than absorption' will take as a contradiction or as an emitted photon carrying more energy than the absorbed one. The two bands join the same pair of levels and should coincide (or emission lie slightly to the red); the 1 nm difference is within the data files' stated +/- 1 nm and the 4.25 nm emission bandwidth (registry conditions).",
+      "rule": "checker_science.md: true as stated",
+      "suggested_fix": "Say that the two 0-0 bands coincide within the resolution of the spectra, near 375-376 nm, because they join the same two levels; keep the two numbers if wanted, with that clause.",
+      "confidence": "high"
+    },
+    {
+      "id": "S5",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s232/src/ch23_02.tex",
+      "line": 57,
+      "quote": "The step changes the total spin, against the rule $\\Delta S=0$ of Section~\\ref{sec-ch18-terms}",
+      "problem": "Section 18.4 states Delta S = 0 as a selection rule for spectral lines and gives its reason in terms of light ('The electric field of light acts on the charge of the electrons and not on their spins'). Intersystem crossing emits no light, so the cited rule and its reason do not cover it as stated; the reader needs the extension (the forces that couple two states without light also act on charges, not spins).",
+      "rule": "23.2 brief: what the section cites from Chapters 13-20 is what those sections say",
+      "suggested_fix": "\"The step changes the total spin. Like the rule Delta S = 0 of Section 18.4, which forbids such a change in emission, it is blocked because the forces between the states act on the charges and not on the spins; it occurs only because spin-orbit coupling ...\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s232/src/ch23_02.tex",
+      "line": 156,
+      "quote": "For fluorescence it is the number of photons emitted per photon absorbed, which is the radiative share,",
+      "problem": "Phi_F = k_F/(k_F + k_IC + k_ISC) equals photons emitted per photon absorbed only if every absorbed photon brings the molecule to the lowest level of S1, which holds because of the fast relaxation and Kasha's rule just discussed; the condition is not stated.",
+      "rule": "checker_science.md: an approximation must state its condition",
+      "suggested_fix": "Add a clause: \"... which is the radiative share, because nearly every absorbed photon brings the molecule to the lowest level of S1,\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S7",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s232/src/ch23_02_practice.tex",
+      "line": 27,
+      "quote": "glows for a long time after the lamp is switched off when it sits in an oxygen-free film, but only briefly and faintly in a solution saturated with air",
+      "problem": "The comparison changes two things at once: a rigid film also slows the triplet's other nonradiative decay and its diffusion-limited encounters, so a phosphor in a film glows longer than in fluid solution even without the oxygen effect. The item asks the student to attribute the whole difference to oxygen.",
+      "rule": "checker_science.md: true as stated",
+      "suggested_fix": "Compare the same film (or the same solution) with and without dissolved oxygen, for example \"in an oxygen-free polymer film, but only briefly and faintly in the same film exposed to air\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "S8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s232/src/ch23_02.tex",
+      "line": 194,
+      "quote": "After \\SI{\\val{s232-ex-t}}{\\nano\\second}, $t/\\tau=\\val{s232-ex-x}$ and $\\mathrm{e}^{-\\val{s232-ex-x}}=\\val{s232-ex-frac}$, so \\val{s232-ex-pct}\\% of the molecules are still excited.",
+      "problem": "Outside my categories. The script rounds t/tau = 10/2.9 = 3.448 to 3.4 before exponentiating, so a student who computes e^(-10/2.9) gets 0.032 (3.2%), not the printed 0.033 (3.3%).",
+      "rule": "packet §2: printed results follow from printed inputs",
+      "suggested_fix": "Print t/tau to three figures (3.45) or exponentiate the unrounded ratio; then 0.032 and 3.2%.",
+      "confidence": "high"
+    }
+  ]
+}

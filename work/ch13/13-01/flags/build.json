@@ -1,0 +1,140 @@
+{
+  "checker": "build",
+  "section": "13.1",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "65d0986ccb1a77c7dd8999b41d99dee633aab5881d597dca7c5fb96fbf9650bf",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch13/13-01/packet.md": "15c065348422b24de4629e731ee054690bb57a45ec5db2164565c3f48e11328b",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "error",
+      "file": "sandboxes/s131/src/ch13_01.tex",
+      "line": 273,
+      "quote": "&=\\val{s131-cs-lam-m}\\times10^{\\val{s131-cs-lam-e}}\\ \\mathrm{m}\n  =\\SI{\\val{s131-cs-cm}}{\\centi\\metre}.",
+      "problem": "The Worked example's align* for the cesium wavelength is too wide at 320 px, so Ch13.S1.html scrolls horizontally (WCAG 1.4.10). Overflow check: Ch13.S1.html scrollWidth 324 at viewport 320; outermost offender TABLE.ltx_equationgroup ltx_eqn_align, right edge 324 px, text 'λ=c/ν =2.998×10⁸ m s⁻¹/9.193×10⁹ s⁻¹ =3.26×10⁻² m=3.26 cm.'",
+      "rule": "formatting.md, Equations must reflow at 320 px; checker_build.md (no horizontal scrolling at 320 px)",
+      "suggested_fix": "Put '=3.26 cm' on its own aligned line (a third line beginning &=\\SI{\\val{s131-cs-cm}}{\\centi\\metre}), then rebuild the HTML and recheck the reflow.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "error",
+      "file": "sandboxes/s131/src/ch13_01_practice.tex",
+      "line": 34,
+      "quote": "$\\sin a+\\sin b=2\\sin[(a+b)/2]\\cos[(a-b)/2]$",
+      "problem": "The identity in C13.1 is one inline math piece 335 px wide, so the practice page Ch13.Sx2.html scrolls horizontally at 320 px (scrollWidth 346, viewport 320; outermost offender math.ltx_Math, right edge 346 px).",
+      "rule": "formatting.md, Equations must reflow at 320 px (split long inline chains at relation signs)",
+      "suggested_fix": "Split at the relation sign: $\\sin a+\\sin b$ ${}=2\\sin[(a+b)/2]\\cos[(a-b)/2]$.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "error",
+      "file": "sandboxes/s131/src/ch13_01_solutions.tex",
+      "line": 67,
+      "quote": "$A\\sin a+A\\sin b=2A\\sin kx\\cos(-\\omega t)=2A\\sin kx\\cos\\omega t$",
+      "problem": "The C13.1 solution's inline chain is one math piece 404 px wide, so the solutions page Chx4.Sx1.html scrolls horizontally at 320 px (scrollWidth 415, viewport 320; outermost offender math.ltx_Math, right edge 415 px).",
+      "rule": "formatting.md, Equations must reflow at 320 px (split long inline chains at relation signs)",
+      "suggested_fix": "Split at each relation sign: $A\\sin a+A\\sin b$ ${}=2A\\sin kx\\cos(-\\omega t)$ ${}=2A\\sin kx\\cos\\omega t$.",
+      "confidence": "high"
+    },
+    {
+      "id": "B4",
+      "category": "build",
+      "severity": "should-fix",
+      "file": "sandboxes/s131/compute/ch13/ch13_01.py",
+      "line": 464,
+      "quote": "ax.plot(nodes, [y0] * len(nodes), \"o\", ms=4, color=SLATE, mec=SLATE)",
+      "problem": "In Figure 13.2 the three node dots at x = 0 are clipped to half circles by the axes edge (set_xlim(0, 0.86)), in both the PDF and the SVG; the dots at x = 0.60 are whole. The caption and long description say dots mark the nodes, so the end nodes read as defects.",
+      "rule": "figures_and_accessibility.md §3 (look at the rendered image; nothing cut by the axes)",
+      "suggested_fix": "Pass clip_on=False to the node markers (or start the x-limit slightly below 0 and keep the bottom spine bounded at 0).",
+      "confidence": "high"
+    },
+    {
+      "id": "B5",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s131/compute/ch13/ch13_01.py",
+      "line": 478,
+      "quote": "\"Three standing waves on a string 0.60 m long, ...\" / \"... wavelength 1.2 meters ... center, 0.30 meters ... nodes at 0, 0.20, 0.40, and 0.60 meters.\"",
+      "problem": "Figure 13.2's alt text and long description are literal strings with every number typed by hand (0.60, 1.2, 0.60, 0.30, 0.40, 0.20), not formatted from L_STR as Figures 13.1 and 13.3 do; a change of the chosen length would leave the descriptions stale. The values are correct today.",
+      "rule": "CLAUDE.md hard rule 1; figures_and_accessibility.md §5 (numbers in a long description come from the compute script)",
+      "suggested_fix": "Build both strings with f-strings from L_STR (sig(L_STR, 2), sig(2*L_STR/n, 2), sig(j*L_STR/n, 2)).",
+      "confidence": "high"
+    },
+    {
+      "id": "B6",
+      "category": "build",
+      "severity": "should-fix",
+      "file": "sandboxes/s131/compute/ch13/ch13_01.py",
+      "line": 514,
+      "quote": "color=col, fontsize=7)",
+      "problem": "Figure 13.3's example labels (Cu Kα1 X-ray, visible: sodium and He–Ne lines, cesium clock, FM radio) and the five region names are set at 7 pt; the figure is 243.9 pt wide and prints at the column width of 246.6 pt, so they print at 7.1 pt, below the 8–9 pt the spec asks for (tick labels and axis titles are 8.1 pt).",
+      "rule": "figures_and_accessibility.md §3 (fonts 8–9 pt at final size)",
+      "suggested_fix": "Raise the labels to 8 pt and rearrange them (for example, the region names on two staggered rows) so nothing overlaps; render and look again.",
+      "confidence": "high"
+    },
+    {
+      "id": "B7",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s131/compute/ch13/ch13_01.py",
+      "line": 455,
+      "quote": "fig, ax = plt.subplots(figsize=(3.25, 2.6))",
+      "problem": "The saved Figure 13.2 is only 189.8 pt wide (tight bounding box), and \\figimage scales it to the 246.6 pt column, a factor of 1.30: its 8 pt labels print at 10.4 pt, larger than the body text and than the labels of Figures 13.1 (9.0 pt) and 13.3 (7.1–8.1 pt).",
+      "rule": "figures_and_accessibility.md §3 (fonts 8–9 pt at final size)",
+      "suggested_fix": "Make the saved figure close to the column width (wider figsize or a wider x-range for the n/λ labels) so it prints at about scale 1.",
+      "confidence": "high"
+    },
+    {
+      "id": "B8",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s131/compute/ch13/ch13_01.py",
+      "line": 561,
+      "quote": "At the right, two squares mark the FM radio band ... with circles for the sodium line at 589.0 nanometers and the helium–neon laser line at 632.8 nanometers.",
+      "problem": "In the rendered Figure 13.3 the two FM stems end in squares that merge into one square, and the sodium and He–Ne circles merge into one circle, so the long description describes two markers where a sighted reader sees one.",
+      "rule": "figures_and_accessibility.md §5 (long description says what a sighted reader takes from the figure)",
+      "suggested_fix": "Say 'a pair of stems ending in one square marks the FM band' and 'one circle marks the sodium and helium–neon lines, too close to separate on this scale'.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B9",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s131/compute/ch13/ch13_01.py",
+      "line": 433,
+      "quote": "f\"{float(yw(xx, 0)):.3f}\"",
+      "problem": "The Figure 13.1 CSV, and hence the HTML data table, prints negative zero, '-0.000', in five cells (column 2 at x = 6.00, 12.00 and 18.00 m; column 4 at t = 2.50 and 4.50 s).",
+      "rule": "figures_and_accessibility.md §5 (CSV of the plotted data)",
+      "suggested_fix": "Add 0.0 to the rounded value (round(v, 3) + 0.0) before formatting.",
+      "confidence": "high"
+    },
+    {
+      "id": "B10",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s131/compute/ch13/ch13_01.py",
+      "line": 506,
+      "quote": "\"Cu Kα1\\nX-ray\"",
+      "problem": "Figure 13.3 labels the copper line 'Cu Kα1' with a full-size 1, while its caption and the text write K$\\alpha_1$ with a subscript; the long description and CSV also write Kα1.",
+      "rule": "figures_and_accessibility.md §3 (labels match the text)",
+      "suggested_fix": "Use 'Cu Kα₁' (Unicode subscript one) in the label, long description and CSV.",
+      "confidence": "medium"
+    }
+  ]
+}

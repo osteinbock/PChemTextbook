@@ -1,0 +1,102 @@
+{
+  "checker": "science",
+  "section": "14.3",
+  "rule_hashes": {
+    "note": "first 16 hex digits of SHA-256",
+    "CLAUDE.md": "ea0805eddd3ecad8",
+    "spec/voice_textbook.md": "b3ccdfd48e042615",
+    "spec/style_guide.md": "c48f883626382b81",
+    "spec/formatting.md": "8c8d3294f5bd2eb1",
+    "spec/notation.md": "65d0986ccb1a77c7",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2",
+    "agents/checker_science.md": "7fd4ff72a944d016",
+    "agents/flag_schema.json": "68668c2407e70d56",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc33"
+  },
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s143/src/ch14_03.tex",
+      "line": 87,
+      "quote": "For a free particle every value of $k$ gives an acceptable eigenfunction $\\mathrm{e}^{\\mathrm{i}kx}$, so its energy can take any value from zero upward.",
+      "problem": "Section 14.2 (draft, subsection \"Which functions qualify\") defines an acceptable wavefunction as normalizable and states that e^{ikx} fails that test; this section's own Derivation also says \"acceptable (normalizable)\" and line 252 says the plane waves \"cannot be normalized over all x\". Calling e^{ikx} acceptable here contradicts both and teaches an inconsistent definition.",
+      "rule": "agents/checker_science.md (true as stated); consistency with Section 14.2",
+      "suggested_fix": "For a free particle every value of $k$ gives an eigenfunction $\\mathrm{e}^{\\mathrm{i}kx}$ (an idealization, Section~\\ref{sec-ch14-born}), so its energy can take any value from zero upward.",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s143/src/ch14_03_solutions.tex",
+      "line": 14,
+      "quote": "and $\\mathrm{e}^{\\val{s143-p1-k1}x}$ grows without limit for large $x$, so it is not an acceptable wavefunction. A particle with a sharp kinetic energy can be described by $\\sin\\val{s143-p1-k2}x$.",
+      "problem": "sin 2x is not normalizable over all x either, so by Section 14.2's conditions it is no more acceptable than e^{3x}; the solution rejects one for failing normalizability and accepts the other, which also fails it. (e^{3x} additionally gives a negative kinetic energy, -9 hbar^2/2m, which is the stronger physical reason to reject it.)",
+      "rule": "agents/checker_science.md; consistency with Section 14.2",
+      "suggested_fix": "State that e^{3x} grows without limit (and would give a negative kinetic energy), while sin 2x, like the plane waves of Section 14.2, is an idealization of a long wave packet that is acceptable over any finite stretch, and in that sense describes a particle with a sharp kinetic energy.",
+      "confidence": "high"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s143/src/ch14_03_practice.tex",
+      "line": 20,
+      "quote": "A sodium atom in a lamp is prepared in the normalized state $\\psi=\\val{s143-p4-a}\\,\\psi_\\mathrm{3s}+\\val{s143-p4-b}\\,\\psi_\\mathrm{3p}$",
+      "problem": "A lamp's discharge excites atoms by random collisions into a statistical mixture of levels, not into a coherent superposition with fixed weights; such a superposition is prepared with a short, resonant laser pulse. The setting teaches a student that atoms in a lamp sit in superpositions like this one.",
+      "rule": "agents/checker_science.md (true as stated)",
+      "suggested_fix": "A sodium atom in a vapor cell is prepared by a short laser pulse in the normalized state ...",
+      "confidence": "medium"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s143/src/ch14_03.tex",
+      "line": 281,
+      "quote": "A measurement of $A$ on a system in the state $\\psi$ returns one of the eigenvalues $a_n$, never anything else, and it returns $a_n$ with the probability\n\\begin{equation}\n  P_n=|c_n|^2.",
+      "problem": "When several eigenfunctions share one eigenvalue (the section's own case: e^{ikx} and e^{-ikx} share the energy in the Worked example), the probability of that value is the sum of their |c_n|^2. As stated, the rule gives 0.36 and 0.64 as two separate probabilities for the same 15.0 eV; the Example reaches the right answer by another route, but the rule itself is silent.",
+      "rule": "agents/checker_science.md (true as stated, conditions)",
+      "suggested_fix": "Add one clause after Eq. 14.6: \"when several eigenfunctions share one eigenvalue, their probabilities add, as for the energy in Example~\\ref{ex-ch14-ope-two}.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S5",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s143/src/ch14_03.tex",
+      "line": 352,
+      "quote": "A student might ask whether the electron moves to the left or to the right. Before a measurement the question has no answer, because the state contains both motions.",
+      "problem": "\"The question has no answer\" is the Copenhagen reading stated as fact; Section 14.2 says other interpretations exist and predict the same measurements, and this section itself hedges collapse as the Copenhagen view (line 472). What is not interpretive is that the wavefunction assigns no single direction.",
+      "rule": "spec/voice_textbook.md §1 item 10 (interpretations hedged)",
+      "suggested_fix": "Before a measurement quantum mechanics assigns it no single answer, because the state contains both motions.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s143/src/ch14_03.tex",
+      "line": 248,
+      "quote": "Eigenfunctions that share an eigenvalue fall outside the Derivation, but they can always be combined into orthogonal ones (\\ref{chl-ch14-ope-shared}), so we take the eigenfunctions of every observable to form an orthonormal set.",
+      "problem": "C14.2 shows that combinations of degenerate eigenfunctions remain eigenfunctions and gives one orthogonal pair (e^{ikx}, e^{-ikx}); it does not show that orthogonal combinations can always be found. The pointer promises a general result the Challenge does not deliver.",
+      "rule": "checker_common_v4.md (pointer delivered by its target)",
+      "suggested_fix": "\"... but they can always be combined into orthogonal ones (C14.2 shows a case), so ...\", or state the general claim without the pointer.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S7",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s143/src/ch14_03.tex",
+      "line": 8,
+      "quote": "The yellow light of a sodium lamp holds photons of two energies, \\SI{\\val{s143-na-d2}}{\\electronvolt}\nand \\SI{\\val{s143-na-d1}}{\\electronvolt}, and nothing in between",
+      "problem": "True for a low-pressure sodium lamp; the high-pressure sodium lamps of street lighting, the ones most students have seen, emit a broad band around 589 nm with the D lines pressure-broadened and self-reversed, so \"nothing in between\" fails for them.",
+      "rule": "agents/checker_science.md (true as stated)",
+      "suggested_fix": "The yellow light of a low-pressure sodium lamp holds photons of two energies ...",
+      "confidence": "medium"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "checker": "build",
+  "section": "2",
+  "scope": "Version 2 edit of Chapter 2 in sandboxes/v2c02 (short book, Chapter 2 only), against v1.0; changelogs work/v2/changelog/ch02_s1.md and ch02.md. Build checker, Opus 5.5 (claude-opus-5-5), 2026-11-21, about 23:40-24:00 ET. Used the print (23:35) and HTML (23:48) builds made just before from the current sources (every Chapter 2 source and compute output is older than both builds; latest ch02_04_solutions.tex 23:18); no rebuild needed. Rule and role files read for this role: those hashed below; spec/figures_and_accessibility.md and the other four spec files were not re-read in full (no figure, table or color changed in this edit).",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06",
+    "agents/checker_build.md": "366e13353647409f",
+    "agents/flag_schema.json": "68668c2407e70d56",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05",
+    "work/v2/prompts/checkers.md": "4210bccad23f3099",
+    "work/v2/changelog/ch02.md": "e70e4d38ceb71ff3",
+    "work/v2/changelog/ch02_s1.md": "d7d2cd9e4efa0a38"
+  },
+  "checks": {
+    "print_build": "book_print.log: 'Output written on book_print.pdf (62 pages)' (v1 short book: 61; +1 from the two new D47 items and their answers). No undefined or multiply defined reference, no overfull box, no '??' in the PDF text; 48 underfull-box notices; only other warnings the pre-existing duplicate destinations page.1/page.2. Chapter 2 runs PDF pp. 13-31 (printed 3-21): 2.1 p. 3, 2.2 p. 5, 2.3 p. 8, 2.4 p. 11, 2.5 p. 15; Solutions printed pp. 48-50. Before you start prints 'Section 1.1' and 'Section 0.2' through the new \\ref.",
+    "verapdf_ua2": "PASS sandboxes\\v2c02\\book_print.pdf ua2",
+    "column_gaps": "python -I tools/column_gaps.py sandboxes/v2c02/book_print.pdf (whole PDF): '0 column(s) with a gap over 10% of the text height'.",
+    "rendered_pages": "Looked at PDF pp. 21 (Example 2.3 with the guard-digit sum, 55.0 kJ), 24 (rising-air quick example, 278.44 K, 9.71 K, 'about 9.7 K'), 29-30 (new P2.7 and P2.13, renumbered items, C2.8 hand pump) and 58-60 (Solutions, including the split C2.8(b) chain and the P2.28 approximation): no overlap, no stray characters, displays inside the columns.",
+    "html_build": "book_html.latexml.log: 'Conversion complete: No obvious problems'; 8 'No image processing module found for image sizing' warnings, as in earlier builds. One h1, no img without alt and no leftover TeX macro on each of Ch2, Ch2.S1-S5, Ch2.Sx1, Ch2.Sx2, Chx6.Sx1. 40 changed passages from both changelogs searched in those pages: all present (new Key ideas also in Ch2.Sx1; new items in Ch2.Sx2; new and changed solutions in Chx6.Sx1).",
+    "axe": "axe-core 4.14 in headless Chrome (tools/axe/headless_axe.mjs, repository served on port 8794, copy of audit_all.js with FILTER /^(Ch2\\.|Chx6\\.Sx1\\.html)/; axe.min.js copied into sandboxes/v2c02/html and removed afterward), tags wcag2a, wcag2aa, wcag21a, wcag21aa, best-practice; 320 and 1000 px; details closed and open: 9 pages, 36 runs, 0 violations, no page wider than 320 px.",
+    "reflow_320_per_element": "python -I tools/v2_reflow_check.py sandboxes/v2c02/html Ch2 Ch2.S1-S5 Ch2.Sx1 Ch2.Sx2 Chx6.Sx1 idx: 'SUMMARY: 10 pages checked (0 missing, 0 errors); 0 with page-level overflow; FAIL 0, OVERHANG 3, OK-SCROLL 5'. The same run on book/html (v1, Ch2 pages) gives the identical list (OK-SCROLL: data tables of Figs. 2.5, 2.7, 2.8 and Tables 2.1, 2.3; OVERHANG: the unchanged Example 2.3 align, the w/n align of Example 2.4 and the throttling display, all inside the viewport). Chx6.Sx1 has no hit, so the PC-891 split of the C2.8(b) chain works.",
+    "figures": "No figure changed: the four regenerated Chapter 2 SVGs equal book/figures after normalizing matplotlib's random marker, clip and hatch ids; all four CSVs byte-identical and present in html/. Fig. 2.5 caption change (PC-139) checked against its unchanged alt text and long description: the long description calls only the solid curve the isotherm, which the new caption keeps, so no contradiction. Fig. 2.3 caption change (OS [040]): alt text unchanged and still accurate.",
+    "regression": "python -I work/v2/regression/compare.py work/v2/regression/v1 sandboxes/v2c02 --chapters 2 --changelog <scratch concatenation of ch02_s1.md and ch02.md>: 'Differences: 43; untraced: 0'."
+  },
+  "flags": [],
+  "notes_for_editor": [
+    "In the short book the two Before-you-start \\ref links point to Ch0/Ch1 HTML pages that only the full book contains; they resolve in the full build (no undefined reference in the log)."
+  ]
+}

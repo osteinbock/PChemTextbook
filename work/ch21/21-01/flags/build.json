@@ -1,0 +1,109 @@
+{
+  "checker": "build",
+  "section": "21.1",
+  "status": "complete (2026-11-15). The writer's final builds are newer than every section source (ch21_01.tex 12:21, _solutions 12:27, figure sources 11:49, script 12:00; compute/out and figures 12:29-12:30, book_print.pdf 12:33, html 12:40), so nothing was rebuilt. veraPDF 1.30.4 --flavour ua2 on SB/book_print.pdf: PASS. Headless axe (tools/axe/audit_all.js, every page of the short book): 39 pages, 156 runs, 0 violations, 0 pages wider than 320 px; axe.min.js removed afterward. column_gaps.py --pages 9-13: 0 columns over 10% (page 13 is the chapter's last page and is not checked). si_comma_check.py: 0 hits. book_print.log: no Overfull, undefined or other warnings; LaTeXML: 'No obvious problems' (only the usual image-size warnings). The section now runs over printed pages 3-7 (PDF 9-13), not 3-6 as the writer note says: Your turn sits at the top of page 7. Looked at both figures in print (PDF, on the page and at 250-600 dpi) and as SVG in headless Chrome, at desktop width and in a 320 px frame, with their long descriptions: alt text one sentence each (142 and 147 characters), long descriptions literal Unicode and faithful to the drawings (Figure 21.2's lists every branch in order, as the packet asked); schematics, so no CSV. Table 21.1: thead with five th column headers, every row header a th, at 320 px it fits without scrolling. Equations reflow at 320 px.",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06",
+    "spec/voice_textbook.md": "b3ccdfd48e042615",
+    "spec/style_guide.md": "c48f883626382b81",
+    "spec/formatting.md": "ce643c2e2a1f3d7f",
+    "spec/notation.md": "4535883afcbe83ff",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2",
+    "agents/checker_build.md": "366e13353647409f",
+    "agents/flag_schema.json": "68668c2407e70d56",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc33"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s211/opchem.css",
+      "line": 120,
+      "quote": "figure img { width: 100%; max-width: 30rem; height: auto; display: block; margin: 0 auto; }",
+      "problem": "Figure 21.2 (ch21_01_chart.svg, intrinsic width 431 pt = 575 px) is capped at 30rem = 480 px, so its 8 pt labels show at about 9 px on a desktop and at about 5 px in a 320 px frame (checked in headless Chrome), where the chart cannot be read without zooming. Not a WCAG failure (the long description carries every branch, and the SVG zooms), but the section's main tool is unreadable on a phone.",
+      "rule": "packet §10 item 2 (the chart must read); figures_and_accessibility.md §3 (8-9 pt labels)",
+      "suggested_fix": "A style-file change, not a section edit: a per-file rule like the existing kamerlingh_onnes one, e.g. figure img[src*=\"ch21_01_chart\"] { max-width: 44rem; min-width: 36rem; } inside a keyboard-focusable horizontal scroll container (as the data tables have), or a link to open the SVG at full size. The orchestrator decides.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B2",
+      "category": "build",
+      "severity": "should-fix",
+      "file": "sandboxes/s211/src/ch21_01.tex",
+      "line": 184,
+      "quote": "\\setlength{\\columnwidth}{0.8\\textwidth}% \\figimage uses \\columnwidth; labels at about 8.5 pt",
+      "problem": "Measured in book_print.pdf page 12: the chart's question text prints at 7.46 pt and its subscripts at 5.6 pt, not 8.5 pt as the comment says; the figure is drawn at 7.97 pt and scaled down to 0.8 of the text width. The rule asks for 8-9 pt at final size.",
+      "rule": "figures_and_accessibility.md §3 (fonts 8-9 pt at final size)",
+      "suggested_fix": "Set the chart at its natural width (6.07 in, about 0.88\\textwidth, which still fits the 6.9 in text block), so labels print at 8 pt; or let the requested \\figimagewide do this.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "build",
+      "severity": "should-fix",
+      "file": "sandboxes/s211/src/ch21_01.tex",
+      "line": 231,
+      "quote": "Bromochlorofluoromethane, CHBrClF, with",
+      "problem": "In print (page 5, left column) LaTeX hyphenates the formula as a word, \"CHBr-\" / \"ClF\"; the inserted hyphen reads as a bond in a chemical formula.",
+      "rule": "formatting.md §6 (typography)",
+      "suggested_fix": "Write \\mbox{CHBrClF} (or $\\mathrm{CHBrClF}$) here and in the other places the formula appears in running text.",
+      "confidence": "high"
+    },
+    {
+      "id": "B4",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s211/src/ch21_01_practice.tex",
+      "line": 40,
+      "quote": "$\\mathrm{H_2N{-}CH_2{-}CH_2{-}NH_2}$",
+      "problem": "Inside math, {-} is a minus sign: the PDF prints minus signs where the rest of the section writes bonds as en dashes (C--H, O--H, H--O--O--H), and the MathML of both editions makes a screen reader say \"minus\" between the groups.",
+      "rule": "figures_and_accessibility.md §7 (content read correctly by assistive technology); consistency with the section's bond dashes",
+      "suggested_fix": "Write it as text with en dashes: H$_2$N--CH$_2$--CH$_2$--NH$_2$ (or \\mbox{} around it to avoid a break).",
+      "confidence": "high"
+    },
+    {
+      "id": "B5",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s211/src/ch21_01.tex",
+      "line": 290,
+      "quote": "Allene, $\\mathrm{H_2C{=}C{=}CH_2}$, has its two",
+      "problem": "Print sets the formula tight, but the HTML edition shows \"H₂C = C = CH₂\" with relation spacing around each = (seen at 320 px), while ClHC=CHCl in the next sentence is plain text and tight.",
+      "suggested_fix": "Write it as text like the dichloroethene: H$_2$C=C=CH$_2$.",
+      "confidence": "high"
+    },
+    {
+      "id": "B6",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s211/src/ch21_01.tex",
+      "line": 318,
+      "quote": "perpendicular to the O--O bond at its midpoint",
+      "problem": "In print (page 6, right column) the line breaks after the en dash, \"to the O–\" / \"O bond\".",
+      "suggested_fix": "O\\nobreakdash--O or \\mbox{O--O} here (lines 293 and 318).",
+      "confidence": "high"
+    },
+    {
+      "id": "B7",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s211/figures/src/ch21_01_elements.tex",
+      "quote": "C₃ axis (z) / through N, toward / the viewer",
+      "problem": "In panel (b) the third label line, \"the viewer\", sits within about 1 pt of the lower-right H circle and just above the N–H bond (PDF zoom at 600 dpi; in the SVG the bond runs right under \"the\"). No overlap, but the label crowds the atom.",
+      "rule": "figures_and_accessibility.md §3 (labels must not overlap curves)",
+      "suggested_fix": "Move the label block up by about one line (anchor it at the ring's upper right) or shorten it to two lines.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B8",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s211/html/Ch21.S1.html",
+      "quote": "E, C₃, C₃² / , and a reflection in each of its three planes",
+      "problem": "Outside my section's files: in the HTML at 320 px a comma after inline math wraps to the start of the next line (also \"a σh\" / \", so its group is C2h\" in Example 21.1). LaTeXML puts the punctuation outside the math element, so the browser may break between them; this affects every section.",
+      "suggested_fix": "postprocess_html.py: wrap an inline math element and the punctuation that follows it in a white-space: nowrap span (book-wide; orchestrator's call).",
+      "confidence": "medium"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "checker": "numbers",
+  "section": "2.4",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "f4f9cc230ec55510a25be4941ad36ca0acdb0c62fbcdf52f90bac1056961cf81",
+    "spec/style_guide.md": "db4f4ae36a09c17ba14e892d9197079d46d05f334bd395b15a91e782a5f0d396",
+    "spec/formatting.md": "006a8a4968794bdffbe0e966f376123f807ae0300829a23365e72a6803da90df",
+    "spec/notation.md": "9ceeb7b8f877c03f3a2c5215f470220325a59c0164554cac176612fe30753337",
+    "spec/figures_and_accessibility.md": "c18dccfb66ff54adb4b1b6a59642974c128fbd1accced0657a11b57a22ec88d2",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_numbers.md": "8c4424b43e9d5a13994bd40177ac9f124cceb39339e5df25a81149754eefcc6d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/ch02/02-04/packet.md": "57eff3735aa090189c8bd110c32b8a981d863f6d80ec3f33d0e2841645c11b93"
+  },
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "error",
+      "file": "sandboxes/s24/compute/ch02/ch02_04.py",
+      "line": 408,
+      "quote": "The solid adiabat is steeper everywhere.",
+      "problem": "False for the plotted range. The adiabat's slope magnitude, gamma p_ad/V, exceeds the isotherm's, p_iso/V, only for V < V_i gamma^(1/(gamma-1)) = 11.6 L; at 20.0 L the slopes are 0.0504 and 0.0626 bar per L, so the isotherm is the steeper curve over the right half of the figure. The figure's own CSV shows this (from 11.81 L on, the isotherm's pressure drop per step is the larger one). This sentence reaches the reader as the figure's long description (s24-fig-long).",
+      "rule": "figures_and_accessibility.md §5 (long description states what a sighted reader would take from the figure)",
+      "suggested_fix": "Replace with \"The solid adiabat lies above the isotherm at smaller volumes, is steeper where the two cross at state i, and lies below it at larger volumes,\" or \"steeper at state i\".",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s24/src/ch02_04_solutions.tex",
+      "line": 25,
+      "quote": "\\SI{\\val{s24-e3-n}}{\\mole}\\times\\SI{\\val{s24-cvm-mono}}{\\joule\\per\\kelvin\\per\\mole}\n\\times(\\SI{\\val{s24-e3-dT}}{\\kelvin})$ ${}=\\SI{\\val{s24-e3-w}}{\\kilo\\joule}$",
+      "problem": "The printed factors give 2.00 mol × 12.47 J K⁻¹ mol⁻¹ × (−208 K) = −5.19 kJ, but the printed result is −5.18 kJ (computed from the unrounded ΔT = −207.7 K). A student who multiplies the printed numbers cannot reproduce the answer.",
+      "rule": "formatting.md §10 (solution steps with every number from the script; question, solution and answer cannot disagree)",
+      "suggested_fix": "Print ΔT with one more digit (−207.7 K) in this line, or compute s24-e3-w from the rounded intermediates.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s24/src/ch02_04_solutions.tex",
+      "line": 88,
+      "quote": "${}=\\SI{\\val{s24-cvm-air}}{\\joule\\per\\kelvin\\per\\mole}\\times\\SI{\\val{s24-p2-dT}}{\\kelvin}$\n${}=\\SI{\\val{s24-p2-w}}{\\kilo\\joule\\per\\mole}$",
+      "problem": "The printed factors give 20.79 J K⁻¹ mol⁻¹ × 143 K = 2.97 kJ mol⁻¹, but the printed result is 2.98 kJ mol⁻¹ (from the unrounded ΔT = 143.4 K). The same 2.98 is reused for the heat in (b).",
+      "rule": "formatting.md §10",
+      "suggested_fix": "Print ΔT as 143.4 K here (one more digit), or derive s24-p2-w from the printed intermediates.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s24/src/ch02_04.tex",
+      "line": 336,
+      "quote": "${}=\\SI{\\val{s24-qe-Tf}}{\\kelvin}$, which is \\SI{\\val{s24-qe-dT}}{\\kelvin} cooler.",
+      "problem": "The printed values give 288.15 K − 278.4 K = 9.75 K, which a reader rounds to 9.8 K; the text prints 9.7 K (from the unrounded 278.44 K).",
+      "rule": "formatting.md §7 (the text never re-rounds by hand; printed steps should reproduce)",
+      "suggested_fix": "Print T_f as 278.44 K, or compute s24-qe-dT from the rounded T_f.",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "units",
+      "severity": "suggestion",
+      "file": "sandboxes/s24/src/ch02_04_solutions.tex",
+      "line": 72,
+      "quote": "$-p_\\mathrm{ex}\\Delta V=-\\SI{\\val{s24-p1-pf}}{\\bar}\\times\\SI{\\val{s24-p1-dV}}{\\litre}$ gives the\nsame work.",
+      "problem": "The product is −13.4 bar L, which equals −1.34 kJ only through 1 bar L = 100 J; the conversion is not stated, so the check does not visibly give \"the same work\" in kJ.",
+      "rule": "style_guide.md §5 (show every step, check dimensions)",
+      "suggested_fix": "Add \"= −13.4 bar L = −1.34 kJ, since 1 bar L = 100 J\" with the values through \\val.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s24/src/ch02_04.tex",
+      "line": 149,
+      "quote": "in rotation, $\\gamma=\\frac{7}{5}=\\val{s24-g-lin}$ and the exponent is \\val{s24-gm1-air}.",
+      "problem": "The model exponent 7/5 − 1 for a linear molecule is printed with the key for air's registry gamma; the same happens in the solution of exr-ch02-adi-gamma (line 6, s24-gm1-air) and of exr-ch02-adi-n2 (line 43, s24-rcp-air for nitrogen with gamma = s24-g-lin). The values agree today only by the script's assertion; if the air entry changes, the model exponent would silently follow it.",
+      "rule": "CLAUDE.md hard rule 1 (values from the computation that defines them)",
+      "suggested_fix": "Add s24-gm1-lin and s24-rcp-lin keys computed from G_LIN and use them for the linear-molecule and nitrogen cases.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s24/registry/data.json",
+      "line": 1076,
+      "quote": "Table and equation numbers below were not checked against the printed report (the 2026-11-11 fetch of the PDF exceeded the size limit); registry checker please confirm.",
+      "problem": "I could not confirm the locators either: the NTRS PDF exceeds the fetch limit and the DTIC copy returns 403. The values themselves (T0 = 288.15 K, p0 = 101325 Pa, L = −6.5 K per km for 0–11 km, R* = 8.31432 J K⁻¹ mol⁻¹, g0' = 9.80665) are the standard's well-known defining values and reproduce 89874 Pa at 1 km geopotential altitude, but the 'Table 4' and 'Section 1.2' citations, and the missing page numbers, remain unverified.",
+      "rule": "checker_numbers.md (check each registry value against its stated source); style_guide.md §10",
+      "suggested_fix": "Have the orchestrator or editor open the printed report once and confirm or correct the table, section and page locators, then remove the _note.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N8",
+      "category": "style",
+      "severity": "should-fix",
+      "file": "sandboxes/s24/src/ch02_04.tex",
+      "line": 49,
+      "quote": "When \\SI{\\val{s24-mc-n}}{\\mole} of argon inside adiabatic walls pushes\nout a piston and does \\SI{\\val{s24-mc-wmag}}{\\joule} of work, so that $w=-\\SI{\\val{s24-mc-wmag}}{\\joule}$.",
+      "problem": "Outside my categories: the sentence has no main clause (\"When X does work, so that w = ...\"), so the example's setup does not parse.",
+      "rule": "style_guide.md §3",
+      "suggested_fix": "\"Suppose 1.00 mol of argon inside adiabatic walls pushes out a piston and does 500 J of work, so that w = −500 J.\"",
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "checker": "build",
+  "section": "10",
+  "scope": "Version 2 edit of Chapter 10 in sandboxes/v2c10 (short book, Chapter 10 only), against v1.0; changelog work/v2/changelog/ch10.md. Build checker, Opus 5.5 (claude-opus-5-5), 2026-11-22. Both editions rebuilt by this checker (print 00:37-00:58, HTML 00:59-01:10 ET). Changed HTML pages: Ch10.html (opener), Ch10.S1-S5, Ch10.Sx1 (summary), Ch10.Sx2 (practice), Chx6.Sx1 (Chapter 10 solutions), idx.html (new index entry).",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06",
+    "spec/voice_textbook.md": "b3ccdfd48e042615",
+    "spec/style_guide.md": "05672ad60e3a7705",
+    "spec/formatting.md": "cac7f46d71128147",
+    "spec/notation.md": "9dbec84246290b16",
+    "spec/figures_and_accessibility.md": "f0953a02d23e0c7a",
+    "agents/checker_build.md": "366e13353647409f",
+    "agents/flag_schema.json": "68668c2407e70d56",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05",
+    "work/v2/prompts/checkers.md": "4210bccad23f3099",
+    "work/v2/decisions.md": "874794a355cf865b"
+  },
+  "checks": {
+    "regression": "python -I work/v2/regression/compare.py work/v2/regression/v1 sandboxes/v2c10 --chapters 10 --changelog work/v2/changelog/ch10.md: 'Differences: 98; untraced: 0'.",
+    "print_build": "build_print.ps1 ran to completion (21 min 40 s on a loaded machine): 71 pages, as in the v1 short book. Log: no undefined references, no LaTeX error; one Overfull hbox (1.30704pt too wide) at ch10_01.tex lines 261-272 (Table 10.1 header), identical in the v1 full-book log (book/book_print.log line 3632), so not a change. Print pp. 30 and 32 looked at: the NO, HBr and Lindemann mechanism displays set with labels in a second aligned column, '(1, -1), fast' and '(2), slow', no collision with the text.",
+    "verapdf_ua2": "PASS sandboxes\\v2c10\\book_print.pdf ua2",
+    "column_gaps": "python -I tools/column_gaps.py sandboxes/v2c10/book_print.pdf (whole PDF): '0 column(s) with a gap over 10% of the text height'",
+    "html_build": "build_html.ps1 ran to completion (11 min 8 s): 'Conversion complete: No obvious problems'; 10 'No image processing module found for image sizing' warnings, as in earlier builds; postprocess: Ch10.S1-S5 'h1: 1', box titles 3/3/3/4/3, leftovers 0 on every page.",
+    "axe": "axe-core 4.14 in headless Chrome (tools/axe/headless_axe.mjs with a copy of audit_all.js filtered to Ch10.*, Chx6.Sx1 and idx, also collecting incompletes), served by a local http.server on 127.0.0.1:8817 (stopped afterward; axe.min.js removed from html/). Tags wcag2a, wcag2aa, wcag21a, wcag21aa, best-practice; 320 and 1000 px; details closed and open: 10 pages, 40 runs, 0 violations, no page wider than 320 px. Incomplete: color-contrast only (32 page-runs; math glyphs, as in every chapter).",
+    "reflow_320_per_element": "python -I tools/v2_reflow_check.py sandboxes/v2c10/html Ch10 Ch10.S1 Ch10.S2 Ch10.S3 Ch10.S4 Ch10.S5 Ch10.Sx1 Ch10.Sx2 Chx6.Sx1 idx: 'SUMMARY: 10 pages checked in 5 s (0 missing, 0 errors); 0 with page-level overflow; FAIL 0, OVERHANG 4, OK-SCROLL 7'. The same check on v1 (book/html, Ch10 pages and the v1 solutions page Chx6.Sx11) gives the identical 4 OVERHANG and 7 OK-SCROLL on the same elements, plus one PAGE OVERFLOW (322 > 320, the inline chain [B]/[A] = ... in the prc-ch10-seq-rds solution) that the v2 split (NEW-ch10-3) removes. The new mechanism labels ('(1, -1), fast') are a span beside the math, not mtext, and do not wrap or overflow.",
+    "figures": "Only fig-ch10-arr-plot (ch10_04_plot) changed in its drawing: rendered at 300 dpi in color and grayscale; canister A large open circles, canister B small open squares on top, both visible at every temperature including 331 K and 312 K, no overlapping labels, direct text key 'circles: canister A / squares: canister B', palette series 2 and 3 (steel blue, dark gold) plus garnet line; fonts ArialMT and Arial-ItalicMT embedded as TrueType (Type0). Its CSV is byte-identical to v1. ch10_04_curved.csv gains the two error-bar columns (PC-835), shown in the HTML data table of Figure 10.9 (#Ch10.F9) with scope=col headers; the table scrolls inside its focusable container (680 px in 298 px). Every other figure SVG is identical to v1 apart from metadata. Alt texts of all eight Chapter 10 figures present in HTML (130-157 characters; unchanged); the changed long descriptions s104-fig1-long ('large open circles', 'small open squares') match the rendered figure, and the deleted 'data table in the details' sentences no longer appear in the PDF or HTML. Caption of Figure 10.7 says only 'circles and squares', consistent with the new markers.",
+    "index_and_links": "idx.html carries the new entry 'lifetime, first-order decay' (PC-748, wording as the triage asked). The two new conceptual items (prc-ch10-tim-concept, prc-ch10-arr-concept) have their ids in Ch10.Sx2 and their solutions in Chx6.Sx1 link back to them, the same pattern as every v1 item in this sandbox."
+  },
+  "flags": [],
+  "notes_for_editor": [
+    "Pre-existing, not a change (identical in v1): at 320 px four display equations stick out of their paragraph into the margin but stay inside the viewport (OVERHANG): Ch10.S1 the k align group of Example 10.1 (304 px in 298) and [CH4] = x_CH4 p/(k_B T) in the methane box (274 in 261); Ch10.S3 Eq. 10.17 (308 in 298); Ch10.S5 Eq. 10.25 (271 in 266). Under the strict reading of the brief these would be book-level CSS items, not Chapter 10 edits.",
+    "Box titles in this sandbox still print without the colon of formatting.md §5 ('Example 10.5 Where the hydrogen-bromine rate law comes from', 'In practice Methane in cold air'), and practice items do not yet link forward to their solutions: both are book-level changes from the infrastructure merge, not in this sandbox; not flagged."
+  ]
+}

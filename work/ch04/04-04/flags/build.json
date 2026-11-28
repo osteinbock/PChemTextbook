@@ -1,0 +1,72 @@
+{
+  "checker": "build",
+  "section": "4.4",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_build.md": "2cf99a0fbd52ef4a26dfc5bc5f3631ad508a1efefb6b6c853db49883a0d13233",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a",
+    "work/ch04/04-04/packet.md": "67b75e297115550a0667ff2071c2e7bfeb99e7bd9044b70e3bb24a37c6c93bb5"
+  },
+  "summary": {
+    "build_figures": "ok (compute script ran; ch04_04_heptane PDF, SVG and CSV regenerated 2026-11-12 12:18)",
+    "build_print": "lualatex x3 + makeindex without errors; no Overfull or undefined references; veraPDF 1.30.4: PASS sandboxes/s44/book_print.pdf ua2",
+    "pdf_alt_text": "figure StructElem /Alt holds the alt text followed by the long description, literal Unicode, numbers resolved",
+    "build_html": "LaTeXML: Conversion complete: No obvious problems (only the known image-size warnings); postprocess: Ch4.S4 h1 1, box titles 4, leftovers 0",
+    "axe": "axe-core 4.14 via tools/axe/audit_all.js, FILTER /^(Ch4\\.S4|Ch4|Ch4\\.Sx\\d+|Chx\\d+(\\.Sx\\d+)?|idx)\\.html$/: {pages: 10, runs: 40, viol: [], overflow: []} (320 px and 1000 px, details closed and open)",
+    "other_html_checks": "heading order h1>h2>h3 with no skips; no duplicate ids; no broken in-page anchors; all 9 solution links in Chx1.Sx3 resolve to anchors in Ch4.Sx2; CSV link resolves; table 4.1 has a th header row; no TeX leftovers in visible text"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s44/compute/ch04/ch04_04.py",
+      "line": 479,
+      "quote": "ax2.text(T298 - 9, S_total + 4, dec(S_total, 1), ha=\"right\", va=\"bottom\", fontsize=7.5)",
+      "problem": "The value label 327.4 in panel (b) of Figure 4.1 touches and overlaps the top axis line of the panel: its digits cross the spine in the PDF (crop rendered at 400 dpi) and in the SVG as the browser draws it. The y range ends at 350 and the label's bottom sits at 331.4.",
+      "rule": "figures_and_accessibility.md §3 (labels must not overlap curves, each other or the axes)",
+      "suggested_fix": "Place the label beside or below the end point (for example va=\"top\" with an offset below the curve, or to the left at S_total - 15), or raise the y limit; render again and look.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s44/src/ch04_04.tex",
+      "line": 462,
+      "quote": "$\\Delta_\\mathrm{r}S^\\circ=2S_\\mathrm{m}^\\circ(\\mathrm{NH_3})-S_\\mathrm{m}^\\circ(\\mathrm{N_2})\n-3S_\\mathrm{m}^\\circ(\\mathrm{H_2})$",
+      "problem": "This inline chain is one math piece; at 320 px it is 277 px wide in the Quick example's 263 px text column, so it runs 14 px past the column into the box padding, and the following \", that is,\" starts a new line with the comma. No page-level horizontal scroll results (axe overflow check passes), but it is the one inline equation in the section that does not fit its column.",
+      "rule": "formatting.md, 'Equations must reflow at 320 px' (split long inline chains at relation signs)",
+      "suggested_fix": "Split at the relation sign and the minus signs as the solutions file does: $\\Delta_\\mathrm{r}S^\\circ=2S_\\mathrm{m}^\\circ(\\mathrm{NH_3})$ ${}-S_\\mathrm{m}^\\circ(\\mathrm{N_2})$ ${}-3S_\\mathrm{m}^\\circ(\\mathrm{H_2})$.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s44/compute/ch04/ch04_04.py",
+      "quote": "Two stacked graphs for n-heptane: heat capacity over temperature against temperature, shaded underneath, and the entropy rising from zero with a step at melting.",
+      "problem": "The alt text (s44-fig-alt) is 161 characters, a little over the about-150 limit, and it describes the panels more than it states the message.",
+      "rule": "figures_and_accessibility.md §5 (one sentence of at most about 150 characters, kind of figure and its message)",
+      "suggested_fix": "For example: \"Two graphs for n-heptane: the shaded area under C_p/T against T, plus a step at melting, adds up to its absolute entropy.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "B4",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s44/src/ch04_04.tex",
+      "line": 226,
+      "quote": "\\val{s44-hep-debye-diff}~$\\mathrm{J\\,K^{-1}\\,mol^{-1}}$",
+      "problem": "In the HTML edition at 320 px the number and its unit break across lines (\"... at 20 K, 0.5\" / \"J K⁻¹mol⁻¹ more than ...\"), and the math-mode unit is set tighter than the \\SI units around it. The same number~$unit$ pattern appears at lines 192, 196 and 247 and in the solutions (lines 15, 18, 20, 76).",
+      "rule": "formatting.md §7 (a space separates a number from its unit; units with exponents in math mode)",
+      "suggested_fix": "Write these as \\SI{\\val{...}}{\\joule\\per\\kelvin\\per\\mole} (or \\joule\\per\\kelvin\\squared\\per\\mole), as the rest of the section does, so number and unit stay together in both editions.",
+      "confidence": "medium"
+    }
+  ]
+}

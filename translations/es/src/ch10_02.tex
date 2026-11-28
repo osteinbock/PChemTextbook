@@ -1,0 +1,505 @@
+% Sección 10.2 Concentración en función del tiempo (traducción al español, 2026-11-24; de book/src/ch10_02.tex, commit 0130b9a0).
+% Cada número llega por \val{s102-...} desde compute/ch10/ch10_02.py.
+% Las expresiones largas en línea se parten en los signos de relación para que se reacomoden a 320 px.
+\section{Concentración en función del tiempo}\label{sec-ch10-time}
+\keyidea{Integrar una ley de velocidad da la composición en cualquier instante; un decaimiento de
+primer orden se reduce a la mitad en un tiempo fijo, la semivida $\ln 2/k$, y la gráfica que se
+mantiene recta a lo largo de varias semividas identifica el orden.}
+Tras una dosis oral del antibiótico amoxicilina, la mitad del fármaco presente en el organismo ha
+desaparecido al cabo de \SI{\val{s102-amx-th}}{\minute}, y la mitad de lo que queda, al cabo de los
+\SI{\val{s102-amx-th}}{\minute} siguientes. El patrón se repite hasta la dosis siguiente, y es la
+firma de una reacción de primer orden. Una ley de velocidad como la ecuación~\ref{eq-ch10-rat-law}
+da la velocidad en un instante a partir de las concentraciones en ese instante; integrarla en el
+tiempo da las propias concentraciones en cualquier instante posterior. Para las reacciones de
+primer orden, de segundo orden y de orden cero, la integración da tres curvas distintas, y cada una
+se convierte en una recta en su propio tipo de gráfica. La semivida que define el decaimiento de
+primer orden es el número que citan por igual un farmacéutico, un arqueólogo y un químico de la
+atmósfera.
+
+\subsection{Decaimiento en una fracción fija por unidad de tiempo}
+
+Consideremos una reacción A $\rightarrow$ productos en la que cada molécula de A reacciona
+independientemente de las demás, con la misma probabilidad por unidad de tiempo. Cuando hay el
+doble de moléculas, reacciona el doble por segundo, de modo que la velocidad es proporcional a la
+concentración de A. La velocidad de reacción se define mediante los coeficientes estequiométricos
+(sección~\ref{sec-ch10-rates}),
+\[
+  v=\frac{1}{\nu_\mathrm{J}}\frac{\mathrm{d}[\mathrm{J}]}{\mathrm{d}t}.
+\]
+Para el reactivo, $\nu_\mathrm{A}=-1$, de modo que la ley de velocidad de una
+\term{reacción de primer orden} es
+\[
+  v=-\frac{\mathrm{d}[\mathrm{A}]}{\mathrm{d}t}=k[\mathrm{A}],
+\]
+donde $k$ es la constante de velocidad de primer orden, en $\mathrm{s^{-1}}$ o en cualquier otra
+unidad recíproca de tiempo. Se trata de una ecuación diferencial, porque da la pendiente de
+$[\mathrm{A}]$ en función de $t$ en términos de la propia $[\mathrm{A}]$. Para hallar
+$[\mathrm{A}]$ en función del tiempo, llevamos todos los términos en $[\mathrm{A}]$ al miembro izquierdo y todos los términos en $t$
+al derecho, $\mathrm{d}[\mathrm{A}]/[\mathrm{A}]=-k\,\mathrm{d}t$. Después integramos ambos miembros
+desde el comienzo de la reacción, donde $t=0$ y la concentración es $[\mathrm{A}]_0$, hasta un
+instante posterior $t$, donde la concentración es $[\mathrm{A}]$,
+\begin{align*}
+  \int_{[\mathrm{A}]_0}^{[\mathrm{A}]}\frac{\mathrm{d}[\mathrm{A}]}{[\mathrm{A}]}
+    &=-k\int_0^t\mathrm{d}t,\\
+  \ln\frac{[\mathrm{A}]}{[\mathrm{A}]_0}&=-kt.
+\end{align*}
+
+\begin{mathnote}
+Reunir cada variable en su propio miembro de la ecuación se llama separar las variables, como en la
+sección~\ref{sec-ch06-boundaries}; cada miembro puede integrarse entonces por separado, siempre que
+ambos se integren entre límites que se correspondan. La integral de $1/x$ es $\ln x$, porque la
+derivada de $\ln x$ es $1/x$ (la sección~\ref{sec-ch00-calculus} repasa las integrales). Aquí $x$
+representa $[\mathrm{A}]$, de modo que el miembro izquierdo da
+$\ln[\mathrm{A}]-\ln\mathord{[\mathrm{A}]_0}$. Una diferencia de logaritmos es el logaritmo de un
+cociente, así que esto es $\ln([\mathrm{A}]/[\mathrm{A}]_0)$. A la derecha, $k$ es una constante y
+sale fuera de la integral, y $\int_0^t\mathrm{d}t=t$.
+\end{mathnote}
+
+Aplicando la exponencial en ambos miembros, lo que deshace el logaritmo
+(sección~\ref{sec-ch08-constant}), y multiplicando por $[\mathrm{A}]_0$, obtenemos la
+concentración en cualquier instante,
+\begin{equation}
+  [\mathrm{A}]=[\mathrm{A}]_0\,\mathrm{e}^{-kt}.
+  \label{eq-ch10-tim-first}
+\end{equation}
+Es el primero de los resultados que suelen llamarse leyes de velocidad integradas, y describe todo
+proceso de primer orden, desde la eliminación de un fármaco hasta la desintegración radiactiva.
+Derivándolo se comprueba que es solución de la ley de velocidad de la que partimos.
+
+\begin{mathnote}
+Por la regla de la cadena, la derivada de $\mathrm{e}^{-kt}$ es la derivada de la exponencial, la
+propia $\mathrm{e}^{-kt}$, multiplicada por la derivada de $-kt$, que es $-k$. Por tanto, al derivar
+la ecuación~\ref{eq-ch10-tim-first} se obtiene
+$\mathrm{d}[\mathrm{A}]/\mathrm{d}t=-k[\mathrm{A}]_0\mathrm{e}^{-kt}$ ${}=-k[\mathrm{A}]$, la ley
+de velocidad. La exponencial es la función cuya pendiente es un múltiplo fijo de su propio valor, y
+el factor que la precede, $[\mathrm{A}]_0$, queda fijado por el valor en $t=0$, donde
+$\mathrm{e}^0=1$.
+\end{mathnote}
+
+Según la ecuación~\ref{eq-ch10-tim-first}, una reacción de primer orden elimina la misma fracción
+de A en cada intervalo de tiempo de igual duración, por mucho o poco que quede. En un intervalo
+$\Delta t$, la concentración se multiplica por $\mathrm{e}^{-k\Delta t}$, empiece donde empiece el
+intervalo. El tiempo en el que desaparece la mitad de A es la \term{semivida},
+$t_{1/2}$. Al poner $[\mathrm{A}]=[\mathrm{A}]_0/2$ en la
+ecuación~\ref{eq-ch10-tim-first} se obtiene $\mathrm{e}^{-kt_{1/2}}=1/2$, y, tomando logaritmos,
+$-kt_{1/2}=\ln(1/2)$ ${}=-\ln 2$, porque $\ln(1/x)=-\ln x$, de modo que
+\begin{equation}
+  t_{1/2}=\frac{\ln 2}{k},
+  \label{eq-ch10-tim-half1}
+\end{equation}
+donde $\ln 2=\val{s102-ln2}$. La concentración inicial no aparece, así que una reacción de primer
+orden tarda el mismo tiempo en reducirse a la mitad sea cual sea la concentración de la que parta.
+Con $k=\ln 2/t_{1/2}$, la fracción que queda en cualquier instante es
+$\mathrm{e}^{-kt}=(\mathrm{e}^{-\ln 2})^{t/t_{1/2}}$ ${}=(1/2)^{t/t_{1/2}}$, usando
+$\mathrm{e}^{ab}=(\mathrm{e}^{a})^{b}$. Así pues, la fracción que queda es $1/2$ elevado al número
+de semividas, $t/t_{1/2}$, sea este un número entero o no.
+
+En los dos extremos de la escala de tiempo, la exponencial toma formas sencillas. Su patrón natural
+de medida es el tiempo de vida $1/k$\index{tiempo de vida!decaimiento de primer orden}, el tiempo
+en el que la concentración disminuye en un factor $\mathrm{e}$. A tiempos cortos comparados con
+$1/k$, la exponencial se mantiene cerca de su tangente en $t=0$, $\mathrm{e}^{-kt}\approx1-kt$, y
+la concentración disminuye a lo largo de una línea casi recta de pendiente $-k[\mathrm{A}]_0$, cuyo
+valor absoluto $k[\mathrm{A}]_0$ es la velocidad inicial de la sección~\ref{sec-ch10-rates}. Para
+la amoxicilina, $k=\ln 2/t_{1/2}$ ${}=\SI{\val{s102-amx-k}}{\per\minute}$, y al cabo de
+\SI{\val{s102-amx-ts}}{\minute} la recta predice que queda una fracción \val{s102-amx-lin} de la
+dosis, frente a \val{s102-amx-exp} según la exponencial.
+
+La misma aproximación da una lectura directa de la constante de velocidad. En un intervalo
+$\Delta t$ corto comparado con $1/k$, la fracción de A que reacciona, $1-\mathrm{e}^{-k\Delta t}$,
+es cercana a $k\Delta t$, de modo que $k$ es casi la fracción que se pierde por unidad de tiempo.
+Para la amoxicilina, la fracción que se pierde en un minuto es el \val{s102-amx-pmin}\,\% del
+fármaco presente, tanto si el organismo contiene una dosis completa como un pequeño resto. A tiempos
+largos, en cambio, la concentración se acerca a cero pero nunca lo alcanza en un tiempo finito,
+porque cada intervalo elimina solo una fracción de lo que hay.
+
+Un ejemplo químico en fase gaseosa es la disociación
+$\mathrm{N_2O_5}\rightarrow\mathrm{NO_2}+\mathrm{NO_3}$. En nitrógeno a alta presión y a
+\SI{\val{s102-T}}{\kelvin}, su constante de velocidad es
+$\val{s102-n5-k-m}\times10^{\val{s102-n5-k-e}}\ \mathrm{s^{-1}}$, de modo que
+$t_{1/2}=\SI{\val{s102-n5-th}}{\second}$. Esa semivida describe el decaimiento solo cuando el
+$\mathrm{NO_3}$ se elimina tan deprisa como se forma, por ejemplo mediante un exceso de monóxido de
+nitrógeno. De lo contrario, el $\mathrm{NO_2}$ y el $\mathrm{NO_3}$ se recombinan para dar
+$\mathrm{N_2O_5}$, y la descomposición neta $2\,\mathrm{N_2O_5}\rightarrow4\,\mathrm{NO_2}+\mathrm{O_2}$
+en un matraz cerrado es mucho más lenta que la etapa de disociación.
+
+La desintegración radiactiva es el caso más puro de la imagen con la que empezó este apartado.
+Cada núcleo se desintegra independientemente de los demás, con una probabilidad fija por unidad de
+tiempo que la temperatura y el enlace químico apenas cambian. El número de núcleos que se
+desintegran por segundo, $-\mathrm{d}N/\mathrm{d}t$, es la actividad de la muestra. Como todos los
+núcleos tienen la misma probabilidad de desintegrarse, la actividad es proporcional al número $N$
+de núcleos presentes, $-\mathrm{d}N/\mathrm{d}t=kN$. La misma integración da $N=N_0\mathrm{e}^{-kt}$,
+con $N_0$ el número en $t=0$ y la semivida $\ln 2/k$.
+
+\subsection{Rectas en una gráfica semilogarítmica}
+
+Una exponencial es difícil de juzgar a simple vista, mientras que una recta es fácil. Tomando el
+logaritmo natural de la ecuación~\ref{eq-ch10-tim-first} se obtiene
+\[
+  \ln[\mathrm{A}]=\ln\mathord{[\mathrm{A}]_0}-kt,
+\]
+de modo que una gráfica de $\ln[\mathrm{A}]$ en función de $t$, una gráfica semilogarítmica
+(sección~\ref{sec-ch00-calculus}), es una recta de pendiente $-k$. Dentro del logaritmo,
+$[\mathrm{A}]$ representa la concentración dividida por su unidad, como en la
+sección~\ref{sec-ch10-rates}. En la figura~\ref{fig-ch10-tim-first}, el mismo decaimiento de primer
+orden se dibuja con ejes lineales y con un eje logarítmico. Con ejes lineales, la curva baja cada
+vez más despacio; con el eje logarítmico es una recta, igual que el logaritmo de una presión de
+vapor disminuía de forma casi lineal con $1/T$ en la sección~\ref{sec-ch06-boundaries}.
+
+\begin{mathnote}
+El logaritmo deshace la exponencial, $\ln\mathrm{e}^{-kt}=-kt$ (sección~\ref{sec-ch08-constant}),
+de modo que, con la regla del logaritmo de un producto (sección~\ref{sec-ch10-rates}),
+$\ln([\mathrm{A}]_0\mathrm{e}^{-kt})=\ln\mathord{[\mathrm{A}]_0}-kt$. Un eje logarítmico, como el
+eje vertical de la figura~\ref{fig-ch10-tim-first}b, se rotula en potencias de diez, pero muestra la
+misma recta, porque un cambio de base solo cambia la escala del eje. En un eje así, pasos
+verticales iguales son factores iguales. Por eso cada reducción a la mitad ocupa la misma distancia
+horizontal, una semivida, y cada factor de diez ocupa $\ln 10/\ln 2=\val{s102-dec-n}$ semividas,
+porque cada semivida reduce el logaritmo en $\ln 2$ y un factor de diez lo reduce en $\ln 10$.
+\end{mathnote}
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch10_02_first}{\val{s102-f1-alt}}{\val{s102-f1-long}}
+  \caption{Un decaimiento de primer orden se reduce a la mitad en tiempos iguales, de modo que en un
+  eje logarítmico es una recta. La curva es la fracción de una dosis de amoxicilina que queda en el
+  organismo, calculada con la semivida de eliminación en adultos, \SI{\val{s102-amx-th}}{\minute}.
+  Se considera que la dosis se absorbe de una vez, en $t=0$, y se omite el aumento inicial mientras
+  se absorbe una dosis oral real. (a) Los ejes son lineales. Las líneas punteadas marcan las tres
+  primeras semividas, a las \val{s102-amx-thh}, \val{s102-amx-th2h} y
+  \SI{\val{s102-amx-th3h}}{\hour}. (b) El mismo decaimiento en un eje vertical logarítmico, hasta la
+  dosis siguiente, \SI{\val{s102-yt-h}}{\hour} después.}
+  \label{fig-ch10-tim-first}
+\end{figure}
+
+La eliminación de fármacos es el proceso de primer orden más conocido en medicina. Una vez absorbida
+una dosis, los riñones y el hígado eliminan en cada hora una fracción fija del fármaco que queda.
+Por eso la cantidad presente en el organismo decae exponencialmente, y con ella la concentración en
+el plasma sanguíneo. Por simplicidad, la figura~\ref{fig-ch10-tim-first} considera que la dosis se
+absorbe de una vez, en $t=0$, y omite así el aumento inicial del nivel plasmático mientras el
+fármaco todavía se está absorbiendo. Los farmacólogos llaman a la semivida de ese descenso
+\term{semivida de eliminación}. La amoxicilina sale del organismo en su mayor parte sin cambios por
+la orina, y su semivida de eliminación en adultos, \SI{\val{s102-amx-th}}{\minute}, da
+$k=\SI{\val{s102-amx-kh}}{\per\hour}$.
+
+Dos puntos de la recta bastan para hallar la constante de velocidad. Entre los instantes $t_1$ y
+$t_2$, el logaritmo disminuye en $\ln([\mathrm{A}]_1/[\mathrm{A}]_2)$ ${}=k(t_2-t_1)$, de modo que
+$k=\ln([\mathrm{A}]_1/[\mathrm{A}]_2)/(t_2-t_1)$, donde $[\mathrm{A}]_1$ y $[\mathrm{A}]_2$ son las
+concentraciones en esos dos instantes. Solo interviene el cociente de las concentraciones, así que
+un nivel plasmático en cualquier unidad, o la fracción de la dosis, da la misma $k$. En un eje de
+base 10 resulta natural contar décadas, y un descenso de una década es un cociente de diez, de modo
+que $k$ es $\ln 10$ dividido por el tiempo que ocupa una década. Para la amoxicilina, una década
+ocupa \SI{\val{s102-dec-min}}{\minute}, de modo que
+$k=\val{s102-ln10}/(\SI{\val{s102-dec-min}}{\minute})$ ${}=\SI{\val{s102-dec-k}}{\per\minute}$, el
+valor que da la semivida.
+
+La gráfica semilogarítmica es la representación habitual de los farmacólogos por una segunda
+razón. Si cada dosis de amoxicilina se absorbiera de una vez, el nivel disminuiría en un factor de
+aproximadamente \val{s102-yt-fold} entre dos dosis separadas por \SI{\val{s102-yt-h}}{\hour}. Solo un
+eje logarítmico muestra el extremo inferior de ese intervalo con la misma claridad que el superior.
+En el panel (a) de la figura~\ref{fig-ch10-tim-first}, la curva posterior a la tercera semivida
+queda apretada contra el eje del tiempo, mientras que en el panel (b) ocupa la mayor parte de la
+gráfica.
+
+\subsection{Datación por radiocarbono}
+
+Como la desintegración de un núcleo apenas se ve afectada por su entorno, la desintegración
+radiactiva convierte la cinética de primer orden en un reloj. El carbono-14, $\isotope{14}{C}$, se
+forma continuamente en la alta atmósfera, donde los rayos cósmicos convierten en él el nitrógeno, y
+se desintegra en todas partes en la misma fracción fija por año. La producción y la desintegración
+se compensan aproximadamente, de modo que el dióxido de carbono del aire contiene una proporción de
+carbono-14 casi constante. Las plantas absorben este dióxido de carbono, y los animales que se las
+comen incorporan su carbono. Por eso la materia viva contiene carbono-14 en casi la misma
+proporción respecto del carbono ordinario que la atmósfera. Cuando un organismo muere, el
+intercambio cesa, y su carbono-14 se desintegra con una semivida de \val{s102-c-th}~años, sin nada
+que lo reponga. El método de \term{datación por radiocarbono} mide la fracción $N/N_0$ de
+carbono-14 que queda, comparada con la materia viva anterior a la era industrial. Ese nivel
+preindustrial es la referencia del método, porque la quema de combustibles fósiles y los ensayos
+de armas nucleares han cambiado desde entonces la proporción de carbono-14 del aire. Para despejar
+de $N/N_0=\mathrm{e}^{-kt}$ el tiempo transcurrido desde la muerte, tomamos logaritmos,
+$\ln(N/N_0)=-kt$, y usamos $\ln(1/x)=-\ln x$ para obtener
+\[
+  t=\frac{1}{k}\ln\frac{N_0}{N}=\frac{t_{1/2}}{\ln 2}\ln\frac{N_0}{N}.
+\]
+La fracción queda por debajo de una milésima al cabo de diez semividas, \num{\val{s102-c-ten}}~años, de modo
+que las muestras más antiguas contienen demasiado poco carbono-14 para datarlas así.
+
+\begin{example}{Datación de un hogar por su carbón vegetal}
+\label{ex-ch10-tim-charcoal}
+El carbón vegetal del hogar de un asentamiento antiguo contiene, por gramo de carbono, el
+\val{s102-we-pct}\,\% del carbono-14 que contenía la madera viva antes de la era industrial (un
+valor ilustrativo). ¿Hace cuánto tiempo se cortó la madera?
+
+\step{Método} Los núcleos de carbono-14 se desintegran según una cinética de primer orden con
+$t_{1/2}=\val{s102-c-th}$~años, de modo que $k=\ln 2/t_{1/2}$ y $t=(1/k)\ln(N_0/N)$, con
+$N/N_0=\val{s102-we-f}$. Suponemos que la madera partió de ese contenido preindustrial de
+carbono-14; las dataciones por radiocarbono reales se corrigen además con curvas de calibración
+que tienen en cuenta los cambios pasados del contenido de carbono-14 de la atmósfera.
+
+\step{Resolución} Si escribimos el año con su símbolo de unidad, a,
+\begin{eqchain*}
+  k&=\frac{\val{s102-ln2}}{\val{s102-c-th}\ \mathrm{a}}\eqbreak
+   &=\val{s102-c-k-m}\times10^{\val{s102-c-k-e}}\ \mathrm{a^{-1}}.
+\end{eqchain*}
+El logaritmo es $\ln(N_0/N)=\ln(1/\val{s102-we-f})$ ${}=\val{s102-we-ln}$, de modo que
+\begin{eqchain*}
+  t&=\frac{\val{s102-we-ln}}{\val{s102-c-k-m}\times10^{\val{s102-c-k-e}}\ \mathrm{a^{-1}}}\eqbreak
+   &=\val{s102-we-t}\ \mathrm{a}.
+\end{eqchain*}
+La madera se cortó hace unos \val{s102-we-t} años, \val{s102-we-n} semividas, lo que queda entre
+una y dos semividas, como exige una fracción comprendida entre $1/2$ y $1/4$. La edad no depende
+de cuánto carbón vegetal tengamos. Una muestra mayor contiene más núcleos de carbono-14 y presenta
+más desintegraciones por segundo. Sin embargo, la fracción respecto de la referencia es la misma,
+porque todos los núcleos tienen la misma probabilidad de desintegrarse por unidad de tiempo.
+
+\vspace{4pt}
+\step{Ahora usted} Un paciente toma una dosis de amoxicilina cada \SI{\val{s102-yt-h}}{\hour}, y
+puede considerarse que cada dosis se absorbe de una vez. ¿Qué fracción de una dosis queda en el
+organismo cuando se toma la siguiente, y a cuántas semividas corresponde ese tiempo?
+[Resultado: $\val{s102-yt-f-m}\times10^{\val{s102-yt-f-e}}$, es decir, el \val{s102-yt-pct}\,\% de
+la dosis, al cabo de \val{s102-yt-n} semividas]
+\end{example}
+
+\subsection{Cuando dos moléculas deben encontrarse}
+
+En muchas reacciones, dos moléculas deben encontrarse antes de que ocurra nada, y la velocidad
+depende entonces de la frecuencia con que lo hacen. Cuando $2\mathrm{A}\rightarrow$ productos
+transcurre en un único encuentro de dos moléculas de A, algo que solo el experimento puede
+establecer (sección~\ref{sec-ch10-rates}), el número de encuentros por unidad de volumen y de
+tiempo es proporcional al cuadrado de la concentración de A, porque intervienen dos moléculas de A. Por tanto, la
+velocidad es proporcional a $[\mathrm{A}]^2$, y la reacción es una \term{reacción de segundo
+orden}, con la ley de velocidad
+\[
+  v=-\frac{1}{2}\frac{\mathrm{d}[\mathrm{A}]}{\mathrm{d}t}=k[\mathrm{A}]^2,
+\]
+donde $k$ es la constante de velocidad de segundo orden, en $\mathrm{L\,mol^{-1}\,s^{-1}}$. El
+factor $1/2$ procede de la definición de $v$. Como $\nu_\mathrm{A}=-2$, se consumen dos moléculas
+de A cada vez que la reacción tiene lugar una vez, y $[\mathrm{A}]$ disminuye al doble de la
+velocidad con que avanza la reacción. Multiplicando por $-2$ y separando las variables se obtiene
+$\mathrm{d}[\mathrm{A}]/[\mathrm{A}]^2=-2k\,\mathrm{d}t$, que integramos entre los mismos límites
+que antes,
+\begin{align*}
+  \int_{[\mathrm{A}]_0}^{[\mathrm{A}]}\frac{\mathrm{d}[\mathrm{A}]}{[\mathrm{A}]^2}
+    &=-2k\int_0^t\mathrm{d}t,\\
+  -\frac{1}{[\mathrm{A}]}+\frac{1}{[\mathrm{A}]_0}&=-2kt.
+\end{align*}
+
+\begin{mathnote}
+La integral de $1/x^2$ es $-1/x$, lo que podemos comprobar derivando: por la regla de la potencia,
+la derivada de $-x^{-1}$ es $(-1)(-1)x^{-2}=1/x^2$. Entre los límites, el miembro izquierdo es, por
+tanto, $-1/[\mathrm{A}]-(-1/[\mathrm{A}]_0)$, es decir, $-1/[\mathrm{A}]+1/[\mathrm{A}]_0$.
+\end{mathnote}
+
+Pasando los dos inversos a miembros opuestos, obtenemos
+\begin{equation}
+  \frac{1}{[\mathrm{A}]}=\frac{1}{[\mathrm{A}]_0}+2kt,
+  \label{eq-ch10-tim-second}
+\end{equation}
+de modo que una gráfica de $1/[\mathrm{A}]$ en función de $t$ es una recta de pendiente $2k$ y
+ordenada en el origen $1/[\mathrm{A}]_0$. Algunas tablas definen la constante de velocidad de una
+reacción así mediante $-\mathrm{d}[\mathrm{A}]/\mathrm{d}t=k[\mathrm{A}]^2$, sin el $1/2$; su $k$
+es el doble de la nuestra, y su solución lleva $kt$ en lugar de $2kt$. Al poner
+$[\mathrm{A}]=[\mathrm{A}]_0/2$ en la ecuación~\ref{eq-ch10-tim-second} se obtiene
+$2/[\mathrm{A}]_0=1/[\mathrm{A}]_0+2kt_{1/2}$, de modo que $1/[\mathrm{A}]_0=2kt_{1/2}$, y la
+semivida es
+\begin{equation}
+  t_{1/2}=\frac{1}{2k[\mathrm{A}]_0}.
+  \label{eq-ch10-tim-half2}
+\end{equation}
+A diferencia de la semivida de primer orden, esta depende del punto de partida. Duplicar
+$[\mathrm{A}]_0$ reduce $t_{1/2}$ a la mitad, porque al doble de concentración las moléculas se
+encuentran con el cuádruple de frecuencia, mientras que solo el doble de ellas tiene que reaccionar para
+eliminar la mitad. Los radicales que se combinan con otros de su misma especie, como dos radicales
+metilo que forman etano, siguen esta ley. Un pulso denso de esos radicales, generado por un
+destello de luz, desaparece más deprisa que uno poco denso.
+
+La diferencia entre el primer y el segundo orden se nota sobre todo a tiempos largos, cuando queda
+poco reactivo. Una reacción de primer orden sigue perdiendo la misma fracción por unidad de tiempo,
+mientras que una de segundo orden se frena a medida que sus moléculas escasean y se encuentran con
+menos frecuencia. Al cabo de tres veces su primera semivida, a una reacción de segundo orden todavía
+le queda la cuarta parte de su reactivo, mientras que a una de primer orden con la misma primera
+semivida le queda la octava parte. A tiempos largos, $1/[\mathrm{A}]\approx2kt$, y la concentración
+disminuye solo como $1/t$, una cola larga en lugar de un descenso exponencial.
+
+La mayoría de las reacciones de segundo orden de la atmósfera unen dos moléculas distintas,
+$\mathrm{A}+\mathrm{B}\rightarrow$ productos, con $v=k[\mathrm{A}][\mathrm{B}]$. Cuando A y B parten
+de concentraciones iguales, se consumen en proporción uno a uno, de modo que $[\mathrm{A}]=[\mathrm{B}]$ en todo
+momento y $-\mathrm{d}[\mathrm{A}]/\mathrm{d}t=k[\mathrm{A}]^2$. La misma integración, ahora sin el
+factor 2, da
+\begin{equation}
+  \frac{1}{[\mathrm{A}]}=\frac{1}{[\mathrm{A}]_0}+kt,
+  \label{eq-ch10-tim-ab}
+\end{equation}
+con la semivida $t_{1/2}=1/(k[\mathrm{A}]_0)$. Falta el 2 porque cada suceso de reacción consume
+una molécula de A, no dos.
+
+El monóxido de nitrógeno procedente del tráfico reacciona con el ozono,
+$\mathrm{NO}+\mathrm{O_3}\rightarrow\mathrm{NO_2}+\mathrm{O_2}$, con
+$k=\val{s102-no-kmc-m}\times10^{\val{s102-no-kmc-e}}\ \kcm$ a \SI{\val{s102-T}}{\kelvin}, es
+decir, $\val{s102-no-k-m}\times10^{\val{s102-no-k-e}}\ \mathrm{L\,mol^{-1}\,s^{-1}}$ (la
+sección~\ref{sec-ch10-rates} convierte las unidades de moléculas). Tomemos como ilustración el
+aire de una ciudad de noche, a \SI{\val{s102-T}}{\kelvin} y \SI{\val{s102-p}}{\bar}, con
+\val{s102-no-ppb} partes por mil millones (ppb) de NO y otras tantas de $\mathrm{O_3}$, que son
+fracciones molares de $\val{s102-no-x-m}\times10^{\val{s102-no-x-e}}$. El aire contiene $p/(RT)$
+${}=\SI{\val{s102-no-cair}}{\mole\per\litre}$ de moléculas, de modo que las dos concentraciones
+iniciales son $\val{s102-no-c0-m}\times10^{\val{s102-no-c0-e}}\ \mathrm{mol\,L^{-1}}$, y
+\begin{align*}
+  t_{1/2}&=\frac{1}{k[\mathrm{O_3}]_0}\\
+  &=\frac{1}{\val{s102-no-k-m}\times10^{\val{s102-no-k-e}}\ \mathrm{L\,mol^{-1}\,s^{-1}}}\\
+  &\quad\times\frac{1}{\val{s102-no-c0-m}\times10^{\val{s102-no-c0-e}}\ \mathrm{mol\,L^{-1}}}\\
+  &=\SI{\val{s102-no-th}}{\second}.
+\end{align*}
+Por lo tanto, en un aire así los dos gases se eliminan mutuamente en cuestión de minutos.
+
+Cuando, en cambio, B está presente en gran exceso, su concentración apenas cambia mientras se
+consume A. La ley de velocidad pasa a ser $-\mathrm{d}[\mathrm{A}]/\mathrm{d}t=k_\mathrm{obs}[\mathrm{A}]$,
+con $k_\mathrm{obs}=k[\mathrm{B}]_0$, el caso de pseudoprimer orden de la
+sección~\ref{sec-ch10-rates}. Integrando como para el primer orden se obtiene
+$[\mathrm{A}]=[\mathrm{A}]_0\exp(-k_\mathrm{obs}t)$, un decaimiento exponencial de A cuya semivida,
+$\ln 2/(k[\mathrm{B}]_0)$, queda fijada por la concentración del reactivo en exceso
+(\ref{prc-ch10-tim-excess}). La calidad de la aproximación con un exceso de diez veces es el tema
+de \ref{chl-ch10-tim-unequal}.
+
+\begin{misconception}
+\textit{Es tentador esperar que toda reacción tenga una semivida, un tiempo fijo en el que
+desaparece la mitad de lo que quede.} Solo las reacciones de primer orden tienen una semivida fija.
+Para otros órdenes, $t_{1/2}$ es el tiempo que tarda la concentración en bajar a la mitad de su
+valor al comienzo del intervalo, y cambia a medida que avanza la reacción. Para la mezcla de NO y
+$\mathrm{O_3}$ anterior, $t_{1/2}=1/(k[\mathrm{A}]_0)$, y cada semivida sucesiva parte de una
+concentración que es la mitad de la anterior. La mitad de los dos gases ha desaparecido al cabo de
+\SI{\val{s102-no-th}}{\second}; la mitad del resto, al cabo de otros
+\SI{\val{s102-no-th2}}{\second}, y la mitad de eso, al cabo de otros
+\SI{\val{s102-no-th3}}{\second}, de modo que cada semivida es el doble de la anterior. La semivida
+que figura en el prospecto de un medicamento tiene sentido no porque toda reacción tenga una, sino
+porque la eliminación de ese fármaco es de primer orden, de modo que el mismo tiempo vale a
+cualquier concentración y después de cada dosis.
+\end{misconception}
+
+\subsection{Cuando la velocidad no depende de la concentración}
+
+Algunas reacciones transcurren a una velocidad que no depende en absoluto de la concentración del
+reactivo. Esto ocurre cuando el reactivo debe pasar por algo cuya disponibilidad es limitada, una
+enzima o los sitios de la superficie de un catalizador, y cada molécula de enzima o cada sitio ya
+está ocupado. Añadir más reactivo no puede entonces acelerar la reacción. Una fila de cajas de un
+supermercado, cada una ocupada con un cliente, se comporta del mismo modo: atiende al mismo número
+de personas por hora por mucho que crezca la cola. La ley de velocidad de una \term{reacción de
+orden cero} es
+\[
+  v=-\frac{\mathrm{d}[\mathrm{A}]}{\mathrm{d}t}=k,
+\]
+donde $k$ tiene las unidades de la propia $v$, $\mathrm{mol\,L^{-1}\,s^{-1}}$. Separando las
+variables se obtiene $\mathrm{d}[\mathrm{A}]=-k\,\mathrm{d}t$, e integrando ambos miembros entre los
+mismos límites que antes, $[\mathrm{A}]-[\mathrm{A}]_0=-kt$, es decir,
+\begin{equation}
+  [\mathrm{A}]=[\mathrm{A}]_0-kt,
+  \label{eq-ch10-tim-zero}
+\end{equation}
+una recta que llegaría a cero en $t=[\mathrm{A}]_0/k$. La semivida, $[\mathrm{A}]_0/(2k)$, es
+proporcional a la concentración inicial, de modo que cada semivida sucesiva es la mitad de la
+anterior, lo contrario que en el segundo orden.
+
+Una ley de orden cero no puede cumplirse hasta el final de una reacción. Cuando el reactivo empieza
+a escasear, la enzima o la superficie dejan de estar saturadas, la velocidad empieza a depender de
+$[\mathrm{A}]$ y el orden aumenta hacia uno. Por eso, la recta de la
+ecuación~\ref{eq-ch10-tim-zero} se curva en una cola exponencial antes de llegar a cero. El orden
+cero no es, pues, una propiedad de una reacción por sí sola, sino de una reacción en condiciones
+que mantienen saturado su catalizador. La misma reacción a baja concentración es de primer orden.
+
+\begin{practice}{Por qué el alcohol en sangre disminuye a velocidad constante}
+El hígado elimina el etanol principalmente mediante la enzima alcohol deshidrogenasa, que está
+saturada salvo a los niveles sanguíneos más bajos. En adultos, la concentración de etanol en sangre
+disminuye a unos \SI{\val{s102-eth-r}}{\milli\gram\per\deci\litre\per\hour}, en la unidad clínica
+de miligramos por decilitro. Eso equivale a \SI{\val{s102-eth-rgl}}{\gram\per\litre\per\hour} o,
+con la masa molar \SI{\val{s102-eth-M}}{\gram\per\mole}, a
+$\val{s102-eth-rmol-m}\times10^{\val{s102-eth-rmol-e}}\ \mathrm{mol\,L^{-1}\,h^{-1}}$. A partir de
+un nivel inicial ilustrativo de \SI{\val{s102-eth-c0}}{\milli\gram\per\deci\litre}
+(\SI{\val{s102-eth-c0mm}}{\milli\mole\per\litre}), el nivel disminuye en línea recta. Llega al
+intervalo de \val{s102-eth-swlo} a \SI{\val{s102-eth-swhi}}{\milli\mole\per\litre}
+(de \val{s102-eth-swmglo} a \SI{\val{s102-eth-swmghi}}{\milli\gram\per\deci\litre}), donde la
+eliminación pasa a ser de primer orden, al cabo de entre \val{s102-eth-thi} y
+\SI{\val{s102-eth-tlo}}{\hour}. Su primera semivida, de \val{s102-eth-c0} a
+\SI{\val{s102-eth-h1c}}{\milli\gram\per\deci\litre}, dura \SI{\val{s102-eth-h1}}{\hour}, y cada una
+de las siguientes dura la mitad que la anterior mientras la eliminación siga siendo de orden cero;
+por eso no se indica ninguna semivida para el etanol. Son valores típicos, y las velocidades
+individuales varían mucho. Van de \val{s102-eth-ntlo} a
+\SI{\val{s102-eth-nthi}}{\milli\gram\per\deci\litre\per\hour} en personas sin tolerancia y llegan a
+\SI{\val{s102-eth-hab}}{\milli\gram\per\deci\litre\per\hour} o más en bebedores habituales, de modo
+que el tiempo necesario para eliminar el mismo nivel difiere al menos en un factor de
+\val{s102-eth-fold} entre los más lentos de estos y un bebedor habitual.
+\end{practice}
+
+\subsection{El orden a partir de una recta}
+
+Las tres soluciones dan una prueba práctica del orden de una reacción. Cada una se convierte en una
+recta cuando se representa en función del tiempo la magnitud adecuada: $[\mathrm{A}]$ para el
+orden cero, $\ln[\mathrm{A}]$ para el primer orden y $1/[\mathrm{A}]$ para el segundo orden
+(tabla~\ref{tab-ch10-tim-orders}). Para aplicar la prueba, representamos las concentraciones
+medidas de las tres maneras; con datos que abarcan varias semividas, la gráfica que es recta
+identifica el orden, y su pendiente da $k$.
+
+\begin{table}[!tb]
+  \centering
+  \caption{Cada orden da una recta en su propia gráfica en función del tiempo, y solo el primer
+  orden tiene una semivida independiente de la concentración inicial. Leyes de velocidad para
+  A $\rightarrow$ productos (orden cero y primer orden) y $2\mathrm{A}\rightarrow$ productos
+  (segundo orden).}
+  \label{tab-ch10-tim-orders}
+  \tablefont
+  \tablerowheaders
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    Orden & Gráfica recta & Pendiente & Semivida, $t_{1/2}$\\
+    \midrule
+    Cero & $[\mathrm{A}]$ en función de $t$ & $-k$ & $[\mathrm{A}]_0/(2k)$\\
+    Primero & $\ln[\mathrm{A}]$ en función de $t$ & $-k$ & $\ln 2/k$\\
+    Segundo & $1/[\mathrm{A}]$ en función de $t$ & $2k$ & $1/(2k[\mathrm{A}]_0)$\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{Para A $+$ B $\rightarrow$ productos con concentraciones iniciales iguales, la
+  pendiente de segundo orden es $k$ y $t_{1/2}=1/(k[\mathrm{A}]_0)$ (ec.~\ref{eq-ch10-tim-ab}).}
+\end{table}
+
+En la figura~\ref{fig-ch10-tim-orders}, un mismo conjunto de datos de la reacción del ozono con el
+monóxido de nitrógeno se representa de las tres maneras. Los puntos se calculan con la constante de
+velocidad medida y la ley de segundo orden, con las concentraciones iniciales iguales de
+\val{s102-no-ppb}~ppb usadas antes y sin dispersión añadida. Solo la gráfica de $1/[\mathrm{O_3}]$
+en función de $t$ es recta, lo que identifica el segundo orden, y su pendiente es $k$, como exige la
+ecuación~\ref{eq-ch10-tim-ab}. Los puntos de las otras dos gráficas se hunden por debajo de las
+rectas que unen su primer y su último punto, sobre todo en la gráfica de orden cero.
+
+Leer la pendiente de la gráfica recta reproduce la constante de velocidad que hay detrás de los
+datos. En el panel (c), $1/[\mathrm{O_3}]$ sube de \val{s102-f2-inv0} a
+$\val{s102-f2-inv1}\ \mathrm{L\,nmol^{-1}}$ en \SI{\val{s102-f2-tmax}}{\second}, una pendiente de
+$\val{s102-f2-slope}\ \mathrm{L\,nmol^{-1}\,s^{-1}}$, que equivale a
+$\val{s102-f2-kmol-m}\times10^{\val{s102-f2-kmol-e}}\ \mathrm{L\,mol^{-1}\,s^{-1}}$, en concordancia
+con los $\val{s102-no-k-m}\times10^{\val{s102-no-k-e}}\ \mathrm{L\,mol^{-1}\,s^{-1}}$ con los que se
+calcularon los puntos. Las semividas sucesivas ofrecen una segunda prueba que no requiere
+representar de nuevo los datos. Se mantienen iguales en el primer orden, se duplican en el segundo
+orden, como en el recuadro “Idea errónea frecuente”, y se reducen a la mitad en el orden cero,
+como en el caso del etanol. Dos o tres de ellas, leídas en una gráfica de $[\mathrm{A}]$ en función
+de $t$, ya apuntan al orden.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch10_02_orders}{\val{s102-f2-alt}}{\val{s102-f2-long}}
+  \caption{Solo es recta la gráfica que corresponde al orden de la reacción; aquí, $1/[\mathrm{O_3}]$
+  en función de $t$ identifica el segundo orden. Los paneles representan un mismo conjunto de datos
+  de $\mathrm{NO}+\mathrm{O_3}\rightarrow\mathrm{NO_2}+\mathrm{O_2}$ a \SI{\val{s102-T}}{\kelvin},
+  con concentraciones iniciales iguales de NO y de $\mathrm{O_3}$. Los datos se calculan con la
+  constante de velocidad medida y la ecuación~\ref{eq-ch10-tim-ab}. Los círculos están cada
+  \SI{\val{s102-f2-dt}}{\second} durante \SI{\val{s102-f2-tmax}}{\second}. En ese tiempo, el ozono
+  disminuye en un factor de aproximadamente \val{s102-f2-fold}. Eso corresponde a unas
+  \val{s102-f2-n} semividas sucesivas, cada una el doble de larga que la anterior. Se representa
+  (a) la concentración, la prueba del orden cero, (b) su logaritmo natural, la prueba del primer
+  orden, y (c) su inverso, la prueba del segundo orden. Las líneas discontinuas unen el primer y el
+  último punto.}
+  \label{fig-ch10-tim-orders}
+\end{figure}
+
+Ambas pruebas funcionan solo con datos que abarcan varias semividas de la reacción. Consideremos
+los primeros \SI{\val{s102-f2-short}}{\second} de la misma reacción, aproximadamente una semivida.
+La recta que mejor se ajusta a los puntos de $\ln[\mathrm{O_3}]$ de ese minuto no se aparta de ninguno
+de ellos en más del \val{s102-f2-devs}\,\% de la concentración, una desviación que ocultarían unas
+mediciones con una dispersión de un pequeño porcentaje. En los \SI{\val{s102-f2-tmax}}{\second} de
+la figura~\ref{fig-ch10-tim-orders}, las desviaciones aumentan hasta el \val{s102-f2-devl}\,\%. Las
+tres gráficas de un experimento corto parecen casi rectas, y solo una de ellas sigue siendo recta
+cuando la reacción se sigue durante el tiempo suficiente. Una reacción seguida durante menos de una
+semivida puede pasar por cualquiera de los tres órdenes.

@@ -1,0 +1,125 @@
+{
+  "checker": "numbers",
+  "section": "22.2",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "ce643c2e2a1f3d7fb138af2f83e542e657ff2ce9bf6ff0e6479558d3bc666009",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb"
+  },
+  "summary": "Script rerun on a scratch copy (registry and script copied): compute/out/ch22_02.tex reproduces byte for byte; every \\val key used in the three source files exists. Writer's registry additions verified at source: NIST AWIC carbon page gives 'Relative Atomic Mass = 13.00335483507(23)' for mass number 13; Bergin and Tafalla (arXiv:0705.3765 = Annu. Rev. Astron. Astrophys. 45, 339-396, 2007, doi as stored) PDF p. 2 has 'temperatures a few degrees above the 2.7 K cosmic background (T ~ 10 K)' and p. 21 has 'NH3 observations of dense cores typically indicate gas temperatures of about 10 K' (preceded by 'Low angular resolution'); p. 22 has the 7-8 K CO-traced layers. Values shared with Chapters 0-20 agree: CO r_e 112.8323 pm (16.3) printed 112.83, HCl r_e 127.4552 printed 127.46, mu(CO) 6.85621 u and 1.13850e-26 kg, m_u 1.660539e-27 kg, 15.99491 for O-16, 1.4388 cm K (13.2), dipoles CO 0.112, HF 1.827, HCl 1.093, HBr 0.827, HI 0.448, NaCl 8.971 D (19.4), reduced masses of HF and HCl (15.3). Registry findings: N3 handled by reading and asserting the last stored line; the populations-versus-strengths warning handled (panels a and b, asserted); NH3 uses the JPL constants (9.947, 6.228 cm-1 reproduce from 298192.92 and 186695.86 MHz). Script uses the shared sig(). All Answer lines match their solutions except P22.4 (N2).",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s222/src/ch22_02_solutions.tex",
+      "line": 17,
+      "quote": "=\\val{s222-p2-cloud-ratio}$ and $J_\\mathrm{max}=\\val{s222-p2-cloud-ratio}^{1/2}-\\frac{1}{2}=\\val{s222-p2-cloud-jm}$. In the cell, ... the ratio is \\val{s222-p2-cell-ratio}, and $J_\\mathrm{max}=\\val{s222-p2-cell-jm}$",
+      "problem": "Printed results do not follow from the printed ratios: the PDF reads '1.81^{1/2} - 1/2 = 0.84' but 1.81^{1/2} - 0.5 = 0.845, which rounds to 0.85; and 'the ratio is 181, and J_max = 12.9' but 181^{1/2} - 0.5 = 12.954, which rounds to 13.0. The script takes J_max from the unrounded ratios (1.8075, 180.754).",
+      "rule": "packet §2 (printed results follow from printed inputs); checker_common_v4 numbers role",
+      "suggested_fix": "Print the two ratios to four figures (1.808 and 180.8), which give 0.84 and 12.9 as printed; or compute J_max in the script from the printed ratios.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s222/src/ch22_02_solutions.tex",
+      "line": 49,
+      "quote": "${}=\\SI{\\val{s222-p4-dterm}}{\\giga\\hertz}$, so the line moves down to about \\SI{\\val{s222-p4-pred}}{\\giga\\hertz}. (c) The measured \\SI{\\val{s222-p4-cat}}{\\giga\\hertz} agrees to within about \\SI{\\val{s222-p4-resid}}{\\giga\\hertz}",
+      "problem": "The PDF reads 3458.16 GHz - 19.8 GHz 'to about 3438.3 GHz', but 3458.16 - 19.8 = 3438.36 (3438.4); the script subtracts the unrounded 19.818. Then 3438.3 against the measured 3438.365 is a gap of 0.065 GHz, not the printed 'within about 0.02 GHz' (which comes from the unrounded 3438.340). The Answer line repeats 19.8 and 3438.3. cD = 0.1835 MHz has four figures, so the distortion term justifies 19.82 GHz.",
+      "rule": "packet §2 (printed results follow from printed inputs); formatting.md §7 (significant figures follow from the inputs)",
+      "suggested_fix": "Print s222-p4-dterm to four figures (19.82 GHz) and s222-p4-pred to two decimals (3438.34 GHz), in the solution and its Answer line; the residual 0.025 GHz then follows (say 'about 0.03 GHz' or keep 0.02 from the script, consistently).",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s222/src/ch22_02.tex",
+      "line": 267,
+      "quote": "Molecule & $\\tilde{B}_0$/$\\mathrm{cm^{-1}}$ & $r_0$/pm & ... CO & \\val{s222-tab-co-b} & \\val{s222-tab-co-r0}",
+      "problem": "Table 22.1 prints B0 to three decimals (four figures for CO and N2) but r0 to five figures, computed from the unrounded B0. From the printed B0 a reader gets r0 = 113.08 pm for CO (table 113.09), 110.00 for N2 (110.01) and 161.98 for HI (161.97). Since r0 scales as B0^(-1/2), five figures of r0 need five figures of B0; CO's B0 is also printed as 1.9225 in the text and 1.923 in the table.",
+      "rule": "formatting.md §7 (significant figures; consistent precision within a column); packet §2",
+      "suggested_fix": "Print B0 to four decimals in the table (s222-tab-*-b with f'{B0:.4f}': HF 20.5567, HCl 10.4398, HBr 8.3482, HI 6.4256 or as stored, CO 1.9225, N2 1.9896), which makes every r0 reproducible and matches the text's 1.9225.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "units",
+      "severity": "should-fix",
+      "file": "sandboxes/s222/src/ch22_02_solutions.tex",
+      "line": 48,
+      "quote": "4\\times\\SI{\\val{s222-d-co-mhz}}{\\mega\\hertz}\\times\\val{s222-p4-jcube}",
+      "problem": "s222-p4-jcube = '27,000' sits in math mode, where the comma is punctuation and takes a thin space: the PDF prints '× 27, 000'. The comma check passes because the key is outside \\SI, but the number still prints wrongly.",
+      "rule": "formatting.md §7 (commas for thousands); packet §2 (thousands comma and siunitx)",
+      "suggested_fix": "Write the value as 27{,}000 in the script output (or print 30^3 = 2.7\\times10^{4}), so the comma stays tight in math mode.",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s222/src/ch22_02.tex",
+      "line": 236,
+      "quote": "so the line lies at \\SI{\\val{s222-yt-nu}}{\\giga\\hertz}.]",
+      "problem": "The Your turn prints the 13C16O J = 1 <- 0 prediction to five figures (110.19 GHz). The assumption it rests on (the same r0 for both isotopic forms) fails in the fifth figure: B0 = Be - alpha_e/2, and alpha_e scales as mu^(-3/2), not mu^(-1), which raises the 13CO line by about 0.011 GHz (alpha_e/2 x (rho - rho^1.5) x 2c with rho = 0.955914). The measured line in the CDMS catalog is 110.2014 GHz (from my knowledge of the catalog; not in the registry), so the printed fifth figure is wrong while 110.2 GHz is right.",
+      "rule": "formatting.md §7 (significant figures follow from the inputs); style_guide.md §4 (state an approximation's condition)",
+      "suggested_fix": "Print the prediction to four figures (110.2 GHz), keeping mu and the ratio to six figures as steps; or add the measured 13CO line to the registry and compare.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s222/src/ch22_02.tex",
+      "line": 206,
+      "quote": "$c\\tilde{B}_0=\\SI{\\val{s222-ex-b}}{\\giga\\hertz}$ ... $\\tilde{B}_0=\\val{s222-ex-bwn}\\ \\mathrm{cm^{-1}}$",
+      "problem": "The Worked example prints 'cB0 = 57.6333991 GHz' and 'B0 = 1.922443 cm-1', ten and seven figures, though half the spacing of the first two lines is cB0 - 14cD: it differs from the catalog's 57.635968 GHz (printed as 57.636 GHz on the previous page) and from the text's 1.9225 cm-1 in the fifth figure. The text later says the neglect moves r0 by only 0.003 pm, which is true, but a reader comparing the two B0 values sees two different constants under one symbol.",
+      "rule": "formatting.md §7 (significant figures)",
+      "suggested_fix": "Carry the spacing at its full precision but print cB0 and B0 to the five or six figures the r0 chain needs (57.633 GHz, 1.9224 cm-1), or say in a clause that half the spacing slightly undershoots the catalog's cB0 because of the distortion term.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s222/src/ch22_02_solutions.tex",
+      "line": 42,
+      "quote": "$\\tilde{B}=\\val{s222-bconst}/\\val{s222-p3-iu}=\\val{s222-p3-b}\\ \\mathrm{cm^{-1}}$, within \\val{s222-p3-pct}\\% of the measured \\val{s222-p3-bmeas}",
+      "problem": "The percentage comes from the unrounded 1.478772 cm-1 (0.037%, printed 0.04%), but the printed 1.479 against 1.47822 gives 0.053%, which rounds to 0.05%.",
+      "rule": "packet §2 (printed results follow from printed inputs)",
+      "suggested_fix": "Compute s222-p3-pct from the printed B (0.05%), or print B to five figures (1.4788 cm-1).",
+      "confidence": "high"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s222/src/ch22_02.tex",
+      "line": 81,
+      "quote": "${}=2\\times\\val{s222-mo}\\ \\mathrm{u}\\times(\\SI{\\val{s222-mn-rco2}}{\\pico\\metre})^2$ ${}=\\val{s222-mn-ico2-m}\\times10^{\\val{s222-mn-ico2-e}}\\ \\mathrm{kg\\,m^2}$",
+      "problem": "The Math note goes from u pm^2 to kg m^2 without printing the factor 1 u = 1.660539e-27 kg, which first appears later in the Worked example; a student following the note cannot reproduce 7.17e-46 kg m^2 from what is printed there. The value itself is right (7.1725e-46).",
+      "rule": "packet §2 (printed results follow from printed inputs)",
+      "suggested_fix": "Add 'with 1 u = 1.6605 × 10^-27 kg' (from the registry through \\val) before the kg m^2 result.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N9",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s222/src/ch22_02_practice.tex",
+      "line": 39,
+      "quote": "Three measured lines of CO are $J=10\\leftarrow9$ at ... $J=20\\leftarrow19$ at ... and $J=30\\leftarrow29$",
+      "problem": "The quantum numbers of C22.1 (10, 20, 30 and their lower levels, also 'J + 1 = 10, 20, and 30' and '(J+1)=30' in the solution and the Answer line) are typed, while the script picks them in JS = (10, 20, 30) and the analogous P22.4 and distortion paragraph use \\val keys. They are pure counts, so not an error, but a change in the script would not reach the text.",
+      "rule": "CLAUDE.md hard rule 1 (pure counts allowed; consistency with the script)",
+      "suggested_fix": "Write the J values through \\val keys (s222-c1-j10 and so on), as P22.4 does.",
+      "confidence": "medium"
+    }
+  ]
+}

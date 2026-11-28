@@ -1,0 +1,31 @@
+{
+  "checker": "build",
+  "section": "Chapter 16",
+  "scope": "Build checker (Opus 5.5, claude-opus-5-5), 2026-11-22, 07:34-07:45 ET, sandbox sandboxes/v2c16 (short book, Chapter 16 only). The sources (latest 00:46) postdated the lead's print PDF (00:37), so both editions were rebuilt. The chapter's three compute scripts were first rerun in a scratch copy: compute/out/ch16_01-03.tex and all four Chapter 16 CSVs are byte-identical to the sandbox's (ch16_02.py, edited 00:53, changes no output). build_html.ps1 (07:34:38-07:38:34, output logged to the scratchpad): LaTeXML made steady progress (expl3-code about 2 min, then content), 'Conversion complete: No obvious problems', 6 image-size warnings as in other sandboxes, 30 pages, leftovers 0 on every page; no hang this time (the 00:41 build had stopped in expl3-code.tex). build_print.ps1 (07:35-07:41, 61 pages): book_print.log has no undefined or multiply defined references and no overfull boxes; the 4 duplicate-destination warnings (page.1, page.2) also appear in v2c24; veraPDF 1.30.4 PDF/UA-2: PASS; tools/column_gaps.py on the whole PDF: 0 columns. axe-core 4.14 (tools/axe/headless_axe.mjs with audit_all.js, private server on 127.0.0.1:8817, stopped afterward; axe.min.js copied into html/ and removed): 30 pages, 120 runs at 320 and 1000 px, details closed and open: 0 violations; page overflow at 320 px on Ch16.S2 and Ch16.S3 (flags B1, B2). tools/v2_reflow_check.py on Ch16, Ch16.S1-S3, Ch16.Sx1-Sx2, Chx6, Chx6.Sx1: 2 pages with page-level overflow, FAIL 2, OVERHANG 1 (Eq. 16.14, as in v1), OK-SCROLL 2 (data tables of Figs. 16.1 and 16.6, as in v1). The same check on v1 (book/html): 0 page overflow, FAIL 0, OVERHANG 2 (16.14 and 16.16 at 305 px), OK-SCROLL 2. The other pass-15 joins (Example 16.1 Answer, Derivation 16.1 chain, the L_x(x+iy) chain) and the new P16.18(c) display on Chx6.Sx1 have no hit. Fig. 16.1 (D23 commas in s161-fig1-long): long description renders in Ch16.S1 with the three new commas; alt text unchanged; CSV identical in figures/, html/ and v1; no figure, palette or table change in the chapter. Regression compare.py: 45 differences, 0 untraced.",
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "error",
+      "file": "sandboxes/v2c16/src/ch16_02.tex",
+      "line": 327,
+      "quote": "\\hat{L}_z(x+\\mathrm{i}y)=-\\mathrm{i}\\hbar\\,(\\mathrm{i}x-y)=\\hbar\\,(x+\\mathrm{i}y),",
+      "problem": "The L_z(x+iy) chain, joined onto one line by pass 15, is 316 px wide in the HTML (container 298 px) and widens Ch16.S2 to 326 px at 320 px, details closed and open (v2_reflow_check FAIL #Ch16.Ex40; axe audit overflow too). The changelog says it fits 320 px; it does not. The v1 two-line align had no hit, so this is a regression.",
+      "rule": "figures_and_accessibility.md (320 px reflow, WCAG 1.4.10); checkers.md build scope",
+      "suggested_fix": "Restore the v1 align (break before the second equals sign: ...&=-\\mathrm{i}\\hbar\\,(\\mathrm{i}x-y)\\\\ &=\\hbar\\,(x+\\mathrm{i}y),) and rerun tools/v2_reflow_check.py on Ch16.S2. The L_x(x+iy) chain joined in the same item fits and can stay.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "error",
+      "file": "sandboxes/v2c16/src/ch16_03.tex",
+      "line": 179,
+      "quote": "Y_2^0&=\\Bigl(\\frac{5}{16\\pi}\\Bigr)^{1/2}(3\\cos^2\\theta-1).",
+      "problem": "Eq. 16.16 (eq-ch16-rot-ylm) with the Y_2^0 row joined by pass 15 is 334 px wide in the HTML and widens Ch16.S3 to 345 px at 320 px, details closed and open (v2_reflow_check FAIL; axe audit overflow too). In v1 the same align was 305 px (OVERHANG inside the viewport), so the joined Y_2^0 row is now the widest and the change is a regression; the changelog's 'no wider than the Y_1^{\\pm1} line' holds in print, not in the HTML.",
+      "rule": "figures_and_accessibility.md (320 px reflow, WCAG 1.4.10); checkers.md build scope",
+      "suggested_fix": "Restore the v1 break (Y_2^0&=\\Bigl(\\frac{5}{16\\pi}\\Bigr)^{1/2}\\notag\\\\ &\\quad\\times(3\\cos^2\\theta-1).), the form known to stay inside 320 px, and rerun tools/v2_reflow_check.py on Ch16.S3.",
+      "confidence": "high"
+    }
+  ]
+}

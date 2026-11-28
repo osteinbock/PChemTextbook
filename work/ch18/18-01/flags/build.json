@@ -1,0 +1,76 @@
+{
+  "checker": "build",
+  "section": "18.1",
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s181/compute/ch18/ch18_01.py",
+      "line": 158,
+      "quote": "\"Exponent, alpha a0^2\", \"Energy of the Gaussian, E/Eh\", \"Exact ground state, E/Eh\"",
+      "problem": "The CSV header becomes the HTML data table's column headers (Ch18.S1.html, th cells read 'Exponent, alpha a0^2' and 'E/Eh'), so caret notation and run-together subscripts reach the reader as typed. The long description (line 170) also writes 'alpha a0 squared' and 'E/Eh'.",
+      "rule": "figures_and_accessibility.md §5 (alt text and long descriptions are literal Unicode text, no TeX shortcuts)",
+      "suggested_fix": "Write the headers in Unicode, for example \"Exponent, αa₀²\" and \"Energy of the Gaussian, E/E_h\" with a subscript h (Eₕ), and in the long description \"αa₀²\" and \"E/Eₕ\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "B2",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s181/compute/ch18/ch18_01.py",
+      "line": 140,
+      "quote": "best Gaussian\\n{neg(sig(e_min, 3))} at {sig(u_min, 3)}",
+      "problem": "The label inside Figure 18.1 prints −0.424 at 0.283, while the caption, the Worked example and the long description print −0.4244 and 0.2829 for the same point. A reader comparing figure and caption sees two roundings of one minimum.",
+      "rule": "formatting.md §7 (consistent precision; the script rounds once)",
+      "suggested_fix": "Use the same sig() rounding as s181-g-E and s181-g-u (four figures) in the annotation, or drop the numbers from the label, since the caption gives them.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B3",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s181/figures/ch18_01_energy.svg",
+      "quote": "−0.6 / 0.00 tick labels at the lower-left corner",
+      "problem": "In the SVG as the browser renders it (and nearly so in the PDF), the y tick label −0.6 sits directly on top of the x tick label 0.00 at the origin corner; the two nearly touch.",
+      "rule": "figures_and_accessibility.md §3 (labels must not overlap each other or the axes)",
+      "suggested_fix": "Start the y axis ticks at −0.5 or −0.4 (or drop the −0.6 label), or add a little padding to the x tick labels.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B4",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s181/src/ch18_01.tex",
+      "line": 313,
+      "quote": "\\term{Perturbation theory} then gives each level",
+      "problem": "Because \\term indexes its argument as written, the index prints a capitalized entry, 'Perturbation theory, 11', directly under the lowercase 'perturbation, 11' (book_print.ind and idx.html). Other chapters have the same pattern at sentence starts, so this is cosmetic.",
+      "rule": "formatting.md §1 (the index's core entries are generated from \\term)",
+      "suggested_fix": "Reword so the term is not sentence-initial (\"The method called \\term{perturbation theory} then gives ...\"), or set the capitalized form with a lowercase index entry if the build offers one.",
+      "confidence": "low"
+    },
+    {
+      "id": "B5",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s181/src/ch18_01.tex",
+      "line": 105,
+      "quote": "with $c_n^*c_n=|c_n|^2$. The same steps without $\\hat{H}$ give",
+      "problem": "In print (Derivation 18.1, printed page 9, left column) this line is stretched with wide gaps between words (log: Underfull \\hbox (badness 3492) in paragraph at lines 105--110), because the next inline formula is too long to break.",
+      "rule": "formatting.md §11 (page design)",
+      "suggested_fix": "Set the normalization integral of line 106 as a short display, or reorder the sentence so the long inline integral does not follow the short clause.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B6",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s181/opchem-print.sty",
+      "quote": "book_print.pdf 2026-11-14 22:21:45; opchem-print.sty 2026-11-14 23:08:22",
+      "problem": "Outside the section's own files: the print PDF is newer than every section source (ch18_01.tex 22:18, practice 21:35, solutions 21:54, compute output and figure 21:49), but the shared print style file changed 47 minutes after the PDF was built, so the checked PDF does not reflect the current style. Not rebuilt, as instructed.",
+      "rule": "checker_build.md (both editions built from the current sources)",
+      "suggested_fix": "Rebuild the print edition once before the editor's final, and rerun veraPDF and column_gaps.py.",
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "checker": "numbers",
+  "section": "13.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "65d0986ccb1a77c7dd8999b41d99dee633aab5881d597dca7c5fb96fbf9650bf",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d",
+    "work/ch13/13-02/packet.md": "a3bc89b640312957fa8b5b4c89342c816f59b2a6cff74783a8b3bbd29bd2b9fa"
+  },
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "error",
+      "file": "sandboxes/s132/src/ch13_02.tex",
+      "line": 139,
+      "quote": "Planck's law then puts less than $10^{\\val{s132-lead-room-e}}$ of the classical energy into the visible range",
+      "problem": "The key prints -30, so the text says \"less than 10^-30\", but the script's own ratio (Planck/Rayleigh–Jeans in 380–700 nm at 300 K) is 1.05 x 10^-30, which is more than 10^-30. The script takes floor(log10(ratio)) as the exponent, which gives a lower bound, not an upper bound (compute/ch13/ch13_02.py line 172).",
+      "rule": "agents/checker_numbers.md (printed value matches the script); style_guide.md §4",
+      "suggested_fix": "Use floor(log10(ratio)) + 1 (the text then reads \"less than 10^-29\"), or print \"about $10^{-30}$\" or the mantissa and exponent from add_sci(..., 1).",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "error",
+      "file": "sandboxes/s132/src/ch13_02.tex",
+      "line": 298,
+      "quote": "and nowhere by more than $\\val{s132-firas-dev-m}\\times10^{\\val{s132-firas-dev-e}}$",
+      "problem": "The largest departure of a FIRAS point from Planck's law at 2.725 K is 1.13 x 10^-3 of the maximum (the last point, 21.33 cm-1). Rounded to one figure it prints as 1 x 10^-3, so \"nowhere by more than 1 x 10^-3\" is false. The long description of Figure 13.3 (key s132-fig3-long, \"none departs from it by more than 1 × 10⁻³ of the maximum\") and the writer note (\"at most 1 × 10⁻³\") say the same. The near-peak value, 1.0 x 10^-4, is correct.",
+      "rule": "agents/checker_numbers.md; spec/formatting.md §7",
+      "suggested_fix": "Print the bound to two figures (add_sci(\"s132-firas-dev\", dev, 2) gives 1.1 x 10^-3) in both the text and the long description, or write \"about 1 x 10^-3\".",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s132/src/ch13_02.tex",
+      "line": 403,
+      "quote": "This is \\val{s132-mil-pct}\\% below today's exact value",
+      "problem": "0.29% follows from the printed 6.607 and 6.626, as the writer intended, but the difference of two four-figure numbers carries only one reliable figure: from unrounded values (exact e times 4.124e-15 V s) it is 0.28%, as the registry derive says. The second figure is a rounding artifact either way.",
+      "rule": "spec/formatting.md §7 (significant figures follow from the inputs)",
+      "suggested_fix": "Print the percentage to one figure (sig(pct, 1) gives \"0.3\"); both routes then agree.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s132/src/ch13_02.tex",
+      "line": 456,
+      "quote": "carries $\\val{s132-Nph-m}\\times10^{\\val{s132-Nph-e}}$ photons per second. If a surface absorbs all of them, the momentum it receives per second is the force $P/c$ ${}=\\val{s132-F-m}\\times10^{\\val{s132-F-e}}\\ \\mathrm{N}$",
+      "problem": "A reader who multiplies the two printed numbers just above, 3.2 x 10^15 per second times 1.05 x 10^-27 kg m s-1, gets 3.4 x 10^-12 N, not the printed 3.3 x 10^-12 N (the writer note records this). The sentence invites that multiplication (\"the momentum it receives per second\").",
+      "rule": "agents/checker_numbers.md (printed results follow from printed inputs)",
+      "suggested_fix": "Either print the photon rate to three figures as an intermediate (3.19 x 10^15, then 3.19 x 1.05 = 3.35, rounding to 3.3 at two figures), or say explicitly that the force is the power divided by c without passing through the rounded photon count.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s132/compute/ch13/ch13_02.py",
+      "line": 515,
+      "quote": "\"Graph of energy density against wavelength at 5772 K: Planck's curve peaks near 500 nm, \" ... \"curve for 2.725 K, which peaks near 5.3 per centimeter.\" ... val.add(\"s132-Tsun\", \"5772\")",
+      "problem": "Several printed numbers are typed as literals in the script instead of being formatted from registry or computed variables: the key s132-Tsun (\"5772\", not from T_SUN), the alt texts of Figures 13.1–13.3 (5772 K, 500 nm, 43 points, 2.725 K, 5.3 per centimeter), the long descriptions (5772 K, 12,000 K, 3600 K, 200 nanometers, 22.5, 670 gigahertz, the axis ranges) and the CSV headers of ch13_02_stars.csv. All values are correct today, but they cannot follow a registry change and are not checked by any assert.",
+      "rule": "CLAUDE.md hard rule 1; spec/figures_and_accessibility.md §5 (numbers in a long description come from the compute script)",
+      "suggested_fix": "Format these strings from T_SUN, T_BET, T_RIG, T_FIRAS, len(FIRAS), nu_cmb and the axis-limit variables (as the long description of Figure 13.3 already does for the 43 points and the peak), and set s132-Tsun from T_SUN with an assert against \"5772\".",
+      "confidence": "high"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s132/src/ch13_02.tex",
+      "line": 153,
+      "quote": "classical curve leaves the top of the plot near \\SI{\\val{s132-f1-exit}}{\\nano\\metre}",
+      "problem": "The Rayleigh–Jeans curve leaves the top of the plot at 1058 nm; rounded to two figures it prints as 1100 nm, about 40 nm from where a reader sees it cross on the 0–3000 nm axis. Likewise the long description of Figure 13.3 says the curve \"rises from about 0.1 at 1 per centimeter\" where it starts at 0.146 (sig(..., 1)), and the long description of Figure 13.1 says the Planck curve is \"almost zero at 200 nanometers\" where it is 5.5% of the peak (a typed 200).",
+      "rule": "spec/figures_and_accessibility.md §5 (key values a sighted reader would take from the figure)",
+      "suggested_fix": "Print the exit wavelength to three figures (1060 nm) and the starting value of the Figure 13.3 curve to two (0.15); in Figure 13.1 start the description at a wavelength where the curve is near zero (for example 150 nm) or give the value.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s132/src/ch13_02.tex",
+      "line": 461,
+      "quote": "A nitrogen molecule moving at its mean speed at \\SI{\\val{s132-Troom}}{\\kelvin}, \\SI{\\val{s132-n2-v}}{\\metre\\per\\second}",
+      "problem": "Section 1.2 prints the mean speed of nitrogen as 475 m/s at 298 K (s12-n2-vmean, its Example 1.2 data set); this section prints 476 m/s at 300 K, the temperature it chose for the dark box. Both are correct, but a reader who turns back to Eq. 1.15 finds a neighboring number for the same molecule.",
+      "rule": "checker brief (values shared with Chapters 0–12 print the same way)",
+      "suggested_fix": "Optional: use 1.2's 298 K here (475 m/s; the momentum ratio stays about 21,000), or keep 300 K; the comparison does not depend on it.",
+      "confidence": "low"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s132/src/ch13_02.tex",
+      "line": 266,
+      "quote": "Sun        & white      & \\val{s132-Tsun} & \\val{s132-lm-sun}\\\\",
+      "problem": "In Table 13.1 the λmax column mixes 805, 502.0 and 241, so one entry carries a decimal place the others do not. The four figures for the Sun are justified (5772.0 K ± 0.8), but formatting.md §8 asks for consistent precision within a column.",
+      "rule": "spec/formatting.md §8",
+      "suggested_fix": "Print 502 in the table (a separate key, sig(lm_sun*1e9, 3)) and keep 502.0 in the running text, or accept the mixed column deliberately.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N9",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s132/src/ch13_02_solutions.tex",
+      "line": 61,
+      "quote": "At $x=\\val{s132-p6-xa}$ the oscillator already holds about three quarters of the classical $k_\\mathrm{B}T$",
+      "problem": "\"About three quarters\" is a hand-typed number for the computed 0.771 printed just above; the script computes s132-p6-small (0.75, the 1 - x/2 estimate) and s132-p6-pct but neither is printed.",
+      "rule": "CLAUDE.md hard rule 1",
+      "suggested_fix": "Write \"\\val{s132-p6-ra} of the classical k_BT\" or print the percentage from the script, and drop the unused keys.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N10",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s132/registry/data.json",
+      "quote": "the meaning of the Fig. 6 threshold (whether it includes the contact potential between sodium and the copper collector) was not read, so do not present h nu0 as sodium's work function",
+      "problem": "The text says \"Millikan corrected his line for one such field\" (ch13_02.tex line 428). That statement is backed by the registry check (flag N5, p. 380) but contradicted by the note of history.millikan-h-1916 in SB's registry, which still says the point was not read. The writer reports this; until the entry is updated, the sentence has no source in the registry.",
+      "rule": "style_guide.md §10 (history only with a checked source in the registry)",
+      "suggested_fix": "Apply flags_registry N5 to the registry entry (p. 380 locator, contact E.M.F. 2.51 V) before the section is merged.",
+      "confidence": "high"
+    },
+    {
+      "id": "N11",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s132/compute/ch13/ch13_02.py",
+      "line": 395,
+      "quote": "# P2 a filament at a chosen 2800 K",
+      "problem": "Several comments in the script disagree with the values it prints: P2 says 2800 K and 1.03 um (it uses 2700 K and prints 1.07 um), the lead ratio says \"about 1.5\" (prints 1.6), the N2 momentum says 2.21 (prints 2.22). The printed values are right; the comments would mislead an editor who reads them instead of the output.",
+      "suggested_fix": "Correct the comments at lines 169, 370, 395 and 398.",
+      "confidence": "high"
+    }
+  ]
+}

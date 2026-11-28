@@ -1,0 +1,557 @@
+% Capítulo 15, sección 15.2 Cajas en varias dimensiones y efecto túnel (traducción al español, 2026-11-24; de book/src/ch15_02.tex, commit 0130b9a0).
+% Cada número llega por \val{s152-...} desde compute/ch15/ch15_02.py.
+% Las expresiones largas se dividen en líneas, como en el inglés, para que se reajusten a 320 px.
+\section{Cajas en varias dimensiones y efecto túnel}\label{sec-ch15-tunneling}
+\keyidea{Las energías de una caja se suman dirección por dirección, de modo que lados iguales dan
+energías iguales; dentro de una pared finita, la función de onda decae exponencialmente, así que
+una partícula puede atravesar por efecto túnel una pared delgada.}
+La noche del 16 de marzo de \val{s152-stm-year}, Gerd Binnig y Heinrich Rohrer observaron cómo una
+corriente eléctrica disminuía exponencialmente a medida que ensanchaban una separación de vacío. En
+el Laboratorio de Investigación de IBM en Zúrich habían acercado una punta metálica a una superficie
+metálica sin que nada uniera las dos. Un electrón en la separación habría necesitado más energía de
+la que tenía, así que la física clásica no permite corriente alguna. La corriente circuló porque la
+función de onda de un electrón no se detiene en una pared.
+
+Dos cambios en la caja de la sección~\ref{sec-ch15-box} introducen física nueva. En más de una
+dimensión, varios estados pueden compartir una misma energía, y las energías explican por qué el
+color de un cristal semiconductor de unos pocos nanómetros de diámetro depende de su tamaño. Con
+paredes de altura finita, la función de onda penetra en la pared y la atraviesa, lo que explica la
+corriente de \val{s152-stm-year}, el paso de hidrógeno a través de la barrera de una enzima y el
+confinamiento de electrones por un anillo de átomos.
+
+\subsection{Energías que se suman dirección por dirección}
+
+Consideremos una partícula de masa $m$ que se mueve libremente dentro de un rectángulo plano de lados
+$L_x$ a lo largo de $x$ y $L_y$ a lo largo de $y$. Paredes de altura infinita la mantienen dentro.
+Para una sola dirección, la sección~\ref{sec-ch15-box} halló las energías $E_n=n^2h^2/(8mL^2)$ y las
+funciones de onda $\psi_n(x)=(2/L)^{1/2}\sin(n\pi x/L)$, con $n=1$, 2, 3, \ldots. Dentro del
+rectángulo la energía potencial es cero, y el hamiltoniano (sección~\ref{sec-ch14-operators}) es la
+suma de las energías cinéticas del movimiento a lo largo de $x$ y a lo largo de $y$. Por tanto, la
+ecuación de Schrödinger (sección~\ref{sec-ch14-schrodinger}) queda
+\[
+  -\frac{\hbar^2}{2m}\left(\frac{\partial^2\psi}{\partial x^2}+\frac{\partial^2\psi}{\partial y^2}\right)
+  =E\psi(x,y),
+\]
+donde las derivadas parciales son las de la sección~\ref{sec-ch02-dependence}. La función de onda debe
+anularse en las cuatro paredes.
+
+Como cada término del paréntesis se refiere a una sola dirección, probamos con el producto de una función
+solo de $x$ y una función solo de $y$, $\psi(x,y)=\psi_{n_x}(x)\,\psi_{n_y}(y)$, nombradas ya por lo
+que resultarán ser. Sustituyéndolo y dividiendo ambos lados entre el producto se obtiene
+\begin{eqchain*}
+  -\frac{\hbar^2}{2m}\frac{1}{\psi_{n_x}}\frac{\mathrm{d}^2\psi_{n_x}}{\mathrm{d}x^2}
+  &-\frac{\hbar^2}{2m}\frac{1}{\psi_{n_y}}\frac{\mathrm{d}^2\psi_{n_y}}{\mathrm{d}y^2}\eqbreak
+  &=E.
+\end{eqchain*}
+
+\begin{mathnote}
+Una derivada parcial respecto de $x$ trata como constante todo factor que depende solo de $y$. La
+segunda derivada de $\psi_{n_x}(x)\psi_{n_y}(y)$ respecto de $x$ es, por tanto, $\psi_{n_y}(y)$
+multiplicada por $\mathrm{d}^2\psi_{n_x}/\mathrm{d}x^2$, y tras la división el primer término depende
+solo de $x$ y el segundo solo de $y$. Su suma es igual a la constante $E$ en todas partes, y moverse a
+lo largo de $x$ con $y$ fija deja el segundo término sin cambios, así que el primer término debe ser
+una constante, y por el mismo argumento también el segundo. Dividir una ecuación en dos variables en
+dos ecuaciones en una variable cada una se llama \term{separación de variables}.
+\end{mathnote}
+
+Llamando $E_x$ a la primera constante y multiplicándola de nuevo por $\psi_{n_x}$ se obtiene
+\begin{align*}
+  -\frac{\hbar^2}{2m}\frac{\mathrm{d}^2\psi_{n_x}}{\mathrm{d}x^2}&=E_x\psi_{n_x},\\
+  \psi_{n_x}(0)=\psi_{n_x}(L_x)&=0,
+\end{align*}
+donde la segunda línea se cumple porque $\psi$ se anula en las paredes $x=0$ y $x=L_x$ para todo $y$.
+Esta es la caja de la sección~\ref{sec-ch15-box} con longitud $L_x$, así que $E_x=n_x^2h^2/(8mL_x^2)$,
+y del mismo modo el movimiento a lo largo de $y$ tiene $E_y=n_y^2h^2/(8mL_y^2)$. La energía del
+rectángulo es su suma,
+\begin{equation}
+  E_{n_x,n_y}=\frac{h^2}{8m}\left(\frac{n_x^2}{L_x^2}+\frac{n_y^2}{L_y^2}\right),
+  \label{eq-ch15-tun-2d}
+\end{equation}
+donde $n_x$ y $n_y$ toman cada uno los valores 1, 2, 3, \ldots{} con independencia el uno del otro.
+Dos direcciones necesitan dos números cuánticos, y cada dirección aporta su energía como si la otra
+no existiera. El estado más bajo, $(n_x,n_y)=(1,1)$, lleva energía del punto cero de ambas
+direcciones.
+
+La función de onda que corresponde a esta energía es el producto de dos senos,
+\begin{eqchain*}
+  \psi_{n_x,n_y}&=(4/L_xL_y)^{1/2}\eqbreak
+  &\quad\times\sin(n_x\pi x/L_x)\eqbreak
+  &\quad\times\sin(n_y\pi y/L_y).
+\end{eqchain*}
+Ya está normalizada. Su prefactor se descompone como
+$(4/(L_xL_y))^{1/2}=(2/L_x)^{1/2}(2/L_y)^{1/2}$, un factor para cada seno, y la integral de $|\psi|^2$
+sobre el rectángulo se calcula primero sobre $x$ con $y$ fija y después sobre $y$. Mientras
+integramos sobre $x$, el factor $\psi_{n_y}^2$ es una constante y sale de la integral interior, así
+que
+\begin{align*}
+  &\int_0^{L_y}\!\!\int_0^{L_x}\psi_{n_x}^2\psi_{n_y}^2\,\mathrm{d}x\,\mathrm{d}y\\
+  &\quad=\int_0^{L_x}\psi_{n_x}^2\,\mathrm{d}x\int_0^{L_y}\psi_{n_y}^2\,\mathrm{d}y\\
+  &\quad=1\times1,
+\end{align*}
+porque cada función unidimensional está normalizada (sección~\ref{sec-ch15-box}). Ahora un nodo de un
+factor se extiende a lo largo de toda la caja. El estado $(2,1)$, por ejemplo, se anula en toda la
+línea $x=L_x/2$, y una partícula en ese estado nunca se encuentra sobre esa línea
+(figura~\ref{fig-ch15-tun-square}b). En dos dimensiones, los nodos son líneas nodales en lugar de
+puntos nodales. El estado $(n_x,n_y)$ tiene $n_x-1$ de ellas paralelas al eje $y$ y $n_y-1$ paralelas
+al eje $x$.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch15_02_square}{\val{s152-sq-alt}}{\val{s152-sq-long}}
+  \caption{Dos estados de una caja cuadrada comparten una misma energía, pero sus líneas nodales son
+  perpendiculares. Los paneles muestran (a)~el estado $(1,2)$ y (b)~el estado $(2,1)$ de una caja de
+  lado $L$. Arriba, la densidad de probabilidad $|\psi|^2$, multiplicada por $L^2$, se representa como
+  una superficie sobre la caja. Abajo aparecen curvas de nivel de $\psi$, multiplicada por $L$, cada
+  \val{s152-sq-step}. Son continuas donde $\psi$ es positiva y discontinuas donde es negativa. La línea
+  punteada es la línea nodal, en la que $\psi=0$.}
+  \label{fig-ch15-tun-square}
+\end{figure}
+
+Una caja con un tercer lado $L_z$ añade un tercer término del mismo modo,
+\[
+  E_{n_x,n_y,n_z}=\frac{h^2}{8m}\left(\frac{n_x^2}{L_x^2}+\frac{n_y^2}{L_y^2}+\frac{n_z^2}{L_z^2}\right),
+\]
+con tres números cuánticos y planos nodales. Una partícula en un cubo es el modelo más sencillo de un
+electrón confinado en las tres direcciones, y más adelante lo usamos para cristales de unos pocos
+nanómetros de diámetro.
+
+\subsection{Lados iguales, energías iguales}
+
+La suma de la ecuación~\ref{eq-ch15-tun-2d} tiene una consecuencia que una caja unidimensional nunca
+muestra. En un cuadrado, $L_x=L_y=L$, la energía depende solo de $n_x^2+n_y^2$, en unidades de
+$h^2/(8mL^2)$. El estado más bajo, $(1,1)$, tiene $E=\val{s152-t1-sq}h^2/(8mL^2)$. Los dos siguientes,
+$(1,2)$ y $(2,1)$, comparten la energía $\val{s152-five}h^2/(8mL^2)$, aunque sus funciones de onda son
+distintas. El primero tiene su línea nodal a lo largo de $x$, a media altura del cuadrado, y el
+segundo a lo largo de $y$, a mitad de su anchura (figura~\ref{fig-ch15-tun-square}).
+
+Dos o más estados con la misma energía son \term{degenerados}, y el hecho de que varios estados
+compartan una misma energía se llama \term{degeneración}. Un nivel compartido por dos estados es
+doblemente degenerado; uno compartido por tres, triplemente degenerado, y así sucesivamente. El
+cuadrado de la tabla~\ref{tab-ch15-tun-levels} tiene niveles doblemente degenerados en
+\val{s152-five}, \val{s152-t5-sq} y \val{s152-t7-sq} unidades.
+
+La energía compartida tiene su origen en la simetría del cuadrado, al que un cuarto de vuelta hace
+coincidir consigo mismo. El mismo giro lleva el estado $(1,2)$ al estado $(2,1)$, y girar la caja no
+puede cambiar la energía de una partícula que está en ella. El argumento predice también lo que
+ocurre cuando se rompe la simetría.
+
+Supongamos que alargamos un \val{s152-stretch-pct}\,\% el lado a lo largo de $y$, de modo que
+$L_y=\val{s152-stretch}L_x$. El segundo término de la ecuación~\ref{eq-ch15-tun-2d} queda entonces
+dividido entre $\val{s152-stretch}^2=\val{s152-stretch-sq}$, y el par se desdobla en $\val{s152-e12}$
+y $\val{s152-e21}$ unidades de $h^2/(8mL_x^2)$, una separación de \val{s152-split} unidades. Todos los
+demás pares degenerados del cuadrado se desdoblan del mismo modo (tabla~\ref{tab-ch15-tun-levels}). El
+estado que queda más bajo, $(1,2)$, acomoda sus dos semiondas a lo largo del lado más largo, donde una
+longitud de onda mayor cuesta menos energía.
+
+\begin{table}[!tb]
+  \caption{Lados iguales dan energías iguales, y alargar un lado rompe la degeneración. La tabla da las
+  energías de los ocho estados más bajos de una partícula en una caja cuadrada de lado $L_x$ y en un
+  rectángulo, según la ecuación~\ref{eq-ch15-tun-2d}. El lado del rectángulo a lo largo de $y$ es un
+  \val{s152-stretch-pct}\,\% más largo, $L_y=\val{s152-stretch}L_x$. Los estados se identifican como
+  $(n_x,n_y)$, y las dos últimas columnas dan $E/(h^2/(8mL_x^2))$.}
+  \label{tab-ch15-tun-levels}
+  \centering
+  \tablefont
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    Estado & Cuadrado & Alargado\\
+    \midrule
+    $(\val{s152-t1-nx},\val{s152-t1-ny})$ & \val{s152-t1-sq} & \val{s152-t1-re}\\
+    $(\val{s152-t2-nx},\val{s152-t2-ny})$ & \val{s152-t2-sq} & \val{s152-t2-re}\\
+    $(\val{s152-t3-nx},\val{s152-t3-ny})$ & \val{s152-t3-sq} & \val{s152-t3-re}\\
+    $(\val{s152-t4-nx},\val{s152-t4-ny})$ & \val{s152-t4-sq} & \val{s152-t4-re}\\
+    $(\val{s152-t5-nx},\val{s152-t5-ny})$ & \val{s152-t5-sq} & \val{s152-t5-re}\\
+    $(\val{s152-t6-nx},\val{s152-t6-ny})$ & \val{s152-t6-sq} & \val{s152-t6-re}\\
+    $(\val{s152-t7-nx},\val{s152-t7-ny})$ & \val{s152-t7-sq} & \val{s152-t7-re}\\
+    $(\val{s152-t8-nx},\val{s152-t8-ny})$ & \val{s152-t8-sq} & \val{s152-t8-re}\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Un cubo tiene aún más simetría, y sus niveles son más degenerados. Con los tres lados iguales a $L$,
+la energía es $(n_x^2+n_y^2+n_z^2)h^2/(8mL^2)$, y el estado más bajo, $(1,1,1)$, tiene
+\val{s152-cube-1} unidades. El nivel siguiente, a \val{s152-cube-2} unidades, lo comparten $(2,1,1)$,
+$(1,2,1)$ y $(1,1,2)$. Estos tres estados de igual energía se relacionan entre sí por los giros que
+hacen coincidir el cubo consigo mismo (\ref{prc-ch15-tun-cube}). La simetría produce degeneración, y
+al romper la simetría la degeneración desaparece. La simetría que cuenta es la que intercambia direcciones equivalentes,
+como el cuarto de vuelta del cuadrado intercambia $x$ e $y$. El rectángulo alargado todavía puede
+reflejarse sobre sí mismo, pero ninguna reflexión intercambia sus dos lados, y sus pares degenerados
+se desdoblan.
+
+Los estados degenerados tienen una propiedad de la que carecen los estados de energía distinta. Como
+la ecuación de Schrödinger es lineal (sección~\ref{sec-ch14-schrodinger}), toda suma de dos
+soluciones con la misma energía $E$, cada una multiplicada por una constante, es de nuevo una
+solución con esa energía. En el cuadrado, por ejemplo, $\psi_{1,2}+\psi_{2,1}$ y
+$\psi_{1,2}-\psi_{2,1}$ sirven igual que los dos estados de partida. Sus líneas nodales siguen las
+diagonales del cuadrado en lugar de ser paralelas a sus lados. Qué conjunto de estados usamos es una
+cuestión de conveniencia, ya que la energía y el número de estados con esa energía no cambian. En
+cambio, una suma de dos estados de energía distinta no es en absoluto un estado de energía definida
+(sección~\ref{sec-ch14-operators}).
+
+\subsection{Color fijado por el tamaño}
+
+Un semiconductor absorbe luz cuando un fotón lleva un electrón a través de su banda prohibida, la
+energía que separa los estados llenos de los vacíos. En un cristal grande, la banda prohibida es una
+propiedad solo del material. Un \term{punto cuántico} es un cristal semiconductor tan pequeño, de solo
+unos pocos nanómetros de diámetro, que el electrón excitado queda confinado en las tres direcciones,
+como en un cubo. Su excitación más baja queda entonces por encima de la banda prohibida del material
+macroscópico en una energía de confinamiento. Cada término de la energía de la caja lleva $1/L^2$, así
+que esta energía de confinamiento crece como $1/L^2$ a medida que el cristal se encoge. Por tanto,
+los puntos más pequeños deberían absorber y emitir a mayor energía, es decir, hacia el azul.
+
+Las mediciones en cristales de tamaño decreciente muestran este desplazamiento hacia el azul y la ley
+de $1/L^2$ que lo explica. En \val{s152-yek-year}, Aleksey Yekimov estudió nanocristales de cloruro de
+cobre(I) crecidos en vidrio y midió su absorción a \SI{\val{s152-yek-T}}{\kelvin}. La absorción se
+desplazaba hacia el azul en proporción al inverso del cuadrado de su radio medio: el $1/L^2$ de la
+caja, visto en una medición. El seleniuro de cadmio, CdSe, tiene en el material macroscópico una
+banda prohibida de \SI{\val{s152-qd-bulk}}{\electronvolt}, que corresponde a luz de aproximadamente
+\SI{\val{s152-qd-lam-bulk}}{\nano\metre}, en el extremo rojo del intervalo visible. En los puntos de
+CdSe más pequeños, la banda prohibida sube hasta unos \SI{\val{s152-qd-small}}{\electronvolt}
+(\SI{\val{s152-qd-lam-small}}{\nano\metre}, violeta), de modo que el tamaño, por sí solo, ajusta la
+absorción a lo largo de casi todo el intervalo visible (figura~\ref{fig-ch15-tun-qdots}).
+
+\begin{figure}[!tb]
+  \centering
+  \figphoto{cdse_quantum_dots_rice_crop.jpg}{Cinco frascos de nanocristales de seleniuro de cadmio
+  que brillan en azul, verde, amarillo, naranja y rojo, rotulados de \val{s152-qd-photo-d1} a
+  \val{s152-qd-photo-d5} nm.}{Fotografía de cinco frascos de vidrio verticales en fila sobre un fondo
+  oscuro, cada uno de los cuales brilla intensamente bajo luz ultravioleta. Un rótulo blanco sobre cada
+  frasco indica el tamaño de los cristales. De izquierda a derecha, el frasco de
+  \val{s152-qd-photo-d1} nm brilla en azul celeste; el de \val{s152-qd-photo-d2} nm, en verde
+  intenso; el de \val{s152-qd-photo-d3} nm, en amarillo; el de \val{s152-qd-photo-d4} nm, en naranja,
+  y el de \val{s152-qd-photo-d5} nm, en rojo anaranjado. Los cinco frascos contienen el mismo
+  material; solo cambia el tamaño de los cristales, y el color emitido se desplaza del azul hacia el
+  rojo a medida que los cristales crecen.}
+  \caption{El tamaño, por sí solo, fija el color de un punto cuántico. Suspensiones de nanocristales de
+  seleniuro de cadmio (CdSe) de cinco tamaños brillan bajo una lámpara ultravioleta. El color va desde
+  el azul, para cristales de \SI{\val{s152-qd-photo-d1}}{\nano\metre} de diámetro, pasando por el verde,
+  el amarillo y el naranja, hasta el rojo, para \SI{\val{s152-qd-photo-d5}}{\nano\metre}. Los tamaños
+  están indicados sobre los frascos.}
+  \label{fig-ch15-tun-qdots}
+\end{figure}
+
+Las partículas coloidales de CdSe de aproximadamente \val{s152-qd-slo} a
+\SI{\val{s152-qd-shi}}{\nano\metre} de tamaño se pudieron obtener gracias a una síntesis que el grupo
+de Moungi Bawendi presentó en \val{s152-qd-murray-year}. El Premio Nobel de Química de
+\val{s152-qd-nobel-year} se concedió a Bawendi, Louis Brus y Yekimov “por el descubrimiento y la
+síntesis de los puntos cuánticos”.
+
+Una partícula en un cubo es un modelo burdo de un punto cuántico. El cristal real es
+aproximadamente esférico, sus paredes no son infinitamente altas y el electrón excitado no es la
+única partícula confinada. La vacante que deja, un hueco con carga positiva, también está confinada y
+añade una energía de caja propia, mientras que la atracción entre el electrón y el hueco reduce la
+energía de excitación. Además, los iones de la red cristalina empujan y atraen a un electrón que se mueve a
+través de un cristal. El electrón responde a las fuerzas como si su masa fuera distinta de
+$m_\mathrm{e}$, y esta masa aparente, la \term{masa efectiva} $m_\mathrm{eff}$, sustituye a $m$ en las
+energías de la caja. Nuestras colecciones de datos no contienen masas efectivas para el CdSe, así que
+usamos el modelo solo por la tendencia que recoge: una energía de confinamiento que crece
+aproximadamente como $1/L^2$ a medida que el punto se encoge.
+
+\begin{quick}
+Supongamos que los puntos de CdSe más pequeños, de \SI{\val{s152-qd-slo}}{\nano\metre}, absorben
+cerca de \SI{\val{s152-qd-small}}{\electronvolt}. Su energía de confinamiento es entonces
+$(\val{s152-qd-small}-\val{s152-qd-bulk})\ \mathrm{eV}$ ${}=\SI{\val{s152-qd-conf}}{\electronvolt}$.
+Los puntos de \SI{\val{s152-qd-shi}}{\nano\metre} tienen una energía de confinamiento menor,
+aproximadamente en el factor $(\val{s152-qd-shi}/\val{s152-qd-slo})^2=\val{s152-qd-ratio}$, es decir,
+$(\SI{\val{s152-qd-conf}}{\electronvolt})/\val{s152-qd-ratio}=\SI{\val{s152-qd-conf-large}}{\electronvolt}$,
+así que absorben casi en la banda prohibida del material macroscópico.
+\end{quick}
+
+\subsection{Dentro de una pared}
+
+Las paredes de la sección~\ref{sec-ch15-box} eran infinitamente altas, pero las paredes reales no lo
+son, y una pared de altura finita cambia cualitativamente la situación. Consideremos una partícula de
+energía $E$ que se mueve a lo largo de $x$ hacia una pared de altura $V_0>E$ y anchura $d$, un
+símbolo que a partir de aquí designa la anchura de una barrera, no la longitud de enlace de la
+sección~\ref{sec-ch15-box}. La energía potencial $V(x)$ es cero fuera de la pared y $V_0$ dentro de
+ella, desde $x=0$ hasta $x=d$. Una partícula clásica retrocedería en la pared, porque dentro de ella la
+energía cinética $E-V_0$ sería negativa. Dentro de la pared, la ecuación de Schrödinger queda
+\[
+  -\frac{\hbar^2}{2m}\frac{\mathrm{d}^2\psi}{\mathrm{d}x^2}+V_0\psi=E\psi,
+\]
+y pasando los términos en $\psi$ a la derecha se obtiene
+\[
+  \frac{\mathrm{d}^2\psi}{\mathrm{d}x^2}=\frac{2m(V_0-E)}{\hbar^2}\,\psi.
+\]
+
+El factor de la derecha es positivo, y eso determina la forma de la función de onda. Fuera de la
+pared, donde $E$ supera la energía potencial, la segunda derivada de $\psi$ tiene el signo contrario
+al de $\psi$. Las soluciones allí son las ondas oscilantes de la partícula libre
+(sección~\ref{sec-ch14-schrodinger}). Dentro de la pared, la segunda derivada tiene el mismo signo que
+$\psi$, de modo que la función de onda se curva alejándose del eje en lugar de volver hacia él. La
+solución es una exponencial,
+\begin{align}
+  \psi(x)&\propto\mathrm{e}^{-\kappa x},\notag\\
+  \kappa&=\frac{[2m(V_0-E)]^{1/2}}{\hbar},
+  \label{eq-ch15-tun-kappa}
+\end{align}
+donde $\kappa$ es la constante de decaimiento, en unidades de longitud inversa.
+
+\begin{mathnote}
+La función $\mathrm{e}^{-\kappa x}$ disminuye en el factor e, hasta aproximadamente el
+\val{s152-e1-pct}\,\% de su valor, cada vez que $x$ aumenta en $1/\kappa$. En el doble de esa
+distancia baja hasta $\mathrm{e}^{-2}$, aproximadamente el \val{s152-e2-pct}\,\%. Su logaritmo,
+$-\kappa x$, cae sobre una recta, la gráfica semilogarítmica de la sección~\ref{sec-ch00-calculus}.
+Al derivar dos veces por la regla de la cadena aparece dos veces el factor $-\kappa$, así que
+$\mathrm{d}^2\mathrm{e}^{-\kappa x}/\mathrm{d}x^2=\kappa^2\mathrm{e}^{-\kappa x}$, que es la ecuación
+de arriba con $\kappa^2=2m(V_0-E)/\hbar^2$.
+\end{mathnote}
+
+La exponencial creciente $\mathrm{e}^{+\kappa x}$ resuelve la misma ecuación, pero en una pared sin
+fin crecería sin límite, algo que una función de onda aceptable no puede hacer, y solo queda la
+solución decreciente. Donde empieza la pared, $\psi$ y su pendiente deben ser ambas continuas
+(sección~\ref{sec-ch14-born}). Por eso la onda exterior no cae a cero allí: continúa dentro de
+la pared con el valor y la pendiente que tiene en ese punto, y solo después decae. Dentro de una pared de
+anchura finita aparecen ambas exponenciales, en proporciones fijadas al empalmar las ondas en los dos
+lados. En una pared ancha, la creciente solo importa cerca del lado opuesto.
+
+Una partícula cuya función de onda penetra en la pared puede encontrarse allí. Toda región en la que
+la energía potencial supera la energía total de la partícula es una \term{región clásicamente
+prohibida}. Una partícula clásica necesitaría una energía cinética negativa para entrar en ella. La
+mecánica cuántica no prohíbe tajantemente ninguna región así, porque la densidad de probabilidad
+$|\psi|^2$ en ella es pequeña y disminuye como $\mathrm{e}^{-2\kappa x}$, pero no es cero. La
+definición no depende de la forma de la pared. Todo potencial que sube por encima de $E$, de forma
+abrupta o suave, tiene una región prohibida más allá del punto en que cruza $E$.
+
+La constante de decaimiento indica hasta dónde penetra la función de onda en la pared, y para un
+electrón se calcula enseguida. La constante $\hbar^2/(2m_\mathrm{e})$, calculada a partir de $h$ y de
+$m_\mathrm{e}$, vale $\val{s152-hb2m}\ \mathrm{eV\,nm^2}$, y la ecuación~\ref{eq-ch15-tun-kappa} queda
+$\kappa^2=(V_0-E)/(\hbar^2/(2m_\mathrm{e}))$. Una pared \SI{\val{s152-dv}}{\electronvolt} por encima de
+la energía del electrón da
+\begin{eqchain*}
+  \kappa&=\left(\frac{\SI{\val{s152-dv}}{\electronvolt}}{\val{s152-hb2m}\ \mathrm{eV\,nm^2}}\right)^{1/2}\eqbreak
+  &=\val{s152-kap1}\ \mathrm{nm^{-1}},
+\end{eqchain*}
+de modo que la función de onda disminuye en el factor e en una distancia
+$1/\kappa=\SI{\val{s152-pen1}}{\nano\metre}$, aproximadamente el tamaño de un átomo. Una partícula más
+pesada o una pared más alta hacen que $\kappa$ sea mayor y el alcance más corto, en ambos casos a
+través de una raíz cuadrada. Cuando $V_0$ crece sin límite, también lo hace $\kappa$, y la función de
+onda cae a cero justo donde empieza la pared. Recuperamos entonces la pared rígida de la
+sección~\ref{sec-ch15-box}, donde $\psi=0$ en la pared.
+
+\subsection{A través de una pared delgada}
+
+Si la pared es delgada, la función de onda de su interior conserva algo de amplitud al llegar al
+lado opuesto. Allí, la misma continuidad de $\psi$ y de su pendiente, aplicada a ambas exponenciales,
+la une a una onda nueva, que sigue propagándose más allá de la pared. Así, parte de la onda de la
+partícula atraviesa una región en la que clásicamente no podría entrar, y una partícula detectada al
+otro lado la ha cruzado. Esto es el \term{efecto túnel}.
+
+La onda calculada de la figura~\ref{fig-ch15-tun-barrier} lo muestra para un electrón de
+\SI{\val{s152-f1-E}}{\electronvolt} que encuentra una barrera de \SI{\val{s152-f1-V0}}{\electronvolt}
+de altura y \SI{\val{s152-f1-d}}{\nano\metre} de anchura. A la izquierda, la onda incidente y la
+reflejada se suman en una onda de longitud de onda \SI{\val{s152-f1-lam}}{\nano\metre}. Dentro de la
+barrera, la función de onda se curva suavemente hacia cero, y a la derecha sale una onda de la misma
+longitud de onda con una amplitud de solo \val{s152-f1-amp}.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch15_02_barrier}{\val{s152-fig1-alt}}{\val{s152-fig1-long}}
+  \caption{Una onda que encuentra una barrera delgada decae dentro de ella y sale con menor amplitud
+  pero con la misma longitud de onda. La curva es la parte real de la función de onda de un electrón de
+  \SI{\val{s152-f1-E}}{\electronvolt} que encuentra una barrera (sombreada) de
+  \SI{\val{s152-f1-V0}}{\electronvolt} de altura y \SI{\val{s152-f1-d}}{\nano\metre} de anchura. Se
+  calculó de forma exacta empalmando las ondas en los dos lados, para una onda incidente de amplitud 1.
+  La barrera y la energía se eligieron como ilustración. Las flechas marcan una longitud de onda a cada
+  lado. La fracción que pasa es \val{s152-f1-trans}.}
+  \label{fig-ch15-tun-barrier}
+\end{figure}
+
+A lo largo de la anchura $d$, la amplitud disminuye, multiplicándose aproximadamente por el factor
+$\mathrm{e}^{-\kappa d}$. La probabilidad de encontrar la partícula es proporcional a $|\psi|^2$, así que la
+fracción de la onda que pasa es aproximadamente el cuadrado de ese factor. Para $\kappa d\gg1$,
+\begin{equation}
+  \text{fracción transmitida}\approx\mathrm{e}^{-2\kappa d}.
+  \label{eq-ch15-tun-trans}
+\end{equation}
+El resultado exacto para una barrera rectangular lleva un factor adicional que depende de $E/V_0$ y
+nunca supera \val{s152-pref-max}. Lo omitimos porque la exponencial domina siempre que $\kappa d$ es
+grande. Para la barrera de la figura~\ref{fig-ch15-tun-barrier}, $\kappa d$ vale solo
+\val{s152-f1-kd}, así que allí la estimación es tosca, y el pie de figura da la fracción exacta. Para
+la barrera situada \SI{\val{s152-dv}}{\electronvolt} por encima de la energía del electrón, una pared
+de \SI{\val{s152-tr-a-d}}{\nano\metre} de anchura da $2\kappa d=\val{s152-tr-a-x}$ y una fracción de
+$\mathrm{e}^{-\val{s152-tr-a-x}}=\val{s152-tr-a}$. Duplicar la anchura hasta
+\SI{\val{s152-tr-b-d}}{\nano\metre} duplica el exponente hasta \val{s152-tr-b-x} y eleva la fracción
+al cuadrado, hasta $\val{s152-tr-b-m}\times10^{\val{s152-tr-b-e}}$.
+
+Leída término a término, la estimación de la ecuación~\ref{eq-ch15-tun-trans} hace tres predicciones
+que usa el resto de esta sección. La fracción disminuye exponencialmente con la anchura de la
+barrera, así que un cambio pequeño de $d$ produce un cambio grande en la corriente de partículas que
+atraviesan la barrera por efecto túnel. Depende de la masa de la partícula y de la altura de la
+barrera por encima de su energía, en ambos casos a través de la raíz cuadrada dentro de $\kappa$. Por
+tanto, las partículas ligeras atraviesan barreras por efecto túnel con mucha más facilidad que las
+pesadas. Y la fracción nunca es exactamente cero, aunque para una barrera ancha o alta se vuelve tan
+pequeña que el efecto túnel nunca se observa.
+
+\begin{misconception}
+\textit{Es tentador pensar que una partícula pierde energía al atravesar una barrera por efecto túnel,
+porque la onda que sale de la barrera es más pequeña.}
+La menor amplitud significa una menor probabilidad de pasar, no una menor energía. La energía de una
+partícula libre está fijada por su longitud de onda, $\lambda=h/p$ con $E=p^2/(2m)$, y más allá de la
+barrera la longitud de onda es la misma que antes de ella (figura~\ref{fig-ch15-tun-barrier}). De
+muchos electrones lanzados contra la barrera, la mayoría se reflejan y unos pocos pasan. Cada uno de
+los que se detectan al otro lado lleva toda su energía.
+\end{misconception}
+
+\subsection{Una corriente que mide distancias}
+
+La dependencia exponencial respecto de la anchura convierte el efecto túnel en una regla para
+distancias menores que un átomo. En el \term{microscopio de efecto túnel} (también microscopio de
+barrido por efecto túnel), o STM (del inglés \en{scanning tunneling microscope}), una punta metálica
+afilada se mantiene a unos \SI{\val{s152-stm-gap}}{\nano\metre} por encima de una superficie
+conductora, una distancia de aproximadamente dos diámetros atómicos. Una pequeña diferencia de
+potencial impulsa electrones a través de la separación de vacío entre ambas. La barrera la fija la
+función de trabajo de la sección~\ref{sec-ch13-photons}, la energía mínima necesaria para arrancar un
+electrón del metal, de modo que la altura de barrera medida es ya $V_0-E$, la altura de la barrera
+por encima de la energía del propio electrón. Para una punta y una superficie metálicas, se espera
+que sea de aproximadamente \SI{\val{s152-phi5}}{\electronvolt}.
+
+Binnig y Rohrer midieron esta barrera en el experimento de \val{s152-stm-year} con el que comenzó esta
+sección. El logaritmo de la corriente, representado en función de la anchura de la separación, cayó
+sobre una recta, como predice para una exponencial la gráfica semilogarítmica de la
+sección~\ref{sec-ch00-calculus}. Su pendiente, $-2\kappa$, dio una altura de barrera de más de
+\SI{\val{s152-phi4}}{\electronvolt}. Una barrera tan alta solo podía ser el propio vacío, lo que
+demostró que los electrones atravesaban el espacio vacío por efecto túnel. Imágenes posteriores
+resolvieron la disposición de átomos individuales en superficies, entre ellas la reconstrucción
+$7\times7$ del Si(111), una superficie reordenada de un cristal de silicio. En
+\val{s152-stm-nobel-year}, Binnig y Rohrer compartieron la mitad del Premio Nobel de Física “por su
+diseño del microscopio de efecto túnel”.
+
+\begin{example}{Cambio de la corriente al acercar la punta}
+\label{ex-ch15-tun-stm}%
+La punta de un microscopio de efecto túnel se acerca \SI{\val{s152-step}}{\nano\metre} a la
+superficie. ¿En qué factor cambia la corriente túnel, para la altura de barrera esperada de
+\SI{\val{s152-phi5}}{\electronvolt} y para la cota inferior de \SI{\val{s152-phi4}}{\electronvolt} que
+dio la primera medición?
+
+\step{Método} La corriente es proporcional a la fracción transmitida, así que, según la
+ecuación~\ref{eq-ch15-tun-trans}, el cociente entre las corrientes después y antes del movimiento es
+$\mathrm{e}^{-2\kappa(d-\Delta d)}/\mathrm{e}^{-2\kappa d}$, donde $\Delta d$ es la distancia
+recorrida. Usando $\mathrm{e}^a/\mathrm{e}^b=\mathrm{e}^{a-b}$ (sección~\ref{sec-ch00-calculus}), el
+exponente se convierte en $-2\kappa(d-\Delta d)+2\kappa d$ ${}=2\kappa\Delta d$, así que el cociente
+es $\mathrm{e}^{2\kappa\Delta d}$. La separación misma y el factor omitido en la
+ecuación~\ref{eq-ch15-tun-trans} se cancelan. La energía del electrón no aparece por separado, porque
+la altura de barrera medida ya es $V_0-E$.
+
+\step{Resolución} Con $\kappa^2=(V_0-E)/(\hbar^2/(2m_\mathrm{e}))$ y
+$\hbar^2/(2m_\mathrm{e})=\val{s152-hb2m}\ \mathrm{eV\,nm^2}$, la barrera de
+\SI{\val{s152-phi5}}{\electronvolt} da
+\begin{align*}
+  \kappa&=\left(\frac{\SI{\val{s152-phi5}}{\electronvolt}}{\val{s152-hb2m}\ \mathrm{eV\,nm^2}}\right)^{1/2}\\
+  &=(\val{s152-phi5-sq}\ \mathrm{nm^{-2}})^{1/2}\\
+  &=\val{s152-kap5}\ \mathrm{nm^{-1}},\\
+  2\kappa\Delta d&=2\times\val{s152-kap5}\ \mathrm{nm^{-1}}\\
+  &\quad\times\SI{\val{s152-step}}{\nano\metre}\\
+  &=\val{s152-x5},
+\end{align*}
+y la corriente aumenta en el factor $\mathrm{e}^{\val{s152-x5}}=\val{s152-f5}$. La barrera de
+\SI{\val{s152-phi4}}{\electronvolt} da $\kappa^2=(\val{s152-phi4}/\val{s152-hb2m})\ \mathrm{nm^{-2}}$
+${}=\val{s152-phi4-sq}\ \mathrm{nm^{-2}}$, $\kappa=\val{s152-kap4}\ \mathrm{nm^{-1}}$,
+$2\kappa\Delta d=\val{s152-x4}$ y un factor de
+$\mathrm{e}^{\val{s152-x4}}=\val{s152-f4}$. Como la primera medición dio más de
+\SI{\val{s152-phi4}}{\electronvolt}, la corriente cambia en un factor de entre aproximadamente
+\val{s152-f4-round} y \val{s152-f5-round} por cada \SI{\val{s152-step}}{\nano\metre}.
+
+\vspace{4pt}
+\step{Ahora usted} ¿En qué factor aumenta la corriente cuando la punta se acerca solo
+\SI{\val{s152-yt-step}}{\nano\metre}, para la barrera de \SI{\val{s152-phi5}}{\electronvolt}?
+[Resultado: $\mathrm{e}^{\val{s152-yt-x}}=\val{s152-yt-f}$]
+\end{example}
+
+El microscopio convierte esta sensibilidad en imágenes manteniendo constante la corriente. Mientras
+la punta recorre la superficie, un circuito de retroalimentación la sube y la baja para que la
+corriente no cambie. Sobre una superficie cuyos electrones están repartidos uniformemente, una
+corriente constante significa una separación constante, así que la altura de la punta reproduce el
+relieve de la superficie. Con la separación de trabajo de unos \SI{\val{s152-stm-gap}}{\nano\metre},
+$2\kappa d$ vale \val{s152-gap-x} para la barrera esperada, y la fracción transmitida es solo de
+aproximadamente $\val{s152-gap-tr-m}\times10^{\val{s152-gap-tr-e}}$. Como esa fracción cambia en un
+factor de aproximadamente diez por cada \SI{\val{s152-step}}{\nano\metre} de separación
+(ejemplo~\ref{ex-ch15-tun-stm}), casi toda la corriente pasa entre la superficie y el único átomo del
+vértice de la punta que está más cerca de la superficie. Por tanto, una punta que termina en un solo átomo
+explora la superficie en un solo punto, y el microscopio resuelve los átomos individuales que hay
+debajo.
+
+\subsection{Hidrógeno a través de la barrera}
+
+La masa entra en la constante de decaimiento como $m^{1/2}$, y eso hace del efecto túnel un asunto
+sobre todo de los electrones. A partir de las masas del nucleido \isotope{1}{H} y del electrón, un
+átomo de hidrógeno tiene \val{s152-mh-me} veces la masa de un electrón. Para una barrera de la misma
+altura por encima de su energía, su $\kappa$ es, en consecuencia,
+$\val{s152-mh-me}^{1/2}=\val{s152-rh}$ veces el del electrón. Para pasar con la misma facilidad con que un
+electrón atraviesa una separación de \SI{\val{s152-stm-gap}}{\nano\metre}, un átomo de hidrógeno
+necesita una barrera más delgada en un factor de \val{s152-rh}, de unos \SI{\val{s152-h-1nm-pm}}{\pico\metre}.
+Cabe esperar que el hidrógeno atraviese barreras por efecto túnel solo donde recorre una distancia
+corta entre dos átomos mantenidos muy cerca uno del otro. Una enzima que transfiere un átomo de
+hidrógeno de un átomo de carbono a un aceptor cercano en su sitio activo es uno de esos casos.
+
+El deuterio, con el doble de la masa del hidrógeno, atraviesa barreras por efecto túnel con mucha
+menos facilidad. Su constante de decaimiento es mayor en el factor
+$(m_\mathrm{D}/m_\mathrm{H})^{1/2}=\val{s152-rd4}$, donde $m_\mathrm{H}$ y $m_\mathrm{D}$ son las
+masas de los dos átomos. El exponente $2\kappa d$ de la ecuación~\ref{eq-ch15-tun-trans} es
+mayor en un factor de \val{s152-rd4}, y la fracción transmitida para el deuterio es la fracción para el
+hidrógeno elevada a la potencia \val{s152-rd4}. Una fracción de $10^{\val{s152-hd-h-e}}$ para el
+hidrógeno, por ejemplo, se convierte en $\val{s152-hd-d-m}\times10^{\val{s152-hd-d-e}}$ para el
+deuterio. Sustituir el hidrógeno por deuterio frena, por tanto, una reacción que transcurre por
+efecto túnel mucho más que una que pasa por encima de su barrera, en la que la masa influye solo
+débilmente.
+
+La lipoxigenasa-1 de soja extrae un átomo de hidrógeno de un enlace C--H del ácido linoleico, un
+ácido graso, y presenta a la vez una energía de activación pequeña y un efecto isotópico grande. Un
+átomo de hidrógeno es un protón y un electrón que se mueven juntos, y la reacción se describe como
+transferencia de hidrógeno por efecto túnel. A \SI{\val{s152-slo-c}}{\degreeCelsius}
+(\SI{\val{s152-slo-T}}{\kelvin}), la enzima completa \val{s152-slo-kcat} ciclos catalíticos por
+segundo, $k_\mathrm{cat}=\SI{\val{s152-slo-kcat}}{\per\second}$ (sección~\ref{sec-ch11-catalysis}).
+Su energía de activación es de solo $\val{s152-slo-ea-kcal}\ \mathrm{kcal\,mol^{-1}}$, es decir,
+$\val{s152-slo-ea}\ \mathrm{kJ\,mol^{-1}}$ (con la conversión 1~kcal = \SI{\val{s152-slo-cal}}{\kilo\joule},
+sección~\ref{sec-ch00-units}). Esto es aproximadamente \val{s152-slo-ea-rt} veces
+$RT=\val{s152-slo-rt}\ \mathrm{kJ\,mol^{-1}}$, así que la velocidad cambia poco con la temperatura.
+
+Si se alimenta la enzima con ácido linoleico que lleva dos átomos de deuterio en ese carbono, el
+hidrógeno transferido se sustituye por deuterio, y el número de recambio disminuye entonces en un
+factor de \val{s152-slo-kie}. Este cociente de constantes de velocidad para el isótopo ligero y el
+pesado, aquí $k_\mathrm{cat,H}/k_\mathrm{cat,D}$, es el \term{efecto isotópico cinético}.
+
+Una energía de activación pequeña junto con un efecto isotópico grande suele interpretarse como un
+indicio de transferencia de hidrógeno por efecto túnel. En la imagen de la
+sección~\ref{sec-ch10-arrhenius}, una reacción sube por encima de su barrera, el puerto de la
+figura~\ref{fig-ch11-cls-surface}, y su velocidad la fija la altura del puerto. La reacción de la
+lipoxigenasa depende débilmente de la temperatura y fuertemente de la masa. Esto sugiere que el
+hidrógeno pasa a través de la barrera, por debajo de su cima, más que por encima de ella.
+
+Un doble mutante de la enzima, en el que dos leucinas se sustituyen por la alanina, más pequeña,
+completa solo \val{s152-slo-dm-kcat} ciclos catalíticos por segundo. Su efecto isotópico es de
+\val{s152-slo-dm-kie}, y ambos valores se midieron a \SI{\val{s152-slo-c}}{\degreeCelsius}. En la
+imagen de una sola barrera de la ecuación~\ref{eq-ch15-tun-trans}, el cociente entre las fracciones
+transmitidas del hidrógeno y del deuterio es $\exp[2(\kappa_\mathrm{D}-\kappa_\mathrm{H})d]$, que crece
+rápidamente con la anchura $d$. La doble mutación probablemente mantiene más separados el donador y el
+aceptor de hidrógeno, lo que ensancha la barrera y aumenta así el cociente. Ninguna altura ni anchura
+de la barrera de la enzima se ha medido directamente, y una única barrera rectangular es mucho más
+sencilla que la reacción real (\ref{chl-ch15-tun-kie}).
+
+\begin{figure}[!tb]
+  \centering
+  \figphoto{li2020_corrals_a_e.png}{\val{s152-fig3-alt}}{\val{s152-fig3-long}}
+  \caption{Átomos colocados sobre una superficie de plata encierran a sus electrones superficiales,
+  cuyas ondas estacionarias siguen la forma del cercado. Son imágenes de microscopio de efecto túnel de
+  dos corrales sobre Ag(111), publicadas en \val{s152-ag-year} y registradas a unos
+  \SI{\val{s152-ag-T}}{\kelvin}. Los colores más claros indican una altura aparente mayor. A la
+  izquierda, \val{s152-ag-n} átomos de hierro forman un círculo de radio
+  \SI{\val{s152-ag-r0}}{\nano\metre} (flecha $r$), cuyo centro oscuro está rodeado por un único anillo
+  brillante. A la derecha, los átomos forman una elipse con un semieje mayor de
+  \SI{\val{s152-ag-ell-a}}{\nano\metre} (flecha $a$) y una excentricidad de \val{s152-ag-ell-ecc}, con
+  una mancha brillante en el centro. Ninguno de los dos es el corral de IBM de \val{s152-cr-year}.}
+  \label{fig-ch15-tun-agcorral}
+\end{figure}
+
+\begin{practice}{Electrones encerrados por átomos}
+La punta de un microscopio de efecto túnel también puede desplazar átomos individuales sobre una
+superficie. En \val{s152-cr-year}, Michael Crommie, Christopher Lutz y Donald Eigler, en IBM, la
+usaron para colocar \val{s152-cr-n} átomos de hierro, uno a uno, en un anillo sobre una superficie de
+cobre: el primer \term{corral cuántico}. La figura~\ref{fig-ch15-tun-agcorral} muestra dos corrales
+posteriores de átomos de hierro sobre plata. Algunos electrones de estos metales se mueven libremente
+a lo largo de la superficie, pero no pueden abandonarla. El cercado de átomos los mantiene dentro,
+como las paredes de una caja bidimensional, y allí forman ondas estacionarias. La corriente túnel
+depende de cuántos electrones superficiales se encuentran bajo la punta, así que la imagen muestra
+ondulaciones que siguen la forma del cercado. Estas ondulaciones no son relieves del metal plano,
+sino las ondas estacionarias de sus electrones.
+\end{practice}

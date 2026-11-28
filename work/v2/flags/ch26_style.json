@@ -1,0 +1,140 @@
+{
+  "checker": "style",
+  "section": "ch26",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "05672ad60e3a7705ffdcfc4f38324076048aed66c4989a512f2f097447c54ba2",
+    "spec/formatting.md": "cac7f46d71128147999ee9be698ff968e8bcbb2cd57bd2ce297b814ad2c87421",
+    "spec/notation.md": "9dbec84246290b168810166024f03ca155f2a5ee6de2186585ce7f37759c146a",
+    "spec/figures_and_accessibility.md": "f0953a02d23e0c7aa88ec031aa548494f85091e37971942430fe509aeb4982cb",
+    "agents/checker_style.md": "de5ce57099e45b6f4cbd41ebd58e714135e65ed74ff8ffc2391981c9c402fdbf",
+    "agents/checker_pedagogy.md": "695aa8c44e54e4d991bcc4b785f2895fb8867b1252109384eb818068a5b65ba0",
+    "work/v2/prompts/checkers.md": "4210bccad23f3099e835cfb08e96574dad7c8f3e0da508fe9189f5e94482fc31",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05ea895c4a9f28b9b6c352079a2ba70cecf7224e4d1c921854",
+    "work/v2/decisions.md": "874794a355cf865b76eceb97b4adb52d38e10b275c2a0e48c22bdde6d037f087"
+  },
+  "notes": "Read in full: CLAUDE.md, the five rule files, process_diary_v2.md, decisions.md, common.md, checkers.md, both role files, triage/ch26.md, changelog/ch26.md, letter/ch26.md. Diffed all ten Chapter 26 source files (v1.0 tag against sandboxes/v2c26/src) word by word. prose_stats.py, v1 -> v2: 26.1 3175 -> 3214 words, median 20 -> 20, short openers 0 -> 0, colons 0.3 -> 0.3 per 1k; 26.2 3163 -> 3285, median 21 -> 20, short openers 0 -> 0, colons 0.6 -> 0.6; 26.3 3283 -> 3362, median 21 -> 21, short openers 0 -> 0, colons 0.9 -> 0.9; no short pairs anywhere. No British form, no word from style_guide.md section 8 and no 'Many students' in the added text. Every triage 'change' item (26) and NEW-ch26-1 is applied; no untraced change. Regression (compare.py, --chapters 26): 76 differences, 0 untraced. Digits that the lead is adjusting for the numbers checker were not judged.",
+  "flags": [
+    {
+      "id": "S1",
+      "category": "voice",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c26/src/ch26_01.tex",
+      "line": 114,
+      "quote": "this is the first line below. One more derivative gives the same combination. By the product rule, $U=(1/Q)\\sum_iE_i\\,\\mathrm{e}^{-\\beta E_i}$ has the derivative in the second line, $-\\langle E^2\\rangle$ from the sum and $U^2$ from the factor $1/Q$, whose derivative $U/Q$ multiplies the sum $UQ$,",
+      "problem": "OS [145] asked for easier reading, but the second half is still a chain of clauses (voice §6.3), it points at display lines before the reader has seen them, and 'One more derivative' does not say of what or with respect to what. 'The same combination' followed by 'The two lines differ only in sign' also reads as a contradiction.",
+      "rule": "voice_textbook.md §6.3; OS [145]",
+      "suggested_fix": "Expanding the square gives $\\langle E^2\\rangle-2U\\langle E\\rangle+U^2$, and because $U$ is a constant equal to $\\langle E\\rangle$, the variance is $\\langle E^2\\rangle-U^2$. The derivative of $U=(1/Q)\\sum_iE_i\\,\\mathrm{e}^{-\\beta E_i}$ with respect to $\\beta$ gives the same combination with the opposite sign. By the product rule, differentiating the sum gives $-\\langle E^2\\rangle$, and differentiating the factor $1/Q$ gives $U/Q$ times the sum $UQ$, or $U^2$. Side by side, [display unchanged] The two lines differ only in sign, ...",
+      "confidence": "medium"
+    },
+    {
+      "id": "S2",
+      "category": "style",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c26/src/ch26_opener.tex",
+      "line": 5,
+      "quote": "The equilibrium constant of a gas reaction follows from the same data for every species, together with the energy change between their lowest levels.",
+      "problem": "Why it matters grew from 59 to 79 words, over the 40–70 of style_guide.md §13. 'Their lowest levels' is also unclear: it means the lowest levels of products and reactants, not of the data.",
+      "rule": "style_guide.md §13; formatting.md §3",
+      "suggested_fix": "The entropy of a gas can be computed without a calorimeter, from a molecule's mass, bond length, and vibrational frequency, and the equilibrium constant of a gas reaction from the same data and the energy change between the lowest levels of products and reactants. (Then the CO sentence as it is.) About 68 words in all.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S3",
+      "category": "style",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c26/src/ch26_01_solutions.tex",
+      "line": 5,
+      "quote": "so every list of molecular states counts once. Identical atoms moving freely through a gas carry no such labels, swapping two of them gives the same state, and $q^N$ counts each state of the dilute gas $N!$ times.",
+      "problem": "The written answer of the new conceptual item (D47) has 73 words, over the 'at most about 60' of formatting.md §10. It also joins two independent clauses with a comma ('carry no such labels, swapping two of them gives'), and 'every list of molecular states counts once' does not say what is counted.",
+      "rule": "formatting.md §10 (D47); style_guide.md §3",
+      "suggested_fix": "The atoms of a crystal are told apart by their sites, so swapping the states of two atoms makes a new state of the sample, and $q^N$ counts each state once. Identical atoms moving freely through a gas carry no such labels. Swapping two of them gives the same state, so $q^N$ counts each state of the dilute gas $N!$ times. (60 words)",
+      "confidence": "high"
+    },
+    {
+      "id": "S4",
+      "category": "voice",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c26/src/ch26_02.tex",
+      "line": 417,
+      "quote": "Sackur, a physical chemist, did not live to see it.",
+      "problem": "The 'it' can attach to the main clause just before, 'A thermodynamic measurement on a vapor had found the quantum of action', which Sackur did see, since he made it. It should mean the quantum-mechanical explanation in the trailing clause.",
+      "rule": "voice_textbook.md §6.8 (words that misread)",
+      "suggested_fix": "Sackur, a physical chemist, did not live to see that explanation.",
+      "confidence": "high"
+    },
+    {
+      "id": "S5",
+      "category": "style",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c26/src/ch26_03.tex",
+      "line": 51,
+      "quote": "For the translational states it is the bottom of the box",
+      "problem": "A new sentence (PC-025) whose four-word introductory phrase has no comma. The lead added the D23 comma to the next sentence but not to this one.",
+      "rule": "style_guide.md §7 (D23)",
+      "suggested_fix": "For the translational states, it is the bottom of the box",
+      "confidence": "high"
+    },
+    {
+      "id": "S6",
+      "category": "style",
+      "severity": "should-fix",
+      "file": "work/v2/letter/ch26.md",
+      "line": 3,
+      "quote": "so P26.1–P26.6 of version 1 become P26.2–P26.7 and P26.13–P26.18 become P26.15–P26.20",
+      "problem": "The note leaves out that the 26.2 items also shift (v1 P26.7–P26.12 become P26.8–P26.13). The D47 entry then uses version 2 numbers without marking them ('P26.1 asks …', 'P26.14 asks …'), although the letter says numbers are v1 unless marked. The D24 entry uses P26.14 for the v1 argon item, so one label names two different items.",
+      "rule": "checkers.md (letter accurate to the diff)",
+      "suggested_fix": "Header: '… become P26.2–P26.7, P26.7–P26.12 become P26.8–P26.13, and P26.13–P26.18 become P26.15–P26.20'. D47 entry: 'P26.1 (v2) asks …, and P26.14 (v2) asks …'.",
+      "confidence": "high"
+    },
+    {
+      "id": "S7",
+      "category": "style",
+      "severity": "should-fix",
+      "file": "work/v2/letter/ch26.md",
+      "line": 166,
+      "quote": "**D24, PC-031** — Change. The scripts now carry full precision and round once at the nine places the review lists.",
+      "problem": "The entry leaves out printed values the diff changes: in the running text of 26.3, the logarithm of the counting factor goes from 12.1 to 12.2 (s263-k1-lncount). In Example 26.3, the gap to the tabulated K goes from 3% to 4% (s263-we-gap), and the step values change (q_T 4.14 to 4.15, q_R 9290 to 9300, RT 8.315 to 8.314). The RT of the 26.3 enthalpy check also changes (s263-h-RT). An instructor comparing the two editions would find printed changes the letter does not mention. (Update this once the lead's digit adjustments are final.)",
+      "rule": "checkers.md (letter complete for every item)",
+      "suggested_fix": "Add: 'In the text after Example 26.3, the logarithm of the counting factor is now 12.2 (was 12.1); the Example's gap to the tabulated K is now 4% (was 3%), and its printed steps carry the figures that reproduce them (for example q_R = 9300, was 9290; RT = 8.314 kJ/mol, as on the constants page).'",
+      "confidence": "high"
+    },
+    {
+      "id": "S8",
+      "category": "voice",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c26/src/ch26_02.tex",
+      "line": 247,
+      "quote": "adds $S_\\mathrm{E}=R\\ln g_0$ when the excited electronic levels are out of thermal reach, zero for the closed-shell molecules of this subsection.",
+      "problem": "With the new condition inserted (PC-551), 'zero for …' now hangs off 'out of thermal reach' and reads as if the reach were zero.",
+      "rule": "style_guide.md §3",
+      "suggested_fix": "adds $S_\\mathrm{E}=R\\ln g_0$ when the excited electronic levels are out of thermal reach; this is zero for the closed-shell molecules of this subsection.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S9",
+      "category": "voice",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c26/src/ch26_02.tex",
+      "line": 259,
+      "quote": "Tabulated entropies leave it out because it cancels from every ordinary reaction, which keeps all its nuclei;",
+      "problem": "Two 'it's and an 'its' in one clause. 'A reaction, which keeps all its nuclei' is an odd way to say that nuclei pass through a reaction unchanged.",
+      "rule": "voice_textbook.md §6.8",
+      "suggested_fix": "Tabulated entropies leave this factor out, because an ordinary reaction keeps every nucleus and the factor cancels;",
+      "confidence": "medium"
+    },
+    {
+      "id": "S10",
+      "category": "style",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c26/src/ch26_02.tex",
+      "line": 401,
+      "quote": "and because of the $N!$ it is $q_\\mathrm{T}/N$, not $q_\\mathrm{T}$ itself, that sets the molar entropy",
+      "problem": "The introductory phrase of the last clause ends in a symbol, so D23 asks for a comma after it. One more new clause also misses the comma: ch26_03.tex:40 '; at a fixed volume we may put', a four-word phrase.",
+      "rule": "style_guide.md §7 (D23)",
+      "suggested_fix": "and, because of the $N!$, it is $q_\\mathrm{T}/N$ …; ch26_03.tex:40 '; at a fixed volume, we may put that zero …'",
+      "confidence": "medium"
+    }
+  ]
+}

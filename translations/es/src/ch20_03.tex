@@ -1,0 +1,458 @@
+% Capítulo 20, sección 20.3 Hartree-Fock y conjuntos de base (traducción al español, 2026-11-24; de book/src/ch20_03.tex, commit 0130b9a0).
+% Cada número llega por \val{s203-...} desde compute/ch20/ch20_03.py; los valores del agua proceden
+% de la ejecución de Psi4 guardada (compute/ch20/ch20_03_psi4.json). La entrada de Psi4 queda como en el inglés.
+\section{Hartree-Fock y conjuntos de base}\label{sec-ch20-hartreefock}
+\keyidea{La teoría de Hartree-Fock deja que cada electrón se mueva en el campo promedio de los demás
+hasta que los orbitales y el campo concuerdan; a medida que la base se acerca a una base completa, la
+energía de Hartree-Fock se acerca a un límite situado por encima de la energía verdadera.}
+
+Los orbitales de una molécula con muchos electrones no pueden hallarse electrón por electrón, porque
+todos los demás empujan a cada electrón. Para calcular el campo que siente un electrón,
+necesitamos saber dónde están los demás electrones, y eso significa conocer sus orbitales. Para
+calcular esos orbitales, a su vez, necesitamos el campo. La salida de este círculo consiste en suponer
+unos orbitales, calcular el campo que crean y resolver en ese campo las ecuaciones de los orbitales
+nuevos. Repetimos hasta que los orbitales que salen sean los que entraron. Ese bucle es el
+\term{método de Hartree-Fock}, en el que cada electrón se mueve en el campo promedio de los demás en
+lugar de sentir su repulsión instantánea, y los orbitales forman un determinante de Slater
+antisimétrico, que introduce el intercambio (sección~\ref{sec-ch18-pauli}).
+
+Sustituir la repulsión por un promedio es la primera elección que hace un cálculo así, y con ella
+llega una segunda, porque cada orbital se construye con un conjunto finito de funciones cuyo tamaño
+limita la respuesta. Seguimos ambas elecciones con números. Para el helio, un cálculo lo bastante
+pequeño para escribirlo completo se estabiliza en unos pocos ciclos. Para el agua, a lo largo de siete
+conjuntos de funciones, la energía calculada baja en \val{s203-w-fall}~$E_\mathrm{h}$. Las energías
+orbitales del conjunto $\mathord{\text{cc-pVTZ}}$ colocan después las bandas fotoelectrónicas del agua
+en el orden correcto, cada una entre \val{s203-ex-errmin} y \val{s203-ex-errmax}~eV más alta de lo
+debido. Lo que ningún conjunto de funciones corrige es la parte de la física que el promedio deja
+fuera.
+
+\subsection{Cada electrón en el campo de los demás}
+
+La dificultad está en un solo término del hamiltoniano. En el helio, la repulsión
+$e^2/(4\pi\varepsilon_0r_{12})$ entre los dos electrones depende de su distancia $r_{12}$ y, por
+tanto, de ambas posiciones a la vez, e impide que la ecuación de Schr\"odinger se separe en una
+ecuación hidrogenoide para cada electrón (sección~\ref{sec-ch18-helium}). No existe una solución en
+forma cerrada, ni para el helio ni para el agua, con sus diez electrones.
+
+El camino para avanzar es sustituir la repulsión que un electrón siente en cada instante por parte de
+los demás por la repulsión de la distribución promedio de esos electrones. Un electrón en el orbital $\psi_j$ se encuentra
+en un volumen pequeño con una probabilidad proporcional a $|\psi_j|^2$
+(sección~\ref{sec-ch14-born}). Por eso, en promedio actúa sobre los demás como una nube de carga
+continua con densidad $-e|\psi_j|^2$. Cada electrón se mueve entonces en un potencial fijo, la
+atracción de los núcleos más la repulsión de las nubes de todos los demás electrones, llamado
+\term{campo medio}. El campo tiene una segunda parte, que procede de la antisimetría. El intercambio
+de la sección~\ref{sec-ch18-pauli} mantiene separados los electrones del mismo espín y así reduce su
+repulsión, y el campo medio incluye esa corrección.
+
+En este campo, cada orbital cumple una ecuación de valores propios del tipo visto en la
+sección~\ref{sec-ch14-operators},
+\begin{equation}
+  \hat{F}\psi_i=\varepsilon_i\psi_i,
+  \label{eq-ch20-har-hf}
+\end{equation}
+donde el operador de Fock $\hat{F}$ reúne la energía cinética de un electrón, su atracción por los
+núcleos y su repulsión por el campo medio. El valor propio $\varepsilon_i$ es la \term{energía
+orbital} (también energía de orbital) del orbital $i$, con los orbitales numerados desde 1 en orden de
+energía creciente.
+La ecuación~\ref{eq-ch20-har-hf} difiere en un aspecto de todas las ecuaciones de valores propios
+vistas hasta ahora: su operador contiene los orbitales que la ecuación debe producir, porque el campo
+medio se construye con ellos. La función de onda de muchos electrones es un único determinante de
+Slater, el de la sección~\ref{sec-ch18-pauli}, formado con los orbitales ocupados; en una molécula
+con todos los electrones apareados, como el agua, cada orbital contiene dos electrones de espín
+opuesto. El método lleva el nombre de Hartree y Fock.
+
+\subsection{Un cálculo que debe concordar consigo mismo}
+
+Como $\hat{F}$ contiene sus propias soluciones, la ecuación~\ref{eq-ch20-har-hf} no puede resolverse
+de una sola vez. Partimos, en cambio, de unos orbitales supuestos y construimos con ellos el campo
+medio. Resolver la ecuación~\ref{eq-ch20-har-hf} en ese campo da orbitales nuevos, con los que
+construimos de nuevo el campo, y así sucesivamente. Cuando los orbitales dejan de cambiar, el campo
+que crean los reproduce. Una solución así es un \term{campo autoconsistente} (CAC; también SCF, del
+inglés \en{self-consistent field}),\index{SCF|see{campo autoconsistente}} y los programas suelen llamar
+a un cálculo de Hartree-Fock simplemente “SCF”.
+
+\begin{mathnote}
+Una magnitud $x$ que cumple $x=g(x)$ es un punto fijo de la función $g$. Podemos suponer un valor de
+$x$, calcular $g(x)$, usar el resultado como siguiente valor supuesto y repetir, $x_{n+1}=g(x_n)$,
+donde $n$ cuenta los pasos, hasta que el cambio de un paso al siguiente quede por debajo de una
+tolerancia que elegimos. Cerca del punto fijo, cada paso multiplica el error restante aproximadamente
+por la pendiente $g'$ en ese punto, porque $g$ está cerca de su recta tangente (la aproximación lineal
+de la sección~\ref{sec-ch00-estimates}). Por eso, los valores supuestos se acercan al punto fijo
+cuando $|g'|<1$: por un solo lado si $g'$ es positiva, y pasándose alternadamente de un lado al otro
+si es negativa; para $|g'|>1$, oscilan cada vez más o se escapan.
+\end{mathnote}
+
+Para ejecutar este bucle, el orbital debe escribirse en una forma que un programa pueda ajustar. En el
+estado fundamental del helio, ambos electrones ocupan un orbital $\psi_1$. Lo construimos como la
+combinación lineal $\psi_1=c_1\chi_1+c_2\chi_2+\cdots+c_N\chi_N$ de la sección~\ref{sec-ch19-lcao},
+donde las $\chi_j$ son $N$ funciones fijas centradas en el núcleo. Estas funciones son
+\term{funciones de base} (también funciones base), y juntas forman un \term{conjunto de base}
+(\en{basis set}). Aquí son funciones gaussianas de distintas anchuras. Una vez fijadas, la
+ecuación~\ref{eq-ch20-har-hf} se convierte en un problema matricial
+de valores propios para los coeficientes $c_j$, como el que la sección~\ref{sec-ch20-huckel}
+resuelve para el modelo de Hückel. Como estas gaussianas se solapan, el problema conserva las
+integrales de solapamiento de las ecuaciones~\ref{eq-ch19-lca-secular}, que el modelo de Hückel
+igualaba a cero.
+
+Para dos electrones en un orbital, el campo medio es solo la repulsión de
+la nube del otro electrón. Los dos electrones del helio tienen espines opuestos, así que la parte de
+intercambio del campo no interviene aquí. Ejecutamos el bucle para el helio con \val{s203-it-Nw}
+funciones gaussianas, cuyas anchuras elegimos para obtener la energía final más baja (una elección del
+modelo). Las energías de estos cálculos se dan en hartrees, $E_\mathrm{h}=e^2/(4\pi\varepsilon_0a_0)$
+(sección~\ref{sec-ch17-hydrogen}), donde $1\ E_\mathrm{h}$ equivale a \val{s203-EheV}~eV, o a
+\SI{\val{s203-EhkJ}}{\kilo\joule\per\mole} para un hartree por molécula.
+
+El punto de partida es el orbital que tendría un electrón solo con el núcleo,
+sin ninguna repulsión. Su energía, incluida la repulsión de los dos electrones en este orbital, es
+$\val{s203-it-E0}\ E_\mathrm{h}$, la estimación de primer orden de la
+sección~\ref{sec-ch18-helium}, calculada con la forma de ese orbital construida con
+\val{s203-it-Nw} gaussianas. Queda
+\val{s203-it-dev0}~m$E_\mathrm{h}$ por encima del valor convergido, porque un orbital que no tiene en
+cuenta la repulsión es demasiado compacto. Los ciclos siguientes dan $\val{s203-it-E1}\ E_\mathrm{h}$
+y $\val{s203-it-E2}\ E_\mathrm{h}$, y la energía se estabiliza en $\val{s203-it-Einf}\ E_\mathrm{h}$
+(figura~\ref{fig-ch20-har-scf}).
+
+En el lenguaje de la “Nota de matemáticas”, $x$ es el orbital, y $g$ es un ciclo, que construye el campo
+a partir del orbital y resuelve la ecuación~\ref{eq-ch20-har-hf} para obtener uno nuevo. El orbital
+se pasa de un lado al otro: es demasiado difuso tras el primer ciclo y demasiado compacto tras el
+segundo. Medido por la distancia cuadrática media del electrón al núcleo, su error se multiplica en
+cada ciclo aproximadamente por $-\val{s203-it-gp}$, la pendiente $g'$ de la “Nota de matemáticas”. La
+energía es mínima en el orbital convergido, así que su error crece solo con el cuadrado del error del
+orbital. Por eso, la energía se acerca desde arriba, y su distancia al valor convergido disminuye en
+cada ciclo, multiplicándose por un factor de aproximadamente \val{s203-it-fac}, el cuadrado de
+\val{s203-it-gp}. El tamaño del cambio de un ciclo al siguiente disminuye en la misma proporción y cae sobre
+una recta casi perfecta en un eje logarítmico, como en las gráficas semilogarítmicas de la
+sección~\ref{sec-ch00-calculus}. Queda por debajo de una tolerancia de
+$10^{-\val{s203-it-tol-exp}}\ E_\mathrm{h}$ en el ciclo \val{s203-it-nstop}, donde se detendría un
+programa con esta tolerancia; los ciclos posteriores de la figura~\ref{fig-ch20-har-scf} muestran que
+la iteración sigue convergiendo.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch20_03_scf}{\val{s203-fig1-alt}}{\val{s203-fig1-long}}
+  \caption{El campo y el orbital concuerdan tras unos pocos ciclos. La curva da el tamaño del cambio de
+  la energía de Hartree-Fock del helio respecto del ciclo anterior de la iteración, en un eje vertical
+  logarítmico. Se calculó con el programa de esta sección, con \val{s203-it-Nw} funciones de base
+  gaussianas, partiendo del orbital de un electrón solo sin repulsión. La línea punteada marca una
+  tolerancia de $10^{-\val{s203-it-tol-exp}}\ E_\mathrm{h}$. El cambio queda por debajo de ella por
+  primera vez en el ciclo \val{s203-it-nstop}, y los ciclos posteriores muestran que la iteración sigue
+  convergiendo.}
+  \label{fig-ch20-har-scf}
+\end{figure}
+
+La energía convergida queda por debajo de la de una sola carga nuclear efectiva, la de la
+sección~\ref{sec-ch18-helium}, aunque el principio variacional de la sección~\ref{sec-ch18-approx}
+no lo exige, ya que \val{s203-it-Nw} gaussianas no pueden formar esa exponencial. Lo que el principio
+sí exige es que la energía del mejor orbital único posible quede en ese valor o por debajo, porque el
+orbital de la sección~\ref{sec-ch18-helium} es uno de los posibles. Cuatro gaussianas ya lo
+consiguen, mientras que tres no. Observemos que la iteración y el principio variacional responden a
+preguntas distintas. La iteración encuentra un orbital que concuerda con su propio campo, que para el
+helio es también el mejor orbital que puede formar un conjunto dado de funciones. El principio
+variacional nos dice, en cambio, que un conjunto capaz de formar un orbital dado no puede dar un
+resultado peor que ese orbital.
+
+El programa también añade funciones gaussianas de una en una, eligiendo de nuevo las anchuras de cada
+conjunto, de modo que cada conjunto pueda al menos repetir el anterior. Obtiene
+$\val{s203-he-E1}\ E_\mathrm{h}$ con una función, $\val{s203-he-E2}\ E_\mathrm{h}$ con dos,
+$\val{s203-he-E3}\ E_\mathrm{h}$ con tres y $\val{s203-he-E6}\ E_\mathrm{h}$ con seis. Con
+\val{s203-he-Nbestw} funciones alcanza $\val{s203-he-E8}\ E_\mathrm{h}$, y la última función añadida
+baja la energía en solo \val{s203-he-d8}~m$E_\mathrm{h}$.
+
+\subsection{Funciones para construir orbitales}
+
+Las funciones más parecidas a los orbitales de los átomos reales son los \term{orbitales de tipo
+Slater} (también orbitales tipo Slater), cuya parte radial, para una función s, es
+\begin{equation}
+  \chi(r)=\mathrm{e}^{-\zeta r},
+  \label{eq-ch20-har-sto}
+\end{equation}
+con el exponente $\zeta$ en unidades de $a_0^{-1}$; las funciones p y d llevan además una potencia de
+$r$ y los factores angulares de la sección~\ref{sec-ch17-orbitals}. El orbital 1s de un átomo
+hidrogenoide tiene exactamente esta forma, con $\zeta=Z/a_0$ (sección~\ref{sec-ch17-hydrogen}). Una
+función s de Slater comparte dos rasgos con los orbitales s de los átomos reales: tiene un punto
+anguloso (cúspide) en el núcleo, donde su pendiente no es cero, y una cola que decae exponencialmente
+lejos de él.
+
+Un \term{orbital de tipo gaussiano} tiene, en cambio, la parte radial
+\begin{equation}
+  \chi(r)=\mathrm{e}^{-\zeta r^2},
+  \label{eq-ch20-har-gto}
+\end{equation}
+con $\zeta$ en unidades de $a_0^{-2}$, la forma de campana del estado fundamental del oscilador
+(sección~\ref{sec-ch15-oscillator}) llevada a tres dimensiones. Tiene los dos defectos que el
+ejemplo~\ref{ex-ch18-app-gauss} encontró para el hidrógeno: una cima plana en el núcleo y una cola que
+decae demasiado deprisa. Por eso, función por
+función, una gaussiana es la elección menos buena. Una sola gaussiana da al helio solo
+$\val{s203-he-E1}\ E_\mathrm{h}$, e incluso tres dan un resultado peor que la única función de Slater
+de la sección~\ref{sec-ch18-helium}.
+
+Sin embargo, las gaussianas son lo que usan casi todos los programas, por las integrales. El campo
+medio de una molécula requiere integrales de repulsión sobre productos de cuatro funciones de base,
+que pueden estar en cuatro átomos distintos. Para el agua en el conjunto $\mathord{\text{cc-pVTZ}}$ de
+la tabla~\ref{tab-ch20-har-ladder}, con \val{s203-w-N-tz} funciones, hay unos
+\val{s203-eri-tz-m}~millones de integrales distintas. El producto de dos gaussianas centradas en
+puntos distintos es de nuevo una gaussiana, centrada en un punto situado entre ambos, así que cada una
+de estas integrales tiene una forma cerrada. En una dimensión, para gaussianas en 0 y en $d$,
+completar el cuadrado en la suma de los dos exponentes lo muestra:
+\begin{eqchain*}
+  &\mathrm{e}^{-\zeta_1x^2}\,\mathrm{e}^{-\zeta_2(x-d)^2}\eqbreak
+  &\quad=\mathrm{e}^{-\zeta_1\zeta_2d^2/(\zeta_1+\zeta_2)}\eqbreak
+  &\qquad\times\mathrm{e}^{-(\zeta_1+\zeta_2)(x-x_\mathrm{c})^2},
+\end{eqchain*}
+una única gaussiana centrada en $x_\mathrm{c}=\zeta_2d/(\zeta_1+\zeta_2)$, entre las dos. Los
+productos de funciones de Slater carecen de esta propiedad, y sus integrales deben evaluarse
+numéricamente, con un coste mucho mayor.
+
+Varias gaussianas sumadas con coeficientes fijos pueden imitar una función de Slater, y la
+figura~\ref{fig-ch20-har-sto} muestra hasta qué punto. Ajustamos por mínimos cuadrados una, dos y tres
+gaussianas a una función de Slater 1s. A más de $\val{s203-fit-rcut}\,a_0$ del
+núcleo, la suma de tres gaussianas se aparta menos de \val{s203-fit3-maxdev-out} de la función de
+Slater, cuyo valor en el núcleo es 1. En el propio núcleo, este ajuste llega solo a \val{s203-fit3-r0}.
+Su pendiente allí es cero, como la de toda suma de funciones de cima plana, así que no tiene cúspide.
+El conjunto de base mínima $\mathord{\text{STO-3G}}$, el
+conjunto gaussiano mínimo de la sección~\ref{sec-ch19-lcao}, es una imitación de este tipo, y su
+nombre se lee “\en{Slater-type orbital from three Gaussians}”, es decir, orbital de tipo Slater a
+partir de tres gaussianas.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch20_03_sto}{\val{s203-fig2-alt}}{\val{s203-fig2-long}}
+  \caption{Las gaussianas pueden imitar una función de Slater, salvo en el núcleo. (a) La curva continua
+  es la función de Slater 1s $\mathrm{e}^{-r/a_0}$. Las otras son sus ajustes por mínimos cuadrados con
+  una (discontinua), dos (de trazo y punto) y tres (punteada) funciones gaussianas, calculados con el
+  programa de esta sección. (b) En la ampliación de la región cercana al núcleo se ve que solo la
+  función de Slater tiene una cúspide en $r=0$.}
+  \label{fig-ch20-har-sto}
+\end{figure}
+
+\subsection{De unas pocas funciones a cientos}
+
+Un \term{conjunto de base mínima} (también base mínima) tiene una función por cada orbital atómico
+ocupado. Para el agua son los orbitales 1s y 2s y los tres 2p del oxígeno y el orbital 1s de cada
+hidrógeno, \val{s203-w-N-sto} funciones en total, y en $\mathord{\text{STO-3G}}$ cada una es una suma
+fija de tres gaussianas. Un conjunto así no tiene libertad de tamaño. Cada orbital atómico conserva
+una forma fija, ajustada una vez para átomos en moléculas (sección~\ref{sec-ch19-lcao}), aunque un
+átomo enlazado se comprime o se hincha de manera distinta según sus vecinos. Por eso, un
+\term{conjunto de base de valencia dividida} (también base de valencia desdoblada) da a cada orbital
+de valencia dos funciones, una compacta y otra difusa, cuya mezcla permite que el orbital se contraiga
+o se expanda; los orbitales internos conservan una sola función. En $\mathord{\text{3-21G}}$, la
+función de cada orbital interno es una suma de tres gaussianas, y cada orbital de valencia se divide
+en una suma de dos gaussianas y una gaussiana sola. El conjunto $\mathord{\text{6-31G}}$ usa seis y, luego, tres y una, y
+da al agua \val{s203-w-N-631} funciones.
+
+Dos tipos más de funciones completan los nombres de la tabla~\ref{tab-ch20-har-ladder}. Las primeras,
+las \term{funciones de polarización} (\en{polarization functions}), tienen un momento angular mayor que
+el de cualquier orbital ocupado del átomo: funciones d en el oxígeno y funciones p en el hidrógeno.
+Permiten que un orbital desplace su carga fuera del centro, hacia un enlace, como hace un híbrido al
+mezclar s y p (sección~\ref{sec-ch20-hybrids}). El asterisco de $\mathord{\text{6-31G*}}$ añade un
+conjunto de funciones d a cada átomo más pesado que el helio, seis en lugar de cinco por una
+convención de este conjunto, lo que da al agua \val{s203-w-N-631s} funciones; dos asteriscos añaden
+también funciones p al hidrógeno. Las segundas, las \term{funciones difusas}, se añaden con el prefijo
+$\mathord{\text{aug-}}$. Son funciones anchas, con exponentes pequeños, para electrones débilmente
+retenidos lejos de los núcleos, como en los aniones o en los pares solitarios del agua.
+
+Los conjuntos de correlación consistente $\mathord{\text{cc-pVDZ}}$, $\mathord{\text{cc-pVTZ}}$ y
+$\mathord{\text{cc-pVQZ}}$ (“\en{polarized valence double, triple, and quadruple zeta}”, por el
+exponente $\zeta$) dan a cada orbital de valencia dos, tres o cuatro funciones con exponentes
+distintos. En cada paso añaden también una capa de funciones de polarización, d, luego f y luego g en
+el oxígeno, de modo que la serie se acerca a un límite de manera sistemática.
+
+\begin{table}[!tb]
+  \centering
+  \caption{La energía de Hartree-Fock del agua baja con cada mejora de la base, primero a grandes pasos
+  y después poco. Los cálculos se hicieron con Psi4 para esta sección, cada uno en la estructura que da
+  la energía más baja con su base. La CCCBDB da las mismas energías con una diferencia menor que
+  \val{s203-w-dbdiff}~μ$E_\mathrm{h}$. La base $\mathord{\text{STO-3G}}$ es mínima, y
+  $\mathord{\text{3-21G}}$, de valencia dividida. La base $\mathord{\text{6-31G*}}$ es de valencia
+  dividida con funciones de polarización. Los conjuntos cc son de correlación consistente, y
+  $\mathord{\text{aug-}}$ añade funciones difusas. $N$ es el número de funciones de base, y $\Delta E$,
+  la disminución respecto de la fila anterior. $-\varepsilon_\mathrm{HOMO}$ es la estimación de Koopmans
+  de la primera energía de ionización, cuyo valor medido es \val{s203-w-IEexp}~eV.}
+  \label{tab-ch20-har-ladder}
+  \tablefont
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    Base & Funciones, $N$ & $E_\mathrm{HF}$/$E_\mathrm{h}$ & $\Delta E$/m$E_\mathrm{h}$ & $-\varepsilon_\mathrm{HOMO}$/eV\\
+    \midrule
+    $\mathord{\text{STO-3G}}$ & \val{s203-w-N-sto} & $\val{s203-w-E-sto}$ & & \val{s203-k-sto}\\
+    $\mathord{\text{3-21G}}$ & \val{s203-w-N-321} & $\val{s203-w-E-321}$ & \val{s203-w-d-321} & \val{s203-k-321}\\
+    $\mathord{\text{6-31G*}}$ & \val{s203-w-N-631s} & $\val{s203-w-E-631s}$ & \val{s203-w-d-631s} & \val{s203-k-631s}\\
+    $\mathord{\text{cc-pVDZ}}$ & \val{s203-w-N-dz} & $\val{s203-w-E-dz}$ & \val{s203-w-d-dz} & \val{s203-k-dz}\\
+    $\mathord{\text{cc-pVTZ}}$ & \val{s203-w-N-tz} & $\val{s203-w-E-tz}$ & \val{s203-w-d-tz} & \val{s203-k-tz}\\
+    $\mathord{\text{cc-pVQZ}}$ & \val{s203-w-N-qz} & $\val{s203-w-E-qz}$ & \val{s203-w-d-qz} & \val{s203-k-qz}\\
+    $\mathord{\text{aug-cc-pVQZ}}$ & \val{s203-w-N-aqz} & $\val{s203-w-E-aqz}$ & \val{s203-w-d-aqz} & \val{s203-k-aqz}\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Las energías de la tabla~\ref{tab-ch20-har-ladder} proceden de cálculos hechos para esta sección con
+el programa gratuito Psi4. Concuerdan con las de la base de datos \en{Computational Chemistry
+Comparison and Benchmark Database} (CCCBDB) del NIST con una diferencia menor que
+\val{s203-w-dbdiff}~μ$E_\mathrm{h}$. La primera mejora, del conjunto mínimo a uno de valencia
+dividida, baja la energía en \val{s203-w-d-321}~m$E_\mathrm{h}$. El paso a
+$\mathord{\text{6-31G*}}$ quita otros \val{s203-w-d-631s}~m$E_\mathrm{h}$, pero la mayor parte,
+\val{s203-w-d-sv}~m$E_\mathrm{h}$, procede del conjunto de valencia dividida mayor,
+$\mathord{\text{6-31G}}$; las funciones d añaden solo \val{s203-w-d-pol}~m$E_\mathrm{h}$. El último
+paso, de $\mathord{\text{cc-pVQZ}}$ a $\mathord{\text{aug-cc-pVQZ}}$, gana solo
+\val{s203-w-d-aqz}~m$E_\mathrm{h}$. En total, la energía baja \val{s203-w-fall}~$E_\mathrm{h}$, es
+decir, \val{s203-w-fall-eV}~eV.
+
+Las filas no están anidadas, porque un conjunto mayor no contiene las funciones de uno menor, así que
+el principio variacional no garantiza su orden; la disminución monótona es un hecho observado. Lo que
+el principio sí garantiza es una cota inferior. Una base completa puede formar cualquier orbital que
+pueda formar una finita, así que ningún conjunto baja del \term{límite de Hartree-Fock}, la energía que
+daría una base completa, y la serie se va acercando a él. Ese límite no es la energía verdadera del
+agua, sino lo mejor que puede hacer un campo promedio. Para el único electrón del $\mathrm{H_2^+}$, los
+conjuntos mayores de la sección~\ref{sec-ch19-lcao} se acercaban a la energía exacta; con más
+electrones, la escalera se detiene antes de llegar a ella. El precio de los conjuntos mayores es el
+tiempo de cálculo, ya que \val{s203-w-N-aqz} funciones sustituyen a \val{s203-w-N-sto}. Una base
+mejor también desplaza la longitud y el ángulo de enlace calculados.
+
+\begin{practice}{Cómo leer la línea del método}
+La sección de métodos de un artículo nombra un cálculo en la forma “HF/$\mathord{\text{cc-pVTZ}}$”,
+con el método antes de la barra y el conjunto de base después. “HF/$\mathord{\text{6-31G*}}$” es el
+mismo método con un conjunto de valencia dividida polarizado. En Psi4, el programa gratuito usado para
+la tabla~\ref{tab-ch20-har-ladder}, un cálculo es un archivo de texto sin formato, y la fila de
+$\mathord{\text{cc-pVTZ}}$ procede de este, exactamente como se muestra:\par
+{\small
+\begin{verbatim}
+molecule water {
+  0 1
+  O
+  H 1 0.958
+  H 1 0.958 2 104.4776
+}
+
+set {
+  basis cc-pVTZ
+  scf_type pk
+}
+
+optimize('scf')
+\end{verbatim}
+}
+\noindent El bloque \texttt{molecule water} da la estructura, y su primera línea, \texttt{0 1}, indica
+la carga y la multiplicidad de espín, aquí una molécula neutra con todos los electrones apareados; a
+continuación viene el oxígeno, como átomo 1. Cada
+línea de hidrógeno nombra a su compañero de enlace (el átomo 1) y la distancia \mbox{O--H} medida, en
+ångströms, la unidad por defecto de Psi4 (\SI{1}{\angstrom} es \SI{100}{\pico\metre}), y la segunda
+línea de hidrógeno da además su ángulo con el átomo 2, en grados. El bloque \texttt{set} elige la base
+y una opción; \texttt{scf\_type pk} pide que cada integral de repulsión se calcule completa, sin el
+atajo que el programa toma por defecto. La última línea ajusta la estructura hasta que la energía es
+mínima para este método y esta base, y \texttt{scf} es el nombre que el programa da al método de
+Hartree-Fock; \texttt{energy('scf')} en su lugar calcularía solo la energía en la estructura dada.
+Guardado como \texttt{water\_hf.in} y ejecutado con la orden \texttt{psi4 -n 2 water\_hf.in}, en la
+que \texttt{-n 2} permite a Psi4 usar dos núcleos del procesador, el archivo da una energía que,
+redondeada, es $E_\mathrm{HF}=\val{s203-w-E-tz}\ E_\mathrm{h}$.
+\end{practice}
+
+\subsection{Energías orbitales y energía para quitar un electrón}
+
+Las energías orbitales son el producto más directamente útil del cálculo. Cada una, como valor propio
+del operador de Fock, contiene la energía cinética de un electrón en ese orbital, su atracción por los
+núcleos y su repulsión por todos los demás electrones. Supongamos que se quita un electrón del
+orbital $i$ mientras todos los demás orbitales se quedan como estaban. Entonces se va con él
+exactamente esta energía, de modo que la energía de la molécula aumenta en $-\varepsilon_i$, y la
+energía de ionización es
+\begin{equation}
+  I_i\approx-\varepsilon_i.
+  \label{eq-ch20-har-koopmans}
+\end{equation}
+Este es el \term{teorema de Koopmans}, que lleva el nombre de Koopmans. Dentro del campo promedio, su
+única suposición es que los orbitales restantes no cambian cuando sale un electrón. Es el teorema que
+sustenta la afirmación de la sección~\ref{sec-ch19-diatomics} de que las energías de ionización
+reflejan las energías orbitales.
+
+\begin{example}{¿Hasta qué punto predicen las energías orbitales el espectro fotoelectrónico del agua?}
+\label{ex-ch20-har-koopmans}
+Nuestro cálculo del agua con Psi4 y el conjunto $\mathord{\text{cc-pVTZ}}$ da las energías orbitales
+$-\val{s203-ex-eps-1b1}$ ($1\mathrm{b}_1$, el HOMO), $-\val{s203-ex-eps-3a1}$ ($3\mathrm{a}_1$),
+$-\val{s203-ex-eps-1b2}$ ($1\mathrm{b}_2$) y $-\val{s203-ex-eps-2a1}\ E_\mathrm{h}$ ($2\mathrm{a}_1$)
+para los cuatro orbitales de valencia. El espectro fotoelectrónico del vapor de agua tiene bandas en
+\val{s203-ex-meas-1b1}, \val{s203-ex-meas-3a1}, \val{s203-ex-meas-1b2} y \val{s203-ex-meas-2a1}~eV
+(sección~\ref{sec-ch20-hybrids}). Prediga las cuatro energías de ionización y compárelas.
+
+\step{Método} Aplicamos la ecuación~\ref{eq-ch20-har-koopmans} a cada orbital y convertimos de
+hartrees a electronvoltios con $1\ E_\mathrm{h}=\val{s203-EheV}\ \mathrm{eV}$.
+
+\step{Resolución} Para el HOMO,
+\begin{eqchain*}
+  I&\approx-\varepsilon_\mathrm{HOMO}\eqbreak
+  &=\val{s203-ex-eps-1b1}\ E_\mathrm{h}\times\frac{\val{s203-EheV}\ \mathrm{eV}}{1\ E_\mathrm{h}}\eqbreak
+  &=\val{s203-ex-I-1b1}\ \mathrm{eV},
+\end{eqchain*}
+y la misma conversión da \val{s203-ex-I-3a1}, \val{s203-ex-I-1b2} y \val{s203-ex-I-2a1}~eV para los
+demás. El orden de las cuatro bandas es correcto, y cada predicción es más alta de lo debido, en
+\val{s203-ex-err-1b1}, \val{s203-ex-err-3a1}, \val{s203-ex-err-1b2} y \val{s203-ex-err-2a1}~eV.
+
+En la estimación de Koopmans actúan dos errores de signo opuesto, y aquí domina uno de ellos. Después
+de que sale un electrón, los demás sufren menos repulsión y sus orbitales se contraen, lo que baja la
+energía del ion. Los orbitales congelados de Koopmans no recogen esta relajación y, por eso,
+sobrestiman $I$. El campo promedio tampoco recoge la energía que los electrones ganan al evitarse unos
+a otros en cada instante. La molécula neutra, con un electrón más, tiene más pares de electrones y más
+de esta energía que el ion, así que este error actúa en sentido contrario. Para los orbitales de
+valencia del agua, la relajación es evidentemente el efecto dominante, sobre todo para el hueco profundo en
+$2\mathrm{a}_1$, alrededor del cual los demás electrones tienen más que reajustarse.
+
+\medskip
+\step{Ahora usted} El mejor orbital de Hartree-Fock del helio que obtiene el programa tiene
+$\varepsilon_1=-\val{s203-yt-eps}\ E_\mathrm{h}$, y la primera energía de ionización medida del helio
+es \val{s203-he-IE1}~eV. ¿Cuánto se aparta la estimación de Koopmans? [Resultado: \val{s203-yt-I}~eV,
+\val{s203-yt-err}~eV más alta de lo debido]
+\end{example}
+
+La columna del HOMO de la tabla~\ref{tab-ch20-har-ladder}, junto con otras cuatro bases que compara la
+CCCBDB ($\mathord{\text{6-31G}}$, $\mathord{\text{6-311G**}}$, $\mathord{\text{aug-cc-pVDZ}}$ y
+$\mathord{\text{aug-cc-pVTZ}}$), muestra que este error no procede de la base. El valor de Koopmans
+sube desde \val{s203-k-sto}~eV, con $\mathord{\text{STO-3G}}$, por debajo de los
+\val{s203-w-IEexp}~eV medidos, hasta \val{s203-k-321}~eV, con $\mathord{\text{3-21G}}$. Con los nueve
+conjuntos mayores, nuestros cálculos dan entre \val{s203-k-min-rest} y \val{s203-k-max-rest}~eV,
+valores que difieren de los de la CCCBDB en no más de \val{s203-k-dbdiff}~eV. El último paso, de
+$\mathord{\text{aug-cc-pVTZ}}$ a $\mathord{\text{aug-cc-pVQZ}}$, cambia el valor en solo unos
+\val{s203-k-last}~meV, y el valor se estabiliza \val{s203-k-gap-aqz}~eV por encima del experimental.
+Así, el pequeño conjunto $\mathord{\text{3-21G}}$ se acerca más solo por casualidad, y una base mayor
+no puede eliminar un error que pertenece al método.
+
+\begin{misconception}
+\textit{Es tentador leer una energía orbital como la energía de un electrón, de modo que la energía
+total de una molécula sería la suma de sus energías orbitales, dos por cada orbital ocupado.} Para el
+helio, la mejor energía orbital del programa es
+$\varepsilon_1=-\val{s203-mc-eps}\ E_\mathrm{h}$, así que la suma para dos electrones es
+$-\val{s203-mc-2eps}\ E_\mathrm{h}$, mientras que la energía de Hartree-Fock es
+$-\val{s203-mc-E-exact}\ E_\mathrm{h}$. Cada energía orbital contiene la energía cinética del
+electrón, su atracción por el núcleo y su repulsión por el otro electrón,
+$J=\val{s203-mc-J}\ E_\mathrm{h}$. Al sumar las dos energías orbitales, esta repulsión se cuenta dos
+veces, una por cada electrón, aunque solo ocurre una vez, así que
+\begin{eqchain*}
+  E_\mathrm{HF}&=2\varepsilon_1-J\eqbreak
+  &=-\val{s203-mc-2eps}\ E_\mathrm{h}-\val{s203-mc-J}\ E_\mathrm{h}\eqbreak
+  &=-\val{s203-mc-E}\ E_\mathrm{h}.
+\end{eqchain*}
+La energía $\pi$ del modelo de Hückel (sección~\ref{sec-ch20-huckel}) es una suma de este tipo, lo que
+es una razón más por la que su $\beta$ es un parámetro ajustado y no una energía calculada.
+\end{misconception}
+
+\subsection{Lo que un campo promedio no ve}
+
+Incluso con una base completa, la energía del mejor cálculo de campo promedio queda por encima de la
+energía verdadera, porque un electrón que solo ve la nube promediada de los demás no puede evitarlos
+como lo hacen los electrones reales en cada instante. El cálculo del helio del programa de esta
+sección cuantifica esta diferencia. Su
+resultado con \val{s203-he-Nbestw} funciones, $\val{s203-he-E8}\ E_\mathrm{h}$, está a una fracción de
+milihartree del límite de Hartree-Fock, ya que la última función añadida lo cambió en solo
+\val{s203-he-d8}~m$E_\mathrm{h}$. La energía medida del helio, igual a menos la suma de sus dos
+energías de ionización (sección~\ref{sec-ch18-helium}), es $\val{s203-he-Emeas}\ E_\mathrm{h}$. El
+campo promedio deja fuera \val{s203-gap-Eh}~$E_\mathrm{h}$, es decir, \val{s203-gap-eV}~eV o
+\SI{\val{s203-gap-kJ}}{\kilo\joule\per\mole}. Estos números confirman el reparto de la
+sección~\ref{sec-ch18-helium}, donde el error de un único exponente tenía una parte menor, debida a
+la forma del orbital, y una parte mayor, que probablemente se debe a que los electrones se evitan
+entre sí. El mejor orbital elimina
+\val{s203-he-zeff-gain}~m$E_\mathrm{h}$ de ese error, y la diferencia que queda son los
+\val{s203-gap-mEh}~m$E_\mathrm{h}$ hallados aquí.
+
+Esta diferencia es solo el \val{s203-gap-pct}\,\% de la energía total del helio; sin embargo, equivale
+a \val{s203-gap-RT} veces la energía térmica $RT$ a temperatura ambiente
+(\SI{\val{s203-Troom}}{\kelvin}), la vara de medir de la sección~\ref{sec-ch00-units}. La energía que
+el campo promedio deja fuera, y los métodos que la recuperan, son el tema de la
+sección~\ref{sec-ch20-correlation}.

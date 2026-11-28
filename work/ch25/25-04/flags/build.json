@@ -1,0 +1,117 @@
+{
+  "checker": "build",
+  "section": "25.4",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "ce643c2e2a1f3d7fb138af2f83e542e657ff2ce9bf6ff0e6479558d3bc666009",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch25/25-04/packet.md": "8837689388a4581fb396fec04866d058a1546751de61a7437e3be9a532ecf726",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d",
+    "work/prompts/writer_part5_2026-11-15.md": "85cbd8b2bba39e23f0e170ed1904178f6b95d2f621bc16ccd1cf471aa254f639"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s254/src/ch25_04.tex",
+      "line": 287,
+      "quote": "$\\SI{\\val{s254-ex-a-cp}}{\\joule\\per\\kelvin\\per\\mole}-\\SI{\\val{s254-R}}{\\joule\\per\\kelvin\\per\\mole}$",
+      "problem": "At 320 px this subtraction is one unbreakable math piece, 283 px wide inside the 251 px Worked example box. It runs 32 px past the box background, and the last superscript is cut off at the viewport edge (Ch25.S4.html, Example 25.1 Answer, paragraph Ch25.example1.p3; measured with headless Chrome at 320 px: math right edge 310 px, paragraph right edge 278 px). The page as a whole stays at 314 px, so the axe overflow check does not catch it.",
+      "rule": "formatting.md, equations must reflow at 320 px (split long inline chains)",
+      "suggested_fix": "Split it into two math pieces at the minus sign: `$\\SI{...}{...}$ ${}-\\SI{...}{...}$`, as the following `${}=...$` already is.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s254/src/ch25_04_solutions.tex",
+      "line": 62,
+      "quote": "$\\Theta=\\val{s254-c2-6}\\ \\mathrm{K\\,cm}\\times\\SI{\\val{s254-p6-nu}}{\\per\\centi\\metre}=\\SI{\\val{s254-p6-th}}{\\kelvin}$,",
+      "problem": "In the P25.6 solution (Chx6.Sx1.html) this chain is a single 305 px math piece at 320 px. It runs 22 px past the text column to 316 px, and in headless Chrome the closing \"K,\" sits under the scrollbar. The page width reaches exactly 320 px.",
+      "rule": "formatting.md, equations must reflow at 320 px (split long inline chains at relation signs)",
+      "suggested_fix": "Split at the equals sign: `$\\Theta=\\val{s254-c2-6}\\ \\mathrm{K\\,cm}\\times\\SI{...}{...}$ ${}=\\SI{...}{\\kelvin}$`.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s254/src/ch25_04_solutions.tex",
+      "line": 6,
+      "quote": "$N_\\mathrm{A}\\varepsilon_1=R\\times\\SI{\\val{s254-cl-th}}{\\kelvin}=\\SI{\\val{s254-p1-e1}}{\\kilo\\joule\\per\\mole}$,",
+      "problem": "In the P25.1 solution this is a single 289 px math piece at 320 px, 6 px wider than the text column (math right edge 300 px, paragraph 294 px). It is still visible, but it is the same kind of chain as B2.",
+      "rule": "formatting.md, equations must reflow at 320 px",
+      "suggested_fix": "Split it at the second equals sign: `... \\SI{...}{\\kelvin}$ ${}=\\SI{...}{...}$`.",
+      "confidence": "high"
+    },
+    {
+      "id": "B4",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s254/compute/ch25/ch25_04.py",
+      "line": 593,
+      "quote": "\"Tabulated (Cp,m - R)/R (NIST-JANAF)\"",
+      "problem": "The data-table headers of both figures write the minus as an ASCII hyphen (\"(Cp,m - R)/R\", line 593; \"(Cp,m - 5/2 R)/R\", lines 656-657). These headers appear as the column headers of the HTML data tables. The hydrogen CSV also prints a negative zero, \"-0.000\", in the ortho column at 20 K.",
+      "rule": "figures_and_accessibility.md §5 (literal Unicode: minus −)",
+      "suggested_fix": "Write \"−\" (U+2212) in the three headers, and format with a guard such as `abs(v) < 5e-4 and 0.0 or v` so that −0.000 prints as 0.000.",
+      "confidence": "high"
+    },
+    {
+      "id": "B5",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s254/compute/ch25/ch25_04.py",
+      "line": 612,
+      "quote": "The horizontal axis gives the temperature on a logarithmic scale from 0.3 to 6000 kelvin;",
+      "problem": "The data tables cover less than the plots and their long descriptions. The nitrogen CSV starts at 1 K, but the axis starts at 0.3 K, and the long description cites the rise near 0.5 K and the overshoot to 1.1 near 2.3 K, neither of which is a table row. The hydrogen CSV ends at 300 K, while the axis and the long description run to 350 K. The temperature column of the nitrogen table also mixes precisions (1.00, 77.35, 100, 298.15). The Figure 1 long description is 171 words, above the 50–150 the rule gives.",
+      "rule": "figures_and_accessibility.md §5 (long description 50–150 words; CSV of the plotted data)",
+      "suggested_fix": "Add CSV rows at 0.3, 0.5 and about 2.3 K for nitrogen and at 325 and 350 K for hydrogen, and trim one sentence from the Figure 1 long description.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B6",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s254/compute/ch25/ch25_04.py",
+      "line": 609,
+      "quote": "vibration adds most of R above 1000 K.",
+      "problem": "The Figure 1 alt text says vibration adds most of R above 1000 K, but the figure and its own long description give 0.41 at 1000 K. Vibration passes half of R only near 1100 K (x ≈ 3) and reaches 0.97 at 6000 K, so a screen-reader user gets a different message from a sighted reader.",
+      "rule": "figures_and_accessibility.md §5 (alt text states the figure's message)",
+      "suggested_fix": "For example: \"... vibration adds a growing share above a few hundred kelvin, most of R by several thousand.\" (the alt text has to stay within about 150 characters).",
+      "confidence": "medium"
+    },
+    {
+      "id": "B7",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s254/compute/ch25/ch25_04.py",
+      "line": 578,
+      "quote": "ax.set_xlim(0.3, 6000.0)",
+      "problem": "In Figure 1 (PDF and SVG) the 6000 K tabulated circle sits on the right axis spine, so half of it lies outside the plot. The \"vibration\" band label also runs right up to the spine.",
+      "rule": "figures_and_accessibility.md §3 (labels must not overlap the axes)",
+      "suggested_fix": "Extend the axis slightly (for example to 7000 K) or set clip_on=False with a small margin, and move the \"vibration\" label a little to the left.",
+      "confidence": "high"
+    },
+    {
+      "id": "B8",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s254/src/ch25_04.tex",
+      "line": 286,
+      "quote": "or $C_{V,\\mathrm{m}}=\\SI{\\val{s254-ex-a-cv}}{\\joule\\per\\kelvin\\per\\mole}$. The table gives",
+      "problem": "Unbreakable unit chains leave visibly loose justified lines in print. In Example 25.1 (printed page 5) the line \"or C_V,m = 20.80 J K⁻¹ mol⁻¹.   The table gives\" is stretched. In the Answers on page 34, the \"Answer:\" lines of P25.1 and C25.1 and the first line of P25.6 are stretched the same way. They are cosmetic and do not affect tagging.",
+      "rule": "formatting.md §11 (page design)",
+      "suggested_fix": "Leave it for the editor. If it is fixed, a split math piece (see B1) usually lets TeX break the line better; \\raggedright is not needed.",
+      "confidence": "medium"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "checker": "build",
+  "section": "Chapter 11",
+  "scope": "Version 2 edit of Chapter 11 in sandboxes/v2c11 (short book, Chapter 11), built as it stood after the lead's last edits (src/ch11_03.tex and src/ch11_02_solutions.tex last written 2026-11-21 23:21; no other process wrote to the sandbox during the builds). Changelog work/v2/changelog/ch11.md. Build checker, Opus 5.5 (claude-opus-5-5), 2026-11-21/22.",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06",
+    "spec/voice_textbook.md": "b3ccdfd48e042615",
+    "spec/style_guide.md": "05672ad60e3a7705",
+    "spec/formatting.md": "cac7f46d71128147",
+    "spec/notation.md": "9dbec84246290b16",
+    "spec/figures_and_accessibility.md": "f0953a02d23e0c7a",
+    "agents/checker_build.md": "366e13353647409f",
+    "agents/flag_schema.json": "68668c2407e70d56",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05",
+    "work/v2/prompts/checkers.md": "4210bccad23f3099",
+    "work/v2/decisions.md": "874794a355cf865b"
+  },
+  "checks": {
+    "regression": "python -I work/v2/regression/compare.py work/v2/regression/v1 sandboxes/v2c11 --chapters 11 --changelog work/v2/changelog/ch11.md: 'Differences: 120; untraced: 0.'",
+    "print_build": "build_print.ps1 ran to completion (956 s, 23:39-23:55, with many other sandbox builds running): 62 PDF pages, as before the edit (changelog: 62). Chapter 11 printed pp. 3-21 (PDF 13-31), Data pp. 22-47, Solutions pp. 48-50, Image credits p. 51, Index p. 52. No undefined references, no Overfull box; only the pre-existing duplicate destinations page.1 and page.2. Underfull boxes in ch11 files: 5 (v1 full-book log: 8); 4 match v1 text, 1 new (flag B2).",
+    "verapdf_ua2": "PASS sandboxes\\v2c11\\book_print.pdf ua2",
+    "column_gaps": "python -I tools/column_gaps.py sandboxes/v2c11/book_print.pdf --pages 3-21: '0 column(s) with a gap over 10% of the text height'; --pages 48-50 (Chapter 11 solutions): also 0.",
+    "html_build": "build_html.ps1 ran to completion (753 s): LaTeXML 'Conversion complete: No obvious problems'; postprocess: Ch11.S1 'box titles: 4', Ch11.S2 4, Ch11.S3 2, every page 'leftovers: 0'. Only other output: 7 'No image processing module found for image sizing' warnings, as in earlier builds. Changed passages found in HTML: hares and lynx, 'Some stirred Belousov', fume hood sentence, 'regular beat' (Ch11, Ch11.S3), catalytic proficiency (Ch11.S2 and index), 'only a formal concentration scale', both new Concept items (Ch11.Sx2, Chx6.Sx1).",
+    "axe": "axe-core 4.14.0, tags wcag2a, wcag2aa, wcag21a, wcag21aa, best-practice; widths 320 and 1000 px; details closed and open; the 8 pages Ch11, Ch11.S1, Ch11.S2, Ch11.S3, Ch11.Sx1, Ch11.Sx2, Chx6 and Chx6.Sx1: 32 runs, 0 violations; page-level overflow at 320 px: Ch11.S3. Result: {\"pages\":8,\"runs\":32,\"viol\":[],\"overflow\":[\"Ch11.S3.html\"]} (flag B1).",
+    "reflow_320_per_element": "python -I tools/v2_reflow_check.py on Ch11, Ch11.S1, Ch11.S2, Ch11.S3, Ch11.Sx1, Ch11.Sx2, Chx6.Sx1: 'SUMMARY: 7 pages checked in 5 s (0 missing, 0 errors); 1 with page-level overflow; FAIL 1, OVERHANG 3, OK-SCROLL 5'. Same run on v1 book/html (Ch11 pages and Chx6.Sx12): 'FAIL 0, OVERHANG 3, OK-SCROLL 5'. The 3 OVERHANG (two aligned displays in Ch11.S1, Eq. 11.13 in Ch11.S3 at 302 px) are identical to v1 pixel for pixel; the OK-SCROLL set is the same, the Fig. 11.5 data table now scrolls 678 px in 298 px (v1 381) because its CSV gained four columns (PC-836), inside its focusable scroll region. The one FAIL is new: Eq. 11.12 (flag B1).",
+    "figures": "SVGs compared with v1.0 after removing dates and ids: only ch11_01_surface.svg (Fig. 11.2, PC-373) differs; the other six figures are unchanged. Fig. 11.2 rendered and looked at in the PDF (printed p. 6) and from figures/ch11_01_surface.pdf: new ticks 1.0-3.0 point inward, axis labels 'Distance A–B (B–C bond lengths)' and 'Distance B–C (B–C bond lengths)' are text in the SVG, no tick label collides with the panel label or the exit labels. Fig. 11.2 alt text 134 characters; long description 150 words (v1 148), literal Unicode, values through \\val. Tagged /Alt in the PDF: Fig. 11.2 (922 characters, contains 'both 0.55 to 3.6 bond lengths'), Fig. 11.4 (780, '298 kelvin'), Fig. 11.5 (1086, 'the point at the lowest concentration'). HTML: img alt present on Fig. 11.2; new long descriptions present; CSV links for all seven figures; ch11_02_fit.csv carries the new fit and error-bar columns.",
+    "contrast_tables": "No CSS, style file or palette change in this edit; no new table. axe color-contrast: no violation."
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "error",
+      "file": "sandboxes/v2c11/src/ch11_03.tex",
+      "line": 125,
+      "quote": "\\frac{\\mathrm{d}[\\mathrm{X}]}{\\mathrm{d}t}&=k_1[\\mathrm{A}][\\mathrm{X}]-k_2[\\mathrm{X}][\\mathrm{Y}],\\nonumber\\\\",
+      "problem": "Pass 15 joined the two lines of the X equation of Eq. 11.12 (Lotka–Volterra), but the display does not fit at 320 px: it is 327 px wide in a 298 px container and widens the page to 338 px, so Ch11.S3 scrolls sideways on a phone. Tool output: 'FAIL [closed+open] equation table.ltx_equationgroup.ltx_eqn_align.ltx_eqn_table #Chx7.Sx1.EGx14 (11.12): widens the page; element 327 px (scroll 327, client 327, right edge 338), container 298 px (right edge 309), viewport 320 px'; axe overflow list: [\"Ch11.S3.html\"]. v1 had no failure here (the same check on book/html: FAIL 0).",
+      "rule": "spec/formatting.md (Equations must reflow at 320 px, WCAG 1.4.10); work/v2/prompts/checkers.md build row",
+      "suggested_fix": "Restore the v1 break of the X line only: '…&=k_1[\\mathrm{A}][\\mathrm{X}]\\nonumber\\\\ &\\quad-k_2[\\mathrm{X}][\\mathrm{Y}],\\nonumber\\\\'; keep the Y line joined if the rerun of tools/v2_reflow_check.py on Ch11.S3 shows it fits, otherwise restore its break as well. Correct the pass 15 row of the changelog accordingly.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c11/src/ch11_03.tex",
+      "line": 361,
+      "quote": "The best-studied chemical oscillator is the \\term{Belousov--Zhabotinsky reaction}, in which",
+      "problem": "The OS [060] rewording ('chemical clock' → 'chemical oscillator') leaves the first line of the paragraph visibly loose on printed p. 17 ('The best-studied chemical oscillator is the Belousov–'), wide word spaces. Log: 'Underfull \\hbox (badness 7238) in paragraph at lines 361--370' with 'The best-studied chem-i-cal os-cil-la-tor'; not in the v1 log.",
+      "rule": "agents/checker_build.md (build quality of the printed page)",
+      "suggested_fix": "Optional: leave as is, or let the line break differently (for example 'The best-studied chemical oscillator is the \\term{Belousov--Zhabotinsky reaction}' after a small rewording of the lead the editor prefers).",
+      "confidence": "medium"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c11/compute/ch11/ch11_02.py",
+      "line": 505,
+      "quote": "diverge toward the point at the lowest concentration.",
+      "problem": "The PC-330 rewording lengthens the long description of Fig. 11.5 (s112-fig3-long) from 154 to 158 words; the rule asks for 50–150. It was already over in v1.",
+      "rule": "spec/figures_and_accessibility.md §5",
+      "suggested_fix": "Optional: trim about eight words elsewhere in the description without changing its content.",
+      "confidence": "high"
+    },
+    {
+      "id": "B4",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c11/compute/ch11/ch11_01.py",
+      "line": 574,
+      "quote": "activated complex",
+      "problem": "In Fig. 11.2 panel (a), regenerated in this edit (PC-373), the leader line from the dot ends inside the word 'complex' of the label 'activated complex' (it touches the 'c' and 'o'). Pre-existing: the v1.0 figure has the same overlap, so not a regression.",
+      "rule": "spec/figures_and_accessibility.md §3 (labels must not overlap curves) and §4 (labels never sit on a line)",
+      "suggested_fix": "Optional, since the figure is being regenerated anyway: end the leader line a little below and left of the label (shrinkB or a shorter annotation arrow), then look at the render again.",
+      "confidence": "high"
+    }
+  ],
+  "notes": [
+    "Exact commands, axe: (1) a copy of tools/axe/audit_all.js with const FILTER = /^(Ch11|Chx6)/; saved as <scratchpad>/audit_ch11.js; (2) copied tools/axe/axe.min.js into sandboxes/v2c11/html/; (3) python -m http.server 8911 --bind 127.0.0.1 --directory sandboxes/v2c11 (port 8791 was taken by another agent's server and gave 404; stopped afterward); (4) node tools/axe/headless_axe.mjs http://127.0.0.1:8911/html/index.html <scratchpad>/audit_ch11.js <scratchpad>/axe_ch11.json",
+    "Exact commands, reflow: python -I tools/v2_reflow_check.py sandboxes/v2c11/html Ch11 Ch11.S1 Ch11.S2 Ch11.S3 Ch11.Sx1 Ch11.Sx2 Chx6.Sx1 --json <scratchpad>/reflow_v2_ch11.json; v1: python -I tools/v2_reflow_check.py book/html Ch11 Ch11.S1 Ch11.S2 Ch11.S3 Ch11.Sx1 Ch11.Sx2 Chx6.Sx12",
+    "Builds: from sandboxes/v2c11, build_print.ps1 (includes veraPDF ua2), then build_html.ps1, one after the other. book_print.pdf and html/ are left in place for the lead's final gate; axe.min.js removed from html/ afterward.",
+    "<scratchpad> = <scratchpad>",
+    "Not checked, not yet in the sandbox: the Petri-dish photograph of OS [064]/[082] (images agent). When it is placed, its alt text, long description, credit page entry and the caption's \\val recipe need a build check.",
+    "After B1 is fixed, a rerun of build_html.ps1 and the reflow check on Ch11.S3 is enough; the print side is not affected."
+  ]
+}

@@ -1,0 +1,62 @@
+% The same energy reaches water as work (stirring in an insulated flask) or as heat (a hot
+% plate), and both paths end in the same state (Section 2.1). Schematic, not to scale.
+% The energy comes from compute/ch02/ch02_01.py through ch02_01_values.tex.
+\documentclass[border=3pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,
+  ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{unicode-math}
+\setmathfont{texgyretermes-math.otf}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing}
+\definecolor{garnet}{HTML}{782F40}
+\definecolor{steel}{HTML}{2E6DA4}
+\definecolor{slate}{HTML}{2C2A29}
+\definecolor{slateB}{HTML}{565554}
+\definecolor{goldB}{HTML}{E7DCC4}
+\definecolor{water}{HTML}{D3E3F1}
+\definecolor{metal}{HTML}{B5B1AC}
+\input{ch02_01_values.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,color=slate,
+  heat/.style={garnet,line width=1.1pt,-{Stealth[length=5pt,width=4.5pt]},
+    decorate,decoration={snake,amplitude=1.3pt,segment length=6pt,pre length=1pt,
+    post length=6pt}},
+  work/.style={steel,line width=1.1pt,-{Stealth[length=5pt,width=4.5pt]}},
+  wall/.style={line width=0.7pt,slate}]
+  % ---------------- (a) stirring work in an insulated flask ----------------
+  \node[anchor=north west,font=\footnotesize\bfseries] at (-0.1,3.85) {(a)};
+  % insulation: a band around the sides and bottom of the flask
+  \filldraw[wall,fill=goldB] (0.2,2.9) -- (0.2,0.4) -- (2.8,0.4) -- (2.8,2.9) -- (2.5,2.9)
+    -- (2.5,0.7) -- (0.5,0.7) -- (0.5,2.9) -- cycle;
+  % water
+  \fill[water] (0.5,0.7) rectangle (2.5,2.2);
+  \draw[slateB,line width=0.5pt] (0.5,2.2) -- (2.5,2.2);
+  \node at (0.95,1.7) {water};
+  % motor, shaft and paddle
+  \draw[line width=0.6pt,fill=metal] (1.05,3.25) rectangle (1.95,3.75);
+  \node at (1.5,3.5) {motor};
+  \draw[line width=1.3pt] (1.5,3.25) -- (1.5,1.15);
+  \fill (1.1,0.95) rectangle (1.9,1.15);
+  % work crosses the boundary along the shaft
+  \draw[work] (1.8,3.12) -- (1.8,2.35);
+  \node[steel,anchor=west] at (1.9,2.72) {$w$};
+  % result
+  \node[anchor=north,align=center] at (1.5,0.2) {stirred, insulated flask\\[1pt]
+    $w=+\pathE$\,kJ, \ $q=0$};
+  % ---------------- (b) heat from a hot plate ----------------
+  \node[anchor=north west,font=\footnotesize\bfseries] at (4.1,3.85) {(b)};
+  \fill[water] (4.7,0.7) rectangle (6.7,2.2);
+  \draw[slateB,line width=0.5pt] (4.7,2.2) -- (6.7,2.2);
+  \draw[wall] (4.7,2.9) -- (4.7,0.7) -- (6.7,0.7) -- (6.7,2.9);
+  \node at (5.7,1.95) {water};
+  \fill[slateB] (4.4,0.2) rectangle (7.0,0.65);
+  \node[white] at (5.7,0.425) {hot plate};
+  \foreach \x in {5.15,5.7,6.25} \draw[heat] (\x,0.78) -- (\x,1.62);
+  \node[garnet,anchor=west] at (6.33,1.25) {$q$};
+  \node[anchor=north,align=center] at (5.7,0.2) {heated on a hot plate\\[1pt]
+    $q=+\pathE$\,kJ, \ $w=0$};
+  % ---------------- common result ----------------
+  \node[anchor=north] at (3.5,-0.62) {same final state in both: \ $\Delta U=+\pathE$\,kJ};
+\end{tikzpicture}
+\end{document}

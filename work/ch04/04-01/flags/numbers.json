@@ -1,0 +1,101 @@
+{
+  "checker": "numbers",
+  "section": "4.1",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8",
+    "spec/voice_textbook.md": "c242c0a5c0e9f099",
+    "spec/style_guide.md": "f509b7da681d6e27",
+    "spec/formatting.md": "13178699cb3dcd9c",
+    "spec/notation.md": "7ce46e3172372278",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2",
+    "work/ch04/04-01/packet.md": "1679d0bd7564a99a",
+    "agents/README.md": "6b4a2f7b0c226f13",
+    "agents/checker_numbers.md": "8c4424b43e9d5a13",
+    "agents/flag_schema.json": "68668c2407e70d56"
+  },
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s41/src/ch04_01.tex",
+      "line": 463,
+      "quote": "&= +\\SI{\\val{s41-ex-dStot}}{\\joule\\per\\kelvin}.  [prints +0.580 J K-1; the Your turn answer, line 472, prints +0.250 J K-1]",
+      "problem": "Both answers carry three significant figures, but the temperature differences behind them (353 K - 293 K = 60 K, 293 K - 273 K = 20 K) come from temperatures known to the kelvin, so they justify two (0.580 +/- 0.007 and 0.250 +/- 0.009 for +/-0.5 K in each temperature). The example's own printed steps, -2.83 + 3.41, give 0.58, and the script's stated rule (sums and differences to the decimal place of the least precise term) gives 0.58 and 0.25 as well.",
+      "rule": "formatting.md §7 (significant figures follow from the inputs); the script's docstring",
+      "suggested_fix": "In ch04_01.py round s41-ex-dStot to 0.58 and s41-yt-dStot to 0.25 (for example with dp() on the sum of the two printed terms), so the printed terms and the total agree.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s41/src/ch04_01_solutions.tex",
+      "line": 93,
+      "quote": "${}=+\\SI{\\val{s41-p1-dSa}}{\\joule\\per\\kelvin}$; (b) ... $+\\SI{\\val{s41-p1-dSb}}{\\joule\\per\\kelvin}$; (c) ... $+\\SI{\\val{s41-p1-dSc}}{\\joule\\per\\kelvin}$  [0.833, 0.108, 0.0111]",
+      "problem": "The same precision question as N1, more sharply: in (c) the difference 301 K - 300 K = 1 K has one significant figure if the temperatures are known to the kelvin, yet the answer 0.0111 J K-1 and the statement that the estimate \"agrees to three figures\" rest on three. The comparison in (d) is sound only if the set temperatures count as exact.",
+      "rule": "formatting.md §7",
+      "suggested_fix": "Say in the problem that the two bodies are held at exactly these temperatures (then three figures are justified), or keep the numbers and say in the solution that (d) treats the temperatures as exact.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s41/src/ch04_01_solutions.tex",
+      "line": 116,
+      "quote": "${}=-\\val{s41-p2-Nair-m}\\times10^{\\val{s41-p2-Nair-e}}$ ${}\\times\\val{s41-p2-log2}$ ${}=-\\val{s41-p2-lg-m}\\times10^{\\val{s41-p2-lg-e}}$",
+      "problem": "The printed step reads -2.43 x 10^7 x 0.3010 = -7.32 x 10^6, but 2.43 x 0.3010 = 7.314, so a student following the solution gets 7.31. The script (line 433) multiplies the rounded N by the unrounded log10 2 (0.30103, giving 7.315) while printing log10 2 to four decimals (s41-p2-log2, line 435).",
+      "rule": "formatting.md §10 (the numbers in a solution come from the script; question, solution and answer cannot disagree)",
+      "suggested_fix": "Print log10 2 as 0.30103 (then 2.43 x 0.30103 = 7.315, which rounds to 7.32, also the value from the unrounded N), or compute p2_lg from the printed factors.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "units",
+      "severity": "should-fix",
+      "file": "sandboxes/s41/src/ch04_01_solutions.tex",
+      "line": 99,
+      "quote": "${}=\\val{s41-p1-Tsq}\\ \\mathrm{K^2}$",
+      "problem": "Prints 90000 K^2 without the thousands comma that formatting.md §7 asks for (90,000). The bare \\val in math mode bypasses the siunitx digit grouping the book's style files now set (group-separator comma, commit 00d71e1; the sandbox's style files predate it).",
+      "rule": "formatting.md §7 (commas for thousands)",
+      "suggested_fix": "Write \\SI{\\val{s41-p1-Tsq}}{\\kelvin\\squared}, or \\num{\\val{s41-p1-Tsq}} followed by the unit.",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s41/src/ch04_01_exercises.tex",
+      "line": 33,
+      "quote": "($-\\SI{\\val{s41-e6-th-cold}}{\\degreeCelsius}$)",
+      "problem": "The sign of the freezer temperature is typed by hand: the script stores 18 for the chosen -18 °C (line 390) and the text adds the minus. If the chosen temperature changes, the printed Celsius value and the computed 255 K can disagree.",
+      "rule": "CLAUDE.md hard rule 1",
+      "suggested_fix": "Store the signed value (-18) in the script and print it with \\SI{\\val{s41-e6-th-cold}}{\\degreeCelsius}, which typesets a true minus; drop the typed minus.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s41/compute/ch04/ch04_01.py",
+      "line": 54,
+      "quote": "d = n - 1 - int(math.floor(math.log10(abs(x))))\n    if d < 0:\n        return f\"{round(x, d):.0f}\"\n    return f\"{round(x, d):.{d}f}\"",
+      "problem": "The rounding helper sig() handles values of 100 or more correctly (2987.42 to four figures gives 2987, 9048.4 to three gives 9050), so the earlier section's bug is not repeated. It still prints one digit too many when rounding carries into the next power of ten: sig(99.96, 3) gives 100.0 and sig(9.996, 3) gives 10.00. No value in this section hits that case now (every sig call checked).",
+      "suggested_fix": "After rounding, if abs(round(x, d)) reaches the next power of ten, reduce d by one before formatting, as sci() already does for its mantissa.",
+      "confidence": "high"
+    },
+    {
+      "id": "N7",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s41/compute/ch04/ch04_01.py",
+      "line": 238,
+      "quote": "for N, step in ((10, 1), (1000, 25)):",
+      "problem": "Outside my categories. The CSV behind the figure's data table samples N = 1000 every 25 molecules, so only the rows at 0.475, 0.500 and 0.525 lie inside the peak; a reader of the table cannot recover the half-width of 0.019 that the text and long description quote, although the plot uses every molecule.",
+      "rule": "figures_and_accessibility.md §1 (CSV of the plotted data)",
+      "suggested_fix": "Write the N = 1000 rows every molecule (or every 5) between fractions 0.40 and 0.60, coarser outside.",
+      "confidence": "medium"
+    }
+  ]
+}

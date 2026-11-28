@@ -1,0 +1,553 @@
+% Section 20.4 Beyond the mean field: correlation, density functionals and predictions
+% (Chapters 19-20 wave, writer draft 2026-11-14). Every number comes from compute/ch20/ch20_04.py
+% through \val{s204-...}; the Psi4 results reach that script through compute/ch20/ch20_04_psi4.json,
+% written by compute/ch20/ch20_04_psi4.py. The verbatim listing below must stay identical to the
+% input that script runs (ch20_04.py checks it).
+\section{Correlation and density functionals}\label{sec-ch20-correlation}
+\keyidea{Correlated methods and density functionals recover the energy the mean field misses, at a cost
+that rises steeply, and a computed number earns trust only when checked against measurement.}
+For one water molecule, the energy that the Hartree--Fock method leaves out, the counterpart of
+the gap that Section~\ref{sec-ch20-hartreefock} found for helium, is at least $\val{s204-lead-ec}\ E_\mathrm{h}$, only
+\val{s204-lead-pct}\% of the molecule's total energy of about $-\val{s204-lead-etot}\ E_\mathrm{h}$.
+In chemical units the same amount is \SI{\val{s204-lead-eckj}}{\kilo\joule\per\mole}, or
+\val{s204-lead-ratio}\% of the \SI{\val{s204-at-h2o}}{\kilo\joule\per\mole} needed to take a mole of
+water molecules apart into atoms, the enthalpy of atomization of Section~\ref{sec-ch03-formation}.
+A method that misses an energy of this size cannot be trusted with the energy of a bond, however
+small the missing share looks against the total.
+
+The missing energy comes from the way electrons keep out of each other's way. Two families of
+methods recover it. Wavefunction methods add it step by step, at a cost that rises steeply with the
+size of the molecule, while density functionals reach most of it far more cheaply with an
+approximate formula. With either, a calculation predicts the structure, the vibrations, and the
+reaction energies of a small molecule close to experiment. Whether a particular number deserves
+trust is decided by checking it against a measured structure or spectrum, and the free program Psi4
+of Section~\ref{sec-ch20-hartreefock} lets a student run such a check on a personal computer.
+
+\subsection{The energy of electrons avoiding each other}
+
+The mean field lets each electron move in the averaged charge cloud of all the others, so it misses
+the way the electrons keep apart from moment to moment. Two electrons that come close repel each
+other strongly, and in the real molecule each electron's position shifts the likely positions of
+the rest. Their motions are correlated. The Hartree--Fock wavefunction already keeps electrons of
+the same spin apart through the exchange of Section~\ref{sec-ch18-pauli}, but it treats electrons of
+opposite spin as if each saw only the other's average cloud.
+
+The energy that this neglect costs is
+the \term{correlation energy},
+\begin{equation}
+  E_\mathrm{corr}=E-E_\mathrm{HF},
+  \label{eq-ch20-cor-ecorr}
+\end{equation}
+where $E$ is the exact energy of the electrons at fixed nuclei and $E_\mathrm{HF}$ is the
+Hartree--Fock energy in the limit of a complete basis. By the variation principle of
+Section~\ref{sec-ch18-approx}, the Hartree--Fock energy lies above the exact energy, so
+$E_\mathrm{corr}$ is always negative. The gap that Section~\ref{sec-ch20-hartreefock} found between
+helium's Hartree--Fock energy and its measured energy is helium's correlation energy.
+
+For a molecule with as many electrons as water, no exact energy is at hand. We estimate the
+correlation energy with CCSD(T), the most complete method of the next subsection, as the difference
+from the Hartree--Fock energy in the same basis, each energy taken at the structure optimized with
+its own method and basis. Calculations from the CCCBDB of
+Section~\ref{sec-ch20-hartreefock} give
+$E_\mathrm{corr}=-\val{s204-ec-tz}\ \mathrm{m}E_\mathrm{h}$ in the $\mathord{\text{cc-pVTZ}}$ basis and
+$-\val{s204-ec-aqz}\ \mathrm{m}E_\mathrm{h}$ in the larger $\mathord{\text{aug-cc-pVQZ}}$ basis. Each is the
+correlation energy within a basis. Notice that the full correlation energy is larger in size, because
+no finite basis is complete and these calculations leave the two 1s electrons of oxygen uncorrelated,
+a common saving called the frozen-core approximation.
+
+The correlation energy matters for chemistry because it changes when bonds break. Psi4 calculations
+in the $\mathord{\text{cc-pVTZ}}$ basis at water's measured structure, close to each method's own
+minimum, give the \term{atomization energy} $D_\mathrm{e}$, the energy needed to separate the
+molecule into one oxygen and two hydrogen atoms, measured from the bottom of the potential well. It
+extends the well depth $D_\mathrm{e}$ of a diatomic molecule (Section~\ref{sec-ch19-pairbond}) from
+one bond to the whole molecule, so that for water it covers both O--H bonds. The
+Hartree--Fock value is \SI{\val{s204-de-hf}}{\kilo\joule\per\mole}, while CCSD(T) gives
+\SI{\val{s204-de-ccsdt}}{\kilo\joule\per\mole}. The mean field accordingly misses
+\SI{\val{s204-de-miss}}{\kilo\joule\per\mole}, or \val{s204-de-misspct}\% of the atomization energy.
+This is far less than the whole correlation energy, because most of it is still present in the
+separate atoms. At the measured structure, from the same Psi4 runs, water's CCSD(T) correlation
+energy is \SI{\val{s204-cor-w-kj}}{\kilo\joule\per\mole}, the oxygen atom alone keeps
+\SI{\val{s204-cor-o-kj}}{\kilo\joule\per\mole} of it, and only the difference reaches the bond.
+
+The share that does reach the bond is large, and the likely reason is that the bonds pack pairs of electrons of opposite spin into the small region between
+the nuclei, where their correlation is strongest. Barrier heights, the energies of the passes on the
+potential-energy surface of Section~\ref{sec-ch11-collisions}, can be off in the same way, because
+bonds stretch on the way across.
+
+\subsection{A ladder of better methods}
+
+The simplest way to add correlation treats it as a perturbation. In
+\term{Møller--Plesset perturbation theory}, the Hartree--Fock problem, in which every electron feels
+the averaged repulsion, is the unperturbed problem, and the difference between the true and the
+averaged repulsion is the perturbation. Taken to second order in the sense of
+Section~\ref{sec-ch18-approx}, it gives the method called MP2.
+
+The \term{coupled cluster} method
+improves the Hartree--Fock wavefunction itself instead. Starting from the Hartree--Fock determinant,
+it lets single electrons and pairs of electrons move into empty orbitals, the single and double
+excitations, in every combination. This is the method CCSD, for coupled cluster with singles and
+doubles, and CCSD(T) adds an estimate of the triple excitations, in which three electrons move at
+once. CCSD(T) is often used as the reference against which cheaper methods are tested for small
+molecules.
+
+\begin{table}[!tb]
+  \centering
+  \caption{Each rung of the ladder recovers more of the correlation energy of water, and the larger
+  basis recovers more for every method. Correlation energies $E_\mathrm{corr}$ within the
+  $\mathord{\text{cc-pVTZ}}$ (TZ) and $\mathord{\text{aug-cc-pVQZ}}$ (aug-QZ) bases, and the share of the CCSD(T) value that
+  each method recovers in $\mathord{\text{cc-pVTZ}}$, each from total energies at the structure optimized with the
+  same method and basis; calculations from the CCCBDB (frozen core).}
+  \label{tab-ch20-cor-energies}
+  \tablefont
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Method & $E_\mathrm{corr}$(TZ)/m$E_\mathrm{h}$ & $E_\mathrm{corr}$(aug-QZ)/m$E_\mathrm{h}$ & Share (TZ)/\%\\
+    \midrule
+    HF & $0$ & $0$ & $0$\\
+    MP2 & $-\val{s204-t1-mp2-ec}$ & $-\val{s204-t1-mp2-ecq}$ & $\val{s204-t1-mp2-sh}$\\
+    CCSD & $-\val{s204-t1-ccsd-ec}$ & $-\val{s204-t1-ccsd-ecq}$ & $\val{s204-t1-ccsd-sh}$\\
+    CCSD(T) & $-\val{s204-t1-ccsdt-ec}$ & $-\val{s204-t1-ccsdt-ecq}$ & $\val{s204-t1-ccsdt-sh}$\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+We rank the methods of Table~\ref{tab-ch20-cor-energies} by the share of the CCSD(T) correlation
+energy that each recovers in the same basis. In the $\mathord{\text{cc-pVTZ}}$ basis, MP2 recovers
+\val{s204-t1-mp2-sh}\% and CCSD \val{s204-t1-ccsd-sh}\%, and the same order holds in every basis of
+the CCCBDB from $\mathord{\text{6-31G*}}$ upward. The triple excitations of CCSD(T) add
+$\val{s204-trip-mEh}\ \mathrm{m}E_\mathrm{h}$, about \SI{\val{s204-trip-kj}}{\kilo\joule\per\mole},
+which is small against the total but not against a reaction energy. The share of
+\val{s204-t1-ccsdt-sh}\% for CCSD(T) holds by construction, since it is the reference, and says
+nothing about how close CCSD(T) comes to the exact energy.
+
+The basis matters as much as the method, and most of all for the correlation energy. From
+$\mathord{\text{cc-pVTZ}}$ to $\mathord{\text{aug-cc-pVQZ}}$, the CCSD(T) correlation energy grows by
+$\val{s204-grow-mEh}\ \mathrm{m}E_\mathrm{h}$, while the Hartree--Fock energy falls by only
+$\val{s204-hfch-mEh}\ \mathrm{m}E_\mathrm{h}$. The Hartree--Fock energy settles within a few basis
+sets, as the ladder of Section~\ref{sec-ch20-hartreefock} showed. The correlation energy keeps
+growing, because describing how two electrons dodge each other at short
+range takes many functions of ever finer shape. Every computed number hence carries two labels,
+the method and the basis, written together as in the method line of
+Section~\ref{sec-ch20-hartreefock}; the pair is the \term{level of theory}, such as
+CCSD(T)/$\mathord{\text{cc-pVTZ}}$.
+
+\subsection{The density instead of the wavefunction}
+
+A wavefunction depends on three coordinates for each electron, so for water's
+\val{s204-nel} electrons it is a function of \val{s204-ncoord} variables. The \term{electron density}
+$\rho(\vect{r})$, the number of electrons per unit volume at the point $\vect{r}$, depends on only
+three. It is the probability density of Section~\ref{sec-ch14-born}, summed over all the electrons. A
+theorem of quantum mechanics shows that the density of the ground state fixes its energy, so that in
+principle the energy can be computed from the density alone. This is the idea of
+\term{density functional theory}.
+
+In practice the method solves orbital equations much like the Hartree--Fock equations, in the form
+that Kohn and Sham published in \val{s204-ks-year}. The orbitals serve to build the density, and
+every part of the energy that can be written down exactly is computed from them. What remains is the
+\term{exchange--correlation functional} $E_\mathrm{xc}[\rho]$, where the square brackets mark a
+functional, a number computed from a whole function. Its exact form is unknown, so every practical
+calculation uses an approximation to it. The approximation in our tables is B3LYP, which mixes a share
+of Hartree--Fock exchange with terms built from the density and from how steeply it changes from
+point to point. A calculation with B3LYP costs about as much as a Hartree--Fock calculation. On one
+old workstation, an energy of methanol in a large basis took \SI{\val{s204-tm-b3lyp-t2}}{\second}
+with B3LYP and \SI{\val{s204-tm-hf-t2}}{\second} with Hartree--Fock.
+
+A B3LYP total energy is a trap for anyone who compares it with the energies behind
+Table~\ref{tab-ch20-cor-energies}. In the $\mathord{\text{cc-pVTZ}}$ basis, the B3LYP energy of water is
+$-\val{s204-b3-e}\ E_\mathrm{h}$, $\val{s204-b3-below}\ \mathrm{m}E_\mathrm{h}$ below the CCSD(T)
+energy of $-\val{s204-t1-ccsdt-e}\ E_\mathrm{h}$, and it lies below CCSD(T) in every basis of the
+CCCBDB. Part of the gap is the correlation of oxygen's two 1s electrons, which the frozen-core
+CCSD(T) energy leaves out. Still, this does not make B3LYP the better method. The variation principle that
+keeps a Hartree--Fock energy above the exact energy does not apply to an approximate functional, so
+nothing ties a B3LYP total energy to the exact one.
+
+Density functionals are judged not by their total
+energies but rather by energy differences and by the shape of the energy surface, such as reaction
+energies and bond lengths. For the atomization energy of water, B3LYP gives \SI{\val{s204-de-b3lyp}}{\kilo\joule\per\mole}, within
+\SI{\val{s204-de-b3-cc}}{\kilo\joule\per\mole} of CCSD(T) in the same basis. Unlike the ladder of
+wavefunction methods, the approximate functionals offer no systematic way to improve a result, so a
+functional earns trust only through tests against experiment and against CCSD(T).
+
+\subsection{Finding the bottom of the surface}
+
+Each energy in Table~\ref{tab-ch20-cor-energies} belongs to one arrangement of fixed nuclei, a point
+on the potential-energy surface of Section~\ref{sec-ch11-collisions}, which the Born--Oppenheimer
+approximation of Section~\ref{sec-ch19-pairbond} defines. A \term{geometry optimization} finds the
+lowest point of a valley of that surface. The program computes the energy and the force on every
+nucleus, moves the nuclei a step downhill, and repeats until the forces vanish within a set
+tolerance. The result is an equilibrium structure, the bottom of the well, with its equilibrium
+bond length and its bond angle $\theta$.
+
+\begin{table}[!tb]
+  \centering
+  \caption{With a large basis, Hartree--Fock makes the bonds of water too short and its angle too
+  wide, while correlated
+  methods and B3LYP come within about a picometer and a degree of experiment. Equilibrium O--H bond
+  length and HOH angle $\theta$ at each level of theory, with their deviations from the
+  measured equilibrium structure in parentheses; calculations from the CCCBDB. Angles are given to
+  two decimals so that deviations of tenths of a degree can be read.}
+  \label{tab-ch20-cor-geometry}
+  \tablefont
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    Level of theory & Bond length/\si{\pico\metre} & $\theta$/\si{\degree}\\
+    \midrule
+    HF/$\mathord{\text{STO-3G}}$ & $\val{s204-g-hf-sto-3g-r}$ $(\val{s204-g-hf-sto-3g-dr})$ & $\val{s204-g-hf-sto-3g-th}$ $(\val{s204-g-hf-sto-3g-dth})$\\
+    HF/$\mathord{\text{cc-pVQZ}}$ & $\val{s204-g-hf-cc-pvqz-r}$ $(\val{s204-g-hf-cc-pvqz-dr})$ & $\val{s204-g-hf-cc-pvqz-th}$ $(\val{s204-g-hf-cc-pvqz-dth})$\\
+    B3LYP/$\mathord{\text{cc-pVTZ}}$ & $\val{s204-g-b3lyp-cc-pvtz-r}$ $(\val{s204-g-b3lyp-cc-pvtz-dr})$ & $\val{s204-g-b3lyp-cc-pvtz-th}$ $(\val{s204-g-b3lyp-cc-pvtz-dth})$\\
+    MP2/$\mathord{\text{cc-pVTZ}}$ & $\val{s204-g-mp2-cc-pvtz-r}$ $(\val{s204-g-mp2-cc-pvtz-dr})$ & $\val{s204-g-mp2-cc-pvtz-th}$ $(\val{s204-g-mp2-cc-pvtz-dth})$\\
+    CCSD(T)/$\mathord{\text{cc-pVTZ}}$ & $\val{s204-g-ccsdt-cc-pvtz-r}$ $(\val{s204-g-ccsdt-cc-pvtz-dr})$ & $\val{s204-g-ccsdt-cc-pvtz-th}$ $(\val{s204-g-ccsdt-cc-pvtz-dth})$\\
+    CCSD(T)/$\mathord{\text{cc-pVQZ}}$ & $\val{s204-g-ccsdt-cc-pvqz-r}$ $(\val{s204-g-ccsdt-cc-pvqz-dr})$ & $\val{s204-g-ccsdt-cc-pvqz-th}$ $(\val{s204-g-ccsdt-cc-pvqz-dth})$\\
+    Experiment & $\val{s204-exp-r}$ & $\val{s204-exp-th}$\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Water's computed structures, in Table~\ref{tab-ch20-cor-geometry}, follow the ladder of energies.
+The minimal basis of HF/$\mathord{\text{STO-3G}}$ is off by several picometers and several degrees. With a large
+basis, Hartree--Fock makes the bond \SI{\val{s204-hfq-short}}{\pico\metre} too short and the angle
+\SI{\val{s204-hfq-wide}}{\degree} too wide. No basis removes this error, since it belongs to the mean
+field itself. The correlated methods and B3LYP all come within about a picometer and a degree,
+and CCSD(T)/$\mathord{\text{cc-pVQZ}}$ matches the measured bond length to the
+\SI{\val{s204-exp-r-prec}}{\pico\metre} to which it is given. The comparison is fair only because the
+measured values are themselves equilibrium values, deduced from spectra for the bottom of the
+well. A structure averaged over the zero-point vibration differs slightly from it and would be the
+wrong partner for a computed minimum.
+
+\subsection{Frequencies to compare with a spectrum}
+
+The curvature of the surface at its minimum is the force constant of Section~\ref{sec-ch19-pairbond},
+and the oscillator of Section~\ref{sec-ch15-oscillator} turns it into a frequency. A program that
+has found the minimum computes the curvatures along every direction of nuclear motion and returns
+one \term{harmonic frequency} for each independent vibration. Water has one bending and two stretching
+vibrations. We number them in the spectroscopists' order, $\tilde{\nu}_1$ for the symmetric stretch,
+$\tilde{\nu}_2$ for the bend, and $\tilde{\nu}_3$ for the antisymmetric stretch, and give them as
+wavenumbers. In Table~\ref{tab-ch20-cor-freq}, we compare three levels of theory with experiment.
+
+\begin{table}[!tb]
+  \centering
+  \caption{B3LYP and CCSD(T) harmonic wavenumbers of water come within about one percent of the
+  experimental harmonic values, which lie above the measured fundamentals, while Hartree--Fock's lie
+  several percent too high. Measured fundamentals, experimental harmonic wavenumbers, and harmonic
+  wavenumbers computed at three levels of theory in the $\mathord{\text{cc-pVTZ}}$ basis (calculations from the
+  CCCBDB, unscaled).}
+  \label{tab-ch20-cor-freq}
+  \tablefont
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Source & $\tilde{\nu}_1$/\si{\per\centi\metre} & $\tilde{\nu}_2$/\si{\per\centi\metre} & $\tilde{\nu}_3$/\si{\per\centi\metre}\\
+    \midrule
+    Measured fundamental & $\val{s204-x-fund1}$ & $\val{s204-x-fund2}$ & $\val{s204-x-fund3}$\\
+    Experimental harmonic & $\val{s204-x-harm1}$ & $\val{s204-x-harm2}$ & $\val{s204-x-harm3}$\\
+    HF & $\val{s204-f-hf-cc-pvtz-1}$ & $\val{s204-f-hf-cc-pvtz-2}$ & $\val{s204-f-hf-cc-pvtz-3}$\\
+    B3LYP & $\val{s204-f-b3lyp-cc-pvtz-1}$ & $\val{s204-f-b3lyp-cc-pvtz-2}$ & $\val{s204-f-b3lyp-cc-pvtz-3}$\\
+    CCSD(T) & $\val{s204-f-ccsdt-cc-pvtz-1}$ & $\val{s204-f-ccsdt-cc-pvtz-2}$ & $\val{s204-f-ccsdt-cc-pvtz-3}$\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Against the experimental harmonic wavenumbers, CCSD(T) comes within
+\SI{\val{s204-cc-maxdev}}{\per\centi\metre}, or \val{s204-cc-maxpct}\%, and B3LYP lies below by at most
+\SI{\val{s204-b3-maxdev}}{\per\centi\metre}, or \val{s204-b3-maxpct}\%. Hartree--Fock is too high by
+\val{s204-hf-minpct} to \val{s204-hf-maxpct}\%, in line with its too-short bonds, which are also too
+stiff. The CCCBDB lists an empirical \term{scale factor} for each level of theory that brings computed
+harmonic values close to measured fundamentals. For B3LYP/$\mathord{\text{cc-pVTZ}}$, the factor is
+\val{s204-f-b3lyp-cc-pvtz-sf}, and the scaled wavenumbers, \val{s204-sc-b3-1}, \val{s204-sc-b3-2}, and
+\SI{\val{s204-sc-b3-3}}{\per\centi\metre}, lie within \SI{\val{s204-sc-b3-maxdev}}{\per\centi\metre}
+of the fundamentals. The factor folds two different things into one number, the anharmonicity of the
+real vibration and the error of the method, so it is practical rather than physical.
+
+\begin{misconception}
+\textit{It seems natural to expect that a perfect calculation of the harmonic frequencies would
+reproduce the bands a spectrometer records.}
+A harmonic frequency is the curvature of the potential-energy surface at its minimum, expressed as a
+frequency. The measured bands compared here are fundamentals, the steps from the lowest to the next
+vibrational level of the real, anharmonic well, which widens above the minimum and lowers the levels. Even the
+experimental harmonic wavenumbers of water, deduced from many bands, lie between
+\SI{\val{s204-gap-min}}{\per\centi\metre} and \SI{\val{s204-gap-max}}{\per\centi\metre} above its
+fundamentals. A
+computed harmonic frequency is therefore compared not with the band itself but rather with the
+experimental harmonic value, or it is scaled first.
+\end{misconception}
+
+From the frequencies we also obtain the zero-point energy, which we need to compare a computed
+atomization energy with a measured enthalpy. Each vibration keeps the energy
+$\tfrac{1}{2}h\nu=\tfrac{1}{2}hc\tilde{\nu}$ of Section~\ref{sec-ch15-oscillator}, with the
+wavenumber of Section~\ref{sec-ch13-waves}, so water's three vibrations together hold
+$E_0=\tfrac{1}{2}hc(\tilde{\nu}_1+\tilde{\nu}_2+\tilde{\nu}_3)$ per molecule. The
+B3LYP/$\mathord{\text{cc-pVTZ}}$ wavenumbers of Table~\ref{tab-ch20-cor-freq} sum to
+\SI{\val{s204-zpe-sum}}{\per\centi\metre}, and with
+$hcN_\mathrm{A}=\val{s204-hcna}\ \mathrm{J\,mol^{-1}\,cm}$ the zero-point energy is
+$\tfrac{1}{2}\times\val{s204-hcna}\ \mathrm{J\,mol^{-1}\,cm}\times\val{s204-zpe-sum}\ \mathrm{cm^{-1}}$
+${}=\SI{\val{s204-zpe}}{\kilo\joule\per\mole}$.
+
+The atomization enthalpy is the enthalpy of the separate atoms minus that of the molecule,
+$\Delta_\mathrm{at}H^\circ=H(\mathrm{O})+2H(\mathrm{H})-H(\mathrm{H_2O})$, and each enthalpy is an
+electronic energy plus what the species holds at \SI{\val{s204-T}}{\kelvin}. A free atom holds its
+translational energy, $\tfrac{3}{2}RT$ (Section~\ref{sec-ch01-speeds}), plus $pV=RT$ from
+$H=U+pV$ (Section~\ref{sec-ch02-heatcap}), or $\tfrac{5}{2}RT$ in all. Water holds the same
+$\tfrac{5}{2}RT$, another $\tfrac{3}{2}RT$ for rotation about its three axes (one axis more than the
+linear molecule of Section~\ref{sec-ch02-heatcap}), and its zero-point energy, so $E_0+4RT$; its
+vibrations take up almost nothing more at this temperature. In the difference, the electronic
+energies give $D_\mathrm{e}$,
+the molecule's correction is subtracted because it raises the starting point, and the atoms'
+correction is added because it raises the end point. With
+$RT=\SI{\val{s204-rt}}{\kilo\joule\per\mole}$, the molecule's correction is
+$E_0+4RT=\SI{\val{s204-zpe}}{\kilo\joule\per\mole}$ ${}+\SI{\val{s204-4rt}}{\kilo\joule\per\mole}$
+${}=\SI{\val{s204-hcorr}}{\kilo\joule\per\mole}$ and the atoms' is
+$3\times\tfrac{5}{2}RT=\SI{\val{s204-atoms-rt}}{\kilo\joule\per\mole}$, so CCSD(T) gives
+\begin{align*}
+  \Delta_\mathrm{at}H^\circ&=D_\mathrm{e}-(E_0+4RT)\\
+  &\quad+3\times\tfrac{5}{2}RT\\
+  &=\SI{\val{s204-de-ccsdt}}{\kilo\joule\per\mole}\\
+  &\quad-\SI{\val{s204-hcorr}}{\kilo\joule\per\mole}\\
+  &\quad+\SI{\val{s204-atoms-rt}}{\kilo\joule\per\mole}\\
+  &=\SI{\val{s204-dhat-ccsdt}}{\kilo\joule\per\mole},
+\end{align*}
+\val{s204-dhat-cc-errpct}\% below the measured \SI{\val{s204-at-h2o}}{\kilo\joule\per\mole}, a gap
+that the incomplete basis explains at least in part.
+
+While Hartree--Fock reaches only \SI{\val{s204-dhat-hf}}{\kilo\joule\per\mole},
+\val{s204-dhat-hf-pct}\% of the measured value, B3LYP gives
+\SI{\val{s204-dhat-b3lyp}}{\kilo\joule\per\mole}. The lower rung MP2 surprisingly comes closer than
+CCSD(T) in the same basis, as \ref{prc-ch20-cor-atom} shows, but partly by luck. It likely
+overestimates the binding while the incomplete basis underestimates it, and the two errors partly
+cancel. Any reaction energy is computed the same way, as a difference of total energies at
+one level of theory, so that errors partly cancel, and is then compared with the reaction enthalpies
+of Section~\ref{sec-ch03-formation}.
+
+\subsection{What each step up costs}
+
+Accuracy is paid for in computer time, and the price rises at a different pace for each method.
+The measured times in Figure~\ref{fig-ch20-cor-cost} are for single-point energies of methanol, each
+one energy at one fixed structure, in six basis sets, all run with one program on one IBM RS6000
+workstation of the late 1990s. The absolute times are historical, but their ratios still show how
+each method's cost grows. On logarithmic axes a cost that grows as a power of the number of basis
+functions $N$ would be a straight line, and its slope would measure how steeply the cost grows.
+
+\begin{mathnote}
+If the time grows as a power of the size,
+\begin{equation}
+  t\propto N^{b},
+  \label{eq-ch20-cor-cost}
+\end{equation}
+where $t$ is the wall-clock time and the exponent $b$ is a constant, then
+$\log t=\log(\text{constant})+b\log N$, a straight line of slope $b$ on logarithmic axes, just as
+Figure~\ref{fig-ch10-rat-loglog} gave a reaction order as a slope. Doubling $N$ multiplies the time
+by $2^{b}$, so a slope of \val{s204-mn-b3} means \val{s204-mn-8} times longer and a slope of
+\val{s204-mn-b5} means \val{s204-mn-32} times longer. A line extended far beyond the measured range
+can mislead. A larger molecule needs more basis functions in proportion to its number of atoms, but
+it also brings more electrons. The slope measured for one molecule in ever larger bases therefore
+understates how fast the cost of a correlated method grows with the size of the molecule.
+\end{mathnote}
+
+The measured lines, however, are bent rather than straight, and those of Hartree--Fock, B3LYP, and
+MP2 rise gently across the four smallest bases and most steeply between \val{s204-n-adz} and \val{s204-n1} functions, where the Hartree--Fock time grows
+\val{s204-hf-jump}-fold, from \SI{\val{s204-tm-hf-adz}}{\second} to
+\SI{\val{s204-tm-hf-t1}}{\second}. Two things likely shape them. In the small bases, a fixed overhead
+of each run takes a large share of the time, and the six bases do not form one family, so the time
+depends on more than the count of functions. A slope read from such data is hence a rough guide, and
+we read it between the two largest bases, with \val{s204-n1} and \val{s204-n2} functions. From two
+points $(N_1,t_1)$ and $(N_2,t_2)$, Eq.~\ref{eq-ch20-cor-cost} gives
+$b=\ln(t_2/t_1)/\ln(N_2/N_1)$, the same ratio of logarithms that gave the reaction orders of
+Section~\ref{sec-ch10-rates}.
+For CCSD(T), whose time rises from \SI{\val{s204-tm-ccsdt-t1}}{\second} to
+\SI{\val{s204-tm-ccsdt-t2}}{\second} between these two bases, the ratio gives $b=\val{s204-sl-ccsdt}$.
+
+The slopes printed in Figure~\ref{fig-ch20-cor-cost} lie between \val{s204-sl-b3lyp} and
+\val{s204-sl-mp2} for Hartree--Fock, B3LYP, and MP2 and reach \val{s204-sl-ccsdt} for CCSD(T), and
+CCSD, which the figure leaves out, has \val{s204-sl-ccsd}. At the largest basis, CCSD(T) took
+\val{s204-cc-hf-x} times as long as Hartree--Fock. A fit through all six points gives lower slopes,
+\val{s204-fit-hf} for Hartree--Fock and \val{s204-fit-cct} for CCSD(T), because the flat start pulls
+them down. These are measured slopes on one old machine, not the formal scaling of the methods.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch20_04_cost}{\val{s204-fig-alt}}{\val{s204-fig-long}}
+  \caption{CCSD(T), the most accurate of the four methods drawn, grows most steeply in cost between
+  the two largest bases. Measured wall-clock times of single-point energy calculations of methanol on one older
+  workstation, against the number of basis functions on logarithmic axes. The curves show
+  Hartree--Fock (solid line, circles), B3LYP (dashed, squares), MP2 with frozen core (dash-dot,
+  triangles), and CCSD(T) (dotted, diamonds). CCSD, whose times lie just below those of CCSD(T), is
+  not drawn. The slopes between the two largest bases are measured, not the formal scaling of the
+  methods.}
+  \label{fig-ch20-cor-cost}
+\end{figure}
+
+When we set Table~\ref{tab-ch20-cor-energies} beside Figure~\ref{fig-ch20-cor-cost}, the two show
+the trade that every calculation makes. MP2 recovers most of the correlation energy at a cost close to
+Hartree--Fock's, CCSD(T) recovers the rest at a cost that grows much faster, and B3LYP gives a
+structure as close to experiment as MP2's in Table~\ref{tab-ch20-cor-geometry} for about the cost of
+Hartree--Fock.
+
+\begin{example}{The price of a larger molecule}
+\label{ex-ch20-cor-cost}
+On the workstation of Figure~\ref{fig-ch20-cor-cost}, a CCSD(T) calculation of methanol in the
+$\mathord{\text{aug-cc-pVTZ}}$ basis took \SI{\val{s204-tm-ccsdt-t2}}{\second}. Estimate how long the same
+calculation would take for a molecule twice as large, and compare with B3LYP, which took
+\SI{\val{s204-tm-b3lyp-t2}}{\second}.
+
+\step{Method} A molecule twice as large needs about twice as many basis functions, and by
+Eq.~\ref{eq-ch20-cor-cost}, the time grows by the factor $2^{b}$, with $b$ the measured slope between
+the two largest bases. We assume that this slope, measured by enlarging the basis of methanol, also
+holds for the larger molecule; for CCSD(T), the assumption gives a low estimate, because a larger
+molecule also brings more electrons to correlate. A power of 2 with a decimal exponent is evaluated as
+$2^{b}=\mathrm{e}^{b\ln2}$.
+
+\step{Answer} For CCSD(T), $b=\val{s204-sl-ccsdt}$ and
+$2^{\val{s204-sl-ccsdt}}=\mathrm{e}^{\val{s204-sl-ccsdt}\times\val{s204-ex-ln2}}$
+${}=\mathrm{e}^{\val{s204-ex-cc-exp}}$ ${}=\val{s204-ex-fcc}$. The measured
+\SI{\val{s204-tm-ccsdt-t2}}{\second}, or \SI{\val{s204-ex-tcc-h}}{\hour}, become about
+$\val{s204-ex-fcc}\times\SI{\val{s204-ex-tcc-h}}{\hour}$ ${}=\SI{\val{s204-ex-tcc2-h}}{\hour}$, or
+about \val{s204-ex-tcc2-d} days. For B3LYP, $b=\val{s204-sl-b3lyp}$ and the factor is
+$2^{\val{s204-sl-b3lyp}}=\val{s204-ex-fb3}$, so its \SI{\val{s204-ex-tb3-min}}{\minute} become about
+\SI{\val{s204-ex-tb32-h}}{\hour}. A two-point slope from one old machine is a rough guide, but the
+conclusion does not depend on it, because the gap between the two methods widens with every
+doubling. This factor is the reason the most accurate method is not used for every molecule.
+
+\medskip
+\step{Your turn} By what factor does the MP2 time grow for a molecule three times as large, if the
+slope of Figure~\ref{fig-ch20-cor-cost} also holds for it? [Answer:~about~\val{s204-yt-f}]
+\end{example}
+
+\subsection{A calculation from start to finish}
+
+This book uses version \val{s204-psi4-ver} of Psi4, the free program of
+Section~\ref{sec-ch20-hartreefock}. The installation page of its website, psicode.org, gives the same
+route for Windows, macOS (Intel and Apple silicon), and Linux, through conda, a free manager for
+scientific software packages. The steps below are complete in themselves; if one of them stops with
+an error message, a free AI chat assistant can help, as the In practice box at the end of this
+subsection explains.
+\begin{enumerate}
+  \item Install Miniforge, the free conda distribution of the conda-forge project. On the page
+  github.com/conda-forge/miniforge, download the installer for your system:
+  \texttt{Miniforge3-Windows-x86\_64.exe} for Windows, \texttt{Miniforge3-MacOSX-arm64.sh} for a Mac
+  with Apple silicon, \texttt{Miniforge3-MacOSX-x86\_64.sh} for an Intel Mac, or
+  \texttt{Miniforge3-Linux-x86\_64.sh} for Linux on an ordinary PC. On Windows, run the file, accept
+  the license, keep the option to create Start menu shortcuts, and afterward open the program
+  ``Miniforge Prompt'' from the Start menu. On macOS and Linux, open a terminal, move to the download
+  folder with \texttt{cd Downloads}, and type \texttt{bash} followed by the file's name. Press Enter to
+  page through the license, type \texttt{yes} to accept it, press Enter to keep the suggested folder,
+  and type \texttt{yes} when the installer asks whether to initialize conda. Its default answer is no,
+  and with no the command \texttt{conda} is not found in the next step. Then close the terminal and
+  open a new one.
+  \item Create an environment, a separate folder of programs that conda manages, by typing the
+  command\\
+  {\footnotesize\texttt{conda create -n p4dev psi4 python=3.12 -c conda-forge}}\\
+  as one line and answering \texttt{y} when asked. In it, \texttt{-n p4dev} names the environment
+  p4dev (any name will do), \texttt{psi4} is the package to install, \texttt{python=3.12} asks for
+  version 3.12 of Python, as Psi4's installation page does, and \texttt{-c conda-forge} names the
+  online collection, or channel, that the packages come from.
+  \item Activate it with \texttt{conda activate p4dev}, in every new prompt or terminal.
+  \item Check the installation with \texttt{psi4 --version}, which prints \val{s204-psi4-ver} or a
+  later version.
+  \item Save the input below as a plain text file named \texttt{water\_b3lyp.in}. In Notepad on
+  Windows, set ``Save as type'' to ``All files'' so that no \texttt{.txt} is added; in TextEdit on a
+  Mac, first choose Make Plain Text from the Format menu. Move to the file's folder by typing
+  \texttt{cd} and the folder's name, for example \texttt{cd Documents}, and run
+  \texttt{psi4 -n 2 water\_b3lyp.in}, the command of Section~\ref{sec-ch20-hartreefock}. The results
+  go to the file \texttt{water\_b3lyp.out}.
+\end{enumerate}
+
+The input asks for a geometry optimization of water with B3LYP in the $\mathord{\text{cc-pVTZ}}$ basis, followed
+by a frequency calculation at the optimized structure:\par
+{\small
+\begin{verbatim}
+memory 2 gb
+
+molecule water {
+  0 1
+  O
+  H 1 0.96
+  H 1 0.96 2 104.5
+}
+
+set {
+  basis cc-pVTZ
+}
+
+optimize('b3lyp')
+frequency('b3lyp')
+\end{verbatim}
+}
+\noindent The molecule block and the \texttt{set} block are written as in
+Section~\ref{sec-ch20-hartreefock}, here with a rough starting structure,
+\SI{\val{s204-in-r}}{\angstrom} (\SI{\val{s204-in-r-pm}}{\pico\metre}) and
+\SI{\val{s204-in-th}}{\degree}, because the optimization moves the atoms to the minimum. The first
+line lets the program use \val{s204-in-mem}~GB of memory. The line that begins \texttt{optimize}
+runs the geometry optimization with B3LYP, and the last line then computes the harmonic frequencies
+at the optimized structure. The run took about \SI{\val{s204-run-s}}{\second} on the desktop
+computer used for this book, with two processor cores; the time varies from one computer to another
+and with what else the computer is doing.
+
+\begin{table}[!tb]
+  \centering
+  \caption{The worked calculation reproduces the CCCBDB at the same level of theory and
+  comes within a picometer, a degree, and about one percent of experiment. Equilibrium structure and
+  harmonic wavenumbers of water from the Psi4 run of the listing, the CCCBDB's
+  B3LYP/$\mathord{\text{cc-pVTZ}}$ values, and experiment (equilibrium structure, experimental harmonic
+  wavenumbers); angles to two decimals, because the run and the CCCBDB differ by less than a tenth
+  of a degree.}
+  \label{tab-ch20-cor-run}
+  \tablefont
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Quantity & Book's run & CCCBDB & Experiment\\
+    \midrule
+    Bond length/\si{\pico\metre} & $\val{s204-run-r}$ & $\val{s204-db-b3-r}$ & $\val{s204-exp-r}$\\
+    $\theta$/\si{\degree} & $\val{s204-run-th}$ & $\val{s204-db-b3-th}$ & $\val{s204-exp-th}$\\
+    $\tilde{\nu}_1$/\si{\per\centi\metre} & $\val{s204-run-nu1}$ & $\val{s204-f-b3lyp-cc-pvtz-1}$ & $\val{s204-x-harm1}$\\
+    $\tilde{\nu}_2$/\si{\per\centi\metre} & $\val{s204-run-nu2}$ & $\val{s204-f-b3lyp-cc-pvtz-2}$ & $\val{s204-x-harm2}$\\
+    $\tilde{\nu}_3$/\si{\per\centi\metre} & $\val{s204-run-nu3}$ & $\val{s204-f-b3lyp-cc-pvtz-3}$ & $\val{s204-x-harm3}$\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The output file \texttt{water\_b3lyp.out} is long, and four checks decide whether its numbers can be used.
+\begin{enumerate}
+  \item The optimization must have converged, and Psi4 prints the heading \texttt{Final optimized
+  geometry and variables} only when it has. Below it come the bond length in ångströms, here
+  \val{s204-run-r-ang} (\SI{\val{s204-run-r}}{\pico\metre}), and the angle in degrees. This run
+  needed \val{s204-run-steps} steps and ended at $-\val{s204-run-e}\ E_\mathrm{h}$.
+  \item No vibrational frequency may be imaginary, which Psi4 marks with an \texttt{i}. The
+  vibrations are listed under the heading \texttt{Harmonic Vibrational Analysis}, in the line that
+  begins \texttt{Freq [cm\textasciicircum{}-1]}, in order of rising wavenumber, so the first,
+  \val{s204-run-f-first}, is the bend $\tilde{\nu}_2$. The \texttt{pre-proj} lines above that list
+  are diagnostics, computed before the program removes the translations and rotations of the whole
+  molecule, and one of them lists all nine motions of the three atoms, vibrations included. The
+  entries marked \texttt{(TR)} are those translations and rotations. Neither counts, even where it carries an \texttt{i}; only the
+  \texttt{Freq} line does. An imaginary
+  value in the \texttt{Freq} line would mean a negative curvature along some direction, so that the
+  structure is a pass of the surface rather than a valley; this run has none.
+  \item The structure and the frequencies are compared with experiment, as in
+  Table~\ref{tab-ch20-cor-run}, where the bond is \SI{\val{s204-run-r}}{\pico\metre} long against the
+  measured \SI{\val{s204-exp-r}}{\pico\metre}.
+  \item A result at a standard level of theory should agree with published calculations at that
+  level. The run differs from the CCCBDB by \SI{\val{s204-run-dr-db}}{\pico\metre},
+  \SI{\val{s204-run-dth-db}}{\degree}, and at most \SI{\val{s204-run-dnu-db}}{\per\centi\metre}. These
+  small differences come mostly from the convergence tolerance of the optimization, which stops once
+  the forces are small rather than zero, and from the numerical approximations each program makes
+  by default.
+\end{enumerate}
+
+\begin{practice}{When the calculation will not run}
+A first installation can still stop with a message that means little to a newcomer, such as a command that is not found or an input line
+that the program cannot read. A free AI chat assistant can help at that point. The student pastes the
+command and the error message into the chat, reads the suggested fix, and copies it back into the
+prompt or the input file by hand. No paid plan is needed, and no particular product is named here,
+because products change. The assistant should never be given control of the computer; it advises,
+and the student types.
+
+The numbers themselves come from the quantum chemistry program, never from
+the assistant, and the student checks them in the program's own output. A water molecule optimized at a good level of theory should
+have a bond length near the measured \SI{\val{s204-exp-r}}{\pico\metre} and an angle near
+\SI{\val{s204-exp-th-1}}{\degree}. Its harmonic wavenumbers should lie near the experimental harmonic
+values of Table~\ref{tab-ch20-cor-freq}, above the measured bands. A number that fails such a check
+is a reason to inspect the input, method, basis, and convergence, whatever an assistant says.
+\end{practice}
+
+Every computed number in this section is the end of a chain of stated approximations: fixed nuclei, a finite
+basis, a truncated ladder of excitations or an approximate functional, and a harmonic well. An
+approximation stated with its condition is a result, as Section~\ref{sec-ch00-estimates} put it. A
+computed structure or frequency becomes one when its level of theory is named and its numbers have met
+a measured structure or spectrum.

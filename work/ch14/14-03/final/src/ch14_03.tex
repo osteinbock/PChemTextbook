@@ -1,0 +1,495 @@
+% Section 14.3 Operators and what a measurement returns (Chapter 14 wave, writer draft 2026-11-14).
+% Every number comes from compute/ch14/ch14_03.py through \val{s143-...}.
+% Long displays are set as aligned lines so that they reflow at 320 px.
+\section{Operators and what a measurement returns}\label{sec-ch14-operators}
+\keyidea{Each observable has an operator whose eigenvalues are the only values a measurement can
+return; the wavefunction, written as a superposition of the eigenfunctions, sets the probability of
+each.}
+The yellow light of a low-pressure sodium lamp holds photons of two energies,
+\SI{\val{s143-na-d2}}{\electronvolt} and \SI{\val{s143-na-d1}}{\electronvolt}, and nothing in
+between (Section~\ref{sec-ch13-discrete}). Each photon carries off the energy that an atom gives up
+when it drops from one of its two 3p levels to the 3s ground level. Every measurement of that energy,
+made through the light, therefore returns one entry of a short and fixed list. The list belongs to
+the atom, but quantum mechanics predicts only the odds of which entry a given atom yields.
+
+The theory produces the list and the odds in two separate steps. Each measurable quantity has its own
+operator, an instruction that acts on the wavefunction, and the operator alone fixes the list of
+values that a measurement can return. The
+wavefunction of Section~\ref{sec-ch14-born} then sets how often each value turns up, and from those
+odds follows the average of many measurements. Together these rules turn a wavefunction into numbers
+that a laboratory can check.
+
+\subsection{An operator is an instruction}
+
+A probability density, as Section~\ref{sec-ch14-born} found, does not hold everything that the
+wavefunction holds, and in particular it cannot tell us how the particle moves. The two free-particle
+waves $\mathrm{e}^{\mathrm{i}kx}$ and $\mathrm{e}^{-\mathrm{i}kx}$ of
+Section~\ref{sec-ch14-schrodinger} have the same density, $|\mathrm{e}^{\pm\mathrm{i}kx}|^2=1$
+everywhere, and yet they describe particles traveling in opposite directions. To read the difference
+the theory needs a new tool. A quantity that can be measured, such as position, momentum, or energy,
+is an \term{observable}, and each observable has an \term{operator}, a rule that turns one function
+into another. The theory asks a wavefunction about an observable by acting on it with that
+observable's operator.
+
+\begin{mathnote}
+An operator acts on the function written to its right, and its hat, as in
+Section~\ref{sec-ch14-schrodinger}, sets it apart from an ordinary quantity. The derivative
+$\mathrm{d}/\mathrm{d}x$ says ``take the slope,'' so acting on $x^2$ it returns $2x$, whereas
+$\hat{x}$ says ``multiply by $x$'' and turns $x^2$ into $x^3$. The Hamiltonian $\hat{H}$ is a recipe
+of the same kind, built from a second derivative and a multiplication by $V(x)$. Because an operator
+acts on everything to its right, $\hat{A}\psi$ is the result of applying $\hat{A}$ to $\psi$, not a
+product of two numbers.
+\end{mathnote}
+
+We write a general operator as $\hat{A}$ and the observable it belongs to as $A$. Position has the
+\term{position operator} $\hat{x}$ of the Math note, energy has the Hamiltonian $\hat{H}$, and
+momentum has an operator $\hat{p}$ that we construct below.
+
+All operators of quantum mechanics act on a sum one term at a time, and a constant factor passes
+through them unchanged,
+\begin{align*}
+  \hat{A}(c_m\psi_m+c_n\psi_n)&=c_m\hat{A}\psi_m\\
+  &\quad+c_n\hat{A}\psi_n,
+\end{align*}
+where $\psi_m$ and $\psi_n$ are any two functions and $c_m$ and $c_n$ are constants, which may be
+complex. An operator with this property is a \term{linear operator}. Taking a derivative is linear,
+because the slope of a sum is the sum of the slopes, whereas squaring is not, since
+$(\psi_m+\psi_n)^2$ differs from $\psi_m^2+\psi_n^2$ by the cross term $2\psi_m\psi_n$. Linearity
+lets an operator act on a superposition (Section~\ref{sec-ch13-waves}) one term at a time.
+
+\subsection{Functions that come back unchanged}
+
+Most functions come out of an operator changed in shape, as $x^2$ turned into $2x$ under
+$\mathrm{d}/\mathrm{d}x$. A few come back unchanged except for a constant factor, and these carry the
+physics. Such a function satisfies
+\begin{equation}
+  \hat{A}\psi_n=a_n\psi_n,
+  \label{eq-ch14-ope-eigen}
+\end{equation}
+the \term{eigenvalue equation} of $\hat{A}$. A function $\psi_n$ that satisfies it is an
+\term{eigenfunction} of $\hat{A}$, and the constant $a_n$ is its \term{eigenvalue}. The index $n$
+here only counts the eigenfunctions of one operator, $\psi_1$, $\psi_2$, and so on; it is not yet a
+quantum number.
+
+\begin{mathnote}
+The word ``eigen'' is German for ``own,'' so an eigenvalue is a value that belongs to the operator
+itself. To test a function, apply the operator and divide the result by the function; an
+eigenfunction leaves a constant, and that constant is the eigenvalue. The function
+$\mathrm{e}^{2x}$ passes the test for $\mathrm{d}/\mathrm{d}x$, since its slope divided by the function
+is $2\mathrm{e}^{2x}/\mathrm{e}^{2x}=2$. The function $x^2$ fails it, since $2x/x^2=2/x$ changes
+along $x$.
+\end{mathnote}
+
+We have in fact met an eigenvalue equation before, because the time-independent Schr\"odinger
+equation of Section~\ref{sec-ch14-schrodinger}, $\hat{H}\psi=E\psi$, is the eigenvalue equation of
+the Hamiltonian. Acting on a stationary state, the energy operator returns the same function times a
+constant, and that constant is the energy of the state. As Section~\ref{sec-ch14-schrodinger} found,
+the eigenvalues fill a continuous range for a free particle and form a list for a bound one, such as
+the levels that the sodium lamp reveals. The free-particle eigenfunctions
+$\mathrm{e}^{\pm\mathrm{i}kx}$, $\sin kx$, and $\cos kx$ cannot be normalized over all $x$, and we
+treat them throughout as Section~\ref{sec-ch14-born} treats plane waves, as idealizations that are
+acceptable over any finite stretch. Schr\"odinger put the idea of energy levels as eigenvalues into
+the title of his 1926 papers, ``Quantisierung als Eigenwertproblem,'' quantization as an eigenvalue
+problem.
+
+A system whose wavefunction is an eigenfunction of $\hat{A}$ is in an \term{eigenstate} of the
+observable $A$; a stationary state is accordingly an eigenstate of energy. The eigenvalue equation
+connects to measurement through a rule of quantum mechanics. A measurement of $A$ can return only one of the eigenvalues $a_n$, and on a system in the eigenstate
+$\psi_n$ it returns $a_n$ every time. We then say that $A$ has a sharp value in that state.
+
+\subsection{Momentum and energy as operators}
+
+The operator of momentum follows from de Broglie's relation for a free particle moving toward
+positive $x$, which is described by $\mathrm{e}^{\mathrm{i}kx}$ and has the momentum $p=\hbar k$
+(Section~\ref{sec-ch13-matterwaves}). The momentum operator must therefore return $\hbar k$ times
+$\mathrm{e}^{\mathrm{i}kx}$. Differentiation nearly does this, because by the chain rule
+(Section~\ref{sec-ch00-calculus}) the slope of $\mathrm{e}^{\mathrm{i}kx}$ is
+$\mathrm{i}k\,\mathrm{e}^{\mathrm{i}kx}$. Multiplying by $-\mathrm{i}\hbar$ turns the factor
+$\mathrm{i}k$ into $-\mathrm{i}^2\hbar k=\hbar k$, which gives the \term{momentum operator}
+\begin{equation}
+  \hat{p}=-\mathrm{i}\hbar\,\frac{\mathrm{d}}{\mathrm{d}x}.
+  \label{eq-ch14-ope-p}
+\end{equation}
+Acting on $\mathrm{e}^{-\mathrm{i}kx}$, it returns $-\hbar k\,\mathrm{e}^{-\mathrm{i}kx}$, the
+momentum of a particle moving toward negative $x$. Both traveling waves of
+Section~\ref{sec-ch14-schrodinger} are thus eigenfunctions of momentum, with the sharp values
+$+\hbar k$ and $-\hbar k$, and Eq.~\ref{eq-ch14-ope-p} tells them apart although their densities are
+the same.
+
+This argument motivates the momentum operator rather than deriving it from anything more basic. The
+operator is part of the theory, and its test is that it predicts correctly for every other
+wavefunction as well. In three dimensions each direction has its own momentum operator,
+$\hat{p}_x=-\mathrm{i}\hbar\,\partial/\partial x$, with the partial derivative of
+Section~\ref{sec-ch00-calculus}, and likewise for $y$ and $z$.
+
+A standing wave such as $\sin kx$, by contrast, is not an eigenfunction of the momentum operator,
+which turns it into
+\[
+  \hat{p}\sin kx=-\mathrm{i}\hbar k\cos kx,
+\]
+a function that is not a constant times $\sin kx$. A particle described by $\sin kx$ hence has no
+single value of momentum that every measurement would return, although its energy is sharp. For a
+free particle, with $V=0$, the Hamiltonian is
+\[
+  \hat{H}=-\frac{\hbar^2}{2m}\,\frac{\mathrm{d}^2}{\mathrm{d}x^2}=\frac{\hat{p}^2}{2m},
+\]
+where $\hat{p}^2$ means $\hat{p}$ applied twice, so that
+$\hat{p}^2=(-\mathrm{i}\hbar)^2\,\mathrm{d}^2/\mathrm{d}x^2=-\hbar^2\,\mathrm{d}^2/\mathrm{d}x^2$.
+The second derivative of $\sin kx$ is $-k^2\sin kx$, and
+\[
+  \hat{H}\sin kx=\frac{\hbar^2k^2}{2m}\sin kx,
+\]
+the energy $E=\hbar^2k^2/2m$ that Section~\ref{sec-ch14-schrodinger} found for the traveling waves.
+One function can be an eigenfunction of one operator and not of another, and the standing wave has a
+sharp energy but no sharp momentum, while the traveling wave has both.
+
+The order in which two operators act can matter as well. Acting on $x^2$, the product $\hat{x}\hat{p}$
+first takes $\hat{p}$ and then multiplies by $x$, which gives
+$\hat{x}\hat{p}\,x^2=x(-2\mathrm{i}\hbar x)=-2\mathrm{i}\hbar x^2$. The reverse order first multiplies
+and then differentiates, $\hat{p}\hat{x}\,x^2=-\mathrm{i}\hbar\,\mathrm{d}(x^3)/\mathrm{d}x$
+${}=-3\mathrm{i}\hbar x^2$. The two results differ, unlike the product of two numbers, which does
+not depend on their order.
+
+\subsection{Why every measured value is real}
+
+A measured position, momentum, or energy is a real number. If the eigenvalues of an operator are the
+possible results, the operator of every observable must hence have real eigenvalues, and the
+momentum operator shows that this is not automatic. The derivative $\mathrm{d}/\mathrm{d}x$ alone has
+the eigenvalue $\mathrm{i}k$ for $\mathrm{e}^{\mathrm{i}kx}$, an imaginary number, and only the factor
+$-\mathrm{i}\hbar$ makes the eigenvalue of $\hat{p}$ real. Real eigenvalues are guaranteed when the
+operator $\hat{A}$ is \term{Hermitian}, that is, when
+\begin{align}
+  &\int_{-\infty}^{\infty}\psi_m^{*}\,(\hat{A}\psi_n)\,\mathrm{d}x\notag\\
+  &\qquad=\int_{-\infty}^{\infty}(\hat{A}\psi_m)^{*}\,\psi_n\,\mathrm{d}x
+  \label{eq-ch14-ope-herm}
+\end{align}
+for every pair of acceptable wavefunctions $\psi_m$ and $\psi_n$; here the subscripts only tell two
+functions apart.
+
+In words, the operator may act on either function in the integral, provided that we take the complex
+conjugate of its result when it acts on the left one. A number that equals its own complex conjugate
+is real, and a Hermitian operator is the counterpart of such a number among operators. The position
+operator passes this test at once, because $x$ is real and both sides become the integral of
+$x\,\psi_m^{*}\psi_n$. The momentum operator passes it too, although the proof needs integration by
+parts (\ref{chl-ch14-ope-hermitian}), and the Hamiltonian, built from $\hat{p}^2$ and the real
+function $V(x)$, inherits the property. Hermitian operators have two consequences, which the following
+Derivation proves.
+
+\begin{derivation}{Real eigenvalues, orthogonal states}
+\label{der-ch14-ope-real}
+We assume that $\hat{A}$ is Hermitian, so that Eq.~\ref{eq-ch14-ope-herm} holds for every pair of
+acceptable wavefunctions, and that $\psi_m$ and $\psi_n$ are acceptable (normalizable)
+eigenfunctions of $\hat{A}$, with $\hat{A}\psi_m=a_m\psi_m$ and $\hat{A}\psi_n=a_n\psi_n$.
+
+On the left of Eq.~\ref{eq-ch14-ope-herm}, $\hat{A}\psi_n=a_n\psi_n$, and the constant $a_n$ moves
+out of the integral,
+\begin{align*}
+  &\int_{-\infty}^{\infty}\psi_m^{*}\,(\hat{A}\psi_n)\,\mathrm{d}x\\
+  &\qquad=a_n\int_{-\infty}^{\infty}\psi_m^{*}\psi_n\,\mathrm{d}x.
+\end{align*}
+On the right, the complex conjugate of a product is the product of the conjugates
+(Section~\ref{sec-ch14-schrodinger}), so $(\hat{A}\psi_m)^{*}=(a_m\psi_m)^{*}=a_m^{*}\psi_m^{*}$ and
+\begin{align*}
+  &\int_{-\infty}^{\infty}(\hat{A}\psi_m)^{*}\,\psi_n\,\mathrm{d}x\\
+  &\qquad=a_m^{*}\int_{-\infty}^{\infty}\psi_m^{*}\psi_n\,\mathrm{d}x.
+\end{align*}
+The Hermitian condition sets the two left sides equal, and subtracting one result from the other
+gives
+\[
+  (a_n-a_m^{*})\int_{-\infty}^{\infty}\psi_m^{*}\psi_n\,\mathrm{d}x=0.
+\]
+
+A product vanishes only if one of its factors does. First take the two functions to be the same,
+$m=n$. The integral is then $\int|\psi_n|^2\,\mathrm{d}x$, which is positive, because $|\psi_n|^2$ is
+nowhere negative and $\psi_n$ is not zero everywhere. The other factor must vanish, so
+$a_n=a_n^{*}$. A complex number equals its own conjugate only if its imaginary part is zero, and the
+eigenvalue $a_n$ is hence real.
+
+Next take two eigenfunctions with different eigenvalues, $a_m\neq a_n$, both of which are now known
+to be real. Then $a_m^{*}=a_m$, and the first factor, $a_n-a_m$, is not zero. The integral must
+vanish instead,
+\[
+  \int_{-\infty}^{\infty}\psi_m^{*}\psi_n\,\mathrm{d}x=0.
+\]
+The units agree throughout, since in each term the eigenvalue carries the units of $A$, and the integral is
+a pure number, because a normalized wavefunction in one dimension has units of
+$\mathrm{m^{-1/2}}$.
+\end{derivation}
+
+The first result of the Derivation answers the question of this subsection: a measured value is real
+because the operator of the observable is Hermitian, and the eigenvalues of a Hermitian operator are
+real. The second result concerns pairs of eigenfunctions. Two eigenfunctions of one Hermitian operator that
+belong to different eigenvalues, $a_m\neq a_n$, are \term{orthogonal},
+\begin{equation}
+  \int_{-\infty}^{\infty}\psi_m^{*}\psi_n\,\mathrm{d}x=0.
+  \label{eq-ch14-ope-orth}
+\end{equation}
+
+\begin{mathnote}
+Over one full turn of $x$, from 0 to $2\pi$, the product of $\sin x$ and $\sin 2x$ has two positive
+and two negative lobes of equal area (Figure~\ref{fig-ch14-ope-orth}), so its integral is zero and
+the two functions are orthogonal. For real functions such as these, the complex conjugate in
+Eq.~\ref{eq-ch14-ope-orth} changes nothing.
+\end{mathnote}
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch14_03_orth}{\val{s143-fig1-alt}}{\val{s143-fig1-long}}
+  \caption{The positive and negative areas of the product of two orthogonal functions cancel. (a) The functions $\sin x$
+  (solid) and $\sin 2x$ (dashed) over one full turn of the angle $x$. (b) Their product (solid), with
+  the lobes above the axis shaded pale and those below it shaded darker. Each lobe is labeled with
+  its area, computed numerically; two lobes of $+\val{s143-f1-lobe}$ and two of
+  $-\val{s143-f1-lobe}$ add to \val{s143-f1-total}.}
+  \label{fig-ch14-ope-orth}
+\end{figure}
+
+A function is never orthogonal to itself, since the integral of $|\psi_n|^2$ is positive. When each
+eigenfunction is also normalized, $\int|\psi_n|^2\,\mathrm{d}x=1$ (Section~\ref{sec-ch14-born}), the
+set is \term{orthonormal}, and the integral $\int\psi_m^{*}\psi_n\,\mathrm{d}x$ equals 1 for $m=n$ and
+0 for any two different members. Eigenfunctions that share an eigenvalue fall outside the Derivation,
+but they can always be combined into orthogonal ones, as \ref{chl-ch14-ope-shared} shows for the
+free particle, so we take the eigenfunctions of every observable to form an orthonormal set.
+
+The momentum eigenfunctions
+$\mathrm{e}^{\mathrm{i}kx}$ and $\mathrm{e}^{-\mathrm{i}kx}$ are orthogonal in a slightly looser sense.
+They cannot be normalized over all $x$, but the product of the conjugate of one with the other,
+$\mathrm{e}^{-2\mathrm{i}kx}$, oscillates like the product in Figure~\ref{fig-ch14-ope-orth}, and its
+integral over any stretch that holds whole wavelengths is zero. The integral of $\psi_m^{*}\psi_n$
+measures how much the two functions overlap, and Eq.~\ref{eq-ch14-ope-orth} says that states with
+different sharp values of an observable do not overlap at all.
+
+\subsection{The odds of each outcome}
+
+Orthogonality lets us split a wavefunction into parts that each have a sharp value. For the
+observables of this book, every acceptable wavefunction can be written as a superposition
+(Section~\ref{sec-ch13-waves}) of the eigenfunctions of any one observable,
+\begin{equation}
+  \psi=\sum_n c_n\psi_n,
+  \label{eq-ch14-ope-super}
+\end{equation}
+where the sum runs over all eigenfunctions of $\hat{A}$, as the $\Sigma$ of
+Section~\ref{sec-ch03-transitions} runs over species. The coefficients $c_n$ are constants, in
+general complex. We state this property without proof; it is the reason why the eigenvalues form a complete
+list of possible results, since no part of $\psi$ is left over that would need another value.
+
+The coefficients of the superposition follow from orthogonality. We multiply both sides of
+Eq.~\ref{eq-ch14-ope-super} by $\psi_m^{*}$ and integrate over all $x$. The integral of a sum is the
+sum of the integrals, and each constant $c_n$ moves out of its integral, so that
+\begin{align*}
+  &\int_{-\infty}^{\infty}\psi_m^{*}\psi\,\mathrm{d}x\\
+  &\quad=\sum_n c_n\int_{-\infty}^{\infty}\psi_m^{*}\psi_n\,\mathrm{d}x\\
+  &\quad=c_m.
+\end{align*}
+In the last step orthonormality removes each term with $n\neq m$, while the term with $n=m$ gives
+$c_m$ times 1. Each coefficient is hence the overlap of $\psi$ with one eigenfunction,
+$c_m=\int\psi_m^{*}\psi\,\mathrm{d}x$, a measure of how much of that eigenfunction the state contains.
+
+One rule of quantum mechanics connects these coefficients to measurement. A measurement of $A$ on a
+system in the state $\psi$ returns one of the eigenvalues $a_n$, never anything else, and it returns
+$a_n$ with the probability
+\begin{equation}
+  P_n=|c_n|^2.
+  \label{eq-ch14-ope-prob}
+\end{equation}
+When several eigenfunctions share one eigenvalue, the probability of that value is the sum of their
+$|c_n|^2$. These probabilities add to 1 when $\psi$ is normalized. We insert
+Eq.~\ref{eq-ch14-ope-super}, together with its complex conjugate $\psi^{*}=\sum_mc_m^{*}\psi_m^{*}$,
+into the normalization condition of Section~\ref{sec-ch14-born}. Multiplying out the two sums and
+moving the constants out of the integrals as before gives
+\begin{align*}
+  1&=\int_{-\infty}^{\infty}|\psi|^2\,\mathrm{d}x\\
+  &=\sum_m\sum_nc_m^{*}c_n\int_{-\infty}^{\infty}\psi_m^{*}\psi_n\,\mathrm{d}x\\
+  &=\sum_n|c_n|^2,
+\end{align*}
+where orthonormality keeps only the terms with $m=n$, and $c_n^{*}c_n=|c_n|^2$.
+
+If $\psi$ is itself one of the eigenfunctions, its own coefficient is 1 and all others vanish, and the
+measurement returns that eigenvalue with certainty, the sharp value of the earlier subsections.
+The rule of Eq.~\ref{eq-ch14-ope-prob} turns the statement of Section~\ref{sec-ch14-born} that a measurement gives
+one outcome into a recipe for the odds. It is not derived from the earlier rules but is itself a rule
+of the theory, a postulate. Its test is that the fractions of the outcomes in many repeated experiments
+match the values of $|c_n|^2$.
+
+The Born interpretation of Section~\ref{sec-ch14-born} is the same rule applied to position. The
+eigenvalues of $\hat{x}$ are not a list of separate values but rather every point along $x$, so the
+sum over $n$ becomes an integral over $x$. The coefficient that belongs to the point $x$ is the value
+$\psi(x)$ itself, and the probability $|c_n|^2$ of one outcome becomes the probability
+$|\psi(x)|^2\,\mathrm{d}x$ of finding the particle between $x$ and $x+\mathrm{d}x$. For energy, in
+contrast, a bound system has a list of separate eigenvalues, and the rule assigns a probability to
+each entry, as for the two 3p levels and the ground level of sodium.
+
+\begin{example}{What does a momentum measurement on a wave running both ways return?}
+\label{ex-ch14-ope-two}
+An electron with a kinetic energy of \SI{\val{s143-ex-E}}{\electronvolt}, a value chosen for this
+example, moves along $x$ in the state
+$\psi\propto\val{s143-ex-a}\,\mathrm{e}^{\mathrm{i}kx}+\val{s143-ex-b}\,\mathrm{e}^{-\mathrm{i}kx}$.
+What values can a measurement of its momentum return, with what probabilities, and what is their
+average? What does a measurement of its energy return?
+
+\step{Method} The two terms are eigenfunctions of $\hat{p}$ with the eigenvalues $+\hbar k$ and
+$-\hbar k$ (Eq.~\ref{eq-ch14-ope-p}), so these are the only possible results, and
+Eq.~\ref{eq-ch14-ope-prob} gives their probabilities. The plane waves are idealizations, so we work
+over a long stretch of length $L$ that holds whole wavelengths. There the two waves are orthogonal,
+and each has the same weight $|\mathrm{e}^{\pm\mathrm{i}kx}|^2=1$ per unit length. The integral of
+$|\psi|^2$ over the stretch is then
+$\val{s143-ex-a2}L+\val{s143-ex-b2}L=\val{s143-ex-sum}L$, because the cross terms integrate to
+zero. Normalizing multiplies both coefficients by the same factor, $(\val{s143-ex-sum}L)^{-1/2}$, so
+the ratio of their squares fixes the probabilities. The momentum $\hbar k$ follows from
+$E=\hbar^2k^2/2m_\mathrm{e}$ (Section~\ref{sec-ch14-schrodinger}) as
+$\hbar k=(2m_\mathrm{e}E)^{1/2}$.
+
+\step{Answer} The probabilities are
+$\val{s143-ex-a2}/\val{s143-ex-sum}=\val{s143-ex-Pp}$ for $+\hbar k$ and
+$\val{s143-ex-b2}/\val{s143-ex-sum}=\val{s143-ex-Pm}$ for $-\hbar k$, and they add to 1. The kinetic
+energy is
+$E=\SI{\val{s143-ex-E}}{\electronvolt}\times\val{s143-e}\times10^{-19}\ \mathrm{J\,eV^{-1}}$
+${}=\val{s143-ex-EJ-m}\times10^{\val{s143-ex-EJ-e}}\ \mathrm{J}$, so that
+\begin{align*}
+  2m_\mathrm{e}E&=2\times\val{s143-me}\times10^{-31}\ \mathrm{kg}\\
+  &\quad\times\val{s143-ex-EJ-m}\times10^{\val{s143-ex-EJ-e}}\ \mathrm{J}\\
+  &=\val{s143-ex-2mE-m}\times10^{\val{s143-ex-2mE-e}}\ \mathrm{kg^2\,m^2\,s^{-2}}.
+\end{align*}
+Its square root is
+$\hbar k=\val{s143-ex-p-m}\times10^{\val{s143-ex-p-e}}\ \mathrm{kg\,m\,s^{-1}}$, and with
+$\hbar=\val{s143-hbar}\times10^{-34}\ \mathrm{J\,s}$ the wavenumber is
+$k=\hbar k/\hbar=\SI{\val{s143-ex-k}}{\per\nano\metre}$. The average weights each result by its
+probability,
+\begin{align*}
+  \langle p\rangle&=\val{s143-ex-Pp}\,(+\hbar k)+\val{s143-ex-Pm}\,(-\hbar k)\\
+  &=-\val{s143-ex-pavg}\,\hbar k\\
+  &=-\val{s143-ex-pavgSI-m}\times10^{\val{s143-ex-pavgSI-e}}\ \mathrm{kg\,m\,s^{-1}}.
+\end{align*}
+
+Both terms have the same energy, $\hbar^2k^2/2m_\mathrm{e}$, which is the
+\SI{\val{s143-ex-E}}{\electronvolt} we started from. The state is therefore an eigenfunction of the
+free-particle Hamiltonian, and every energy measurement returns \SI{\val{s143-ex-E}}{\electronvolt},
+with the probability $\val{s143-ex-Pp}+\val{s143-ex-Pm}=1$ of the two terms that share it.
+A student might ask whether the electron moves to the left or to the right. Before a measurement
+quantum mechanics assigns it no single direction, because the state contains both motions. Each measurement finds either
+$+\hbar k$ or $-\hbar k$, and the state fixes only the odds, \val{s143-ex-Pp} and \val{s143-ex-Pm}
+(Figure~\ref{fig-ch14-ope-outcomes}).
+
+\vspace{4pt}
+\step{Your turn} The weight of the second term is changed from \val{s143-ex-b} to
+$\val{s143-ex-b}\mathrm{i}$. What are the probabilities of the two results now, and what is
+$\langle p\rangle$? [Answer: unchanged, \val{s143-ex-Pp} and \val{s143-ex-Pm}, with
+$\langle p\rangle=-\val{s143-ex-pavg}\,\hbar k$, because
+$|\val{s143-ex-b}\mathrm{i}|^2=\val{s143-ex-b2}$.]
+\end{example}
+
+The same reasoning settles the momentum of the standing wave $\sin kx$, which we found to have no
+sharp value. Section~\ref{sec-ch14-schrodinger} wrote it as the difference of the two traveling
+waves, divided by $2\mathrm{i}$, so it is a superposition of the two momentum eigenfunctions with
+coefficients of equal magnitude. A momentum measurement on a particle in this state accordingly
+returns $+\hbar k$ or $-\hbar k$, each with probability \val{s143-ex-yt-P}, and the average of many
+such measurements is zero. A particle in the standing wave is thus not at rest but rather in an
+equal superposition of motion in both directions.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch14_03_outcomes}{\val{s143-fig2-alt}}{\val{s143-fig2-long}}
+  \caption{A momentum measurement returns one of two values, never their average. Probabilities of
+  the results $-\hbar k$ and $+\hbar k$ for the electron of Example~\ref{ex-ch14-ope-two}, in the
+  state
+  $\psi\propto\val{s143-ex-a}\,\mathrm{e}^{\mathrm{i}kx}+\val{s143-ex-b}\,\mathrm{e}^{-\mathrm{i}kx}$,
+  computed from Eq.~\ref{eq-ch14-ope-prob}. The dashed line marks the expectation value
+  $\langle p\rangle=-\val{s143-ex-pavg}\,\hbar k$, which lies between the two possible results.}
+  \label{fig-ch14-ope-outcomes}
+\end{figure}
+
+\subsection{The average of many measurements}
+
+Repeating a measurement of $A$ on many systems prepared in the same state $\psi$ gives results that
+scatter over the eigenvalues, each turning up in a fraction $P_n$ of the measurements. Their average
+is the
+\term{expectation value} of $A$,
+\begin{align}
+  \langle A\rangle&=\int_{-\infty}^{\infty}\psi^{*}\hat{A}\psi\,\mathrm{d}x\notag\\
+  &=\sum_n|c_n|^2a_n,
+  \label{eq-ch14-ope-expect}
+\end{align}
+for a normalized $\psi$. The sum is the familiar form of an average, each possible result weighted by
+its probability, in the same way that Section~\ref{sec-ch01-speeds} weighted each molecular speed by
+the fraction of molecules that have it. The angle brackets mean what they meant there and in
+Section~\ref{sec-ch12-liquids}; only the weights now come from $\psi$.
+
+The integral gives the same number without first finding the coefficients. When we insert the
+superposition of Eq.~\ref{eq-ch14-ope-super}, the operator acts on each term by linearity and returns
+$\hat{A}\psi=\sum_nc_na_n\psi_n$ by Eq.~\ref{eq-ch14-ope-eigen}. When we multiply by
+$\psi^{*}=\sum_mc_m^{*}\psi_m^{*}$ and integrate, orthonormality again keeps only the terms with
+$m=n$,
+\begin{align*}
+  &\int_{-\infty}^{\infty}\psi^{*}\hat{A}\psi\,\mathrm{d}x\\
+  &\quad=\sum_m\sum_nc_m^{*}c_na_n\int_{-\infty}^{\infty}\psi_m^{*}\psi_n\,\mathrm{d}x\\
+  &\quad=\sum_n|c_n|^2a_n.
+\end{align*}
+Notice the order in the integral, with $\psi^{*}$ to the left of the operator and $\psi$ to its right,
+so that the operator acts on $\psi$ alone. For an operator that differentiates, such as $\hat{p}$,
+the order matters. Because $\hat{A}$ is Hermitian, Eq.~\ref{eq-ch14-ope-herm} holds with $\psi$ in
+both places. Its right side is then the complex conjugate of its left side, since the conjugate of
+an integral is the integral of the conjugate, and the left side is $\langle A\rangle$. Hence
+$\langle A\rangle$ equals its own complex conjugate, so the average is real, as an average of real
+results must be.
+
+The electron of Example~\ref{ex-ch14-ope-two} shows that the integral and the sum agree. With
+$\psi=N(\val{s143-ex-a}\,\mathrm{e}^{\mathrm{i}kx}+\val{s143-ex-b}\,\mathrm{e}^{-\mathrm{i}kx})$,
+where $N$ is the normalization constant of Section~\ref{sec-ch14-born}, the momentum operator gives
+$\hat{p}\psi=N\hbar k(\val{s143-ex-a}\,\mathrm{e}^{\mathrm{i}kx}-\val{s143-ex-b}\,\mathrm{e}^{-\mathrm{i}kx})$,
+and multiplying by the complex conjugate
+$\psi^{*}=N^{*}(\val{s143-ex-a}\,\mathrm{e}^{-\mathrm{i}kx}+\val{s143-ex-b}\,\mathrm{e}^{\mathrm{i}kx})$
+gives
+\begin{align*}
+  \frac{\psi^{*}\hat{p}\psi}{|N|^2\hbar k}&=\val{s143-ex-a2}-\val{s143-ex-b2}\\
+  &\quad+\val{s143-ex-ab}\,\mathrm{e}^{2\mathrm{i}kx}-\val{s143-ex-ab}\,\mathrm{e}^{-2\mathrm{i}kx}.
+\end{align*}
+Over a stretch of length $L$ that holds whole wavelengths, the two oscillating terms integrate to
+zero, for the same reason that $\mathrm{e}^{\mathrm{i}kx}$ and $\mathrm{e}^{-\mathrm{i}kx}$ are
+orthogonal. With
+$|N|^2=1/(\val{s143-ex-sum}L)$ from the Method of the Example, what remains is
+$\langle p\rangle=-(\val{s143-ex-diff}/\val{s143-ex-sum})\,\hbar k$ ${}=-\val{s143-ex-pavg}\,\hbar k$,
+the result of the sum.
+
+For position the integral takes a simple form, because $\hat{x}$ only multiplies by $x$ and the
+integrand becomes $\psi^{*}x\psi=x|\psi|^2$, so that
+\[
+  \langle x\rangle=\int_{-\infty}^{\infty}x\,|\psi|^2\,\mathrm{d}x
+\]
+is the average of $x$ weighted by the probability density. For the Gaussian wavefunction of
+Section~\ref{sec-ch14-born}, the density $|\psi|^2=(2\pi\sigma^2)^{-1/2}\exp(-x^2/2\sigma^2)$ is
+symmetric about $x=0$, so the contributions from $x$ and $-x$ cancel and $\langle x\rangle=0$.
+
+The expectation value of $x^2$, whose operator multiplies by $x$ twice, is not zero. The density is the
+bell of the Math note in Section~\ref{sec-ch12-liquids} with $w=\sigma$, and the mean of $x^2$ over
+that bell is $w^2$, so $\langle x^2\rangle=\sigma^2$ (\ref{prc-ch14-ope-gauss} evaluates the
+integral). Measurements of position on many particles in this state accordingly scatter about the
+center with a root-mean-square distance of $\sigma$. The momentum of the same state averages to zero,
+as it does for every real wavefunction (\ref{prc-ch14-ope-real}).
+
+\begin{misconception}
+\textit{A common reading of an expectation value is that it is the most likely result of a single
+measurement, or at least a possible one.}
+For the electron of Example~\ref{ex-ch14-ope-two}, $\langle p\rangle=-\val{s143-ex-pavg}\,\hbar k$,
+yet every momentum measurement returns either $+\hbar k$ or $-\hbar k$, and none returns
+$-\val{s143-ex-pavg}\,\hbar k$. The most likely single result is $-\hbar k$, with probability
+\val{s143-ex-Pm}. The expectation value is not the result of any one measurement but rather the
+average over many, and it need not be one of the eigenvalues. Only in an eigenstate of $\hat{A}$ does
+$\langle A\rangle$ coincide with the value that every measurement returns. In the same way, a sodium
+atom prepared in a superposition of its 3s and 3p levels has an expectation value of the energy at which
+it has no level at all (\ref{prc-ch14-ope-sodium}).
+\end{misconception}
+
+The average is taken over many systems prepared alike, not over repeated measurements on one system,
+because a measurement changes the state that it measures. When a measurement of $A$ returns $a_n$, the
+system is left in the eigenstate $\psi_n$, and an immediate second measurement of $A$ returns $a_n$
+again with certainty. The electron of Example~\ref{ex-ch14-ope-two} that is found with momentum
+$+\hbar k$ is afterward described by $\mathrm{e}^{\mathrm{i}kx}$ alone, and a second momentum
+measurement made at once gives $+\hbar k$ again; the probability \val{s143-ex-Pm} of finding
+$-\hbar k$ no longer applies. Repeated
+on a single electron, the measurement would only report its first result over and over. In the
+Copenhagen view of Section~\ref{sec-ch14-born}, this sudden change of the wavefunction, often called
+its ``collapse,'' is part of what a measurement is.
+
+The same rule tells the laboratory how to prepare a state with a sharp value. Measuring $A$ on many
+systems and keeping only those that returned $a_n$ leaves each of them in $\psi_n$, a known
+wavefunction. A measurement of some other observable $B$ on these systems then starts afresh, with
+the list of possible results supplied by $\hat{B}$ and their odds set by $\psi_n$.

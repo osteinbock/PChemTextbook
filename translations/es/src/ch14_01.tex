@@ -1,0 +1,544 @@
+% Capítulo 14, sección 14.1 La ecuación de Schrödinger (traducción al español, 2026-11-24; de book/src/ch14_01.tex, commit 0130b9a0).
+% Cada número llega por \val{s141-...} desde compute/ch14/ch14_01.py.
+% Las expresiones largas se dividen en líneas, como en el inglés, para que se reajusten a 320 px.
+\section{La ecuación de Schrödinger}\label{sec-ch14-schrodinger}
+\keyidea{La ecuación de Schrödinger vincula la curvatura de una función de onda con la energía
+cinética; una función de onda que cambia con el tiempo es compleja, y en un estado estacionario gira
+mientras $\lvert\Psi\rvert^2$ permanece fijo.}
+Las ondas de materia de la sección~\ref{sec-ch13-matterwaves} obedecen una sola ecuación, y casi
+todo lo que queda de la parte~III consiste en resolverla para unos pocos casos, cada uno de los
+cuales enseña algo nuevo. Para una partícula de masa $m$ que se mueve a lo largo de $x$ con
+\term{energía potencial} $V(x)$, la ecuación es
+\begin{equation}
+  -\frac{\hbar^2}{2m}\,\frac{\mathrm{d}^2\psi}{\mathrm{d}x^2}+V(x)\,\psi=E\psi,
+  \label{eq-ch14-sch-tise}
+\end{equation}
+donde $\psi(x)$ es la \term{función de onda} de la partícula, $E$ es su energía total y
+$\hbar=h/(2\pi)$ (sección~\ref{sec-ch13-photons}).
+
+El primer término, con la segunda derivada de $\psi$, representa la energía cinética, que depende de
+lo pronunciada que sea la curvatura de la función de onda; el segundo, $V(x)\,\psi$, añade la energía
+potencial. Esta es la \term{ecuación de Schrödinger independiente del tiempo}\index{ecuación de
+Schrödinger}. La hacemos plausible a partir de una onda estacionaria y de la relación de De~Broglie,
+hallamos sus soluciones más sencillas y luego pasamos a una segunda ecuación, que hace avanzar una
+función de onda en el tiempo. Las ondas cuánticas viajeras, y toda función de onda que cambia con el
+tiempo, se escriben con números complejos, que esta sección introduce.
+
+\subsection{De una onda estacionaria a una ecuación}
+
+Partimos de la onda de materia más sencilla, una onda estacionaria $\psi=\sin kx$, donde
+$k=2\pi/\lambda$ es el número de onda angular de una onda de longitud de onda $\lambda$
+(sección~\ref{sec-ch13-waves}). Una onda estacionaria es la suma de dos ondas que se propagan en
+sentidos opuestos, y para una partícula la relación de De~Broglie $p=\hbar k$
+(sección~\ref{sec-ch13-matterwaves}) da la magnitud del momento lineal que corresponde a cada una de
+ellas. Para construir una ecuación necesitamos una manera de leer $k$ en la propia función, sin medir
+una longitud de onda, y dos derivadas nos la dan.
+
+\begin{mathnote}
+Por la regla de la cadena (ec.~\ref{eq-ch00-clc-chain}), la derivada de $\sin kx$ es $k\cos kx$,
+porque la derivada del seno es el coseno (sección~\ref{sec-ch00-estimates}) y la función interior
+$kx$ tiene la derivada $k$. Derivando otra vez se obtiene $-k^2\sin kx$, ya que la derivada del
+coseno es menos el seno. La segunda derivada da la propia función, multiplicada por $-k^2$. En
+el lenguaje de la sección~\ref{sec-ch12-liquids}, una función seno se curva hacia el eje en todos sus
+puntos, y cuanto mayor es $k$, más pronunciada es su curvatura.
+\end{mathnote}
+
+La regla $\mathrm{d}^2\psi/\mathrm{d}x^2=-k^2\psi$ relaciona la forma de la onda con el momento,
+porque la relación de De~Broglie convierte $k^2$ en $p^2/\hbar^2$. Una partícula de masa $m$ y
+momento $p$ que se mueve mucho más despacio que la luz tiene la energía cinética
+$E_\mathrm{k}=\tfrac{1}{2}mv^2$ ${}=p^2/(2m)$, con $v=p/m$ (sección~\ref{sec-ch13-matterwaves}), así
+que la ecuación que construimos es válida solo para tales partículas.
+Multiplicando ambos lados de la regla por $-\hbar^2/(2m)$ se obtiene
+\begin{eqchain*}
+  -\frac{\hbar^2}{2m}\,\frac{\mathrm{d}^2\psi}{\mathrm{d}x^2}
+  &=\frac{\hbar^2k^2}{2m}\,\psi\eqbreak
+  &=\frac{p^2}{2m}\,\psi=E_\mathrm{k}\psi.
+\end{eqchain*}
+El lado izquierdo es una receta que, aplicada a la onda, da la energía cinética multiplicada por
+la onda. En ella no aparece la longitud de onda; esa información la lleva la curvatura de $\psi$.
+
+La segunda derivada es también la elección correcta por una razón de simetría. Una primera derivada
+convertiría el seno en un coseno y, por tanto, no podría reproducir el seno multiplicado por una
+constante. Dos derivadas dan el mismo factor $-k^2$ para $\sin kx$ y para $\cos kx$, como debe ser,
+porque las dos curvas difieren solo en un desplazamiento a lo largo de $x$ y describen la misma
+energía cinética. También el signo resulta correcto, ya que $-\hbar^2/(2m)$ multiplicado por $-k^2$
+es positivo, como debe serlo una energía cinética.
+
+Una partícula sobre la que actúa una fuerza tiene además una energía potencial $V(x)$, y su energía
+total es $E=E_\mathrm{k}+V$. Sumando $V\psi$ a ambos lados de la última ecuación y escribiendo
+$E\psi$ en lugar de la suma de la derecha se obtiene la ecuación~\ref{eq-ch14-sch-tise}. Donde $V$ es
+constante y menor que $E$, la ecuación sigue teniendo como solución un seno, cuyo $k$ queda ahora
+fijado por la energía cinética $E-V$. Donde un $V$ constante es mayor que $E$, una exponencial real
+ocupa el lugar del seno (\ref{prc-ch14-sch-solutions}).
+
+Donde $V$ cambia con la posición, la energía cinética $E-V(x)$ cambia con ella, y también la
+curvatura que la ecuación exige a $\psi$. La longitud de onda es entonces menor donde la energía
+cinética es mayor, y mayor donde esta es menor. Un electrón que se acerca a un ion positivo, por
+ejemplo, gana energía cinética a medida que su energía potencial disminuye, y su longitud de onda se
+acorta al aproximarse al ion. Por lo tanto, la ecuación describe ondas cuya longitud de onda varía de
+un lugar a otro, algo que ninguna función seno por sí sola puede hacer, y esto es lo que le permite
+describir los electrones en átomos y moléculas.
+
+Este argumento hace plausible la ecuación, pero no la demuestra. Un seno de una sola longitud de onda
+es un caso particular, y el paso a un $V(x)$ arbitrario es una conjetura. La ecuación se deduce, en
+cambio, de la ecuación de Schrödinger dependiente del tiempo, más adelante en esta sección
+(deducción~\ref{der-ch14-sch-separate}). Esa ecuación es el postulado, un punto de partida que se
+acepta porque lo que se sigue de ella concuerda con el experimento; los niveles de energía que la
+ecuación~\ref{eq-ch14-sch-tise} da para el átomo de hidrógeno, por ejemplo, reproducen las líneas de
+Balmer de la sección~\ref{sec-ch13-discrete}. Erwin Schrödinger publicó su ecuación de ondas en
+\val{s141-year} en una serie de artículos, y compartió con Paul Dirac el Premio Nobel de Física de
+\val{s141-nobel}.
+
+La receta que actúa sobre $\psi$ en la ecuación~\ref{eq-ch14-sch-tise} aparece con tanta frecuencia
+que tiene nombre. El \term{hamiltoniano} $\hat{H}$ (también operador hamiltoniano) es esta receta por
+sí sola, sin la función sobre la que actúa: aplicado a una función, multiplica su segunda derivada
+por $-\hbar^2/(2m)$ y le suma la función multiplicada por $V$. Con él, la ecuación de Schrödinger se
+escribe
+\begin{align}
+  \hat{H}\psi&=E\psi,\label{eq-ch14-sch-ham}\\
+  \hat{H}&=-\frac{\hbar^2}{2m}\,\frac{\mathrm{d}^2}{\mathrm{d}x^2}+V(x).\notag
+\end{align}
+El acento circunflejo señala un operador, que actúa sobre una función y da otra función, y
+$\hat{H}\psi$ es el resultado de esa acción. Cuando nada confina la partícula, la ecuación tiene
+soluciones para un intervalo continuo de energías. Cuando la partícula está confinada, existen
+soluciones aceptables solo para ciertos valores de $E$, y hallar esos valores es la manera en que la
+mecánica cuántica predice los niveles de energía.
+
+\subsection{Números con parte real e imaginaria}
+
+Las soluciones de la ecuación de Schrödinger que se propagan en un solo sentido contienen el número
+$\mathrm{i}$, definido por $\mathrm{i}^2=-1$. Ningún número real tiene un cuadrado negativo, así que
+$\mathrm{i}$ es una nueva clase de número, la \term{unidad imaginaria}. Un \term{número complejo}
+combina dos números reales $a$ y $b$ en la forma
+\[
+  z=a+\mathrm{i}b,
+\]
+donde $a=\operatorname{Re}z$ es su \term{parte real} y $b=\operatorname{Im}z$ su
+\term{parte imaginaria}. Conviene notar que la parte imaginaria es el número real $b$, no
+$\mathrm{i}b$. Un número real es el caso particular $b=0$.
+
+Como un número complejo es un par de números reales, puede dibujarse como un punto en un plano, con
+la parte real a lo largo del eje horizontal y la parte imaginaria a lo largo del vertical
+(figura~\ref{fig-ch14-sch-plane}). Este \term{plano complejo} convierte la aritmética en geometría.
+Dos números complejos se suman como las flechas que van del origen a sus puntos, parte real con parte
+real y parte imaginaria con parte imaginaria. Se multiplican según la regla ordinaria para desarrollar
+un producto, con $\mathrm{i}^2=-1$ dondequiera que aparezca, como muestra el “Ejemplo breve” de más
+abajo.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch14_01_plane}{\val{s141-fig1-alt}}{\val{s141-fig1-long}}
+  \caption{Un número complejo es un punto en un plano, y $\mathrm{e}^{\mathrm{i}\theta}$ está siempre
+  sobre el círculo unitario. El punto $z=a+\mathrm{i}b$ (relleno) tiene la parte real $a$ y la parte
+  imaginaria $b$. Su complejo conjugado $z^*$ (vacío) es su imagen especular respecto del eje real. La
+  línea continua que sale del origen tiene la longitud $\lvert z\rvert$ y forma el ángulo $\theta$ con
+  el eje real. Donde corta el círculo unitario discontinuo se encuentra $\mathrm{e}^{\mathrm{i}\theta}$,
+  con las proyecciones $\cos\theta$ y $\sin\theta$ (punteadas). El dibujo corresponde a
+  $z=\val{s141-f1-a}+\val{s141-f1-b}\mathrm{i}$. Esquema.}
+  \label{fig-ch14-sch-plane}
+\end{figure}
+
+Al reflejar el punto respecto del eje real se obtiene el \term{complejo conjugado} (también
+conjugado complejo), $z^*=a-\mathrm{i}b$, que tiene la misma parte real y la parte imaginaria
+opuesta. Al multiplicar un número por su conjugado desaparece la $\mathrm{i}$,
+\[
+  z^*z=(a-\mathrm{i}b)(a+\mathrm{i}b)=a^2+b^2,
+\]
+porque los términos cruzados $\mathrm{i}ab$ y $-\mathrm{i}ab$ se cancelan y $-\mathrm{i}^2b^2=b^2$.
+El producto $z^*z$ es, por lo tanto, real y nunca negativo, sea cual sea $z$. Su raíz cuadrada es el
+\term{módulo}, también llamado valor absoluto,
+\[
+  \lvert z\rvert=(z^*z)^{1/2}=(a^2+b^2)^{1/2},
+\]
+que, por el teorema de Pitágoras, es la distancia del punto al origen. Para un número real, el módulo
+es el valor absoluto de siempre.
+
+\begin{quick}
+Para los números elegidos $z_1=\val{s141-q-a1}+\val{s141-q-b1}\mathrm{i}$ y
+$z_2=\val{s141-q-a2}-\val{s141-q-b2}\mathrm{i}$, la suma es
+$z_1+z_2=\val{s141-q-sa}+\val{s141-q-sb}\mathrm{i}$. Desarrollado término a término, el producto es
+$z_1z_2=\val{s141-q-t1}-\val{s141-q-t2}\mathrm{i}+\val{s141-q-t3}\mathrm{i}-\val{s141-q-t4}\mathrm{i}^2$
+${}=\val{s141-q-pa}-\val{s141-q-pb}\mathrm{i}$. Los conjugados son
+$z_1^*=\val{s141-q-a1}-\val{s141-q-b1}\mathrm{i}$ y $z_2^*=\val{s141-q-a2}+\val{s141-q-b2}\mathrm{i}$,
+con $z_1^*z_1=\val{s141-q-n1}$ y $z_2^*z_2=\val{s141-q-n2}$, de modo que $\lvert z_1\rvert=\val{s141-q-m1}$ y
+$\lvert z_2\rvert=\val{s141-q-m2}$. Para el producto, $\lvert z_1z_2\rvert=\val{s141-q-np}^{1/2}=\val{s141-q-mp}$, igual a
+$\lvert z_1\rvert\times\lvert z_2\rvert=\val{s141-q-m1}\times\val{s141-q-m2}$.
+\end{quick}
+
+Hay un tipo de número complejo que importa en mecánica cuántica más que cualquier otro: la
+exponencial de un número imaginario. La \term{fórmula de Euler} establece que, para cualquier
+$\theta$ real, en radianes,
+\begin{equation}
+  \mathrm{e}^{\mathrm{i}\theta}=\cos\theta+\mathrm{i}\sin\theta.
+  \label{eq-ch14-sch-euler}
+\end{equation}
+Un argumento breve muestra por qué. Tomamos la función $f(\theta)=\cos\theta+\mathrm{i}\sin\theta$ y
+la derivamos. La derivada del coseno es menos el seno, y la del seno es el coseno, así que
+\begin{eqchain*}
+  \frac{\mathrm{d}f}{\mathrm{d}\theta}&=-\sin\theta+\mathrm{i}\cos\theta\eqbreak
+  &=\mathrm{i}(\cos\theta+\mathrm{i}\sin\theta)=\mathrm{i}f,
+\end{eqchain*}
+porque $\mathrm{i}\times\mathrm{i}\sin\theta=-\sin\theta$. La función cumple
+$\mathrm{d}f/\mathrm{d}\theta=\mathrm{i}f$, con $f(0)=\cos0+\mathrm{i}\sin0=1$. Esta es la ecuación
+del decaimiento exponencial de la sección~\ref{sec-ch00-calculus}, con $\mathrm{i}$ en lugar de $-k$
+(ec.~\ref{eq-ch00-clc-exp}), y su solución que parte de 1 es $\mathrm{e}^{\mathrm{i}\theta}$, cuya
+derivada es $\mathrm{i}\,\mathrm{e}^{\mathrm{i}\theta}$ por la regla de la cadena
+(ec.~\ref{eq-ch00-clc-chain}). Por lo tanto, $f(\theta)=\mathrm{e}^{\mathrm{i}\theta}$, que es la
+ecuación~\ref{eq-ch14-sch-euler}.
+
+En el plano complejo, el punto $\mathrm{e}^{\mathrm{i}\theta}$ tiene la parte real $\cos\theta$ y la
+parte imaginaria $\sin\theta$. Está, pues, sobre el círculo unitario, el círculo de radio 1
+centrado en el origen, a un ángulo $\theta$ del eje real (figura~\ref{fig-ch14-sch-plane}). Su módulo
+es $\lvert\mathrm{e}^{\mathrm{i}\theta}\rvert=(\cos^2\theta+\sin^2\theta)^{1/2}=1$ para todo $\theta$.
+Cualquier número complejo puede escribirse como su módulo multiplicado por un factor de este tipo,
+$z=\lvert z\rvert\,\mathrm{e}^{\mathrm{i}\theta}$, donde $\theta$ es el ángulo de su punto. Como
+$\cos\theta=a/\lvert z\rvert$ y $\sin\theta=b/\lvert z\rvert$, el ángulo se obtiene de $\tan\theta=b/a$. El número
+dibujado en la figura~\ref{fig-ch14-sch-plane}, $z=\val{s141-f1-a}+\val{s141-f1-b}\mathrm{i}$, tiene
+$\lvert z\rvert=\val{s141-f1-r}$ y $\theta=\arctan(\val{s141-f1-b}/\val{s141-f1-a})$
+${}=\SI{\val{s141-f1-th}}{\radian}$, de modo que
+$z=\val{s141-f1-r}\,\mathrm{e}^{\val{s141-f1-th}\mathrm{i}}$. La arcotangente de una calculadora da
+el ángulo directamente para cualquier punto a la derecha del eje imaginario, y el ángulo resulta
+negativo para un punto por debajo del eje real. Para un punto a la izquierda del eje imaginario, la
+arcotangente difiere del ángulo en media vuelta, y sumar $\pi$ (por encima del eje real) o restar
+$\pi$ (por debajo de él) la corrige.
+
+Las exponenciales de números imaginarios obedecen la misma regla de los exponentes que las de números
+reales (sección~\ref{sec-ch00-calculus}):
+$\mathrm{e}^{\mathrm{i}\theta_1}\mathrm{e}^{\mathrm{i}\theta_2}=\mathrm{e}^{\mathrm{i}(\theta_1+\theta_2)}$.
+En consecuencia, multiplicar dos números complejos multiplica sus módulos, como mostró el “Ejemplo
+breve”, y suma sus ángulos; dividirlos divide los módulos y resta los ángulos. En particular,
+multiplicar cualquier número por $\mathrm{e}^{\mathrm{i}\theta}$ hace girar su punto alrededor del
+origen en el ángulo $\theta$ y deja su módulo sin cambio. Como $\mathrm{i}=\mathrm{e}^{\mathrm{i}\pi/2}$,
+multiplicar por $\mathrm{i}$ es girar un cuarto de vuelta en sentido antihorario.
+
+El módulo y el ángulo son también la manera natural de describir una onda. En un punto dado, una onda
+tiene una amplitud, el tamaño de su oscilación, y una fase\index{fase (de una onda)}, el punto que ha
+alcanzado en su ciclo. Un número complejo lleva ambas cosas: la amplitud como su módulo y la fase
+como su ángulo.
+
+\subsection{La partícula libre}
+
+El caso más sencillo de la ecuación~\ref{eq-ch14-sch-tise} es el de una \term{partícula libre}, una
+partícula sobre la que no actúa ninguna fuerza. Una fuerza es la pendiente de la energía potencial
+cambiada de signo, de modo que para una partícula libre $V$ es el mismo en todas partes, y lo
+tomamos igual a cero, ya que solo importan las diferencias de energía potencial. La ecuación de
+Schrödinger se reduce a
+\[
+  -\frac{\hbar^2}{2m}\,\frac{\mathrm{d}^2\psi}{\mathrm{d}x^2}=E\psi.
+\]
+Ya sabemos que $\sin kx$ la resuelve, y también $\cos kx$. Otras dos soluciones son las
+exponenciales complejas $\mathrm{e}^{\mathrm{i}kx}$ y $\mathrm{e}^{-\mathrm{i}kx}$.
+
+\begin{mathnote}
+La regla de la cadena trata $\mathrm{i}k$ en $\mathrm{e}^{\mathrm{i}kx}$ como una constante
+cualquiera, así que la derivada es $\mathrm{i}k\,\mathrm{e}^{\mathrm{i}kx}$, igual que para una
+constante real en el exponente (sección~\ref{sec-ch00-calculus}). Al derivar otra vez aparece un
+segundo factor,
+$(\mathrm{i}k)^2\mathrm{e}^{\mathrm{i}kx}=-k^2\mathrm{e}^{\mathrm{i}kx}$, el mismo factor $-k^2$ que
+para el seno.
+\end{mathnote}
+
+Cada una de las cuatro soluciones da la misma energía,
+\begin{equation}
+  E=\frac{\hbar^2k^2}{2m},
+  \label{eq-ch14-sch-free}
+\end{equation}
+que es la energía cinética $p^2/(2m)$ con $p=\hbar k$. Nada en la ecuación de la partícula libre
+restringe $k$, por lo que una partícula libre puede tener cualquier energía a partir de cero.
+Cualquier suma de soluciones con el mismo $k$, cada una multiplicada por una constante, es también
+una solución, por la superposición de la sección~\ref{sec-ch13-waves}. La ecuación lo permite porque
+es lineal en $\psi$: la segunda derivada de una suma es la suma de las segundas derivadas, y un
+factor constante sale de ambas derivadas sin cambio. Como la ecuación contiene una segunda
+derivada, su solución general para un valor de $k$ contiene dos constantes libres, que pueden ser
+complejas, $A\sin kx+B\cos kx$, igual que dos integraciones introducen dos constantes de integración.
+
+Las soluciones complejas se diferencian del seno y del coseno en que tienen un sentido
+determinado. Por la fórmula de Euler, $\mathrm{e}^{\mathrm{i}kx}=\cos kx+\mathrm{i}\sin kx$, de modo
+que su parte real es un coseno, su parte imaginaria un seno y su módulo vale 1 en todo $x$. Describe
+una partícula que se mueve hacia $+x$ con el momento $\hbar k$ de la
+sección~\ref{sec-ch13-matterwaves}, y $\mathrm{e}^{-\mathrm{i}kx}$ una que se mueve hacia $-x$. La
+fórmula de Euler con $-kx$ en lugar de $\theta$ da $\mathrm{e}^{-\mathrm{i}kx}=\cos kx-\mathrm{i}\sin kx$,
+porque el coseno conserva su valor y el seno cambia de signo cuando el ángulo cambia de signo. La
+diferencia de las dos ondas es, por lo tanto,
+\[
+  \mathrm{e}^{\mathrm{i}kx}-\mathrm{e}^{-\mathrm{i}kx}=2\mathrm{i}\sin kx,
+\]
+el seno multiplicado por la constante $2\mathrm{i}$. Es una onda estacionaria, dos ondas que se
+propagan en sentidos opuestos, como en la sección~\ref{sec-ch13-waves}.
+
+Así, el seno del que partimos describe una partícula cuyo momento tiene la magnitud $\hbar k$, pero
+ningún sentido definido. Un haz de electrones enviado hacia $+x$ a través del espacio vacío se
+describe solo con $\mathrm{e}^{\mathrm{i}kx}$. Donde el haz encuentra un obstáculo que refleja parte
+de él, la función de onda delante del obstáculo pasa a ser una superposición de
+$\mathrm{e}^{\mathrm{i}kx}$ y $\mathrm{e}^{-\mathrm{i}kx}$, y una onda estacionaria si se refleja
+todo el haz. La ecuación de la partícula libre acepta todas estas combinaciones, así que la elección
+entre ellas no la hace la ecuación, sino la situación física en los bordes de la región.
+
+\begin{example}{Onda electrónica en una región de mayor energía potencial}
+\label{ex-ch14-sch-free}
+Un electrón libre con una energía cinética de \SI{\val{s141-ex-E}}{\electronvolt} se mueve hacia
+$+x$ y entra en una región en la que su energía potencial tiene el valor constante
+$V_0=\SI{\val{s141-ex-V0}}{\electronvolt}$; ambos valores se han elegido para este ejemplo. Halle el
+número de onda angular $k$ y la longitud de onda de su función de onda $\mathrm{e}^{\mathrm{i}kx}$
+fuera de la región, donde $V=0$, y de la onda que continúa dentro de ella, y compruebe que
+$\mathrm{e}^{\mathrm{i}kx}$ resuelve la ecuación~\ref{eq-ch14-sch-tise} dentro de la región.
+
+\step{Método} Dentro de la región, donde la energía potencial es la misma en todas partes, la
+ecuación~\ref{eq-ch14-sch-tise} se escribe
+$-(\hbar^2/(2m_\mathrm{e}))\,\mathrm{d}^2\psi/\mathrm{d}x^2+V_0\psi=E\psi$. Las dos derivadas de
+$\mathrm{e}^{\mathrm{i}kx}$ hacen aparecer $(\mathrm{i}k)^2=-k^2$, de modo que
+$\mathrm{e}^{\mathrm{i}kx}$ es una solución cuando $\hbar^2k^2/(2m_\mathrm{e})=E-V_0$, la energía
+cinética en ese lugar. Fuera, la misma relación con $V_0=0$ es la ecuación~\ref{eq-ch14-sch-free}.
+Para este problema conviene expresar las energías en electronvoltios y las longitudes en nanómetros,
+así que primero escribimos $\hbar^2/(2m_\mathrm{e})$ en esas unidades.
+
+\step{Resolución} Con $\hbar=\val{s141-hbar-m}\times10^{\val{s141-hbar-e}}\ \mathrm{J\,s}$ y
+$m_\mathrm{e}=\val{s141-me-m}\times10^{\val{s141-me-e}}\ \mathrm{kg}$,
+\begin{eqchain*}
+  \frac{\hbar^2}{2m_\mathrm{e}}
+  &=\frac{(\val{s141-hbar-m}\times10^{\val{s141-hbar-e}}\ \mathrm{J\,s})^2}
+         {2\times\val{s141-me-m}\times10^{\val{s141-me-e}}\ \mathrm{kg}}\eqbreak
+  &=\val{s141-c-jm2-m}\times10^{\val{s141-c-jm2-e}}\ \mathrm{J\,m^2},
+\end{eqchain*}
+ya que $(\mathrm{J\,s})^2/\mathrm{kg}=\mathrm{J}\times\mathrm{J\,s^2\,kg^{-1}}=\mathrm{J\,m^2}$,
+porque $\mathrm{J}=\mathrm{kg\,m^2\,s^{-2}}$. El electronvoltio vale exactamente
+$\val{s141-e-exact}\times10^{\val{s141-e-e}}\ \mathrm{J}$ (sección~\ref{sec-ch00-units}); dividiendo
+por $\val{s141-e-m}\times10^{\val{s141-e-e}}\ \mathrm{J}$ por electronvoltio (aquí bastan cuatro
+cifras significativas) y multiplicando por $10^{18}\ \mathrm{nm^2}$ por $\mathrm{m^2}$ se obtiene
+$\hbar^2/(2m_\mathrm{e})=\SI{\val{s141-c-evnm2}}{\electronvolt\nano\metre\squared}$. Fuera de la
+región,
+\[
+  k^2=\frac{\SI{\val{s141-ex-E}}{\electronvolt}}{\SI{\val{s141-c-evnm2}}{\electronvolt\nano\metre\squared}}
+  =\SI{\val{s141-ex-k2}}{\per\nano\metre\squared},
+\]
+de modo que $k=\SI{\val{s141-ex-k}}{\per\nano\metre}$ y
+$\lambda=2\pi/k=\SI{\val{s141-ex-lam}}{\nano\metre}$. Dentro, la energía cinética es
+$E-V_0=\SI{\val{s141-ex-E}}{\electronvolt}-\SI{\val{s141-ex-V0}}{\electronvolt}$
+${}=\SI{\val{s141-ex-Ek}}{\electronvolt}$, lo que da
+$k^2=\SI{\val{s141-ex-k2r}}{\per\nano\metre\squared}$, $k=\SI{\val{s141-ex-kr}}{\per\nano\metre}$
+y $\lambda=\SI{\val{s141-ex-lamr}}{\nano\metre}$. Con la cuarta parte de la energía cinética, $k$ se
+reduce a la mitad, y la longitud de onda en la región es el doble de la exterior.
+
+Para comprobarlo, sustituimos $\mathrm{e}^{\mathrm{i}kx}$ con $k=\SI{\val{s141-ex-kr}}{\per\nano\metre}$
+en el lado izquierdo de la ecuación~\ref{eq-ch14-sch-tise}. El resultado es
+$(\hbar^2k^2/(2m_\mathrm{e})+V_0)\,\mathrm{e}^{\mathrm{i}kx}$, con
+\begin{align*}
+  \frac{\hbar^2k^2}{2m_\mathrm{e}}+V_0
+  &=\val{s141-c-evnm2}\ \mathrm{eV\,nm^2}\\
+  &\quad\times(\val{s141-ex-kr}\ \mathrm{nm^{-1}})^2\\
+  &\quad+\val{s141-ex-V0}\ \mathrm{eV}\\
+  &=\val{s141-ex-Tchk}\ \mathrm{eV}+\val{s141-ex-V0}\ \mathrm{eV}\\
+  &=\val{s141-ex-E}\ \mathrm{eV},
+\end{align*}
+la energía total de la que partimos. Ambas longitudes de onda resultan cercanas a un nanómetro porque
+$\hbar^2/(2m_\mathrm{e})$ vale unas pocas centésimas de $\mathrm{eV\,nm^2}$, de modo que una energía
+cercana a un electronvoltio requiere un $k^2$ de unas pocas decenas por nanómetro cuadrado. Parte de
+la onda se refleja además en el borde de la región; la sección~\ref{sec-ch15-tunneling} muestra cómo
+se empalman las ondas en un borde así.
+
+\vspace{4pt}
+\step{Ahora usted} ¿Qué energía potencial constante $V_0$ en la región haría que la longitud de onda
+dentro de ella fuera el triple de la exterior? [Resultado: \SI{\val{s141-yt-V0}}{\electronvolt}]
+\end{example}
+
+\subsection{Evolución temporal de la función de onda}
+
+La ecuación independiente del tiempo no dice nada sobre el tiempo, y sin embargo el movimiento de un
+electrón transcurre en el tiempo. Una segunda ecuación aporta la dependencia temporal. Para una
+función de onda $\Psi(x,t)$ que depende tanto de la posición como del tiempo, la
+\term{ecuación de Schrödinger dependiente del tiempo} es
+\begin{equation}
+  \mathrm{i}\hbar\,\frac{\partial\Psi}{\partial t}=\hat{H}\Psi,
+  \label{eq-ch14-sch-tdse}
+\end{equation}
+donde $\hat{H}$ es el hamiltoniano de la ecuación~\ref{eq-ch14-sch-ham}, que actúa sobre $\Psi$ a
+tiempo fijo, y $\partial\Psi/\partial t$ es la velocidad de cambio de $\Psi$ en un lugar fijo, una
+derivada parcial (sección~\ref{sec-ch02-dependence}) leída como en la
+sección~\ref{sec-ch12-liquids}. Escrita en forma desarrollada,
+\begin{eqchain*}
+  \mathrm{i}\hbar\,\frac{\partial\Psi}{\partial t}
+  &=-\frac{\hbar^2}{2m}\,\frac{\partial^2\Psi}{\partial x^2}\eqbreak
+  &\quad+V(x)\,\Psi.
+\end{eqchain*}
+Esta ecuación, y no la ecuación~\ref{eq-ch14-sch-tise}, es el postulado. Como contiene solo la
+primera derivada respecto del tiempo, conocer $\Psi$ en un instante basta para fijar $\Psi$ en todo
+instante posterior, mientras que las leyes de Newton necesitan la posición y la velocidad de una
+pelota para fijar su trayectoria. La energía no aparece en absoluto en la
+ecuación~\ref{eq-ch14-sch-tdse}; entra solo a través de soluciones de un tipo especial.
+
+El factor $\mathrm{i}$ del lado izquierdo implica que $\Psi$ no puede ser una función real. Si lo
+fuera, el lado izquierdo de la ecuación~\ref{eq-ch14-sch-tdse} sería imaginario y el derecho real, y
+los dos podrían coincidir solo donde ambos se anulan (\ref{prc-ch14-sch-realpart}). La función de
+onda de una partícula que evoluciona en el tiempo es, por consiguiente, compleja. Para una onda
+sonora o una onda en una cuerda, los números complejos son una abreviatura opcional; para una función
+de onda no son una comodidad, sino una necesidad.
+
+Por su forma, la ecuación~\ref{eq-ch14-sch-tdse} se parece a la segunda ley de Fick de la
+sección~\ref{sec-ch12-liquids}: una primera derivada respecto del tiempo frente a una segunda
+derivada respecto del espacio. El parecido no debe llevarse muy lejos. Según la ley de Fick, un
+perfil de concentración con forma de seno conserva su forma y decae, porque su curvatura es el propio
+perfil multiplicado por $-k^2$. En la ecuación de Schrödinger, el factor $\mathrm{i}$ convierte esa
+misma curvatura en un cambio en ángulo recto en el plano complejo, un cuarto de vuelta, con lo que
+una función de onda con forma de seno gira en lugar de decaer.
+
+Un tipo de solución especialmente útil tiene su dependencia de la posición y su dependencia del
+tiempo en factores separados, $\Psi(x,t)=\psi(x)\,f(t)$, donde $f(t)$ es una función solo del
+tiempo. Como muestra la deducción~\ref{der-ch14-sch-separate}, una solución así existe siempre que
+$V$ no dependa del tiempo; $\psi$ obedece entonces la ecuación independiente del tiempo, la
+ecuación~\ref{eq-ch14-sch-tise}, y el factor temporal es
+\[
+  f(t)=\mathrm{e}^{-\mathrm{i}Et/\hbar}.
+\]
+En este sentido, la ecuación independiente del tiempo es lo que queda de la ecuación completa una vez
+separado el factor temporal. El paso que lo separa se basa en una observación sobre las funciones de
+dos variables.
+
+\begin{mathnote}
+Si una función solo de $t$ es igual a una función solo de $x$ para todo $x$ y todo $t$, ambas deben
+ser iguales a una misma constante. Cambiar $t$ con $x$ fijo no puede cambiar el lado que depende de
+$x$, así que tampoco puede cambiar el lado que depende de $t$; del mismo modo, cambiar $x$ deja fijos
+ambos lados. Este paso es distinto de la separación de variables de las
+secciones~\ref{sec-ch02-adiabatic} y~\ref{sec-ch10-time}, que lleva $\mathrm{d}y$ y $\mathrm{d}x$ a
+lados opuestos de una ecuación antes de integrar.
+\end{mathnote}
+
+\begin{derivation}{De la ecuación dependiente a la independiente del tiempo}
+\label{der-ch14-sch-separate}
+Suponemos que la energía potencial depende solo de la posición, $V=V(x)$, y buscamos soluciones de la
+forma $\Psi(x,t)=\psi(x)\,f(t)$.
+
+Como $\psi$ no depende de $t$ y $f$ no depende de $x$, cada derivada parcial actúa sobre un solo
+factor, y para ella el otro factor es una constante,
+\[
+  \frac{\partial\Psi}{\partial t}=\psi\,\frac{\mathrm{d}f}{\mathrm{d}t},\qquad
+  \frac{\partial^2\Psi}{\partial x^2}=f\,\frac{\mathrm{d}^2\psi}{\mathrm{d}x^2}.
+\]
+Sustituyendo ambas en la forma desarrollada de la ecuación~\ref{eq-ch14-sch-tdse} se obtiene
+\begin{eqchain*}
+  \mathrm{i}\hbar\,\psi\,\frac{\mathrm{d}f}{\mathrm{d}t}
+  &=-\frac{\hbar^2}{2m}\,f\,\frac{\mathrm{d}^2\psi}{\mathrm{d}x^2}\eqbreak
+  &\quad+V\psi f.
+\end{eqchain*}
+Dividiendo ambos lados por $\psi f$, allí donde no se anula, queda
+\begin{eqchain*}
+  \frac{\mathrm{i}\hbar}{f}\,\frac{\mathrm{d}f}{\mathrm{d}t}
+  &=-\frac{\hbar^2}{2m\psi}\,\frac{\mathrm{d}^2\psi}{\mathrm{d}x^2}\eqbreak
+  &\quad+V(x).
+\end{eqchain*}
+El lado izquierdo depende solo de $t$ y el derecho solo de $x$, así que, por la “Nota de matemáticas”
+anterior a este recuadro, ambos son iguales a una misma constante. La llamamos $E$. Igualando el lado
+derecho a $E$ y multiplicando por $\psi$ se obtiene
+\[
+  -\frac{\hbar^2}{2m}\,\frac{\mathrm{d}^2\psi}{\mathrm{d}x^2}+V\psi=E\psi,
+\]
+que es la ecuación~\ref{eq-ch14-sch-tise}, de modo que la constante es la energía que aparece en
+ella. Igualando el lado izquierdo a $E$ y multiplicando por $f$ se obtiene
+\[
+  \mathrm{i}\hbar\,\frac{\mathrm{d}f}{\mathrm{d}t}=Ef.
+\]
+Dividiendo por $\mathrm{i}\hbar$ y usando $1/\mathrm{i}=-\mathrm{i}$, que se cumple porque
+$\mathrm{i}\times(-\mathrm{i})=-\mathrm{i}^2=1$, se obtiene
+$\mathrm{d}f/\mathrm{d}t=-(\mathrm{i}E/\hbar)\,f$. Esta es la ecuación del decaimiento exponencial de
+la sección~\ref{sec-ch00-calculus}, con la constante $\mathrm{i}E/\hbar$ en lugar de la constante de
+velocidad, así que probamos con $f=\mathrm{e}^{-\mathrm{i}Et/\hbar}$. Por la regla de la cadena,
+$\mathrm{d}f/\mathrm{d}t=(-\mathrm{i}E/\hbar)\,f$, de modo que
+$\mathrm{i}\hbar\,\mathrm{d}f/\mathrm{d}t=-\mathrm{i}^2Ef=Ef$, como se requiere. Un factor constante
+en $f$ también estaría permitido, pero puede absorberse en $\psi$. Las unidades concuerdan, ya que
+$Et/\hbar$ se expresa en $\mathrm{J\,s}/(\mathrm{J\,s})$, un número puro, como debe serlo un
+exponente.
+\end{derivation}
+
+\subsection{Estados cuya densidad no cambia}
+
+Al juntar los dos factores, toda solución de la ecuación independiente del tiempo se convierte en una
+solución de la ecuación dependiente del tiempo,
+\begin{eqchain}
+  \Psi(x,t)&=\psi(x)\,\mathrm{e}^{-\mathrm{i}Et/\hbar}\eqbreak
+  &=\psi(x)\,\mathrm{e}^{-\mathrm{i}\omega t},
+  \label{eq-ch14-sch-stationary}
+\end{eqchain}
+con $\omega=E/\hbar$. Esta es la relación $E=\hbar\omega$ del fotón de la
+sección~\ref{sec-ch13-photons}, ahora para la función de onda de cualquier partícula de energía $E$.
+En cada posición, el factor $\mathrm{e}^{-\mathrm{i}\omega t}$ hace girar $\Psi$ en el plano complejo
+en sentido horario cuando $E$ es positiva (en sentido antihorario cuando es negativa) y completa una
+vuelta en el tiempo $2\pi/\lvert\omega\rvert=h/\lvert E\rvert$. Para el electrón del
+ejemplo~\ref{ex-ch14-sch-free}, tanto dentro de la región como fuera de ella, ese tiempo es de
+\SI{\val{s141-ex-per}}{\femto\second}. Hay que tener en cuenta que la velocidad de giro depende de
+dónde situemos el cero de la energía potencial, que podemos elegir libremente, por lo que en una
+medición se manifiesta solo la diferencia entre dos de esas velocidades.
+
+El giro cambia las partes real e imaginaria de $\Psi$ en cada punto, pero no su módulo. El conjugado
+de $\mathrm{e}^{-\mathrm{i}\omega t}$ es $\mathrm{e}^{\mathrm{i}\omega t}$, porque la conjugación
+cambia el signo de cada $\mathrm{i}$, y así
+\begin{eqchain*}
+  \lvert\Psi\rvert^2=\Psi^*\Psi
+  &=\psi^*\mathrm{e}^{\mathrm{i}\omega t}\,\psi\,\mathrm{e}^{-\mathrm{i}\omega t}\eqbreak
+  &=\psi^*\psi=\lvert\psi\rvert^2,
+\end{eqchain*}
+igual en todo instante, ya que el producto de las dos exponenciales es $\mathrm{e}^0=1$. Una
+solución de esta forma es un \term{estado estacionario}. Su $\lvert\Psi\rvert^2$ es lo que la
+sección~\ref{sec-ch14-born} interpreta como la densidad de probabilidad de encontrar la partícula en
+$x$, así que en un estado estacionario esa densidad no cambia, aunque la propia $\Psi$ nunca deja
+de girar.
+
+En un punto fijo, el valor de $\Psi$ traza al girar un círculo en el plano complejo. Donde $\psi=1$,
+ese valor pasa de 1 a $-\mathrm{i}$, de ahí a $-1$ y a $\mathrm{i}$, y vuelve a 1 en cada período,
+a lo largo del círculo unitario de la figura~\ref{fig-ch14-sch-plane}. En todos los demás puntos,
+$\Psi$ gira con la misma velocidad, porque toda la función de onda se multiplica por un mismo factor
+$\mathrm{e}^{-\mathrm{i}\omega t}$. Por lo tanto, los ángulos entre los valores de $\Psi$ en puntos
+distintos también permanecen fijos, y la función de onda conserva su forma mientras gira como un
+todo.
+
+Una onda estacionaria muestra ambas cosas a la vez, una función de onda que gira y una densidad que
+permanece inmóvil (figura~\ref{fig-ch14-sch-stationary}). Para un electrón libre con la energía del
+ejemplo~\ref{ex-ch14-sch-free}, en el estado $\psi=\sin kx$, la parte real de $\Psi$ es
+$\sin kx\,\cos\omega t$. Esta se encoge, se anula en $\omega t=\pi/2$ y vuelve a crecer invertida,
+mientras sus nodos permanecen en su sitio, de un modo muy parecido al de una cuerda pulsada. Durante el
+mismo cuarto de vuelta, la parte imaginaria, $-\sin kx\,\sin\omega t$, crece desde cero hasta su
+valor máximo, y $\lvert\Psi\rvert^2=\sin^2kx$ conserva la misma forma todo el tiempo.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch14_01_stationary}{\val{s141-fig2-alt}}{\val{s141-fig2-long}}
+  \caption{La parte real de un estado estacionario oscila en el tiempo, mientras que su densidad no
+  cambia. (a) La parte real de $\Psi=\sin kx\,\mathrm{e}^{-\mathrm{i}\omega t}$ corresponde a un
+  electrón libre con la energía del ejemplo~\ref{ex-ch14-sch-free}, \SI{\val{s141-ex-E}}{\electronvolt},
+  cuya longitud de onda es \SI{\val{s141-ex-lam}}{\nano\metre}. Las curvas son para $\omega t=0$ (línea
+  continua), $\pi/4$ (discontinua), $\pi/2$ (de trazo y punto) y $3\pi/4$ (punteada). Una vuelta
+  completa dura \SI{\val{s141-ex-per}}{\femto\second}. (b) $\lvert\Psi\rvert^2=\sin^2kx$ es igual en
+  todo instante. Las curvas se calcularon con la ecuación~\ref{eq-ch14-sch-stationary}.}
+  \label{fig-ch14-sch-stationary}
+\end{figure}
+
+Para una solución viajera de la partícula libre, el giro tiene un resultado que podemos imaginar. El
+estado estacionario
+$\mathrm{e}^{\mathrm{i}kx}\,\mathrm{e}^{-\mathrm{i}\omega t}=\mathrm{e}^{\mathrm{i}(kx-\omega t)}$
+tiene la parte real $\cos(kx-\omega t)$, la onda viajera de la sección~\ref{sec-ch13-waves}, cuyas
+crestas avanzan hacia $+x$ con la velocidad $\omega/k$. Esa velocidad, como la velocidad de giro,
+depende del cero de energía, y no es la velocidad de la partícula, $\hbar k/m$, que aparece en el
+recuadro “Idea errónea frecuente” de más abajo. Su densidad, sin embargo, es
+$\lvert\mathrm{e}^{\mathrm{i}(kx-\omega t)}\rvert^2=1$ en todas partes y en todo instante. La
+partícula se mueve, y sin embargo nada cambia en cuanto a dónde es probable encontrarla.
+
+\begin{misconception}
+\textit{Algunos estudiantes esperan que una partícula en un estado estacionario esté en reposo, ya que
+nada en el estado cambia con el tiempo.}
+La palabra “estacionario” se refiere a $\lvert\Psi\rvert^2$, no al movimiento de la partícula. Un
+electrón libre con la energía del ejemplo~\ref{ex-ch14-sch-free}, en el estado
+$\mathrm{e}^{\mathrm{i}kx}$, está en un estado estacionario, y sin embargo su momento $\hbar k$ es de
+$\val{s141-ex-p-m}\times10^{\val{s141-ex-p-e}}\ \mathrm{kg\,m\,s^{-1}}$ y su velocidad
+$\hbar k/m_\mathrm{e}$ es de unos \SI{\val{s141-ex-v-km}}{\kilo\metre\per\second}. Lo único que
+permanece inmóvil es la distribución de los lugares donde puede encontrarse la partícula, del mismo
+modo que el agua de un flujo estacionario por una tubería sigue moviéndose mientras el patrón del
+flujo permanece igual. Los estados estacionarios del electrón en un átomo de hidrógeno tampoco son
+estados de reposo; muchos, como la onda estacionaria de la figura~\ref{fig-ch14-sch-stationary}, no
+presentan ningún flujo, y sin embargo su energía cinética no es cero.
+\end{misconception}
+
+Una combinación de dos estados estacionarios con energías distintas $E_1$ y $E_2$ también resuelve
+la ecuación dependiente del tiempo, por superposición, pero no es estacionaria, porque sus dos partes
+giran con velocidades distintas. Su interferencia hace que $\lvert\Psi\rvert^2$ cambie en el tiempo
+con la frecuencia $(E_2-E_1)/h$ (\ref{chl-ch14-sch-beat}), la frecuencia de la luz emitida o
+absorbida en un salto entre los dos niveles (sección~\ref{sec-ch13-discrete}). Por consiguiente, los
+estados estacionarios son las soluciones con una sola energía, y una densidad que cambia en el tiempo
+necesita al menos dos.

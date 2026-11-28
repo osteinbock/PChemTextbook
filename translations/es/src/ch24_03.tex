@@ -1,0 +1,443 @@
+% Capítulo 24, sección 24.3 RMN de pulsos, IRM y RPE (traducción al español, 2026-11-24; de book/src/ch24_03.tex, commit 0130b9a0).
+% Cada número llega por \val{s243-...} desde compute/ch24/ch24_03.py.
+\section{RMN de pulsos, IRM y RPE}\label{sec-ch24-pulsed}
+
+\keyidea{Un pulso corto de radio inclina la magnetización neta, cuya señal decreciente contiene todas
+las frecuencias a la vez; los tiempos de relajación dan a la IRM su contraste, y la misma física con
+espines electrónicos es la RPE.}
+
+Una imagen de resonancia magnética de la cabeza muestra la sustancia gris y la sustancia blanca en
+dos tonos distintos, aunque ningún colorante marca ninguna de las dos y ambas son sobre todo agua. En
+un equipo de \SI{\val{s243-B0-src}}{\tesla}, los protones del agua de la sustancia blanca se
+recuperan de un pulso de radio con una constante de tiempo de \SI{\val{s243-wm-T1}}{\milli\second},
+y los de la sustancia gris de la corteza, con \SI{\val{s243-gm-T1}}{\milli\second}. Los dos valores
+difieren en un factor de \val{s243-gw-ratio}, y el equipo convierte esa diferencia en contraste.
+
+Para ver cómo, seguimos a los protones a lo largo de un experimento. Su pequeño exceso a lo largo del
+campo (sección~\ref{sec-ch24-nuclear}) da, al sumarse, una magnetización neta, que un pulso corto de
+radio inclina hasta dejarla perpendicular al campo, donde precesa y decae. La señal que induce
+contiene a la vez todas las frecuencias de la muestra, y una transformada de Fourier las separa en un
+espectro. Después, la magnetización vuelve con dos tiempos característicos, que dependen de cómo se
+mueve el agua en cada tejido y dan a la IRM su contraste. Los electrones desapareados siguen la misma
+física a una frecuencia mucho más alta, en la resonancia paramagnética electrónica.
+
+\subsection{Magnetización neta y sistema de referencia rotante}
+
+Cada protón en un campo estático $B_0$ tiene un momento magnético que precesa alrededor del campo a
+la frecuencia de Larmor. Los momentos orientados a lo largo del campo son algo más numerosos
+que los orientados en contra de él. Sumados en toda la muestra, los momentos dan la \term{magnetización neta}
+$\vect{M}$, el momento magnético total por unidad de volumen. En el equilibrio, $\vect{M}$ apunta a
+lo largo del campo, el eje $z$, con el módulo $M_0$ fijado por el exceso de población. No tiene
+componente perpendicular al campo, porque los momentos individuales precesan con fases aleatorias y
+sus partes transversales se cancelan. Escribimos $M_z$ para la componente de $\vect{M}$ a lo largo
+del campo y $M_{\mathit{xy}}$ para su componente perpendicular a él.
+
+Al igual que el momento medio de un solo espín, la magnetización se mueve como un vector clásico.
+Como suma un número enorme de núcleos, es lo bastante grande para medirse y puede apuntar en
+cualquier dirección, no solo a lo largo de los conos de un solo espín. En un campo precesa como cada
+una de sus partes, a la frecuencia de Larmor de la ecuación~\ref{eq-ch24-nuc-larmor}. Nuestros
+cálculos toman el campo del equipo, dado como \SI{\val{s243-B0-src}}{\tesla} junto con los datos de
+los tejidos, igual a \SI{\val{s243-B0}}{\tesla}, y con ese campo
+$\nu_\mathrm{L}=\val{s241-gammap-2pi}\ \mathrm{MHz\,T^{-1}}\times\SI{\val{s243-B0}}{\tesla}$
+${}=\SI{\val{s243-nuL}}{\mega\hertz}$, en la región de las ondas de radio.
+
+Para inclinar $\vect{M}$, una bobina que rodea la muestra produce un campo magnético débil
+$\vect{B}_1$, perpendicular al campo estático $\vect{B}_0$, que gira alrededor del eje $z$ a la
+frecuencia de Larmor. Aplicado durante un tiempo corto $t_\mathrm{p}$, este campo es un \term{pulso
+de radiofrecuencia}. Su efecto se ve con más facilidad en el \term{sistema de referencia rotante}
+(también sistema rotatorio), un conjunto de ejes $x'$, $y'$ y $z$ que gira alrededor de $z$ junto con
+$\vect{B}_1$. En este sistema, $\vect{B}_1$ está quieto a lo largo de $x'$.
+
+El propio giro del sistema elimina la
+precesión alrededor de $\vect{B}_0$, así que, en resonancia, el campo estático parece desaparecer.
+Allí, $\vect{M}$ precesa solo alrededor de $\vect{B}_1$, con la frecuencia angular $\gamma B_1$ que
+la ecuación~\ref{eq-ch24-nuc-larmor} da para este campo. En el tiempo $t_\mathrm{p}$,
+gira un ángulo, el ángulo de inclinación,
+\begin{equation}
+  \theta=\gamma B_1t_\mathrm{p},
+  \label{eq-ch24-pul-angle}
+\end{equation}
+en radianes, donde $B_1$ es el módulo de $\vect{B}_1$.
+
+Un pulso que gira la magnetización un ángulo $\theta=\pi/2$ se llama \term{pulso de 90°}, y deja
+$\vect{M}$ en el plano $x'y'$, perpendicular al campo (figura~\ref{fig-ch24-pul-frame}). Un pulso de
+doble duración, un \term{pulso de 180°}, invierte la magnetización hasta $-z$. Con
+$B_1=\SI{\val{s243-B1}}{\milli\tesla}$, un valor típico para un espectrómetro (elegido aquí), un
+pulso de 90° para el protón dura
+\begin{eqchain*}
+  t_\mathrm{p}&=\frac{\pi/2}{\gamma B_1}
+  =\frac{\val{s243-pi2}}{\val{s243-gB1-m}\times10^{\val{s243-gB1-e}}\ \mathrm{rad\,s^{-1}}}\eqbreak
+  &=\SI{\val{s243-t90}}{\micro\second}.
+\end{eqchain*}
+El pulso es mucho más corto que el tiempo que tarda la magnetización en volver al equilibrio, así que
+durante el pulso la magnetización no hace más que girar.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch24_03_frame}{Esquema del sistema de referencia rotante: un campo B1 a lo largo de x′
+    gira la magnetización M desde el eje z hasta el plano x′y′.}%
+    {Esquema, no está a escala, dibujado en perspectiva. El eje vertical z apunta hacia arriba en la
+    página, a lo largo del campo estático B0, que también se dibuja como una flecha aparte hacia
+    arriba, a la izquierda. El eje y′ apunta hacia la derecha, y el eje x′ apunta hacia el lector,
+    dibujado hacia abajo y hacia la izquierda. Un disco pálido marca el plano x′y′, perpendicular al
+    campo. El campo de radiofrecuencia B1 es una flecha a lo largo de x′. La magnetización M se dibuja
+    dos veces: antes del pulso, como una flecha discontinua a lo largo de z, y después de un pulso de
+    90 grados, como una flecha continua a lo largo de y′, situada en el disco. Una flecha curva
+    rotulada theta igual a 90 grados va de la primera posición a la segunda, un cuarto de vuelta
+    alrededor del eje x′.}
+  \caption{En el sistema de referencia rotante, un pulso a lo largo de $x'$ gira $\vect{M}$ alrededor de
+  $x'$, y un pulso de 90° la deja perpendicular al campo. El sistema gira alrededor de $z$ a la
+  frecuencia de Larmor. Así, $\vect{B}_1$ está quieto a lo largo de $x'$ y el campo estático
+  $\vect{B}_0$ no tiene efecto en él. El dibujo corresponde a un núcleo con $\gamma$ positiva, como el
+  \isotope{1}{H}, en el que el torque sobre $\vect{M}$ la lleva de $z$ hacia $y'$. Esquema, no está a
+  escala.}
+  \label{fig-ch24-pul-frame}
+\end{figure}
+
+\subsection{Una señal que contiene todas las frecuencias}
+
+Tras un pulso de 90°, $\vect{M}$ queda perpendicular al campo y, vista desde el laboratorio, precesa
+alrededor de $\vect{B}_0$ a la frecuencia de Larmor. La magnetización que gira induce un voltaje
+oscilante en la bobina que rodea la muestra, igual que un imán que gira dentro de una bobina en un
+generador. La señal se extingue a medida que se desfasan los momentos que forman $\vect{M}$. Como ya
+ningún campo la impulsa, se llama \term{decaimiento libre de inducción} (FID, del inglés
+\en{free-induction decay})\index{FID|see{decaimiento libre de inducción}}.
+
+El receptor resta una frecuencia de referencia
+fija, así que la señal registrada oscila a la frecuencia en el sistema rotante. Para un tipo de
+protón, es
+\begin{equation}
+  S(t)=S_0\cos(2\pi\nu t)\,\mathrm{e}^{-t/T_2},
+  \label{eq-ch24-pul-fid}
+\end{equation}
+donde $S_0$ es la amplitud inicial, $\nu$ la frecuencia de estos protones en el sistema rotante y
+$T_2$ una constante de tiempo que explica la subsección siguiente. La señal empieza en $S_0$ y
+oscila, y su amplitud se divide entre e en cada intervalo $T_2$. Una muestra con varios tipos de
+protones, cada uno con su propio desplazamiento químico $\delta$ (sección~\ref{sec-ch24-shifts}), da
+una suma de términos así, uno a cada frecuencia, por la superposición de la
+sección~\ref{sec-ch13-waves}.
+
+El agua y la grasa muestran el aspecto de una suma así. En el hígado humano a temperatura corporal,
+los protones del agua aparecen a $\delta=\val{s243-d-water}$~ppm, y los de los grupos $\mathrm{CH_2}$
+de la grasa, a \val{s243-d-fat}~ppm. En un campo de \SI{\val{s243-B0}}{\tesla}, en un sistema que
+gira a la frecuencia que tendría $\delta=0$, un desplazamiento de 1~ppm corresponde a
+\SI{\val{s243-nuL}}{\hertz}. El agua oscila entonces a \SI{\val{s243-nu-water}}{\hertz} y la grasa
+a \SI{\val{s243-nu-fat}}{\hertz}. El FID calculado de una muestra con el doble de protones de agua
+que de grasa (figura~\ref{fig-ch24-pul-fid}a) es una maraña en la que no se puede leer a simple
+vista ninguna de las dos frecuencias.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch24_03_fid}{\val{s243-fig2-alt}}{\val{s243-fig2-long}}
+  \caption{Un decaimiento libre de inducción contiene dos frecuencias, y su transformada de Fourier las
+  separa en dos líneas. (a) La línea continua es la señal de los protones del agua y de la grasa a
+  \SI{\val{s243-B0}}{\tesla} durante sus primeros \SI{\val{s243-f2-tmax}}{\milli\second}. La señal se
+  representa en un sistema de referencia que gira a la frecuencia de $\delta=0$. Los protones de agua y de grasa están en la relación
+  \val{s243-f2-ratio}:1, con un tiempo de decaimiento elegido $T_2=\SI{\val{s243-f2-T2}}{\milli\second}$
+  para ambos. La curva discontinua es la envolvente decreciente. (b) Su transformada de Fourier,
+  ecuación~\ref{eq-ch24-pul-ft}, se evaluó como una suma discreta sobre el registro completo de
+  \SI{\val{s243-f2-trec}}{\milli\second}, muestreado cada \SI{\val{s243-f2-dt}}{\micro\second}. Las
+  curvas se calcularon a partir de los desplazamientos del agua y de la grasa medidos en el hígado
+  humano y en un fantoma de grasa y agua.}
+  \label{fig-ch24-pul-fid}
+\end{figure}
+
+Para averiguar qué frecuencias contiene una señal, nos preguntamos cuánto contiene de una frecuencia
+de prueba $\nu$. Multiplicamos la señal por $\cos 2\pi\nu t$ e integramos en el tiempo,
+\begin{equation}
+  F(\nu)=\int_0^{\infty}S(t)\cos 2\pi\nu t\,\mathrm{d}t,
+  \label{eq-ch24-pul-ft}
+\end{equation}
+donde $F(\nu)$ mide la parte de la frecuencia $\nu$ en la señal $S(t)$. Si $\nu$ coincide con la
+frecuencia de una componente, esa componente y el coseno de prueba suben y bajan juntos. Su producto
+es entonces positivo en todo instante, y la integral crece mientras dura la componente. Si $\nu$ es
+distinta, el producto oscila entre lóbulos positivos y negativos que se cancelan, como el producto de
+dos funciones ortogonales en la figura~\ref{fig-ch14-ope-orth}, y la integral sigue siendo pequeña.
+
+Repitiendo esto para cada $\nu$ de prueba, la señal se convierte en un espectro, con un pico en cada
+frecuencia presente. Esta operación es la \term{transformada de Fourier}. Aplicada al FID de la
+figura~\ref{fig-ch24-pul-fid}a, da dos líneas (figura~\ref{fig-ch24-pul-fid}b), a
+\SI{\val{s243-nu-fat}}{\hertz} y \SI{\val{s243-nu-water}}{\hertz}, con áreas en la misma relación que
+los números de protones de la grasa y del agua.
+
+La anchura de cada línea está fijada por la velocidad con que decae la señal. Una componente que
+dura solo aproximadamente $T_2$ no se puede distinguir de frecuencias que difieran de la suya en menos de
+aproximadamente $1/T_2$. Para un decaimiento exponencial, la anchura completa a media altura es
+$1/(\pi T_2)$, aquí \SI{\val{s243-f2-width}}{\hertz}. Es el equivalente en RMN del ensanchamiento
+por tiempo de vida de la sección~\ref{sec-ch22-light}. Como $T_2$ es el tiempo de decaimiento de la
+amplitud de la señal y no el tiempo de vida de una población, la anchura es $1/(\pi T_2)$ y no
+$1/(2\pi T_2)$.
+
+El coseno de la ecuación~\ref{eq-ch24-pul-fid} es el mismo para una línea situada por encima de la
+frecuencia de referencia que para otra igual de lejos por debajo. Por eso un espectrómetro real
+registra también un segundo canal, frente a una referencia desplazada un cuarto de período, en el
+que la señal es $S_0\sin(2\pi\nu t)\,\mathrm{e}^{-t/T_2}$. Esta parte en seno cambia de signo con el
+desplazamiento respecto de la referencia, así que la combinación de ambos canales indica a qué lado de
+la referencia está cada línea. La transformada multiplica también la señal por $\sin 2\pi\nu t$, lo
+que capta las componentes que empiezan desfasadas, y los dos resultados se combinan con las
+exponenciales complejas de la ecuación~\ref{eq-ch14-sch-euler}. En la práctica, las integrales se
+evalúan numéricamente como sumas sobre la señal muestreada. Un solo
+pulso excita a la vez todos los protones de la muestra, y el FID dura una fracción de segundo. Por
+eso el experimento puede repetirse muchas veces, y las señales se suman para sacar del ruido una señal
+débil. Esta ventaja es el motivo principal por el que los espectrómetros de RMN registran los
+espectros con pulsos y transformadas de Fourier. Los espectros de la sección~\ref{sec-ch24-shifts}
+se registraron así, y las secuencias de varios pulsos conducen a la RMN bidimensional.
+
+\subsection{Olvidar un pulso}
+
+Tras un pulso, $\vect{M}$ vuelve al equilibrio de dos maneras distintas. Su componente a lo largo
+del campo vuelve a crecer hacia $M_0$ a medida que los espines ceden a su entorno la energía que
+tomaron del pulso. Es la \term{relajación longitudinal} (también relajación espín-red), y sigue
+\begin{eqchain}
+  M_z(t)&=M_0-\bigl[M_0-M_z(0)\bigr]\eqbreak
+  &\quad\times\mathrm{e}^{-t/T_1},
+  \label{eq-ch24-pul-t1}
+\end{eqchain}
+donde $M_z(0)$ es el valor justo después del pulso y $T_1$ es el tiempo de relajación
+longitudinal\index{T1@$T_1$|see{relajación longitudinal}}. Tras un
+pulso de 90°, $M_z(0)=0$ y $M_z=M_0(1-\mathrm{e}^{-t/T_1})$; tras un pulso de 180°, $M_z(0)=-M_0$ y
+$M_z=M_0(1-2\mathrm{e}^{-t/T_1})$. En $t=0$, la ecuación da el valor inicial, y para tiempos mucho
+más largos que $T_1$, la exponencial se anula y $M_z$ alcanza su valor de equilibrio $M_0$.
+
+La componente perpendicular al campo decae a cero a medida que los momentos pierden su fase común,
+por \term{relajación transversal} (también relajación espín-espín):
+\begin{equation}
+  M_{\mathit{xy}}(t)=M_{\mathit{xy}}(0)\,\mathrm{e}^{-t/T_2},
+  \label{eq-ch24-pul-t2}
+\end{equation}
+con el tiempo de relajación transversal $T_2$\index{T2@$T_2$|see{relajación transversal}}. Perder la
+fase no requiere ningún intercambio de energía con el entorno. Los espines vecinos hacen que el campo
+local difiera ligeramente de un núcleo a otro. Algunos momentos precesan entonces un poco más deprisa
+que otros, y los momentos se abren en abanico por el plano.
+
+Todo proceso que devuelve $M_z$ al equilibrio desordena también las fases, mientras que la apertura
+en abanico puede ocurrir sola. En los líquidos y en los tejidos, $T_2$ es en la práctica a lo sumo
+tan largo como $T_1$, y en los tejidos es mucho más corto. La sustancia blanca a
+\SI{\val{s243-B0-src}}{\tesla} tiene $T_1=\SI{\val{s243-wm-T1}}{\milli\second}$
+y $T_2=\SI{\val{s243-wm-T2}}{\milli\second}$.
+
+\begin{mathnote}
+Las dos leyes tienen la forma de la relajación de la sección~\ref{sec-ch10-sequence}
+(ec.~\ref{eq-ch10-seq-relax}). Allí, la diferencia respecto del equilibrio se divide entre e en cada
+tiempo de relajación, como le ocurre a un reactivo de primer orden en cada tiempo de vida
+(sección~\ref{sec-ch10-time}). Aquí, la diferencia es $M_0-M_z$ o $M_{\mathit{xy}}$, y para la
+primera ley, como fracción de su valor inicial, es el número puro
+$[M_0-M_z(t)]/[M_0-M_z(0)]$ ${}=\mathrm{e}^{-t/T_1}$. Como el logaritmo deshace la exponencial,
+$\ln\mathrm{e}^{x}=x$, el logaritmo de esta fracción es $-t/T_1$, así que en una gráfica
+semilogarítmica (sección~\ref{sec-ch00-calculus}) queda sobre una recta de pendiente $-1/T_1$.
+Tomamos el logaritmo del cociente y no el de una magnetización, cuyo logaritmo por sí solo no tiene
+sentido.
+\end{mathnote}
+
+Los dos tiempos dependen de la velocidad con que giran y se difunden las moléculas que rodean un
+espín. En la imagen habitual, el campo de cada espín vecino fluctúa a medida que se mueven las
+moléculas. Estas fluctuaciones relajan los espines con la mayor eficacia cuando sus frecuencias
+incluyen la frecuencia de Larmor. El agua pura y sin oxígeno a temperatura corporal tiene
+$T_1=\SI{\val{s243-pw-T1}}{\second}$. El líquido cefalorraquídeo que rodea el cerebro, agua casi
+libre, se acerca a ese valor, con $T_1=\SI{\val{s243-csf-T1}}{\milli\second}$ a
+\SI{\val{s243-B0-src}}{\tesla}. El agua de la sustancia blanca, que se encuentra con proteínas y
+membranas, se relaja con una velocidad \val{s243-csf-wm-ratio} veces la del líquido.
+
+En un imán real, el campo varía además ligeramente a lo largo de la muestra, así que el FID decae
+algo más deprisa de lo que lo haría con $T_2$ solo. Un pulso de 180° aplicado algún tiempo después
+del pulso de 90° da la vuelta al abanico de momentos, de modo que los momentos que se habían
+adelantado quedan ahora atrás. Como siguen precesando más deprisa, alcanzan a los demás tras un
+tiempo igual, y los momentos vuelven a ponerse en fase. La altura de este \term{eco de espín}
+disminuye solo con $T_2$, y por eso los equipos leen sus señales como ecos de espín cuando necesitan
+el verdadero $T_2$.
+
+El tiempo de relajación longitudinal se mide por \term{inversión-recuperación}, una secuencia de dos
+pulsos separados por un retardo $t$ elegido. El primero, un pulso de 180°, invierte $\vect{M}$;
+$M_z$ se recupera entonces durante el retardo, y un pulso de 90° lleva al plano $x'y'$ lo que haya
+vuelto a crecer. Allí da un FID cuya altura, con su signo, es $M_z(t)$. Repitiendo la
+secuencia con varios retardos se recorre la ecuación~\ref{eq-ch24-pul-t1} desde $-M_0$ hasta $M_0$.
+
+\begin{example}{¿Con qué rapidez olvida la sustancia gris un pulso?}
+\leavevmode\label{ex-ch24-pul-t1}% etiqueta dentro de la primera línea, para que el título no quede solo
+Un experimento de inversión-recuperación sobre la sustancia gris de la corteza a
+\SI{\val{s243-B0-src}}{\tesla} usa retardos de \val{s243-ex-t1}, \val{s243-ex-t2}, \val{s243-ex-t3}
+y \SI{\val{s243-ex-t4}}{\milli\second}. Como fracciones de $M_0$, las señales son
+$\val{s243-ex-sgn1}\val{s243-ex-s1}$, $\val{s243-ex-sgn2}\val{s243-ex-s2}$,
+$\val{s243-ex-sgn3}\val{s243-ex-s3}$ y $\val{s243-ex-sgn4}\val{s243-ex-s4}$. (Las
+señales se calculan a partir del valor de $T_1$ registrado para la sustancia gris; no son medidas.) Halle $T_1$
+y el retardo al que la señal pasa por cero. ¿Por qué invertir primero en lugar de inclinar 90°?
+
+\step{Método} Tras un pulso de 180°, la ecuación~\ref{eq-ch24-pul-t1} da
+$M_z/M_0=1-2\mathrm{e}^{-t/T_1}$, así que la diferencia expresada como fracción de su valor inicial,
+$2M_0$, es decir, $(1-M_z/M_0)/2$, es igual a $\mathrm{e}^{-t/T_1}$. En la gráfica semilogarítmica
+de la “Nota de matemáticas”, su logaritmo es una recta, y dos puntos bastan para fijarla.
+
+\step{Resolución} A \SI{\val{s243-ex-t1}}{\milli\second}, la diferencia es
+$(1+\val{s243-ex-s1})/2=\val{s243-ex-gap1}$, y a \SI{\val{s243-ex-t4}}{\milli\second}, es
+$(1-\val{s243-ex-s4})/2=\val{s243-ex-gap4}$. Sus logaritmos, con una cifra de guarda, son
+$-\val{s243-ex-ln1-abs}$ y $-\val{s243-ex-ln4-abs}$, así que la pendiente es
+$-(\val{s243-ex-ln4-abs}-\val{s243-ex-ln1-abs})/(\SI{\val{s243-ex-dt}}{\milli\second})$ y
+\[
+  T_1=\frac{\SI{\val{s243-ex-dt}}{\milli\second}}{\val{s243-ex-dln}}=\SI{\val{s243-ex-T1ms}}{\milli\second},
+\]
+o \SI{\val{s243-ex-T1}}{\second} con las tres cifras de las señales. La señal es cero cuando
+$\mathrm{e}^{-t/T_1}=1/2$, es decir, en
+$t=T_1\ln 2=\SI{\val{s243-ex-T1ms}}{\milli\second}\times\val{s243-ex-ln2}$ ${}=\SI{\val{s243-ex-null}}{\milli\second}$,
+entre el segundo y el tercer retardo, donde la señal cambia de signo. Invertir primero duplica
+el intervalo de la señal, de $-M_0$ a $M_0$, y el paso por cero da por sí solo $T_1$, sin necesidad de
+conocer $M_0$.
+
+\medskip
+\step{Ahora usted} La señal de inversión-recuperación de la sustancia blanca a
+\SI{\val{s243-B0-src}}{\tesla} pasa por cero \SI{\val{s243-yt-null}}{\milli\second} después del pulso
+de 180°. ¿Cuál es su $T_1$?
+[Resultado: \SI{\val{s243-yt-T1}}{\milli\second}]
+\end{example}
+
+\subsection{Imágenes a partir de espines}
+
+Un espectro dice qué frecuencias están presentes, pero una imagen debe decir además de dónde procede
+cada señal. La \term{imagen por resonancia magnética} (IRM; también MRI, por sus siglas en
+inglés)\index{IRM|see{imagen por resonancia magnética}} localiza la posición con un \term{gradiente
+de campo}, un pequeño campo añadido al estático que crece uniformemente a lo largo de una dirección,
+$x$. La frecuencia de Larmor crece entonces también a lo largo de $x$,
+\begin{equation}
+  \nu(x)=\frac{\gamma}{2\pi}\left(B_0+\frac{\mathrm{d}B}{\mathrm{d}x}\,x\right),
+  \label{eq-ch24-pul-gradient}
+\end{equation}
+donde $\mathrm{d}B/\mathrm{d}x$ es el gradiente.
+
+Un gradiente de
+\SI{\val{s243-grad}}{\milli\tesla\per\metre} (un valor típico, elegido aquí) desplaza la frecuencia de
+los protones del agua en
+$\val{s241-gammap-2pi}\ \mathrm{MHz\,T^{-1}}\times\SI{\val{s243-grad}}{\milli\tesla\per\metre}$
+${}=\SI{\val{s243-grad-m}}{\kilo\hertz\per\metre}$, es decir, \SI{\val{s243-grad-cm}}{\kilo\hertz}
+por centímetro. Es mucho más que la separación entre el agua y la grasa de la
+figura~\ref{fig-ch24-pul-fid}. La transformada de Fourier de la señal se convierte entonces en un
+mapa, cuya altura a cada frecuencia cuenta los protones de la posición $x$ correspondiente. Los
+gradientes a lo largo de las otras dos direcciones, aplicados con distintas intensidades en
+experimentos repetidos, codifican las otras dos coordenadas y convierten el mapa en una imagen.
+
+El brillo de cada punto depende de algo más que del número de protones que hay allí, porque la
+temporización de los pulsos determina cuánta magnetización de cada tejido está disponible cuando se
+lee la señal. Si repetimos pulsos de 90° cada \SI{\val{s243-TR}}{\milli\second}, antes de que la
+recuperación sea completa, cada pulso deja $M_z=0$, y el siguiente encuentra
+$M_z=M_0(1-\mathrm{e}^{-t/T_1})$ ya recuperada, con $t$ ahora el intervalo entre pulsos. El tejido
+con el $T_1$ más corto da entonces la señal mayor. La fracción es \val{s243-t1w-wm} para la sustancia
+blanca y \val{s243-t1w-gm} para la sustancia gris, así que la sustancia blanca aparece más brillante.
+El líquido cefalorraquídeo, con \val{s243-t1w-csf}, aparece oscuro. Una imagen tomada con pulsos
+repetidos así de deprisa se llama “potenciada en $T_1$”.
+
+Si en cambio la magnetización se recupera por completo entre pulsos y la señal se lee
+\SI{\val{s243-TE}}{\milli\second} después del pulso, la ecuación~\ref{eq-ch24-pul-t2} deja las
+fracciones \val{s243-t2w-wm} para la sustancia blanca ($T_2=\SI{\val{s243-wm-T2}}{\milli\second}$),
+\val{s243-t2w-gm} para la sustancia gris (\SI{\val{s243-gm-T2}}{\milli\second}) y \val{s243-t2w-csf}
+para el líquido (\SI{\val{s243-csf-T2}}{\milli\second}). En esta imagen “potenciada en $T_2$”, el
+líquido es lo más brillante de la imagen, y la sustancia gris es más brillante que la blanca, al revés
+que en la primera. Por eso un equipo distingue los dos tejidos sin ningún colorante, eligiendo una
+temporización en la que sus recuperaciones difieren.
+
+\begin{misconception}
+\textit{Una lectura habitual de una imagen de resonancia magnética es que su brillo muestra dónde
+están los protones, de modo que las regiones más brillantes contienen más agua.} El brillo no
+muestra la densidad de protones, sino la señal con la temporización elegida, que depende de esa
+densidad y, a la vez, de $T_1$ y de $T_2$. El líquido cefalorraquídeo es agua casi pura y, sin
+embargo, es oscuro en una imagen potenciada en $T_1$ y brillante en una potenciada en $T_2$. Los
+protones cuyo $T_2$ es mucho más corto que el tiempo que transcurre hasta la lectura, como los que
+están ligados en el hueso, han perdido para entonces casi toda su señal, así que el hueso aparece
+oscuro aunque contiene hidrógeno. Lo mismo vale para las áreas de un espectro de RMN, que cuentan
+protones solo cuando los pulsos están lo bastante espaciados para que todos los tipos se recuperen
+por completo.
+\end{misconception}
+
+Un compuesto que acorta $T_1$ allí donde se acumula puede añadir un contraste del que el tejido
+carece. Un ion paramagnético actúa así. Sus electrones desapareados tienen un momento magnético
+mucho mayor que uno nuclear, y su campo fluctuante relaja los protones de cualquier molécula de agua
+que se acerque. Las velocidades de relajación de procesos independientes se suman, como las
+constantes de velocidad de los procesos de decaimiento que compiten
+(sección~\ref{sec-ch23-fluorescence}). Por eso el ion añade a $1/T_1$ una velocidad igual a su
+concentración multiplicada por su relaxividad, la velocidad que añade por unidad de concentración. Un
+compuesto así es un \term{medio de contraste} (también agente de contraste).
+
+\begin{practice}{El gadolinio revela una fuga}
+El ion gadolinio(III) tiene siete electrones desapareados, uno en cada orbital 4f, y es fuertemente
+paramagnético (sección~\ref{sec-ch19-diatomics}). Unido en un complejo estable, como el gadoterato,
+se inyecta en la sangre. El gadoterato en sangre humana a \SI{\val{s243-B0-src}}{\tesla} y a
+temperatura corporal tiene una relaxividad medida de
+\SI{\val{s243-gd-r1}}{\litre\per\milli\mole\per\second}. El agua con el $T_1$ de la sustancia gris,
+\SI{\val{s243-gm-T1}}{\milli\second}, se relaja con la velocidad
+\SI{\val{s243-gd-rgm}}{\per\second}. Si se encuentra con el medio de contraste a
+\SI{\val{s243-gd-c}}{\milli\mole\per\litre} (una concentración elegida) y este la relaja como
+lo hace en la sangre, su velocidad aumenta en \SI{\val{s243-gd-add}}{\per\second}, hasta
+\SI{\val{s243-gd-rtot}}{\per\second}, y $T_1$ baja a \SI{\val{s243-gd-T1}}{\milli\second}. Donde la
+barrera entre la sangre y el cerebro está dañada, como alrededor de muchos tumores, el medio de contraste se
+filtra al tejido, que entonces se ilumina en una imagen potenciada en $T_1$.
+\end{practice}
+
+\subsection{Electrones desapareados}
+
+Un electrón desapareado también es un imán, y en un campo $B$ sus dos estados de espín también se
+separan. Con el momento $\mu_z=g_\mathrm{e}\mu_\mathrm{B}m_s$ de la ecuación~\ref{eq-ch17-spi-moment}
+y la energía $E=-\mu_zB$, obtenemos para los estados $m_s=\pm\tfrac{1}{2}$ la diferencia
+$E(+\tfrac{1}{2})-E(-\tfrac{1}{2})$ ${}=-g_\mathrm{e}\mu_\mathrm{B}B$ ${}=|g_\mathrm{e}|\mu_\mathrm{B}B$,
+positiva porque $g_\mathrm{e}$ es negativo. El electrón absorbe radiación a la frecuencia $\nu$
+dada por
+\begin{equation}
+  h\nu=g\mu_\mathrm{B}B,
+  \label{eq-ch24-pul-epr}
+\end{equation}
+donde $g$ es el \term[valor g]{valor $g$}.
+
+La RPE da $g$ como un número positivo, $g=|g_\mathrm{e}|=\val{s243-g}$ para el electrón libre, cuyo
+nivel inferior es $m_s=-\tfrac{1}{2}$, el estado con su momento a lo largo del campo. Inducir estas
+transiciones es la \term{resonancia paramagnética electrónica}
+(RPE; también EPR, por sus siglas en inglés), llamada también resonancia de espín electrónico (REE;
+en inglés, ESR).
+
+El momento del electrón es tanto mayor que el del protón que, en un mismo campo, la resonancia del electrón aparece
+a una frecuencia mucho más alta. Dividiendo $\nu=g\mu_\mathrm{B}B/h$ entre la $\nu_\mathrm{L}=\gamma B/(2\pi)$ del
+protón, vemos que el campo se cancela y, con $h=2\pi\hbar$, el cociente es
+$g\mu_\mathrm{B}/(\hbar\gamma)=\val{s243-epr-ratio}$, el cociente entre el momento del electrón y el
+del protón (\ref{prc-ch24-nuc-magneton}). Por eso los espectrómetros de RPE trabajan con
+microondas. A \SI{\val{s243-nuX}}{\giga\hertz}, una frecuencia típica de la habitual
+banda X (elegida aquí), la ecuación~\ref{eq-ch24-pul-epr} sitúa la resonancia del electrón
+libre en $B=h\nu/(g\mu_\mathrm{B})=\SI{\val{s243-BX}}{\milli\tesla}$, un campo en el que los protones
+resuenan a solo \SI{\val{s243-BX-H}}{\mega\hertz}.
+
+Solo dan señal las especies con electrones desapareados, entre ellas los radicales, muchos iones de
+metales de transición y el $\mathrm{O_2}$, cuyo paramagnetismo explica la
+sección~\ref{sec-ch19-diatomics}. La RPE las distingue en una muestra cuyas demás moléculas son
+diamagnéticas, lo que la convierte en una forma directa de detectar los radicales que se forman en
+una reacción. El valor $g$ de un radical se aparta ligeramente del del electrón libre a causa del
+acoplamiento espín-órbita (sección~\ref{sec-ch17-spin}). La magnitud de esa desviación refleja los
+átomos sobre los que se encuentra el electrón desapareado, de modo parecido a como un desplazamiento
+químico refleja los electrones que rodean un núcleo.
+
+Los núcleos magnéticos de un radical añaden sus propios pequeños campos al campo aplicado. Cada
+protón cercano al electrón desapareado desplaza el campo al que resuena el electrón en $+a/2$ o en
+$-a/2$, según su propio estado de espín. Con $n$ protones equivalentes, la línea se desdobla en $n+1$
+líneas con las intensidades binomiales del triángulo de Pascal, por el mismo recuento que en la
+sección~\ref{sec-ch24-shifts}. Este es el \term{acoplamiento hiperfino} (también interacción
+hiperfina), y la separación $a$, que suele darse en mT, es la \term{constante de acoplamiento
+hiperfino}. El radical metilo, $\mathrm{CH_3}$, muestra cuatro líneas en la relación 1:3:3:1
+(figura~\ref{fig-ch24-pul-epr}). Los espectrómetros de RPE varían ligeramente el campo y detectan el
+cambio de la absorción, así que registran la primera derivada de la absorción en función del campo;
+cada línea aparece entonces como una oscilación hacia arriba y hacia abajo que pasa por cero en su
+centro.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch24_03_epr}{\val{s243-fig3-alt}}{\val{s243-fig3-long}}
+  \caption{Tres protones equivalentes desdoblan en cuatro la línea de RPE del radical metilo, con las
+  intensidades binomiales 1:3:3:1. La curva es la primera derivada de la absorción, tal como la
+  registran los espectrómetros de RPE. Se representa en función del campo, medido desde el centro
+  $B_\mathrm{c}$ del patrón en unidades de la constante de acoplamiento hiperfino $a$. Se calculó con
+  una semianchura de línea elegida de $\val{s243-f3-width}\,a$. Las marcas indican la intensidad
+  relativa, el área bajo cada línea de absorción. Para líneas de igual anchura, las oscilaciones de la
+  derivada guardan la misma relación.}
+  \label{fig-ch24-pul-epr}
+\end{figure}
+
+Un \term{marcador de espín} (también marca de espín) convierte este patrón en una sonda de moléculas
+grandes. Un radical nitróxido estable, en el que el electrón desapareado está sobre un grupo N--O, se
+une a un sitio elegido de una proteína. Su núcleo de
+\isotope{14}{N} tiene $I=1$, con las tres orientaciones $m_I=-1$, 0
+y $+1$ casi igualmente pobladas, así que el espectro tiene tres líneas de igual intensidad. Cuando el
+marcador gira deprisa, las tres líneas son estrechas; cuando la proteína lo mantiene rígido, se
+ensanchan y cambian de forma, de modo que el espectro informa de la libertad con que se mueve esa
+parte de la proteína.

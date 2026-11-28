@@ -1,0 +1,102 @@
+{
+  "checker": "science",
+  "section": "3.3",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "c242c0a5c0e9f09982d0f3472698ebb381ab8918e61cfdbc6fc9609693a0289e",
+    "spec/style_guide.md": "f509b7da681d6e27c1fabf72bbe6b6095e60e4c6435c8eeda2dd7735cb86a0ea",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/ch03/03-03/packet.md": "f10cf8f12eb3deea187abfcdc13e60066b243ee0f4a283cc4a5113d78fa5d01d"
+  },
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "error",
+      "file": "sandboxes/s33/src/ch03_03.tex",
+      "line": 378,
+      "quote": "the power rule turns each $\\tau^k$ into $\\tau^{k+1}/(k+1)$, except that $\\tau^{-2}$ gives $-1/\\tau$.",
+      "problem": "The tau^-2 term is not an exception to the power rule: tau^(-1)/(-1) = -1/tau is exactly what the rule gives for k = -2. The only exception is k = -1 (giving ln), as Section 2.3's Math note states. A student would learn that the power rule fails for negative powers.",
+      "rule": "checker_science.md (anything a student would learn wrongly); spec/style_guide.md §5a",
+      "suggested_fix": "\"... into $\\tau^{k+1}/(k+1)$, so that the $\\tau^{-2}$ term gives $-1/\\tau$.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s33/src/ch03_03.tex",
+      "line": 214,
+      "quote": "The instrument therefore reports the \\emph{excess heat\ncapacity} of the protein, its heat capacity above that of the folded protein, per mole of\nprotein, as a function of temperature",
+      "problem": "The \"therefore\" does not follow. The differential signal measured against a buffer reference is the heat capacity of the protein, including the folded protein's own heat capacity (less that of the buffer it displaces), not its excess over the folded state. The excess heat capacity plotted in Figure 3.x is obtained only after the native baseline is subtracted. Read as written, a student would expect a raw DSC trace to sit at zero below the transition.",
+      "rule": "checker_science.md (statements true as stated)",
+      "suggested_fix": "\"The instrument therefore reports the heat capacity of the protein as a function of temperature; subtracting the heat capacity of the folded protein, extended as a baseline, leaves the \\emph{excess heat capacity} per mole of protein (Figure ...).\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s33/src/ch03_03.tex",
+      "line": 10,
+      "quote": "A temperature rise multiplied by a carefully calibrated heat\ncapacity stands behind every combustion and formation enthalpy in the tables of\nSection~\\ref{sec-ch03-formation}.",
+      "problem": "\"Every\" overstates it: some tabulated formation enthalpies come from equilibrium constants (second- and third-law methods), cell potentials or spectroscopic dissociation energies rather than from calorimetry. Most do come from calorimetry.",
+      "rule": "checker_science.md (statements true as stated)",
+      "suggested_fix": "Replace \"every\" with \"most\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s33/src/ch03_03.tex",
+      "line": 428,
+      "quote": "For every\nmole of ammonia formed at \\SI{\\val{s33-k-TR}}{\\kelvin}, the converter must remove\n\\SI{\\val{s33-k-perNH3}}{\\kilo\\joule} of heat",
+      "problem": "The heat load is the standard (ideal-gas, 1 bar) reaction enthalpy, and it equals the heat removed only if the feed enters and the product leaves at 700 K. Real converters run at well over 100 bar, where the gases are not ideal (Section 2.5), so the condition of the approximation should be stated.",
+      "rule": "spec/style_guide.md §4 (state an approximation's condition)",
+      "suggested_fix": "\"..., treating the gases as ideal, the converter must remove ...\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S5",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s33/src/ch03_03.tex",
+      "line": 203,
+      "quote": "As it is warmed\nthrough a range of about \\SI{\\val{s33-dsc-fwhm}}{\\kelvin}, it unfolds into a loose chain",
+      "problem": "The value is the width of the computed peak at half height (the key is s33-dsc-fwhm). The unfolding itself is spread over a wider range: in the two-state model the unfolded fraction goes from 10% to 90% over about 8.9 K at these parameters. The approximate wording keeps this from being wrong, but the number belongs to the peak, not to the whole transition.",
+      "rule": "checker_science.md (statements true as stated)",
+      "suggested_fix": "Say that most of the unfolding happens within a few kelvin and that the peak in Figure 3.x is about 7.1 K wide at half height, or leave out the number here.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s33/src/ch03_03_solutions.tex",
+      "line": 107,
+      "quote": "the formation\nenthalpy of a liquid that does not exist at that temperature and the standard pressure",
+      "problem": "Liquid water at 400 K and 1 bar can exist as a metastable superheated liquid. It is not the stable phase there, which is the point of the problem.",
+      "rule": "checker_science.md (statements true as stated)",
+      "suggested_fix": "\"... of a liquid that is not the stable phase at that temperature and the standard pressure\"",
+      "confidence": "low"
+    },
+    {
+      "id": "S7",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s33/src/ch03_03.tex",
+      "line": 188,
+      "quote": "$C_p=\\SI{\\val{s33-qe-mw}}{\\gram}\\times\\SI{\\val{s33-qe-cs}}{\\joule\\per\\kelvin\\per\\gram}$\n${}=\\SI{\\val{s33-qe-C}}{\\joule\\per\\kelvin}$",
+      "problem": "Outside my categories: as printed this reads 200.0 g × 4.181 J K-1 g-1 = 836.3 J K-1, but 200.0 × 4.181 = 836.2. The script multiplies by the unrounded specific heat (4.18128) and rounds afterward, so the printed product does not follow from the printed factors.",
+      "rule": "spec/formatting.md §7 (the compute script rounds; printed steps must agree)",
+      "suggested_fix": "In the script, compute qe_C from the printed specific heat (float(sig(cs_w, 4))), or print the specific heat with one more digit.",
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+% Capillary rise of water and capillary depression of mercury in glass tubes (Section 6.4).
+% Schematic, not to scale; no numbers. Apparatus rule (figures_and_accessibility.md section 4):
+% part labels and dimensions on the right of each tube, no leader line crosses a tube.
+% The contact angles are drawn as 35 and 140 degrees; water's real angle on clean glass is near
+% zero, which could not be seen (the caption says so).
+\documentclass[border=3pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,
+  ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{unicode-math}
+\setmathfont{FiraMath-Regular.otf}% sans math, letters from the label font (OS 2026-11-11)
+\setmathfont[range=it/{latin,Latin}]{texgyreheros-italic.otf}
+\setmathfont[range=up/{latin,Latin,num}]{texgyreheros-regular.otf}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{garnet}{HTML}{782F40}
+\definecolor{slate}{HTML}{2C2A29}
+\definecolor{slateB}{HTML}{565554}
+\definecolor{water}{HTML}{CFE2F3}
+\definecolor{mercury}{HTML}{C9C9C9}
+\definecolor{glass}{HTML}{EEF2F4}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,color=slate,
+  lead/.style={line width=0.45pt,slate},
+  guide/.style={line width=0.45pt,slateB,dash pattern=on 1.5pt off 1.2pt},
+  dim/.style={line width=0.6pt,slate,{Stealth[length=3.5pt]}-{Stealth[length=3.5pt]}},
+  wall/.style={fill=glass,draw=slate,line width=0.5pt}]
+  % ---------------- (a) water rises ----------------
+  \fill[water] (0,0) rectangle (3.1,1.0);
+  % water column in the tube, up to the concave meniscus (contact angle 35 deg, R = 0.3662)
+  \fill[water] (1.4,0.35) -- (1.4,2.5) arc[start angle=215,end angle=325,radius=0.3662]
+    -- (2,0.35) -- cycle;
+  \draw[line width=0.6pt] (1.4,2.5) arc[start angle=215,end angle=325,radius=0.3662];
+  \draw[line width=0.6pt] (0,1.0) -- (1.32,1.0) (2.08,1.0) -- (3.1,1.0);
+  % beaker and tube walls
+  \draw[line width=1.0pt] (0,1.6) -- (0,0) -- (3.1,0) -- (3.1,1.6);
+  \draw[wall] (1.32,0.35) rectangle (1.4,3.3);
+  \draw[wall] (2,0.35) rectangle (2.08,3.3);
+  % contact angle, measured through the liquid between the wall and the meniscus
+  \draw[garnet,line width=0.6pt] (1.4,2.32) arc[start angle=270,end angle=305,radius=0.18];
+  \node[garnet,inner sep=0.5pt] at (1.54,2.08) {$\theta$};
+  % tube radius
+  \draw[line width=0.5pt,-{Stealth[length=3pt]}] (1.7,3.05) -- (2,3.05);
+  \fill (1.7,3.05) circle (0.6pt);
+  \node[anchor=south,inner sep=1.5pt] at (1.85,3.05) {$r$};
+  % height of rise, measured to the bottom of the meniscus
+  \draw[guide] (2.1,2.344) -- (2.7,2.344);
+  \draw[dim] (2.55,1.0) -- (2.55,2.344);
+  \node[anchor=west] at (2.6,1.67) {$h$};
+  % labels on the right
+  \draw[lead] (2.08,2.95) -- (2.75,2.95) node[anchor=west,inner sep=1.5pt] {glass tube};
+  \node[anchor=west] at (0.08,0.2) {water};
+  \node[anchor=west,font=\small\bfseries] at (-0.1,3.45) {(a)};
+  % ---------------- (b) mercury is pushed down ----------------
+  \begin{scope}[xshift=5.0cm]
+  \fill[mercury] (0,0) rectangle (3.1,1.9);
+  % air above the convex meniscus in the tube (contact angle 140 deg, R = 0.3916)
+  \fill[white] (1.4,1.05) arc[start angle=140,end angle=40,radius=0.3916]
+    -- (2,3.3) -- (1.4,3.3) -- cycle;
+  \draw[line width=0.6pt] (1.4,1.05) arc[start angle=140,end angle=40,radius=0.3916];
+  \draw[line width=0.6pt] (0,1.9) -- (1.32,1.9) (2.08,1.9) -- (3.1,1.9);
+  \draw[line width=1.0pt] (0,2.4) -- (0,0) -- (3.1,0) -- (3.1,2.4);
+  \draw[wall] (1.32,0.35) rectangle (1.4,3.3);
+  \draw[wall] (2,0.35) rectangle (2.08,3.3);
+  % contact angle through the mercury: from the wall below the contact line to the meniscus
+  \draw[garnet,line width=0.6pt] (1.4,0.87) arc[start angle=270,end angle=410,radius=0.18];
+  \node[garnet,inner sep=0.5pt] at (1.72,0.78) {$\theta$};
+  % depth of depression, measured to the top of the meniscus
+  \draw[guide] (2.1,1.19) -- (2.7,1.19);
+  \draw[dim] (2.55,1.19) -- (2.55,1.9);
+  \node[anchor=west] at (2.6,1.545) {$h$};
+  \draw[lead] (2.08,2.95) -- (2.75,2.95) node[anchor=west,inner sep=1.5pt] {glass tube};
+  \node[anchor=west] at (0.08,0.2) {mercury};
+  \node[anchor=west,font=\small\bfseries] at (-0.1,3.45) {(b)};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,152 @@
+{
+  "checker": "pedagogy",
+  "section": "25.4",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "ce643c2e2a1f3d7fb138af2f83e542e657ff2ce9bf6ff0e6479558d3bc666009",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch25/25-04/packet.md": "8837689388a4581fb396fec04866d058a1546751de61a7437e3be9a532ecf726",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_pedagogy.md": "695aa8c44e54e4d991bcc4b785f2895fb8867b1252109384eb818068a5b65ba0",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d",
+    "work/prompts/writer_part5_2026-11-15.md": "85cbd8b2bba39e23f0e170ed1904178f6b95d2f621bc16ccd1cf471aa254f639"
+  },
+  "flags": [
+    {
+      "id": "P1",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s254/src/ch25_04.tex",
+      "line": 11,
+      "quote": "One early calculation matched the measurements only by giving one set of rotational states twice the weight of the other, where the nuclear spins of Section~\\ref{sec-ch25-transrot} give three times.",
+      "problem": "The lead never says what the straightforward calculation predicted, so the reader cannot tell what the puzzle is; the close (lines 435-441) then resolves a different contrast, frozen against equilibrium hydrogen, and never returns to the twice-versus-three-times weighting. The storyline's question and its answer do not meet.",
+      "rule": "voice_textbook.md §6 item 10 (storyline); packet §10 lead",
+      "suggested_fix": "Replace the 2:1 sentence (or follow it) with a clause in the book's own voice: a calculation that lets the molecules move freely among all rotational levels gives a curve with a large peak that the measurements did not show (the equilibrium curve of Figure 2). The close at line 435 then pays it off as it stands. If the 2:1 detail stays, give it one clause in the last paragraph.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P2",
+      "category": "math-scaffold",
+      "severity": "should-fix",
+      "file": "sandboxes/s254/src/ch25_04.tex",
+      "line": 99,
+      "quote": "Then $\\ln q_\\mathrm{V}=-\\ln(1-\\mathrm{e}^{-\\beta h\\nu})$, and the derivative of a logarithm gives, after multiplying the numerator and the denominator by",
+      "problem": "The step from ln q_V to hν e^{-βhν}/(1-e^{-βhν}) skips the inner derivative d(1-e^{-βhν})/dβ = +hν e^{-βhν} and the cancellation of two minus signs (the one in ln q_V and the one in Eq. 25.1). This is the first real use of the Math note, and the student who needs the note is the one who loses the signs.",
+      "rule": "style_guide.md §5 and §5a (show every step; never skip obvious algebra)",
+      "suggested_fix": "Add one display line before the result: ⟨ε⟩_V = -d ln q_V/dβ = d ln(1-e^{-βhν})/dβ = hν e^{-βhν}/(1-e^{-βhν}), with a clause saying that the derivative of 1-e^{-βhν} is hν e^{-βhν} (the rule of the Math note).",
+      "confidence": "high"
+    },
+    {
+      "id": "P3",
+      "category": "math-scaffold",
+      "severity": "suggestion",
+      "file": "sandboxes/s254/src/ch25_04.tex",
+      "line": 192,
+      "quote": "and differentiate with the chain rule, which brings down $-(\\mathrm{e}^{\\beta h\\nu}-1)^{-2}$ times the derivative of $\\mathrm{e}^{\\beta h\\nu}$, that is, $h\\nu\\,\\mathrm{e}^{\\beta h\\nu}$. Multiplying by",
+      "problem": "The derivative is told in prose without saying that it is taken with respect to β, and d⟨ε⟩_V/dβ itself never appears; the next display already includes the factor -1/k_BT². The rewriting (hν)²/k_BT² = k_B x² and the step from k_B to R (times N_A) are also left implicit.",
+      "rule": "style_guide.md §5a",
+      "suggested_fix": "Say 'with respect to β' and display d⟨ε⟩_V/dβ = -(hν)² e^{βhν}/(e^{βhν}-1)² before multiplying by -1/k_BT²; add 'since (hν)²/k_BT² = k_B(hν/k_BT)²' and 'and N_A k_B = R'.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P4",
+      "category": "math-scaffold",
+      "severity": "suggestion",
+      "file": "sandboxes/s254/src/ch25_04.tex",
+      "line": 358,
+      "quote": "The derivative of $(g_0\\mathrm{e}^{\\beta\\varepsilon_1}+g_1)^{-1}$ with respect to $\\beta$ brings down",
+      "problem": "The prose differentiates only the bracket and drops the prefactor g_1ε_1, which reappears silently in Eq. 25.4 as g_0g_1 and x². A student checking the result cannot follow where the second ε_1 and g_1 come from.",
+      "rule": "style_guide.md §5a",
+      "suggested_fix": "Display d⟨ε⟩_E/dβ = -g_0g_1ε_1² e^{βε_1}/(g_0e^{βε_1}+g_1)² in one line before multiplying by -N_A/k_BT², as P3 suggests for vibration.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P5",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s254/src/ch25_04_practice.tex",
+      "line": 9,
+      "quote": "and (c) with each vibration from Eq.~\\ref{eq-ch25-ene-vib}, using $\\Theta_\\mathrm{V}=\\SI{\\val{s254-n2-thV}}{\\kelvin}$ for nitrogen and the results of the Your turn in Example~\\ref{ex-ch25-ene-nitrogen} for carbon dioxide.",
+      "problem": "Part (c) asks for what the text prints: nitrogen's 2.5015 is the Worked example's sum at 298.15 K, and carbon dioxide's 3.467 is the Your turn answer, which the item tells the student to reuse. Part (a) is the model column of Table 2.2. Only (b) for carbon dioxide is new, so the item trains little.",
+      "rule": "pedagogy brief (Practice items do not ask for what the text prints); spec/formatting.md §10",
+      "suggested_fix": "Replace nitrogen by oxygen, the other diatomic gas of air (registry: O2 diatomic_constants_X_huber_herzberg and cp_shomate), so that the student computes x and the vibrational share and the item completes the Worked example's clause about air; for carbon dioxide ask for (b) only, or use another temperature.",
+      "confidence": "high"
+    },
+    {
+      "id": "P6",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s254/src/ch25_04.tex",
+      "line": 106,
+      "quote": "With $\\beta=1/k_\\mathrm{B}T$ this is Planck's mean energy of an oscillator, Eq.~\\ref{eq-ch13-pho-mean}, which Section~\\ref{sec-ch13-photons} found by summing a series.",
+      "problem": "Section 13.2 does not sum the series in its text; it states Eq. 13.9 and leaves the sum to a Challenge (book/src/ch13_02.tex line 100). A reader who skipped that Challenge will not recognize the route the sentence contrasts with.",
+      "rule": "checker_common_v4.md (build on earlier chapters by citation; references must match what the target delivers)",
+      "suggested_fix": "\"…, Eq. 13.9, which Section 13.2 stated and left to a Challenge to derive by summing a series.\" Or simply \"which Section 13.2 stated\".",
+      "confidence": "high"
+    },
+    {
+      "id": "P7",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s254/src/ch25_04.tex",
+      "line": 206,
+      "quote": "For $x\\ll1$ the expansion $\\mathrm{e}^x\\approx1+x$ makes the numerator and the denominator both approach $x^2$, and the contribution approaches the classical $R$. For $x\\gg1$ the 1 in the denominator is negligible,",
+      "problem": "Eq. 25.3 is one third of Einstein's Eq. 13.19, and Section 13.3 already discusses both limits (ch13_03.tex lines 346-360); the small-x limit of ⟨ε⟩_V at line 144 also repeats 13.2's Math note on x/(e^x-1). The student is told only about 110 lines later, in the solids paragraph, that the formula is one they have seen.",
+      "rule": "checker_common_v4.md (no re-teaching of earlier chapters); voice_textbook.md §6 item 5",
+      "suggested_fix": "At Eq. 25.3 add a clause that this is Einstein's function of Section 13.3 for one oscillator (Eq. 13.19 without its factor 3), and shorten the two limits to a sentence citing 13.3. At line 144, cite 13.2's limit instead of repeating its expansion. The solids paragraph can then keep only the factor of three and the Debye clause.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P8",
+      "category": "notation",
+      "severity": "suggestion",
+      "file": "sandboxes/s254/src/ch25_04.tex",
+      "line": 160,
+      "quote": "A linear molecule of $N$ atoms has three for translation, two for rotation, and two for each of its $3N-5$ vibrations",
+      "problem": "Outside my categories, low priority: N is the number of molecules in N_i/N earlier in the section (line 26), and here it is the number of atoms in one molecule.",
+      "rule": "notation.md §8 (one meaning per symbol within a section)",
+      "suggested_fix": "Section 22.5 uses N for the number of atoms, so keep it and mark the switch in a clause (\"a linear molecule of N atoms, with N counting atoms as in Section 22.5\"), or put the count in words.",
+      "confidence": "low"
+    },
+    {
+      "id": "P9",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s254/src/ch25_04.tex",
+      "line": 214,
+      "quote": "The rotational share rises to $R$ near \\SI{\\val{s254-n2-thR}}{\\kelvin}.",
+      "problem": "Figure 25.1 shows the rotational band overshooting to about 1.1R near 2.3 K before it settles, which neither the text nor the caption mentions; the misconception box placed right after it says each share rises smoothly. A student comparing the two will ask about the bump.",
+      "rule": "style_guide.md §11 (a caption makes sense on its own); figures_and_accessibility.md §2",
+      "suggested_fix": "One clause in the caption: the rigid-rotor sum overshoots R slightly before settling, as para-hydrogen does in Figure 25.2.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P10",
+      "category": "math-scaffold",
+      "severity": "suggestion",
+      "file": "sandboxes/s254/src/ch25_04.tex",
+      "line": 45,
+      "quote": "The derivative of the logarithm of a function $f(x)$ follows from the chain rule (Eq.~\\ref{eq-ch00-clc-chain}). With $u=f(x)$ and $\\mathrm{d}\\ln u/\\mathrm{d}u=1/u$,",
+      "problem": "The note jumps from the chain rule to the result without writing the middle factor, (d ln u/du)(du/dx). Section 0.2 states this very rule (book/src/ch00_02.tex line 356), which the note could cite.",
+      "rule": "spec/formatting.md §5a",
+      "suggested_fix": "Write d ln f/dx = (d ln u/du)(du/dx) = (1/f)(df/dx) and cite Section 0.2 where it states the slope of ln u.",
+      "confidence": "low"
+    },
+    {
+      "id": "P11",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s254/src/ch25_04_practice.tex",
+      "line": 22,
+      "quote": "What is $n$ for translation, for the rotation of a linear molecule well above $\\Theta_\\mathrm{R}$, and for the rotation of a nonlinear molecule, whose high-temperature $q_\\mathrm{R}$ is proportional to $T^{3/2}$?",
+      "problem": "All three values are printed in the text (3/2 k_BT at line 89, k_BT and 3/2 k_BT for linear and nonlinear rotors at lines 129-131); the derivation part of the item is the useful part.",
+      "rule": "pedagogy brief (Practice items do not ask for what the text prints)",
+      "suggested_fix": "Keep the derivation and drop the last question, or ask instead what C_V,m the result predicts for a gas of nonlinear molecules with frozen vibrations (methane or ammonia at room temperature) against a tabulated value, if the registry holds one.",
+      "confidence": "medium"
+    }
+  ]
+}

@@ -1,0 +1,451 @@
+% Kapitel 20, Abschnitt 20.2 Hückel-Theorie und Aromatizität (deutsche Übersetzung, 2026-11-22; aus book/src/ch20_02.tex, commit 976908b).
+% Jede Zahl kommt über \val{s202-...} aus compute/ch20/ch20_02.py; die deutsche Präambel setzt sie
+% mit Dezimalkomma. „4n+2 rule“ heißt nach der Termbank Hückel-Regel.
+\section{Hückel-Theorie und Aromatizität}\label{sec-ch20-huckel}
+\keyidea{Verteilen sich die $\pi$-Elektronen eines konjugierten Moleküls über alle seine
+Kohlenstoffatome, so sinkt ihre Energie, und das Hückel-Modell macht daraus Zahlen, die die
+Stabilität des Benzols und die Hückel-Regel ($4n+2$) erklären.}
+Die Hydrierung von gasförmigem Benzol setzt \SI{\val{s202-bz-h}}{\kilo\joule\per\mole} frei, während
+drei gewöhnliche Doppelbindungen, gezählt als drei Moleküle Cyclohexen,
+\SI{\val{s202-bz-3}}{\kilo\joule\per\mole} freisetzen würden. Abschnitt~\ref{sec-ch03-formation} schloss
+aus diesen Zahlen, dass die Enthalpie des Benzols um \SI{\val{s202-stab}}{\kilo\joule\per\mole} tiefer
+liegt als die eines Rings aus abwechselnden Einfach- und Doppelbindungen. Die Thermochemie konnte
+nur sagen, dass seine sechs Bindungen weder Einfach- noch Doppelbindungen sind. Die Erklärung liegt bei
+den sechs Elektronen der $\pi$-Bindungen (Abschnitt~\ref{sec-ch19-pairbond}), die nicht auf drei Paare
+von Kohlenstoffatomen beschränkt sind, sondern sich über den ganzen Ring verteilen. Im Jahr 1931
+veröffentlichte Erich Hückel eine quantentheoretische Behandlung des Benzols. Aus ihr ging das
+Modell der $\pi$-Elektronen hervor, das seinen Namen trägt und das wir in diesem Abschnitt aufbauen.
+
+Das Modell verwendet ein p-Orbital an jedem Kohlenstoffatom und zwei Zahlen: das Coulomb-Integral
+$\alpha$ und das Resonanzintegral $\beta$ aus Abschnitt~\ref{sec-ch19-lcao}. Seine Orbitalenergien
+sind die Eigenwerte einer Matrix; wir lernen, sie für kleine Moleküle von Hand und für große mit dem
+Computer zu bestimmen. Mit einem einzigen Wert von $\beta$, festgelegt durch die zusätzliche
+Stabilität des Benzols, erklärt das Modell, warum Ringe mit sechs $\pi$-Elektronen eine Sonderstellung haben und
+ein Ring mit vier nicht, und es bringt die Farben konjugierter Ketten in die richtige Reihenfolge. Weil es seine Parameter
+festlegt, statt sie zu berechnen, zeigt es auch, wo eine so einfache Rechnung an ihre Grenzen stößt.
+
+\subsection{Ein p-Orbital pro Kohlenstoffatom}
+
+Ethen, Butadien und Benzol sind planar, wie es das Hückel-Modell für jedes Molekül annimmt, das es
+behandelt. Jedes Kohlenstoffatom bildet aus sp\textsuperscript{2}-Hybridorbitalen drei
+$\sigma$-Bindungen in der Ebene und behält ein 2p-Orbital senkrecht dazu, das seitlich mit den
+2p-Orbitalen seiner Nachbarn überlappt (Abschnitt~\ref{sec-ch19-pairbond}). Ein aus diesen
+2p-Orbitalen aufgebautes Orbital wechselt bei Spiegelung an der Molekülebene das Vorzeichen, die
+$\sigma$-Orbitale dagegen nicht; daher mischen sich die beiden Sätze nicht. Die \term{Hückel-Methode}
+(HMO-Methode) behandelt deshalb die $\pi$-Elektronen allein, die sich im Feld eines festen
+$\sigma$-Gerüsts bewegen. Sie schreibt jedes $\pi$-Orbital eines Moleküls mit $N$ Kohlenstoffatomen
+als Linearkombination ihrer 2p-Orbitale,
+\[
+  \psi=c_1\chi_1+c_2\chi_2+\cdots+c_N\chi_N,
+\]
+wobei $\chi_j$ das 2p-Orbital am Kohlenstoffatom $j$ ist und $c_j$ sein Koeffizient. Das ist die LCAO
+aus Abschnitt~\ref{sec-ch19-lcao} mit mehr Atomen; dort hießen die Atomorbitale $\varphi$.
+
+Die Methode führt dann vier weitere Näherungen ein; eine bessere Rechnung lässt jede von ihnen fallen.
+Erstens erhält jedes Kohlenstoffatom dasselbe Coulomb-Integral $\alpha$ (die Energie eines Elektrons
+in einem 2p-Orbital innerhalb des Moleküls), gleich ob das Atom am Ende einer Kette sitzt oder in ihrer
+Mitte. Zweitens ist das Resonanzintegral $\beta$ für jedes gebundene Paar von Kohlenstoffatomen gleich
+und für jedes nicht gebundene Paar null, wie nahe sich die beiden Atome auch sind. Drittens wird das
+Überlappungsintegral $S$ zwischen Orbitalen an verschiedenen Atomen gleich null gesetzt; das beseitigt
+die Asymmetrie aus Abschnitt~\ref{sec-ch19-lcao}, wo das antibindende Orbital stärker stieg, als das
+bindende fiel. Viertens wird die Abstoßung zwischen den $\pi$-Elektronen nicht ausdrücklich behandelt,
+sondern in $\alpha$ und $\beta$ aufgenommen. Die gesamte $\pi$-Energie $E_\pi$ ist dann die Summe der
+Energien der besetzten Orbitale, jede einmal pro Elektron gezählt. Sowohl $\alpha$ als auch $\beta$
+sind negativ, und weil die interessierenden Energien Differenzen sind, brauchen wir meist nur den
+Betrag $|\beta|$ des Resonanzintegrals. Keine der beiden Zahlen wird berechnet; beide sind Parameter,
+die das Experiment festlegt.
+
+\subsection{Energien als Eigenwerte einer Matrix}
+
+Für eine Linearkombination führt das Variationsprinzip auf eine Säkulargleichung pro Koeffizient
+(Abschnitt~\ref{sec-ch18-approx}). Für Ethen mit seinen zwei Kohlenstoffatomen machen die
+Hückel-Näherungen daraus die Gleichungen, die Abschnitt~\ref{sec-ch19-lcao} für $\mathrm{H_2^+}$
+gelöst hat, wobei $S$ gleich null gesetzt ist:
+\begin{align*}
+  \alpha c_1+\beta c_2&=Ec_1,\\
+  \beta c_1+\alpha c_2&=Ec_2.
+\end{align*}
+Die linken Seiten enthalten die vier Zahlen $\alpha$, $\beta$, $\beta$ und $\alpha$ in einem festen
+Muster, und es ist bequem, sie einmal als Tabelle hinzuschreiben. Eine \term{Matrix} ist eine solche
+rechteckige Tabelle von Zahlen. Hier ist es die Hückel-Matrix $\vect{H}$, die auf die Spalte
+$\vect{c}$ der beiden Koeffizienten wirkt,
+\[
+  \begin{pmatrix}\alpha&\beta\\ \beta&\alpha\end{pmatrix}
+  \begin{pmatrix}c_1\\ c_2\end{pmatrix}
+  =E\begin{pmatrix}c_1\\ c_2\end{pmatrix}.
+\]
+
+\begin{mathnote}
+Eine Matrix multipliziert eine Spalte Zeile für Zeile, und jede Zeile liefert einen Eintrag des
+Ergebnisses. Der erste Eintrag ist die Summe der Produkte jeder Zahl der ersten Zeile mit dem
+zugehörigen Eintrag der Spalte, hier $\alpha c_1+\beta c_2$. Der zweite Eintrag ist das Produkt der
+zweiten Zeile mit der Spalte, $\beta c_1+\alpha c_2$. Das Produkt einer $N\times N$-Matrix mit einer
+Spalte aus $N$ Einträgen ist auf dieselbe Weise eine Spalte aus $N$ Einträgen.
+\end{mathnote}
+
+Für ein Molekül mit $N$ Kohlenstoffatomen hat die Matrix $N$ Zeilen und $N$ Spalten. Ihre
+Diagonaleinträge $H_{jj}$ sind alle gleich $\alpha$, ein Eintrag $H_{jk}$ außerhalb der Diagonale ist
+gleich $\beta$, wenn die Atome $j$ und $k$ gebunden sind, und jeder andere Eintrag ist null. Die
+Säkulargleichungen lauten dann
+\begin{equation}
+  \vect{H}\vect{c}=E\vect{c}.
+  \label{eq-ch20-huc-eig}
+\end{equation}
+Das ist eine Eigenwertgleichung von der Art, die wir in Abschnitt~\ref{sec-ch14-operators}
+kennengelernt haben, mit einer Matrix anstelle des Operators und einer Spalte von Zahlen anstelle der
+Funktion. Ihre Lösungen sind die Eigenwerte $E$ (die Orbitalenergien) und zu jedem von ihnen ein
+\term{Eigenvektor} $\vect{c}$, nämlich die Spalte der Koeffizienten des betreffenden Molekülorbitals.
+
+Um die Eigenwerte zu finden, bringen wir $E\vect{c}$ auf die linke Seite. Von einer Matrix lässt sich
+nur eine Matrix abziehen; wir schreiben daher $E\vect{c}$ als $E\mathbf{1}\vect{c}$, wobei die
+Einheitsmatrix $\mathbf{1}$ auf der Diagonale Einsen und überall sonst Nullen hat. So erhalten wir
+$(\vect{H}-E\mathbf{1})\vect{c}=0$, ein lineares Gleichungssystem ohne konstanten Term. Ein solches
+System hat nur dann eine andere Lösung als $\vect{c}=0$, wenn die Determinante seiner Koeffizienten
+verschwindet; diese Bedingung hat Abschnitt~\ref{sec-ch19-lcao} für zwei Gleichungen formuliert,
+\begin{equation}
+  \det(\vect{H}-E\mathbf{1})=0.
+  \label{eq-ch20-huc-det}
+\end{equation}
+Ausmultipliziert ist diese Säkulardeterminante ein Polynom vom Grad $N$ in $E$, und die Gleichung heißt
+\term{charakteristische Gleichung} der Matrix. Ihre $N$ Nullstellen sind die $N$ Orbitalenergien.
+
+Teilen wir jede der $N$ Zeilen der Determinante durch $\beta$, so teilen wir die Determinante durch
+$\beta^N$; das ändert nichts daran, wo sie null wird, und hinterlässt die Einträge 0, 1 und
+$(\alpha-E)/\beta$. Einfacher wird die Rechnung daher in der reduzierten Energie
+$x=(E-\alpha)/\beta$, also mit $E=\alpha+x\beta$; jeder Diagonaleintrag wird dann zu $(\alpha-E)/\beta=-x$. Weil $\beta$ negativ ist, bedeutet ein positives $x$ eine Energie unterhalb von $\alpha$, also
+ein bindendes Orbital. Für Ethen gilt
+\[
+  \begin{vmatrix}-x&1\\ 1&-x\end{vmatrix}=x^2-1=0,
+\]
+also $x=\pm1$ und $E=\alpha\pm\beta$. Die beiden $\pi$-Elektronen des Ethens besetzen das untere
+Niveau, $\alpha+\beta$, und es ist $E_\pi=2\alpha+2\beta$. Einsetzen von $E=\alpha+\beta$ in die erste
+Gleichung ergibt $-\beta c_1+\beta c_2=0$, also $c_1=c_2$; mit $S=0$ sind die Koeffizienten durch
+$c_1^2+c_2^2=1$ normiert, also ist $c_1=c_2=1/\sqrt2=\val{s202-eth-c}$. Für das obere Niveau,
+$\alpha-\beta$, gilt $c_2=-c_1$. Das sind das bindende und das antibindende Orbital aus
+Abschnitt~\ref{sec-ch19-lcao}. Weil die Überlappung weggefallen ist, liegen sie jetzt symmetrisch, um $|\beta|$ unterhalb und oberhalb von
+$\alpha$.
+
+\subsection{Vier Kohlenstoffatome in einer Kette}
+
+Butadien, $\mathrm{CH_2{=}CH{-}CH{=}CH_2}$, hat eine Kette aus vier Kohlenstoffatomen mit drei
+Bindungen, zwischen den Atomen 1 und 2, 2 und 3 sowie 3 und 4. Jedes gebundene Paar $j$, $k$ setzt
+eine 1 in Zeile $j$, Spalte $k$ und in Zeile $k$, Spalte $j$ der reduzierten Determinante, und die
+Hückel-Bedingung lautet
+\begin{align}
+  &\begin{vmatrix}
+    -x&1&0&0\\
+    1&-x&1&0\\
+    0&1&-x&1\\
+    0&0&1&-x
+  \end{vmatrix}\nonumber\\
+  &\quad=x^4-3x^2+1=0.
+  \label{eq-ch20-huc-butadiene}
+\end{align}
+
+\begin{mathnote}
+Um eine Determinante nach ihrer ersten Zeile zu entwickeln, multipliziert man jeden Eintrag mit der kleineren
+Determinante, die übrig bleibt, wenn man Zeile und Spalte dieses Eintrags streicht. Die Produkte
+addiert man dann mit abwechselnden Vorzeichen ($+$, $-$, $+$, \ldots). Jede kleinere Determinante
+wird auf dieselbe Weise entwickelt, bis hinunter zu $2\times2$-Determinanten.
+\end{mathnote}
+
+Beim Butadien sind nur die ersten beiden Einträge der ersten Zeile von null verschieden; also ist
+\begin{align*}
+  &(-x)\begin{vmatrix}-x&1&0\\ 1&-x&1\\ 0&1&-x\end{vmatrix}\\
+  &\quad-1\cdot\begin{vmatrix}1&1&0\\ 0&-x&1\\ 0&1&-x\end{vmatrix}\\
+  &\quad=(-x)(-x^3+2x)-(x^2-1)\\
+  &\quad=x^4-3x^2+1.
+\end{align*}
+Die erste $3\times3$-Determinante ist $-x(x^2-1)-1\cdot(-x)$ ${}=-x^3+2x$, und in der zweiten hat nur
+der erste Eintrag der obersten Zeile eine von null verschiedene kleinere Determinante; es bleibt
+$1\cdot(x^2-1)$. Das Polynom enthält nur gerade Potenzen und ist daher eine quadratische Gleichung in
+$x^2$, nämlich $(x^2)^2-3x^2+1=0$. Die Lösungsformel für quadratische Gleichungen ergibt
+$x^2=(3\pm\sqrt5)/2$. Mit $\sqrt5=\val{s202-bd-sqrt5}$ sind das \val{s202-bd-xsq1} und
+\val{s202-bd-xsq2}, und ihre Quadratwurzeln ergeben $x=\pm\val{s202-bd-x1}$ und
+$x=\pm\val{s202-bd-x2}$. Die vier $\pi$-Orbitale des Butadiens liegen also bei
+$\alpha\pm\val{s202-bd-x1}\beta$ und $\alpha\pm\val{s202-bd-x2}\beta$. Setzen wir jede Nullstelle in
+die Gleichungen ein, so erhalten wir ihren Eigenvektor. Zeile $j$ der reduzierten Gleichungen lautet
+$c_{j-1}-xc_j+c_{j+1}=0$; ausgehend von $c_1$ ergeben die Zeilen also $c_2=xc_1$, dann
+$c_3=xc_2-c_1$ und $c_4=xc_3-c_2$, und die Normierung $c_1^2+c_2^2+c_3^2+c_4^2=1$ legt $c_1$ fest. Das
+tiefste Orbital hat an den Atomen 1 bis 4 die Koeffizienten \val{s202-bd-c11}, \val{s202-bd-c12},
+\val{s202-bd-c13} und \val{s202-bd-c14}, alle mit demselben Vorzeichen; es ist also zwischen allen
+Nachbarpaaren bindend. Das zweite hat die Koeffizienten \val{s202-bd-c21}, \val{s202-bd-c22},
+$-\val{s202-bd-c23}$ und $-\val{s202-bd-c24}$, mit einem Knoten zwischen den Atomen 2 und 3. Die
+beiden antibindenden Orbitale fügen einen zweiten und einen dritten Knoten hinzu, so wie die Niveaus
+des Teilchens im Kasten mit jeder Stufe einen Knoten gewinnen (Abschnitt~\ref{sec-ch15-box}).
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch20_02_det}{\val{s202-fig1-alt}}{\val{s202-fig1-long}}
+  \caption{Die vier Orbitalenergien des Butadiens liegen dort, wo seine Säkulardeterminante durch
+  null geht. Aufgetragen ist die Determinante $\det(\vect{H}-E\mathbf{1})$ geteilt durch $\beta^4$,
+  also die reduzierte Determinante aus Gl.~\ref{eq-ch20-huc-butadiene}. Sie ist gegen die
+  reduzierte Energie $x=(E-\alpha)/\beta$ aufgetragen und mit dem Hückel-Modell berechnet. Offene Kreise
+  markieren ihre Nullstellen, und positive Werte von $x$ sind bindend, weil $\beta$ negativ ist.}
+  \label{fig-ch20-huc-det}
+\end{figure}
+
+Bei einem größeren Molekül entwickelt niemand die Determinante von Hand, aber jedes Verfahren muss
+finden, was Abbildung~\ref{fig-ch20-huc-det} zeigt: die Werte von $x$, bei denen die Determinante
+verschwindet. Jede Nullstelle des Butadiens ist ein Vorzeichenwechsel, während die Determinante bei
+einem zweifach entarteten Niveau, etwa bei den Paaren des Benzols weiter unten, die Null berührt, ohne
+das Vorzeichen zu wechseln. Bei $x=\val{s202-bd-xa}$ hat das Polynom aus
+Gl.~\ref{eq-ch20-huc-butadiene} den Wert $+\val{s202-bd-pa}$, bei $x=\val{s202-bd-xb}$ den Wert
+$-\val{s202-bd-pb}$; dazwischen liegt also eine Nullstelle, und die Intervallhalbierung aus
+Abschnitt~\ref{sec-ch01-vdw} bestimmt sie mit jeder gewünschten Genauigkeit. Programme gehen einen
+schnelleren Weg: Sie formen die Matrix in einfachen Schritten immer wieder um, bis alle Einträge
+außerhalb der Diagonale verschwunden sind und die Eigenwerte auf der Diagonale stehen. In Python mit
+der Bibliothek NumPy passt die ganze Rechnung für Butadien in wenige Zeilen, in denen \texttt{M} für die Matrix
+$(\vect{H}-\alpha\mathbf{1})/\beta$ steht, mit einer 1 für jedes gebundene Paar:\par
+{\small\interlinepenalty=10000
+\begin{verbatim}
+import numpy as np
+N = 4                  # C-Atome
+M = np.zeros((N, N))
+for i in range(N - 1): # Bindungen
+    M[i, i + 1] = 1
+    M[i + 1, i] = 1
+x = np.linalg.eigvalsh(M)
+# E = alpha + x*beta
+print(x)
+\end{verbatim}
+}
+\noindent Die Routine liefert dieselben vier Werte von $x$. Mit einem anderen \texttt{N} oder mit einer
+zusätzlichen Bindung zwischen dem ersten und dem letzten Kohlenstoffatom behandeln dieselben Zeilen
+jede beliebige Kette und jeden Ring; Python zählt die Atome ab 0, sodass diese Bindung
+\texttt{M[0, N - 1]} und \texttt{M[N - 1, 0]} auf 1 setzt.
+
+Die vier $\pi$-Elektronen des Butadiens besetzen die beiden bindenden Orbitale; damit ist
+\begin{eqchain*}
+  E_\pi&=2(\alpha+\val{s202-bd-x1}\beta)\eqbreak
+  &\quad+2(\alpha+\val{s202-bd-x2}\beta)\eqbreak
+  &=4\alpha+\val{s202-bd-epi}\beta.
+\end{eqchain*}
+Zwei getrennte $\pi$-Bindungen wie im Ethen hätten zusammen $2(2\alpha+2\beta)=4\alpha+4\beta$. Weil
+$\beta$ negativ ist, liegen die Elektronen des Butadiens um $\val{s202-bd-deloc}|\beta|$ tiefer; diesen
+Betrag nennen wir die \term{Delokalisierungsenergie}. Sie ist die Energie, die gewonnen wird, wenn sich die
+$\pi$-Elektronen über das ganze konjugierte System verteilen, statt in isolierten Doppelbindungen zu
+bleiben. Sie stammt aus dem mittleren Glied zwischen den Atomen 2 und 3, das zwei getrennte
+Doppelbindungen ohne $\pi$-Bindung lassen. Das tiefste Orbital ist dort bindend, und das zweite, dort
+antibindend, macht diesen Gewinn nur zum Teil zunichte.
+
+\subsection{Sechs Kohlenstoffatome im Ring}
+
+Die Hückel-Matrix des Benzols hat dasselbe Muster wie die einer Kette aus sechs Atomen, mit $\alpha$
+auf der Diagonale und $\beta$ für jeden Nachbarn. Ein weiteres Paar von Einträgen $\beta$ in ihren Ecken
+verbindet Atom 6 mit Atom 1. Die $6\times6$-Determinante lässt sich wie beim Butadien nach ihrer
+ersten Zeile entwickeln, aber für einen Ring gibt es eine Abkürzung. Weil jedes Kohlenstoffatom eines
+Rings aus $N$ Atomen dieselbe Umgebung hat, wiederholen sich die Koeffizienten wie eine Welle um den
+Ring, und die Energien sind
+\begin{equation}
+  E_m=\alpha+2\beta\cos\frac{2\pi m}{N},
+  \label{eq-ch20-huc-ring}
+\end{equation}
+wobei $m$ die $N$ ganzzahligen Werte $0$, $\pm1$, $\pm2$ und so weiter annimmt; bei geradem $N$ ist der
+letzte $m=N/2$, dasselbe Orbital wie $m=-N/2$ (\ref{chl-ch20-huc-ring} leitet die Formel her). Für
+$m=0$ sind alle Koeffizienten gleich, und jede Zeile von $\vect{H}\vect{c}$ ergibt $\alpha c+\beta(c+c)$
+${}=(\alpha+2\beta)c$, das tiefste Niveau. Die ganze Zahl $m$ spielt die Rolle der Quantenzahl $m_l$
+des Teilchens auf einem Ring (Abschnitt~\ref{sec-ch16-ring}). Die Niveaus mit $+m$ und $-m$ haben aus
+demselben Grund wie dort dieselbe Energie: Sie beschreiben ein Elektron, das den Ring in der einen oder
+der anderen Richtung umläuft. Für Benzol mit $N=6$ ergeben die Kosinuswerte die Niveaus
+$\alpha+2\beta$ ($m=0$), $\alpha+\beta$ ($m=\pm1$), $\alpha-\beta$ ($m=\pm2$) und $\alpha-2\beta$
+($m=3$).
+
+\begin{example}{Das Resonanzintegral aus der Stabilisierung des Benzols}
+\label{ex-ch20-huc-benzene}
+Abschnitt~\ref{sec-ch03-formation} fand die Enthalpie des Benzols um
+\SI{\val{s202-stab}}{\kilo\joule\per\mole} tiefer als die dreier isolierter Doppelbindungen. Gesucht
+ist der Betrag des Resonanzintegrals $|\beta|$, der aus dieser Stabilisierung mit den Hückel-Niveaus
+des Benzols folgt, in $\mathrm{kJ\,mol^{-1}}$ und in Elektronenvolt.
+
+\step{Vorgehen} Die Niveaus des Benzols mit seinen sechs $\pi$-Elektronen besetzen, $E_\pi$ mit der
+Energie dreier $\pi$-Bindungen des Ethens vergleichen und die Differenz der gemessenen Stabilisierung
+gleichsetzen. Dabei wird angenommen, dass die ganze Enthalpiedifferenz von den $\pi$-Elektronen
+stammt; Änderungen der $\sigma$-Bindungen und der Ringspannung bleiben unberücksichtigt.
+
+\step{Lösung} Zwei Elektronen besetzen das Niveau $\alpha+2\beta$ und vier das Paar $\alpha+\beta$;
+also ist $E_\pi=2(\alpha+2\beta)+4(\alpha+\beta)$ ${}=6\alpha+8\beta$. Drei $\pi$-Bindungen des
+Ethens haben zusammen $3(2\alpha+2\beta)$ ${}=6\alpha+6\beta$. Die Delokalisierungsenergie beträgt
+$2|\beta|$, und gleichgesetzt mit \SI{\val{s202-stab}}{\kilo\joule\per\mole} ergibt sich
+\begin{eqchain*}
+  |\beta|&=\frac{\SI{\val{s202-stab}}{\kilo\joule\per\mole}}{2}\eqbreak
+  &=\SI{\val{s202-beta}}{\kilo\joule\per\mole}.
+\end{eqchain*}
+Da $1\ \mathrm{eV}$ pro Molekül dem Wert $eN_\mathrm{A}=\SI{\val{s202-evkj}}{\kilo\joule\per\mole}$
+entspricht, ist $|\beta|=\SI{\val{s202-beta-ev}}{\electronvolt}$.
+
+Das ist nicht das Resonanzintegral von $\mathrm{H_2^+}$ aus Abschnitt~\ref{sec-ch19-lcao}, auch wenn
+man das erwarten könnte. Jenes Integral gehört zu zwei 1s-Orbitalen und wurde berechnet; dieses
+gehört zu zwei 2p-Orbitalen des Kohlenstoffs im Bindungsabstand des Benzols und wurde an die
+Stabilität des Benzols angepasst. Abschnitt~\ref{sec-ch19-polar} hat ein drittes, ganz anderes
+$|\beta|$ für die Orbitale von Wasserstoff und Fluor an das Dipolmoment von HF angepasst. Der hier
+angepasste Wert nimmt außerdem alles auf, was das Modell weglässt, von der Abstoßung der Elektronen bis
+zur Überlappung; er ist daher ein Parameter des Modells und kein Integral, das sich mit einer Rechnung
+reproduzieren ließe.
+
+\medskip
+\step{Jetzt Sie} Sagen Sie mit diesem Wert von $|\beta|$ die Delokalisierungsenergie des Butadiens in
+$\mathrm{kJ\,mol^{-1}}$ voraus. Das ist eine Vorhersage, für die kein Messwert zum Vergleich vorliegt.
+[Ergebnis: \SI{\val{s202-yt-bd}}{\kilo\joule\per\mole}]
+\end{example}
+
+Das tiefste Orbital des Benzols hat an allen sechs Kohlenstoffatomen denselben Koeffizienten, und
+jedes besetzte Orbitalpaar verteilt seine Elektronen zusammen ebenfalls gleichmäßig; das Modell gibt
+daher allen sechs Bindungen denselben $\pi$-Bindungsanteil. Die gemessene Bindungslänge bestätigt das.
+Jede Kohlenstoff-Kohlenstoff-Bindung des Benzols ist \SI{\val{s202-r-bz}}{\pico\metre} lang und liegt
+damit zwischen der Einfachbindung des Ethans mit \SI{\val{s202-r-cc}}{\pico\metre} und der
+Doppelbindung des Ethens mit \SI{\val{s202-r-cdc}}{\pico\metre} (Abschnitt~\ref{sec-ch19-pairbond}).
+Die Thermochemie konnte die Bindungen nur als weder einfach noch doppelt beschreiben; in
+diesem Bild sind es sechs Bindungen, auf die sich drei $\pi$-Elektronenpaare verteilen.
+
+\begin{misconception}
+\textit{Manche Studierende stellen sich vor, dass Benzol zwischen seinen beiden Kekulé-Strukturen hin-
+und herspringt, wobei Einfach- und Doppelbindungen die Plätze tauschen.} Benzol hat eine einzige
+Struktur mit sechs gleichen Bindungen von \SI{\val{s202-r-bz}}{\pico\metre}. Die beiden
+Kekulé-Strukturen sind die Buchführung des Elektronenpaarbilds, das nur lokalisierte Paare zeichnen
+kann (Abschnitt~\ref{sec-ch19-pairbond}). Ihre Kombination, die jener Abschnitt Resonanz nennt,
+beschreibt einen Zustand, nicht zwei Zustände, die sich zeitlich abwechseln. Die zusätzliche
+Stabilität gehört zu diesem einen Zustand. Die Hückel-Orbitale beschreiben denselben Zustand
+unmittelbar, als delokalisierte Orbitale (Abschnitt~\ref{sec-ch20-hybrids}), die sich über den ganzen
+Ring erstrecken.
+\end{misconception}
+
+\subsection{Ringe mit abgeschlossener Schale}
+
+Jeder Ring hat nach Gl.~\ref{eq-ch20-huc-ring} dasselbe Muster von Niveaus. Es gibt ein einzelnes
+tiefstes Niveau ($m=0$) bei $\alpha+2\beta$; darüber folgen entartete Paare ($m=\pm1$, $\pm2$ und so
+weiter), und ein Ring mit einer geraden Zahl von Kohlenstoffatomen endet mit einem einzelnen obersten
+Niveau ($m=N/2$). Zwei Elektronen füllen das tiefste Niveau, und jedes Paar nimmt vier weitere auf. Ein
+Ring hat daher eine abgeschlossene Schale, in der jedes besetzte Niveau voll ist und alle Spins
+gepaart sind, wenn er 2, 6, 10, \ldots{} $\pi$-Elektronen enthält, also zwei mehr als ein Vielfaches von
+vier. Das hat schon das Ringmodell aus Abschnitt~\ref{sec-ch16-ring} gezeigt
+(\ref{chl-ch16-rin-fourn}). Das ist die \term{Hückel-Regel}, die $4n+2$-Regel. Ein planarer Ring mit
+einer solchen abgeschlossenen Schale und einer $\pi$-Energie unterhalb der offenen Kette aus denselben
+Kohlenstoffatomen heißt \term{aromatisch}. Der Standardfall ist Benzol mit sechs Elektronen und einer $\pi$-Energie, die um
+$\val{s202-bz-ht}|\beta|$ unter der des Hexatriens liegt (Tabelle~\ref{tab-ch20-huc-levels}).
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch20_02_rings}{\val{s202-fig2-alt}}{\val{s202-fig2-long}}
+  \caption{Sechs $\pi$-Elektronen schließen eine Schale ab, vier nicht. Gezeigt sind die
+  Hückel-Niveaus von Benzol (links) und von Cyclobutadien als planarem Quadrat (rechts), berechnet
+  nach Gl.~\ref{eq-ch20-huc-ring}. Sie sind in Einheiten von $|\beta|$ relativ zu $\alpha$
+  (gepunktete Linie) angegeben. Die bindenden Niveaus liegen unten, sodass die Achse $-x$ aus
+  Abbildung~\ref{fig-ch20-huc-det} zeigt. Pfeile markieren die Elektronen. Das Modell legt die Spins
+  der beiden nichtbindenden Elektronen des Cyclobutadiens nicht fest. Sie sind so gezeichnet, wie
+  die Hundsche Regel sie anordnen würde.}
+  \label{fig-ch20-huc-rings}
+\end{figure}
+
+Das Modell behandelt Cyclobutadien als ebenen quadratischen Ring aus vier Kohlenstoffatomen und zeigt
+in dieser Form, was mit vier $\pi$-Elektronen geschieht (Abbildung~\ref{fig-ch20-huc-rings}). Seine
+Niveaus nach Gl.~\ref{eq-ch20-huc-ring} mit $N=4$ sind $\alpha+2\beta$, ein nichtbindendes Paar bei
+$\alpha$ und $\alpha-2\beta$. Zwei Elektronen füllen das tiefste Niveau, und die beiden anderen müssen
+in das nichtbindende Paar. Das Modell legt diese Besetzung fest, nicht aber die Spins, denn seine
+$\pi$-Energie ist für jede Anordnung zweier Elektronen in zwei energiegleichen Orbitalen dieselbe.
+Abbildung~\ref{fig-ch20-huc-rings} zeichnet sie je eines in jedem Orbital mit parallelen Spins, wie es
+die Hundsche Regel (Abschnitt~\ref{sec-ch18-terms}) nahelegen würde. In jedem Fall ist
+$E_\pi=2(\alpha+2\beta)+2\alpha$ ${}=4\alpha+4\beta$, genau die Energie zweier $\pi$-Bindungen des
+Ethens, und der quadratische Ring gewinnt durch die Delokalisierung nichts. Er liegt sogar um
+$\val{s202-bd-deloc}|\beta|$ über dem Butadien, der offenen Kette aus denselben vier Atomen
+(Tabelle~\ref{tab-ch20-huc-levels}); der Ringschluss dieser Kette erhöht also die $\pi$-Energie; beim
+Benzol ist es umgekehrt. Ein planarer Ring mit 4, 8, 12, \ldots{} $\pi$-Elektronen und einer
+$\pi$-Energie oberhalb der seiner offenen Kette heißt \term{antiaromatisch}. Das Modell legt nahe, dass
+sich ein reales Molekül in dieser Lage verzerren oder reagieren würde, statt quadratisch zu bleiben.
+Reales Cyclobutadien ist tatsächlich ein Rechteck mit abwechselnd kurzen und langen Bindungen und
+lauter gepaarten Elektronen, und seine Beschreibung erfordert eine Rechnung, in der sich die
+Bindungslängen und mit ihnen die Werte von $\beta$ ändern können.
+
+Im Modell zeigen größere Ringe, dass die abgeschlossene Schale und nicht die Größe der
+Delokalisierungsenergie entscheidet, welche Ringe aromatisch sind. Ein planarer Ring aus acht
+Kohlenstoffatomen mit acht $\pi$-Elektronen füllt sein tiefstes Niveau und sein erstes Paar und bringt
+seine letzten beiden Elektronen dann in einem nichtbindenden Paar bei $\alpha$ unter. Seine
+Delokalisierungsenergie gegenüber vier Doppelbindungen beträgt $\val{s202-r8-deloc}|\beta|$ und ist
+nicht null, doch er teilt die offene Schale des Cyclobutadiens und ist daher nicht aromatisch. Ein
+planarer Ring aus zehn Kohlenstoffatomen mit zehn $\pi$-Elektronen füllt zwei Paare vollständig und
+gewinnt mit abgeschlossener Schale $\val{s202-r10-deloc}|\beta|$. Die Hückel-Regel sortiert Ringe
+demnach nach ihrer Elektronenzahl und nicht nach der Größe ihrer Delokalisierungsenergie.
+
+\subsection{Längere Ketten, kleinere HOMO-LUMO-Abstände}
+
+Für Ketten gibt es eine eigene Formel; für eine Kette aus $N$ Kohlenstoffatomen lauten die
+Hückel-Niveaus
+\begin{equation}
+  E_n=\alpha+2\beta\cos\frac{n\pi}{N+1},
+  \label{eq-ch20-huc-chain}
+\end{equation}
+mit $n=1,2,\ldots,N$. Sie ergibt $\alpha\pm\beta$ für Ethen und die vier oben gefundenen Niveaus des
+Butadiens. Auch die Koeffizienten folgen einem Muster: $c_j$ ist proportional zu $\sin(nj\pi/(N+1))$.
+Das sind die stehenden Wellen eines Teilchens im Kasten, an den Atomen abgetastet, wenn der Kasten
+$N+1$ Bindungslängen lang ist und damit eine Bindungslänge über jedes endständige Kohlenstoffatom
+hinausreicht; diesen Kasten hat Abschnitt~\ref{sec-ch15-box} für $\beta$-Carotin verwendet.
+
+Eine neutrale Kette mit einer geraden Zahl $N$ von Kohlenstoffatomen hat ein $\pi$-Elektron pro Atom;
+ihre $N$ Elektronen füllen ihre Niveaus also bis $n=N/2$, dem HOMO, und das nächste Niveau,
+$n=N/2+1$, ist das LUMO (Abschnitt~\ref{sec-ch15-box}). Die Energie zwischen beiden ist der
+\term{HOMO-LUMO-Abstand} (engl. \engl{\textit{HOMO--LUMO gap}}), also die kleinste Energie, mit der sich ein
+$\pi$-Elektron in ein leeres Orbital heben lässt. Tabelle~\ref{tab-ch20-huc-levels} stellt die Abstände
+mit den übrigen Ergebnissen dieses Abschnitts zusammen. Der Abstand fällt von
+$\val{s202-gap2}|\beta|$ für Ethen auf $\val{s202-gap4}|\beta|$ für Butadien und
+$\val{s202-gap6}|\beta|$ für Hexatrien, und für lange Ketten nähert er sich $2\pi|\beta|/(N+1)$
+(\ref{chl-ch20-huc-gap}). Im Kastenmodell aus Abschnitt~\ref{sec-ch15-box} schrumpft der Abstand erwartungsgemäß
+auf dieselbe Weise mit der Kettenlänge, weil beide Modelle die Kette als gleichförmig
+behandeln. Mit diesem Kasten beträgt der Abstand im Kastenmodell, bezogen auf den des Ethens,
+$3/(N+1)$, also \val{s202-box4} für Butadien und \val{s202-box6} für Hexatrien; die entsprechenden
+Hückel-Verhältnisse betragen \val{s202-rel4} und \val{s202-rel6}.
+
+\begin{table*}[!tb]
+  \centering
+  \caption{Pro Kohlenstoffatom senkt die Delokalisierung die $\pi$-Energie des Benzols stärker als
+  die jeder Kette, und der HOMO-LUMO-Abstand einer Kette schrumpft, je länger sie wird. Die Tabelle
+  nennt Hückel-Ergebnisse für neutrale Moleküle mit einem $\pi$-Elektron pro Kohlenstoffatom. Die
+  Delokalisierungsenergie ist auf isolierte Doppelbindungen bezogen.}
+  \label{tab-ch20-huc-levels}
+  \tablefont
+  \begin{tabular}{@{}lrlrr@{}}
+    \toprule
+    Molekül & C-Atome & Gesamte $\pi$-Energie & Delokalisierungsenergie/$|\beta|$ & HOMO-LUMO-Abstand/$|\beta|$\\
+    \midrule
+    Ethen & 2 & $2\alpha+2\beta$ & 0 & \val{s202-gap2}\\
+    Butadien & 4 & $4\alpha+\val{s202-bd-epi}\beta$ & \val{s202-bd-deloc} & \val{s202-gap4}\\
+    Hexatrien & 6 & $6\alpha+\val{s202-ht-epi}\beta$ & \val{s202-ht-deloc} & \val{s202-gap6}\\
+    $\beta$-Carotin-Kette & \val{s202-car-N} & $\val{s202-car-N}\alpha+\val{s202-c22-epi}\beta$ & \val{s202-c22-deloc} & \val{s202-gap22}\\
+    Benzol & 6 & $6\alpha+8\beta$ & 2 & 2\\
+    Cyclobutadien & 4 & $4\alpha+4\beta$ & 0 & 0\\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+Längere konjugierte Ketten absorbieren demnach Licht größerer Wellenlänge; diese Ordnung steht hinter
+den Farben der Carotinoide. $\beta$-Carotin hat eine Kette aus \val{s202-car-N} Kohlenstoffatomen mit
+\val{s202-car-cc} konjugierten Doppelbindungen. Es absorbiert am stärksten im Blauen, bei
+\SI{\val{s202-car-lam}}{\nano\metre} in Hexan, und sieht daher orange aus. Die Hückel-Kette aus
+\val{s202-car-N} Kohlenstoffatomen hat den kleinsten Abstand der Ketten in
+Tabelle~\ref{tab-ch20-huc-levels}, im Einklang mit dieser Ordnung.
+
+Die Energien selbst fallen jedoch viel zu klein aus. Mit dem thermochemischen $|\beta|$ aus
+Beispiel~\ref{ex-ch20-huc-benzene} beträgt der Abstand $2|\beta|$ des Benzols
+\SI{\val{s202-bzgap-ev}}{\electronvolt}, was nach Gl.~\ref{eq-ch00-uni-photon} einer Wellenlänge von
+\SI{\val{s202-bzgap-nm}}{\nano\metre} im nahen Infrarot entspricht. Benzol ist farblos; seine
+schwächste Bande (\SI{\val{s202-bz-lam}}{\nano\metre} in Cyclohexan) liegt bei
+\SI{\val{s202-bz-ev}}{\electronvolt}, dem \val{s202-bz-ratio}-Fachen des Hückel-Abstands. Der eine
+Übergang eines einfachen Modells ist in mehrere Banden aufgespalten, die
+Abschnitt~\ref{sec-ch16-ring} auf die Abstoßung zwischen den $\pi$-Elektronen und auf die Anziehung
+der sechs Atome rund um den Ring zurückgeführt hat. Für die Kette aus \val{s202-car-N}
+Kohlenstoffatomen ergibt dasselbe $|\beta|$ einen Abstand von \SI{\val{s202-car-gap-ev}}{\electronvolt},
+während $\beta$-Carotin bei \SI{\val{s202-car-ev}}{\electronvolt} absorbiert, dem
+\val{s202-car-ratio}-Fachen.
+
+Aus diesen Faktoren folgen zwei Lehren, eine über den Parameter und eine über die Kette. Ein einziger
+Wert von $\beta$ kann nicht zugleich Stabilisierungsenergien und Spektren beschreiben. Hebt man ein Elektron in
+ein leeres Orbital, so ändert sich die Abstoßung zwischen den Elektronen viel stärker als beim
+Vergleich zweier Grundzustände, und das Modell hat diese Abstoßung in seinen Parametern versteckt. Der
+thermochemische Wert enthält außerdem die Änderungen der $\sigma$-Bindungen, die
+Beispiel~\ref{ex-ch20-huc-benzene} beiseitegelassen hat. Zudem ist der Faktor für die lange Kette
+größer als für Benzol, weil sich der Abstand der gleichförmigen Kette zu schnell schließt. Der Grund,
+den Abschnitt~\ref{sec-ch15-box} für den offen bleibenden Abstand des $\beta$-Carotins angegeben hat,
+ist der Wechsel kürzerer und längerer Bindungen in einem langen Polyen; in diesem Modell
+bedeutete dieser Wechsel zwei abwechselnde Werte von $\beta$. Abschnitt~\ref{sec-ch20-hartreefock}
+beseitigt die festen Parameter, indem er das Feld berechnet, das jedes Elektron spürt. Verlässlich
+liefert das Hückel-Modell Muster, nicht absolute Energien: die Reihenfolge der Niveaus, ihre
+Entartungen und Knoten, die Hückel-Regel und die Richtung der Trends mit der Größe.

@@ -1,0 +1,53 @@
+{
+  "checker": "build",
+  "section": "3.1",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_build.md": "2cf99a0fbd52ef4a26dfc5bc5f3631ad508a1efefb6b6c853db49883a0d13233",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a",
+    "work/ch03/03-01/packet.md": "c832c6ce650ec726cb49c49af6f161e5a015ec310fc53b3f67c01f056e343ffa"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s31/src/ch03_01.tex",
+      "line": 34,
+      "quote": "The superscript $^\\circ$ marks every quantity that refers to standard states, such as $p^\\circ$ and $\\Delta H^\\circ$.",
+      "problem": "In the HTML edition every standard-state mark is MathML <msup>…<mo>∘</mo></msup>, the character U+2218 RING OPERATOR (21 occurrences on Ch3.S1.html), not a degree-like standard-state sign; screen readers may speak it as \"ring operator\" or \"composed with\", so p° may not be announced as a standard quantity. Not tested with NVDA/JAWS/VoiceOver. This is book-wide (the packet keeps ^\\circ so the editor can change it globally), not a fault of this section.",
+      "rule": "figures_and_accessibility.md §7 (math read correctly by assistive technology); packet §4 asks how a screen reader announces ^\\circ",
+      "suggested_fix": "Editor-level decision: test p° with a screen reader; if it is misread, map the standard-state superscript to a single character in the HTML binding (for example U+00B0) or introduce a book-wide macro, as notation.md allows the editor to decide.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B2",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s31/src/ch03_01.tex",
+      "line": 97,
+      "quote": "\\begin{tabular}{@{}lcc@{}}",
+      "problem": "The two numeric columns of Table 3.1 are centered, so in the print PDF (page 39) the decimal points do not line up (77.35 sits under 239.83 shifted by a digit; 5.58 under 23.33). Every other table in the sandbox uses r columns, which align the decimals here because each column has two decimals throughout.",
+      "rule": "formatting.md §8 (numbers aligned on the decimal point in print)",
+      "suggested_fix": "\\begin{tabular}{@{}lrr@{}}",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s31/src/ch03_01.tex",
+      "line": 99,
+      "quote": "$\\Delta_\\mathrm{vap}H$/(\\si{\\kilo\\joule\\per\\mole})",
+      "problem": "At 320 px the HTML column heading wraps right after the opening parenthesis, printing \"ΔvapH/(\" on one line and \"kJ mol−1)\" on the next; readable, but the slash and parenthesis are text outside the math, which allows the break. No horizontal scrolling results.",
+      "rule": "formatting.md §8 (column headings in quantity calculus); figures_and_accessibility.md §7",
+      "suggested_fix": "Set the whole heading as one math piece, for example $\\Delta_\\mathrm{vap}H/(\\mathrm{kJ\\,mol^{-1}})$, so it breaks before the slash or not at all.",
+      "confidence": "medium"
+    }
+  ]
+}

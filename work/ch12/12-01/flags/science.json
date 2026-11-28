@@ -1,0 +1,143 @@
+{
+  "checker": "science",
+  "section": "12.1",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8 (first 16 hex of SHA-256)",
+    "spec/voice_textbook.md": "2148fd21c49a01c9",
+    "spec/style_guide.md": "4c262089ffeca856",
+    "spec/formatting.md": "8c8d3294f5bd2eb1",
+    "spec/notation.md": "65d0986ccb1a77c7",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2",
+    "agents/checker_science.md": "7fd4ff72a944d016",
+    "work/prompts/checker_common_v4.md": "a75fd9395ac28cca"
+  },
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "error",
+      "file": "src/ch12_01.tex",
+      "line": 384,
+      "quote": "$\\kappa M/(\\rho C_{V,\\mathrm{m}})$, called the thermal diffusivity, measures how fast a difference in temperature spreads.",
+      "problem": "The thermal diffusivity is kappa/(rho c_p), with the heat capacity at constant pressure, i.e. kappa M/(rho C_p,m); the quantity in the text uses C_V,m and is larger by C_p/C_V (5/3 for a monatomic gas). It is also kappa M/(rho C_p,m), not the C_V form, that sets how fast a temperature difference spreads in a gas at constant pressure. A student would learn a wrong definition.",
+      "rule": "checker_science.md (statements of fact true as stated)",
+      "suggested_fix": "Drop the name and the spreading claim for this quantity, e.g. \"In the same way, $\\kappa M/(\\rho C_{V,\\mathrm{m}})$ is the counterpart of $\\eta/\\rho$ for energy.\" (The next sentence, which compares energy with momentum, still reads correctly.) Alternatively keep the name with its correct form, $\\kappa M/(\\rho C_{p,\\mathrm{m}})$, and say that the ratio uses $C_{V,\\mathrm{m}}$ instead.",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "error",
+      "file": "src/ch12_01.tex",
+      "line": 9,
+      "quote": "kinetic model of Section~\\ref{sec-ch01-speeds} accounts for both differences with the masses of the molecules and the energy each of them carries.",
+      "problem": "Mass and heat capacity alone do not account for the differences. From kappa proportional to v_mean C_V,m/sigma: mass and C_V,m alone give kappa(He)/kappa(N2) = 1.6 (measured 6.0) and kappa(Ar)/kappa(N2) = 0.50 (measured 0.69). Adding the cross-sections (Svehla) brings these to 3.5 and 0.58, and the rest is the kappa M/(eta C_V,m) effect discussed later (2.5 against 1.95). For helium the smaller size is a larger factor (2.2) than the heat-capacity factor. Line 183-184 (\"Light helium atoms, fast at any temperature, conduct best of all.\") gives the same one-sided reason. The In practice box concedes size for argon, but the lead and line 184 do not.",
+      "rule": "checker_science.md (statements of fact true as stated)",
+      "suggested_fix": "Line 9: \"accounts for both differences with the masses and sizes of the molecules and the energy each of them carries\" (or \"explains the direction of both differences\"). Line 183-184: \"Helium atoms, light and small, conduct best of all.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "src/ch12_01.tex",
+      "line": 349,
+      "quote": "The likely reason is that real molecules are not hard spheres. Their repulsion is soft, so faster collisions bring the centers closer together before the molecules turn back, and the effective diameter shrinks as the temperature rises.",
+      "problem": "Soft repulsion alone gives an exponent of about 0.67 (1/2 + 2/12 for an r^-12 wall), close to helium's 0.69. Argon (0.80) and nitrogen (0.74) are steeper, and the order He < N2 < Ar follows the well depths (eps/k 10, 71, 93 K in Svehla). Their local slopes also fall with temperature (Ar 0.88 at 200-250 K to 0.71 at 650-700 K; N2 0.82 to 0.67), while helium's stays near 0.68-0.70. That is the signature of attraction: at low temperature attractions pull slow molecules into collisions they would otherwise miss, which enlarges the effective cross-section, and this effect fades as T rises. The text gives only half of the hedged explanation, and \"The measured curves are nearly straight\" (line 368) hides the falling slopes that show the other half.",
+      "rule": "checker_science.md (statements true as stated)",
+      "suggested_fix": "Add one hedged clause, e.g. \"...and the effective diameter shrinks as the temperature rises. Attractions add to this at low temperature, where they draw slow molecules into collisions they would otherwise miss; helium, with the weakest attractions, has the smallest exponent.\" The packet limits potentials to soft repulsion, but attractions are already familiar from the van der Waals a of Chapter 1, so no potential is needed.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S4",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "src/ch12_01.tex",
+      "line": 310,
+      "quote": "the viscosity of helium changes by less than \\val{s121-he-rise-pct}\\%.",
+      "problem": "The rise computed from the registry is 0.851 percent, printed as 0.85. \"Less than\" a value that is the rounded rise itself is false (0.851 > 0.85).",
+      "suggested_fix": "\"...changes by only \\val{s121-he-rise-pct}\\%\" (or print a bound such as 1% from the script).",
+      "confidence": "high"
+    },
+    {
+      "id": "S5",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "src/ch12_01.tex",
+      "line": 339,
+      "quote": "molecular diameters, and the molecules spend a noticeable share of their time in collision.",
+      "problem": "In the hard-sphere picture the text uses, collisions take no time. The standard reason for the dense-gas rise is that the molecular size is no longer negligible against lambda (an assumption of the Derivation), so in each collision momentum also jumps across one diameter, on top of what the free flights carry. The \"time in collision\" picture is defensible for real molecules but is not the mechanism the text's own model points to.",
+      "suggested_fix": "\"...is only 3.4 molecular diameters, so the size of the molecules is no longer small against the distance they travel, an assumption of Derivation 12.1.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "src/ch12_01_solutions.tex",
+      "line": 9,
+      "quote": "The labeled molecules differ from the others only by their label, so they diffuse with the self-diffusion coefficient,",
+      "problem": "The label here is a mass difference (15N2 in 14N2, 30 against 28), and the Table 12.1 note uses exactly this kind of mass difference to explain why helium's 3He-4He D is not self-diffusion (it raises rho D/eta by about 8%). For 15N2 the reduced-mass effect lowers D by only about 1.7%, so the answer stands, but \"only by their label\" reads as contradicting the table note.",
+      "suggested_fix": "\"The labeled molecules are only slightly heavier than the others, so they diffuse, to within about 2 percent, with the self-diffusion coefficient,\" (any number through the script).",
+      "confidence": "medium"
+    },
+    {
+      "id": "S7",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "src/ch12_01_solutions.tex",
+      "line": 104,
+      "quote": "Dividing the elementary estimate by it, $m$, $T$ and $d$ all cancel,",
+      "problem": "Verified: with Section 1.2's unrounded diameters the ratio is 32/(15 pi) = 0.679 for all five gases (the script's assertion holds), and the formula is the one ch01_02.py uses. A student who uses the printed three-figure diameters of Table 1.x gets 0.676 (He) to 0.680 (N2, O2). The claim is right, but a student checking it numerically sees a small spread that the solution does not explain.",
+      "suggested_fix": "Add one clause to (b): \"(the rounded diameters of the table reproduce it to within their rounding)\".",
+      "confidence": "high"
+    },
+    {
+      "id": "S8",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "src/ch12_01.tex",
+      "line": 187,
+      "quote": "Double-glazed windows are often filled with argon instead of air.",
+      "problem": "The statement is true (argon is the standard fill gas of insulating glass units, krypton for narrow gaps), and the 16 mm gap and 20 K are labeled illustrative. It has no registry source, though formatting.md section 5 asks In practice boxes to record their sources in the registry.",
+      "rule": "formatting.md section 5 (In practice: sources go to the registry)",
+      "suggested_fix": "Keep the sentence and add a source to the registry, e.g. the ASHRAE Handbook of Fundamentals chapter on fenestration or the US Department of Energy's Energy Saver page on window types.",
+      "confidence": "high"
+    },
+    {
+      "id": "S9",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "src/ch12_01_solutions.tex",
+      "line": 84,
+      "quote": "the rotational energy that makes up part of the heat capacity of nitrogen does not depend on how fast a molecule moves, so it gains no such advantage.",
+      "problem": "The explanation is correct. It is Eucken's argument (A. Eucken, Phys. Z. 14, 324 (1913)): translational energy is transported with factor 5/2 and internal energy with about 1. That gives (5/2 x 3R/2 + R)/(5R/2) = 1.90 for N2, against the 1.95 printed. The only gap is that it has no source in the registry; the writer note marks it as the writer's own reading.",
+      "suggested_fix": "Keep the text and record the Eucken 1913 source (or Hirschfelder, Curtiss and Bird, Molecular Theory of Gases and Liquids, 1954) in the registry.",
+      "confidence": "high"
+    },
+    {
+      "id": "S10",
+      "category": "style",
+      "severity": "should-fix",
+      "file": "src/ch12_01.tex",
+      "line": 327,
+      "quote": "\\textit{Many students expect a gas to become more viscous when it is compressed,",
+      "problem": "Outside my categories: the misconception opener must be \"Some students ...\" or another form, never \"Many students\" (OS, 2026-11-13). The packet's suggested wording predates that rule.",
+      "rule": "style_guide.md section 9; formatting.md section 5",
+      "suggested_fix": "\\textit{Some students expect a gas to become more viscous when it is compressed, ...}",
+      "confidence": "high"
+    },
+    {
+      "id": "S11",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "compute/ch12/ch12_01.py",
+      "line": 300,
+      "quote": "kt300 = 1.380649e-23 * 300.0",
+      "problem": "Outside my categories: the Boltzmann constant is typed by hand instead of using KB = const(\"k_B\") from the registry (CLAUDE.md hard rule 1). The value is the exact SI value, so no printed number changes.",
+      "rule": "CLAUDE.md hard rule 1",
+      "suggested_fix": "kt300 = KB * 300.0",
+      "confidence": "high"
+    }
+  ]
+}

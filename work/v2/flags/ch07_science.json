@@ -1,0 +1,68 @@
+{
+  "checker": "science",
+  "section": "Chapter 7 (version 2 diff, sandbox sandboxes/v2c07)",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "05672ad60e3a7705ffdcfc4f38324076048aed66c4989a512f2f097447c54ba2",
+    "spec/formatting.md": "cac7f46d71128147999ee9be698ff968e8bcbb2cd57bd2ce297b814ad2c87421",
+    "spec/notation.md": "9dbec84246290b168810166024f03ca155f2a5ee6de2186585ce7f37759c146a",
+    "spec/figures_and_accessibility.md": "f0953a02d23e0c7aa88ec031aa548494f85091e37971942430fe509aeb4982cb",
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "work/v2/prompts/checkers.md": "4210bccad23f3099e835cfb08e96574dad7c8f3e0da508fe9189f5e94482fc31",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05ea895c4a9f28b9b6c352079a2ba70cecf7224e4d1c921854",
+    "work/v2/decisions.md": "874794a355cf865b76eceb97b4adb52d38e10b275c2a0e48c22bdde6d037f087",
+    "process_diary_v2.md": "9ff7d27fe122d49d6733b7cf14d3821cdfce23e9fe5243d390e26f36bd62474a"
+  },
+  "notes": "Read every changed passage of ch07_*.tex (word diff against git show v1.0) and of compute/ch07/*.py, with the changelog and triage. Re-derived: the y -> x rewrite of Derivation 7.2, Eqs. 7.8-7.9, the x ln x Math note and the slope argument (unchanged mathematics); the PC-726 state-function sentence; the lever-rule Math note (n(l)(z-x) = n(g)(y-z) follows); the ln(1-x) tangent note; V*_m,A Pi = -RT ln x_A ~ RT x_B on one line; the PC-099 common-tangent sentences against the 7.1 intercept construction; the phase-rule wording (PC-096); Key ideas of 7.3 and 7.4; PC-578 (gamma = p_J/(x_J p_J*), the Raoult factor); PC-686 (exp of the mean of logs is the geometric mean); the Fig. 7.4 caption and long description against the plotting code (the water Henry line runs from x_ethanol = 1, slope against x_water); the Fig. 7.10 long description (I = 3b for CaCl2; -2(0.510)(0.15)^0.5 = -0.395); the lysozyme formula C613H951N193O185S10 summed with the CIAAW weights (14305.1 g/mol); P7.6(b) Delta G ~ Delta mu Delta n; the two conceptual answers (K_f/K_b from Delta_fus S vs Delta_vap S; the minimum-boiling azeotrope goes over the top, so an ethanol-rich feed leaves ethanol in the still). The five ch07 scripts were rerun in a scratch copy of the sandbox (compute, registry): all asserts pass and the five compute/out files are byte-identical to the sandbox's. No error found inside Chapter 7; the one real ripple is in Chapter 26.",
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "book/src/ch26_02.tex",
+      "line": 392,
+      "quote": "the entropy of mixing of Eq.~\\ref{eq-ch07-idl-smix}, which writes the mole fractions of the gases as $y_\\mathrm{J}$.",
+      "problem": "Ripple of OS [055]/PC-069: version 2 writes Eq. 7.9 (eq-ch07-idl-smix) with x_J, so this sentence of 26.2 now states something false about the equation it cites; the same text is in sandboxes/v2c26/src/ch26_02.tex. The Chapter 7 changelog's 'Needed elsewhere' does not list it.",
+      "rule": "work/v2/prompts/checkers.md (e); notation.md section 3 (x_B everywhere, y_B only for a vapor beside its liquid)",
+      "suggested_fix": "Delete the clause \", which writes the mole fractions of the gases as $y_\\mathrm{J}$\" (the display above it already matches Eq. 7.9); route to the Chapter 26 editor.",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "notation",
+      "severity": "suggestion",
+      "file": "book/src/ch26_01_solutions.tex",
+      "line": 128,
+      "quote": "$y_\\mathrm{A}=y_\\mathrm{B}=\\tfrac{1}{2}$, Eq.~\\ref{eq-ch07-idl-smix} gives",
+      "problem": "Same ripple: a gas-only mixture written with y next to a citation of Eq. 7.9, which now uses x; harmless arithmetic, but the symbol no longer matches the cited equation (also in sandboxes/v2c26).",
+      "rule": "notation.md section 3",
+      "suggested_fix": "$x_\\mathrm{A}=x_\\mathrm{B}=\\tfrac{1}{2}$ (Chapter 26 editor).",
+      "confidence": "high"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c07/src/ch07_04.tex",
+      "line": 286,
+      "quote": "By the tangent construction of Section~\\ref{sec-ch07-partial}, applied to the Gibbs energy, the intercepts of this tangent give the chemical potentials of the two components, measured from those of the pure liquids",
+      "problem": "New PC-099 text. The 7.1 construction gives partial molar quantities as intercepts only for a molar quantity (V_m against x_B); the plot here is introduced as 'a plot of Delta_mix G against composition' with no 'per mole'. For the extensive Delta_mix G the intercepts are n(mu_J - mu_J*), not mu_J - mu_J*. The equal-chemical-potential conclusion is right either way.",
+      "rule": "agents/checker_science.md (true as stated, conditions stated)",
+      "suggested_fix": "\"applied to the Gibbs energy of mixing per mole of mixture\" (or write Delta_mix G/n at line 281).",
+      "confidence": "medium"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c07/src/ch07_03_solutions.tex",
+      "line": 7,
+      "quote": "so the liquid and solid lines meet at a shallow angle, and a similar drop moves their crossing much further.",
+      "problem": "New conceptual answer (D47). Its physics is right (Delta T = drop / Delta_trs S; Delta_fus S is about one fifth of Delta_vap S), but the drop is not 'similar': RT x_B is smaller at 273 K than at 373 K, and the section itself prints 22.8 against 31.2 J/mol for the same mole fraction (s73-pic-dropf, s73-pic-dropb). The difference strengthens the argument.",
+      "rule": "agents/checker_science.md (true as stated)",
+      "suggested_fix": "\"and an even somewhat smaller drop moves their crossing much further\"; optional.",
+      "confidence": "low"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "checker": "science",
+  "section": "6.1",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "c242c0a5c0e9f09982d0f3472698ebb381ab8918e61cfdbc6fc9609693a0289e",
+    "spec/style_guide.md": "f509b7da681d6e27c1fabf72bbe6b6095e60e4c6435c8eeda2dd7735cb86a0ea",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch06/06-01/packet.md": "1f4625aa7a94c8665516da912871d4753c1e47f8352a485ee1482ca1cd9ca8c3",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb"
+  },
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s61/compute/ch06/ch06_01.py",
+      "line": 581,
+      "quote": "gdl = kp[0]  (plotted: graphite-diamond-liquid triple point at 4100 K, 12.5 GPa, error bars 200 K and 1 GPa); text, ch06_01.tex line 382-385: \"a triple point first estimated at 4100 K and 12.5 GPa, uncertain by 200 K and 1 GPa, and later experiments place its temperature between 4400 and 4800 K\"",
+      "problem": "The figure, its caption and long description plot only the superseded first estimate (4100 K), whose error bars do not reach the 4400-4800 K that the text itself gives as the later result. Joined by a straight dashed line to the 5000 K, 10 MPa triple point, this old value makes the graphite melting line fall steeply with pressure (about 900 K over 12.5 GPa), a shape that is an artifact of the choice of point; the registry's own row (melting maximum near 4600 K at 6-7 GPa) shows the real shape is different and unsettled.",
+      "rule": "checker_science.md (figure shows what the text says); packet §10 (carbon diagram only from sourced, labeled points)",
+      "suggested_fix": "Plot the triple point at the later range (for example a horizontal bar from 4400 to 4800 K at 12.5 GPa), or show both and say which is which, and say in the caption and long description that the dashed lines between estimated points are straight-line guides whose shape is not known.",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s61/src/ch06_01.tex",
+      "line": 119,
+      "quote": "and under its critical pressure, \\SI{\\val{s61-w-pc}}{\\bar}, at \\SI{\\val{s61-w-Tc}}{\\kelvin}.",
+      "problem": "At the critical point the vaporization enthalpy is zero and liquid and vapor are identical, so water does not boil there in any observable sense; the section itself says the surface between the phases disappears there (line 259). Calling the critical point a boiling point blurs the very end point the section teaches. (The packet proposed this wording, but the physics is off at that one point.)",
+      "rule": "checker_science.md (true as stated)",
+      "suggested_fix": "Give a point just below the critical point from the registry (for example the boiling point under 200 bar), or say that the boiling points run up to the critical point, where the distinction between liquid and vapor vanishes.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s61/src/ch06_01.tex",
+      "line": 358,
+      "quote": "Heats of combustion and heat capacities measured on both solids place the boundary between them at \\SI{\\val{s61-rj-298}}{\\giga\\pascal}",
+      "problem": "Heats of combustion and heat capacities fix the Gibbs energy difference at 1 atm only; placing the boundary at 1.6 GPa also needs the molar volumes (and compressibilities) of the two solids, as the preceding paragraph explains. The caption's \"calculated from calorimetric data on the two solids\" has the same gap.",
+      "rule": "checker_science.md (true as stated)",
+      "suggested_fix": "\"Heats of combustion, heat capacities, and densities measured on both solids place the boundary ...\"; caption: \"calculated from calorimetric and density data\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s61/src/ch06_01.tex",
+      "line": 299,
+      "quote": "Near its critical pressure, supercritical carbon dioxide changes its density several-fold for a modest change of pressure.",
+      "problem": "In the supercritical rows of the table the largest change for a modest step is 2.2-fold (75 to 100 bar, the text's own value s61-sc-75-100); \"several-fold\" overstates it. The same phrase recurs in the P1 solution (ch06_01_solutions.tex line 77).",
+      "rule": "style_guide.md §4 (claims carry the number they rest on)",
+      "suggested_fix": "\"... more than doubles its density between 75 and 100 bar\" or \"changes its density about twofold\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "S5",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s61/src/ch06_01.tex",
+      "line": 395,
+      "quote": "Diamond therefore persists as a metastable form (Section~\\ref{sec-ch06-criterion}), unstable on the diagram and stable in every practical sense.",
+      "problem": "A metastable phase is not unstable: it is stable against small fluctuations and only not the lowest-Gibbs-energy form. Calling it \"unstable\" in the same sentence as \"metastable\" mixes the two terms that Sections 6.2 and 6.4 need to keep apart.",
+      "rule": "checker_science.md (true as stated)",
+      "suggested_fix": "\"... not the stable form on the diagram, yet stable in every practical sense.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s61/src/ch06_01.tex",
+      "line": 146,
+      "quote": "which is why the triple point of water served to define the kelvin (Section~\\ref{sec-ch01-ideal}).",
+      "problem": "Section 1.1 says only that the triple point lies at 273.16 K on the thermodynamic scale; it never says the triple point defined the kelvin, so the cross-reference points to a statement that is not there. The past tense \"served\" is correct (the kelvin has been defined through the Boltzmann constant since 2019), but a reader cannot tell that from the text.",
+      "rule": "checker_science.md (true as stated)",
+      "suggested_fix": "\"... served to define the kelvin until 2019\" and drop the cross-reference, or point to a section that states it.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S7",
+      "category": "originality",
+      "severity": "should-fix",
+      "file": "sandboxes/s61/src/ch06_01.tex",
+      "line": 18,
+      "quote": "A \\term{phase} is a form of matter that is uniform throughout, both in chemical composition and in physical state.",
+      "problem": "Outside my categories: this is nearly word for word the definition in Atkins's Physical Chemistry (\"a form of matter that is uniform throughout in chemical composition and physical state\"). The idea is standard (IUPAC), but CLAUDE.md rule 4 forbids copying commercial wording.",
+      "rule": "CLAUDE.md hard rule 4",
+      "suggested_fix": "Reword in the book's own terms, for example: \"A phase is a region of matter with the same composition and the same physical state everywhere in it.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s61/src/ch06_01.tex",
+      "line": 371,
+      "quote": "graphite--diamond line (\\val{s61-rj-Tlo} to about \\SI{\\val{s61-rj-T2}}{\\kelvin}) is calculated",
+      "problem": "Outside my categories: the caption says the solid segment runs to about 470 K, while the long description (s61-fk-long) says it is drawn solid between 273 and 475 K; the script ends it at T_rj_end, about 475 K. Same feature, two numbers.",
+      "rule": "formatting.md §7 (one value, one source)",
+      "suggested_fix": "Use one value in both, either the paper's 470 K or the computed end point.",
+      "confidence": "high"
+    },
+    {
+      "id": "S9",
+      "category": "notation",
+      "severity": "suggestion",
+      "file": "sandboxes/s61/src/ch06_01.tex",
+      "line": 231,
+      "quote": "liquid fills a fraction $x$ of the volume",
+      "problem": "Outside my categories: a bare x for the volume fraction of liquid is not in notation.md, where x_B is the mole fraction in a liquid; in a liquid-vapor example a student can read x as the mole fraction. The same symbol is used in the P3 solution.",
+      "rule": "CLAUDE.md hard rule 2; notation.md §3",
+      "suggested_fix": "Write the fraction in words, or propose a symbol in the writer note for the Chapter 6 batch.",
+      "confidence": "medium"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "checker": "numbers",
+  "section": "9.3",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8",
+    "spec/voice_textbook.md": "d2174e417d4fda4a",
+    "spec/style_guide.md": "5de0824fb225ab24",
+    "spec/formatting.md": "e1e9905d9a69cc37",
+    "spec/notation.md": "7ce46e3172372278",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2",
+    "agents/README.md": "6b4a2f7b0c226f13",
+    "agents/checker_numbers.md": "8c4424b43e9d5a13",
+    "agents/flag_schema.json": "68668c2407e70d56",
+    "work/prompts/checker_common_v3.md": "1034fe954e71b888",
+    "work/ch09/09-03/packet.md": "1e92419dcfa0acc6"
+  },
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s93/src/ch09_03.tex",
+      "line": 98,
+      "quote": "An AA alkaline cell at \\SI{\\val{s93-aa-V}}{\\volt} delivers about \\SI{\\val{s93-aa-C}}{\\ampere\\hour} at a low current, which makes \\SI{\\val{s93-aa-Wh}}{\\watt\\hour}, or \\SI{\\val{s93-aa-E}}{\\kilo\\joule}.",
+      "problem": "4.5 W h (16 kJ) is the nominal 1.5 V times the 3.0 A h capacity, but the cell delivers that capacity while its voltage falls from about 1.5 V to the 0.8 V cutoff. The same Energizer E91 datasheet (Form EBC-1102Q, p. 1, chart 'Constant Power Performance') shows about 3,800 mW h at the lowest drain, so the stated delivered energy is about 18 percent too high. The CR2032 figure is barely affected (its working voltage at 0.19 mA is 2.9 V against 3.0 V nominal). The misconception's message survives (the ratio becomes about 0.2 instead of 0.17).",
+      "rule": "checker_numbers.md: a source that does not support the value; style_guide.md §4",
+      "suggested_fix": "Either say it in words as a nominal figure (\"which at its nominal voltage makes 4.5 W h\"), or add the datasheet's constant-power value (about 3.8 W h at the lowest drain, read from the chart) to the registry and print the energy and the ratio from it.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s93/compute/ch09/ch09_03.py",
+      "line": 255,
+      "quote": "co_Fe = rnd(E_fe + t_fe / 1000, 2)\nco_drive = rnd(co_O2 - co_Fe, 2)",
+      "problem": "The corrosion driving potential is rounded twice. The unrounded values are E(O2/H2O) = 0.80485 V and E(Fe2+/Fe) = -0.44 - 0.17748 = -0.61748 V, so the drive is 1.4223 V, which prints as 1.42 V. Rounding Fe to -0.62 first (a tie, -0.6175, resolved upward) and then 0.805 + 0.62 = 1.425 (another tie, resolved upward) gives the printed 1.43 V and 276 kJ per mole (the single-rounded values are 1.42 V and 274 kJ). The pH 4.5 case of E9.4 is unaffected (1.570 V either way).",
+      "rule": "formatting.md §7 (the compute script rounds once, from the inputs)",
+      "suggested_fix": "co_drive = rnd(E_o2 + (t_po2 - t_pH)/1000 - (E_fe + t_fe/1000), 2) and s93-co-drive-G from it: 1.42 V and 274 kJ. The printed line 0.805 V - (-0.62 V) = 1.42 V is still consistent within rounding. Update the writer note's \"1.43 V\".",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s93/src/ch09_03.tex",
+      "line": 191,
+      "quote": "Corrosion engineers count a metal as corroding once its ions reach an activity of $10^{\\val{s93-co-afe-e}}$ in the water next to it.",
+      "problem": "The 10^-6 threshold is presented as a fact about engineering practice, but it has no registry entry or source: the script sets a_fe = 1e-6 as \"chosen\" and writes the exponent as a literal string (\"-6\"). The value is the Pourbaix-diagram convention, which needs a recorded source like every other fact.",
+      "rule": "CLAUDE.md hard rule 1; style_guide.md §10 (every source recorded)",
+      "suggested_fix": "Add a registry entry for the corrosion threshold activity (for example M. Pourbaix, Atlas of Electrochemical Equilibria in Aqueous Solutions, which takes 10^-6 mol per liter as the boundary of corrosion), read the exponent from it in the script, or else word it as a value chosen for the calculation.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s93/registry/data.json",
+      "quote": "\"derive\": \"thermodynamic E for unit activities 2.042 V (species.PbO2.dGf_298_s derive)\"",
+      "problem": "I recomputed the lead-acid E in both forms from the registry: with HSO4- (the section's reaction) dH = -360.4 kJ/mol, dS = +36.9 J/(K mol), dG = -371.4 kJ/mol, E = 1.925 V, as printed; with SO4^2- dH = -315.5, dS = +263.3, dG = -394.0 kJ/mol, E = 2.042 V; the difference is 2 x 11.31 kJ/mol, the second dissociation of sulfuric acid. The section is right, but the registry entry lead_acid_battery.cell_voltage_nobel (which 9.1 and 9.2 may also use) gives 2.042 V as \"the\" unit-activity voltage without naming the sulfate form, so the chapter could print 1.925 V and 2.04 V for the same cell. P9.3's limit (578 kJ/kg) also depends on the form (613 kJ/kg with sulfate).",
+      "rule": "packet §2 (one value per shared quantity in the chapter)",
+      "suggested_fix": "Registry derive: \"2.042 V for Pb + PbO2 + 4H+ + 2SO4^2- -> 2PbSO4 + 2H2O; 1.925 V for the HSO4- form (Pb + PbO2 + 2H+ + 2HSO4-)\". Chapter reader: check that 9.1 and 9.2 name the form if they print a lead-acid E.",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "units",
+      "severity": "suggestion",
+      "file": "sandboxes/s93/src/ch09_03.tex",
+      "line": 153,
+      "quote": "$2F\\times\\SI{\\val{s93-q-V}}{\\volt}=\\SI{\\val{s93-q-w}}{\\kilo\\joule}$ of electrical work, against \\SI{\\val{s93-q-maxw}}{\\kilo\\joule} at most, and the remaining $\\SI{\\val{s93-fc-H}}{\\kilo\\joule}-\\SI{\\val{s93-q-w}}{\\kilo\\joule}=\\SI{\\val{s93-q-heat}}{\\kilo\\joule}$",
+      "problem": "2F has the unit C mol-1, so 2F x 0.760 V is 146.7 kJ mol-1, not kJ; the equation is dimensionally inconsistent as written, and -dH is per mole. The solution of E9.3 writes the same steps correctly in kJ mol-1.",
+      "rule": "checker_numbers.md: units and dimensions in every equation",
+      "suggested_fix": "Write \\kilo\\joule\\per\\mole in the two equations of the Quick example (as in the E9.3 solution).",
+      "confidence": "high"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s93/src/ch09_03_solutions.tex",
+      "line": 76,
+      "quote": "$F\\times\\SI{\\val{s93-rest-V}}{\\volt}=\\SI{\\val{s93-p2-FE}}{\\kilo\\joule\\per\\mole}$",
+      "problem": "P9.2 prints 6.75, 13.17, 2.67, 39.51 and 44.9 kJ/mol (three or four significant figures) from a resting potential the registry records as \"approximately\" 70 mV and from concentrations of one or two significant figures (4, 12 mmol/L). The pump's need is good to about two figures (45 kJ/mol); the conclusion (more than ATP's 32.5 kJ/mol under standard conditions) does not change.",
+      "rule": "formatting.md §7 (significant figures follow from the inputs)",
+      "suggested_fix": "Keep the intermediate terms if wanted, but print the pump total and the derived need and Q' to two significant figures (45 kJ/mol; 12 kJ/mol; 8 x 10^-3), or say in the solution that the result is good to about two figures.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s93/registry/data.json",
+      "quote": "\"source\": \"Yuasa (GS Yuasa), 'Yuasa Technical Data Sheet: Yuasa NP7-12 12V 7Ah ...' (data sheet generated July 17, 2026), https://docs.rs-online.com/c9be/A700000015871462.pdf, p. 2 (English), Specifications and Dimensions; older Yuasa sheets give 2.65 kg\"",
+      "problem": "I read the cited sheet: it gives 12 V, 7 Ah (20-hr rate to 1.75 V/cell at 20 degC) and \"Weight (kg) 2.2\" on both the German and English pages, generated 17/07/2026, so 2.2 kg is supported and is the right value to use. The remark \"older Yuasa sheets give 2.65 kg\" names no sheet. With 2.65 kg the printed values would be 110 kJ/kg and a factor of 6.2; the message is unchanged. Also, s93-la-V12 (\"a car battery ... a 12 V battery\", line 71) reads the 12 V from this standby AGM battery; the Nobel background entry already in the registry is the source that speaks of a 12 V car battery.",
+      "rule": "checker_numbers.md: each registry value checked against its stated source",
+      "suggested_fix": "Name the older sheet (form or date) or drop the remark. Optionally take the car battery's 12 V from the Nobel entry rather than from the NP7-12 key.",
+      "confidence": "high"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s93/registry/data.json",
+      "quote": "\"value\": 15.999, ... \"table_source\": \"CIAAW abridged standard atomic weights 2024\"",
+      "problem": "The eight atomic weights match the CIAAW 2024 abridged table exactly (H 1.0080(2), Li 6.94(6), O 15.999(1), Mg 24.305(2), Al 26.982(1), S 32.06(2), Zn 65.38(2), Pb 207.2(1.1)). Chapters 1-7 print compound molar masses from the NIST WebBook on the older basis (O2 31.9988, H2O 18.0153, i.e. O = 15.9994). Section 9.3 prints no value that collides (it prints PbO2 239.2 and H2SO4 98.07, which no earlier chapter prints), but a later writer summing atoms would get water as 18.015, not the 18.0153 printed in seven sections.",
+      "rule": "checker_common_v3.md: values shared with earlier chapters print as those chapters print them",
+      "suggested_fix": "Add a note to the new molar_mass entries: \"for compounds already in the registry use their NIST molar mass; atomic weights only for compounds not listed\".",
+      "confidence": "high"
+    },
+    {
+      "id": "N9",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s93/compute/ch09/ch09_03.py",
+      "line": 389,
+      "quote": "\"from minus 120 to plus 90 millivolts, with a dotted line at zero.",
+      "problem": "The axis range in the long description is typed into the string by hand instead of being read from the axis limits set at line 361; the two agree now but can drift.",
+      "rule": "figures_and_accessibility.md §5 (numbers in a long description come from the compute script)",
+      "suggested_fix": "Store the limits (YLIM = (-120, 90)), pass them to set_ylim and format the text from them with words().",
+      "confidence": "high"
+    }
+  ]
+}

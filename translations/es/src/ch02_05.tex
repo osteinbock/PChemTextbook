@@ -1,0 +1,433 @@
+% Sección 2.5 Energía interna y entalpía de las sustancias reales (traducción al español, 2026-11-24; de book/src/ch02_05.tex, commit 0130b9a0).
+% Cada número llega por \val{s25-...} desde compute/ch02/ch02_05.py; el valor s25-co2-n2-times es
+% una palabra (strings/ch02_05.py).
+\section{Energía interna y entalpía de las sustancias reales}\label{sec-ch02-dependence}
+\keyidea{En una sustancia real, $U$ y $H$ dependen del volumen y de la presión además de la
+temperatura, y un gas real estrangulado cambia de temperatura porque su entalpía depende de la
+presión.}
+Una botella de acero cerrada y completamente llena de agua es un peligro en un día caluroso.
+Calentar el agua un solo kelvin eleva la presión interior en unos \SI{\val{s25-lead-dpdT}}{\bar},
+porque el agua se dilataría si las paredes se lo permitieran. Un gas que escapa por una válvula
+también responde a sus condiciones: el nitrógeno a temperatura ambiente se enfría
+\SI{\val{s25-n2-mu}}{\kelvin} por cada bar de presión que pierde, mientras que el helio se
+calienta ligeramente. Cada uno de estos números mide cómo responde una propiedad cuando cambia una
+condición mientras otra se mantiene fija. Estas respuestas muestran que la energía interna y la
+entalpía de una sustancia real dependen no solo de su temperatura, sino también de su volumen y de
+su presión. En particular, el cambio de temperatura de un gas obligado a pasar por una válvula
+revela cómo depende su entalpía de la presión.
+
+\subsection{La energía interna como función de dos variables}
+
+El estado de una cantidad fija de una sustancia pura en una sola fase queda fijado por dos
+cualesquiera de su presión, su volumen y su temperatura, porque la ecuación de estado fija la
+tercera. Por tanto, la energía interna es una función de dos variables, y para un gas un par
+cómodo es la temperatura y el volumen. Cuando la temperatura aumenta a volumen constante, $U$
+crece con la pendiente $C_V=(\partial U/\partial T)_V$ de la ecuación~\ref{eq-ch02-cap-cv}. Cuando
+el volumen crece a temperatura constante, $U$ cambia con una segunda pendiente,
+$(\partial U/\partial V)_T$. La sección~\ref{sec-ch02-systems} describió esta pendiente con
+palabras; es cero para un gas ideal y, en general, distinta de cero para un gas real.
+
+\begin{mathnote}
+Una derivada parcial es la pendiente de una función de varias variables respecto de una de ellas
+mientras todas las demás se mantienen fijas. Para $f(x,y)=x^2y$, al mantener fija $y$ se obtiene
+$(\partial f/\partial x)_y=2xy$, y al mantener fija $x$, $(\partial f/\partial y)_x=x^2$. El
+subíndice indica la variable que se mantiene fija. No puede omitirse, porque la pendiente de una
+misma función respecto de $x$ suele cambiar cuando se mantiene fija otra variable.
+\end{mathnote}
+
+Un cambio de estado pequeño suele cambiar ambas variables a la vez, y los cambios que produce en
+una función de esas variables se suman.
+\begin{mathnote}
+En la montaña de la sección~\ref{sec-ch02-systems}, la altitud depende de dos coordenadas del
+mapa, hacia el este y hacia el norte. Un pequeño paso hacia el este cambia la altitud en una cantidad igual a la
+pendiente hacia el este por la longitud del paso, y un pequeño paso hacia el norte hace lo mismo
+con la pendiente hacia el norte. Un paso un poco hacia el este y un poco hacia el norte la cambia
+en la suma de ambos. Escrita para cualquier función $f(x,y)$, esta suma es
+$\mathrm{d}f=(\partial f/\partial x)_y\,\mathrm{d}x$ ${}+(\partial f/\partial y)_x\,\mathrm{d}y$,
+que se cumple para pasos lo bastante pequeños como para que las pendientes no cambien a lo largo
+de ellos.
+\end{mathnote}
+Para $U$, los pasos son $\mathrm{d}T$ y $\mathrm{d}V$, por lo que
+\begin{eqchain}
+  \mathrm{d}U &= \left(\frac{\partial U}{\partial T}\right)_V\mathrm{d}T\eqbreak
+              &\quad+\left(\frac{\partial U}{\partial V}\right)_T\mathrm{d}V\eqbreak
+              &= C_V\,\mathrm{d}T+\pi_T\,\mathrm{d}V,
+  \label{eq-ch02-dep-du}
+\end{eqchain}
+donde $\pi_T=(\partial U/\partial V)_T$ es la \term{presión interna}. Es una energía por unidad de
+volumen, y un joule por metro cúbico es un pascal; de ahí el nombre. Una expresión como la
+ecuación~\ref{eq-ch02-dep-du}, que reúne los cambios de una función causados por pasos pequeños en
+cada una de sus variables, es su \term{diferencial total}.
+
+La presión interna mide cómo cambia la energía potencial de las fuerzas entre las moléculas cuando
+estas se separan. En un gas ideal no hay tales fuerzas, de modo que $\pi_T=0$, y la
+ecuación~\ref{eq-ch02-dep-du} se reduce a la expresión $\mathrm{d}U=C_V\,\mathrm{d}T$ usada en la
+deducción~\ref{der-ch02-cap-cpcv}. En el nitrógeno, el dióxido de carbono y la mayoría de los
+demás gases reales a presiones ordinarias, separar las moléculas a temperatura constante eleva la
+energía potencial de sus atracciones, así que $U$ crece con $V$ y $\pi_T>0$.
+
+Como $U$ es una función de estado, $\mathrm{d}U$ es una \term{diferencial exacta}, y al sumar sus
+pequeños cambios a lo largo de cualquier camino entre dos estados se obtiene el mismo $\Delta U$
+(sección~\ref{sec-ch02-systems}). Para un paso pequeño, la primera ley se escribe
+$\mathrm{d}U=\dbar q+\dbar w$, donde $\dbar q$ y $\dbar w$ son las pequeñas cantidades de calor y
+de trabajo transferidas en ese paso. El calor y el trabajo no son funciones del estado, de modo que
+$\dbar q$ y $\dbar w$ son \term{diferenciales inexactas}, y la barra que cruza la d recuerda que
+sus sumas dependen del camino.
+
+\begin{mathnote}
+Una suma de pasos pequeños $\mathrm{d}x$ y $\mathrm{d}y$, cada uno multiplicado por un
+coeficiente, es exacta cuando es la diferencial total de alguna función $f(x,y)$, de modo que los
+dos coeficientes son $(\partial f/\partial x)_y$ y $(\partial f/\partial y)_x$. Una expresión que
+no es la diferencial total de ninguna función es inexacta.
+\end{mathnote}
+
+\subsection{Dilatación y compresión}
+
+También el volumen depende de la temperatura y de la presión, y dos coeficientes describen esa
+dependencia. El \term{coeficiente de dilatación} (también coeficiente de expansión) es el aumento
+relativo del volumen por kelvin a presión constante,
+\begin{equation}
+  \alpha=\frac{1}{V}\left(\frac{\partial V}{\partial T}\right)_p,
+  \label{eq-ch02-dep-alpha}
+\end{equation}
+y la \term{compresibilidad isotérmica} es la disminución relativa del volumen por unidad de
+aumento de la presión a temperatura constante,
+\begin{equation}
+  \kappa_T=-\frac{1}{V}\left(\frac{\partial V}{\partial p}\right)_T.
+  \label{eq-ch02-dep-kappa}
+\end{equation}
+El signo menos hace que $\kappa_T$ sea positiva, porque una sustancia se contrae cuando se la
+comprime. Dividir por $V$ hace intensivos ambos coeficientes, por lo que un litro de agua y un
+lago tienen el mismo $\alpha$. Las unidades son $\mathrm{K^{-1}}$ para $\alpha$ y
+$\mathrm{bar^{-1}}$ o $\mathrm{Pa^{-1}}$ para $\kappa_T$.
+
+Para un gas ideal, ambos coeficientes se obtienen de la ley de los gases ideales escrita como
+$V=nRT/p$. Al derivar respecto de $T$ a $p$ constante se obtiene $(\partial V/\partial T)_p=nR/p$
+${}=V/T$, y al derivar respecto de $p$ a $T$ constante, según la regla de la potencia
+$\mathrm{d}(1/p)/\mathrm{d}p=-1/p^2$, se obtiene $(\partial V/\partial p)_T=-nRT/p^2$ ${}=-V/p$,
+de modo que
+\[
+  \alpha=\frac{1}{T},\qquad \kappa_T=\frac{1}{p}.
+\]
+A \SI{\val{s25-T0}}{\kelvin} y \SI{\val{s25-p0}}{\bar}, estos valen
+\SI{\val{s25-id-alpha}}{\per\kelvin} y \SI{\val{s25-id-kappa-plain}}{\per\bar}. Los líquidos son
+mucho más rígidos, y un gas ideal a la misma temperatura y presión tiene una compresibilidad
+\val{s25-k-ratio} veces la del agua (tabla~\ref{tab-ch02-dep-liquids}), cuyo valor es
+$\kappa_T=\SI{\val{s25-w-kappa}}{\per\bar}$.
+
+Cuando un líquido que se dilata con la temperatura se calienta en un recipiente rígido cerrado, su
+volumen no puede cambiar, y lo que aumenta es su presión. La velocidad de ese aumento se obtiene de
+$\alpha$ y $\kappa_T$. La diferencial total de $V$ como función de $T$ y $p$ es
+\begin{eqchain*}
+  \mathrm{d}V &= \left(\frac{\partial V}{\partial T}\right)_p\mathrm{d}T\eqbreak
+              &\quad+\left(\frac{\partial V}{\partial p}\right)_T\mathrm{d}p\eqbreak
+              &= \alpha V\,\mathrm{d}T-\kappa_T V\,\mathrm{d}p,
+\end{eqchain*}
+y en el recipiente rígido $\mathrm{d}V=0$. Los dos términos suman entonces cero, y al dividir por
+$V$ se obtiene $\alpha\,\mathrm{d}T=\kappa_T\,\mathrm{d}p$, de modo que el cociente
+$\mathrm{d}p/\mathrm{d}T$ a lo largo de este camino a volumen constante es
+\begin{equation}
+  \left(\frac{\partial p}{\partial T}\right)_V=\frac{\alpha}{\kappa_T}.
+  \label{eq-ch02-dep-dpdt}
+\end{equation}
+Para un gas ideal, $\alpha/\kappa_T=p/T$, que es también lo que se obtiene directamente al
+derivar $p=nRT/V$ a $V$ constante.
+
+\begin{mathnote}
+El razonamiento vale para tres variables cualesquiera $x$, $y$ y $z$ relacionadas por una
+ecuación. Al hacer $\mathrm{d}z=0$ en la diferencial total de $z(x,y)$ se obtiene la \term{regla
+cíclica} (también relación cíclica)
+$(\partial x/\partial y)_z=-(\partial z/\partial y)_x/(\partial z/\partial x)_y$; con $x=p$, $y=T$
+y $z=V$, es la ecuación~\ref{eq-ch02-dep-dpdt}. Es fácil olvidar el signo menos, y sin él un
+líquido calentado en un recipiente rígido perdería presión.
+\end{mathnote}
+
+\begin{table}[!tb]
+  \centering
+  \caption{Un líquido se comprime mucho menos que un gas y se dilata menos, pero su presión
+  aumenta de forma pronunciada cuando se calienta a volumen constante.}
+  \label{tab-ch02-dep-liquids}
+  \tablefont
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    Sustancia & $\alpha$/\si{\per\kelvin} & $\kappa_T$/\si{\per\bar}
+      & $(\alpha/\kappa_T)$/(\si{\bar\per\kelvin})\\
+    \midrule
+    Gas ideal & \num{\val{s25-id-alpha}} & \num{\val{s25-id-kappa}} & \num{\val{s25-id-ratio}}\\
+    Agua & \num{\val{s25-w-alpha}} & \num{\val{s25-w-kappa}} & \num{\val{s25-w-ratio}}\\
+    Benceno & \num{\val{s25-b-alpha}} & \num{\val{s25-b-kappa}} & \num{\val{s25-b-ratio}}\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{Todos los valores corresponden a \SI{\val{s25-T0}}{\kelvin} y
+  \SI{\val{s25-p0}}{\bar}; los de los líquidos se calculan a partir de densidades medidas a
+  temperaturas y presiones vecinas. La última columna es la velocidad de aumento de la presión a
+  volumen constante, $(\partial p/\partial T)_V=\alpha/\kappa_T$ (ec.~\ref{eq-ch02-dep-dpdt}).}
+\end{table}
+
+\begin{example}{Calentamiento de un recipiente cerrado y completamente lleno}
+\label{ex-ch02-dep-water}
+Un recipiente rígido de acero se llena por completo de agua líquida a \SI{\val{s25-T0r}}{\kelvin}
+y \SI{\val{s25-p0}}{\bar} y se cierra. Estime la presión interior después de que el agua se
+caliente \SI{\val{s25-ex-dT}}{\kelvin}. Tome $\alpha$ y $\kappa_T$ como constantes, con sus valores
+de la tabla~\ref{tab-ch02-dep-liquids}, y desprecie la deformación del recipiente.
+
+\step{Método} El volumen del agua se mantiene fijo, de modo que su presión aumenta a la velocidad
+$(\partial p/\partial T)_V=\alpha/\kappa_T$ de la ecuación~\ref{eq-ch02-dep-dpdt}. Con
+coeficientes constantes, el aumento es $\Delta p=(\alpha/\kappa_T)\Delta T$.
+
+\step{Resolución} A partir de los datos en que se basa la tabla~\ref{tab-ch02-dep-liquids},
+$\alpha/\kappa_T=\SI{\val{s25-ex-ratio}}{\bar\per\kelvin}$, de modo que
+\begin{eqchain*}
+  \Delta p &= \SI{\val{s25-ex-ratio}}{\bar\per\kelvin}\times\SI{\val{s25-ex-dT}}{\kelvin}\eqbreak
+           &= \SI{\val{s25-ex-dp}}{\bar},
+\end{eqchain*}
+y la presión llega a \SI{\val{s25-ex-pf}}{\bar}. Si pudiera dilatarse libremente, el agua
+aumentaría su volumen en $\alpha\Delta T$, es decir, un \val{s25-ex-frac-pct}\,\%, y esta es la
+presión necesaria para volver a comprimirla en esa fracción. Un recipiente real se deforma un
+poco, así que el aumento verdadero es algo menor, pero la estimación muestra por qué un
+recipiente con líquido nunca se llena por completo.
+
+\step{Ahora usted} Repita la estimación para benceno calentado \SI{\val{s25-yt-dT}}{\kelvin}, con
+$\alpha/\kappa_T=\SI{\val{s25-yt-ratio}}{\bar\per\kelvin}$.
+[Resultado: \SI{\val{s25-yt-pf}}{\bar}, un aumento de \SI{\val{s25-yt-dp}}{\bar}]
+\end{example}
+
+\subsection{Capacidades caloríficas de un gas real}
+
+Con la diferencial total de $U$, podemos ver también por qué importa el subíndice de una derivada
+parcial. A presión constante, un gas se dilata al calentarse, de modo que un paso $\mathrm{d}T$
+viene acompañado de un paso $\mathrm{d}V=(\partial V/\partial T)_p\,\mathrm{d}T=\alpha
+V\,\mathrm{d}T$. Al introducir este paso en la ecuación~\ref{eq-ch02-dep-du} y dividir por
+$\mathrm{d}T$ se obtiene
+\[
+  \left(\frac{\partial U}{\partial T}\right)_p=C_V+\pi_T\alpha V.
+\]
+
+\begin{mathnote}
+Cuando $f$ depende de $x$ y de $y$, y la propia $y$ cambia con $x$ a lo largo del camino elegido,
+al dividir la diferencial total por $\mathrm{d}x$ se obtiene
+$\mathrm{d}f/\mathrm{d}x=(\partial f/\partial x)_y$ ${}+(\partial f/\partial y)_x\,\mathrm{d}y/\mathrm{d}x$.
+El segundo término es la regla de la cadena del cálculo de una variable, aplicada a la vía por la
+que $x$ cambia $f$ a través de $y$. Cuando el camino mantiene fija una tercera variable, como $p$,
+este cociente es la derivada parcial con esa variable como subíndice, aquí
+$(\partial U/\partial T)_p$.
+\end{mathnote}
+
+Para un gas ideal, $\pi_T=0$, y las dos pendientes de $U$ en función de $T$ coinciden. Para un gas
+en el que predominan las atracciones, como el nitrógeno, la pendiente a presión constante es mayor,
+porque parte de la energía aportada se invierte en separar las moléculas contra sus atracciones a
+medida que el gas se dilata. A presión constante, la entalpía $H=U+pV$ cambia en
+$\mathrm{d}U+p\,\mathrm{d}V$, de modo que $C_p=(\partial U/\partial T)_p+p\alpha V$, y al restar
+$C_V$ queda
+\begin{equation}
+  C_p-C_V=\alpha V(p+\pi_T).
+  \label{eq-ch02-dep-cpcv}
+\end{equation}
+Los dos términos del paréntesis nombran las dos tareas que realiza el calor adicional a presión
+constante: empujar hacia atrás el entorno y separar las moléculas. Para un gas ideal, $\pi_T=0$ y
+$\alpha V=(1/T)(nRT/p)$ ${}=nR/p$, de modo que la ecuación~\ref{eq-ch02-dep-cpcv} reproduce
+$C_p-C_V=nR$, la ecuación~\ref{eq-ch02-cap-cpcv}.
+
+Las capacidades caloríficas medidas muestran que $C_{p,\mathrm{m}}-C_{V,\mathrm{m}}$ de un gas así
+es mayor que $R$. Para el nitrógeno a \SI{\val{s25-T0}}{\kelvin} y \SI{\val{s25-p0}}{\bar}, las
+capacidades caloríficas molares son
+$C_{p,\mathrm{m}}=\SI{\val{s25-n2-cp}}{\joule\per\kelvin\per\mole}$ y
+$C_{V,\mathrm{m}}=\SI{\val{s25-n2-cv}}{\joule\per\kelvin\per\mole}$. Su diferencia,
+\SI{\val{s25-n2-cpcv}}{\joule\per\kelvin\per\mole}, supera a $R$ en un
+\val{s25-n2-excess-pct}\,\%. Para el dióxido de carbono, la diferencia es
+\SI{\val{s25-co2-cpcv}}{\joule\per\kelvin\per\mole}, un \val{s25-co2-excess-pct}\,\% por encima
+de $R$. Las fuerzas entre las moléculas intervienen tanto a través de $\pi_T$ como de $\alpha V$,
+y son más intensas en el dióxido de carbono, como muestra su mayor constante $a$ de van der Waals
+(sección~\ref{sec-ch01-vdw}).
+
+\subsection{Estrangulamiento de un gas}
+
+La entalpía se trata con más comodidad como función de la temperatura y la presión, igual que $U$
+como función de la temperatura y el volumen. Su diferencial total es
+\begin{align}
+  \mathrm{d}H &= \left(\frac{\partial H}{\partial T}\right)_p\mathrm{d}T\notag\\
+              &\quad+\left(\frac{\partial H}{\partial p}\right)_T\mathrm{d}p\notag\\
+              &= C_p\,\mathrm{d}T+\left(\frac{\partial H}{\partial p}\right)_T\mathrm{d}p,
+  \label{eq-ch02-dep-dh}
+\end{align}
+con $C_p$ de la ecuación~\ref{eq-ch02-cap-cp}. Para un gas ideal, $H=U+nRT$ depende solo de la
+temperatura, y $(\partial H/\partial p)_T=0$. Para un gas real, en lugar de medir esta pendiente a
+temperatura constante, la obtenemos de un cambio de temperatura en un experimento que mantiene
+constante la entalpía.
+
+En un experimento de \term{estrangulamiento}, un gas fluye de forma estacionaria desde una presión
+alta hasta una presión baja a través de un tapón poroso, una válvula parcialmente abierta o un
+capilar estrecho, dentro de un tubo de paredes aisladas (figura~\ref{fig-ch02-dep-throttle}). El
+tapón mantiene la diferencia de presión entre sus dos lados, y el aislamiento garantiza que $q=0$. El
+trabajo realizado sobre el gas al empujarlo hacia el tapón, menos el trabajo que realiza el gas al
+salir, es igual a su cambio de energía interna, de modo que su entalpía es la misma después del
+tapón que antes de él (deducción~\ref{der-ch02-dep-throttle}).
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch02_05_throttle}{Esquema en dos paneles de un tubo aislado: antes, un gas ocupa un
+    volumen a la izquierda de un tapón poroso; después, los pistones lo han llevado a un volumen
+    mayor a su derecha.}%
+    {Esquema, no está a escala. Dos paneles muestran el mismo tubo horizontal, revestido de
+    aislamiento por arriba y por abajo, con un tapón poroso gris en el centro y un pistón cerca de
+    cada extremo. En el panel (a), antes, el gas llena el espacio entre el pistón izquierdo y el
+    tapón, sombreado más oscuro y rotulado con su volumen, su presión y su temperatura iniciales y
+    presión alta, mientras que el pistón derecho descansa contra el tapón; unas flechas sobre los
+    dos vástagos de los pistones apuntan hacia la derecha. En el panel (b), después, el pistón
+    izquierdo descansa contra el tapón y el mismo gas llena un espacio mayor entre el tapón y el
+    pistón derecho, sombreado más claro y rotulado con su volumen, su presión y su temperatura
+    finales y presión baja.}
+  \caption{Un gas obligado a pasar por un tapón poroso en un tubo aislado mantiene constante su
+  entalpía. (a) Antes, una cantidad fija de gas ocupa $V_\mathrm{i}$ a $p_\mathrm{i}$, aguas arriba
+  del tapón. (b) Después, el pistón izquierdo lo ha empujado a través del tapón, y el gas ocupa
+  $V_\mathrm{f}$ a la presión menor $p_\mathrm{f}$, mientras que el pistón derecho ha retrocedido.
+  El aislamiento mantiene $q=0$. Esquema, no está a escala.}
+  \label{fig-ch02-dep-throttle}
+\end{figure}
+
+\begin{derivation}{Entalpía de un gas estrangulado}
+\label{der-ch02-dep-throttle}
+Seguimos una cantidad fija de gas a través del tapón de la figura~\ref{fig-ch02-dep-throttle}.
+Antes, ocupa el volumen $V_\mathrm{i}$ a $p_\mathrm{i}$ y $T_\mathrm{i}$; después, el volumen
+$V_\mathrm{f}$ a $p_\mathrm{f}$ y $T_\mathrm{f}$. Suponemos un flujo estacionario, de modo que las
+dos presiones se mantienen constantes; paredes y pistones adiabáticos, por lo que $q=0$; y un
+flujo lo bastante lento como para que su energía cinética sea despreciable. Del lado de aguas
+arriba, el volumen del gas se reduce de $V_\mathrm{i}$ a cero contra la presión constante
+$p_\mathrm{i}$, de modo que, según la ecuación~\ref{eq-ch02-wconst}, el trabajo realizado sobre el
+gas es
+\[
+  w_\mathrm{i}=-p_\mathrm{i}(0-V_\mathrm{i})=p_\mathrm{i}V_\mathrm{i}.
+\]
+Del lado de aguas abajo, el volumen del gas crece de cero a $V_\mathrm{f}$ contra $p_\mathrm{f}$, y
+\[
+  w_\mathrm{f}=-p_\mathrm{f}(V_\mathrm{f}-0)=-p_\mathrm{f}V_\mathrm{f}.
+\]
+Con $q=0$, la primera ley, la ecuación~\ref{eq-ch02-sys-firstlaw}, da
+\[
+  U_\mathrm{f}-U_\mathrm{i}=w_\mathrm{i}+w_\mathrm{f}
+  =p_\mathrm{i}V_\mathrm{i}-p_\mathrm{f}V_\mathrm{f}.
+\]
+Al agrupar en cada miembro los términos de un mismo estado se obtiene
+\[
+  U_\mathrm{f}+p_\mathrm{f}V_\mathrm{f}=U_\mathrm{i}+p_\mathrm{i}V_\mathrm{i},
+\]
+que, según la definición de entalpía, la ecuación~\ref{eq-ch02-cap-h}, es
+$H_\mathrm{f}=H_\mathrm{i}$. Cada producto $pV$ es una presión por un volumen, es decir, una
+energía, por lo que todos los términos tienen las unidades de $U$.
+\end{derivation}
+
+El cambio de temperatura a entalpía constante define el \term{coeficiente de Joule-Thomson},
+\begin{equation}
+  \mu_\mathrm{JT}=\left(\frac{\partial T}{\partial p}\right)_H.
+  \label{eq-ch02-dep-mujt}
+\end{equation}
+En la práctica, la caída de presión a través del tapón se mantiene pequeña, y $\mu_\mathrm{JT}$ se
+toma como $\Delta T/\Delta p$. Conviene notar que $\Delta p$ es negativo en el estrangulamiento,
+de modo que un $\mu_\mathrm{JT}$ positivo significa que el gas se enfría, y uno negativo, que se
+calienta. El propio cambio de temperatura es el \term{efecto Joule-Thomson}.
+
+La regla cíclica convierte $\mu_\mathrm{JT}$ en la pendiente que queríamos obtener. Con $x=H$,
+$y=p$ y $z=T$, da
+$(\partial H/\partial p)_T=-(\partial T/\partial p)_H/(\partial T/\partial H)_p$. El denominador
+es el inverso de $C_p=(\partial H/\partial T)_p$, de modo que
+\begin{equation}
+  \left(\frac{\partial H}{\partial p}\right)_T=-C_p\,\mu_\mathrm{JT}.
+  \label{eq-ch02-dep-dhdp}
+\end{equation}
+
+\begin{mathnote}
+Dos derivadas parciales tomadas con la misma variable fija son inversas una de otra,
+$(\partial x/\partial y)_z=1/(\partial y/\partial x)_z$. Con $z$ fija, $x$ e $y$ están
+relacionadas como en una función de una variable, y la pendiente de la función inversa es el
+inverso de la pendiente. Al multiplicar la forma de cociente de la regla cíclica por
+$(\partial z/\partial x)_y(\partial y/\partial z)_x$ y usar esta regla de la inversa,
+$(\partial z/\partial y)_x(\partial y/\partial z)_x=1$, se obtiene su forma simétrica,
+$(\partial x/\partial y)_z(\partial y/\partial z)_x(\partial z/\partial x)_y=-1$.
+\end{mathnote}
+
+Para el nitrógeno a \SI{\val{s25-T0}}{\kelvin} y \SI{\val{s25-p0}}{\bar}, con
+$\mu_\mathrm{JT}=\SI{\val{s25-n2-mu}}{\kelvin\per\bar}$ y
+$C_{p,\mathrm{m}}=\SI{\val{s25-p2-n2-cp}}{\joule\per\kelvin\per\mole}$, la
+ecuación~\ref{eq-ch02-dep-dhdp} da
+$(\partial H_\mathrm{m}/\partial p)_T=\SI{\val{s25-n2-dHdp}}{\joule\per\mole\per\bar}$. Por tanto,
+comprimir nitrógeno un bar a temperatura constante reduce su entalpía molar en
+\SI{\val{s25-n2-dHdp-mag}}{\joule\per\mole}. Para un gas ideal, el miembro izquierdo de la
+ecuación~\ref{eq-ch02-dep-dhdp} es cero, de modo que $\mu_\mathrm{JT}=0$, y el gas sale del tapón
+a la misma temperatura a la que entró. Por consiguiente, cualquier cambio de temperatura de un gas
+estrangulado es señal de que se aparta del comportamiento ideal. El dióxido de carbono, con sus
+atracciones más intensas, se enfría \SI{\val{s25-co2-mu}}{\kelvin} por cada bar de caída de
+presión, \val{s25-co2-n2-times} veces lo que se enfría el nitrógeno.
+
+\begin{table}[!tb]
+  \centering
+  \caption{El nitrógeno se enfría cuando se estrangula a temperatura ambiente, pero el hidrógeno y
+  el helio se calientan, porque la temperatura ambiente está por encima de sus temperaturas de
+  inversión.}
+  \label{tab-ch02-dep-jt}
+  \tablefont
+  \begin{tabular}{@{}lcr@{}}
+    \toprule
+    Gas & $\mu_\mathrm{JT}$/(\si{\kelvin\per\bar}) & Temperatura de inversión/K\\
+    \midrule
+    Nitrógeno & \num{\val{s25-n2-mu}} & \num{\val{s25-n2-Tinv}}\\
+    Hidrógeno & \num{\val{s25-h2-mu}} & \num{\val{s25-h2-Tinv}}\\
+    Helio & \num{\val{s25-he-mu}} & \num{\val{s25-he-Tinv}}\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{Los coeficientes de Joule-Thomson corresponden a \SI{\val{s25-T0}}{\kelvin} y
+  \SI{\val{s25-p0}}{\bar}; las temperaturas de inversión corresponden a \SI{\val{s25-p0}}{\bar} y
+  se interpolan entre valores tabulados de $\mu_\mathrm{JT}$ a ambos lados del cambio de signo.}
+\end{table}
+
+\begin{misconception}
+\textit{Es fácil suponer que todo gas se enfría cuando se expande a través de una válvula.}
+El signo de $\mu_\mathrm{JT}$ depende del gas y de su temperatura. A temperatura ambiente, el
+nitrógeno se enfría, pero el hidrógeno y el helio se calientan (tabla~\ref{tab-ch02-dep-jt}), y un
+gas ideal no cambiaría su temperatura en absoluto. El enfriamiento de un gas real no se debe a la
+expansión en sí, sino a las fuerzas entre sus moléculas. Tampoco el estrangulamiento es lo mismo
+que una expansión en el vacío dentro de paredes aisladas, en la que $q=0$ y $w=0$, de modo que lo
+que se mantiene constante es la energía interna, no la entalpía.
+\end{misconception}
+
+\subsection{Inversión y licuefacción de gases}
+
+Que un gas estrangulado se enfríe o se caliente depende del balance entre las atracciones y las
+repulsiones de sus moléculas. En una imagen molecular, las moléculas que se separan a la presión
+más baja salen de los pozos de atracción de las demás, y la energía para esa subida procede de su
+energía cinética, así que el gas se enfría. A temperaturas altas, las moléculas chocan con
+fuerza suficiente para que predominen las repulsiones, y el gas, en cambio, se calienta. La
+temperatura a la que $\mu_\mathrm{JT}$ cambia de signo es la \term{temperatura de inversión}. A
+\SI{\val{s25-p0}}{\bar}, es de \SI{\val{s25-n2-Tinv}}{\kelvin} para el nitrógeno, muy por encima
+de la temperatura ambiente. Las débiles atracciones del hidrógeno y del helio sitúan sus
+temperaturas de inversión por debajo de ella, en \SI{\val{s25-h2-Tinv}}{\kelvin} y
+\SI{\val{s25-he-Tinv}}{\kelvin}, de modo que estos dos gases se enfrían al estrangularse solo
+después de haber sido preenfriados.
+
+\begin{quick}
+El nitrógeno a \SI{\val{s25-T0r}}{\kelvin} pasa por una válvula de \SI{\val{s25-qe-pi}}{\bar} a
+\SI{\val{s25-qe-pf}}{\bar}. Tomando $\mu_\mathrm{JT}$ como constante, con su valor de la
+tabla~\ref{tab-ch02-dep-jt},
+$\Delta T=\mu_\mathrm{JT}\Delta p$
+${}=\SI{\val{s25-n2-mu}}{\kelvin\per\bar}\times(\SI{\val{s25-qe-dp}}{\bar})$
+${}=\SI{\val{s25-qe-dT-n2}}{\kelvin}$, de modo que el gas sale a unos
+\SI{\val{s25-qe-Tf-n2}}{\kelvin}. En las mismas condiciones, el helio se calienta
+\SI{\val{s25-qe-dT-he}}{\kelvin}.
+\end{quick}
+
+Una sola pasada a temperatura ambiente queda muy lejos de licuar un gas. El nitrógeno debe enfriarse
+por debajo de su temperatura crítica, \SI{\val{s25-n2-Tc}}{\kelvin}, antes de que alguna presión
+pueda licuarlo (sección~\ref{sec-ch01-vdw}). Eso está \SI{\val{s25-n2-cool-needed}}{\kelvin} por
+debajo de la temperatura ambiente, mientras que la pasada del “Ejemplo breve” solo quita
+\SI{\val{s25-qe-dT-n2-mag}}{\kelvin}. Por eso, un licuefactor reutiliza el frío. El gas
+comprimido se enfría primero de nuevo hasta la temperatura ambiente y después fluye a través de
+un intercambiador de calor a contracorriente hasta la válvula de estrangulamiento. El gas frío que
+sale de la válvula vuelve por el mismo intercambiador, rodeando la corriente entrante, y la
+enfría. Así, cada porción de gas llega a la válvula un poco más fría que la anterior. Como
+$\mu_\mathrm{JT}$ crece al bajar la temperatura (para el nitrógeno a \SI{\val{s25-p0}}{\bar} vale
+\SI{\val{s25-n2-mu-hot}}{\kelvin\per\bar} a \SI{\val{s25-n2-Thot}}{\kelvin} y
+\SI{\val{s25-n2-mu}}{\kelvin\per\bar} a \SI{\val{s25-T0}}{\kelvin}), el enfriamiento se acelera
+de una pasada a otra hasta que parte del gas que sale de la válvula es líquido. El hidrógeno y el
+helio pueden licuarse del mismo modo una vez preenfriados por debajo de sus temperaturas de
+inversión, el hidrógeno, por ejemplo, con nitrógeno líquido. En muchos licuefactores, una válvula
+de estrangulamiento sigue produciendo el líquido en la última etapa, gracias al enfriamiento que
+causan las débiles atracciones que hacen que la entalpía del gas dependa de la presión.

@@ -1,0 +1,553 @@
+% Section 0.2 Functions, derivatives and integrals in physical chemistry (Chapter 0 wave,
+% writer draft 2026-11-13). Every number comes from compute/ch00/ch00_02.py through \val{s02-...}.
+\section{Functions, derivatives, and integrals in physical chemistry}\label{sec-ch00-calculus}
+\keyidea{Exponential decay describes a quantity that falls by equal fractions in equal times, a
+derivative is the slope that gives a rate, and an integral is the area that adds up small
+contributions.}
+A sample of iodine-131 loses half of its nuclei every \SI{\val{s02-i-th}}{\day}, and the
+ibuprofen in a patient's blood falls by half in about \SI{\val{s02-b-th}}{\hour}. An ideal gas that expands slowly at
+constant temperature does an amount of work that depends only on the ratio of its final and
+initial volumes. Each of these statements is a piece of mathematics with a physical meaning.
+The exponential function describes the first two, its logarithm turns them into straight lines,
+the derivative gives the rate at which they change, and the integral adds up the work.
+
+\subsection{Exponentials and the rules for exponents}
+
+Iodine-131 is a radioactive isotope of iodine used in medicine. Its nuclei decay one at a time
+and at random, yet a large sample behaves with great regularity. In every interval of
+\SI{\val{s02-i-th}}{\day}, half of the nuclei present at the start of the interval decay, so that
+a quarter of the original nuclei remain after \SI{\val{s02-i-2th}}{\day} and an eighth after
+\SI{\val{s02-i-3th}}{\day}. The amount falls by the same fraction in every equal interval of
+time, not by the same number of nuclei. This interval is the half-life, $t_{1/2}$. Once past
+its peak, the concentration of ibuprofen in the blood falls in nearly the same way. We treat
+that fall as exponential, an approximation while the drug is still being absorbed; the drug's
+label gives a serum half-life of \val{s02-b-thlo} to \SI{\val{s02-b-th}}{\hour}, and we take it
+as \SI{\val{s02-b-th}}{\hour}.
+
+The equal fractions follow from the way a single nucleus behaves. Each nucleus has the same
+chance of decaying in the next day, whatever its age and however many of its neighbors have
+already decayed. A sample twice as large loses twice as many nuclei in a day, but the same fraction of
+them. A drug whose concentration has a fixed half-life is removed from the blood in the same
+way, with each molecule having the same chance per hour of being removed, whatever the
+concentration.
+
+Halving the amount once in every half-life means multiplying it by $1/2$ for each half-life
+that passes. After a time $t$, which spans $t/t_{1/2}$ half-lives, the number of nuclei is
+$N=N_0\,2^{-t/t_{1/2}}$, where $N_0$ is the number at $t=0$. Physical chemistry writes the same
+law with Euler's number $\mathrm{e}=\val{s02-e}$\dots{} as the base,
+\begin{equation}
+  N=N_0\,\mathrm{e}^{-kt},
+  \label{eq-ch00-clc-exp}
+\end{equation}
+where $k$, the decay constant, has the units of a reciprocal time. The function
+$\mathrm{e}^x$ is the \term{exponential function}, also written $\exp x$ when its argument is
+long. Its argument must be a pure number (Section~\ref{sec-ch00-units}), so $kt$ carries no
+units; with $k$ in reciprocal days, $t$ is in days. At $t=0$, $\mathrm{e}^0=1$ and $N=N_0$, and
+as $t$ grows the factor $\mathrm{e}^{-kt}$ falls toward zero without ever reaching it.
+
+The rules that Section~\ref{sec-ch00-units} gave for powers of ten hold for any positive base,
+because they follow from counting factors. For positive bases $a$ and $b$ and any numbers $x$
+and $y$,
+\begin{align*}
+  a^x a^y&=a^{x+y}, & \frac{a^x}{a^y}&=a^{x-y},\\
+  (a^x)^y&=a^{xy}, & (ab)^x&=a^xb^x,\\
+  a^{-x}&=\frac{1}{a^x}, & \left(\frac{a}{b}\right)^x&=\frac{a^x}{b^x},\\
+  a^0&=1.
+\end{align*}
+The rule for a power of a ratio follows from the one for a product, because $a/b=ab^{-1}$ and
+$(b^{-1})^x=1/b^x$. The first and third rules have direct uses in decay. Waiting first for a time $t_1$ and then for $t_2$ multiplies
+the amount by $\mathrm{e}^{-kt_1}$ and then by $\mathrm{e}^{-kt_2}$. The first rule combines
+the two factors into $\mathrm{e}^{-k(t_1+t_2)}$, the factor for the whole time.
+Accordingly, the sample decays in the same way whenever we start the clock. The third rule says
+that $n$ half-lives multiply the amount by $(1/2)^n$ ${}=2^{-n}$. The same rules hold for the
+base 10 of the pH scale and for powers of a physical quantity, such as the $T^{1/2}$ that we
+differentiate below.
+
+\begin{quick}
+Taking the half-life of ibuprofen as \SI{\val{s02-b-th}}{\hour}, a time of
+\SI{\val{s02-qe-t}}{\hour} after the peak spans $\val{s02-qe-t}/\val{s02-b-th}=\val{s02-qe-n}$
+half-lives. The fraction of the peak concentration left is
+$2^{-\val{s02-qe-n}}=1/\val{s02-qe-2n}$ ${}=\val{s02-qe-m}\times10^{\val{s02-qe-e}}$, or
+\val{s02-qe-pct}\%. This agrees with the label's statement that excretion is ``virtually
+complete'' a day after the last dose.
+\end{quick}
+
+\subsection{The natural logarithm and its rules}
+
+The \term{natural logarithm} undoes what the exponential does, and with it we can find a decay
+constant from a half-life or a time from a fraction left. The number $\ln x$ is the power to which
+$\mathrm{e}$ must be raised to give $x$, so that
+\[
+  \mathrm{e}^{\ln x}=x\quad(x>0),\qquad \ln\mathrm{e}^y=y.
+\]
+Because $\mathrm{e}^0=1$, $\ln1=0$. The logarithm rises steadily with $x$, so it is positive
+for $x>1$ and negative for $0<x<1$, and it is not defined for zero or negative numbers. Like
+the exponential, it takes only a pure number as its argument.
+
+Each of the rules for exponents gives a matching rule for logarithms. For positive $x$ and $y$
+and any number
+$n$,
+\begin{align*}
+  \ln(xy)&=\ln x+\ln y,\\
+  \ln(x/y)&=\ln x-\ln y,\\
+  \ln x^n&=n\ln x,\\
+  \ln(1/x)&=-\ln x.
+\end{align*}
+The first holds because $\mathrm{e}^a\mathrm{e}^b=\mathrm{e}^{a+b}$, so the power that gives a
+product is the sum of the powers that give its factors. The second follows in the same way from
+$\mathrm{e}^a/\mathrm{e}^b=\mathrm{e}^{a-b}$, and the third from
+$(\mathrm{e}^a)^n=\mathrm{e}^{na}$. The fourth is the second with $x$ replaced by 1, because
+$\ln1=0$. A logarithm thus turns products into sums and powers into factors, which is why it
+appears wherever an exponential has to be solved for its argument.
+
+The decay constant follows from the half-life in this way. After one half-life the amount is
+$N_0/2$, so Eq.~\ref{eq-ch00-clc-exp} gives $\mathrm{e}^{-kt_{1/2}}=1/2$. Taking the natural
+logarithm of both sides and using $\ln\mathrm{e}^y=y$ on the left and $\ln(1/x)=-\ln x$ on the
+right gives $-kt_{1/2}=-\ln2$, and so
+\[
+  k=\frac{\ln2}{t_{1/2}}.
+\]
+For iodine-131, $k=\val{s02-ln2}/\SI{\val{s02-i-th}}{\day}$
+${}=\SI{\val{s02-i-k}}{\per\day}$. For ibuprofen, with a half-life of
+\SI{\val{s02-b-th}}{\hour}, $k=\SI{\val{s02-b-k}}{\per\hour}$, kept to a third figure for the
+steps below. A short half-life means a large decay constant, as the reciprocal
+relation requires.
+
+The same relation follows from the base-2 form of the decay law. Writing $2=\mathrm{e}^{\ln2}$
+and using the rule for a power of a power,
+\begin{eqchain*}
+  2^{-t/t_{1/2}}&=\bigl(\mathrm{e}^{\ln2}\bigr)^{-t/t_{1/2}}\eqbreak
+  &=\mathrm{e}^{-(\ln2)\,t/t_{1/2}},
+\end{eqchain*}
+which is $\mathrm{e}^{-kt}$ with $k=\ln2/t_{1/2}$. The two forms of the law are hence one
+function written in two bases, and any base can be turned into $\mathrm{e}$ in the same way,
+since $a=\mathrm{e}^{\ln a}$ for every positive $a$.
+
+\begin{example}{How long until stored iodine-131 has decayed}
+\label{ex-ch00-clc-iodine}
+A hospital stores the iodine-131 left over from a treatment until its activity, which is
+proportional to the number of nuclei, has fallen to \val{s02-ex-pct}\% of its starting value.
+How long must it be stored?
+
+\step{Method} The fraction of the nuclei left after a time $t$ is $N/N_0=\mathrm{e}^{-kt}$
+(Eq.~\ref{eq-ch00-clc-exp}). Set it equal to \val{s02-ex-frac}, take the natural logarithm of both sides, and solve for $t$
+with $k$ from the half-life. Check the result by counting half-lives.
+
+\step{Answer} By the rule that the logarithm undoes the exponential, the left side becomes
+$\ln\mathrm{e}^{-kt}=-kt$. On the right,
+$\ln\val{s02-ex-frac}=\ln(1/\val{s02-ex-ratio})$ ${}=-\ln\val{s02-ex-ratio}$
+${}=-\val{s02-ex-ln}$, by the rule $\ln(1/x)=-\ln x$. So $kt=\val{s02-ex-ln}$, and
+\[
+  t=\frac{\val{s02-ex-ln}}{\SI{\val{s02-i-k}}{\per\day}}=\SI{\val{s02-ex-t}}{\day}.
+\]
+The units come out right, because a pure number divided by a reciprocal time is a time. As a
+check, \val{s02-ex-n6} half-lives (\SI{\val{s02-ex-t6}}{\day}) leave
+$1/\val{s02-ex-2n6}=\val{s02-ex-f6}\%$ and \val{s02-ex-n7} half-lives
+(\SI{\val{s02-ex-t7}}{\day}) leave $1/\val{s02-ex-2n7}=\val{s02-ex-f7}\%$, so
+\val{s02-ex-pct}\% must be reached between \val{s02-ex-t6} and \SI{\val{s02-ex-t7}}{\day},
+where the answer lies.
+
+\medskip
+\step{Your turn} Taking the half-life of ibuprofen as \SI{\val{s02-b-th}}{\hour}, how long after
+the peak does its serum concentration fall to \val{s02-yt-pct}\% of the peak value?
+[Answer: \SI{\val{s02-yt-t}}{\hour}]
+\end{example}
+
+\subsection{Natural and base-10 logarithms}
+
+General chemistry uses the base-10 logarithm, $\log_{10}x$, the power to which 10 must be
+raised to give $x$. The two logarithms differ only by a constant factor. A power of ten shows
+why, because the base-10 logarithm of $10^n$ is the exponent $n$ itself, while the rule
+$\ln x^n=n\ln x$ gives its natural logarithm as $n\ln10$. The same holds for every positive $x$,
+which is 10 raised to the power $\log_{10}x$, so the same rule applied to
+$\ln\bigl(10^{\log_{10}x}\bigr)$ gives
+\begin{eqchain}
+  \ln x&=(\ln10)\log_{10}x\eqbreak
+  &=\val{s02-ln10}\,\log_{10}x.
+  \label{eq-ch00-clc-ln10}
+\end{eqchain}
+The factor \val{s02-ln10} that appears in many formulas is $\ln10$. A factor of ten in $x$
+raises $\log_{10}x$ by 1 and $\ln x$ by \val{s02-ln10}, and a factor of two raises them by
+\val{s02-log2} and \val{s02-ln2}. The same argument gives the logarithm to any positive base
+$a\neq1$ as $\ln x/\ln a$. The base-10 form appears where a result is
+read from a table or a plot.
+
+The pH scale is the most familiar base-10 logarithm in chemistry. General chemistry defines the
+pH as the negative base-10 logarithm of the hydrogen-ion concentration in moles per liter,
+$\mathrm{pH}=-\log_{10}\{[\mathrm{H^+}]/(\mathrm{mol\,L^{-1}})\}$, and the precise definition
+uses an activity in place of the concentration. Turned around, the definition gives
+$[\mathrm{H^+}]=10^{-\mathrm{pH}}\ \mathrm{mol\,L^{-1}}$, and Eq.~\ref{eq-ch00-clc-ln10} gives
+its natural logarithm,
+$\ln\{[\mathrm{H^+}]/(\mathrm{mol\,L^{-1}})\}=-\val{s02-ln10}\,\mathrm{pH}$. A step of one pH
+unit is hence a factor of ten in the hydrogen-ion concentration, and, by the rule
+$a^x/a^y=a^{x-y}$, a change of $\Delta\mathrm{pH}$ multiplies the hydrogen-ion concentration by
+$10^{-\Delta\mathrm{pH}}$, whatever the starting pH.
+
+\begin{practice}{The narrow window of blood pH}
+The arterial blood of healthy adult women has a pH between \val{s02-bl-lo} and
+\val{s02-bl-hi}; the range for men, \val{s02-bl-mlo} to \val{s02-bl-mhi}, has the same width.
+The window spans only \val{s02-bl-span} pH units, but because the pH is a logarithm, the
+hydrogen-ion concentration at its acidic end is $10^{\val{s02-bl-span}}=\val{s02-bl-fac}$
+times that at its other end, about \val{s02-bl-pct}\% higher. A fall of
+\val{s02-bl-fall} in pH, \val{s02-bl-fallx} times the width of the window, multiplies the
+concentration by $10^{\val{s02-bl-fall}}=\val{s02-bl-fallfac}$. A logarithmic scale turns such
+factors into small differences, which makes the pH a convenient way to report the acidity of
+blood.
+\end{practice}
+
+\subsection{The derivative as a slope and a rate}
+
+A stone dropped from rest covers more distance in each second than in the one before. Its speed
+at any moment is the slope of the graph of the distance fallen, $x$, against time. A stone
+moving at a steady speed would trace a straight line, and the distance $\Delta x$ it covers in
+any time $\Delta t$, divided by that time, would give the same speed whichever two moments we
+chose. The falling stone traces a curve instead, and the speed found from a chord between two
+moments depends on how far apart they are. The speed at one moment is the limit of the chord's
+slope as the interval shrinks,
+\[
+  v=\frac{\mathrm{d}x}{\mathrm{d}t}=\lim_{\Delta t\to0}\frac{\Delta x}{\Delta t},
+\]
+where $v$ is the speed.
+
+The \term{derivative} $\mathrm{d}y/\mathrm{d}x$ of any function $y(x)$ is defined in the same
+way, as the slope of the tangent to the graph at the point $x$. It carries the units of $y$
+divided by those of $x$, meters per second for a speed. The symbol names one quantity, the slope,
+although in the rules that follow it behaves like the ratio of two small changes.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch00_02_decay}{\val{s02-f1-alt}}{\val{s02-f1-long}}
+  \caption{An exponential decay falls ever more slowly on a linear axis but is a straight line
+  on a logarithmic one. Serum concentration of ibuprofen relative to its peak,
+  $c_\mathrm{ibu}/c_{\mathrm{ibu},0}=\mathrm{e}^{-kt}$, computed for a half-life of
+  \SI{\val{s02-b-th}}{\hour}, the upper end of the label's range. Time is counted from the peak,
+  which comes \val{s02-b-peak-lo} to \SI{\val{s02-b-peak-hi}}{\hour} after a dose. (a) Linear
+  axis; the dashed tangent at \SI{\val{s02-tan-t}}{\hour} has the slope
+  $-\SI{\val{s02-tan-slope}}{\per\hour}$, minus the rate at which the relative concentration
+  falls. (b) Base-10 logarithmic axis; dots mark each half-life, and the dotted steps are all of
+  the same width and height.}
+  \label{fig-ch00-clc-decay}
+\end{figure}
+
+The rate at which a concentration changes is read from its curve in the same way.
+Figure~\ref{fig-ch00-clc-decay}(a) shows the serum concentration of ibuprofen, $c_\mathrm{ibu}$, divided by its peak value
+$c_{\mathrm{ibu},0}$, with time counted from the peak. The rate at which the relative
+concentration falls is minus the slope, $-\mathrm{d}(c_\mathrm{ibu}/c_{\mathrm{ibu},0})/\mathrm{d}t$. At \SI{\val{s02-tan-t}}{\hour},
+two half-lives after the peak, the relative concentration is \val{s02-tan-y}. A chord from
+there to a point \SI{\val{s02-ch1-dt}}{\hour} later has the slope
+$-\SI{\val{s02-ch1-slope}}{\per\hour}$, a chord to a point \SI{\val{s02-ch01-dt}}{\hour} later
+has $-\SI{\val{s02-ch01-slope}}{\per\hour}$, and the tangent itself has
+$-\SI{\val{s02-tan-slope}}{\per\hour}$. At that moment the concentration falls by
+\val{s02-tan-pct}\% of its peak value per hour. Because the plotted ratio is a pure number, the
+slope is in reciprocal hours.
+
+The slope of this curve is not a constant but rather a function of time, steep just after the
+peak and shallow hours later. It is itself a curve, the derivative of the first, and it can be
+differentiated again. The rules for derivatives give it without drawing any tangents.
+
+\subsection{Rules for derivatives}
+
+The derivative of a sum is the sum of the derivatives, and a constant factor stays in front,
+\[
+  \frac{\mathrm{d}}{\mathrm{d}x}(au+bw)=a\frac{\mathrm{d}u}{\mathrm{d}x}+b\frac{\mathrm{d}w}{\mathrm{d}x},
+\]
+where $u$ and $w$ are functions of $x$ and $a$ and $b$ are constants. A constant on its own
+has zero slope. The \term{power rule},
+\[
+  \frac{\mathrm{d}x^n}{\mathrm{d}x}=nx^{n-1},
+\]
+holds for every number $n$, whole, fractional, or negative. The stone falls a distance
+$x=\tfrac12gt^2$ in a time $t$, where $g=\SI{\val{s02-g}}{\metre\per\second\squared}$, so the
+power rule, applied with $t$ as the variable, gives its speed as $v=\tfrac12g\times2t=gt$. After \SI{\val{s02-st-t}}{\second}, it has fallen
+\SI{\val{s02-st-x}}{\metre} and moves at \SI{\val{s02-st-v}}{\metre\per\second}. A starting
+height added to $x$ is a constant and leaves the speed unchanged. With the exponent $-1$, the
+pressure of an ideal gas at constant temperature, $p=nRT/V=nRT\,V^{-1}$, has the slope
+$\mathrm{d}p/\mathrm{d}V=-nRT/V^2$, which is negative because the pressure falls as the volume
+grows.
+
+The exponential and the logarithm have derivatives of their own,
+\[
+  \frac{\mathrm{d}\,\mathrm{e}^{ax}}{\mathrm{d}x}=a\,\mathrm{e}^{ax},\qquad
+  \frac{\mathrm{d}\ln x}{\mathrm{d}x}=\frac{1}{x}.
+\]
+The second follows from the first. If $y=\ln x$, then $x=\mathrm{e}^y$ and
+$\mathrm{d}x/\mathrm{d}y=\mathrm{e}^y=x$, and the slope taken the other way round is
+$\mathrm{d}y/\mathrm{d}x=1/x$. The exponential is the function whose slope is proportional to
+the function itself. For the decay of Eq.~\ref{eq-ch00-clc-exp}, with $a=-k$,
+\[
+  \frac{\mathrm{d}N}{\mathrm{d}t}=-kN_0\mathrm{e}^{-kt}=-kN,
+\]
+so the number of nuclei that decay per unit time is $k$ times the number present,
+\SI{\val{s02-i-k}}{\per\day} times it for iodine-131. Because the slope shrinks with the amount,
+the curve in Figure~\ref{fig-ch00-clc-decay}(a) flattens as it falls. For the ibuprofen
+curve at \SI{\val{s02-tan-t}}{\hour}, the same rule gives the slope
+$-\SI{\val{s02-b-k}}{\per\hour}\times\val{s02-tan-y}=-\SI{\val{s02-tan-slope}}{\per\hour}$, the
+slope of the tangent drawn in the figure. The derivative of the logarithm means that a small step $\mathrm{d}x$ changes $\ln x$ by
+$\mathrm{d}\ln x=\mathrm{d}x/x$, the step taken as a fraction of $x$.
+
+Products and quotients of two functions have rules of their own, which combine the slopes of
+the two parts. The \term{product rule} reads
+\[
+  \frac{\mathrm{d}(uw)}{\mathrm{d}x}=u\frac{\mathrm{d}w}{\mathrm{d}x}+w\frac{\mathrm{d}u}{\mathrm{d}x}.
+\]
+For an ideal gas at constant temperature, the product $pV$ stays constant, so if the volume
+changes with time, $\mathrm{d}(pV)/\mathrm{d}t$
+${}=p\,\mathrm{d}V/\mathrm{d}t+V\,\mathrm{d}p/\mathrm{d}t$ ${}=0$.
+Dividing by $pV$ gives $(1/p)\,\mathrm{d}p/\mathrm{d}t=-(1/V)\,\mathrm{d}V/\mathrm{d}t$, so a
+volume that grows by \val{s02-pv-pct}\% per second makes the pressure fall by
+\val{s02-pv-pct}\% per second. The quotient rule is the product rule applied to $u\,w^{-1}$.
+With the derivative $\mathrm{d}(w^{-1})/\mathrm{d}x=-w^{-2}\,\mathrm{d}w/\mathrm{d}x$, which the
+chain rule gives below,
+\begin{eqchain*}
+  \frac{\mathrm{d}}{\mathrm{d}x}\left(\frac{u}{w}\right)
+  &=\frac{1}{w}\frac{\mathrm{d}u}{\mathrm{d}x}-\frac{u}{w^2}\frac{\mathrm{d}w}{\mathrm{d}x}\eqbreak
+  &=\frac{w\,\mathrm{d}u/\mathrm{d}x-u\,\mathrm{d}w/\mathrm{d}x}{w^2}.
+\end{eqchain*}
+For a gas heated in a cylinder whose piston moves, $p=nRT/V$ with both $T$ and $V$
+changing, and the quotient rule gives
+$\mathrm{d}p/\mathrm{d}t$
+${}=nR\,(V\,\mathrm{d}T/\mathrm{d}t-T\,\mathrm{d}V/\mathrm{d}t)/V^2$. The
+pressure stays constant when the temperature and the volume rise by the same fraction per unit
+time.
+
+Derivatives also locate a maximum, such as the highest serum concentration of ibuprofen, which
+the drug reaches \val{s02-b-peak-lo} to \SI{\val{s02-b-peak-hi}}{\hour} after a dose. Across a
+smooth peak, the slope passes from positive to negative and is zero at the top, so a maximum lies
+where $\mathrm{d}y/\mathrm{d}x=0$. The second derivative, $\mathrm{d}^2y/\mathrm{d}x^2$, is the
+slope of the slope. A negative one marks such a maximum, because the slope is falling, and a
+positive one marks a minimum. Where the second derivative changes sign, the curve has an inflection point.
+
+\subsection{The chain rule}
+
+Many quantities depend on the temperature, and the temperature often depends on time. A sealed
+flask of nitrogen on a hot plate warms at a steady \SI{\val{s02-ch-rate}}{\kelvin\per\minute}.
+The root-mean-square speed of its molecules, $v_\mathrm{rms}=(3RT/M)^{1/2}$ as general
+chemistry gives it, with $M$ the molar mass, rises with the temperature. The rate at which the
+speed rises in time is a product of two rates. If a quantity $f$ depends on $T$ and $T$
+depends on $t$, the \term{chain rule} states that
+\begin{equation}
+  \frac{\mathrm{d}f}{\mathrm{d}t}=\frac{\mathrm{d}f}{\mathrm{d}T}\,\frac{\mathrm{d}T}{\mathrm{d}t}.
+  \label{eq-ch00-clc-chain}
+\end{equation}
+The quantity changes by $\mathrm{d}f/\mathrm{d}T$ for each kelvin, and the temperature changes
+by $\mathrm{d}T/\mathrm{d}t$ kelvins in each unit of time, so the two rates multiply, as the
+units confirm. The rule holds as
+long as $T$ is the only route by which time enters $f$.
+
+For the speed we write $v_\mathrm{rms}=(3R/M)^{1/2}\,T^{1/2}$ and use the power rule with the
+exponent $1/2$,
+\begin{eqchain*}
+  \frac{\mathrm{d}v_\mathrm{rms}}{\mathrm{d}T}
+  &=\left(\frac{3R}{M}\right)^{1/2}\tfrac12T^{-1/2}\eqbreak
+  &=\frac{v_\mathrm{rms}}{2T}.
+\end{eqchain*}
+Nitrogen ($M=\SI{\val{s02-ch-M}}{\kilo\gram\per\mole}$) at \SI{\val{s02-ch-T}}{\kelvin} has
+$v_\mathrm{rms}=\SI{\val{s02-ch-v}}{\metre\per\second}$, so
+$\mathrm{d}v_\mathrm{rms}/\mathrm{d}T=\val{s02-ch-v}/(2\times\val{s02-ch-T})$
+${}=\SI{\val{s02-ch-dvdT}}{\metre\per\second\per\kelvin}$. By Eq.~\ref{eq-ch00-clc-chain}, the
+speed rises at
+$\SI{\val{s02-ch-dvdT}}{\metre\per\second\per\kelvin}\times\SI{\val{s02-ch-rate}}{\kelvin\per\minute}$
+${}=\SI{\val{s02-ch-dvdt}}{\metre\per\second\per\minute}$.
+
+The chain rule also lies behind rules we have already used. The derivative of
+$\mathrm{e}^{ax}$ is the derivative of $\mathrm{e}^u$ with respect to $u=ax$, which is
+$\mathrm{e}^u$, times $\mathrm{d}u/\mathrm{d}x=a$. In the same way, the derivative of
+$w^{-1}$ in the quotient rule is $-w^{-2}\,\mathrm{d}w/\mathrm{d}x$, and the logarithm of a
+function $u(x)$ has the slope $\mathrm{d}\ln u/\mathrm{d}x=(1/u)\,\mathrm{d}u/\mathrm{d}x$.
+For the decaying sample, this gives
+$\mathrm{d}\ln N/\mathrm{d}t=(1/N)\,\mathrm{d}N/\mathrm{d}t$ ${}=-k$, a constant. A power of
+another base follows by writing $a=\mathrm{e}^{\ln a}$, so that $a^x=\mathrm{e}^{(\ln a)x}$ and
+$\mathrm{d}a^x/\mathrm{d}x=(\ln a)\,a^x$. For the base 10, the slope carries the factor
+\val{s02-ln10}, and only the base $\mathrm{e}$ makes the factor 1, which is why it is called the
+natural base.
+
+\subsection{The integral as an area}
+
+A gas held at constant temperature in a cylinder pushes a piston outward. If it expands slowly
+enough that its pressure is $nRT/V$ at every moment, then in each small step $\mathrm{d}V$, it
+does the work $p\,\mathrm{d}V$ on its surroundings. That work is the area of a thin strip of
+height $p$ and width $\mathrm{d}V$ under the curve of $p$ against $V$
+(Figure~\ref{fig-ch00-clc-area}). Adding up the strips between the initial volume $V_\mathrm{i}$
+and the final volume $V_\mathrm{f}$, and letting their width shrink toward zero, gives the
+\term{integral}
+\[
+  \int_{V_\mathrm{i}}^{V_\mathrm{f}}p\,\mathrm{d}V,
+\]
+the area under the curve, which is the work the gas does on its surroundings. The integral sign
+is a stretched S, for sum, and $\mathrm{d}V$ recalls the width of the strips. When the gas is
+compressed instead, the integral runs from the larger volume to the smaller, each strip has a
+negative width, and the area counts as negative, because the surroundings now do work on the
+gas.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch00_02_area}{\val{s02-f2-alt}}{\val{s02-f2-long}}
+  \caption{The work that a gas does while its volume doubles slowly at constant temperature is the area
+  under its pressure curve. Pressure of \SI{\val{s02-ar-n}}{\mole} of ideal gas at
+  \SI{\val{s02-ar-T}}{\kelvin}, computed from $p=nRT/V$. The shaded area from
+  \val{s02-ar-V1} to \SI{\val{s02-ar-V2}}{\litre} is $nRT\ln2=\SI{\val{s02-ar-w}}{\kilo\joule}$.
+  The darker strip, of height $p$ and width $\mathrm{d}V$, is one of the thin strips whose areas
+  add up to the integral.}
+  \label{fig-ch00-clc-area}
+\end{figure}
+
+Before we evaluate it, the picture already bounds the answer. For \SI{\val{s02-ar-n}}{\mole}
+of ideal gas at \SI{\val{s02-ar-T}}{\kelvin} expanding from \val{s02-ar-V1} to
+\SI{\val{s02-ar-V2}}{\litre}, the pressure falls from \val{s02-ar-p1} to
+\SI{\val{s02-ar-p2}}{\bar}. The area hence lies between the rectangles of width
+\SI{\val{s02-ar-dV}}{\litre} under the lower and the upper pressure,
+\SI{\val{s02-ar-rlo}}{\kilo\joule} and \SI{\val{s02-ar-rhi}}{\kilo\joule}, because
+\SI{1}{\bar\litre} is \SI{\val{s02-ar-barL}}{\joule}.
+
+The exact area follows from the fact that integration reverses differentiation. If $F(x)$ is a
+function
+whose derivative is $f(x)$, then
+\[
+  \int_a^b f(x)\,\mathrm{d}x=F(b)-F(a),
+\]
+because the area $f\,\mathrm{d}x$ of each strip is the change of $F$ across it, and the changes
+add up to the total change between the limits. Such a function is written $\int f\,\mathrm{d}x$
+without limits. It is fixed only up to an added constant, because a constant does not change a
+slope, just as the stone's speed is the same whether its height is counted from the roof or from
+the street. A \term{definite integral}, one with limits, does not depend on that choice, since a
+constant $C$ added to $F$ drops out of $[F(b)+C]-[F(a)+C]=F(b)-F(a)$. Three rules
+for derivatives, each taken in reverse, give
+\begin{align*}
+  \int x^n\,\mathrm{d}x&=\frac{x^{n+1}}{n+1}+C\quad(n\neq-1),\\
+  \int\frac{\mathrm{d}x}{x}&=\ln x+C\quad(x>0),\\
+  \int\mathrm{e}^{ax}\,\mathrm{d}x&=\frac{\mathrm{e}^{ax}}{a}+C\quad(a\neq0),
+\end{align*}
+where $C$ is the constant. By the power rule for derivatives, the slope of $x^{n+1}/(n+1)$ is
+$(n+1)x^n/(n+1)=x^n$. The slope of $\ln x$ is $1/x$, so $\ln x$ is the function whose slope is
+$1/x$. The slope of $\mathrm{e}^{ax}/a$ is $a\mathrm{e}^{ax}/a=\mathrm{e}^{ax}$. The first rule
+is the power rule for integrals; it fails for $n=-1$, where it would divide by zero, and the
+second fills that gap. Read backward, the rule for the derivative of a sum says that the area
+under two curves added together is the sum of their separate areas, and a curve multiplied by a
+constant encloses that constant times the area.
+
+The power rule for integrals turns the speed of the falling stone back into the distance it
+covers. Its speed is $gt$, so the distance fallen from rest in a time $t$ is the area under the
+speed curve,
+\begin{eqchain*}
+  \int_0^t gt'\,\mathrm{d}t'&=g\left[\frac{t'^2}{2}\right]_0^t\eqbreak
+  &=g\left(\frac{t^2}{2}-0\right)=\tfrac12gt^2,
+\end{eqchain*}
+the distance we started from. The square brackets mean the value at the upper limit minus the
+value at the lower one, and $t'$ is the time along the way, which needs its own letter because
+$t$ is a limit.
+
+Between limits $a$ and $b$, with $0<a<b$, the rule for $1/x$ gives
+\begin{equation}
+  \int_a^b\frac{\mathrm{d}x}{x}=\ln b-\ln a=\ln\frac{b}{a},
+  \label{eq-ch00-clc-lnint}
+\end{equation}
+where the last step uses $\ln x-\ln y=\ln(x/y)$.
+
+For the gas, the amount $n$, the gas constant $R$, and the temperature $T$ are constants and
+move in front of the integral. Writing $V'$ for the volume along the way, as we wrote $t'$ for
+the time, the area from $V$ to $2V$ is, by Eq.~\ref{eq-ch00-clc-lnint},
+\begin{align*}
+  \int_V^{2V}\frac{nRT}{V'}\,\mathrm{d}V'
+  &=nRT\int_V^{2V}\frac{\mathrm{d}V'}{V'}\\
+  &=nRT\ln\frac{2V}{V}\\
+  &=nRT\ln2,
+\end{align*}
+with the volumes measured in any common unit, which cancels in the ratio.
+For \SI{\val{s02-ar-n}}{\mole} at \SI{\val{s02-ar-T}}{\kelvin}, $nRT$ is
+\SI{\val{s02-ar-RT}}{\kilo\joule}, and the work is
+$\SI{\val{s02-ar-RT}}{\kilo\joule}\times\val{s02-ln2}=\SI{\val{s02-ar-w}}{\kilo\joule}$, between
+the two bounds. Only the ratio of the volumes enters, so the same gas does the same work
+when it doubles its volume from a starting volume ten times smaller. At the smaller volumes, the
+curve is higher, and the strips are narrower in exactly the same proportion.
+
+The integral of the exponential gives the area under the ibuprofen curve. From the peak to a
+long time after it, the rule for $\mathrm{e}^{ax}$ with $a=-k$ gives
+\begin{align*}
+  &\int_0^\infty c_{\mathrm{ibu},0}\,\mathrm{e}^{-kt}\,\mathrm{d}t\\
+  &=c_{\mathrm{ibu},0}\left[-\frac{\mathrm{e}^{-kt}}{k}\right]_0^\infty\\
+  &=c_{\mathrm{ibu},0}\left[0-\left(-\frac{1}{k}\right)\right]\\
+  &=\frac{c_{\mathrm{ibu},0}}{k},
+\end{align*}
+where the upper limit $\infty$ means that $t$ grows without bound, so that $\mathrm{e}^{-kt}$
+falls to zero, and at the lower limit $\mathrm{e}^0=1$. With $k=\SI{\val{s02-b-k}}{\per\hour}$,
+the area is $c_{\mathrm{ibu},0}$ times \SI{\val{s02-auc}}{\hour}, the same as if the peak
+concentration had lasted for \SI{\val{s02-auc}}{\hour} and then dropped to zero. We take the
+area under the whole concentration curve, from the dose onward, as the measure of a patient's
+total exposure to a drug. The area after the peak found here leaves out the rise to the peak and
+is only part of it.
+
+The same integral also counts the decays in a radioactive sample, and the count checks the
+result. The nuclei decay at the rate $kN=kN_0\mathrm{e}^{-kt}$, and adding up the decays from
+$t=0$ to a long time gives
+\[
+  \int_0^\infty kN_0\,\mathrm{e}^{-kt}\,\mathrm{d}t=kN_0\times\frac{1}{k}=N_0.
+\]
+Every nucleus decays exactly once, whatever the half-life, as it must.
+
+\subsection{A first look at partial derivatives}
+
+The pressure of a fixed amount of gas depends on two variables, its temperature and its
+volume. A slope of such a function must say which variable changes and which is held fixed.
+For nitrogen in a closed rigid steel container, the volume cannot change, and warming the gas
+raises its pressure. The slope of $p$ against $T$ at constant $V$ is the \term{partial
+derivative}
+\[
+  \left(\frac{\partial p}{\partial T}\right)_V,
+\]
+where the curly $\partial$ signals that $p$ depends on more than one variable and the subscript
+names the one held constant. For an ideal gas, $p=nRT/V$, and with $n$ and $V$ fixed the factor
+$nR/V$ is a constant in front of $T$, so that $(\partial p/\partial T)_V=nR/V$. Holding $T$
+fixed instead gives the other slope, $(\partial p/\partial V)_T=-nRT/V^2$, the result of the
+power rule above.
+
+For nitrogen at an amount concentration $n/V$ of \SI{\val{s02-pd-rho}}{\mole\per\litre}, the
+ideal-gas slope $nR/V$ is \SI{\val{s02-pd-ideal}}{\bar\per\kelvin}. A real gas obeys no such
+simple formula. Its slope is read from measured pressures with a short chord, just as the
+ibuprofen slope was approached by chords on the curve of Figure~\ref{fig-ch00-clc-decay}(a).
+The measured pressures at this amount concentration
+are \SI{\val{s02-pd-p1}}{\bar} at \SI{\val{s02-pd-T1}}{\kelvin} and \SI{\val{s02-pd-p2}}{\bar}
+at \SI{\val{s02-pd-T2}}{\kelvin}. The chord across this interval, centered on
+\SI{\val{s02-pd-T}}{\kelvin}, has the slope
+$\SI{\val{s02-pd-dp}}{\bar}/\SI{\val{s02-pd-dT}}{\kelvin}$
+${}=\SI{\val{s02-pd-meas}}{\bar\per\kelvin}$, which is
+\val{s02-pd-pct}\% more than the ideal-gas value. The difference reflects the forces between
+the molecules, which the ideal gas leaves out. Section~\ref{sec-ch02-dependence} develops
+partial derivatives in full.
+
+\subsection{Straight lines from exponentials}
+
+The logarithm turns an exponential decay into a straight line, which is how decay data are
+usually plotted and checked. Taking the natural logarithm of
+Eq.~\ref{eq-ch00-clc-exp} and using $\ln(xy)=\ln x+\ln y$ and $\ln\mathrm{e}^y=y$ gives
+\begin{equation}
+  \ln N=\ln N_0-kt,
+  \label{eq-ch00-clc-lin}
+\end{equation}
+so a plot of $\ln N$ against $t$ is a straight line with the slope $-k$ and the intercept
+$\ln N_0$. A plot of this kind, with the logarithm of a quantity against a variable on an
+ordinary linear axis, is a \term{semi-log plot}. Here $N$ is a number of nuclei and so a pure
+number; for a concentration we take the logarithm of the concentration divided by its unit. A
+straight line on such a plot shows that the decay is a single exponential, and one that bends
+shows that it is not.
+
+In practice a semi-log plot is often drawn with the amount itself on a base-10 logarithmic axis
+against a linear time axis, as in Figure~\ref{fig-ch00-clc-decay}(b). On a logarithmic axis, each
+labeled tick is ten times the one below it, so equal distances stand for equal factors. By
+Eq.~\ref{eq-ch00-clc-ln10}, Eq.~\ref{eq-ch00-clc-lin} becomes
+$\log_{10}N=\log_{10}N_0-(k/\ln10)\,t$, and the line falls by $k/\ln10$ decades per unit time,
+$\val{s02-i-k}/\val{s02-ln10}=\val{s02-sl}$ decades per day for iodine-131. Each half-life is
+the same horizontal distance on the plot and lowers the line by $\log_{10}2=\val{s02-log2}$
+decade, as the equal steps in Figure~\ref{fig-ch00-clc-decay}(b) show. One factor of ten
+accordingly takes $\SI{\val{s02-i-th}}{\day}/\val{s02-log2}=\SI{\val{s02-sl-dec}}{\day}$.
+
+\begin{misconception}
+\textit{Some students read the slope of a base-10 semi-log plot as $-k$.} The slope of
+$\log_{10}N$ against $t$ is $-k/\ln10$, and taking it for $-k$ mistakes a base-10 logarithm for
+a natural one. For iodine-131, the line falls by \val{s02-sl} decades per day. Read as $k$, this
+gives a half-life of $\val{s02-ln2}/\SI{\val{s02-sl}}{\per\day}=\SI{\val{s02-mc-th}}{\day}$,
+$\ln10$ times the true \SI{\val{s02-i-th}}{\day}. The plot
+is not wrong but rather read in the wrong base. Multiplying the magnitude of the slope by
+\val{s02-ln10} gives
+$k$, or the half-life can be read directly as the time in which the line falls by
+\val{s02-log2} decade.
+\end{misconception}

@@ -1,0 +1,576 @@
+% Sección 0.2 Funciones, derivadas e integrales (traducción al español, 2026-11-24; de book/src/ch00_02.tex, commit 0130b9a0).
+% Cada número llega por \val{s02-...} desde compute/ch00/ch00_02.py. Primer uso en el libro de
+% half-life (semivida; tiempo de vida media se nombra una vez, OS 13) y de v_rms (rms se explica
+% una vez, estilo_es.md R45).
+\section{Funciones, derivadas e integrales}\label{sec-ch00-calculus}
+\keyidea{El decaimiento exponencial describe una magnitud que disminuye en fracciones iguales en
+tiempos iguales, una derivada es la pendiente que da una velocidad de cambio, y una integral es el
+área que suma contribuciones pequeñas.}
+Una muestra de yodo-131 pierde la mitad de sus núcleos cada \SI{\val{s02-i-th}}{\day}, y el
+ibuprofeno de la sangre de un paciente se reduce a la mitad en unas \SI{\val{s02-b-th}}{\hour}. Un
+gas ideal que se expande lentamente a temperatura constante realiza un trabajo que depende solo del
+cociente entre sus volúmenes final e inicial. Cada una de estas afirmaciones es un enunciado matemático
+con un significado físico. La función exponencial describe las dos primeras, su
+logaritmo las convierte en rectas, la derivada da la velocidad con que cambian, y la integral suma
+el trabajo.
+
+\subsection{Exponenciales y reglas de los exponentes}
+
+El yodo-131 es un isótopo radiactivo del yodo que se usa en medicina. Sus núcleos se desintegran
+uno a uno y al azar, y sin embargo una muestra grande se comporta con gran regularidad. En cada
+intervalo de \SI{\val{s02-i-th}}{\day} se desintegra la mitad de los núcleos presentes al comienzo
+del intervalo, de modo que al cabo de \SI{\val{s02-i-2th}}{\day} queda la cuarta parte de los
+núcleos originales, y al cabo de \SI{\val{s02-i-3th}}{\day}, la octava parte. La cantidad disminuye
+en la misma fracción en cada intervalo de tiempo igual, no en el mismo número de núcleos. Este
+intervalo es la semivida (también tiempo de vida media), $t_{1/2}$. Una vez pasado su máximo, la
+concentración de ibuprofeno en la sangre disminuye casi del mismo modo. Tratamos esa disminución
+como exponencial, una aproximación mientras el fármaco todavía se está absorbiendo; el prospecto
+del fármaco da una semivida sérica de \val{s02-b-thlo} a \SI{\val{s02-b-th}}{\hour}, y la tomamos
+como \SI{\val{s02-b-th}}{\hour}.
+
+Las fracciones iguales se deducen del comportamiento de un solo núcleo. Cada núcleo tiene la misma
+probabilidad de desintegrarse en el día siguiente, sea cual sea su edad y por muchos de sus vecinos
+que ya se hayan desintegrado. Una muestra con el doble de núcleos pierde el doble de núcleos en un
+día, pero la misma fracción de ellos. Un fármaco cuya concentración tiene una semivida fija se
+elimina de la sangre del mismo modo: cada molécula tiene la misma probabilidad por hora de ser
+eliminada, sea cual sea la concentración.
+
+Reducir la cantidad a la mitad una vez en cada semivida significa multiplicarla por $1/2$ por cada
+semivida que transcurre. Al cabo de un tiempo $t$, que abarca $t/t_{1/2}$ semividas, el número de
+núcleos es $N=N_0\,2^{-t/t_{1/2}}$, donde $N_0$ es el número en $t=0$. La fisicoquímica escribe la
+misma ley con el número de Euler, $\mathrm{e}=\val{s02-e}$\dots{}, como base,
+\begin{equation}
+  N=N_0\,\mathrm{e}^{-kt},
+  \label{eq-ch00-clc-exp}
+\end{equation}
+donde $k$, la constante de desintegración, tiene unidades de inverso de un tiempo. La función
+$\mathrm{e}^x$ es la \term{función exponencial}, que también se escribe $\exp x$ cuando su
+argumento es largo. Su argumento debe ser un número puro (sección~\ref{sec-ch00-units}), así que
+$kt$ no lleva unidades; con $k$ en \si{\per\day}, $t$ está en días. Para $t=0$ se tiene
+$\mathrm{e}^0=1$ y $N=N_0$, y a medida que $t$ crece, el factor $\mathrm{e}^{-kt}$ disminuye hacia
+cero sin llegar nunca a alcanzarlo.
+
+Las reglas que la sección~\ref{sec-ch00-units} dio para las potencias de diez valen para cualquier
+base positiva, porque se deducen de contar factores. Para bases positivas $a$ y $b$ y números
+cualesquiera $x$ e $y$,
+\begin{align*}
+  a^x a^y&=a^{x+y}, & \frac{a^x}{a^y}&=a^{x-y},\\
+  (a^x)^y&=a^{xy}, & (ab)^x&=a^xb^x,\\
+  a^{-x}&=\frac{1}{a^x}, & \left(\frac{a}{b}\right)^x&=\frac{a^x}{b^x},\\
+  a^0&=1.
+\end{align*}
+La regla de la potencia de un cociente se deduce de la del producto, porque $a/b=ab^{-1}$ y
+$(b^{-1})^x=1/b^x$. La primera y la tercera reglas tienen aplicación directa en la
+desintegración. Esperar primero un tiempo $t_1$ y luego un tiempo $t_2$ multiplica
+la cantidad por $\mathrm{e}^{-kt_1}$ y después por $\mathrm{e}^{-kt_2}$. La primera regla combina
+los dos factores en $\mathrm{e}^{-k(t_1+t_2)}$, el factor del tiempo total.
+Por lo tanto, la muestra se desintegra del mismo modo sea cual sea el momento en que pongamos en
+marcha el reloj. La tercera regla dice que $n$ semividas multiplican la cantidad por $(1/2)^n$
+${}=2^{-n}$. Las mismas reglas valen para la base 10 de la escala de pH y para las potencias de una
+magnitud física, como la $T^{1/2}$ que derivamos más adelante.
+
+\begin{quick}
+Si se toma la semivida del ibuprofeno como \SI{\val{s02-b-th}}{\hour}, un tiempo de
+\SI{\val{s02-qe-t}}{\hour} después del máximo abarca $\val{s02-qe-t}/\val{s02-b-th}=\val{s02-qe-n}$
+semividas. La fracción de la concentración máxima que queda es
+$2^{-\val{s02-qe-n}}=1/\val{s02-qe-2n}$ ${}=\val{s02-qe-m}\times10^{\val{s02-qe-e}}$, es decir, un
+\val{s02-qe-pct}\,\%. Esto concuerda con la afirmación del prospecto de que la excreción es
+“prácticamente completa” un día después de la última dosis.
+\end{quick}
+
+\subsection{El logaritmo natural y sus reglas}
+
+El \term{logaritmo natural} (también logaritmo neperiano) deshace lo que hace la exponencial, y con
+él podemos hallar una constante de desintegración a partir de una semivida, o un tiempo a partir de
+la fracción que queda. El número $\ln x$ es la potencia a la que hay que elevar $\mathrm{e}$ para
+obtener $x$, de modo que
+\[
+  \mathrm{e}^{\ln x}=x\quad(x>0),\qquad \ln\mathrm{e}^y=y.
+\]
+Como $\mathrm{e}^0=1$, se tiene $\ln1=0$. El logaritmo crece siempre al aumentar $x$, así que es
+positivo para $x>1$ y negativo para $0<x<1$, y no está definido para el cero ni para los números
+negativos. Como la exponencial, solo admite como argumento un número puro.
+
+Cada una de las reglas de los exponentes da una regla correspondiente para los logaritmos. Para
+$x$ e $y$ positivos y cualquier número
+$n$,
+\begin{align*}
+  \ln(xy)&=\ln x+\ln y,\\
+  \ln(x/y)&=\ln x-\ln y,\\
+  \ln x^n&=n\ln x,\\
+  \ln(1/x)&=-\ln x.
+\end{align*}
+La primera se cumple porque $\mathrm{e}^a\mathrm{e}^b=\mathrm{e}^{a+b}$, así que la potencia que da
+un producto es la suma de las potencias que dan sus factores. La segunda se deduce del mismo modo de
+$\mathrm{e}^a/\mathrm{e}^b=\mathrm{e}^{a-b}$, y la tercera, de
+$(\mathrm{e}^a)^n=\mathrm{e}^{na}$. La cuarta es la segunda con $x$ sustituido por 1, porque
+$\ln1=0$. Así, un logaritmo convierte productos en sumas y potencias en factores, y por eso aparece
+siempre que hay que despejar el argumento de una exponencial.
+
+La constante de desintegración se deduce de la semivida de esta manera. Al cabo de una semivida,
+la cantidad es $N_0/2$, así que la ecuación~\ref{eq-ch00-clc-exp} da $\mathrm{e}^{-kt_{1/2}}=1/2$.
+Tomando logaritmos naturales en ambos miembros y usando $\ln\mathrm{e}^y=y$ a la izquierda y
+$\ln(1/x)=-\ln x$ a la derecha, se obtiene $-kt_{1/2}=-\ln2$, y por tanto
+\[
+  k=\frac{\ln2}{t_{1/2}}.
+\]
+Para el yodo-131, $k=\val{s02-ln2}/\SI{\val{s02-i-th}}{\day}$
+${}=\SI{\val{s02-i-k}}{\per\day}$. Para el ibuprofeno, con una semivida de
+\SI{\val{s02-b-th}}{\hour}, se obtiene $k=\SI{\val{s02-b-k}}{\per\hour}$, con una tercera cifra
+conservada para los pasos siguientes. Una semivida corta significa una constante de desintegración
+grande, como exige la relación inversa.
+
+La misma relación se deduce de la forma en base 2 de la ley de desintegración. Escribiendo
+$2=\mathrm{e}^{\ln2}$ y usando la regla de la potencia de una potencia,
+\begin{eqchain*}
+  2^{-t/t_{1/2}}&=\bigl(\mathrm{e}^{\ln2}\bigr)^{-t/t_{1/2}}\eqbreak
+  &=\mathrm{e}^{-(\ln2)\,t/t_{1/2}},
+\end{eqchain*}
+que es $\mathrm{e}^{-kt}$ con $k=\ln2/t_{1/2}$. Las dos formas de la ley son, por tanto, una misma
+función escrita en dos bases, y cualquier base puede convertirse en $\mathrm{e}$ del mismo modo, ya
+que $a=\mathrm{e}^{\ln a}$ para todo $a$ positivo.
+
+\begin{example}{¿Cuánto tiempo hay que guardar el yodo-131 sobrante?}
+\label{ex-ch00-clc-iodine}
+Un hospital guarda el yodo-131 sobrante de un tratamiento hasta que su actividad, que es
+proporcional al número de núcleos, haya disminuido hasta el \val{s02-ex-pct}\,\% de su valor
+inicial. ¿Cuánto tiempo debe guardarlo?
+
+\step{Método} La fracción de los núcleos que queda al cabo de un tiempo $t$ es
+$N/N_0=\mathrm{e}^{-kt}$ (ec.~\ref{eq-ch00-clc-exp}). La igualamos a \val{s02-ex-frac}, tomamos
+logaritmos naturales en ambos miembros y despejamos $t$, con $k$ obtenida de la semivida.
+Comprobamos el resultado contando semividas.
+
+\step{Resolución} Por la regla según la cual el logaritmo deshace la exponencial, el miembro
+izquierdo se convierte en $\ln\mathrm{e}^{-kt}=-kt$. En el derecho,
+$\ln\val{s02-ex-frac}=\ln(1/\val{s02-ex-ratio})$ ${}=-\ln\val{s02-ex-ratio}$
+${}=-\val{s02-ex-ln}$, por la regla $\ln(1/x)=-\ln x$. Así, $kt=\val{s02-ex-ln}$, y
+\[
+  t=\frac{\val{s02-ex-ln}}{\SI{\val{s02-i-k}}{\per\day}}=\SI{\val{s02-ex-t}}{\day}.
+\]
+Las unidades salen bien, porque un número puro dividido por el inverso de un tiempo es un tiempo. Como
+comprobación, \val{s02-ex-n6} semividas (\SI{\val{s02-ex-t6}}{\day}) dejan
+$1/\val{s02-ex-2n6}=\val{s02-ex-f6}\%$, y \val{s02-ex-n7} semividas
+(\SI{\val{s02-ex-t7}}{\day}) dejan $1/\val{s02-ex-2n7}=\val{s02-ex-f7}\%$, así que el
+\val{s02-ex-pct}\,\% tiene que alcanzarse entre \val{s02-ex-t6} y \SI{\val{s02-ex-t7}}{\day}, que es
+donde está el resultado.
+
+\medskip
+\step{Ahora usted} Si se toma la semivida del ibuprofeno como \SI{\val{s02-b-th}}{\hour}, ¿cuánto
+tiempo después del máximo disminuye su concentración sérica hasta el \val{s02-yt-pct}\,\% del valor
+máximo?
+[Resultado: \SI{\val{s02-yt-t}}{\hour}]
+\end{example}
+
+\subsection{Logaritmos naturales y decimales}
+
+La química general usa el logaritmo decimal, $\log_{10}x$, la potencia a la que hay que elevar 10
+para obtener $x$. Los dos logaritmos difieren solo en un factor constante. Una potencia de diez
+muestra por qué: el logaritmo decimal de $10^n$ es el propio exponente $n$, mientras que la regla
+$\ln x^n=n\ln x$ da $n\ln10$ como su logaritmo natural. Lo mismo vale para cualquier $x$ positivo,
+que es 10 elevado a la potencia $\log_{10}x$, de modo que la misma regla aplicada a
+$\ln\bigl(10^{\log_{10}x}\bigr)$ da
+\begin{eqchain}
+  \ln x&=(\ln10)\log_{10}x\eqbreak
+  &=\val{s02-ln10}\,\log_{10}x.
+  \label{eq-ch00-clc-ln10}
+\end{eqchain}
+El factor \val{s02-ln10} que aparece en muchas fórmulas es $\ln10$. Un factor de diez en $x$
+aumenta $\log_{10}x$ en 1 y $\ln x$ en \val{s02-ln10}, y un factor de dos los aumenta en
+\val{s02-log2} y \val{s02-ln2}. El mismo razonamiento da el logaritmo en cualquier base positiva
+$a\neq1$ como $\ln x/\ln a$. La forma decimal aparece cuando un resultado se lee en una tabla o en una
+gráfica.
+
+La escala de pH es el logaritmo decimal más conocido de la química. La química general define el pH
+como el logaritmo decimal, cambiado de signo, de la concentración de iones hidrógeno en moles por
+litro, $\mathrm{pH}=-\log_{10}\{[\mathrm{H^+}]/(\mathrm{mol\,L^{-1}})\}$, y la definición precisa
+usa una actividad en lugar de la concentración. Invertida, la definición da
+$[\mathrm{H^+}]=10^{-\mathrm{pH}}\ \mathrm{mol\,L^{-1}}$, y la ecuación~\ref{eq-ch00-clc-ln10} da
+su logaritmo natural,
+$\ln\{[\mathrm{H^+}]/(\mathrm{mol\,L^{-1}})\}=-\val{s02-ln10}\,\mathrm{pH}$. Un paso de una unidad de
+pH es, por tanto, un factor de diez en la concentración de iones hidrógeno, y, por la regla
+$a^x/a^y=a^{x-y}$, un cambio $\Delta\mathrm{pH}$ multiplica la concentración de iones hidrógeno por
+$10^{-\Delta\mathrm{pH}}$, sea cual sea el pH de partida.
+
+\begin{practice}{El estrecho margen del pH sanguíneo}
+La sangre arterial de las mujeres adultas sanas tiene un pH entre \val{s02-bl-lo} y
+\val{s02-bl-hi}; el intervalo de los hombres, de \val{s02-bl-mlo} a \val{s02-bl-mhi}, tiene la misma
+anchura. El margen abarca solo \val{s02-bl-span} unidades de pH, pero, como el pH es un logaritmo,
+la concentración de iones hidrógeno en su extremo ácido es $10^{\val{s02-bl-span}}=\val{s02-bl-fac}$
+veces la del otro extremo, es decir, aproximadamente un \val{s02-bl-pct}\,\% mayor. Una
+disminución de \val{s02-bl-fall} en el pH, \val{s02-bl-fallx} veces la anchura del margen,
+multiplica la concentración por $10^{\val{s02-bl-fall}}=\val{s02-bl-fallfac}$. Una escala
+logarítmica convierte tales factores en diferencias pequeñas, lo que hace del pH una manera cómoda
+de expresar la acidez de la sangre.
+\end{practice}
+
+\subsection{La derivada como pendiente y como velocidad de cambio}
+
+Una piedra que se deja caer desde el reposo recorre en cada segundo más distancia que en el
+anterior. Su velocidad en cada instante es la pendiente de la gráfica de la distancia recorrida en
+la caída, $x$, en función del tiempo. Una piedra que se moviera con velocidad constante trazaría una
+recta, y la distancia $\Delta x$ que recorre en cualquier tiempo $\Delta t$, dividida por ese
+tiempo, daría la misma velocidad fueran cuales fueran los dos instantes elegidos. La piedra que cae
+traza, en cambio, una curva, y la velocidad obtenida con una cuerda entre dos instantes depende de
+lo separados que estén. La velocidad en un instante es el límite de la pendiente de la cuerda cuando
+el intervalo se reduce,
+\[
+  v=\frac{\mathrm{d}x}{\mathrm{d}t}=\lim_{\Delta t\to0}\frac{\Delta x}{\Delta t},
+\]
+donde $v$ es la velocidad.
+
+La \term{derivada} $\mathrm{d}y/\mathrm{d}x$ de cualquier función $y(x)$ se define del mismo modo,
+como la pendiente de la tangente a la gráfica en el punto $x$. Lleva las unidades de $y$ divididas
+por las de $x$, metros por segundo en el caso de una velocidad. El símbolo nombra una sola
+magnitud, la pendiente, aunque en las reglas que siguen se comporta como el cociente de dos cambios
+pequeños.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch00_02_decay}{\val{s02-f1-alt}}{\val{s02-f1-long}}
+  \caption{Un decaimiento exponencial disminuye cada vez más despacio en un eje lineal, pero es una
+  recta en uno logarítmico. La curva es la concentración sérica de ibuprofeno relativa a su máximo,
+  $c_\mathrm{ibu}/c_{\mathrm{ibu},0}=\mathrm{e}^{-kt}$, calculada para una semivida de
+  \SI{\val{s02-b-th}}{\hour}, el extremo superior del intervalo del prospecto. El tiempo se cuenta
+  desde el máximo, que se alcanza entre \val{s02-b-peak-lo} y \SI{\val{s02-b-peak-hi}}{\hour}
+  después de una dosis. (a) El eje es lineal. La tangente discontinua a \SI{\val{s02-tan-t}}{\hour}
+  tiene la pendiente $-\SI{\val{s02-tan-slope}}{\per\hour}$, igual a menos la velocidad con que
+  disminuye la concentración relativa. (b) El eje es logarítmico decimal. Los puntos marcan cada
+  semivida, y los escalones punteados tienen todos la misma anchura y la misma altura.}
+  \label{fig-ch00-clc-decay}
+\end{figure}
+
+La velocidad con que cambia una concentración se lee en su curva del mismo modo.
+La figura~\ref{fig-ch00-clc-decay}(a) muestra la concentración sérica de ibuprofeno,
+$c_\mathrm{ibu}$, dividida por su valor máximo $c_{\mathrm{ibu},0}$, con el tiempo contado desde el
+máximo. La velocidad con que disminuye la concentración relativa es menos la pendiente,
+$-\mathrm{d}(c_\mathrm{ibu}/c_{\mathrm{ibu},0})/\mathrm{d}t$. A \SI{\val{s02-tan-t}}{\hour},
+dos semividas después del máximo, la concentración relativa vale \val{s02-tan-y}. Una cuerda desde
+ese punto hasta otro situado \SI{\val{s02-ch1-dt}}{\hour} después tiene la pendiente
+$-\SI{\val{s02-ch1-slope}}{\per\hour}$; una cuerda hasta un punto situado
+\SI{\val{s02-ch01-dt}}{\hour} después tiene $-\SI{\val{s02-ch01-slope}}{\per\hour}$, y la propia
+tangente tiene $-\SI{\val{s02-tan-slope}}{\per\hour}$. En ese instante, la concentración disminuye
+un \val{s02-tan-pct}\,\% de su valor máximo por hora. Como el cociente representado es un número
+puro, la pendiente está en \si{\per\hour}.
+
+La pendiente de esta curva no es una constante, sino una función del tiempo, pronunciada justo
+después del máximo y suave horas más tarde. Esta pendiente es también una curva, la derivada de la primera, y
+puede derivarse a su vez. Las reglas de derivación la dan sin dibujar ninguna tangente.
+
+\subsection{Reglas de derivación}
+
+La derivada de una suma es la suma de las derivadas, y un factor constante permanece delante,
+\[
+  \frac{\mathrm{d}}{\mathrm{d}x}(au+bw)=a\frac{\mathrm{d}u}{\mathrm{d}x}+b\frac{\mathrm{d}w}{\mathrm{d}x},
+\]
+donde $u$ y $w$ son funciones de $x$, y $a$ y $b$ son constantes. Una constante por sí sola tiene
+pendiente cero. La \term{regla de la potencia},
+\[
+  \frac{\mathrm{d}x^n}{\mathrm{d}x}=nx^{n-1},
+\]
+vale para cualquier número $n$, entero, fraccionario o negativo. La piedra cae una distancia
+$x=\tfrac12gt^2$ en un tiempo $t$, donde $g=\SI{\val{s02-g}}{\metre\per\second\squared}$, así que
+la regla de la potencia, aplicada con $t$ como variable, da su velocidad como
+$v=\tfrac12g\times2t=gt$. Al cabo de \SI{\val{s02-st-t}}{\second}, ha caído
+\SI{\val{s02-st-x}}{\metre} y se mueve a \SI{\val{s02-st-v}}{\metre\per\second}. Una altura inicial
+sumada a $x$ es una constante y no cambia la velocidad. Con el exponente $-1$, la presión de un gas
+ideal a temperatura constante, $p=nRT/V=nRT\,V^{-1}$, tiene la pendiente
+$\mathrm{d}p/\mathrm{d}V=-nRT/V^2$, que es negativa porque la presión disminuye al aumentar el
+volumen.
+
+La exponencial y el logaritmo tienen derivadas propias,
+\[
+  \frac{\mathrm{d}\,\mathrm{e}^{ax}}{\mathrm{d}x}=a\,\mathrm{e}^{ax},\qquad
+  \frac{\mathrm{d}\ln x}{\mathrm{d}x}=\frac{1}{x}.
+\]
+La segunda se deduce de la primera. Si $y=\ln x$, entonces $x=\mathrm{e}^y$ y
+$\mathrm{d}x/\mathrm{d}y=\mathrm{e}^y=x$, y la pendiente tomada en sentido inverso es
+$\mathrm{d}y/\mathrm{d}x=1/x$. La exponencial es la función cuya pendiente es proporcional a la
+propia función. Para la desintegración de la ecuación~\ref{eq-ch00-clc-exp}, con $a=-k$,
+\[
+  \frac{\mathrm{d}N}{\mathrm{d}t}=-kN_0\mathrm{e}^{-kt}=-kN,
+\]
+de modo que el número de núcleos que se desintegran por unidad de tiempo es $k$ veces el número
+presente, es decir, \SI{\val{s02-i-k}}{\per\day} multiplicado por ese número en el caso del
+yodo-131. Como la pendiente disminuye con la cantidad, la curva de la
+figura~\ref{fig-ch00-clc-decay}(a) se aplana a medida que baja. Para la curva del ibuprofeno a
+\SI{\val{s02-tan-t}}{\hour}, la misma regla da la pendiente
+$-\SI{\val{s02-b-k}}{\per\hour}\times\val{s02-tan-y}=-\SI{\val{s02-tan-slope}}{\per\hour}$, la
+pendiente de la tangente dibujada en la figura. La derivada del logaritmo significa que un paso
+pequeño $\mathrm{d}x$ cambia $\ln x$ en $\mathrm{d}\ln x=\mathrm{d}x/x$, el paso tomado como
+fracción de $x$.
+
+Los productos y los cocientes de dos funciones tienen sus propias reglas, que combinan las
+pendientes de las dos partes. La \term{regla del producto} se escribe
+\[
+  \frac{\mathrm{d}(uw)}{\mathrm{d}x}=u\frac{\mathrm{d}w}{\mathrm{d}x}+w\frac{\mathrm{d}u}{\mathrm{d}x}.
+\]
+Para un gas ideal a temperatura constante, el producto $pV$ se mantiene constante, así que, si el
+volumen cambia con el tiempo, $\mathrm{d}(pV)/\mathrm{d}t$
+${}=p\,\mathrm{d}V/\mathrm{d}t+V\,\mathrm{d}p/\mathrm{d}t$ ${}=0$.
+Al dividir por $pV$ se obtiene $(1/p)\,\mathrm{d}p/\mathrm{d}t=-(1/V)\,\mathrm{d}V/\mathrm{d}t$, de
+modo que un volumen que crece un \val{s02-pv-pct}\,\% por segundo hace que la presión disminuya un
+\val{s02-pv-pct}\,\% por segundo. La regla del cociente es la regla del producto aplicada a
+$u\,w^{-1}$. Con la derivada $\mathrm{d}(w^{-1})/\mathrm{d}x=-w^{-2}\,\mathrm{d}w/\mathrm{d}x$, que
+la regla de la cadena da más adelante,
+\begin{eqchain*}
+  \frac{\mathrm{d}}{\mathrm{d}x}\left(\frac{u}{w}\right)
+  &=\frac{1}{w}\frac{\mathrm{d}u}{\mathrm{d}x}-\frac{u}{w^2}\frac{\mathrm{d}w}{\mathrm{d}x}\eqbreak
+  &=\frac{w\,\mathrm{d}u/\mathrm{d}x-u\,\mathrm{d}w/\mathrm{d}x}{w^2}.
+\end{eqchain*}
+Para un gas que se calienta en un cilindro con un pistón móvil, se cumple $p=nRT/V$ con $T$ y $V$
+variables, y la regla del cociente da
+$\mathrm{d}p/\mathrm{d}t$
+${}=nR\,(V\,\mathrm{d}T/\mathrm{d}t-T\,\mathrm{d}V/\mathrm{d}t)/V^2$. La
+presión se mantiene constante cuando la temperatura y el volumen aumentan en la misma fracción por
+unidad de tiempo.
+
+Las derivadas también localizan un máximo, como la concentración sérica más alta de ibuprofeno, que
+el fármaco alcanza entre \val{s02-b-peak-lo} y \SI{\val{s02-b-peak-hi}}{\hour} después de una dosis.
+A lo largo de un pico suave, la pendiente pasa de positiva a negativa y es cero en la cima, así que
+un máximo está donde $\mathrm{d}y/\mathrm{d}x=0$. La segunda derivada, $\mathrm{d}^2y/\mathrm{d}x^2$,
+es la pendiente de la pendiente. Si es negativa, señala un máximo de este tipo, porque la pendiente
+está disminuyendo, y si es positiva, un mínimo. Donde la segunda derivada cambia de signo, la curva
+tiene un punto de inflexión.
+
+\subsection{La regla de la cadena}
+
+Muchas magnitudes dependen de la temperatura, y la temperatura depende a menudo del tiempo. Un
+matraz cerrado que contiene nitrógeno se calienta sobre una placa calefactora a una velocidad
+constante de \SI{\val{s02-ch-rate}}{\kelvin\per\minute}. La velocidad cuadrática media de sus
+moléculas aumenta con la temperatura. La química general la da como $v_\mathrm{rms}=(3RT/M)^{1/2}$
+(rms, del inglés \en{root mean square}, raíz de la media de los cuadrados), donde $M$ es la masa
+molar. La velocidad de cambio de $v_\mathrm{rms}$ con el tiempo es el producto de dos
+velocidades de cambio. Si una magnitud $f$ depende de $T$ y $T$ depende de $t$, la \term{regla de
+la cadena} establece que
+\begin{equation}
+  \frac{\mathrm{d}f}{\mathrm{d}t}=\frac{\mathrm{d}f}{\mathrm{d}T}\,\frac{\mathrm{d}T}{\mathrm{d}t}.
+  \label{eq-ch00-clc-chain}
+\end{equation}
+La magnitud cambia en $\mathrm{d}f/\mathrm{d}T$ por cada kelvin, y la temperatura cambia en
+$\mathrm{d}T/\mathrm{d}t$ kelvins en cada unidad de tiempo, así que las dos velocidades de cambio se
+multiplican, como confirman las unidades. La regla es válida siempre que $T$ sea la única vía por la
+que el tiempo entra en $f$.
+
+Para la velocidad escribimos $v_\mathrm{rms}=(3R/M)^{1/2}\,T^{1/2}$ y usamos la regla de la potencia
+con el exponente $1/2$,
+\begin{eqchain*}
+  \frac{\mathrm{d}v_\mathrm{rms}}{\mathrm{d}T}
+  &=\left(\frac{3R}{M}\right)^{1/2}\tfrac12T^{-1/2}\eqbreak
+  &=\frac{v_\mathrm{rms}}{2T}.
+\end{eqchain*}
+El nitrógeno ($M=\SI{\val{s02-ch-M}}{\kilo\gram\per\mole}$) a \SI{\val{s02-ch-T}}{\kelvin} tiene
+$v_\mathrm{rms}=\SI{\val{s02-ch-v}}{\metre\per\second}$, de modo que
+$\mathrm{d}v_\mathrm{rms}/\mathrm{d}T=\val{s02-ch-v}/(2\times\val{s02-ch-T})$
+${}=\SI{\val{s02-ch-dvdT}}{\metre\per\second\per\kelvin}$. Por la ecuación~\ref{eq-ch00-clc-chain},
+la velocidad aumenta a razón de
+$\SI{\val{s02-ch-dvdT}}{\metre\per\second\per\kelvin}\times\SI{\val{s02-ch-rate}}{\kelvin\per\minute}$
+${}=\SI{\val{s02-ch-dvdt}}{\metre\per\second\per\minute}$.
+
+La regla de la cadena está también detrás de reglas que ya hemos usado. La derivada de
+$\mathrm{e}^{ax}$ es la derivada de $\mathrm{e}^u$ respecto de $u=ax$, que es $\mathrm{e}^u$,
+multiplicada por $\mathrm{d}u/\mathrm{d}x=a$. Del mismo modo, la derivada de
+$w^{-1}$ en la regla del cociente es $-w^{-2}\,\mathrm{d}w/\mathrm{d}x$, y el logaritmo de una
+función $u(x)$ tiene la pendiente $\mathrm{d}\ln u/\mathrm{d}x=(1/u)\,\mathrm{d}u/\mathrm{d}x$.
+Para la muestra que se desintegra, esto da
+$\mathrm{d}\ln N/\mathrm{d}t=(1/N)\,\mathrm{d}N/\mathrm{d}t$ ${}=-k$, una constante. Una potencia de
+otra base se obtiene escribiendo $a=\mathrm{e}^{\ln a}$, de modo que $a^x=\mathrm{e}^{(\ln a)x}$ y
+$\mathrm{d}a^x/\mathrm{d}x=(\ln a)\,a^x$. Para la base 10, la pendiente lleva el factor
+\val{s02-ln10}, y solo la base $\mathrm{e}$ hace que el factor sea 1, razón por la cual se la llama
+base natural.
+
+\subsection{La integral como área}
+
+Un gas mantenido a temperatura constante en un cilindro empuja un pistón hacia fuera. Si se expande
+con la lentitud suficiente para que su presión sea $nRT/V$ en todo momento, en cada pequeño paso
+$\mathrm{d}V$ realiza el trabajo $p\,\mathrm{d}V$ sobre su entorno. Ese trabajo es el área de una
+franja estrecha de altura $p$ y anchura $\mathrm{d}V$ bajo la curva de $p$ en función de $V$
+(figura~\ref{fig-ch00-clc-area}). Al sumar las franjas entre el volumen inicial $V_\mathrm{i}$
+y el volumen final $V_\mathrm{f}$, y hacer que su anchura tienda a cero, se obtiene la
+\term{integral}
+\[
+  \int_{V_\mathrm{i}}^{V_\mathrm{f}}p\,\mathrm{d}V,
+\]
+el área bajo la curva, que es el trabajo que realiza el gas sobre su entorno. El signo integral es
+una S estirada, de suma, y $\mathrm{d}V$ recuerda la anchura de las franjas. Cuando, en cambio, el
+gas se comprime, la integral va del volumen mayor al menor, cada franja tiene una anchura negativa y
+el área cuenta como negativa, porque ahora es el entorno el que realiza trabajo sobre el gas.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch00_02_area}{\val{s02-f2-alt}}{\val{s02-f2-long}}
+  \caption{El trabajo que realiza un gas mientras su volumen se duplica lentamente a temperatura
+  constante es el área bajo su curva de presión. La curva es la presión de \SI{\val{s02-ar-n}}{\mole} de gas
+  ideal a \SI{\val{s02-ar-T}}{\kelvin}, calculada con $p=nRT/V$. El área sombreada de
+  \val{s02-ar-V1} a \SI{\val{s02-ar-V2}}{\litre} es $nRT\ln2=\SI{\val{s02-ar-w}}{\kilo\joule}$.
+  La franja más oscura, de altura $p$ y anchura $\mathrm{d}V$, es una de las franjas estrechas
+  cuyas áreas suman la integral.}
+  \label{fig-ch00-clc-area}
+\end{figure}
+
+Antes de que la evaluemos, la gráfica ya acota el resultado. Para \SI{\val{s02-ar-n}}{\mole}
+de gas ideal a \SI{\val{s02-ar-T}}{\kelvin} que se expande de \val{s02-ar-V1} a
+\SI{\val{s02-ar-V2}}{\litre}, la presión disminuye de \val{s02-ar-p1} a
+\SI{\val{s02-ar-p2}}{\bar}. Por tanto, el área queda entre las de los rectángulos de anchura
+\SI{\val{s02-ar-dV}}{\litre} bajo la presión menor y bajo la mayor,
+\SI{\val{s02-ar-rlo}}{\kilo\joule} y \SI{\val{s02-ar-rhi}}{\kilo\joule}, porque
+\SI{1}{\bar\litre} son \SI{\val{s02-ar-barL}}{\joule}.
+
+El área exacta se deduce de que la integración invierte la derivación. Si $F(x)$ es una
+función
+cuya derivada es $f(x)$, entonces
+\[
+  \int_a^b f(x)\,\mathrm{d}x=F(b)-F(a),
+\]
+porque el área $f\,\mathrm{d}x$ de cada franja es el cambio de $F$ a lo largo de ella, y los
+cambios suman el cambio total entre los límites. Una función así se escribe $\int f\,\mathrm{d}x$,
+sin límites. Queda determinada salvo una constante aditiva, porque una constante no cambia una
+pendiente, del mismo modo que la velocidad de la piedra es la misma tanto si su altura se cuenta
+desde la azotea como desde la calle. Una \term{integral definida}, es decir, una integral con
+límites, no depende de esa elección, ya que una constante $C$ sumada a $F$ desaparece de
+$[F(b)+C]-[F(a)+C]=F(b)-F(a)$. Tres reglas
+de derivación, tomadas cada una en sentido inverso, dan
+\begin{align*}
+  \int x^n\,\mathrm{d}x&=\frac{x^{n+1}}{n+1}+C\quad(n\neq-1),\\
+  \int\frac{\mathrm{d}x}{x}&=\ln x+C\quad(x>0),\\
+  \int\mathrm{e}^{ax}\,\mathrm{d}x&=\frac{\mathrm{e}^{ax}}{a}+C\quad(a\neq0),
+\end{align*}
+donde $C$ es la constante. Por la regla de la potencia para derivadas, la pendiente de
+$x^{n+1}/(n+1)$ es $(n+1)x^n/(n+1)=x^n$. La pendiente de $\ln x$ es $1/x$, así que $\ln x$ es la
+función cuya pendiente es $1/x$. La pendiente de $\mathrm{e}^{ax}/a$ es
+$a\mathrm{e}^{ax}/a=\mathrm{e}^{ax}$. La primera regla es la regla de la potencia para integrales;
+falla para $n=-1$, donde dividiría por cero, y la segunda llena ese hueco. Leída al revés, la regla
+de la derivada de una suma dice que el área bajo dos curvas sumadas es la suma de sus áreas por
+separado, y que una curva multiplicada por una constante encierra esa constante multiplicada por el
+área.
+
+La regla de la potencia para integrales convierte de nuevo la velocidad de la piedra en la
+distancia que recorre. Su velocidad es $gt$, así que la distancia que cae desde el reposo en un
+tiempo $t$ es el área bajo la curva de la velocidad,
+\begin{eqchain*}
+  \int_0^t gt'\,\mathrm{d}t'&=g\left[\frac{t'^2}{2}\right]_0^t\eqbreak
+  &=g\left(\frac{t^2}{2}-0\right)=\tfrac12gt^2,
+\end{eqchain*}
+la distancia de la que partimos. Los corchetes indican el valor en el límite superior menos el
+valor en el inferior, y $t'$ es el tiempo a lo largo del recorrido, que necesita su propia letra
+porque $t$ es un límite.
+
+Entre los límites $a$ y $b$, con $0<a<b$, la regla de $1/x$ da
+\begin{equation}
+  \int_a^b\frac{\mathrm{d}x}{x}=\ln b-\ln a=\ln\frac{b}{a},
+  \label{eq-ch00-clc-lnint}
+\end{equation}
+donde el último paso usa $\ln x-\ln y=\ln(x/y)$.
+
+Para el gas, la cantidad $n$, la constante de los gases ideales $R$ y la temperatura $T$ son
+constantes y pasan delante de la integral. Si escribimos $V'$ para el volumen a lo largo del
+recorrido, como escribimos $t'$ para el tiempo, el área de $V$ a $2V$ es, por la
+ecuación~\ref{eq-ch00-clc-lnint},
+\begin{align*}
+  \int_V^{2V}\frac{nRT}{V'}\,\mathrm{d}V'
+  &=nRT\int_V^{2V}\frac{\mathrm{d}V'}{V'}\\
+  &=nRT\ln\frac{2V}{V}\\
+  &=nRT\ln2,
+\end{align*}
+con los volúmenes medidos en cualquier unidad común, que se cancela en el cociente.
+Para \SI{\val{s02-ar-n}}{\mole} a \SI{\val{s02-ar-T}}{\kelvin}, $nRT$ vale
+\SI{\val{s02-ar-RT}}{\kilo\joule}, y el trabajo es
+$\SI{\val{s02-ar-RT}}{\kilo\joule}\times\val{s02-ln2}=\SI{\val{s02-ar-w}}{\kilo\joule}$, entre
+las dos cotas. Solo entra el cociente de los volúmenes, así que el mismo gas realiza el mismo
+trabajo cuando duplica su volumen partiendo de la décima parte del volumen inicial. A
+volúmenes menores, la curva está más alta, y las franjas son más estrechas exactamente en la misma
+proporción.
+
+La integral de la exponencial da el área bajo la curva del ibuprofeno. Desde el máximo hasta mucho
+tiempo después, la regla de $\mathrm{e}^{ax}$ con $a=-k$ da
+\begin{align*}
+  &\int_0^\infty c_{\mathrm{ibu},0}\,\mathrm{e}^{-kt}\,\mathrm{d}t\\
+  &=c_{\mathrm{ibu},0}\left[-\frac{\mathrm{e}^{-kt}}{k}\right]_0^\infty\\
+  &=c_{\mathrm{ibu},0}\left[0-\left(-\frac{1}{k}\right)\right]\\
+  &=\frac{c_{\mathrm{ibu},0}}{k},
+\end{align*}
+donde el límite superior $\infty$ significa que $t$ crece indefinidamente, de modo que
+$\mathrm{e}^{-kt}$ tiende a cero, y en el límite inferior $\mathrm{e}^0=1$. Con
+$k=\SI{\val{s02-b-k}}{\per\hour}$, el área es $c_{\mathrm{ibu},0}$ multiplicada por
+\SI{\val{s02-auc}}{\hour}, lo mismo que si la concentración máxima hubiera durado
+\SI{\val{s02-auc}}{\hour} y después hubiera caído a cero. Tomamos el área bajo toda la curva de
+concentración, desde la dosis en adelante, como medida de la exposición total de un paciente a un
+fármaco. El área posterior al máximo que hemos calculado aquí deja fuera la subida hasta el máximo y
+es solo una parte de esa área total.
+
+La misma integral cuenta también las desintegraciones de una muestra radiactiva, y el recuento
+comprueba el resultado. Los núcleos se desintegran a la velocidad $kN=kN_0\mathrm{e}^{-kt}$, y al
+sumar las desintegraciones desde $t=0$ hasta mucho tiempo después se obtiene
+\[
+  \int_0^\infty kN_0\,\mathrm{e}^{-kt}\,\mathrm{d}t=kN_0\times\frac{1}{k}=N_0.
+\]
+Cada núcleo se desintegra exactamente una vez, sea cual sea la semivida, como debe ser.
+
+\subsection{Primer contacto con las derivadas parciales}
+
+La presión de una cantidad fija de gas depende de dos variables, su temperatura y su volumen. Una
+pendiente de una función así tiene que indicar qué variable cambia y cuál se mantiene fija. Para
+nitrógeno en un recipiente de acero rígido y cerrado, el volumen no puede cambiar, y al calentar el
+gas aumenta su presión. La pendiente de $p$ en función de $T$ a $V$ constante es la \term{derivada
+parcial}
+\[
+  \left(\frac{\partial p}{\partial T}\right)_V,
+\]
+donde la $\partial$ redondeada indica que $p$ depende de más de una variable, y el subíndice nombra
+la que se mantiene constante. Para un gas ideal se cumple $p=nRT/V$, y con $n$ y $V$ fijos el factor
+$nR/V$ es una constante delante de $T$, de modo que $(\partial p/\partial T)_V=nR/V$. Si se mantiene
+fija $T$, se obtiene en cambio la otra pendiente, $(\partial p/\partial V)_T=-nRT/V^2$, el
+resultado de la regla de la potencia que vimos antes.
+
+Para nitrógeno a una concentración molar $n/V$ de \SI{\val{s02-pd-rho}}{\mole\per\litre}, la
+pendiente del gas ideal, $nR/V$, vale \SI{\val{s02-pd-ideal}}{\bar\per\kelvin}. Un gas real no
+obedece ninguna fórmula tan sencilla. Su pendiente se obtiene trazando una cuerda
+corta entre presiones medidas, igual que nos acercamos a la pendiente del ibuprofeno con cuerdas sobre la curva de la
+figura~\ref{fig-ch00-clc-decay}(a). Las presiones medidas a esta concentración molar
+son \SI{\val{s02-pd-p1}}{\bar} a \SI{\val{s02-pd-T1}}{\kelvin} y \SI{\val{s02-pd-p2}}{\bar}
+a \SI{\val{s02-pd-T2}}{\kelvin}. La cuerda sobre este intervalo, centrada en
+\SI{\val{s02-pd-T}}{\kelvin}, tiene la pendiente
+$\SI{\val{s02-pd-dp}}{\bar}/\SI{\val{s02-pd-dT}}{\kelvin}$
+${}=\SI{\val{s02-pd-meas}}{\bar\per\kelvin}$, un \val{s02-pd-pct}\,\% más que el valor del gas
+ideal. La diferencia refleja las fuerzas entre las moléculas, que el gas ideal deja fuera. La
+sección~\ref{sec-ch02-dependence} desarrolla por completo las derivadas parciales.
+
+\subsection{Rectas a partir de exponenciales}
+
+El logaritmo convierte un decaimiento exponencial en una recta, y así suelen representarse y
+comprobarse los datos de desintegración. Tomando el logaritmo natural de la
+ecuación~\ref{eq-ch00-clc-exp} y usando $\ln(xy)=\ln x+\ln y$ y $\ln\mathrm{e}^y=y$, se obtiene
+\begin{equation}
+  \ln N=\ln N_0-kt,
+  \label{eq-ch00-clc-lin}
+\end{equation}
+así que una gráfica de $\ln N$ en función de $t$ es una recta de pendiente $-k$ y ordenada en el
+origen $\ln N_0$. Una gráfica de este tipo, con el logaritmo de una magnitud en función de una
+variable en un eje lineal ordinario, es una \term{gráfica semilogarítmica}. Aquí $N$ es un número de
+núcleos y, por tanto, un número puro; para una concentración tomamos el logaritmo de la
+concentración dividida por su unidad. Una recta en una gráfica así muestra que el decaimiento sigue
+una sola exponencial, y una línea que se curva muestra que no la sigue.
+
+En la práctica, una gráfica semilogarítmica se dibuja a menudo con la propia cantidad en un eje
+logarítmico decimal frente a un eje lineal de tiempo, como en la figura~\ref{fig-ch00-clc-decay}(b).
+En un eje logarítmico, cada marca rotulada vale diez veces la anterior, así que distancias iguales
+representan factores iguales. Por la ecuación~\ref{eq-ch00-clc-ln10}, la
+ecuación~\ref{eq-ch00-clc-lin} se convierte en $\log_{10}N=\log_{10}N_0-(k/\ln10)\,t$, y la recta
+baja $k/\ln10$ décadas por unidad de tiempo, es decir,
+$\val{s02-i-k}/\val{s02-ln10}=\val{s02-sl}$ décadas por día para el yodo-131. Cada semivida ocupa la
+misma distancia horizontal en la gráfica y hace bajar la recta $\log_{10}2=\val{s02-log2}$
+décadas, como muestran los escalones iguales de la figura~\ref{fig-ch00-clc-decay}(b). Por lo tanto,
+un factor de diez lleva $\SI{\val{s02-i-th}}{\day}/\val{s02-log2}=\SI{\val{s02-sl-dec}}{\day}$.
+
+\begin{misconception}
+\textit{Algunos estudiantes leen la pendiente de una gráfica semilogarítmica de base 10 como $-k$.} La
+pendiente de $\log_{10}N$ en función de $t$ es $-k/\ln10$, y confundirla con $-k$ es tomar un logaritmo
+decimal por uno natural. Para el yodo-131, la recta baja \val{s02-sl} décadas por día. Si este valor
+se lee como $k$, da una semivida de
+$\val{s02-ln2}/\SI{\val{s02-sl}}{\per\day}=\SI{\val{s02-mc-th}}{\day}$, $\ln10$ veces la verdadera,
+de \SI{\val{s02-i-th}}{\day}. La gráfica
+no está mal, sino que se lee en la base equivocada. Al multiplicar el valor absoluto de la pendiente
+por \val{s02-ln10} se obtiene
+$k$; también puede leerse directamente la semivida como el tiempo en que la recta baja
+\val{s02-log2} décadas.
+\end{misconception}

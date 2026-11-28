@@ -1,0 +1,114 @@
+{
+  "checker": "numbers",
+  "section": "3.1",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "c242c0a5c0e9f09982d0f3472698ebb381ab8918e61cfdbc6fc9609693a0289e",
+    "spec/style_guide.md": "f509b7da681d6e27c1fabf72bbe6b6095e60e4c6435c8eeda2dd7735cb86a0ea",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch03/03-01/packet.md": "81dd54afc7fa7c28cf9f176d73b16ae5155a25d732b2a68e9d0ad4ea6c478d11",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_numbers.md": "8c4424b43e9d5a13994bd40177ac9f124cceb39339e5df25a81149754eefcc6d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb"
+  },
+  "summary": "Reran compute/ch03/ch03_01.py with python -I: compute/out/ch03_01.tex and figures/src/ch03_01_values.tex reproduce byte for byte. Every \\val key used in the section, exercises and solutions exists (102 keys defined; 3 unused, as the writer note says). No hand-typed data values: the only typed digits are stoichiometric coefficients, signed stoichiometric numbers, Delta nu_g counts and the multipliers 2 and -2. Every printed value was recomputed independently from the registry (lead, table, triple-point values, dry ice, methane, fermentation and sucrose, Delta_vap U of water, Delta_c U of methane, E1-E5, P1-P2) and agrees; printed sums and differences also add up at the printed precision (6.01 + 45.05 = 51.06; -2805.0 + 2735.2 = -69.8; -890.7 + 4.96 = -885.7; -571.66 + 7.44 = -564.22; -890.7 + 88.01 = -802.7). Units and dimensions check in every equation and result. The writer's three registry additions (standards.T_conventional, history.standard-pressure-1982, history.standard-sign) were checked in the IUPAC Green Book PDF (2012 2nd printing): p. 57 note (12), p. 60 and p. 61 examples at 298.15 K, p. 61 Section 2.11.1 (iv), p. 62 (1982 and 1 atm), p. 71 note (16); all support the entries. Registry-check findings: N2 (methane) and N6 (glucose) touch this section (flags N3, N4 below); N4 (fusion at 273.16 K) is handled, since the text names the triple point wherever those values appear.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s31/src/ch03_01.tex (key s31-ch4-c-half, compute/ch03/ch03_01.py line 168)",
+      "line": 224,
+      "quote": "and its standard reaction enthalpy is half the value above, $-\\SI{\\val{s31-ch4-c-half}}{\\kilo\\joule\\per\\mole}$",
+      "problem": "Prints -445.35 kJ/mol, one decimal place more than the input -890.7 (uncertainty 0.4, so 0.2 after halving). Dividing by the exact factor 2 keeps four significant figures, not five.",
+      "rule": "agents/checker_numbers.md (results not more precise than their inputs); spec/formatting.md §7",
+      "suggested_fix": "Round in the script to one decimal, mag(ch4_c / 2, 1) giving 445.4 (or 445.3 if the editor prefers that halving -890.7 visibly returns to it; the text says 'half the value above', so 445.4 is fine).",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s31/src/ch03_01_solutions.tex (key s31-e5-ratio)",
+      "line": 46,
+      "quote": "so the steam delivers about \\val{s31-e5-ratio} times as much heat to the skin",
+      "problem": "The ratio 9.5 comes from unrounded intermediates (2.5204/0.26394 = 9.55), but the solution prints 2.52 kJ and 0.26 kJ, from which a student gets 2.52/0.26 = 9.7. With the cooling term known to two figures, the ratio is about 9.5 to 9.7 either way.",
+      "rule": "agents/checker_numbers.md (each solution answers its exercise with the same numbers)",
+      "suggested_fix": "Print 'nearly ten times' through a key computed as sig(..., 1) (10), or print the cooling term to three figures (0.264 kJ) so the printed numbers give 9.5.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s31/src/ch03_01.tex (Example ex-ch03-trn-ferment; keys s31-ferm, s31-suc-ferm, s31-p2-q)",
+      "line": 294,
+      "quote": "&=-\\SI{\\val{s31-ferm}}{\\kilo\\joule\\per\\mole}.",
+      "problem": "-69.8 kJ/mol follows the decimal-place rule for sums, but it is a small difference of two large numbers: the inputs' uncertainties (glucose 1.3, ethanol 0.3 doubled) give about 1.4 kJ/mol, and the often-quoted glucose value -2808 (registry flag N6) gives about -73. The tenth is not meaningful; the same holds for the Your turn answer (-173.0, about 2 kJ/mol) and P2 (387 kJ, about 8 kJ).",
+      "rule": "work/ch03/flags_registry.json N6; spec/style_guide.md §4 (precision the inputs justify)",
+      "suggested_fix": "Optional: round s31-ferm and s31-suc-ferm to whole kJ/mol (-70, -173) and s31-p2-q to two figures (390 kJ), or keep the arithmetic result as the writer note proposes; the editor decides.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s31/src/ch03_01.tex (key s31-ch4-c from species.CH4.dHc_298_g_measured)",
+      "line": 178,
+      "quote": "&\\Delta_\\mathrm{r}H^\\circ=-\\SI{\\val{s31-ch4-c}}{\\kilo\\joule\\per\\mole}.",
+      "problem": "The section prints the measured -890.7 kJ/mol (Pittam and Pilcher) as the standard enthalpy of combustion of methane, while the registry entry's note says it is 'stored only to compare with the value derived from formation enthalpies'. Section 3.2 is likely to derive -890.3 from its formation-enthalpy table (registry flag N2; the Green Book example on p. 61 also prints -890.3), so the chapter may give two values for one quantity without saying why.",
+      "rule": "work/ch03/flags_registry.json N2; registry note on species.CH4.dHc_298_g_measured",
+      "suggested_fix": "For the chapter editor: check Section 3.2's methane value. If it differs, either use one value chapter-wide or let one sentence say that the measured and the table-derived values differ by 0.4 kJ/mol. No change in 3.1 is needed if 3.2 prints no methane combustion value.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s31/src/ch03_01.tex (key s31-co2-T from species.CO2.dHsub.T)",
+      "line": 162,
+      "quote": "Solid carbon dioxide does not melt at atmospheric pressure but rather sublimes, at \\SI{\\val{s31-co2-T}}{\\kelvin} ($-\\SI{\\val{s31-co2-Tc-mag}}{\\celsius}$).",
+      "problem": "The 195 K is the temperature attached to the WebBook enthalpy-of-sublimation row (the registry note calls it the mean temperature of vapor-pressure data from 154 to 196 K), not a sourced sublimation point at 1 atm. The printed value is right to three figures (dry ice sublimes at about 194.7 K), but the registry does not hold that fact.",
+      "rule": "agents/checker_numbers.md (a value whose source does not support it); CLAUDE.md hard rule 1",
+      "suggested_fix": "Add the normal sublimation temperature of CO2 to the registry with its source (for example the WebBook phase-change data or the Span-Wagner equation of state) and use it for 'sublimes at'; keep dHsub.T for the temperature of the enthalpy value.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N6",
+      "category": "units",
+      "severity": "suggestion",
+      "file": "sandboxes/s31/src/ch03_01_exercises.tex",
+      "line": 6,
+      "quote": "its standard enthalpy of combustion is $-\\SI{\\val{s31-e1-h2c}}{\\kilo\\joule\\per\\mole}$ per mole of hydrogen",
+      "problem": "'kJ mol-1 per mole of hydrogen' states the 'per mole' twice. The unit already refers to a mole of reaction; the section defines that reading (line 184).",
+      "rule": "spec/formatting.md §7 (units); consistency with the section's 'mole of reaction'",
+      "suggested_fix": "'... and its standard enthalpy of combustion, for one mole of hydrogen burned to liquid water, is -285.83 kJ mol^-1.'",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s31/compute/ch03/ch03_01.py",
+      "line": 83,
+      "quote": "val.add(\"s31-year-pstd\", \"1982\")                              # history.standard-pressure-1982",
+      "problem": "The year is typed into the script rather than read from the registry; history.standard-pressure-1982 holds it only inside its statement string.",
+      "rule": "CLAUDE.md hard rule 1",
+      "suggested_fix": "Add a field \"year\": 1982 to history.standard-pressure-1982 and read it in the script.",
+      "confidence": "high"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s31/registry/data.json",
+      "quote": "Registry values added (sandbox registry/data.json, by text insertion; no existing entry changed)",
+      "problem": "The sandbox registry predates commit be1de91 (eos and eos_R_note fields on every WebBook fluid entry, page_refs on standards and materials) and lacks history entries now present in book/registry/data.json (guericke-*, joule-*, onnes-*, vdw-life). Copying the sandbox file over book/ would delete about 100 fields and 9 history entries. The writer's three additions themselves are correct.",
+      "rule": "CLAUDE.md hard rule 1 (registry is the single source)",
+      "suggested_fix": "For the orchestrator's merge: insert only standards.T_conventional, history.standard-pressure-1982 and history.standard-sign into book/registry/data.json; do not copy the file.",
+      "confidence": "high"
+    }
+  ]
+}

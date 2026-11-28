@@ -1,0 +1,162 @@
+{
+  "checker": "pedagogy",
+  "section": "1.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "f4f9cc230ec55510a25be4941ad36ca0acdb0c62fbcdf52f90bac1056961cf81",
+    "spec/style_guide.md": "db4f4ae36a09c17ba14e892d9197079d46d05f334bd395b15a91e782a5f0d396",
+    "spec/formatting.md": "006a8a4968794bdffbe0e966f376123f807ae0300829a23365e72a6803da90df",
+    "spec/notation.md": "9ceeb7b8f877c03f3a2c5215f470220325a59c0164554cac176612fe30753337",
+    "spec/figures_and_accessibility.md": "c18dccfb66ff54adb4b1b6a59642974c128fbd1accced0657a11b57a22ec88d2",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_pedagogy.md": "ff3de01df52ee92dece83c4c00588d9485f66768e4498d6d2e0b8105ceabb17e",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/ch01/01-02/packet.md": "4237280e13431b76ccb1ab81e0b2154769455a09bc3dab3d3a38b2556759bfe8"
+  },
+  "flags": [
+    {
+      "id": "P1",
+      "category": "math-scaffold",
+      "severity": "should-fix",
+      "file": "sandboxes/s12/src/ch01_02.tex",
+      "line": 150,
+      "quote": "all the fractions add up to 1, so\n$\\int_0^\\infty f(v)\\,\\mathrm{d}v=1$",
+      "problem": "The integral sign and the idea of an area under f(v) are used three times before the Math note that explains reading an integral as an area (line 214): here in the first Math note, in \"The constant in front makes the total area equal to 1\" (line 170), and in \"its area stays 1\" (line 190). A student who has forgotten calculus meets the integral and the area unexplained, and the explanation arrives later as a reminder rather than at first use.",
+      "rule": "formatting.md §5a (Math note at the first use of a technique); checker_pedagogy.md (nothing used before it is introduced)",
+      "suggested_fix": "Move the integral-as-area Math note up so it precedes the first integral, for example directly after the sentence defining f(v)dv (line 144), and let the probability-distribution note follow it; the paragraph at line 206 then refers back to it instead of introducing it.",
+      "confidence": "high"
+    },
+    {
+      "id": "P2",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s12/src/ch01_02.tex",
+      "line": 12,
+      "quote": "Fast motion and frequent collisions together account for the pressure of a gas",
+      "problem": "The collisions just mentioned are collisions between molecules, so the sentence reads as if intermolecular collisions produce the pressure, a common student misconception; the Derivation explicitly ignores those collisions and gets the pressure from impacts on the wall.",
+      "rule": "checker_pedagogy.md (the text never implies a misconception)",
+      "suggested_fix": "Name the walls, for example \"Impacts on the walls account for the pressure of a gas, the energy of the motion gives its temperature a mechanical meaning, and collisions between molecules decide how quickly they meet.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "P3",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s12/src/ch01_02.tex",
+      "line": 4,
+      "quote": "Temperature fixes the mean kinetic energy of gas molecules at\n$\\frac{3}{2}k_\\mathrm{B}T$",
+      "problem": "Eq. 1.2-ke is the mean translational kinetic energy, but the Key idea (which also feeds the chapter summary) and line 105 (\"a measure of the mean kinetic energy of its molecules, and of nothing else\") say \"kinetic energy\" without \"translational\". For a polyatomic gas the rotational motion adds kinetic energy, which the same paragraph mentions and Section 2.3 builds on, so the unqualified statement plants a wrong idea that 2.3 then has to undo.",
+      "rule": "checker_pedagogy.md (the text never implies a misconception)",
+      "suggested_fix": "Write \"mean translational kinetic energy\" in the Key idea and at line 105; drop \"and of nothing else\" or restrict it to the translational motion.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P4",
+      "category": "math-scaffold",
+      "severity": "should-fix",
+      "file": "sandboxes/s12/src/ch01_02.tex",
+      "line": 92,
+      "quote": "the gas constant is $R=N_\\mathrm{A}k_\\mathrm{B}$",
+      "problem": "The Boltzmann constant is never named or introduced in the section, yet it appears in the Key idea and carries the derivation, the collision frequency and the mean free path. The packet's prerequisites do not include it and Section 1.1's scope (packet §2) does not list it.",
+      "rule": "checker_pedagogy.md (everything used and not taught here is named in the packet or referred to by section); style_guide.md §6",
+      "suggested_fix": "At its first use in the body: \"the gas constant is $R=N_\\mathrm{A}k_\\mathrm{B}$, where $k_\\mathrm{B}$ is the \\term{Boltzmann constant}, the gas constant per molecule\" (or refer to Section 1.1 if the orchestrator confirms 1.1 defines it).",
+      "confidence": "medium"
+    },
+    {
+      "id": "P5",
+      "category": "math-scaffold",
+      "severity": "should-fix",
+      "file": "sandboxes/s12/src/ch01_02_solutions.tex",
+      "line": 29,
+      "quote": "One rectangle\nworks well here because the curve is nearly straight between the two speeds, so the rectangle\ngains on one side about as much area as it loses on the other.",
+      "problem": "The range 400 to 500 m/s contains the peak of the 298 K curve (421 m/s) and lies between its inflection points (about 197 and 636 m/s), so the curve is bent, not nearly straight, there. The rectangle comes out slightly high (0.1955 against 0.1938) precisely because the curve bends downward; the stated reason teaches the wrong picture of the midpoint estimate.",
+      "rule": "checker_pedagogy.md (math scaffolding; exercises unambiguous)",
+      "suggested_fix": "\"One rectangle works well here because the curve changes little near its peak; it comes out slightly high because the curve bends downward on both sides of the midpoint.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "P6",
+      "category": "math-scaffold",
+      "severity": "should-fix",
+      "file": "sandboxes/s12/src/ch01_02.tex",
+      "line": 116,
+      "quote": "With\n$mN_\\mathrm{A}=M$, the molar mass,",
+      "problem": "The step from Eq. 1.2-ke to (3RT/M)^{1/2} is skipped: the reader must solve for <v^2> = 3k_BT/m and then multiply numerator and denominator by N_A. The style guide asks for every elementary step.",
+      "rule": "style_guide.md §5a (never skip obvious algebra)",
+      "suggested_fix": "Add the intermediate line: solving Eq. 1.2-ke gives $\\langle v^2\\rangle=3k_\\mathrm{B}T/m$, and multiplying numerator and denominator by $N_\\mathrm{A}$, with $N_\\mathrm{A}k_\\mathrm{B}=R$ and $N_\\mathrm{A}m=M$, gives $3RT/M$.",
+      "confidence": "high"
+    },
+    {
+      "id": "P7",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s12/src/ch01_02.tex",
+      "line": 61,
+      "quote": "In a real gas $v_x$ differs from molecule to molecule",
+      "problem": "\"Real gas\" is the technical term of Section 1.3 for a gas that departs from ideal behavior; here (and at line 339, \"In a real gas the other molecules move too\") it means an actual gas within the ideal model. A student meeting the term in 1.3 may connect it to the wrong thing.",
+      "rule": "style_guide.md §6 (a term defined once and used in one meaning)",
+      "suggested_fix": "\"In an actual gas\" or \"In the gas\" at lines 61 and 339.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P8",
+      "category": "math-scaffold",
+      "severity": "suggestion",
+      "file": "sandboxes/s12/src/ch01_02.tex",
+      "line": 178,
+      "quote": "so with $v^2=v_x^2+v_y^2+v_z^2$ the exponential factor in\nEq.~\\ref{eq-ch01-spd-mb} splits into one factor for each velocity component.",
+      "problem": "The splitting into velocity components is never used again, so the Math note's application of exp(x1+x2) = exp x1 exp x2 is a detour; the rule the student actually needs later, exp(x1)/exp(x2) = exp(x1-x2) in E1.4 and its solution, is not in the note.",
+      "rule": "voice_textbook.md §6.5; formatting.md §5a (exactly where the technique is needed, never a detour)",
+      "suggested_fix": "Replace the last sentence with the quotient form the ratios of f use, for example \"so the ratio of two exponentials is the exponential of the difference, $\\exp x_1/\\exp x_2=\\exp(x_1-x_2)$.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "P9",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s12/src/ch01_02.tex",
+      "line": 165,
+      "quote": "The velocities with speed $v$ form the surface of a sphere of radius $v$",
+      "problem": "Velocity space is new to most students; without saying that each velocity is pictured as an arrow from a common origin, \"velocities form a sphere\" is hard to visualize.",
+      "rule": "style_guide.md §5 (the physical picture first)",
+      "suggested_fix": "\"If every velocity is drawn as an arrow from one common point, the tips of all arrows of length $v$ lie on a sphere of radius $v$, whose area, $4\\pi v^2$, grows ...\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "P10",
+      "category": "math-scaffold",
+      "severity": "suggestion",
+      "file": "sandboxes/s12/src/ch01_02.tex",
+      "line": 255,
+      "quote": "For $v>0$ the derivative vanishes only where $Mv^2/2RT=1$",
+      "problem": "The reason is left out: the factor 2v is nonzero for v > 0 and the exponential is never zero, so only the bracket can vanish.",
+      "rule": "style_guide.md §5a",
+      "suggested_fix": "\"For $v>0$ the factor $2v$ is not zero and an exponential is never zero, so the derivative vanishes only where ...\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "P11",
+      "category": "math-scaffold",
+      "severity": "suggestion",
+      "file": "sandboxes/s12/src/ch01_02.tex",
+      "line": 352,
+      "quote": "is $\\lambda=v_\\mathrm{mean}/z$, or",
+      "problem": "Eq. 1.2-mfp follows by substituting Eq. 1.2-z, after which v_mean cancels; the cancellation is the point (the mean free path does not depend on speed, which E1.6(d) and the closing paragraph use) and is not shown.",
+      "rule": "style_guide.md §5a",
+      "suggested_fix": "\"... is $\\lambda=v_\\mathrm{mean}/z$. Substituting Eq. 1.2-z, the mean speed cancels, and\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "P12",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s12/src/ch01_02.tex",
+      "line": 5,
+      "quote": "molecular size and number\ndensity set how often the molecules collide.",
+      "problem": "\"Number density\" is used in the Key idea, the Worked example (line 402) and line 449 but never defined as N/V; line 312 says \"N/V molecules per unit volume\" without naming it.",
+      "rule": "style_guide.md §6",
+      "suggested_fix": "At line 82 or 312, \"the number of molecules per unit volume, $N/V$, called the number density\".",
+      "confidence": "medium"
+    }
+  ]
+}

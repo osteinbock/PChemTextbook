@@ -1,0 +1,63 @@
+{
+  "checker": "build",
+  "section": "14.3",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s143/compute/ch14/ch14_03.py",
+      "line": 292,
+      "quote": "y = 0.28 if s_ == \"+\" else -0.28\n    axb.text(xm, y, f\"{s_}{LOBE}\", ha=\"center\", va=\"center\", color=SLATE, fontsize=7.5)",
+      "problem": "In Figure 14.1(b) three of the four lobe labels touch the product curve, in both the PDF (rendered at 600 dpi) and the SVG (rendered at 3x in Edge): the final 7 of the first \"+0.667\" sits on the falling curve near pi/2, the final 7 of the third-lobe \"−0.667\" sits on the curve near 3pi/2, and the plus sign of the fourth-lobe \"+0.667\" sits on the rising curve; the second-lobe minus sign nearly touches its left edge. The labels are centered on the lobe peak x at |y| = 0.28, where the lobe is barely wider than the 7.5 pt label.",
+      "rule": "spec/figures_and_accessibility.md §3 (labels must not overlap curves; look at the rendered image)",
+      "suggested_fix": "Place each label nearer the axis (|y| about 0.15–0.18, where the lobe is widest) and at the lobe's midpoint (pi/4, 3pi/4, 5pi/4, 7pi/4) rather than its peak, or reduce the font to 7 pt; re-render and look at both the PDF and the SVG.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "notation",
+      "severity": "suggestion",
+      "file": "sandboxes/s143/compute/ch14/ch14_03.py",
+      "line": 338,
+      "quote": "f\"expectation value\\n−{frac_dec(-PAVG)} ħ$k$\" ... r\"Momentum found, $p$/(ħ$k$)\"",
+      "problem": "In Figure 14.2 the ħ is an upright Arial glyph next to an italic k, while the text and caption set ħ italic (TeX Gyre Termes Math), so the label reads \"ħk\" with mixed slant. Minor, but quantity and constant symbols are italic in figures as in text.",
+      "rule": "spec/notation.md §1 (quantity symbols italic); spec/figures_and_accessibility.md §3 (math in the same font)",
+      "suggested_fix": "Write the whole symbol in Arial italic, for example $ħk$ inside one mathtext span with mathtext.it set to Arial (check that Arial Italic has U+0127; the writer note found it lacks the angle brackets, not ħ), or leave as is if Arial Italic lacks the glyph.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s143/compute/ch14/ch14_03.py",
+      "line": 312,
+      "quote": "f\"{math.sin(2 * xx):.4f}\"  (orth CSV: -0.3827) versus outcomes CSV row \"−1,0.64\"",
+      "problem": "The two CSVs write negative numbers differently: ch14_03_orth.csv uses the ASCII hyphen-minus (shown in the HTML data table of Figure 14.1 as \"-0.3827\"), while ch14_03_outcomes.csv uses U+2212 (\"−1\", \"expectation value, −0.28\"), which a spreadsheet will not read as a number. The HTML tables built from them are therefore inconsistent, and the outcomes CSV is not machine-readable.",
+      "rule": "spec/figures_and_accessibility.md §5 (CSV of the plotted data, table built from it); spec/formatting.md §7 (true minus sign in text)",
+      "suggested_fix": "Pick one convention for the book's CSVs (plain ASCII numbers are what a CSV download needs) and use it in both files; keep the non-numeric expectation-value row out of the numeric column or mark it as a note.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B4",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s143/src/ch14_03.tex",
+      "line": 177,
+      "quote": "\\begin{derivation}{Real eigenvalues and orthogonal eigenfunctions}",
+      "problem": "In print (page 5, right column) the Derivation title breaks with a hyphen, \"Real eigenvalues and orthogonal eigenfunc-tions\", leaving \"tions\" alone on the second title line.",
+      "rule": "spec/formatting.md §11 (page design; box titles in Heros)",
+      "suggested_fix": "A slightly shorter title (for example \"Real eigenvalues, orthogonal eigenfunctions\") or a style-file setting that forbids hyphenation in box titles (the latter is the orchestrator's call, since the section may not edit the style files).",
+      "confidence": "high"
+    }
+  ]
+}

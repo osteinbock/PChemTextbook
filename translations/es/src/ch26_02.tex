@@ -1,0 +1,438 @@
+% Capítulo 26, sección 26.2 Entropía estadística (traducción al español, 2026-11-24; de book/src/ch26_02.tex, commit 0130b9a0).
+% Cada número viene de compute/ch26/ch26_02.py a través de \val{s262-...}, con el punto decimal del inglés.
+\section{Entropía estadística}\label{sec-ch26-entropy}
+\keyidea{La entropía de un gas ideal se obtiene de su función de partición y coincide con la
+calorimetría, salvo donde un cristal, como el de CO o el hielo, conservó una entropía residual, que la
+diferencia mide.}
+Las tablas dan como entropía molar estándar del argón a \SI{\val{s262-T}}{\kelvin} el valor
+$(\val{s262-ar-tab}\pm\val{s262-ar-unc})~\mathrm{J\,K^{-1}\,mol^{-1}}$, y ese número se calculó, no se
+midió con un calorímetro. Se obtiene, hasta la última cifra impresa, de la masa molar del argón, la
+temperatura, la presión estándar y tres constantes de la naturaleza, sin una sola capacidad
+calorífica. El capítulo~4 llegó a las entropías por el otro camino, construyéndolas a partir de
+capacidades caloríficas medidas desde unos pocos kelvins hacia arriba
+(sección~\ref{sec-ch04-thirdlaw}). Aquí la misma entropía se obtiene de la función de partición del
+capítulo~25: para los átomos, mediante la ecuación de Sackur-Tetrode, y para las moléculas, con una
+contribución menor que añaden la rotación y la vibración. Ambos caminos coinciden para la mayoría de
+las sustancias, y los casos interesantes son aquellos en que no coinciden. En ellos, la entropía
+calculada es la mayor, y la diferencia es la entropía residual que un cristal conservó al enfriarse;
+así se descubrió la entropía residual.
+
+\subsection{La entropía a partir de la función de partición}
+
+La entropía de una muestra es su energía dividida por la temperatura más $k_\mathrm{B}$ multiplicado
+por el logaritmo de su función de partición. Lo mostramos primero para $N$ moléculas independientes
+que pueden distinguirse, como las moléculas fijas en los sitios de un cristal. La entropía es
+$S=k_\mathrm{B}\ln W$ (sección~\ref{sec-ch04-spontaneous}, ec.~\ref{eq-ch04-spo-boltzmann}), y el
+número de microestados de una configuración en la que $N_i$ moléculas ocupan el estado molecular de
+energía $\varepsilon_i$ es (sección~\ref{sec-ch25-boltzmann})
+\[
+  W=\frac{N!}{N_0!\,N_1!\,N_2!\cdots},
+\]
+el recuento de la ecuación~\ref{eq-ch04-spo-binom} extendido de las dos mitades de una caja a muchos
+estados. En una muestra macroscópica, casi todos los microestados pertenecen a configuraciones que no
+pueden distinguirse de la más probable. Por eso, el logaritmo del $W$ de esa configuración es igual al
+logaritmo del número total de microestados salvo una fracción despreciable, y da la entropía. Medimos
+cada energía desde el estado más bajo, como hace la sección~\ref{sec-ch25-partition}, de modo que $U$
+es la energía por encima de ese estado.
+
+Tres pasos, todos conocidos de capítulos anteriores, convierten este recuento en la entropía
+termodinámica. Primero, la aproximación de Stirling, $\ln N!\approx N\ln N-N$
+(sección~\ref{sec-ch07-ideal}), aplicada a cada factorial da
+$\ln W=N\ln N-N-\sum_i(N_i\ln N_i-N_i)$, donde los dos términos $-N$ se cancelan porque
+$\sum_i N_i=N$. Por la misma razón, se cumple $N\ln N=\sum_i N_i\ln N$, y con
+$\ln a-\ln b=\ln(a/b)$,
+\begin{eqchain*}
+  \ln W&=N\ln N-\sum_i N_i\ln N_i\eqbreak
+  &=-\sum_i N_i\ln\frac{N_i}{N}.
+\end{eqchain*}
+Segundo, la distribución de Boltzmann fija las fracciones, $N_i/N=\mathrm{e}^{-\beta\varepsilon_i}/q$
+(secciones~\ref{sec-ch25-boltzmann} y~\ref{sec-ch25-partition}), de modo que, por la misma regla y
+con $\ln\mathrm{e}^x=x$, se obtiene $\ln(N_i/N)=-\beta\varepsilon_i-\ln q$. La suma se separa
+entonces en dos partes,
+\begin{eqchain*}
+  \ln W&=\beta\sum_i N_i\varepsilon_i+N\ln q\eqbreak
+  &=\beta U+N\ln q,
+\end{eqchain*}
+porque $\sum_i N_i\varepsilon_i$ es la energía total $U$. Tercero, con $\beta=1/(k_\mathrm{B}T)$ y
+$N\ln q=\ln q^N$, la entropía $k_\mathrm{B}\ln W$ es $S=U/T+k_\mathrm{B}\ln q^N$. Para moléculas que
+pueden distinguirse, $q^N$ es la función de partición canónica $Q$ de la
+sección~\ref{sec-ch26-canonical}. Para una muestra de cualquier tipo, el mismo recuento puede hacerse
+para un gran número de copias de la muestra, la colectividad canónica de la
+sección~\ref{sec-ch26-canonical}. Las copias ocupan el lugar de las moléculas; los estados de la
+muestra entera, con energías $E_i$, ocupan el lugar de los estados moleculares, y sus fracciones son
+$\mathrm{e}^{-\beta E_i}/Q$. Los mismos tres pasos dan entonces, por copia, el resultado con $Q$ en
+lugar de $q^N$, para cualquier muestra a temperatura fija, con interacciones o sin ellas,
+\begin{equation}
+  S=\frac{U}{T}+k_\mathrm{B}\ln Q.
+  \label{eq-ch26-ent-SQ}
+\end{equation}
+Esta es la fórmula que prometió la sección~\ref{sec-ch04-spontaneous} y que la
+sección~\ref{sec-ch25-boltzmann} empezó a desarrollar, ahora en una forma que necesita solo los
+niveles de energía. Sus dos términos tienen una lectura sencilla. La función de partición cuenta los
+estados al alcance de la muestra, cada uno ponderado por su factor de Boltzmann, que es menor que 1
+para todo estado por encima del más bajo. El término $U/T$ compensa esta ponderación, y crece con la
+energía que la muestra contiene realmente por encima de su estado más bajo.
+
+En un gas, las moléculas no pueden distinguirse, y $Q=q^N/N!$. Con la aproximación de Stirling, esto
+se convierte en $\ln Q=N\ln(q/N)+N$ (sección~\ref{sec-ch26-canonical}), y, sacando $N$ como factor
+común, la ecuación~\ref{eq-ch26-ent-SQ} da la entropía de un gas ideal de moléculas independientes,
+\begin{equation}
+  S=\frac{U}{T}+Nk_\mathrm{B}\left[\ln\frac{q}{N}+1\right].
+  \label{eq-ch26-ent-Sq}
+\end{equation}
+Una entropía calculada de este modo, a partir de los niveles de energía moleculares mediante una
+función de partición, es una \term{entropía estadística}, para distinguirla de la entropía
+calorimétrica de la ecuación~\ref{eq-ch04-thl-abs}. La función de partición es un producto con un
+factor por cada tipo de movimiento, $q=q_\mathrm{T}q_\mathrm{R}q_\mathrm{V}q_\mathrm{E}$
+(sección~\ref{sec-ch25-transrot}), y la energía es una suma de las energías de los movimientos
+(sección~\ref{sec-ch25-energy}). En consecuencia, la entropía molar de un gas se separa en las
+contribuciones $S_\mathrm{T}$, $S_\mathrm{R}$, $S_\mathrm{V}$ y $S_\mathrm{E}$ de la traslación, la
+rotación, la vibración y el estado electrónico. El $1/N$ y el $+1$ proceden del $N!$, que se refiere
+a las moléculas que se mueven por el recipiente, así que ambos pertenecen a la traslación.
+
+\begin{mathnote}
+El logaritmo de un producto es la suma de los logaritmos de sus factores, $\ln(ab)=\ln a+\ln b$
+(sección~\ref{sec-ch04-spontaneous}). Como $q/N=(q_\mathrm{T}/N)\,q_\mathrm{R}q_\mathrm{V}q_\mathrm{E}$,
+la regla da $\ln(q/N)=\ln(q_\mathrm{T}/N)$ ${}+\ln q_\mathrm{R}$
+${}+\ln q_\mathrm{V}+\ln q_\mathrm{E}$, un término por cada movimiento.
+\end{mathnote}
+
+La tercera ley se deduce de la ecuación~\ref{eq-ch26-ent-SQ} en su límite de baja temperatura. Cuando
+$T\to0$, solo siguen poblados los estados más bajos de la muestra. La energía $U$ por encima del
+estado más bajo disminuye entonces con el factor de Boltzmann del primer estado excitado, es decir,
+exponencialmente y, por tanto, más deprisa que $T$, y $U/T$ tiende a cero. La función de partición se
+acerca al número de estados de menor energía, y $S$ se acerca a $k_\mathrm{B}$ multiplicado por el
+logaritmo de ese número, que es cero para un cristal con un único estado más bajo: la tercera ley de
+la sección~\ref{sec-ch04-thirdlaw}. Un cristal de monóxido de carbono conserva una entropía residual
+no porque su estado más bajo sea degenerado, sino porque sus moléculas se congelan en sus
+orientaciones, CO u OC, mucho antes de poder ordenarse en la disposición de menor energía
+(sección~\ref{sec-ch04-thirdlaw}). Si cada molécula se congelara al azar, el cristal conservaría
+$S=Nk_\mathrm{B}\ln2$. Un cristal así no está en equilibrio, y su entropía residual es el recuento de
+las disposiciones en que quedó congelado.
+
+\subsection{Un gas monoatómico: la ecuación de Sackur-Tetrode}
+
+Un átomo de un gas noble no tiene rotación ni vibración, y su estado electrónico fundamental es no
+degenerado. Su función de partición es solo la de traslación, $q=q_\mathrm{T}=V/\Lambda^3$, donde
+$\Lambda=h/(2\pi mk_\mathrm{B}T)^{1/2}$ es la longitud de onda térmica de un átomo de masa $m$
+(sección~\ref{sec-ch25-transrot}), y su energía es $U=\frac{3}{2}Nk_\mathrm{B}T$
+(sección~\ref{sec-ch25-energy}). Esa energía por molécula, $-\partial\ln q/\partial\beta$, se
+convierte en $k_\mathrm{B}T^2(\partial\ln q/\partial T)_V$ por la regla de la cadena, ya que
+$\mathrm{d}\beta/\mathrm{d}T=-1/(k_\mathrm{B}T^2)$. Como $\Lambda^3$ varía como $T^{-3/2}$, la
+función de partición varía como $T^{3/2}$, y $U=Nk_\mathrm{B}T^2(\partial\ln q/\partial T)_V$ da el
+mismo $\frac{3}{2}Nk_\mathrm{B}T$ en una sola línea.
+
+\begin{mathnote}
+La derivada del logaritmo de una potencia se obtiene de la regla de la potencia para los logaritmos,
+$\ln T^n=n\ln T$, y de $\mathrm{d}\ln T/\mathrm{d}T=1/T$ (sección~\ref{sec-ch00-calculus}). Al
+combinarlas se obtiene $\mathrm{d}\ln T^n/\mathrm{d}T=n/T$, sea cual sea la constante que multiplica a
+$T^n$, porque el logaritmo de esa constante no cambia con $T$. Con $n=3/2$ resulta $T^2\times\frac{3}{2}/T=
+\frac{3}{2}T$.
+\end{mathnote}
+
+Al sustituir $U$ y $q$ en la ecuación~\ref{eq-ch26-ent-Sq} se obtiene
+$S=Nk_\mathrm{B}[\ln(V/(N\Lambda^3))+\frac{5}{2}]$, donde $\frac{3}{2}$ procede de la energía y $1$
+del $N!$. Para un mol de gas ideal a la presión estándar, $Nk_\mathrm{B}=R$ y
+$V/N=k_\mathrm{B}T/p^\circ$, y la entropía molar estándar es
+\begin{align}
+  S_\mathrm{m}^\circ &= R\left[\ln\frac{k_\mathrm{B}T}{p^\circ\Lambda^3}+\frac{5}{2}\right],
+  \label{eq-ch26-ent-st}\\
+  \Lambda &= \frac{h}{(2\pi mk_\mathrm{B}T)^{1/2}},\notag
+\end{align}
+la \term{ecuación de Sackur-Tetrode}. El argumento del logaritmo es el número de estados
+traslacionales por átomo a $p^\circ$, el $q_\mathrm{T}/N$ de la sección~\ref{sec-ch25-transrot}, y
+cada factor que contiene indica cómo responde la entropía a una variable. Un átomo más pesado tiene
+una longitud de onda térmica menor y más estados, y la entropía crece como $\frac{3}{2}R\ln m$. Una
+temperatura más alta reduce $\Lambda$ y a la vez aumenta el volumen por átomo, y la entropía crece
+como $\frac{5}{2}R\ln T$. Una presión más alta reduce el volumen por átomo, y la entropía disminuye
+como $R\ln p$, que es el resultado isotérmico de la ecuación~\ref{eq-ch04-ent-iso} escrito con
+presiones. La pendiente respecto de la temperatura es
+$(\partial S_\mathrm{m}^\circ/\partial T)_p=\frac{5}{2}R/T$, es decir,
+\SI{\val{s262-slope}}{\joule\per\kelvin\squared\per\mole} a \SI{\val{s262-T}}{\kelvin}. Como
+$C_{p,\mathrm{m}}=\frac{5}{2}R$ para un gas monoatómico (sección~\ref{sec-ch02-heatcap}), la pendiente
+es $C_{p,\mathrm{m}}/T$, que es la ecuación~\ref{eq-ch04-ent-heat} en forma diferencial.
+
+\begin{example}{La entropía del argón a partir de su masa}
+\label{ex-ch26-ent-argon}
+¿Cuál es la entropía molar estándar del argón a \SI{\val{s262-T}}{\kelvin}, calculada solo a partir de
+su masa molar, \SI{\val{s262-ar-M}}{\gram\per\mole}? ¿Cómo se compara con el valor tabulado,
+$(\val{s262-ar-tab}\pm\val{s262-ar-unc})~\mathrm{J\,K^{-1}\,mol^{-1}}$?
+
+\step{Método} Evaluamos la ecuación~\ref{eq-ch26-ent-st} a $p^\circ=\SI{\val{s262-p0}}{\bar}$ con
+$k_\mathrm{B}$, $h$ y $N_\mathrm{A}$, cuyos valores son exactos por la definición del SI. Como la
+comparación se hace en la sexta cifra, arrastramos seis o siete cifras a lo largo del cálculo, más que
+las cuatro que el libro usa en otros lugares para las constantes.
+
+\step{Resolución} Con $M=\val{s262-ar-M}\times10^{-3}~\mathrm{kg\,mol^{-1}}$ y
+$N_\mathrm{A}=\val{s262-NA-m}\times10^{\val{s262-NA-e}}~\mathrm{mol^{-1}}$, la masa de un átomo es
+$m=M/N_\mathrm{A}$ ${}=\val{s262-ar-m-m}\times10^{\val{s262-ar-m-e}}~\mathrm{kg}$. La longitud de onda
+térmica es
+\begin{eqchain*}
+  \Lambda &= \frac{h}{(2\pi mk_\mathrm{B}T)^{1/2}}\eqbreak
+  &= \SI{\val{s262-ar-L}}{\pico\metre},
+\end{eqchain*}
+con $h=\val{s262-h-m}\times10^{\val{s262-h-e}}~\mathrm{J\,s}$ y
+$k_\mathrm{B}=\val{s262-kB-m}\times10^{\val{s262-kB-e}}~\mathrm{J\,K^{-1}}$, de modo que
+$\Lambda^3=\val{s262-ar-L3-m}\times10^{\val{s262-ar-L3-e}}~\mathrm{m^3}$. El volumen por átomo a
+$p^\circ$ es $k_\mathrm{B}T/p^\circ=\val{s262-ar-v-m}\times10^{\val{s262-ar-v-e}}~\mathrm{m^3}$, y el
+cociente entre este volumen y $\Lambda^3$ es el número de estados traslacionales por átomo,
+\[
+  \frac{k_\mathrm{B}T}{p^\circ\Lambda^3}=\val{s262-ar-q-m}\times10^{\val{s262-ar-q-e}}.
+\]
+Su logaritmo natural es \val{s262-ar-ln}, y al sumarle $\frac{5}{2}$ se obtiene \val{s262-ar-sum}.
+Con $R=\SI{\val{s262-R7}}{\joule\per\kelvin\per\mole}$,
+\[
+  S_\mathrm{m}^\circ=\SI{\val{s262-ar-S}}{\joule\per\kelvin\per\mole},
+\]
+igual al valor tabulado hasta la última cifra y holgadamente dentro de su incertidumbre declarada. El
+argón natural es una mezcla de isótopos, pero basta la masa media, porque la masa entra solo a través
+de un logaritmo. Por convenio, la entropía de mezcla de los isótopos se omite en las entropías
+tabuladas.
+
+\step{Ahora usted} Calcule la entropía molar estándar del neón a \SI{\val{s262-T}}{\kelvin} a partir
+de su masa molar, \SI{\val{s262-ne-M}}{\gram\per\mole}, y explique por qué es menor que la del argón.
+[Resultado: \SI{\val{s262-ne-S}}{\joule\per\kelvin\per\mole}, frente al valor tabulado de
+\SI{\val{s262-ne-tab}}{\joule\per\kelvin\per\mole}; el átomo más ligero tiene una longitud de onda
+térmica mayor, \SI{\val{s262-ne-L}}{\pico\metre} frente a \SI{\val{s262-ar-L3sig}}{\pico\metre}, y
+menos estados traslacionales.]
+\end{example}
+
+Los demás gases nobles coinciden con las tablas tan bien como el argón: el helio, con
+\SI{\val{s262-he-S}}{\joule\per\kelvin\per\mole}, y el xenón, con
+\SI{\val{s262-xe-S}}{\joule\per\kelvin\per\mole}, ambos iguales a los valores tabulados. Entre los
+cinco gases nobles estables, la mayor diferencia es de
+\SI{\val{s262-noble-maxdiff}}{\joule\per\kelvin\per\mole}. Toda la diferencia de
+\SI{\val{s262-xe-he-diff}}{\joule\per\kelvin\per\mole} entre el xenón y el helio es el término de
+masa $\frac{3}{2}R\ln(M_\mathrm{Xe}/M_\mathrm{He})$. Una concordancia tan estrecha es de esperar,
+porque las tablas de entropías de gases se calculan de este modo a partir de datos moleculares; el
+cálculo es más preciso que cualquier calorímetro. La prueba de la teoría frente al experimento es la
+comparación con la calorimetría, a la que volvemos más adelante.
+
+La ecuación de Sackur-Tetrode, como todo resultado basado en $Q=q^N/N!$, es válida solo mientras cada
+átomo tenga muchos estados traslacionales, $k_\mathrm{B}T/(p\Lambda^3)\gg1$, de modo que dos átomos
+casi nunca compitan por el mismo estado y la división por $N!$ sea precisa
+(sección~\ref{sec-ch26-canonical}). Cuando $T\to0$, el logaritmo tiende a menos infinito, y con él
+tendería la entropía, en contradicción con la tercera ley; mucho antes de llegar a ese punto, el gas
+se condensa y la ecuación deja de describirlo. Para el argón a temperatura ambiente y
+\SI{\val{s262-p0}}{\bar}, los aproximadamente
+$\val{s262-ar-qT-round}\times10^{\val{s262-ar-qT-round-e}}$ estados por átomo dejan un amplio margen.
+
+La misma ecuación cuantifica las excepciones a la regla de Trouton que vimos en la
+sección~\ref{sec-ch04-entropy}. El vapor de helio en su punto de ebullición normal,
+\SI{\val{s262-he-Tb}}{\kelvin} bajo \val{s262-atm1}~atm, tiene una entropía de Sackur-Tetrode de solo
+\SI{\val{s262-he-Sb}}{\joule\per\kelvin\per\mole}, porque a una temperatura tan baja sus átomos
+alcanzan pocos estados traslacionales (sección~\ref{sec-ch25-transrot}). La condición
+$k_\mathrm{B}T/(p\Lambda^3)\gg1$ se cumple aquí solo por poco, y el vapor real no es un gas ideal;
+ambas correcciones reducen la entropía, así que este valor es una cota superior. Como la entropía del
+líquido no puede ser negativa (sección~\ref{sec-ch04-thirdlaw}), la entropía de vaporización no puede
+superar la del vapor. En efecto, es de \SI{\val{s262-he-dvapS}}{\joule\per\kelvin\per\mole}, menos de
+la cuarta parte de los \SI{\val{s262-trouton}}{\joule\per\kelvin\per\mole} de la regla de Trouton. La
+regla falla para el helio no porque su líquido sea inusual, sino porque su vapor contiene demasiado
+poca entropía para dar el salto habitual.
+
+\subsection{Rotación y vibración}
+
+Las moléculas añaden la rotación y la vibración a la traslación, y cada movimiento añade su propio
+término a la entropía molar. Para una molécula lineal muy por encima de su temperatura característica
+rotacional, $q_\mathrm{R}=T/(\sigma \Theta_\mathrm{R})$ (sección~\ref{sec-ch25-transrot}) y la energía
+rotacional es $RT$ por mol (sección~\ref{sec-ch25-energy}), por lo que el término rotacional de la
+ecuación~\ref{eq-ch26-ent-Sq}, $U_\mathrm{R}/T+ R\ln q_\mathrm{R}$, es
+\begin{equation}
+  S_\mathrm{R}=R\left[\ln\frac{T}{\sigma\Theta_\mathrm{R}}+1\right].
+  \label{eq-ch26-ent-rot}
+\end{equation}
+Para una vibración con $q_\mathrm{V}=1/(1-\mathrm{e}^{-\Theta_\mathrm{V}/T})$
+(sección~\ref{sec-ch25-partition}, energías medidas desde $v=0$) y energía molar
+$R\Theta_\mathrm{V}/(\mathrm{e}^{\Theta_\mathrm{V}/T}-1)$ (sección~\ref{sec-ch25-energy}), cada modo
+contribuye, tras dividir la energía por $T$ y con $\ln[1/(1-x)]=-\ln(1-x)$, con
+\begin{eqchain}
+  S_\mathrm{V} &= R\biggl[\frac{\Theta_\mathrm{V}/T}{\mathrm{e}^{\Theta_\mathrm{V}/T}-1}\eqbreak
+  &\quad{}-\ln\left(1-\mathrm{e}^{-\Theta_\mathrm{V}/T}\right)\biggr].
+  \label{eq-ch26-ent-vib}
+\end{eqchain}
+Cuando $\Theta_\mathrm{V}\gg T$, ambos términos se anulan, porque la molécula permanece en $v=0$ y
+dispone de un solo estado vibracional. Un nivel electrónico fundamental con $g_0$ estados añade
+$S_\mathrm{E}=R\ln g_0$ cuando los niveles electrónicos excitados están fuera del alcance térmico;
+esta contribución es cero para las moléculas de capa cerrada de esta subsección. Tomamos
+$\Theta_\mathrm{R}$ de la constante rotacional de equilibrio y $\Theta_\mathrm{V}$ del número de onda
+armónico, como hace el capítulo~25, que trata la molécula como un rotor rígido y un oscilador
+armónico.
+
+El número de simetría $\sigma$ de la sección~\ref{sec-ch25-transrot} corrige el recuento rotacional de
+una molécula con núcleos idénticos. En el $\mathrm{N_2}$ y el $\mathrm{CO_2}$, dos núcleos idénticos
+permiten solo la mitad de los estados rotacionales para cada disposición de los espines nucleares
+(sección~\ref{sec-ch22-bands}). Dividir por $\sigma=2$ elimina en promedio esa mitad, y $q_\mathrm{R}$
+cuenta entonces los estados rotacionales como si los núcleos no tuvieran espín. Los propios estados
+de espín son un factor aparte, el mismo para cada núcleo sea cual sea la molécula a la que pertenece.
+Las entropías tabuladas omiten este factor, porque una reacción ordinaria conserva todos los núcleos y
+el factor se cancela; solo las formas orto y para del hidrógeno (sección~\ref{sec-ch25-transrot})
+necesitan contar los espines junto con la rotación.
+
+\begin{quick}
+Para el $\mathrm{N_2}$ a \SI{\val{s262-T}}{\kelvin} se tiene
+$\Theta_\mathrm{R}=\SI{\val{s262-n2-thR}}{\kelvin}$ y $\sigma=2$, así que
+$q_\mathrm{R}=\val{s262-T}/(2\times\val{s262-n2-thR})$ ${}=\val{s262-n2-qR}$ y
+$\ln q_\mathrm{R}=\val{s262-n2-lnqR}$. La ecuación~\ref{eq-ch26-ent-rot} da
+$S_\mathrm{R}=\SI{\val{s262-R4}}{\joule\per\kelvin\per\mole}\times\val{s262-n2-lnqR1}$
+${}=\SI{\val{s262-n2-SR}}{\joule\per\kelvin\per\mole}$.
+\end{quick}
+
+La tabla~\ref{tab-ch26-ent-motions} reúne las contribuciones para el nitrógeno, el monóxido de carbono
+y el dióxido de carbono. La entropía rotacional del CO supera a la del $\mathrm{N_2}$ en $R\ln2$ y
+algo más, porque su número de simetría es 1 en lugar de 2 y su temperatura característica rotacional
+es algo menor. Para cada gas, la suma queda por debajo de la entropía tabulada en
+\SI{\val{s262-t1-maxshort}}{\joule\per\kelvin\per\mole} como máximo, es decir, en unas pocas
+diezmilésimas de su valor. La diferencia se debe a las aproximaciones del rotor rígido y del oscilador armónico; las
+tablas incluyen pequeñas correcciones por el alargamiento de una molécula que rota y por la
+anarmonicidad de su vibración. Para el nitrógeno, la mayor parte de la diferencia desaparece cuando la
+constante rotacional del nivel vibracional más bajo sustituye a la de equilibrio, lo que eleva la suma
+a \SI{\val{s262-n2-B0-S}}{\joule\per\kelvin\per\mole}, frente a los
+\SI{\val{s262-t1-n2-tab}}{\joule\per\kelvin\per\mole} tabulados.
+
+\begin{table}[!tb]
+  \centering
+  \caption{La traslación aporta la mayor parte de la entropía de una molécula pequeña, y las tres
+  contribuciones suman la entropía tabulada con una diferencia de unas pocas diezmilésimas de su valor.
+  La tabla da las contribuciones a la entropía molar estándar a \SI{\val{s262-T}}{\kelvin} y
+  \SI{\val{s262-p0}}{\bar}. Se calcularon con las ecuaciones~\ref{eq-ch26-ent-st}, \ref{eq-ch26-ent-rot}
+  y~\ref{eq-ch26-ent-vib} y las constantes moleculares medidas. La última fila da el valor tabulado.}
+  \label{tab-ch26-ent-motions}
+  \tablefont
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Contribución & $\mathrm{N_2}$ & CO & $\mathrm{CO_2}$\\
+    \midrule
+    $S_\mathrm{T}$/(\si{\joule\per\kelvin\per\mole}) & \val{s262-t1-n2-T} & \val{s262-t1-co-T} & \val{s262-t1-co2-T}\\
+    $S_\mathrm{R}$/(\si{\joule\per\kelvin\per\mole}) & \val{s262-t1-n2-R} & \val{s262-t1-co-R} & \val{s262-t1-co2-R}\\
+    $S_\mathrm{V}$/(\si{\joule\per\kelvin\per\mole}) & \val{s262-t1-n2-V} & \val{s262-t1-co-V} & \val{s262-t1-co2-V}\\
+    Suma/(\si{\joule\per\kelvin\per\mole}) & \val{s262-t1-n2-sum} & \val{s262-t1-co-sum} & \val{s262-t1-co2-sum}\\
+    $S_\mathrm{m}^\circ$ tabulada/(\si{\joule\per\kelvin\per\mole}) & \val{s262-t1-n2-tab} & \val{s262-t1-co-tab} & \val{s262-t1-co2-tab}\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{El número de simetría es 2 para el $\mathrm{N_2}$ y el $\mathrm{CO_2}$, y 1 para el CO.
+  La vibración de flexión del $\mathrm{CO_2}$ se cuenta dos veces, porque es doblemente degenerada. La
+  constante rotacional del $\mathrm{CO_2}$ es la del nivel vibracional más bajo, la única tabulada.
+  Las tres moléculas tienen un estado electrónico fundamental no degenerado, por lo que $S_\mathrm{E}=0$.}
+\end{table}
+
+El dióxido de carbono, el tercer gas de la tabla, muestra dónde empieza a contar la vibración a
+temperatura ambiente. De sus cuatro modos (sección~\ref{sec-ch22-normalmodes}), las dos vibraciones de
+estiramiento tienen temperaturas características muy por encima de la temperatura ambiente y no
+añaden casi nada. La vibración de flexión, doblemente degenerada, con
+$\Theta_\mathrm{V}=\SI{\val{s262-co2-thVbend}}{\kelvin}$, aporta
+\SI{\val{s262-co2-SVbend}}{\joule\per\kelvin\per\mole}, el \val{s262-co2-share-V}\,\% del total.
+
+\begin{misconception}
+\textit{Algunos estudiantes esperan que la mayor parte de la entropía de un gas de moléculas resida en
+la rotación y la vibración, porque esos son los movimientos de los que carecen los átomos.}
+Para el nitrógeno a \SI{\val{s262-T}}{\kelvin}, la traslación aporta el \val{s262-n2-share-T}\,\% de
+la entropía y la rotación, el \val{s262-n2-share-R}\,\%, mientras que la vibración añade solo
+\SI{\val{s262-n2-SV}}{\joule\per\kelvin\per\mole} (tabla~\ref{tab-ch26-ent-motions}). Cada movimiento
+contribuye con aproximadamente $R$ multiplicado por el logaritmo de su número de estados accesibles.
+Una molécula de un gas a \SI{\val{s262-p0}}{\bar} alcanza muchísimos más estados traslacionales que
+rotacionales (sección~\ref{sec-ch25-transrot}), y los dos logaritmos valen \val{s262-n2-lnqT} y
+\val{s262-n2-lnqR}.
+La vibración importa solo donde $\Theta_\mathrm{V}$ no está muy por encima de $T$, como en la flexión
+del $\mathrm{CO_2}$, y no para el nitrógeno, cuya $\Theta_\mathrm{V}$ es de
+\SI{\val{s262-n2-thV}}{\kelvin}.
+\end{misconception}
+
+\subsection{Dos caminos hacia la misma entropía}
+
+Un gas tiene ahora dos entropías que pueden compararse: una contada a partir de sus niveles
+moleculares y otra construida con capacidades caloríficas medidas en el cristal, el líquido y el gas
+(ec.~\ref{eq-ch04-thl-abs}). Para un gas, el camino calorimétrico es largo. Integra $C_p/T$ sobre el
+cristal y sobre el líquido, cada uno hasta su transición, y sobre el gas hasta la temperatura de la
+comparación. Suma las entalpías de fusión y de vaporización, cada una dividida por la temperatura de
+su transición, todas medidas por separado. Una pequeña corrección convierte luego el vapor real en el
+gas ideal del estado estándar. Para la mayoría de las sustancias, ambos caminos coinciden dentro de la
+incertidumbre de la calorimetría; por eso las tablas pueden usar el valor estadístico, más preciso.
+Esa concordancia es la prueba experimental de todo lo visto hasta ahora en este capítulo, porque el
+camino calorimétrico no usa ninguna función de partición.
+
+El monóxido de carbono no supera la prueba, y falla en una dirección instructiva. Su entropía
+estadística, de la tabla~\ref{tab-ch26-ent-motions}, es
+\SI{\val{s262-t1-co-sum}}{\joule\per\kelvin\per\mole}, en buena concordancia con los
+\SI{\val{s262-co-tab3}}{\joule\per\kelvin\per\mole} tabulados. Conviene notar que el valor tabulado
+es también estadístico, así que esta concordancia no es la prueba. La entropía calorimétrica es
+menor. En 1932, Clayton y Giauque la construyeron hasta el punto de ebullición a partir de sus
+medidas de la capacidad calorífica del monóxido de carbono sólido y líquido y de sus entalpías de transición, y
+encontraron que quedaba \SI{\val{s262-co-res}}{\joule\per\kelvin\per\mole} por debajo de la entropía
+estadística del gas a esa temperatura (figura~\ref{fig-ch26-ent-routes}). Para un cristal cuyas
+moléculas están congeladas al azar como CO u OC, el recuento de la sección~\ref{sec-ch04-thirdlaw} es
+$R\ln2=\SI{\val{s262-Rln2}}{\joule\per\kelvin\per\mole}$. El exceso medido queda algo por debajo de
+este recuento. Un cristal en el que las moléculas vecinas hubieran empezado a alinearse antes de
+perder la capacidad de girar conservaría menos de $R\ln2$, y eso es probablemente lo que ocurrió.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch26_02_routes}{\val{s262-fig-alt}}{\val{s262-fig-long}}
+  \caption{La entropía estadística supera a la calorimétrica en aproximadamente el recuento de las
+  disposiciones congeladas: para el hielo, en buena concordancia con ese recuento; para el monóxido de
+  carbono, algo por debajo. Las barras son las entropías residuales medidas, es decir, la entropía
+  estadística del gas menos la entropía calorimétrica. Esta se construye a partir de capacidades
+  caloríficas medidas a bajas temperaturas y extrapoladas al cero absoluto. La barra de error es la
+  incertidumbre declarada para el hielo; la fuente citada para el monóxido de carbono no da
+  ninguna. Las líneas discontinuas son los recuentos $R\ln2$ para orientaciones aleatorias del CO y
+  $R\ln\frac{3}{2}$ de Pauling para el hielo (sección~\ref{sec-ch04-thirdlaw}). Una sustancia que forma
+  un cristal perfecto no tiene exceso y no se muestra.}
+  \label{fig-ch26-ent-routes}
+\end{figure}
+
+El hielo muestra lo mismo que el monóxido de carbono, y aquí la concordancia con el recuento
+es más estrecha. La entropía estadística del vapor de agua supera a la calorimétrica en
+$(\val{s262-ice-meas}\pm\val{s262-ice-meas-unc})~\mathrm{J\,K^{-1}\,mol^{-1}}$, según midieron
+Giauque y Stout en 1936, y el recuento de Pauling de las disposiciones de los hidrógenos permitidas por
+las reglas del hielo da $R\ln\frac{3}{2}=\SI{\val{s262-Rln32}}{\joule\per\kelvin\per\mole}$
+(deducción~\ref{der-ch04-thl-ice}). La entropía residual se descubrió exactamente así, como contó la
+sección~\ref{sec-ch04-thirdlaw}: no en el cero absoluto, que ningún calorímetro alcanza, sino como la
+diferencia entre los dos caminos a temperaturas muy por encima de él.
+
+La comparación indica también en cuál de los dos caminos confiar cuando discrepan. El camino
+calorimétrico supone que el cristal alcanzó un único estado más bajo, y por eso pasa por alto el
+desorden que el cristal nunca perdió. El camino estadístico cuenta directamente los estados del gas y
+no necesita ninguna suposición sobre el sólido. En consecuencia, las tablas de entropías de gases usan
+el valor estadístico para el monóxido de carbono y el vapor de agua, y la entropía tabulada del agua
+líquida incluye la entropía residual del hielo (sección~\ref{sec-ch04-thirdlaw}).
+
+\subsection{La mezcla como recuento}
+
+La entropía de mezcla de la sección~\ref{sec-ch07-ideal} se obtiene del logaritmo de Sackur-Tetrode
+en pocas líneas. Antes de mezclarse a temperatura y presión total fijas, cada gas J ocupa su propio
+volumen $x_\mathrm{J}V$, donde $x_\mathrm{J}$ es su fracción molar; después ocupa todo el volumen $V$.
+Su energía no cambia, y en la ecuación~\ref{eq-ch26-ent-Sq} solo cambia $q_\mathrm{T}/N$, que aumenta
+en el factor $V/(x_\mathrm{J}V)=1/x_\mathrm{J}$. Cada mol de J gana, por tanto,
+$R\ln(1/x_\mathrm{J})=-R\ln x_\mathrm{J}$. Con $x_\mathrm{J}n$ moles de cada gas J, las ganancias
+suman
+\[
+  \Delta_\mathrm{mix}S=-nR\sum_\mathrm{J}x_\mathrm{J}\ln x_\mathrm{J},
+\]
+la entropía de mezcla de la ecuación~\ref{eq-ch07-idl-smix}. En términos de estados, cada molécula de
+una mezcla equimolar de dos gases alcanza el doble de estados traslacionales que antes, y la mezcla
+gana $R\ln2=\SI{\val{s262-Rln2}}{\joule\per\kelvin\per\mole}$ por mol. Dos muestras del mismo gas a la
+misma temperatura y presión, en cambio, no ganan nada al unirse. Al unirlas se duplican tanto $V$
+como $N$, de modo que $q_\mathrm{T}/N$ no cambia, y, debido al $N!$, es $q_\mathrm{T}/N$, y no el propio
+$q_\mathrm{T}$, lo que fija la entropía molar (sección~\ref{sec-ch26-canonical}).
+
+\begin{lookback}{La constante de Planck a partir de una presión de vapor}
+En 1911 y 1912, Otto Sackur y Hugo Tetrode, trabajando de forma independiente, dedujeron la entropía
+absoluta de un gas ideal monoatómico. La física clásica podía contar los estados de un átomo en
+movimiento solo después de dividir sus posiciones y sus momentos lineales en celdas de algún tamaño
+elegido, y la entropía dependía entonces de esa elección arbitraria. Ambos tomaron el tamaño de una
+celda de la constante de Planck, y así entró $h$ en el logaritmo de la
+ecuación~\ref{eq-ch26-ent-st} a través de $\Lambda$. La ecuación hizo, por tanto, una predicción que
+el experimento podía comprobar. La presión de vapor de un vapor monoatómico depende de la entropía
+del vapor, y a partir de presiones de vapor medidas del mercurio obtuvieron un valor de $h$ cercano al
+valor de Planck, obtenido de la radiación del cuerpo negro. Una medición termodinámica sobre un vapor
+había encontrado el cuanto de acción más de una década antes de que la mecánica cuántica explicara
+por qué pueden contarse siquiera los estados de una partícula.
+
+Sackur, fisicoquímico, no vivió para ver esa explicación. Murió a los \val{s262-lb-sackur-age} años,
+en diciembre de \val{s262-lb-sackur-year}, a causa de una explosión en su laboratorio del instituto
+de Fritz Haber en Berlín, donde estudiaba explosivos de alta potencia para la guerra. Tetrode, un
+joven prodigio, había publicado la ecuación en su primer artículo, a los \val{s262-lb-tetrode-age}
+años, y más tarde vivió recluido. Según una historia que le contaron varias veces al físico Hendrik
+Casimir, Einstein y Paul Ehrenfest fueron a visitarlo y los despidieron en la puerta con “Meneer
+ontvangt niet” (el señor no recibe visitas). Casimir admitía que puede sonar increíble, pero concuerda
+con una carta en la que Tetrode le dijo a Ehrenfest que no recibía visitas en su casa.
+\end{lookback}

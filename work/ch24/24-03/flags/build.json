@@ -1,0 +1,77 @@
+{
+  "checker": "build",
+  "section": "24.3",
+  "rule_hashes": {
+    "CLAUDE.md": "9BE4E3CAC21E7E06C3973557979267307416794E213493815203D248F4938756",
+    "spec/voice_textbook.md": "B3CCDFD48E042615EEF2FAA222FBB4D0B6E6C8F1B4F92A747FA56370D7DC041D",
+    "spec/style_guide.md": "C48F883626382B81973FBA4DE4A6002372A11A9CE515AA7F87FE5E88E0A3BA37",
+    "spec/formatting.md": "CE643C2E2A1F3D7FB138AF2F83E542E657FF2CE9BF6FF0E6479558D3BC666009",
+    "spec/notation.md": "4535883AFCBE83FF626007D39C864A941368CCBBF77B3EECB60E344259043E4D",
+    "spec/figures_and_accessibility.md": "4BB1E6F654D03FB2D1864D9CDAC101280EDAEBC4A5BBA06533EEC51B60EF408A",
+    "agents/checker_build.md": "366E13353647409FB8205D3693F4AC5AB1A1A3F316EB63458C995FF2C5334519",
+    "agents/flag_schema.json": "68668C2407E70D564FDA30DD69AD15D8C2FC166A45C685E78C3B0757380280BB",
+    "work/prompts/checker_common_v4.md": "9F5DF5A39B1ADC330C93C89B517F48DBE7163172C0432B2FF736609A8FB9199D",
+    "work/ch24/24-03/packet.md": "7CAE15DBAAB56C5BA467039C1A19495541B8E59973F5E129BB8135D2E124D64C"
+  },
+  "summary": {
+    "builds_checked_without_rebuild": "Sources last changed 12:26:58 (ch24_03.tex, _solutions.tex), compute outputs and figures 12:26:17, Figure 1 11:54:54; LaTeXML run started 12:27:10 (html written 12:36), book_print.pdf 12:38:30. Both builds are newer than every section source, so no rebuild.",
+    "verapdf": "PASS sandboxes/s243/book_print.pdf ua2 (veraPDF 1.30.4, rerun by me on the writer's PDF)",
+    "axe": "Headless axe, full short book with tools/axe/audit_all.js (unfiltered): {\"pages\":39,\"runs\":156,\"viol\":[],\"overflow\":[]}; output in my scratchpad axe_s243_build.json; axe.min.js removed afterward",
+    "column_gaps": "python -I tools/column_gaps.py sandboxes/s243/book_print.pdf --pages 5-10: 0 column(s) with a gap over 10% of the text height (whole PDF: 0)",
+    "si_comma_check": "python -I tools/si_comma_check.py sandboxes/s243: 0 hit(s)",
+    "print_log": "No LaTeX warnings, no Overfull boxes; the 14 Underfull boxes are in the Chapter 22 opener's section list and in credits.tex, none in Section 24.3",
+    "latexml_log": "Conversion complete: No obvious problems; only the usual 'No image processing module found for image sizing' warnings for the three SVGs",
+    "figures": "All three looked at in print (PDF at 200 dpi and on the printed pages 6-9) and as SVG in the browser: labels do not overlap; palette and dash patterns follow figures_and_accessibility.md section 3 (garnet solid, steel blue dashed, navy text marks, slate arrows, slateB dotted reference lines, gold only as a fill); alt texts 113-127 characters; long descriptions 95-140 words, literal Unicode; CSV and data tables with <th scope=col> header rows inside a focusable scroll region for Figures 24.2 and 24.3; Figure 24.1 (schematic) has a long description and no CSV, as the spec says. The section has no other tables and no character tables.",
+    "html_math": "M (bold italic 𝑴), M_xy (one subscript mi), e^(-t/T2) (nested msub in msup), 90°, and the transform integral all render as MathML; no element wider than 320 px on Ch24.S3.html with all details open"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "build",
+      "severity": "should-fix",
+      "file": "sandboxes/s243/opchem-print.sty",
+      "line": 241,
+      "quote": "\\newcommand{\\practiceitem}[2]{\\par\\refstepcounter{practiceitem}\\label{#1}%\n  \\opchem@pcitem{\\thepracticeitem}{#2}}",
+      "problem": "In the print PDF the headings \"Practice and challenges\" and \"Section 24.3\" stand alone at the foot of the right column of printed page 9 (PDF page 15; its last text line is \"Section 24.3\"), and P24.1 starts on page 10. Not in the section's files: \\practicegroup ends with \\nobreak, but \\practiceitem then puts the \\label (a write node) in the vertical list before \\opchem@pcitem's \\addvspace, which makes that glue a legal page break, so the group heading can be separated from its first item anywhere in the book.",
+      "rule": "formatting.md §5 (a broken element never leaves its title alone); checker_build.md",
+      "suggested_fix": "For the orchestrator (style file, not the section): in \\practiceitem and \\challengeitem, move \\refstepcounter and \\label inside the item's paragraph (after \\noindent in \\opchem@pcitem), or add \\nobreak after \\label, and use \\needspace or \\nobreak at the end of \\practicegroup so the label stays with at least two lines of its first item.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s243/compute/ch24/ch24_03.py",
+      "line": 428,
+      "quote": "axa.set_ylim(-2.6, 3.4)",
+      "problem": "In Figure 24.2(a) the deepest trough of the FID (-2.59 at 2.51 ms, recomputed from the script's parameters; -2.5889 at 2.50 ms in the CSV) touches the bottom frame of the axes in both the PDF and the SVG, so the curve looks clipped there.",
+      "rule": "figures_and_accessibility.md §3 (labels and curves must not overlap the axes)",
+      "suggested_fix": "Lower the limit a little, for example axa.set_ylim(-2.9, 3.4), and rebuild the figures.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s243/compute/ch24/ch24_03.py",
+      "line": 442,
+      "quote": "axb.set_xlabel(r\"Frequency in the rotating frame, $\\mathit{ν}$/Hz\")",
+      "problem": "In Arial italic the Greek nu is drawn almost exactly like a Latin v, so the axis label of Figure 24.2(b) reads as \"v/Hz\" in print and SVG. The packet (§5) also asks for plain Unicode characters in matplotlib labels, never mathtext; the script uses mathtext here and for CH$_2$ and $B_\\mathrm{c}$ (veraPDF still passes, so this is cosmetic).",
+      "rule": "packet §5 (plain Unicode in matplotlib labels); figures_and_accessibility.md §3",
+      "suggested_fix": "Write the label as \"Frequency in the rotating frame, ν/Hz\" in plain text, or name the quantity in words (\"Frequency in the rotating frame (Hz)\") so the glyph cannot be misread.",
+      "confidence": "low"
+    },
+    {
+      "id": "B4",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s243/src/ch24_03.tex",
+      "line": 311,
+      "quote": "where $g$ is the \\term{$g$-value}.",
+      "problem": "\\term writes \\index{$g$-value}, which makeindex sorts among the symbols at the top of the index, ahead of \"180° pulse\" and \"90° pulse\" (themselves sorted as strings, 180 before 90), instead of under G. Seen in the printed index (page 13): \"g-value, 9\" is the first entry.",
+      "rule": "formatting.md §1 (index core entries generated by \\term)",
+      "suggested_fix": "For the orchestrator: give \\term an optional sort key (\\term[g-value]{$g$-value} writing \\index{g-value@$g$-value}), or add the sort form when the book index is assembled. Not fixable inside the section with the current macro.",
+      "confidence": "high"
+    }
+  ]
+}

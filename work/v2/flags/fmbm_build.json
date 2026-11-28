@@ -1,0 +1,83 @@
+{
+  "checker": "build",
+  "section": "fmbm",
+  "scope": "Version 2 edit of the front matter and back matter in sandboxes/v2fmbm (short book: front matter, Chapter 0, back matter with the data cards of the whole book), against v1.0 and the pre-edit baseline sandboxes/v2fmbm_base (61 pages, not rebuilt); changelog work/v2/changelog/fmbm.md. Build checker, Opus 5.5 (claude-opus-5-5), 2026-11-22. Both editions rebuilt by this checker after the science, numbers and style fixes.",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06",
+    "spec/voice_textbook.md": "b3ccdfd48e042615",
+    "spec/style_guide.md": "05672ad60e3a7705",
+    "spec/formatting.md": "cac7f46d71128147",
+    "spec/notation.md": "9dbec84246290b16",
+    "spec/figures_and_accessibility.md": "f0953a02d23e0c7a",
+    "agents/checker_build.md": "366e13353647409f",
+    "agents/flag_schema.json": "68668c2407e70d56",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05",
+    "work/v2/prompts/checkers.md": "4210bccad23f3099",
+    "work/v2/decisions.md": "874794a355cf865b"
+  },
+  "checks": {
+    "regression": "python -I work/v2/regression/compare.py work/v2/regression/v1 sandboxes/v2fmbm --chapters 0 --changelog work/v2/changelog/fmbm.md work/v2/changelog/ch00.md: 'Differences: 124; untraced: 0'.",
+    "print_build": "build_print.ps1 (02:29-02:37): 'Output written on book_print.pdf (61 pages, 12453137 bytes)'; baseline sandboxes/v2fmbm_base 61 pages, so +0 pages. No undefined reference and no LaTeX warning. Overfull boxes: two, both in data.tex cards (0.73 pt, IE 13.598434599702 +/- row; 0.62 pt, Debye-Hueckel 0.5108 row) and both present in the baseline at the same places (lines 660 and 796 there); no overfull box on the copyright page or in Sources. Underfull badness-10000 lines: 26 against 17 in the baseline (see B4). Copyright-page text stays within its 4.9 in minipage (rightmost glyph 401.0 pt against 401.1 pt in the baseline).",
+    "verapdf_ua2": "PASS sandboxes\\v2fmbm\\book_print.pdf ua2",
+    "column_gaps": "python -I tools/column_gaps.py sandboxes/v2fmbm/book_print.pdf: '0 column(s) with a gap over 10% of the text height'",
+    "pages_looked_at": "Rendered and compared with the baseline: title page (i: 'Version 2.0, November 2026'), copyright page (ii), Preface (iv), Changing this book (v), Physical constants (vii; viii is the blank verso with a running head, as in the baseline), Data opening (16: no indent, space before Substances, five-sentence Hill-order lead, C carbon card title), comparison tables (39-42), Sources (43-46: 4 pt after the lead, dataset links), Image credits (50: Figures 25.3 and 25.8 now numbered, book order). D.3 half-reactions typeset as one formula each; D.5 has the term-symbol column; D.4 see B3.",
+    "html_build": "build_html.ps1 (02:37-02:41): 'Conversion complete: No obvious problems'; 29 pages, every page h1 1, leftovers 0; no ltx_ERROR or undefined reference. Image credits page resolves Section/Figure numbers.",
+    "axe": "axe-core 4.14, tools/axe/headless_axe.mjs with tools/axe/audit_all.js over all 29 pages (own server 127.0.0.1:8823, stopped afterward; axe.min.js removed), 320 and 1000 px, details closed and open: {\"pages\":29,\"runs\":116,\"viol\":[\"index.html@320: empty-table-header (1)\",\"index.html@320/open: empty-table-header (1)\",\"index.html@1000: empty-table-header (1)\",\"index.html@1000/open: empty-table-header (1)\"],\"overflow\":[\"Chx5.Sx2.html\"]}: 1 violation (4 runs), see B1.",
+    "reflow_320_per_element": "python -I tools/v2_reflow_check.py sandboxes/v2fmbm/html: 'SUMMARY: 29 pages checked in 6 s (0 missing, 0 errors); 1 with page-level overflow; FAIL 0, OVERHANG 0, OK-SCROLL 7'. PAGE OVERFLOW on Chx5.Sx2 (scrollWidth 356 > 320), see B2. OK-SCROLL: Fig. 0.4 data table, the three constants tables (Chx4), Tables D.3, D.4, D.5 in their focusable scroll figures.",
+    "figures": "No figure changed in this edit (Chapter 0 figures belong to the ch00 edit and its own build check)."
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "error",
+      "file": "sandboxes/v2fmbm/src/frontmatter_copyright.tex",
+      "line": 34,
+      "quote": " & all versions: \\opchemdoiurl{\\opchemdoiconcept}\\\\",
+      "problem": "The new second Zenodo row (D3) has an empty first cell. LaTeXML guesses the first column as row headers, so index.html gets an empty <th class=\"ltx_th_row\"></th>, and axe reports empty-table-header at 320 and 1000 px, closed and open (4 runs). This is the only axe violation of the build; v1 had none on this page.",
+      "rule": "figures_and_accessibility.md §8 (axe failures block the merge); formatting.md §8",
+      "suggested_fix": "Give each DOI its own labeled row, for example 'This version (Zenodo) & \\opchemdoiurl{\\opchemdoiversion}\\\\' and 'All versions (Zenodo) & \\opchemdoiurl{\\opchemdoiconcept}\\\\', then rerun axe on index.html.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/v2fmbm/src/data.tex",
+      "line": 1375,
+      "quote": "$\\mathrm{PbO_{2}(s)}+4\\,\\mathrm{H^+(aq)}+2\\,\\mathrm{e^-}\\rightarrow\\mathrm{Pb^{2+}(aq)}+2\\,\\mathrm{H_{2}O(l)}$",
+      "problem": "The PC-813 change (one inline formula per half-reaction in Table D.3, written by compute/make_data.py) makes the PbO2 row a 340 px unbreakable math element (Chx5.T3.m9). Although the table sits in its focusable scroll figure, the overflow leaks to the page: Chx5.Sx2 has documentElement.scrollWidth 356 at 320 px and the page scrolls sideways by 51 px (measured; reflow tool PAGE OVERFLOW, axe audit overflow list). In v1 the half-reactions were text and the page did not overflow. A WCAG 1.4.10 regression, though the per-element FAIL count is 0.",
+      "rule": "figures_and_accessibility.md §5 (table in a scroll container never widens the page at 320 px); CLAUDE.md hard rule 5",
+      "suggested_fix": "Book-level CSS, tested with the reflow tool's --css option: 'figure.ltx_table{position:relative}' (or 'contain:paint') makes Chx5.Sx2 '0 with page-level overflow; FAIL 0'. This belongs in opchem.css (needed elsewhere); the generator alternative is to split the formula at the arrow into two math pieces.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "build",
+      "severity": "should-fix",
+      "file": "sandboxes/v2fmbm/compute/make_data.py",
+      "line": 1229,
+      "quote": "out = [r\"\\begin{%s}[!ht]\" % env, r\"\\centering\", r\"\\caption{%s}\" % caption, ...",
+      "problem": "PC-076 is not achieved. Pages 40-42 are unchanged from the baseline: D.2 and D.3 share a float page (p. 40), and D.4 still stands alone, vertically centered between large blank areas (p. 41), as does D.5 (p. 42). Dropping 'p' from the placement does not prevent float pages here: the tables that do not fit are deferred, and the \\clearpage in \\datapart{Sources} flushes them onto float pages, which LaTeX centers (\\@fptop = 0pt plus 1fil). The changelog row ('no float page … the tables stack from the top of each page') does not match the PDF.",
+      "rule": "checkers.md (c); triage bm.md PC-076",
+      "suggested_fix": "Top-align float pages in the comparison block: the generator can write '\\makeatletter\\setlength{\\@fptop}{0pt}\\setlength{\\@fpbot}{0pt plus 1fil}\\makeatother' right after \\datatables{Comparison tables} (and restore the defaults after the tables, or in \\datapart). Rebuild and look at pp. 40-42.",
+      "confidence": "high"
+    },
+    {
+      "id": "B4",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/v2fmbm/compute/make_data.py",
+      "quote": "BIPM ITS-90 BIPM, Consultative Committee for Thermometry, Guide to the Realization of the ITS-90: Vapour Pressure Scales and Pressure Measurements (2018)",
+      "problem": "Nine new underfull lines at badness 10000 (26 against 17 in the baseline), all from entries this edit added or changed, and visibly loose in print: the new BIPM ITS-90 source (p. 43, two widely spaced lines), the WATEQ4F lead line ('WATEQ4F USGS   PHREEQC   distribution,   database file', p. 46), the IAEA Nuclear Data entry with its new LiveChart link (p. 44), and the credit label 'Section 25.3, Figure 25.8' (credits.tex:10, p. 50, from PC-211). Cosmetic; no overfull box.",
+      "rule": "formatting.md (typesetting quality); OS [150] look of the Sources",
+      "suggested_fix": "Set the Sources and credit entries ragged right (\\raggedright with a small \\rightskip stretch in the entry wrapper), which removes all such lines at once; otherwise leave them for the final layout pass.",
+      "confidence": "medium"
+    }
+  ],
+  "notes_for_editor": [
+    "Gate: print 61 pages before and after (baseline 61); veraPDF PDF/UA-2 PASS; no undefined references; overfull boxes only the two baseline ones in data cards; axe 1 violation (B1, empty-table-header on index.html, 4 runs); reflow FAIL 0, OVERHANG 0, OK-SCROLL 7, but 1 page-level overflow (B2, Chx5.Sx2); regression 124 differences, 0 untraced.",
+    "The Table D.5 caption in the build ('Ionization energy generally rises … and aluminum, sulfur, and gallium repeat the pattern … The table lists …') follows the science checker's fix and the letter, but the PC-077 row of work/v2/changelog/fmbm.md still quotes the earlier caption.",
+    "In 'Changing this book' and on the copyright page the DOI placeholders print as plain roman text while the other addresses are links; this resolves itself when \\opchemdoiurl becomes \\url at the release, as frontmatter_version.tex says."
+  ]
+}

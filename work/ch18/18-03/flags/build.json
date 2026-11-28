@@ -1,0 +1,79 @@
+{
+  "checker": "build",
+  "section": "18.3",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "notation",
+      "severity": "error",
+      "file": "sandboxes/s183/src/ch18_03_solutions.tex",
+      "line": 28,
+      "quote": "are at the same point $\\boldsymbol{r}$, the space part becomes $\\psi_\\mathrm{1s}(\\boldsymbol{r})\\psi_\\mathrm{2s}(\\boldsymbol{r})$ ${}-\\psi_\\mathrm{2s}(\\boldsymbol{r})\\psi_\\mathrm{1s}(\\boldsymbol{r})=0$",
+      "problem": "The position vector in the P18.3 solution is written with \\boldsymbol (five times, lines 28-30). In the PDF it prints as a plain italic r, not bold italic: book_print.log reports \"Font shape `TU/texgyretermes-math.otf(1)/b/n' undefined, using .../m/n instead\" (three warnings, ch18_03_solutions.tex), and the 220 dpi render of page 14 shows a regular italic r. The HTML shows a bold r (U+1D493), so the two editions disagree.",
+      "rule": "notation.md §1 (vectors bold italic, always through \\vect{}, never \\boldsymbol)",
+      "suggested_fix": "Replace each \\boldsymbol{r} with \\vect{r}.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "build",
+      "severity": "should-fix",
+      "file": "sandboxes/s183/src/ch18_03.tex",
+      "line": 80,
+      "quote": "\\label{eq-ch18-pau-slater}\n\\end{equation}\n\\[\n  {}= \\frac{1}{\\sqrt{2}}\\bigl[a(1)\\,b(2)-b(1)\\,a(2)\\bigr],\n\\]",
+      "problem": "In print, Eq. 18.2 is split by a page turn. The determinant line is the last line of page 8 (right column), and its continuation \"= 1/√2[a(1)b(2) − b(1)a(2)],\" is the first line of page 9 (left column). The two displays are separate environments, kept apart for the 320 px HTML reflow, so LaTeX may break the page between them. A reader then sees the determinant without its expansion. (The HTML edition is fine.)",
+      "rule": "formatting.md §5 (a broken element never leaves a lone piece); figures_and_accessibility.md §7 spirit",
+      "suggested_fix": "Prevent a page break between the two displays, for example with \\postdisplaypenalty=10000 set locally for the numbered display (\\begin{equation}\\postdisplaypenalty=10000 ...), or with \\nopagebreak directly after \\end{equation}. Check the result in the PDF. The same pattern for Eq. 18.3 (lines 116-122) sits in one column now, but it could break the same way after later edits.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s183/src/ch18_03.tex",
+      "line": 73,
+      "quote": "$\\left|\\begin{smallmatrix}w & x\\\\ y & z\\end{smallmatrix}\\right|=wz-xy$",
+      "problem": "The Math note's sample determinant uses smallmatrix. Its four entries print at script size (about 7 pt) between short bars, and at 110 dpi they are barely legible (page 8, right column). This is the book's first determinant, and the reader has to be able to read which entries lie on the diagonal.",
+      "rule": "formatting.md §5a (Math note in the flow; readability)",
+      "suggested_fix": "Use \\begin{matrix} (text-size entries) in place of smallmatrix, or set the 2 × 2 example as a short unnumbered display.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B4",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s183/src/ch18_03.tex",
+      "line": 314,
+      "quote": "Li & \\val{s183-tab-li-n} & \\num{\\val{s183-tab-li-r}} & \\num{\\val{s183-tab-li-half}}\\\\",
+      "problem": "In the HTML edition, LaTeXML guessed headers for Table 18.1 (class ltx_guessed_headers) and marked both the Atom X column and the Shell n column as row headers (<th class=\"... ltx_th_row\">2</th>). A screen reader then announces the shell number as part of each row's header (\"Li 2\") instead of reading it as a data cell. Only the element symbol should be a row header. axe does not report this.",
+      "rule": "formatting.md §8 (marked header row; no misuse of table semantics)",
+      "suggested_fix": "Wrap the shell values in \\num{} like the other numeric columns (\\num{\\val{s183-tab-li-n}}), which probably stops LaTeXML from guessing them as headers. Then check the <th>/<td> markup in Ch18.S3.html.",
+      "confidence": "low"
+    },
+    {
+      "id": "B5",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s183/src/ch18_03.tex",
+      "line": 219,
+      "quote": "Two elements up to krypton, chromium and copper, break the simple order. By the order of filling,",
+      "problem": "book_print.log: \"Underfull \\hbox (badness 3118) in paragraph at lines 219--224\". On page 10 (left column) the line \"the simple order.   By the order of filling, chromium\" is set with visibly wide word spaces before the long configuration \"[Ar]3d⁴4s²\".",
+      "rule": "formatting.md §11 (page design)",
+      "suggested_fix": "A small rewording of that sentence, or a tie such as \"would be~$\\val{s183-bu-cr}$\", should let LaTeX set the line more evenly. This is cosmetic.",
+      "confidence": "medium"
+    }
+  ]
+}

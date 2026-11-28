@@ -1,0 +1,109 @@
+{
+  "checker": "science",
+  "section": "0.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "9b4823455bad91361fc3bab40c412b58abb43dcc8744c58555dee52d883d775b",
+    "spec/style_guide.md": "6c8bcb0a880608112b28147c5a1e78ad3d42060c66567d5a4b66a15dc6a70a27",
+    "spec/formatting.md": "2bb274a1b49b95100d543a16ac8ee086bfd874bef49ded00aa14b669575bb67c",
+    "spec/notation.md": "3a38d1cbad8a2259a85cbc2f08f80b94759bda09c3cd07f0bc1f03677d43461c",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "a75fd9395ac28cca76b24aefa0a4ae8e730de72a960cde6ce156f7f285fd94b2"
+  },
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s02/src/ch00_02.tex",
+      "line": 23,
+      "quote": "Ibuprofen in the blood falls in the same way once its concentration has passed its peak",
+      "problem": "Stated as fact, but it is an approximation. While the drug is still being absorbed, the fall just after the peak is slower than the elimination exponential; it approaches e^{-kt} only once absorption is over. In a standard one-compartment oral model with the label's 2.0 h half-life and a peak 1-2 h after the dose, the concentration two hours after the peak is about 0.6-0.7 of the peak, not 0.5 (my illustrative calculation, not registry data). The figure, the area c_ibu,0/k and C0.1 all rest on this simplification.",
+      "rule": "style_guide.md §4 (state an approximation's condition); checker_science.md",
+      "suggested_fix": "State the condition in one clause, for example \"falls in nearly the same way once the drug has been absorbed, a few hours after the dose\", or say that the section models the fall from the peak as a pure exponential, a simplification.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s02/src/ch00_02.tex",
+      "line": 453,
+      "quote": "Pharmacologists use this area under the concentration curve as a measure of a patient's total exposure to a drug.",
+      "problem": "The claim is true of the area under the whole concentration curve, from the dose to a long time (AUC). \"This area\", however, is the area from the peak onward under the pure-exponential model, c_ibu,0/k. It leaves out the rise to the peak (roughly a fifth of the total for a 1-2 h peak and a 2 h half-life) and, by S1, underestimates the area after the peak. A student would take c_ibu,0/k for the exposure. C0.1(b) repeats the link (\"so the uncertainty of the half-life carries over unchanged into the exposure\"). The writer note also says the claim has no registry source (style_guide.md §10).",
+      "rule": "checker_science.md (true as stated); style_guide.md §10",
+      "suggested_fix": "Write \"Pharmacologists use the area under the whole concentration curve, from the dose onward, as a measure of a patient's total exposure to a drug\", and record a source (for example an FDA bioavailability guidance) in the registry. In the C0.1(b) solution, say \"into the area\" rather than \"into the exposure\", or keep \"exposure\" only for a fixed dose.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s02/src/ch00_02_practice.tex",
+      "line": 42,
+      "quote": "The potential energy of two argon atoms a distance $r$ apart is often modeled by the Lennard-Jones potential, ... where $\\sigma=\\SI{\\val{s02-c2-sig}}{\\pico\\metre}$ and $\\varepsilon/k_\\mathrm{B}=\\SI{\\val{s02-c2-ek}}{\\kelvin}$ for argon.",
+      "problem": "The parameters (354.2 pm, 93.3 K) are Svehla's least-squares fit to the viscosity of argon gas, one of several effective sets (the widely quoted second-virial set is about 340 pm and 120 K). Part (b) then asks for epsilon \"for one pair of atoms\" and \"for a mole of pairs\" (0.776 kJ/mol) and part (a) for r_min (398 pm). A student will read these as argon's pair binding energy and bond length. The accurate Ar-Ar potential (Aziz) has a well depth of about 143 K, about 1.19 kJ/mol, at about 376 pm, so the printed depth is about a third too shallow. The arithmetic and the derivation are correct (checked with SymPy: r_min = 2^(1/6) sigma, E_p(r_min) = -epsilon, second derivative 72 epsilon/r_min^2).",
+      "rule": "checker_science.md (true as stated)",
+      "suggested_fix": "Say where the numbers come from in the item, for example \"with parameters fitted to the viscosity of argon gas, sigma = ... and epsilon/k_B = ...\", so that epsilon reads as a model parameter. Optionally add one clause to the solution saying that other fits give a deeper well.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s02/src/ch00_02.tex",
+      "line": 8,
+      "quote": "A gas that expands slowly at constant temperature does an amount of work that depends only on the ratio of its final and initial volumes.",
+      "problem": "This holds for an ideal gas, for a given amount and temperature (nRT ln(V2/V1)). For a real gas the work also depends on the volumes themselves. The later text says \"ideal gas\", but this opening sentence states the result generally.",
+      "suggested_fix": "\"An ideal gas that expands slowly at constant temperature does an amount of work that depends only on the ratio ...\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S5",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s02/src/ch00_02.tex",
+      "line": 278,
+      "quote": "For iodine-131 it is \\SI{\\val{s02-i-k}}{\\per\\day} times the number present at that moment, which is why the curve in Figure~\\ref{fig-ch00-clc-decay}(a) flattens as it falls.",
+      "problem": "Figure 0.1(a) shows ibuprofen, not iodine-131, so this sentence ties the iodine-131 decay constant to a curve it does not describe. The reasoning (slope proportional to amount, hence flattening) is right, but the pairing may confuse.",
+      "suggested_fix": "\"For iodine-131 it is ... at that moment. Because the slope shrinks with the amount, the curve in Figure 0.1(a) flattens as it falls.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s02/src/ch00_02.tex",
+      "line": 413,
+      "quote": "\\int\\mathrm{e}^{ax}\\,\\mathrm{d}x&=\\frac{\\mathrm{e}^{ax}}{a}+C,",
+      "problem": "The rule fails for a = 0 (it would divide by zero), just as the power rule fails for n = -1. The text gives the condition for the power rule but not this one.",
+      "suggested_fix": "Add \"\\quad(a\\neq0)\" to the line.",
+      "confidence": "high"
+    },
+    {
+      "id": "S7",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s02/src/ch00_02.tex",
+      "line": 193,
+      "quote": "A logarithmic scale turns such factors into small differences, which is why the acidity of blood is reported as a pH",
+      "problem": "The causal claim is unsourced, and the writer note lists it as unsure. Blood pH is reported as a pH largely because the glass electrode responds to the logarithm of the hydrogen-ion activity, and some laboratories report [H+] in nmol/L instead.",
+      "suggested_fix": "Drop the causal clause: \"A logarithmic scale turns such factors into small differences: a spread of 15% becomes 0.06 units, and a doubling becomes 0.30.\" Or turn it into a softer statement, such as \"which makes the pH a convenient way to report the acidity of blood\".",
+      "confidence": "low"
+    },
+    {
+      "id": "S8",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s02/compute/ch00/ch00_02.py",
+      "line": 402,
+      "quote": "The pressure falls from {...} bar at {VMIN:.0f} L (prints: \"The pressure falls from 6.19 bar at 4 L\")",
+      "problem": "The long description of Figure 0.2 says the axis runs from 0 to 5.2 bar and also that the curve starts at 6.19 bar at 4 L. In the rendered figure the curve is clipped and enters the plot only near 4.8 L at 5.2 bar, so the description includes a point a sighted reader cannot see. Everything else in both figures matches the captions and long descriptions (checked by eye).",
+      "suggested_fix": "Either raise the y-limit to show 4 L, or describe the visible curve, for example \"from the top of the axis near 5 L\".",
+      "confidence": "high"
+    }
+  ]
+}

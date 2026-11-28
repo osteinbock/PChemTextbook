@@ -1,0 +1,64 @@
+{
+  "checker": "chapter",
+  "section": "English 2.1.1, lead F (Figs. 4.5, 4.7, 7.6, 7.9, 15.5, 17.6; text at Fig. 17.6)",
+  "rule_hashes": {
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "46ad937b2c868b5448e373d19a7a97950064d0bec34fcc1c5527e872083045e3",
+    "spec/figures_and_accessibility.md": "bb9a252dd59c3db1e141706ed42ecf26ee9aae0ffb1ccd0ab7e5a82fcda2b5f4",
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/checker_style.md": "de5ce57099e45b6f4cbd41ebd58e714135e65ed74ff8ffc2391981c9c402fdbf",
+    "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519",
+    "work/v2/prompts/checkers.md": "4210bccad23f3099e835cfb08e96574dad7c8f3e0da508fe9189f5e94482fc31",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05ea895c4a9f28b9b6c352079a2ba70cecf7224e4d1c921854"
+  },
+  "checks_passed": [
+    "Only the files in the changelog differ from v2.1 (src/ch17_02.tex, compute/ch04/ch04_03.py, compute/ch15/ch15_02.py, compute/ch17/ch17_02.py, registry/images.json, the two photos); every change traces to F's items.",
+    "ch04_03.py, ch15_02.py and ch17_02.py rerun in a scratch copy of the sandbox: all asserts pass; compute/out/*.tex and the CSVs are identical to the sandbox's; ch15_02 values unchanged from v2.1; ch04_03 changes only s43-flow-alt and s43-fig-cycle-long; ch17_02 adds s172-f4-ax-3p/-4f and changes s172-f4-alt/-long only.",
+    "R_43 = r^3 e^(-r/4)/(768 sqrt 35) and the 4f_xyz angular factor sqrt(105/(4 pi)) xyz/r^3 are normalized (analytic 8! 2^9/(768^2 35) = 1). Independent Monte Carlo of the 90% surfaces: c(3p_z) 0.003032 vs 0.003031, c(4f_xyz) 0.001874 vs 0.001873; reaches along z (3p_z inner 0.05-5.64, outer 6.41-20.68) and along a cube diagonal (4f 3.26-29.83) match the CSV.",
+    "Signs: 3p_z inner + / outer - above the plane (R_31 changes sign at rho = 6, with rho = Zr/a0 as in the table); 4f_xyz sign = sign(xyz); the four labeled front lobes (+, +, -, +) match. The cut removes x > 0, y < 0, the quadrant facing a viewer at azimuth -45 degrees, as the caption says.",
+    "Rendered Fig. 17.6 matches the approved test render orb3d_six_v3.png; prints 3.42 x 5.05 in. Text and caption: only 3p_z of the six has a radial node (n - l - 1); 4f_xyz nodal planes xy, yz, xz, eight lobes of alternating sign: correct.",
+    "Fig. 4.7: 2->3 adiabatic expansion cools, 4->1 adiabatic compression warms; both labels clear of their curves and inside the axes; long description says the same. Translation keys are the English strings (translations/*/strings/ch04_03.py key 'adiabat'), so distinct English strings are the only way to give each label its own key.",
+    "Fig. 15.5: arrows span minimum to minimum on both sides (asserted one wavelength apart), both at Re psi = -1.95, below the troughs; no label overlap.",
+    "Photos: brighten_os_rc.py rerun into a scratch folder gives byte-identical files to the sandbox's; mean gray 124.3 -> 134.1 (7.6) and 57.3 -> 61.1 (7.9), extrema 0 and 255 kept; images.json parses; credit_modification unchanged ('brightened').",
+    "Style: prose_stats on ch17_02.tex v2.1 -> sandbox: median 22 -> 22 words, short openers 0, colons 3 -> 3; no British forms, no words to avoid in the new text."
+  ],
+  "flags": [
+    {
+      "id": "C1",
+      "category": "style",
+      "severity": "should-fix",
+      "file": "sandboxes/v211_F/src/ch17_02.tex",
+      "line": 472,
+      "quote": "the lobes; in $4\\mathrm{f}_{xyz}$ ($l=3$) they are the planes $xy$, $yz$, and $xz$",
+      "problem": "An introductory phrase that ends in an equation, \"in 4f_xyz (l = 3)\", takes a comma.",
+      "rule": "style_guide.md §7 (comma after an introductory phrase ending in a symbol, number or equation; OS 2026-11-21)",
+      "suggested_fix": "the lobes; in $4\\mathrm{f}_{xyz}$ ($l=3$), they are the planes $xy$, $yz$, and $xz$",
+      "confidence": "high"
+    },
+    {
+      "id": "C2",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/v211_F/compute/ch17/ch17_02.py",
+      "line": 1086,
+      "quote": "3d xy, seen from above: four lobes between the axes, reaching 18.",
+      "problem": "The rewrite drops both the sign pattern of 3d_xy and its nodal planes x = 0 and y = 0 (the changelog names only the sign clause). Every other panel's description gives its signs, and the sighted reader sees the +/- labels on 3d_xy, so a screen-reader user loses one fact the figure shows.",
+      "rule": "figures_and_accessibility.md §5 (key information a sighted reader takes from the figure)",
+      "suggested_fix": "\"3d xy, seen from above: four lobes between the axes, alternating in sign, reaching 18.\" (+3 words; to stay at 150, drop \"each on its own scale,\" from the first sentence, which the caption already says)",
+      "confidence": "medium"
+    },
+    {
+      "id": "C3",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/v211_F/compute/ch04/ch04_03.py",
+      "line": 311,
+      "quote": "Two energy-flow diagrams: a power plant turns 40 percent of the heat it takes in into work, and a heat pump delivers as heat the work it receives plus heat drawn from outdoors.",
+      "problem": "The N08 fix is right in substance, but the alt text grew to 176 characters (rule: at most about 150). The plan's wording also had \"the energy of\" the work; \"delivers as heat the work it receives\" is acceptable shorthand.",
+      "rule": "figures_and_accessibility.md §5 (alt text at most about 150 characters)",
+      "suggested_fix": "\"Two energy-flow diagrams: a power plant turns 40 percent of its heat input into work, and a heat pump turns the work it receives and outdoor heat into delivered heat.\" (about 160 characters), or leave as is",
+      "confidence": "medium"
+    }
+  ]
+}

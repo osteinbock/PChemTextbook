@@ -1,0 +1,116 @@
+{
+  "checker": "numbers",
+  "section": "15.1",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d",
+    "work/ch15/15-01/packet.md": "1111dfac461974f3f842acfa7e643ddd58a18903a40307b9a457ba008162210b"
+  },
+  "summary": "Compute script rerun on a scratch copy (python -I): compute/out/ch15_01.tex and both CSVs byte-identical to the sandbox. Every printed value (146 keys) recomputed independently from the registry and from the printed inputs: all agree. Every \\val key used exists; all values appear in book_print.pdf. Script uses the shared sig() from compute/registry.py. No hand-typed values in the text (only counts, exponents, n^2 = 1, 4, 9, 16 and math factors). Registry keys used are identical in the sandbox and book registries and carry sources; the writer added none. Registry check N1-N8: none touches 15.1's values (checked; N6 concerns H2's diatomic constants, not its molar mass), and the script docstring records the decision. si_comma_check: 0 hits. Shared constants h 6.626, m_e 9.109, c 2.998, e 1.602 print as in 13.2, 13.4 and 14.1; k_BT at 298 K = 0.0257 eV as in 13.3; 4.11e-21 J as in 6.4; N2 28.01 as in 1.1 and 13.4; hbar is not printed numerically in 15.1.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s151/src/ch15_01_solutions.tex",
+      "line": 12,
+      "quote": "the three lowest energies are $E_1=\\SI{\\val{s151-p1-E1}}{\\electronvolt}$, $E_2=4E_1=\\SI{\\val{s151-p1-E2}}{\\electronvolt}$ ... (b) The photon must supply $\\Delta E=E_2-E_1=3E_1=\\SI{\\val{s151-p1-dE}}{\\electronvolt}$",
+      "problem": "Prints E1 = 1.50 eV, then E2 = 4E1 = 6.02 eV (4 x 1.50 = 6.00) and Delta E = E2 - E1 = 3E1 = 4.51 eV (6.02 - 1.50 = 4.52). The results follow from the four-figure 1.504 eV printed one line earlier, but a student who uses the E1 and E2 just stated gets 6.00 and 4.52.",
+      "rule": "checker_common_v4.md (printed results follow from printed inputs)",
+      "suggested_fix": "Write the products from the carried value: E2 = 4 x 1.504 eV = 6.02 eV, E3 = 9 x 1.504 eV = 13.5 eV, and Delta E = 3 x 1.504 eV = 4.51 eV (all three numbers are already keys: s151-p1-E1x, -E2, -E3, -dE).",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s151/src/ch15_01_solutions.tex",
+      "line": 40,
+      "quote": "$L=\\val{s151-p4-N}\\times\\SI{\\val{s151-d-pm}}{\\pico\\metre}=\\SI{\\val{s151-p4-L}}{\\pico\\metre}$ (prints 8 x 139.7 pm = 1117.6 pm)",
+      "problem": "1117.6 pm has five significant figures from a four-figure bond length, and Table 15.1 prints the same box as 1.118 nm. The rounded value gives the same answer: 9 x 6.025e-38 J m2/(1.118e-9 m)^2 = 4.338e-19 J, lambda = 458 nm, 5.6% short.",
+      "rule": "formatting.md §7 (significant figures follow from the inputs); checker_numbers.md",
+      "suggested_fix": "Print L = 1118 pm (or 1.118 nm, s151-tab-c3-L) and compute Delta E from it in the script (4.338e-19 J); lambda and the deviation do not change.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s151/src/ch15_01.tex",
+      "line": 367,
+      "quote": "within \\val{s151-ex-dev}\\% of the measured \\SI{\\val{s151-ex-meas}}{\\nano\\metre} (prints: 585 nm, within 0.5% of the measured 582.0 nm)",
+      "problem": "(585 - 582.0)/582.0 = 0.52% (0.51% unrounded), which is not within 0.5%; the key rounds the deviation to one figure and the word 'within' turns the rounded value into a bound. (The table's 'within 6%' is correct: the largest deviation is 5.6%.)",
+      "rule": "checker_numbers.md (each number as printed must be true)",
+      "suggested_fix": "'about 0.5% above the measured 582.0 nm', or 'within 1%'.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s151/src/ch15_01.tex",
+      "line": 105,
+      "quote": "A proton, \\val{s151-mpme} times heavier than an electron (prints 1,836)",
+      "problem": "The same ratio m_p/m_e prints as 1836, without a comma, in the Chapter 14 drafts (14.1 s141-p4-mratio, 14.4 s144-yt-ratio). Values shared with Chapters 13-14 should print the same way. (The book is not uniform on four-digit commas: 13.2 prints 1239.8, 14.2 prints 6,871.)",
+      "rule": "orchestrator brief (shared values print the same way); style_guide.md §7 and formatting.md §7 (commas for thousands)",
+      "suggested_fix": "Chapter reader picks one form for four-digit numbers in Part III (style_guide.md §7 suggests 1,836) and aligns 14.1, 14.4 and 15.1.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s151/src/ch15_01_practice.tex",
+      "line": 29,
+      "quote": "A hydrogen molecule, molar mass \\SI{\\val{s151-p7-M}}{\\gram\\per\\mole} (prints 2.016 g/mol)",
+      "problem": "The registry stores 2.01588 g/mol, and every earlier section that prints the H2 molar mass prints it as stored (3.2 s32-M-h2, 11.1 s111-y-MH2, and the 14.4 draft s144-p3-M, all 2.01588). 15.1 rounds it to 2.016.",
+      "rule": "orchestrator brief (values shared with Chapters 0-12 and 13-14 print the same way)",
+      "suggested_fix": "Print the stored 2.01588 (sig(..., 6) or the registry value as is); m = 3.35e-27 kg and every later number are unchanged.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s151/src/ch15_01.tex",
+      "line": 279,
+      "quote": "we put a nitrogen molecule in a box \\SI{\\val{s151-n2-L}}{\\centi\\metre} wide, a size we choose ... $E_1=\\val{s151-n2-E1-m}\\times10^{\\val{s151-n2-E1-e}}\\ \\mathrm{J}$ (1 cm; E1 = 1.18e-38 J)",
+      "problem": "A one-figure length yields a three-figure E1 (and m, 1/2 k_BT to three figures). The Quick example handles the same situation by saying 'exactly 1 nm'; here the text does not say the chosen width is exact.",
+      "rule": "formatting.md §7 (significant figures follow from the inputs)",
+      "suggested_fix": "'a box exactly 1 cm wide, a size we choose', as in the Quick example.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s151/src/ch15_01_solutions.tex",
+      "line": 84,
+      "quote": "${}/(\\val{s151-kB-m}\\times10^{-23}\\ \\mathrm{J\\,K^{-1}})$ (prints k_B = 1.381e-23 J/K)",
+      "problem": "The 13.3 and 14.4 drafts print k_B as 1.380649e-23 J/K (s133-kB-m, s144-p4-kB-m), as do 1.2 and 4.1; 15.1 prints 1.381 (10.1 also does). Not wrong, but the shared constant prints two ways in Part III.",
+      "rule": "orchestrator brief (shared values print the same way)",
+      "suggested_fix": "Chapter reader decides; if aligned with 13.3 and 14.4, print 1.380649 (the answer 1.2 K is unchanged).",
+      "confidence": "low"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s151/compute/ch15/ch15_01.py",
+      "line": 103,
+      "quote": "T_ROOM = 298.0                                                            # K (25 degC)",
+      "problem": "The room temperature is typed into the script rather than taken from the registry (standards entry 298.15 K, rounded to 298 K per formatting.md §7). The printed value is right and matches the packet; only its origin is hand-typed.",
+      "rule": "CLAUDE.md hard rule 1",
+      "suggested_fix": "T_ROOM = float(sig(<registry standard temperature>, 3)), with a comment that 298 K stands for 25 °C.",
+      "confidence": "low"
+    }
+  ]
+}

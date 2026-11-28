@@ -1,0 +1,44 @@
+{
+  "checker": "build",
+  "section": "4",
+  "scope": "Version 2 edit of Chapter 4 in sandboxes/v2c04 (short book, Chapter 4 only), against git show v1.0:book/...; changelog work/v2/changelog/ch04.md. Build checker, Opus 5.5 (claude-opus-5-5), 2026-11-21. Section files that differ from v1.0: ch04_opener, ch04_01-04, ch04_01/03/04 solutions, ch04_01/04 practice; compute ch04_01-04.py and out/ch04_02-04.tex; figure content changed only in ch04_04_heptane (Fig. 4.8; CSV unchanged). Figure 4.6 is still the v1 plate on purpose (images agent replaces it after the merge), so its caption, alt text and long description were not checked against the new text. Rule files read in full for this role: CLAUDE.md, spec/figures_and_accessibility.md, the role files and v2 briefs listed below; the other four spec files were not re-read.",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06",
+    "spec/figures_and_accessibility.md": "f0953a02d23e0c7a",
+    "agents/checker_build.md": "366e13353647409f",
+    "agents/flag_schema.json": "68668c2407e70d56",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05",
+    "work/v2/prompts/checkers.md": "4210bccad23f3099",
+    "work/v2/decisions.md": "874794a355cf865b",
+    "work/v2/changelog/ch04.md": "171a1c590a8903ad"
+  },
+  "checks": {
+    "print_build": "build_print.ps1 ran to completion (about 14 min under load from parallel builds): 67 pages (v1 short book: 65, so +2; Chapter 4 runs printed pp. 3-25, Solutions pp. 52-55). No undefined reference, no multiply defined label, no overfull box; 67 underfull-box notices only; only other warnings the pre-existing duplicate destinations page.1/page.2. Section starts: 4.1 p. 3, 4.2 p. 7, 4.3 p. 12, 4.4 p. 17 (v1 full book: 4, 5, 5 and 8 pages from 66, so the sections keep their lengths).",
+    "verapdf_ua2": "PASS sandboxes\\v2c04\\book_print.pdf ua2",
+    "column_gaps": "python -I tools/column_gaps.py sandboxes/v2c04/book_print.pdf --pages 3-25: '0 column(s) with a gap over 10% of the text height' (whole PDF: also 0).",
+    "rendered_pages": "Looked at printed pp. 13 (Carnot text, Figs. 4.6 and 4.7), 14 (Derivation 4.3 with the new step-by-step text, the new strip paragraph), 19 (Fig. 4.8 and the heptane example) and Solutions p. 52 (new P4.1 answer): no overlap, no stray characters, displays inside the columns.",
+    "html_build": "build_html.ps1 ran to completion (13 min 53 s): LaTeXML 'Conversion complete: No obvious problems'; postprocess h1: 1 and leftovers: 0 on every page (Ch4.S1-S4 box titles 4 each). Only other output: 7 'No image processing module found for image sizing' warnings, as in earlier builds. All 45 changed passages from the changelog searched in Ch4, Ch4.S1-S4, Ch4.Sx1 (both changed Key ideas), Ch4.Sx2 (new items prc-ch04-spo-ink, prc-ch04-thl-zero) and Chx6.Sx1 (solutions: 'never observed', 'The two errors nearly cancel', 296.72, 'The comparison is consistent'): all present.",
+    "axe": "axe-core 4.14 in headless Chrome (tools/axe/headless_axe.mjs with a copy of audit_all.js, FILTER limited to Ch4, Ch4.S1-S4, Ch4.Sx1, Ch4.Sx2, Chx6.Sx1; axe.min.js copied in and removed afterward), tags wcag2a, wcag2aa, wcag21a, wcag21aa, best-practice; 320 and 1000 px; details closed and open: 8 pages, 32 runs, 0 violations, no page wider than 320 px.",
+    "reflow_320_per_element": "python -I tools/v2_reflow_check.py sandboxes/v2c04/html Ch4 Ch4.S1 Ch4.S2 Ch4.S3 Ch4.S4 Ch4.Sx1 Ch4.Sx2 Chx6.Sx1: 'SUMMARY: 8 pages checked in 8 s (0 missing, 0 errors); 0 with page-level overflow; FAIL 0, OVERHANG 1, OK-SCROLL 4'. The four OK-SCROLL are Table 4.1 and the data tables of Figs. 4.4, 4.7, 4.8 in focusable scroll regions; the OVERHANG is the unchanged S_m(T_low) align of the heptane example (11 px into the margin, inside the viewport). The same run on v1 (book/html, Ch4 pages) gives the identical result, so nothing new.",
+    "fig_4_8": "Label 'Debye extrapolation' and leader in slate #2C2A29 on the gold tint #E7DCC4: 10.5:1 (steel blue there was 4.02:1); callout 'area = entropy gained / within each phase'. Rendered PDF and HTML SVG looked at: no overlap with curve, points or the 'melting' label. Alt text unchanged (one sentence, about 150 characters). Long description through \\val{s44-fig-long}: in the tagged PDF /Alt (alt text + long description, struct object 12133) and in the HTML details 'Long description and data' with the CSV table and download link (CSV unchanged from v1, copied to html/). Dashed blue curve on the gold fill 4.02:1, above the 3:1 for graphics and also told by its dash pattern and label."
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "compute/ch04/ch04_04.py",
+      "line": 596,
+      "quote": "; along it the heat capacity divided by temperature rises as T squared, from the Debye T-cubed law. ... The whole area under the points is shaded; it is the entropy gained within each phase.",
+      "problem": "The two PC-327/PC-633 additions lengthen the Fig. 4.8 long description from about 140 to 166 words, past the 50-150 words of the rule; a screen-reader user hears it in full as the figure's PDF /Alt.",
+      "rule": "spec/figures_and_accessibility.md §5 (long description 50-150 words)",
+      "suggested_fix": "Shorten the first addition to 'A dashed curve, the Debye extrapolation, in which it rises as T squared, climbs from zero ...' and the second to 'The shaded area under the points is the entropy gained within each phase.', which keeps both PC items' content near 150 words; or accept the overrun as minor.",
+      "confidence": "high"
+    }
+  ],
+  "notes_for_editor": [
+    "Not flagged (pre-existing, unchanged by this edit): the Fig. 4.8 CSV column 'Origin of Cp,m' reads 'T^3 law from the 20 K point', which the HTML data table shows as typed; T³ would follow §5's literal-text rule. It is correct for Cp,m and does not contradict the new label, which names the plotted Cp/T segment.",
+    "Figure 4.6 is the v1 plate, as briefed; its alt text ('Engraved plate from Carnot's 1824 book ...') and caption no longer match the new Carnot paragraph until the images agent replaces it.",
+    "Page count 67 against 65 in v1: Chapter 4 runs 23 pages (v1 full book: 22) and the Solutions 4 pages; consistent with the two D47 items, their answers and the longer 4.3. No column gap found."
+  ]
+}

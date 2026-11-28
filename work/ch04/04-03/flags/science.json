@@ -1,0 +1,138 @@
+{
+  "checker": "science",
+  "section": "4.3",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "c242c0a5c0e9f09982d0f3472698ebb381ab8918e61cfdbc6fc9609693a0289e",
+    "spec/style_guide.md": "f509b7da681d6e27c1fabf72bbe6b6095e60e4c6435c8eeda2dd7735cb86a0ea",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/ch04/04-03/packet.md": "439bcb2514cce46916e641c52ac791f02fc70ec7a88c093fd52524f71a315a9d"
+  },
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "error",
+      "file": "sandboxes/s43/src/ch04_03.tex",
+      "line": 82,
+      "quote": "reaches $\\eta=\\val{s43-pl-eta}$ and so sends \\val{s43-pl-rej-pct}\\% of its heat into the cooling water",
+      "problem": "The 40.2% is NETL's net efficiency on the coal's heat (HHV). The 60% it does not convert is all losses together: flue gas and other boiler losses (roughly a tenth of the coal heat), the plant's own auxiliary power, and the condenser duty. Only the last goes into the cooling water, so the condenser gets well under 60% of the coal heat. The Example itself says, correctly, that some of the heat \"leaves with the flue gas before it reaches the steam\", so the text contradicts itself.",
+      "rule": "checker_science.md (statements true as stated)",
+      "suggested_fix": "\"... reaches eta = 0.402, and the other 60% of the heat of its coal is lost, most of it to the cooling water and the rest with the flue gas.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "error",
+      "file": "sandboxes/s43/src/ch04_03.tex",
+      "line": 70,
+      "quote": "(a) A supercritical coal plant delivers \\val{s43-fa-w}\\% of its heat input $q_\\mathrm{hot}$, counted as the heat released by its coal, as work and rejects the other \\val{s43-fa-c}\\% to its condenser.",
+      "problem": "Same root as S1, and a mismatch in the figure as well. Panel (a) labels the hot reservoir \"steam, 866 K\" and the cold one \"condenser, 311.5 K\", yet its q_hot = 100% is the coal heat (the caption says so) and its 60% is all the losses, not the condenser duty. Per unit of heat that actually reaches the steam, the work fraction is above 40% and the condenser's share is below 60%. The compute script's comment (\"the NETL plant per unit of heat from the steam\") shows the same confusion. A student learns that every unconverted joule leaves through the condenser.",
+      "rule": "checker_science.md (figure shows what the caption says); figures_and_accessibility.md §2",
+      "suggested_fix": "Either label panel (a) generically (a plant with eta = 0.40, hot and cold reservoirs without the NETL temperatures, rejected heat = all losses), or keep the NETL labels and say in the caption that the lower arrow is all the heat not converted, including flue-gas losses, not only the condenser duty.",
+      "confidence": "high"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s43/src/ch04_03.tex",
+      "line": 316,
+      "quote": "the heat it rejects to the cooling water for each megajoule of electricity, and compare that heat with the least any engine between the same temperatures must reject.",
+      "problem": "(1 - eta)/eta = 1.49 MJ is all the heat lost per MJ of electricity, flue gas included, not the heat sent to the cooling water. It is then set against a Carnot minimum (0.562 MJ) that refers to heat entering at the steam temperature. The ratio 2.7 therefore mixes two bases. The last sentence of the Answer admits part of this, but the question and the statement \"sends 2.7 times the minimum into the cooling water\" still say cooling water.",
+      "rule": "checker_science.md (right equation for the situation)",
+      "suggested_fix": "Replace \"rejects to the cooling water\" with \"loses as heat\" in the question and \"sends ... into the cooling water\" with \"loses ... as heat\"; the existing flue-gas sentence then explains the gap.",
+      "confidence": "high"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s43/src/ch04_03.tex",
+      "line": 435,
+      "quote": "for each \\SI{\\val{s43-cl-qh}}{\\mega\\joule} of heat from the steam the plant has $q_\\mathrm{cold}=\\SI{\\val{s43-cl-qc}}{\\mega\\joule}$",
+      "problem": "q_cold = -(1 - eta) MJ uses the coal-based net efficiency for 1 MJ of heat taken in by the steam. Per MJ that reaches the steam, the condenser receives clearly less than 0.598 MJ: the flue-gas losses are not in it, and gross turbine work exceeds net output. So the sum (-765 J/K) and the statement \"creates 765 J/K of entropy for every megajoule of heat it takes from its steam\" are too large by roughly a third or more. The sign conclusion is unaffected.",
+      "rule": "checker_science.md (right equation for the situation)",
+      "suggested_fix": "Base the example on the heat of the coal (\"for each 1.00 MJ of heat from the coal, credited at the steam temperature\") and say the hot term is then an approximation. Or use a steam-side efficiency from NETL (boiler efficiency, gross output) added to the registry. Or drop the plant numbers and apply the inequality to E6-style data.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S5",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s43/src/ch04_03.tex",
+      "line": 306,
+      "quote": "The working substance of a steam plant is water. It boils under high pressure, the steam drives the turbines",
+      "problem": "The plant this paragraph introduces is the NETL supercritical plant, whose main steam is at 24.1 MPa (registry materials.steam_power_plant_sc_pc.main_steam_pressure). That is above water's critical pressure of about 22.1 MPa, so the water never boils in the boiler: it heats continuously from liquid-like to steam-like fluid with no phase change. The sentence is true for subcritical plants but wrong for the Example's plant. The heat also enters over a wide range of temperatures, which is why 866 K is only an upper bound for the hot reservoir.",
+      "rule": "checker_science.md (statements true as stated)",
+      "suggested_fix": "\"It is heated under high pressure (in a supercritical plant above the critical pressure, so that it turns into steam without boiling), the steam drives the turbines ...\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s43/src/ch04_03.tex",
+      "line": 275,
+      "quote": "Thomson proposed in 1848 to base an absolute temperature scale on Carnot's theory, and the thermodynamic temperature of Section~\\ref{sec-ch01-ideal} can indeed be defined in this way, as the scale on which the ratio of two temperatures equals the ratio of the heats a reversible engine exchanges",
+      "problem": "History, checked against the stated source. Thomson's 1848 scale rested on the caloric theory and was not the ratio scale; it differs from the ideal-gas scale. The ratio definition came only after he accepted energy conservation (Joule and Thomson, about 1854). MacTutor, the registry's source, notes that the Kelvin scale \"was precisely defined much later\". The sentence lets a student read the ratio definition as Thomson's 1848 proposal.",
+      "rule": "style_guide.md §10 (history only as a checked source confirms it)",
+      "suggested_fix": "\"Thomson proposed in 1848 to base an absolute temperature scale on Carnot's theory, and in its later, refined form the thermodynamic temperature of Section 1.1 is defined in this way, ...\" (no new date needed).",
+      "confidence": "medium"
+    },
+    {
+      "id": "S7",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s43/src/ch04_03.tex",
+      "line": 352,
+      "quote": "Heat flows through the condenser tubes only because of this temperature difference, and the price is the \\val{s43-yt-gain} percentage points between the limit of the Example and that of Your turn.",
+      "problem": "The Your-turn limit condenses the steam at the cooling-water inlet temperature (16 °C). With the stated water flow the water warms to 27 °C, so even with no temperature difference across the tubes the steam could not condense below about 27 °C. The 2.6 points are therefore the combined price of the tube temperature difference and the cooling water's own warming, not of the tube difference alone.",
+      "rule": "checker_science.md (statements true as stated)",
+      "suggested_fix": "\"... and the price of this difference, together with the warming of the cooling water, is the 2.6 percentage points ...\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S8",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s43/src/ch04_03.tex",
+      "line": 413,
+      "quote": "For an irreversible change the entropy of the system rises by more than the heat it receives divided by $T_\\mathrm{sur}$",
+      "problem": "When dq < 0, an irreversible change can lower the system's entropy, by less than |dq|/T_sur. \"Rises\" suggests dS > 0 for every irreversible change, the misconception Section 4.2 is assigned to correct.",
+      "rule": "style_guide.md §9 spirit; packet §2 (4.2 owns this misconception)",
+      "suggested_fix": "\"For an irreversible change the entropy of the system changes by more than the heat it receives divided by T_sur\" (or \"dS exceeds dq/T_sur\").",
+      "confidence": "medium"
+    },
+    {
+      "id": "S9",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s43/src/ch04_03.tex",
+      "line": 390,
+      "quote": "The two statements also imply each other, and each implies $\\Delta S_\\mathrm{tot}\\geq0$ for the reservoirs.",
+      "problem": "The paragraph shows Kelvin <=> Clausius, and the earlier paragraphs show Delta S_tot >= 0 => each statement. The claim that each statement implies Delta S_tot >= 0 is asserted but never argued, yet the closing \"accordingly three forms of one law\" rests on it. The claim is true (Kelvin => Carnot's theorem => Clausius inequality); the gap lies in the argument, not in the physics. The packet asked for the reverse direction \"in a sentence or two\".",
+      "rule": "packet §2 (show each follows from Delta S_tot >= 0, and the reverse)",
+      "suggested_fix": "Add one sentence: if some engine beat the Carnot efficiency, running a Carnot engine backward with its work would move heat from cold to hot with no other effect; so the Kelvin and Clausius statements give eta <= 1 - T_cold/T_hot for every engine, which is Delta S_tot >= 0 for the reservoirs.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S10",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s43/compute/ch04/ch04_03.py",
+      "line": 542,
+      "quote": "ax.text(21.0, 0.3, \"isotherm at $T_\\\\mathrm{cold}$, heat released\", color=BLUE, fontsize=7.5,",
+      "problem": "Outside my categories. In the print PDF (page 42, Figure 4.3) the label \"isotherm at T_cold, heat released\" runs into the dashed cold isotherm: the subscript \"cold\" touches the curve between V = 20 and 25 L. Otherwise the figure matches its caption and long description: clockwise cycle, arrows in the right directions, states 1 to 4 at the computed volumes and pressures, shaded area between the curves.",
+      "rule": "figures_and_accessibility.md §3 (labels must not overlap curves)",
+      "suggested_fix": "Move the label lower (for example y = 0.0 with the y axis starting slightly below zero) or put it to the right of state 3.",
+      "confidence": "high"
+    }
+  ]
+}

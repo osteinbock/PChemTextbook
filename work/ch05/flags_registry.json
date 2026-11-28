@@ -1,0 +1,73 @@
+{
+  "checker": "numbers",
+  "section": "registry ch05",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_numbers.md": "8c4424b43e9d5a13994bd40177ac9f124cceb39339e5df25a81149754eefcc6d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb"
+  },
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "line": 860,
+      "quote": "phi(0.01 bar) = 1 to about 1e-5",
+      "problem": "This holds for N2 (B = -4.50 cm3 mol-1, ln phi(0.01 bar) = -1.8e-6) but not for CO2: with B = -121.68 cm3 mol-1 from the 1 bar point, ln phi(0.01 bar) = Bp/RT = -4.9e-5. The G route referenced to 0.01 bar is therefore high by about 5e-5 in phi for CO2; this is the whole 1 bar gap in the notes (G route 0.99519, integral 0.99513), not grid error. It cannot change any phi printed to 3 or 4 significant figures.",
+      "rule": "agents/checker_numbers.md (each registry value and derive rule matches its source)",
+      "suggested_fix": "Write 'phi(0.01 bar) = 1 to about 5e-5 for CO2 (2e-6 for N2)', or have the compute script add Bp/RT at 0.01 bar to ln phi from the G route.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "line": 2016,
+      "quote": "JANAF dfG(298.15 K) = -16.367 kJ/mol; the book's CODATA-based value derived from dHf_298_g and S_298_g differs slightly",
+      "problem": "Both the stored value and the note are correct (JANAF H-083 -16.367; my rerun of the derived value gives -16.407). But if 5.1 prints the derived dfG°(NH3) and 5.3 prints the JANAF dfG(T) table, the chapter shows the same quantity twice with different values: -16.41 and -16.37 kJ mol-1 at two decimals. The same applies to the 2 NH3 reaction value, -32.81 vs -32.73.",
+      "rule": "CLAUDE.md hard rule 1 (one source of numbers); consistency within a chapter",
+      "suggested_fix": "Have the 5.3 packet tell the writer not to print the JANAF 298.15 K row next to the derived dfG°(NH3), or to print both as -16.4 kJ mol-1. No registry change needed.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "line": 2,
+      "quote": "\"_about\"",
+      "problem": "The new conventions appear only in work/ch05/registry_values.md, not in the registry that compute-script writers read: dfG° is never stored and is always derived from dHf and S with the registry's element entropies, the dGf_prime/dHf_prime scale, Vm_298_<phase> in cm3 mol-1, and the _diamond suffix. Derived dfG° values also need a rounding rule: the derivation gives three decimals even where dHf has fewer, for example CH3OH(l) -239.5 ± 0.2 gives -167.203.",
+      "rule": "agents/checker_numbers.md (results are not more precise than their inputs)",
+      "suggested_fix": "Orchestrator: add the four conventions to _about, with 'round a derived dfG° to the decimals of its dHf input'.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "line": 2336,
+      "quote": "\"uncertainty\": \"± 0.0 (as printed)\"",
+      "problem": "The value 1.9 and its printed '0.0' are correct (USGS Bulletin 2131, printed p. 5 and p. 77). But '± 0.0' reads as exact, while 1.9 really carries ± 0.05 from rounding. The same entry's derive text says dfG°(diamond) '= 2.90 kJ/mol', one digit more than the inputs support. The bulletin prints 2.9 ± 0.1. Sensitivities: ± 0.05 in dHf moves p_eq by ± 270 bar, and ± 0.20 in S moves it by ± 320 bar.",
+      "rule": "spec/formatting.md §7 (significant figures follow from the inputs)",
+      "suggested_fix": "Give the uncertainty as '± 0.0 as printed (value rounded to 0.1 kJ mol-1)' and write '= 2.9 kJ/mol' in derive. The compute script should report the equilibrium pressure as 1.5 GPa (15,000 bar), as the notes already say.",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "line": 1836,
+      "quote": "reactant = sum of its species (for example ATP4-, HATP3-, MgATP2-, ...) in dilute aqueous solution",
+      "problem": "The ATP conditions text was copied into the Pi and H2O(l) transformed entries (lines 1836, 1847, 3663, 3673). For water, 'sum of its species (for example ATP4-...)' is wrong, and for Pi the species examples are ATP's. The values themselves match Table III.",
+      "rule": "agents/checker_numbers.md (conditions match the source)",
+      "suggested_fix": "Pi: 'sum of H2PO4-, HPO4 2-, MgHPO4, ...' (as in its _name). H2O(l): drop the species clause and keep 'transformed at pH 7, pMg 3, I = 0.25 M'.",
+      "confidence": "high"
+    }
+  ]
+}

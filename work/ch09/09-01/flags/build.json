@@ -1,0 +1,93 @@
+{
+  "checker": "build",
+  "section": "9.1",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "d2174e417d4fda4ae27a0181d2e28e58897ea70e9a827413be073af691437cef",
+    "spec/style_guide.md": "5de0824fb225ab24c7a430177c46df3275fe62be668f564905353d7d51457f61",
+    "spec/formatting.md": "e1e9905d9a69cc37661e5561c6bf25ce3bdb004b621992a6f6440ad0926a08e0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch09/09-01/packet.md": "c59e7c9c2af9412bedc1e366924ec12d55893f7344bf2ba94668be0140dfa43b",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a",
+    "work/prompts/checker_common_v3.md": "1034fe954e71b8889de0aaa4bbbf73929d6bad05ac2751522826b94e85ecf7a3"
+  },
+  "build_summary": "Rebuilt from SB on 2026-11-13: build_figures.ps1 (13 TikZ figures, ch09_01_daniell PDF + SVG with 41 text elements, no compute errors); build_print.ps1, no undefined references or overfull boxes reported, veraPDF 'PASS ...\\sandboxes\\s91\\book_print.pdf ua2'; build_html.ps1, 'Conversion complete: No obvious problems', Ch9.S1.html with 4 box titles. axe-core 4.14 over 15 pages (Ch9, Ch9.S1, Ch9.Sx1, Ch9.Sx2, Chx1, Chx2, Chx1.Sx1-8, idx), 60 runs at 320 and 1000 px with details closed and open: 0 violations, no page wider than 320 px; a per-element check of math, images and displays on Ch9.S1, Ch9.Sx1, Ch9.Sx2 and Chx1.Sx8 at 320 px found nothing wider than the viewport. axe.min.js removed afterward. column_gaps.py on printed pages 140-144: 0 columns with a gap over 10%. Section prints on pages 140-143. Figure 9.1: PDF and SVG looked at; text stays text in the SVG; Figure structure element in the PDF carries alt text plus long description (860 characters); colors only fill parts that are also named in words; label contrast 4.95:1 (slate on copper) or better, part outlines slate.",
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s91/src/ch09_01.tex",
+      "line": 123,
+      "quote": "$\\mathrm{Pt(s)}\\,|\\,\\mathrm{H_2(g)}\\,|\\,\\mathrm{H^+(aq)}$",
+      "problem": "In the HTML edition LaTeXML pairs two bars of one math piece as a fence, so the MathML is Pt(s) [invisible times] <mrow>|H2(g)|</mrow> [invisible times] H+(aq), the structure of an absolute value multiplied by its neighbors; a speech engine that reads MathML structure (MathCAT in NVDA, for example) can announce 'the absolute value of H2 g'. The same pairing occurs in every math piece with two bars: line 129 (Ag|AgCl|Cl−), the second piece of each split Daniell diagram (lines 58, 94, 107, 228: <mrow>‖ Cu2+(aq) |</mrow> [invisible times] Cu(s)), and in the exercises lines 5, 11 and 58-59 (‖ Cl−(aq) | Cl2(g) | Pt(s); ‖ Ag+(aq) | Ag(s); | AgCl(s) | Ag(s)). The writer note calls the bars 'readable', which holds for the single-bar pieces (flat <mo fence=\"false\">|</mo>) but not for these. The print MathML (luamml) is flat and has no such grouping. Not tested with a real screen reader; the MathML structure is verified in Ch9.S1.html and Ch9.Sx2.html.",
+      "rule": "figures_and_accessibility.md §7 (math read correctly by assistive technology); packet §4 (check how MathML reads the bars, say so if they read badly)",
+      "suggested_fix": "Write each single bar as a relation, $\\mathrm{Pt(s)}\\mathrel{|}\\mathrm{H_2(g)}\\mathrel{|}\\mathrm{H^+(aq)}$, and start a split piece with an empty group as the book already does for arrows, ${}\\mathrel{\\|}\\mathrm{Cu^{2+}(aq)}\\mathrel{|}\\mathrm{Cu(s)}$. Tested in LaTeXML 0.8.8: both give flat, correctly grouped MathML (species | species | species) with no parse warnings; without the leading {} a piece that starts with a relation fails to parse. Two side effects for the editor to weigh: \\mathrel{\\|} comes out as U+2225 (some readers say 'parallel to') instead of U+2016, and \\mathrel spacing in print is a thick space (5 mu) instead of the current \\, (3 mu). This is a chapter-wide form (packet §4: all three sections use it), so the chapter reader or editor-in-chief should decide it once for 9.1-9.3.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s91/src/ch09_01.tex",
+      "line": 47,
+      "quote": "{Schematic, not to scale. Two beakers stand side by side. ... arrows along the wire\n    show electrons moving from the zinc to the copper.}",
+      "problem": "The long description never gives the cell diagram, although the packet asks for the alt text and long description to spell out the bars of the diagram, and the writer note says the long description 'spells it out'. The caption gives the diagram only in math, which a screen reader voices as 'vertical bar' and 'double vertical bar'; the words come only in the next subsection, after the figure in reading order.",
+      "rule": "packet §10 (figure: alt text and long description ... spelling out the bars of the diagram); figures_and_accessibility.md §5",
+      "suggested_fix": "Add one closing sentence to the long description, in literal Unicode: \"The caption's cell diagram, Zn(s) | Zn²⁺(aq) ‖ Cu²⁺(aq) | Cu(s), reads: zinc metal in contact with aqueous zinc ions, a salt bridge, then aqueous copper ions in contact with copper metal.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s91/src/ch09_01.tex",
+      "line": 44,
+      "quote": "Daniell cell schematic: zinc and copper electrodes in separate\n    solutions joined by a salt bridge, with electrons flowing from zinc to copper through a voltmeter.",
+      "problem": "The alt text is 161 characters, a little over the rule's 'at most about 150'.",
+      "rule": "figures_and_accessibility.md §5",
+      "suggested_fix": "For example: \"Daniell cell schematic: zinc and copper half-cells joined by a salt bridge; electrons flow from zinc to copper through a voltmeter.\" (about 130 characters)",
+      "confidence": "high"
+    },
+    {
+      "id": "B4",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s91/figures/src/ch09_01_daniell.tex",
+      "line": 50,
+      "quote": "\\node[anchor=south] at (3.6,5.2) {high-resistance voltmeter};",
+      "problem": "In the SVG as the browser draws it, the two 'electrons' labels sit higher above their arrows than in the PDF, so their tops nearly touch the descenders of 'high-resistance voltmeter' (glyph boxes overlap by about 9 px at 600 px width; no visible collision, but crowded). The PDF is fine.",
+      "rule": "figures_and_accessibility.md §3 (labels must not overlap; look at the rendered image)",
+      "suggested_fix": "Raise the voltmeter label slightly, for example anchor=south at (3.6,5.4), and re-render both PDF and SVG.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B5",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s91/src/ch09_01.tex",
+      "line": 28,
+      "quote": "\\term{electrodes} ... \\term{half-reactions}",
+      "problem": "\\term writes its argument to the index, so the index gets the plural entries 'electrodes' and 'half-reactions' (book_print.idx lines 215-216), unlike the singular entries elsewhere (electrochemical cell, galvanic cell, cell diagram). The writer note mentions it.",
+      "rule": "formatting.md §1 (index entries generated by \\term)",
+      "suggested_fix": "\\opchemterm{electrodes}\\index{electrode} and \\opchemterm{half-reactions}\\index{half-reaction} (the documented pattern in opchem-print.sty, available in both editions).",
+      "confidence": "high"
+    },
+    {
+      "id": "B6",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s91/src/ch09_01.tex",
+      "line": 165,
+      "quote": "$F=\\SI{\\val{s91-F}}{\\coulomb\\per\\mole}$",
+      "problem": "Outside this section's scope (book-wide, also in earlier chapters, e.g. 86,400): LaTeXML writes a number with a thousands comma as <mn>96</mn><mo>,</mo><mn>485</mn>, which a screen reader voices as '96 comma 485', possibly as a list of two numbers. Section 9.1 has several (96,485; 192,970).",
+      "rule": "figures_and_accessibility.md §7",
+      "suggested_fix": "For the editor-in-chief or the style files, not this section: let postprocess_html.py merge <mn>d</mn><mo>,</mo><mn>ddd</mn> into one <mn>96,485</mn>.",
+      "confidence": "medium"
+    }
+  ]
+}

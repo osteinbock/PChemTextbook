@@ -1,0 +1,124 @@
+{
+  "checker": "build",
+  "section": "21.2",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06",
+    "spec/voice_textbook.md": "b3ccdfd48e042615",
+    "spec/style_guide.md": "c48f883626382b81",
+    "spec/formatting.md": "ce643c2e2a1f3d7f",
+    "spec/notation.md": "4535883afcbe83ff",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2",
+    "agents/README.md": "fad347ab1f9884be",
+    "agents/checker_build.md": "366e13353647409f",
+    "agents/flag_schema.json": "68668c2407e70d56"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "numbers",
+      "severity": "error",
+      "file": "sandboxes/s212/compute/ch21/ch21_02.py",
+      "line": 466,
+      "quote": "val.add(f\"s212-chl3-{c}\", ival(x)) ... val.add(f\"s212-chl3-{lab.lower()}\", ival(red[lab][1]))",
+      "problem": "Outside my categories. The \\val key s212-chl3-e is written twice (compute/out/ch21_02.tex line 102: 4, the character of E; line 110: 1, the coefficient n(E)), and the second value wins. The P21.6 solution therefore prints chi(E) = 1 instead of 4 in both editions: printed page 11 reads \"so chi(E) = 1\", the reduction display reads \"1/6[1 . 1 . 1 + 2 . 1 . 1 + 3 . 2 . 1] = 12/6\" (the bracket sums to 9), and the Answer line reads \"chi = 1, 1, 2; 2A1 + E\". The script's own assertions pass because they test the Python lists, not the written keys.",
+      "rule": "CLAUDE.md hard rule 1; formatting.md (computed values reach the text only through \\val)",
+      "suggested_fix": "Give the species coefficients their own keys (for example s212-chl3-n-a1, s212-chl3-n-a2, s212-chl3-n-e) or the operation characters (s212-chl3-chi-e ...), update the solution, and make val.add stop with an error when a key is written twice.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "error",
+      "file": "sandboxes/s212/src/ch21_02.tex",
+      "line": 196,
+      "quote": "\\textit{C}\\textsubscript{2v} & \\textit{E} & \\textit{C}\\textsubscript{2}",
+      "problem": "In the HTML edition the operations in both table headers are upright bold, not italic. LaTeXML writes <span class=\"ltx_text ltx_font_italic\">E</span>, but opchem.css styles .ltx_font_italic only inside .ltx_theorem (line 116), so headless Chrome computes font-style normal, weight 700 for every header span (E, C2, sigma_v, C3v ...). The header E then looks like the species label E, which contradicts the Common misconception box (\"the italic E at the head of a column is the identity operation\", line 300) and the chapter's typography (operations italic, species upright). Print is correct.",
+      "rule": "packet §2 typography and §9 header row; formatting.md §8 (tables in the body font, print and HTML alike)",
+      "suggested_fix": "Book-level (orchestrator, the writer may not edit the CSS): add .ltx_font_italic { font-style: italic; } to opchem.css, and consider th { font-weight: normal; } so the HTML header matches print. Alternatively return the headers to math once postprocess_html.py gives math-only th cells a text name (the writer note proposes this).",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s212/src/ch21_02.tex",
+      "line": 221,
+      "quote": "\\begin{tabular}{@{}lrrrll@{}}",
+      "problem": "At a 320 px viewport both character tables are wider than their scroll containers, so the reader must scroll sideways inside them: Table 21.1 content 331 px in a 283 px container, Table 21.2 316 px in 283 px (CDP device-metrics probe, details open). In Table 21.2 the E row's quadratic cell is cut at the right edge, \"(x2 - y2, xy\", and its second pair wraps to a line that begins with the comma, \", (xz, yz)\". The page itself does not overflow (axe overflow list empty), so the writer note's \"no overflow at 320 px\" holds only for the page.",
+      "rule": "packet §9 (check the table at 320 px; if it overflows, move the quadratic column into the table note)",
+      "suggested_fix": "Follow the packet: move the quadratic column into a table note listing the functions per species for both tables (or for the HTML edition only), and keep each pair with its comma (for example one math piece per cell, $(x^2-y^2,\\ xy),\\ (xz,\\ yz)$).",
+      "confidence": "high"
+    },
+    {
+      "id": "B4",
+      "category": "build",
+      "severity": "should-fix",
+      "file": "sandboxes/s212/src/ch21_02.tex",
+      "line": 377,
+      "quote": "n(\\mathrm{A}_1)&=\\frac{1}{\\val{s212-c3v-h}}\\bigl[\\val{s212-c3v-n-e}\\cdot\\val{s212-gnh-e}\\cdot\\val{s212-c3v-a1-e}\\\\",
+      "problem": "In print the Worked example's reduction breaks between columns inside the bracket of n(A1): the left column of printed page 6 ends with \"n(A1) = 1/6[1 . 3 . 1\" and the right column starts with \"+ 2 . 0 . 1 + 3 . 1 . 1]\". opchem-print.sty sets \\allowdisplaybreaks[1], so the align* may break after any line.",
+      "rule": "formatting.md §5 (a broken box never leaves a single line behind); readability of a display",
+      "suggested_fix": "End the first line of each bracketed sum with \\\\* instead of \\\\ (lines 377, 381, 385, and likewise 329-330 and 334-335 for the 2p reduction) so that a break can fall only between the three n(...) blocks.",
+      "confidence": "high"
+    },
+    {
+      "id": "B5",
+      "category": "build",
+      "severity": "should-fix",
+      "file": "sandboxes/s212/src/ch21_02_practice.tex",
+      "line": 23,
+      "quote": "(a) Multiply them in both orders. (b) A reflection through the vertical plane at the angle $\\varphi$",
+      "problem": "In print (page 7) the text of P21.3 after its align* display starts at the label margin and only the following lines are indented, so \"(a) Multiply them ...\" sticks out to the left of the item like a new label; the display itself is centered on the whole column. The \\hangindent of \\opchem@pcitem (opchem-print.sty line 239) does not survive the amsmath display.",
+      "rule": "formatting.md §10 (practice items as their own blocks); print layout",
+      "suggested_fix": "Either place the display at the end of the item (put (a)-(c) before the matrices, \"... with the matrices below\"), or ask the orchestrator to make \\opchem@pcitem a list-based block that keeps its indent across displays (C21.2 and later sections will hit the same).",
+      "confidence": "medium"
+    },
+    {
+      "id": "B6",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s212/opchem-print.sty",
+      "quote": "\\newcommand{\\tablefont}{\\small}% serif, like the body text",
+      "problem": "The print PDF tags no table header cells: the s212 PDF has 3 Table, 13 TR, 0 TH and 67 TD structure elements, so the header rows of Tables 21.1 and 21.2 are tagged as ordinary data cells. The same holds for the whole book (book/book_print.pdf: 58 Table, 0 TH, 1579 TD), so this is book-wide, not this section's doing. veraPDF UA-2 still passes.",
+      "rule": "formatting.md §8 and figures_and_accessibility.md §7 (every table has a marked header row)",
+      "suggested_fix": "Orchestrator: set the LaTeX tagging key for header rows (\\tagpdfsetup{table/header-rows={1}} in the print preamble, available in current LaTeX), rebuild and re-run veraPDF.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B7",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s212/src/ch21_02.tex",
+      "line": 200,
+      "quote": "$\\mathrm{A}_1$ & $\\val{s212-c2v-a1-e}$ & ...",
+      "problem": "In HTML the species labels in the first column are td, not row headers (LaTeXML marks only the first row as th, without scope). Moving along a row, a screen reader announces each operation (the packet's requirement is met), but moving down a column it never announces which species a character belongs to.",
+      "rule": "packet §9 (a screen reader user must be able to move along a row and hear the operation for each character)",
+      "suggested_fix": "Book-level: let postprocess_html.py turn the first cell of each body row of a character table into th scope=\"row\" and give the header cells scope=\"col\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "B8",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s212/figures/src/ch21_02_porbitals.tex",
+      "line": 55,
+      "quote": "\\filldraw[fill=\\csname fill\\orb\\col\\endcsname,draw=slateB,line width=0.4pt]",
+      "problem": "The -1 cells of Figure 21.1 are filled with the gold tint, while the caption says \"shaded lobes are positive\"; neither the caption nor the long description says what a shaded cell means, so shading means + in the drawings and -1 in the grid. Nothing depends on the fill (every cell prints its number), so this is clarity, not a color-only failure.",
+      "rule": "figures_and_accessibility.md §2 (one message per panel, no decorative elements) and §5",
+      "suggested_fix": "Drop the cell fill, or add \"cells with -1 are shaded\" to the caption and the long description.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B9",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s212/src/ch21_02.tex",
+      "line": 197,
+      "quote": "\\textit{σ}$'_\\mathrm{v}$(\\textit{yz})",
+      "problem": "In HTML this header is text sigma, then a MathML fragment with an empty base (alttext {}^{\\prime}_{\\mathrm{v}}), then text (yz); speech engines may read the empty-base script oddly (\"empty, sub v, super prime\"). The other headers read sensibly as text (C 2v, E, C 2, sigma v (xz), 2 C 3, 3 sigma v).",
+      "rule": "packet §9 (MathML and HTML read the headers sensibly)",
+      "suggested_fix": "Resolve together with B2: if the headers return to math with a text name added by the post-processor, the whole cell becomes one math expression, $\\sigma_\\mathrm{v}'(yz)$.",
+      "confidence": "low"
+    }
+  ]
+}

@@ -1,0 +1,500 @@
+% Kapitel 12, Abschnitt 12.1 Transportvorgänge in Gasen (deutsche Übersetzung, 2026-11-22; aus book/src/ch12_01.tex, commit 976908b).
+% Jede Zahl kommt über \val{s121-...} aus compute/ch12/ch12_01.py; die deutsche Präambel setzt sie
+% mit Dezimalkomma. v_mean ist nach stil_de.md §4a (D20) als \langle v\rangle geschrieben.
+\section{Transportvorgänge in Gasen}\label{sec-ch12-gases}
+\keyidea{In einem Gas sind Diffusion, innere Reibung und Wärmeleitung Stromdichten, die einem
+Gradienten proportional sind, denn Moleküle tragen das, was sie mitbringen, etwa eine mittlere freie
+Weglänge weit, bevor sie es weitergeben.}
+Bei \SI{\val{s121-T0}}{\kelvin} und \SI{\val{s121-p0}}{\bar} leitet Argon die Wärme um
+\val{s121-ar-less-pct}\,\% schlechter als Stickstoff, und Helium leitet sie
+\val{s121-he-times}-mal so gut. Alle drei verhalten sich hier wie ideale Gase und enthalten dieselbe Zahl
+von Molekülen pro Liter. Das kinetische Gasmodell aus Abschnitt~\ref{sec-ch01-speeds} führt beide
+Unterschiede auf die Moleküle selbst zurück. Argon leitet schlechter, vor allem weil jedes seiner
+Atome pro Kelvin weniger Energie trägt als ein Stickstoffmolekül. Helium leitet besser, vor allem
+weil seine Atome leicht und klein sind und sich im Mittel \val{s121-he-fm}-mal so schnell bewegen wie
+Stickstoffmoleküle. Dasselbe Modell sagt auch, wie schnell sich die Moleküle eines Gases untereinander
+verteilen und wie stark die Schichten eines strömenden Gases einander bremsen. Alle drei Vorgänge
+folgen demselben Muster: Der Strom ist proportional zur Steilheit eines Gradienten. Zudem haben sie
+eine gemeinsame molekulare Ursache.
+
+\subsection{Diffusion im Konzentrationsgefälle}
+
+Betrachten wir ein Rohr mit Stickstoff bei überall gleichem Druck und gleicher Temperatur. Einige
+seiner Moleküle tragen eine Markierung, zum Beispiel das schwerere Isotop in $\isotope{15}{N}_2$.
+Die markierten Moleküle sind an einem Ende stärker konzentriert. Jedes Molekül bewegt sich
+ungeordnet und ändert bei jedem Stoß seine Richtung. Wo markierte Moleküle zahlreicher sind,
+durchqueren jedoch mehr von ihnen eine beliebige Ebene pro Sekunde in Richtung der verdünnten Seite,
+als in umgekehrter Richtung zurückkommen. Es entsteht ein Nettostrom markierter Moleküle, und er
+hält an, bis ihre Konzentration überall gleich ist. Die Ausbreitung markierter Moleküle unter
+unmarkierten derselben Art heißt \term{Selbstdiffusion}.
+
+Wir messen einen solchen Strom durch seine \term{Stoffmengenstromdichte} $J_\mathrm{B}$
+(engl. \engl{\textit{flux}}) in $\mathrm{mol\,m^{-2}\,s^{-1}}$, also die Stoffmenge von B, die pro
+Flächen- und Zeiteinheit eine Ebene durchquert. Messungen zeigen, dass $J_\mathrm{B}$ proportional dazu ist,
+wie steil sich die Konzentration in Strömungsrichtung $x$ ändert,
+\begin{equation}
+  J_\mathrm{B}=-D\,\frac{\mathrm{d}c_\mathrm{B}}{\mathrm{d}x},
+  \label{eq-ch12-flx-fick}
+\end{equation}
+wobei $c_\mathrm{B}$ die Stoffmengenkonzentration von B ist. Die Proportionalitätskonstante $D$ ist
+der \term{Diffusionskoeffizient} (in $\mathrm{m^2\,s^{-1}}$), und die Beziehung ist das
+\term{erste Ficksche Gesetz}.
+
+\begin{mathnote}
+Die Ableitung $\mathrm{d}c_\mathrm{B}/\mathrm{d}x$, der \term{Gradient} der Konzentration, ist die
+Steigung einer Auftragung der Konzentration gegen den Ort. Sie gibt die Änderung von $c_\mathrm{B}$
+pro Meter entlang $x$ in $\mathrm{mol\,m^{-4}}$ an. So wie die Geschwindigkeit einer Reaktion eine
+Steigung in der Zeit ist (Abschnitt~\ref{sec-ch10-rates}), ist ein Gradient eine Steigung im Raum.
+Eine Konzentration, die entlang einer Geraden abfällt, hat überall denselben Gradienten.
+\end{mathnote}
+
+\begin{mathnote}
+Eine Stromdichte zählt, was die Ebene in $+x$-Richtung durchquert; sie ist also positiv für einen
+Strom zu größerem $x$ hin und negativ für einen Strom in der Gegenrichtung. Stoff wandert von hoher
+zu niedriger Konzentration. Wo $c_\mathrm{B}$ mit $x$ abnimmt, ist der Gradient negativ, und der
+Strom läuft in $+x$-Richtung; das Minuszeichen in Gl.~\ref{eq-ch12-flx-fick} macht die
+Stromdichte dort positiv. Dieselbe Vorzeichenregel gilt unten für die Stromdichten von Impuls und
+Energie.
+\end{mathnote}
+
+Je größer der Diffusionskoeffizient, desto schneller gleicht sich ein Konzentrationsunterschied aus.
+Das erste Ficksche Gesetz beschreibt ein Gas auf dem Weg ins Gleichgewicht, nicht ein Gas im
+Gleichgewicht. Ist die Konzentration einmal überall gleich, so sind der Gradient und mit ihm die
+Stromdichte null, obwohl sich die Moleküle so schnell weiterbewegen wie zuvor. Das Gesetz gilt auch,
+wenn sich ein Gas in einem anderen ausbreitet; der Diffusionskoeffizient hängt dann von beiden
+Gasen ab. Wir bleiben bei der Selbstdiffusion, an der nur eine Molekülsorte beteiligt ist.
+
+\subsection{Reibung zwischen Gasschichten}
+
+Gas zwischen zwei parallelen Platten strömt, wenn eine Platte über die andere gleitet. Die untere
+Platte ruhe, und die obere bewege sich mit konstanter Geschwindigkeit in $x$-Richtung. Das Gas an
+jeder Platte bewegt sich mit ihr, und dazwischen strömen Gasschichten mit Geschwindigkeiten $v_x$,
+die mit der Höhe $z$ über der unteren Platte gleichmäßig zunehmen. Um die obere Platte in Bewegung
+zu halten, ist eine konstante Kraft nötig, denn jede Schicht zieht die langsamere Schicht unter
+sich mit und wird von ihr gebremst. Die Kraft $F$ auf eine Platte der Fläche $A$ ist dem
+Geschwindigkeitsgradienten proportional,
+\begin{equation}
+  \frac{F}{A}=\eta\,\frac{\mathrm{d}v_x}{\mathrm{d}z},
+  \label{eq-ch12-flx-visc}
+\end{equation}
+wobei die Konstante $\eta$ die \term{Viskosität} ist; die Regel heißt Newtonsches Reibungsgesetz.
+Die Einheit von $\eta$ ist die Pascalsekunde, ein $\mathrm{kg\,m^{-1}\,s^{-1}}$, und die
+Viskositäten von Gasen gibt man zweckmäßig in Mikropascalsekunden an. Für Stickstoff bei
+\SI{\val{s121-T0}}{\kelvin} ist $\eta=\SI{\val{s121-eta-n2}}{\micro\pascal\second}$.
+
+Die molekulare Deutung von Gl.~\ref{eq-ch12-flx-visc} macht aus der Kraft eine Stromdichte. Ein
+Molekül, das aus einer schnellen Schicht in eine langsamere hinabwandert, bringt zusätzlichen
+Impuls in Strömungsrichtung mit. Eines, das nach oben wandert, kommt mit weniger Impuls in
+Strömungsrichtung an als seine neuen Nachbarn und bremst sie. Die Reibung zwischen den Schichten ist
+daher der $x$-Impuls, der pro Zeiteinheit eine Flächeneinheit durchquert. Sie ist eine
+Impulsstromdichte, und dieser Strom läuft von der schnellen Schicht zur langsamen, das
+Geschwindigkeitsgefälle hinab. Nach der Vorzeichenregel des Mathe-Hinweises ist die Stromdichte des
+$x$-Impulses in $+z$-Richtung gleich $-\eta\,\mathrm{d}v_x/\mathrm{d}z$, und ihr Betrag ist die
+Kraft pro Fläche aus Gl.~\ref{eq-ch12-flx-visc}.
+
+\subsection{Wärmeleitung im Temperaturgefälle}
+
+Ein Gas zwischen einer warmen und einer kühlen Wand trägt Energie über den Spalt. Wärme ist Energie,
+die wegen eines Temperaturunterschieds übertragen wird (Abschnitt~\ref{sec-ch02-systems}). Die Energie,
+die pro Flächen- und Zeiteinheit als Wärme übertragen wird, ist die Wärmestromdichte $J_q$ in
+$\mathrm{W\,m^{-2}}$. Sie folgt der Beziehung
+\begin{equation}
+  J_q=-\kappa\,\frac{\mathrm{d}T}{\mathrm{d}z},
+  \label{eq-ch12-flx-cond}
+\end{equation}
+wobei $\kappa$ die \term{Wärmeleitfähigkeit} in $\mathrm{W\,m^{-1}\,K^{-1}}$ ist; die Beziehung ist
+als Fouriersches Gesetz bekannt. Das Minuszeichen schickt die Energie zur tieferen Temperatur, wie es
+die Vorzeichenregel verlangt. Das Gas im Spalt speichert auf dem Weg keine Wärme. Seine Moleküle
+tragen Energie von der warmen Seite herüber, und die Übertragung zählt als Wärme, weil ein
+Temperaturunterschied sie antreibt.
+
+Der Diffusionskoeffizient, die Viskosität und die Wärmeleitfähigkeit heißen
+\term{Transportkoeffizienten}. Die Gesetze in Gl.~\ref{eq-ch12-flx-fick}, \ref{eq-ch12-flx-visc}
+und~\ref{eq-ch12-flx-cond} haben eine gemeinsame Form. In jedem ist eine Stromdichte von Stoffmenge,
+Impuls oder Energie gleich einem Transportkoeffizienten mal einem Gradienten, mit dem Vorzeichen,
+das den Strom das Gefälle hinab schickt (bei der Viskosität gilt das für die Impulsstromdichte
+$-\eta\,\mathrm{d}v_x/\mathrm{d}z$, nicht für die Kraft aus Gl.~\ref{eq-ch12-flx-visc}). Jedes
+Gesetz gilt, solange der Gradient flach ist: Über die Strecke, die ein Molekül zwischen zwei Stößen
+zurücklegt, ändert sich das Gas wenig.
+
+\subsection{Die kinetische Deutung}
+
+Das kinetische Gasmodell erklärt, warum eine Stromdichte einem Gradienten folgt. Ein Molekül, das
+eine Ebene im Gas durchquert, hatte seinen letzten Stoß etwa eine mittlere freie Weglänge $\lambda$
+entfernt (Abschnitt~\ref{sec-ch01-speeds}). Es kommt mit dem an, was es dort erhalten hat, sei es
+eine Markierung, ein Anteil an der Strömungsgeschwindigkeit oder eine Energiemenge. Moleküle kommen
+von beiden Seiten, aber mehr Markierung, mehr Impuls in Strömungsrichtung oder mehr Energie kommt von
+der Seite, auf der mehr davon vorhanden ist. Die Nettostromdichte ist daher proportional zum
+Gradienten und zur Strecke $\lambda$, über die die Moleküle ihre Fracht tragen. Außerdem ist sie
+proportional zur mittleren Geschwindigkeit $\langle v\rangle$ der Moleküle, denn $\langle v\rangle$ legt fest, wie viele von ihnen
+pro Sekunde die Ebene durchqueren. Das Abzählen der Moleküle (Herleitung~\ref{der-ch12-flx-kinetic})
+übersetzt dieses Bild in die Ausdrücke
+\begin{align}
+  D&=\tfrac{1}{3}\lambda\langle v\rangle,\label{eq-ch12-flx-d}\\
+  \eta&=\tfrac{1}{3}\rho\lambda\langle v\rangle,\label{eq-ch12-flx-eta}\\
+  \kappa&=\tfrac{1}{3}\lambda\langle v\rangle C_{V,\mathrm{m}}\frac{n}{V},\label{eq-ch12-flx-kappa}
+\end{align}
+wobei $\rho$ die Massendichte des Gases ist, $n/V$ seine Stoffmenge pro Volumen und
+$C_{V,\mathrm{m}}$ seine molare Wärmekapazität bei konstantem Volumen
+(Abschnitt~\ref{sec-ch02-heatcap}).
+
+\begin{derivation}{Moleküle, die eine Ebene durchqueren}
+\label{der-ch12-flx-kinetic}
+Wir nehmen ein ideales Gas aus harten Kugeln an, in dem sich alle Moleküle mit der mittleren
+Geschwindigkeit $\langle v\rangle$ bewegen. Die mittlere freie Weglänge $\lambda$ ist viel größer
+als der Moleküldurchmesser, aber viel kleiner als die Strecke, über die sich der Gradient ändert.
+Eine Größe $Q$ pro Molekül (eine Markierung, ein Impuls oder eine Energie) ändert sich entlang $z$,
+und wir zählen, was eine Ebene bei $z=0$ durchquert. Bei der Diffusion spielt $z$ die Rolle des $x$
+aus Gl.~\ref{eq-ch12-flx-fick}.
+
+Als einfachen Ersatz für zufällige Richtungen lassen wir je ein Sechstel der Moleküle entlang jeder
+der sechs Richtungen $\pm x$, $\pm y$, $\pm z$ fliegen. In einer Zeit $\Delta t$ liegen die
+Moleküle, die eine Flächeneinheit der Ebene von unten erreichen, in einer Schicht mit der Grundfläche
+eins und der Dicke $\langle v\rangle\Delta t$. Die Schicht enthält $(N/V)\langle v\rangle\Delta t$
+Moleküle, wobei $N/V$ die Teilchendichte ist. Ein Sechstel davon fliegt nach oben. Teilen durch
+$\Delta t$ ergibt $\frac{1}{6}(N/V)\langle v\rangle$ Moleküle, die pro Flächen- und Zeiteinheit nach
+oben durchtreten, und ebenso viele treten nach unten durch.
+
+Jedes Molekül hatte seinen letzten Stoß in der Entfernung $\lambda$ von der Ebene und trägt den
+Wert von $Q$ von dort mit. Moleküle, die nach oben durchtreten, bringen $Q(-\lambda)$ mit, solche, die nach unten
+durchtreten, $Q(+\lambda)$. Die Nettostromdichte von $Q$ in $+z$-Richtung ist die Differenz,
+\[
+  J=\tfrac{1}{6}\frac{N}{V}\langle v\rangle\bigl[Q(-\lambda)-Q(+\lambda)\bigr].
+\]
+Über eine so kurze Strecke wie $\lambda$ ist der Gradient nahezu konstant, also ändert sich $Q$ um
+den Gradienten mal die Strecke. In linearer Näherung ist
+$Q(\pm\lambda)=Q(0)\pm\lambda\,\mathrm{d}Q/\mathrm{d}z$. Die Klammer wird zu
+\begin{eqchain*}
+  &\Bigl[Q(0)-\lambda\frac{\mathrm{d}Q}{\mathrm{d}z}\Bigr]
+   -\Bigl[Q(0)+\lambda\frac{\mathrm{d}Q}{\mathrm{d}z}\Bigr]\eqbreak
+  &\quad=-2\lambda\frac{\mathrm{d}Q}{\mathrm{d}z},
+\end{eqchain*}
+und mit $\frac{1}{6}\times(-2)=-\frac{1}{3}$ folgt
+\[
+  J=-\tfrac{1}{3}\frac{N}{V}\lambda\langle v\rangle\frac{\mathrm{d}Q}{\mathrm{d}z}.
+\]
+Eine sorgfältige Mittelung über alle Richtungen und alle freien Weglängen liefert auf dieser Stufe
+des Modells denselben Faktor $\frac{1}{3}$.
+
+Bei der Diffusion ist $Q$ die Wahrscheinlichkeit, dass ein Molekül markiert ist, also ist $(N/V)Q$
+die Teilchendichte der markierten Moleküle. Bei überall gleichem $N/V$ lässt sich der konstante
+Faktor $N/V$ in die Ableitung hineinziehen,
+$(N/V)\,\mathrm{d}Q/\mathrm{d}z=\mathrm{d}[(N/V)Q]/\mathrm{d}z$. Teilen beider Seiten durch
+$N_\mathrm{A}$ macht dann aus Molekülzahlen Stoffmengen, und das Ergebnis wird zu
+$J_\mathrm{B}=-\frac{1}{3}\lambda\langle v\rangle\,\mathrm{d}c_\mathrm{B}/\mathrm{d}z$, also zum
+ersten Fickschen Gesetz mit Gl.~\ref{eq-ch12-flx-d}. Bei der Viskosität ist $Q=mv_x$ der mittlere
+$x$-Impuls eines Moleküls der Masse $m$ in einer Schicht, die mit $v_x$ strömt. Mit $\rho=mN/V$ ist
+die Impulsstromdichte gleich
+$-\frac{1}{3}\rho\lambda\langle v\rangle\,\mathrm{d}v_x/\mathrm{d}z$, und ihr Betrag stimmt mit
+Gl.~\ref{eq-ch12-flx-visc} überein, wenn wir Gl.~\ref{eq-ch12-flx-eta} einsetzen. Bei der
+Wärmeleitung ist $Q$ die Energie eines Moleküls. Sie steigt pro Kelvin um
+$C_{V,\mathrm{m}}/N_\mathrm{A}$, und die Temperatur steigt entlang $z$ um
+$\mathrm{d}T/\mathrm{d}z$ Kelvin pro Meter, also ist
+$\mathrm{d}Q/\mathrm{d}z=(C_{V,\mathrm{m}}/N_\mathrm{A})\,\mathrm{d}T/\mathrm{d}z$. Das ist die
+Kettenregel: Eine Änderung pro Kelvin mal Kelvin pro Meter ergibt eine Änderung pro Meter. Mit
+$(N/V)/N_\mathrm{A}=n/V$ ist die Energiestromdichte gleich
+$-\frac{1}{3}\lambda\langle v\rangle C_{V,\mathrm{m}}(n/V)\,\mathrm{d}T/\mathrm{d}z$, also
+Gl.~\ref{eq-ch12-flx-cond} mit Gl.~\ref{eq-ch12-flx-kappa}.
+
+Die Einheiten stimmen: Für $D$ ist $\mathrm{m}\times\mathrm{m\,s^{-1}}=\mathrm{m^2\,s^{-1}}$, für
+$\eta$ ist $\mathrm{kg\,m^{-3}}\times\mathrm{m}\times\mathrm{m\,s^{-1}}=\mathrm{kg\,m^{-1}\,s^{-1}}$,
+eine Pascalsekunde. Für $\kappa$ ergibt sich
+$\mathrm{m}\times\mathrm{m\,s^{-1}}\times\mathrm{J\,K^{-1}\,mol^{-1}}\times\mathrm{mol\,m^{-3}}$
+${}=\mathrm{W\,m^{-1}\,K^{-1}}$, denn ein Watt ist ein Joule pro Sekunde.
+\end{derivation}
+
+Der Diffusionskoeffizient ist eine Länge mal eine Geschwindigkeit: die Strecke, über die ein Molekül
+seine Markierung trägt, mal die Geschwindigkeit, mit der es sich bewegt. Weil $\lambda$ proportional
+zu $1/\sigma$ ist und $\langle v\rangle$ proportional zu $1/M^{1/2}$, diffundieren große und schwere
+Moleküle langsam. Der zweite Faktor ist dasselbe $1/M^{1/2}$, das hinter dem Grahamschen
+Effusionsgesetz steht.
+
+Die Viskosität und die Wärmeleitfähigkeit tragen die Dichte als Vorfaktor, $\rho$ oder $n/V$. Mit der
+mittleren freien Weglänge, $\lambda=k_\mathrm{B}T/(\sqrt{2}\,\sigma p)$ aus
+Gl.~\ref{eq-ch01-spd-mfp}, kürzt sich die Dichte wieder heraus. Für ein ideales Gas ist
+$N/V=p/(k_\mathrm{B}T)$, also $\rho=mN/V=mp/(k_\mathrm{B}T)$ und
+$n/V=p/(N_\mathrm{A}k_\mathrm{B}T)$. Ausmultiplizieren ergibt
+\begin{align*}
+  \rho\lambda&=\frac{mp}{k_\mathrm{B}T}\times\frac{k_\mathrm{B}T}{\sqrt{2}\,\sigma p}\\
+    &=\frac{m}{\sqrt{2}\,\sigma},\\
+  \frac{n}{V}\lambda&=\frac{p}{N_\mathrm{A}k_\mathrm{B}T}\times
+    \frac{k_\mathrm{B}T}{\sqrt{2}\,\sigma p}\\
+    &=\frac{1}{\sqrt{2}\,\sigma N_\mathrm{A}},
+\end{align*}
+weil sich $p$ und $k_\mathrm{B}T$ wegkürzen. Somit ist
+\begin{align*}
+  \eta&=\frac{m\langle v\rangle}{3\sqrt{2}\,\sigma},\\
+  \kappa&=\frac{\langle v\rangle C_{V,\mathrm{m}}}{3\sqrt{2}\,\sigma N_\mathrm{A}}.
+\end{align*}
+Keine der beiden Größen enthält den Druck; das Modell sagt also voraus, dass ein Gas bei
+\SI{\val{s121-p-hi}}{\bar} nicht zäher ist als bei \SI{\val{s121-p0}}{\bar} und die Wärme nicht
+besser leitet.
+
+Die Wärmeleitfähigkeit wächst demnach mit der mittleren Geschwindigkeit und mit der Energie, die ein
+Molekül pro Kelvin trägt, und sie nimmt mit wachsendem Stoßquerschnitt ab. Welcher Faktor am meisten zählt,
+hängt von den verglichenen Gasen ab. Wir verwenden die Stoßdurchmesser aus
+Abschnitt~\ref{sec-ch11-collisions}, die dort mit einem vollständigeren Modell der Kräfte bestimmt wurden. Beim
+Vergleich von Helium mit Stickstoff erhöht die kleinere Masse die mittlere Geschwindigkeit um den
+Faktor \val{s121-he-fm}, und der kleinere Durchmesser verringert den Stoßquerschnitt um den Faktor
+\val{s121-he-fs}. Die kleinere Wärmekapazität kostet dagegen einen Faktor \val{s121-he-fc}.
+Zusammen sagen die drei Faktoren voraus, dass Helium die Wärme \val{s121-he-fprod}-mal so gut leitet wie
+Stickstoff; das bleibt hinter dem gemessenen Faktor \val{s121-he-times} zurück, weist aber in die
+richtige Richtung.
+
+\begin{practice}{Argon zwischen den Scheiben}
+Betrachten wir ein Fenster aus Zweischeiben-Isolierglas, dessen Scheibenzwischenraum statt mit Luft
+mit Argon gefüllt ist.
+Zur Veranschaulichung nehmen wir einen Spalt der Breite
+$L=\SI{\val{s121-ip-gap-mm}}{\milli\metre}$ zwischen zwei Scheiben, deren Temperaturen sich um
+$\Delta T=\SI{\val{s121-ip-dT}}{\kelvin}$ unterscheiden, und verwenden Stickstoff als Ersatz für
+Luft. Bei einem geraden Temperaturprofil über den Spalt hat der Gradient den Betrag $\Delta T/L$;
+mit den Leitfähigkeiten bei \SI{\val{s121-T0}}{\kelvin} ergibt Gl.~\ref{eq-ch12-flx-cond} daher für
+Stickstoff
+$J_q=\kappa\,\Delta T/L$
+${}=\SI{\val{s121-kap-n2}}{\watt\per\metre\per\kelvin}$
+${}\times(\SI{\val{s121-ip-dT}}{\kelvin}/\SI{\val{s121-ip-gap-m}}{\metre})$
+${}=\SI{\val{s121-ip-J-n2}}{\watt\per\metre\squared}$ und für Argon
+\SI{\val{s121-ip-J-ar}}{\watt\per\metre\squared}. Die obige Abschätzung für $\kappa$ zeigt die
+Ursachen. Für Argonatome, die nur Translationsenergie tragen, ist $C_{V,\mathrm{m}}=\frac{3}{2}R$
+${}=\SI{\val{s121-cv-mono}}{\joule\per\kelvin\per\mole}$; für Stickstoff, dessen Moleküle auch rotieren,
+sind es \SI{\val{s121-cv-n2}}{\joule\per\kelvin\per\mole}
+(Abschnitt~\ref{sec-ch02-heatcap}). Argonatome sind außerdem schwerer, sodass sich
+Stickstoffmoleküle im Mittel \val{s121-ip-vratio}-mal so schnell bewegen wie Argonatome. Der kleinere
+Durchmesser von Argon wirkt in die andere Richtung: Er verkleinert den Stoßquerschnitt um den
+Faktor \val{s121-ip-sratio}. Ein echtes Fenster überträgt Energie auch durch Strahlung und durch Konvektion im
+Spalt; beides berücksichtigt die Abschätzung nicht.
+\end{practice}
+
+\begin{example}{Selbstdiffusion von Stickstoff}
+\label{ex-ch12-flx-n2}
+Gesucht ist der Selbstdiffusionskoeffizient von Stickstoff bei
+\SI{\val{s121-we-T}}{\kelvin} und \SI{\val{s121-we-p}}{\bar}, abgeschätzt nach Gl.~\ref{eq-ch12-flx-d} mit dem
+Moleküldurchmesser $d=\SI{\val{s121-we-d-nm}}{\nano\metre}$. Die Abschätzung ist mit dem Messwert
+$\val{s121-we-Datm-m}\times10^{\val{s121-we-Datm-e}}\ \mathrm{m^2\,s^{-1}}$ bei
+\val{s121-atm}~atm zu vergleichen.
+
+\step{Vorgehen} $\langle v\rangle$ aus Gl.~\ref{eq-ch01-spd-vmean} und $\lambda$ aus
+Gl.~\ref{eq-ch01-spd-mfp} mit $\sigma=\pi d^2$ in SI-Einheiten bestimmen, dann
+$D=\lambda\langle v\rangle/3$. Der Durchmesser aus Abschnitt~\ref{sec-ch11-collisions} ist größer
+als die \SI{\val{s121-ch1-d-nm}}{\nano\metre} aus Tabelle~\ref{tab-ch01-spd-collisions}, daher
+fällt die mittlere freie Weglänge kürzer aus als die \SI{\val{s121-ch1-lam-nm}}{\nano\metre} aus
+Abschnitt~\ref{sec-ch01-speeds} bei \SI{\val{s121-ch1-T}}{\kelvin}. Weil $D$ proportional zu $1/p$
+ist, wird der Messwert bei \val{s121-atm}~atm${}=\SI{\val{s121-atm-bar}}{\bar}$ mit
+\val{s121-atm-bar} multipliziert, um den Wert bei \SI{\val{s121-we-p}}{\bar} zu erhalten.
+
+\step{Lösung} Die molare Masse von Stickstoff in Kilogramm pro Mol,
+$M=\SI{\val{s121-we-M-kg}}{\kilo\gram\per\mole}$, ergibt nach Gl.~\ref{eq-ch01-spd-vmean} die
+mittlere Geschwindigkeit $\langle v\rangle=\SI{\val{s121-we-vmean}}{\metre\per\second}$. Der
+Stoßquerschnitt ist $\sigma=\pi\times(\val{s121-we-d-nm}\times10^{-9}\ \mathrm{m})^2$
+${}=\val{s121-we-sigma-m}\times10^{\val{s121-we-sigma-e}}\ \mathrm{m^2}$. Mit
+$k_\mathrm{B}T=\val{s121-we-kt-m}\times10^{\val{s121-we-kt-e}}\ \mathrm{J}$ und
+$p=\val{s121-we-p-pa-m}\times10^{\val{s121-we-p-pa-e}}\ \mathrm{Pa}$ lautet der Nenner von
+Gl.~\ref{eq-ch01-spd-mfp}
+\begin{align*}
+  \sqrt{2}\,\sigma p&=\sqrt{2}\times\val{s121-we-sigma-m}\times10^{\val{s121-we-sigma-e}}\ \mathrm{m^2}\\
+  &\quad\times\val{s121-we-p-pa-m}\times10^{\val{s121-we-p-pa-e}}\ \mathrm{Pa}\\
+  &=\val{s121-we-den-m}\times10^{\val{s121-we-den-e}}\ \mathrm{N},
+\end{align*}
+denn ein Pascal mal ein Quadratmeter ist ein Newton. Die mittlere freie Weglänge ist
+\begin{eqchain*}
+  \lambda&=\frac{\val{s121-we-kt-m}\times10^{\val{s121-we-kt-e}}\ \mathrm{J}}
+     {\val{s121-we-den-m}\times10^{\val{s121-we-den-e}}\ \mathrm{N}}\eqbreak
+  &=\val{s121-we-lam-m}\times10^{\val{s121-we-lam-e}}\ \mathrm{m}.
+\end{eqchain*}
+Damit ist
+\begin{eqchain*}
+  D&=\tfrac{1}{3}\times\val{s121-we-lam-m}\times10^{\val{s121-we-lam-e}}\ \mathrm{m}\eqbreak
+   &\quad\times\SI{\val{s121-we-vmean}}{\metre\per\second}\eqbreak
+   &=\val{s121-we-D-m}\times10^{\val{s121-we-D-e}}\ \mathrm{m^2\,s^{-1}}.
+\end{eqchain*}
+Der Messwert bei \SI{\val{s121-we-p}}{\bar} beträgt
+$\val{s121-atm-bar}\times\val{s121-we-Datm-m}\times10^{\val{s121-we-Datm-e}}\ \mathrm{m^2\,s^{-1}}$
+${}=\val{s121-we-Dmeas-m}\times10^{\val{s121-we-Dmeas-e}}\ \mathrm{m^2\,s^{-1}}$, und die Abschätzung
+erreicht das \val{s121-we-ratio}-Fache davon.
+
+\step{Jetzt Sie} Schätzen Sie mit $d=\SI{\val{s121-yt-d-nm}}{\nano\metre}$ den Selbstdiffusionskoeffizienten
+von Argon unter denselben Bedingungen ab, und vergleichen Sie ihn mit dem
+gemessenen Wert
+$\val{s121-yt-Dmeas-m}\times10^{\val{s121-yt-Dmeas-e}}\ \mathrm{m^2\,s^{-1}}$ bei
+\SI{\val{s121-we-p}}{\bar}. [Ergebnis:
+$D=\val{s121-yt-D-m}\times10^{\val{s121-yt-D-e}}\ \mathrm{m^2\,s^{-1}}$, das
+\val{s121-yt-ratio}-Fache des Messwerts]
+\end{example}
+
+Eine Abschätzung, die nur das \val{s121-we-ratio}-Fache des Messwerts erreicht, mag wie ein
+Fehlschlag aussehen, doch das Modell hat den größten Teil seiner Aufgabe erfüllt. Es braucht nichts
+als eine Molekülgröße, eine Masse und die Temperatur, und es trifft die richtige Größenordnung. Der
+fehlende Faktor stammt aus den Vereinfachungen der Herleitung.
+
+\subsection{Viskosität und Druck}
+
+Die Abschätzungen sagen voraus, wie die Transportkoeffizienten von Druck und Temperatur abhängen.
+Die mittlere freie Weglänge wächst wie $T/p$ und die mittlere Geschwindigkeit wie $T^{1/2}$, also
+wächst $D$ wie $T^{3/2}/p$. Eine Verdopplung des Drucks bei konstanter Temperatur halbiert den
+Diffusionskoeffizienten eines Gases. Eine Erwärmung von \SI{\val{s121-p3-T1}}{\kelvin} auf
+\SI{\val{s121-p3-T2}}{\kelvin} bei konstantem Druck sollte $D$ um den Faktor \val{s121-D-fac}
+erhöhen. In $\eta$ und $\kappa$ dagegen fällt der Druck heraus, und nur der Faktor $T^{1/2}$ der
+mittleren Geschwindigkeit bleibt.
+
+Die gemessenen Viskositäten realer Gase bestätigen die Vorhersage für den Druck sehr gut. Wird
+Stickstoff bei \SI{\val{s121-T0}}{\kelvin} von \SI{\val{s121-p0}}{\bar} auf
+\SI{\val{s121-p-hi}}{\bar} verdichtet, so steigt seine Stoffmenge pro Volumen von
+\SI{\val{s121-n2-n1}}{\mole\per\litre} (ideales Gasgesetz) auf
+\SI{\val{s121-n2-n50}}{\mole\per\litre}. Seine Viskosität steigt nur um \val{s121-n2-rise-pct}\,\%
+(Abbildung~\ref{fig-ch12-flx-pressure}). Argon verhält sich fast genauso, und die Viskosität von
+Helium ändert sich nur um \val{s121-he-rise-pct}\,\%. Bei derselben Verdichtung fällt der
+vorhergesagte Diffusionskoeffizient um den Faktor, um den die Dichte wächst; das verdichtete Gas
+diffundiert also weit langsamer, während es so leicht strömt wie zuvor.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch12_01_pressure}{\val{s121-fig1-alt}}{\val{s121-fig1-long}}
+  \caption{Ein verdichtetes Gas strömt fast so leicht wie zuvor. Aufgetragen sind (a) die Stoffmenge
+  pro Volumen und (b) die Viskosität relativ zu ihrem Wert bei \SI{\val{s121-p0}}{\bar}.
+  Gezeigt sind Stickstoff (durchgezogen, Kreise), Argon (gestrichelt, Quadrate) und Helium
+  (strichpunktiert, Dreiecke) bei \SI{\val{s121-T0}}{\kelvin}. Die Werte sind Referenzwerte auf der
+  Grundlage von Messdaten. Von \SI{\val{s121-p0}}{\bar} bis \SI{\val{s121-p-hi}}{\bar} wächst die
+  Dichte etwa auf das \val{s121-n2-nfac}-Fache, während sich die Viskosität um höchstens
+  \val{s121-max-rise-pct}\,\% ändert.}
+  \label{fig-ch12-flx-pressure}
+\end{figure}
+
+\begin{misconception}
+\textit{Manche Studierende erwarten, dass ein Gas beim Verdichten zäher wird, weil seine Moleküle
+dann dichter gepackt sind, wie in einer Flüssigkeit.}
+Die Reibung zwischen Schichten ist Impuls, den Moleküle zwischen ihnen hin- und hertragen. Eine
+Verdopplung der Dichte verdoppelt die Zahl der Moleküle, die pro Sekunde zwischen zwei Schichten
+wechseln. Sie halbiert aber auch die mittlere freie Weglänge, sodass jedes Molekül seinen Impuls nur
+halb so weit trägt, bevor es ihn weitergibt. Die beiden Effekte heben sich auf. Das Verdichten eines
+Gases verlangsamt sein Strömen demnach nicht, sondern lässt es nahezu unverändert, wie
+Abbildung~\ref{fig-ch12-flx-pressure} zeigt.
+\end{misconception}
+
+Die Vorhersage, dass die Viskosität nicht vom Druck abhängt, versagt an den beiden Extremen der
+Dichte. Bei hoher Dichte steigt die Viskosität um die wenigen Prozent aus
+Abbildung~\ref{fig-ch12-flx-pressure}. Bei \SI{\val{s121-p-hi}}{\bar} beträgt die mittlere freie
+Weglänge von Stickstoff \SI{\val{s121-n2-lam50-nm}}{\nano\metre}, nur \val{s121-n2-lam50-over-d}
+Moleküldurchmesser. Die Herleitung nahm an, dass die Moleküle klein gegen die Strecke zwischen zwei
+Stößen sind; das trifft hier nicht mehr zu. Am anderen Extrem, in einem nahezu evakuierten Gefäß, nähert
+sich die mittlere freie Weglänge der Größe des Gefäßes, wie in der Hochvakuumkammer aus
+Abschnitt~\ref{sec-ch01-speeds}. Die Moleküle tragen den Impuls dann von Wand zu Wand, und die
+Reibung fällt mit dem Druck (\ref{chl-ch12-flx-lowp}).
+
+\subsection{Viskosität und Temperatur}
+
+Die Abhängigkeit von der Temperatur ist eine strengere Prüfung, und hier bleibt das Modell hinter den
+Messungen zurück.
+
+\begin{mathnote}
+Ein Potenzgesetz erscheint auf logarithmischen Achsen als Gerade. Ist $\eta$ eine Konstante mal
+$T^{1/2}$, so ergeben die Regeln $\ln(ab)=\ln a+\ln b$ und $\ln T^{1/2}=\frac{1}{2}\ln T$ den
+Ausdruck $\ln\eta=\frac{1}{2}\ln T$ plus den Logarithmus der Konstante. Eine Auftragung von
+$\ln\eta$ gegen $\ln T$ ist daher eine Gerade mit der Steigung $\frac{1}{2}$, und jede andere Potenz von
+$T$ ergibt eine Gerade, deren Steigung gleich dieser Potenz ist.
+\end{mathnote}
+
+Zwischen \SI{\val{s121-T-lo}}{\kelvin} und \SI{\val{s121-T-hi}}{\kelvin} steigen die gemessenen
+Viskositäten wie eine Potenz von $T$. Der Exponent beträgt \val{s121-exp-n2} bei Stickstoff,
+\val{s121-exp-ar} bei Argon und \val{s121-exp-he} bei Helium; das sind die Steigungen der nahezu geraden Kurven in
+Abbildung~\ref{fig-ch12-flx-temp}. Harte Kugeln ergäben $\frac{1}{2}$. Von
+\SI{\val{s121-we-T}}{\kelvin} bis \SI{\val{s121-T-hi}}{\kelvin} wächst die Viskosität von Argon um
+den Faktor \val{s121-fac-ar}, während $T^{1/2}$ nur um den Faktor \val{s121-fac-hs} wächst. Der
+wahrscheinliche Grund ist, dass reale Moleküle keine harten Kugeln sind. Ihre Abstoßung ist weich,
+wie die steile, aber nicht senkrechte Wand in Abbildung~\ref{fig-ch01-rea-potential} zeigt; schnellere Stöße
+bringen die Mittelpunkte daher näher zusammen, bevor die Moleküle umkehren, und der effektive
+Durchmesser schrumpft mit steigender Temperatur. Ein kleinerer Stoßquerschnitt bedeutet eine
+längere mittlere freie Weglänge, und das verstärkt den Anstieg, der von der mittleren
+Geschwindigkeit herrührt.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch12_01_temp}{\val{s121-fig2-alt}}{\val{s121-fig2-long}}
+  \caption{Jedes Gas wird mit der Temperatur schneller zäher, als das Modell harter Kugeln zulässt.
+  Aufgetragen ist die Viskosität relativ zu ihrem Wert bei \SI{\val{s121-we-T}}{\kelvin} für
+  Stickstoff (durchgezogen, Kreise), Argon (gestrichelt, Quadrate) und Helium (strichpunktiert,
+  Dreiecke) bei \SI{\val{s121-p0}}{\bar}. Die Werte sind Referenzwerte auf der Grundlage von
+  Messdaten, die Achsen logarithmisch. Die Steigungen stammen aus Ausgleichsgeraden. Die gepunktete
+  Linie hat die Steigung $\frac{1}{2}$. Sie entspricht der Vorhersage $\eta\propto T^{1/2}$ von
+  Gl.~\ref{eq-ch12-flx-eta} für harte Kugeln.}
+  \label{fig-ch12-flx-temp}
+\end{figure}
+
+Auch die Anziehung zwischen den Molekülen verstärkt den Anstieg. Bei tiefer Temperatur zieht sie
+langsame Moleküle in Stöße, die sie sonst verfehlen würden; das vergrößert den effektiven
+Stoßquerschnitt, und dieser Effekt klingt mit steigender Temperatur ab. Die Exponenten folgen
+demnach der Stärke der Anziehung, von Helium, dessen Anziehung am schwächsten ist, bis zu Argon. Das
+Abklingen krümmt auch die Kurven von Argon und Stickstoff leicht; die Steigung für Argon fällt von
+\val{s121-ar-slope-lo} nahe \SI{\val{s121-T-lo}}{\kelvin} auf \val{s121-ar-slope-hi} nahe
+\SI{\val{s121-T-hi}}{\kelvin}, während sich die für Helium kaum ändert.
+
+\subsection{Zwei Verhältnisse ohne Moleküldurchmesser}
+
+\begin{table*}[!tb]
+  \centering
+  \caption{Nach dem einfachen Modell sind beide Verhältnisse gleich 1; reale Gase ergeben etwa
+  \val{s121-r1-about} und \val{s121-r2-about}. Die Tabelle nennt gemessene Transportkoeffizienten
+  bei \SI{\val{s121-tab-T}}{\kelvin} und die beiden Verhältnisse, die nicht vom Moleküldurchmesser
+  abhängen.}
+  \label{tab-ch12-flx-compare}
+  \tablefont
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    Gas & $D$/($10^{-5}\ \mathrm{m^2\,s^{-1}}$) & $\eta$/(\si{\micro\pascal\second})
+      & $\kappa$/($\mathrm{W\,m^{-1}\,K^{-1}}$) & Verhältnis $\rho D/\eta$
+      & Verhältnis $\kappa M/(\eta C_{V,\mathrm{m}})$\\
+    \midrule
+    Argon & \val{s121-tab-ar-D} & \val{s121-tab-ar-eta} & \val{s121-tab-ar-kap}
+      & \val{s121-tab-ar-r1} & \val{s121-tab-ar-r2}\\
+    Stickstoff & \val{s121-tab-n2-D} & \val{s121-tab-n2-eta} & --- & \val{s121-tab-n2-r1} & ---\\
+    Helium & \val{s121-tab-he-D} & \val{s121-tab-he-eta} & \val{s121-tab-he-kap}
+      & \val{s121-tab-he-r1} & \val{s121-tab-he-r2}\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{Referenzwerte aus kritischen Datenbewertungen von Messungen bei
+  \val{s121-atm}~atm, einer für die Edelgase und einer für Stickstoff, die keine
+  Wärmeleitfähigkeit angibt. Diese Bewertungen geben auch $D$ an, und ihre Viskositäten liegen
+  weniger als \val{s121-src-dev-pct}\,\% über denen der NIST-Referenzgleichungen, die in
+  Abbildung~\ref{fig-ch12-flx-temp} und in den Übungen verwendet werden; der Unterschied liegt
+  innerhalb ihrer kombinierten angegebenen Unsicherheiten. $D$ ist mit $D\propto1/p$ auf
+  \SI{\val{s121-p0}}{\bar} umgerechnet. Es ist der Selbstdiffusionskoeffizient, außer bei Helium,
+  wo es um die Diffusion von $\isotope{3}{He}$ in $\isotope{4}{He}$ geht; die andere Masse von
+  $\isotope{3}{He}$ erhöht $\rho D/\eta$. Die Verhältnisse verwenden $\rho=pM/(RT)$, und $\rho D$ hängt nicht vom
+  Druck ab. Für Argon und Helium ist $C_{V,\mathrm{m}}=\frac{3}{2}R$.}
+\end{table*}
+
+Jeder Vergleich einer Abschätzung mit einer Messung hängt vom eingesetzten Durchmesser ab. Dieser
+Durchmesser stammt selbst aus einer Anpassung an Viskositätsdaten, sodass der Vergleich nie ganz
+unabhängig ist. Zwei Kombinationen der Transportkoeffizienten umgehen das Problem, weil in allen drei
+Abschätzungen dasselbe $\frac{1}{3}\lambda\langle v\rangle$ vorkommt. Teilen wir
+Gl.~\ref{eq-ch12-flx-d} durch Gl.~\ref{eq-ch12-flx-eta}, so erhalten wir $\rho D/\eta=1$. Teilen
+wir Gl.~\ref{eq-ch12-flx-kappa} durch Gl.~\ref{eq-ch12-flx-eta}, mit $\rho=M\,n/V$, so erhalten wir
+$\kappa M/(\eta C_{V,\mathrm{m}})=1$. Beide Beziehungen gelten für jedes Gas und jeden Durchmesser.
+
+Der Quotient $\eta/\rho$ hat die Einheit eines Diffusionskoeffizienten, $\mathrm{m^2\,s^{-1}}$; er
+misst, wie schnell sich ein Unterschied der Strömungsgeschwindigkeit im Gas ausgleicht, und heißt
+\term{kinematische Viskosität}. Ebenso misst $\kappa M/(\rho C_{V,\mathrm{m}})$, wie schnell sich
+die Energie ausgleicht, die die Moleküle tragen. Das erste Verhältnis vergleicht daher die Diffusion
+markierter Moleküle mit der des Impulses, das zweite die der Energie mit der des Impulses. Im
+einfachen Modell breiten sich alle drei gleich schnell aus, mit $\frac{1}{3}\lambda\langle v\rangle$.
+
+Die Messwerte in Tabelle~\ref{tab-ch12-flx-compare} ergeben für das erste Verhältnis bei
+Argon und Stickstoff etwa \val{s121-r1-about} (der Wert für Helium gilt für $\isotope{3}{He}$ in
+$\isotope{4}{He}$) und für das zweite etwa \val{s121-r2-about}. Das zweite geben wir nur für die
+einatomigen Gase an, deren $C_{V,\mathrm{m}}=\frac{3}{2}R$ ganz aus der Translation stammt. Bei
+Stickstoff ist ein Teil der Wärmekapazität Rotation, und das Verhältnis fällt niedriger aus
+(\ref{prc-ch12-flx-n2ratio}).
+
+Auch ohne angenommene Größe zeigen die Verhältnisse, wo das einfache Modell zu kurz greift. Mit dem
+Argondurchmesser aus der Aufgabe „Jetzt Sie“ in Beispiel~\ref{ex-ch12-flx-n2} erreichen die
+Abschätzungen \val{s121-ar-fD-pct}\,\% des gemessenen $D$ von Argon und \val{s121-ar-feta-pct}\,\%
+seines $\eta$. Von seinem $\kappa$ erreichen sie nur \val{s121-ar-fkap-pct}\,\%. Ein anderer
+Durchmesser würde alle drei Abschätzungen gleich skalieren; keine Wahl des Durchmessers kann also
+alle drei zur Übereinstimmung bringen.
+
+Die vollständige Theorie der Gase nennt für die Abweichung zwei Gründe, die wir hier nur in Worten
+angeben können. Erstens behält die Geschwindigkeit eines Moleküls nach einem Stoß noch einen Teil
+ihrer Richtung von vorher, sodass sich markierte Moleküle weiter ausbreiten, als das Modell zulässt.
+Zweitens tragen schnellere Moleküle mehr Energie und durchqueren zugleich eine Ebene häufiger. Das Modell kann diese Korrelation nicht erfassen, weil es allen Molekülen dieselbe
+mittlere Geschwindigkeit gibt; Energie wird daher wirksamer transportiert, als das Modell
+vorhersagt. Beide Effekte treiben die gemessenen Verhältnisse über 1, der zweite weit stärker als der
+erste.

@@ -1,0 +1,96 @@
+{
+  "checker": "build",
+  "section": "3.3",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "work/ch03/03-03/packet.md": "19a6e41b6acecd95cddc458c1fba88d2b0a310fd8ce32c22cd7ea8fc46989931",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_build.md": "2cf99a0fbd52ef4a26dfc5bc5f3631ad508a1efefb6b6c853db49883a0d13233",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a"
+  },
+  "build_summary": {
+    "figures": "build_figures.ps1 exit 0; ch03_03_bomb PDF + SVG (11 text elements); ch03_03_dsc PDF, SVG, CSV from ch03_03.py",
+    "print": "build_print.ps1: no errors, no Overfull boxes, no undefined references; veraPDF 'PASS ... book_print.pdf ua2' (run twice: before and after ch03_03.tex and ch03_03.py were modified at 10:19 by someone else, apparently a rename of the section title to 'Calorimetry and Kirchhoff's law' plus a line-ending change; the second PDF reflects the current source)",
+    "html": "build_html.ps1: 'Conversion complete: 4 warnings' (all four from ch03_03.tex lines 417-418, see B5); postprocess: Ch3.S3.html h1 1, box titles 4, leftovers 0",
+    "axe": "audit_all.js with FILTER /^(Ch3\\.S3|Ch3|Ch3\\.Sx\\d+|Chx\\d+(\\.Sx\\d+)?|idx)\\.html$/: 9 pages (Ch3, Ch3.S3, Ch3.Sx1, Ch3.Sx2, Chx1, Chx1.Sx1-3, idx), 36 runs (320 and 1000 px, details closed and open): viol [], overflow []",
+    "other": "Both images have alt text (about 130 characters each); long descriptions present (bomb typed, no numbers; DSC through \\val, about 115 words); DSC CSV present with table and download link; coefficient table has th header row and sits in a focusable scroll container (figure.ltx_table tabindex=0, overflow auto) at 320 px; DSC palette garnet solid / steel blue dashed (0,(5,2)) / slateB dotted references / goldB fill, matplotlib pdf.fonttype 42, svg.fonttype none, Arial mathtext"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "figures/src/ch03_03_bomb.tex",
+      "line": 43,
+      "quote": "\\draw[line width=0.6pt] (3.3,4.9) -- (3.3,7.35);  ...  \\node[anchor=east] at (4.35,7.65) {stirrer};",
+      "problem": "In the rendered schematic (PDF page 39 and the SVG in Ch3.S3.html) the right ignition lead rises vertically and ends just below the first letters of the label 'stirrer', so it reads as the leader line of 'stirrer' pointing at the bomb cap. A reader can take the lead for the stirrer, or the stirrer label for a part of the bomb.",
+      "rule": "figures_and_accessibility.md §4 (leader lines never cross an instrument, labels never sit on a line; render and look) and §3 (labels must not overlap)",
+      "suggested_fix": "Move 'stirrer' so it is clearly attached to the motor or shaft (for example to the right of the M box, or below the M box beside the shaft), or end both ignition leads lower or with a small terminal mark, so that no line ends at the label.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "figures/src/ch03_03_bomb.tex",
+      "line": 57,
+      "quote": "\\draw[lead] (2.7,7.35) -- (-0.4,7.35) node[lab] {ignition leads};",
+      "problem": "The 'ignition leads' leader joins the top end of the left lead at a right angle, so leader and wire form one continuous bent line; it looks as if the wire runs out to the label. The two line weights (0.45 and 0.6 pt) are too close to tell apart at print size.",
+      "rule": "figures_and_accessibility.md §4 (leader lines thin and straight, labels never sit on a line)",
+      "suggested_fix": "Point the leader at the leads a little below their top ends (for example at y = 7.15, just above the jacket lid), so it touches the wire from the side instead of continuing it.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "src/ch03_03_solutions.tex",
+      "line": 72,
+      "quote": "$\\Delta_\\mathrm{c}H=-$\\val{s33-p1-dcU}~$\\mathrm{kJ\\,mol^{-1}}$ $-$\n\\SI{\\val{s33-p1-corr}}{\\kilo\\joule\\per\\mole} ${}=-$\\val{s33-p1-dcH}~$\\mathrm{kJ\\,mol^{-1}}$, in\ngood agreement with the tabulated $-$\\val{s33-p1-dcH-tab}~$\\mathrm{kJ\\,mol^{-1}}$",
+      "problem": "Minus signs typed as separate math pieces before plain-text numbers render in HTML as detached binary operators ('=− 35,750', 'or − 35,750') and allow a line break between sign and number. At 320 px in Chx1.Sx3.html the line ends with '−' and the next starts '60.7 kJ mol−1', and a measured check shows '−' and '35,806.7' on different lines; a reader sees a positive number. Screen readers also get the sign and the number as separate items.",
+      "rule": "formatting.md 'Equations must reflow at 320 px' and §7 (negative values use a true minus in math mode); figures_and_accessibility.md §7",
+      "suggested_fix": "Write each negative value as one unit, as the rest of the section does: \\SI{-\\val{s33-p1-dcU}}{\\kilo\\joule\\per\\mole}, ${}-\\SI{\\val{s33-p1-corr}}{\\kilo\\joule\\per\\mole}$, ${}=\\SI{-\\val{s33-p1-dcH}}{\\kilo\\joule\\per\\mole}$, \\SI{-\\val{s33-p1-dcH-tab}}{\\kilo\\joule\\per\\mole}; the same for line 68 ('or $-$\\val{s33-p1-dcU}').",
+      "confidence": "high"
+    },
+    {
+      "id": "B4",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "src/ch03_03.tex",
+      "line": 204,
+      "quote": "\\term{Differential scanning calorimetry} (DSC) measures this heat directly.",
+      "problem": "\\term writes its argument into the index verbatim, so the index (print page 55 and idx.html) lists 'Differential scanning calorimetry' with a capital D, sorted among the capitalized entries ahead of 'absolute zero', while every other term from this section is lowercase.",
+      "rule": "formatting.md §1 (index core entries generated by \\term)",
+      "suggested_fix": "Reword so the term is not sentence-initial (for example 'In \\term{differential scanning calorimetry} (DSC) this heat is measured directly'), or ask the editor for a \\term variant with a separate index key. The same issue exists in other sections ('Heat', 'Work'), so it may be better solved once in the style files.",
+      "confidence": "high"
+    },
+    {
+      "id": "B5",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "src/ch03_03.tex",
+      "line": 417,
+      "quote": "&\\quad= (-\\val{s33-k-dH0}-\\val{s33-k-plo}\\\\\n  &\\qquad-\\val{s33-k-phi})\\ \\mathrm{kJ\\,mol^{-1}}\\\\",
+      "problem": "LaTeXML reports all four warnings of the HTML build here: 'MathParser failed to match rule Anything' (RELOP>OPEN at line 417, ADDOP.NUMBER>CLOSE at line 418), because the parenthesis opens on one align row and closes on the next. The display still renders and passes axe, but the MathML of these two rows has an unmatched bracket each, which screen readers announce as an unbalanced expression.",
+      "rule": "agents/checker_build.md (both builds clean); formatting.md 'Equations must reflow at 320 px'",
+      "suggested_fix": "Avoid the bracket that spans rows, for example '&\\quad= \\SI{-\\val{s33-k-dH0}}{\\kilo\\joule\\per\\mole}-\\SI{\\val{s33-k-plo}}{\\kilo\\joule\\per\\mole}\\\\ &\\qquad-\\SI{\\val{s33-k-phi}}{\\kilo\\joule\\per\\mole}\\\\'.",
+      "confidence": "high"
+    },
+    {
+      "id": "B6",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "src/ch03_03.tex",
+      "line": 406,
+      "quote": "\\step{Answer} At \\SI{\\val{s33-T0}}{\\kelvin} the reaction enthalpy is\n$2\\times(\\SI{-\\val{s33-k-dfH}}{\\kilo\\joule\\per\\mole})$",
+      "problem": "Print log: 'Underfull \\hbox (badness 10000) in paragraph at lines 406--420' and again at lines 421--431; on PDF page 41 the lines 'At 298.15 K the reaction enthalpy is' and 'in good agreement with the value tabulated for' are stretched with wide gaps in the narrow example box. Exercise E3.5 (ch03_03_exercises.tex line 25, badness 5652 and 7030) shows the same wide gaps. Cosmetic only; no overfull boxes.",
+      "rule": "formatting.md §11 (page design)",
+      "suggested_fix": "Leave for the final typesetting pass, or let the long inline math break earlier (for example move '2\\times(...)' into the following align* display).",
+      "confidence": "medium"
+    }
+  ]
+}

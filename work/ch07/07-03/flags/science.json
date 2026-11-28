@@ -1,0 +1,139 @@
+{
+  "checker": "science",
+  "section": "7.3",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "c242c0a5c0e9f09982d0f3472698ebb381ab8918e61cfdbc6fc9609693a0289e",
+    "spec/style_guide.md": "5de0824fb225ab24c7a430177c46df3275fe62be668f564905353d7d51457f61",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v2.md": "9e6dd51c85e253d51087055b43449a613a51938da3a5b1f75f394c82cfce3ed2"
+  },
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "error",
+      "file": "sandboxes/s73/src/ch07_03.tex",
+      "line": 13,
+      "quote": "Four of them matter most in the laboratory, in medicine, and in industry: the lowering of the freezing point, the raising of the boiling point, the osmotic pressure, and the pressure needed to reverse osmosis.",
+      "problem": "The pressure needed to reverse osmosis is not a fourth colligative property; it is the osmotic pressure again (the pump must exceed Pi). The standard fourth colligative property, vapor-pressure lowering, is missing, although the Derivation rests on it. A student would learn the wrong list (and the next heading says three effects).",
+      "suggested_fix": "Replace \"and the pressure needed to reverse osmosis\" by the lowering of the solvent's vapor pressure (listed first), e.g. \"the lowering of the vapor pressure, the lowering of the freezing point, the raising of the boiling point, and the osmotic pressure.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s73/src/ch07_03.tex",
+      "line": 239,
+      "quote": "Figure~\\ref{fig-ch07-col-freezing} compares measured freezing-point depressions of two sugars and of sodium chloride with Eq.~\\ref{eq-ch07-col-fp}",
+      "problem": "The NaCl curve is not a measured freezing-point depression: it is computed from Hamer-Wu osmotic coefficients at 25 degC, assuming they still hold at the freezing point. The caption is accurate but terse (\"computed from measurements on its solutions at 25 degC\", under the lead word \"Measured depressions\"); the text here, \"the measured curves\" (line 195) and E7.4(b) (\"why the measured freezing point is higher\", referring to the figure's 3.44 K) present it as measured. The approximation is good at low molality (0.347 K at 0.1 mol/kg, as measured) but overestimates by roughly 2-3% near 2 mol/kg, where the osmotic coefficient at 0 degC is lower than at 25 degC (by my recollection of the CRC freezing points, about 6.9 K rather than 7.13 K at 2.0 mol/kg; medium confidence).",
+      "suggested_fix": "Text: \"compares freezing-point depressions of two sugars, from fits to measured freezing points, and of sodium chloride, computed from its osmotic coefficients measured at 25 degC, with ...\"; drop \"measured\" before \"curves\" at line 195 or limit it to the sugars. Caption: \"... and of sodium chloride (solid), computed from osmotic coefficients measured at 25 degC, taken as unchanged at the freezing point.\" E7.4(b): \"why the true freezing point is higher\" or \"why the salt curve lies above your answer\".",
+      "confidence": "high"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s73/src/ch07_03.tex",
+      "line": 241,
+      "quote": "At low molality glucose and sucrose fall on the lower line, and sodium chloride falls just below the upper one, as the count of ions predicts. At higher molality all three curves leave their lines.",
+      "problem": "The count of ions predicts the upper line itself, not a curve just below it. For the salt the shortfall is there from the lowest molalities (the figure's curve is 7% below 2K_f b at 0.1 mol/kg, 8% at 0.3, and only 4% at 2 mol/kg), so the salt does not first follow its line and then leave it at high molality as the sugars do. Saying so teaches that dilute salt solutions behave ideally like dilute sugar solutions.",
+      "suggested_fix": "\"... and sodium chloride falls a little below the upper one, already at the lowest molalities shown, because its ions do not act as fully independent particles (Section~\\ref{sec-ch07-activities}). At higher molality the two sugar curves rise above their line.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s73/src/ch07_03.tex",
+      "line": 263,
+      "quote": "only \\val{s73-mc-diff}\\% more, although a sucrose molecule has \\val{s73-mc-Mratio} times the mass and more hydroxyl groups to bind water.",
+      "problem": "Contradicts the paragraph just above, which says the sugars depress the freezing point more than K_f b \"mainly because each sugar molecule binds several water molecules\". The 2.5% excess of sucrose over glucose at 0.300 mol/kg is exactly that water-binding effect, so the student's expectation is directionally right and the box's \"although ... more hydroxyl groups to bind water\" dismisses the mechanism the text has just invoked. The closing \"The solute enters only through the number of its particles\" is true only in the dilute limit.",
+      "suggested_fix": "\"... only 2.5% more, although a sucrose molecule has 1.9 times the mass; the small excess is the water binding of the previous paragraph, and it vanishes as the solution is diluted.\" and end: \"In a dilute solution the solute enters only through the number of its particles ...\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S5",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s73/src/ch07_03.tex",
+      "line": 390,
+      "quote": "The two liquids exert nearly equal osmotic pressures on the water, so water is not drawn out of the blood in bulk.",
+      "problem": "Together with the closing sentence, \"The blood keeps its water, ions, and proteins, and only the waste leaves it\", this misdescribes hemodialysis: removing the excess water a patient without kidney function accumulates is one of its main tasks, done by a hydrostatic pressure across the membrane (ultrafiltration), and the dialysate deliberately differs from blood in some ions (potassium, bicarbonate). The argument also mixes two pictures: by the previous paragraph's rule only the proteins contribute to the osmotic pressure across a membrane that passes ions and urea, so matching the small ions is about keeping the blood's electrolytes, not about balancing osmotic pressures.",
+      "suggested_fix": "Replace the last two sentences with: \"Urea ... diffuses across and is carried away, while the blood keeps its ions and proteins. Excess water, which the patient's kidneys can no longer remove, is drawn off separately by a small pressure applied across the membrane.\" Make the ion matching a reason about keeping the blood's ions, not its water.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s73/src/ch07_03.tex",
+      "line": 347,
+      "quote": "Because the osmotic pressure is so large, it is the method of choice for measuring the molar masses of large molecules.",
+      "problem": "Stated absolutely, this is not true today: protein molar masses are measured by mass spectrometry, light scattering or ultracentrifugation; membrane osmometry remains a classic method for number-average molar masses of polymers. What the argument supports is that among the colligative properties osmotic pressure is the one usable for large molecules.",
+      "suggested_fix": "\"Because the osmotic pressure is so large, it is the colligative property used to measure the molar masses of large molecules.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S7",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s73/src/ch07_03.tex",
+      "line": 127,
+      "quote": "The two results of the Derivation hold at any composition for which Raoult's law holds",
+      "problem": "The Derivation also assumes enthalpies of transition that are constant over the range between T_A* and T (\"the small range\"), an ideal vapor, and the Clausius-Clapeyron approximations; \"at any composition\" overstates their reach.",
+      "suggested_fix": "\"... hold at any composition for which Raoult's law holds and the transition enthalpy stays constant, and for a dilute solution ...\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S8",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s73/src/ch07_03.tex",
+      "line": 342,
+      "quote": "A solution with the same osmotic pressure as the cell's interior causes no net flow and is called \\term{isotonic}.",
+      "problem": "Equal total osmotic pressure is isosmotic; isotonic (no net water flow) requires that the solutes do not cross the cell membrane (a urea solution can be isosmotic with blood yet hemolyze cells). The section's own dialysis rule (only particles that cannot cross count) makes the definition easy to state correctly.",
+      "suggested_fix": "\"A solution whose particles that cannot cross the cell membrane exert the same osmotic pressure as those inside the cell causes no net flow and is called isotonic.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S9",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s73/src/ch07_03.tex",
+      "line": 376,
+      "quote": "the brine holds twice the particles per liter, its osmotic pressure is \\SI{\\val{s73-ro-Pibrine}}{\\bar}",
+      "problem": "51.8 bar is twice 25.9 bar, i.e. the van 't Hoff proportionality applied to the brine; the real osmotic coefficient of seawater rises with concentration, so the measured brine value is somewhat higher. The approximation's condition is not stated.",
+      "suggested_fix": "\"its osmotic pressure, by the van 't Hoff proportionality, is about 51.8 bar\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S10",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s73/src/ch07_03.tex",
+      "line": 318,
+      "quote": "The botanist Wilhelm Pfeffer\nmeasured osmotic pressures in 1877",
+      "problem": "History checked against the registry sources (Embryo Project, both pages read 2026-11-12): porous porcelain cell, copper ferrocyanide membrane, manometer, proportionality to concentration, rise with temperature, van 't Hoff's use of the data, the 1887 paper title and the 1901 Nobel Prize are all supported. Only the year is slightly off: 1877 is the publication of Osmotische Untersuchungen, not the year of the measurements. The 1887 date rests on a secondary source's reference list; the primary (Z. physik. Chem. 1, 481 (1887)) would be a stronger registry source.",
+      "suggested_fix": "\"... Wilhelm Pfeffer reported measurements of osmotic pressure in 1877 ...\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S11",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s73/compute/ch07/ch07_03.py",
+      "line": 257,
+      "quote": "ax.text(1.52, dT_glu(1.52) - 0.22, \"glucose\", color=DGOLD, ha=\"left\", va=\"top\", fontsize=8)",
+      "problem": "Outside my categories. In the rendered figure the label \"glucose\" sits below the dotted K_f b line, so the dotted line lies between the label and the glucose curve; in grayscale print a reader may pair the label with the dotted line.",
+      "suggested_fix": "Place the glucose label between its curve and the sucrose curve, or above the glucose curve at a molality where the sugar curves are apart.",
+      "confidence": "medium"
+    }
+  ]
+}

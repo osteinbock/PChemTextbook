@@ -1,0 +1,48 @@
+% The 16 arrangements of four molecules, A to D, between the two halves of a box, stacked in
+% columns by the number in the left half (Section 4.1). Schematic. Each small box is one
+% microstate, its dashed line the plane between the halves; the stacks show W for each N_L.
+% Arrangements and counts come from compute/ch04/ch04_01.py through ch04_01_values.tex.
+\documentclass[border=3pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,
+  ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{unicode-math}
+\setmathfont{FiraMath-Regular.otf}% sans math, letters from the label font (OS 2026-11-11)
+\setmathfont[range=it/{latin,Latin}]{texgyreheros-italic.otf}
+\setmathfont[range=up/{latin,Latin,num}]{texgyreheros-regular.otf}
+\setmathfont[range={"03BD,"1D708}]{STIXTwoMath-Regular.otf}% D30: the Greek nu from STIX Two Math, as in the text (OS, 2026-11-21)
+\newfontfamily\cnfont{texgyreheroscn-regular.otf}% condensed Heros: four letters fit a half at 8 pt
+\usepackage{tikz}
+\definecolor{garnet}{HTML}{782F40}
+\definecolor{slate}{HTML}{2C2A29}
+\definecolor{slateB}{HTML}{565554}
+\definecolor{goldB}{HTML}{E7DCC4}
+\definecolor{goldC}{HTML}{F3EDE1}
+\input{ch04_01_values.tex}
+\begin{document}
+% Drawn at one-column width (3.43 in with the border), so \figimage does not scale it down and
+% the text prints at 8 pt (letters, key) and 9 pt (labels).
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,color=slate]
+  \def\bw{1.61}\def\bh{0.5}\def\dx{1.69}\def\dy{0.62}
+  % one small box per microstate, stacked upward from the base line
+  \foreach \c/\r/\L/\R in \fourarrangements {
+    \pgfmathsetmacro{\xx}{\c*\dx}
+    \pgfmathsetmacro{\yy}{\r*\dy}
+    \draw[line width=0.7pt,fill=goldC] (\xx,\yy) rectangle ++(\bw,\bh);
+    \draw[slateB,line width=0.5pt,dash pattern=on 1.6pt off 1.2pt]
+      (\xx+0.5*\bw,\yy) -- ++(0,\bh);
+    \node[font=\footnotesize\cnfont,inner sep=0pt] at (\xx+0.25*\bw,\yy+0.5*\bh) {\L};
+    \node[font=\footnotesize\cnfont,inner sep=0pt] at (\xx+0.75*\bw,\yy+0.5*\bh) {\R};
+  }
+  % base line, number in the left half and number of microstates under each stack
+  \draw[line width=0.6pt] (-0.05,-0.08) -- (4*\dx+\bw+0.05,-0.08);
+  \foreach \c/\n/\w in \fourcounts {
+    \pgfmathsetmacro{\xx}{\c*\dx+0.5*\bw}
+    \node[anchor=north] at (\xx,-0.14) {$N_\mathrm{L}=\n$};
+    \node[anchor=north,garnet] at (\xx,-0.62) {$W=\w$};
+  }
+  % key to the halves, above the single box of the first stack
+  \node[anchor=south,font=\footnotesize] at (0.25*\bw,\bh+0.04) {left};
+  \node[anchor=south,font=\footnotesize] at (0.75*\bw,\bh+0.04) {right};
+\end{tikzpicture}
+\end{document}

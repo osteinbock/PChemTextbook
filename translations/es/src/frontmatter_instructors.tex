@@ -1,0 +1,91 @@
+% Preliminares, cómo adaptar este libro (traducción al español, 2026-11-24; de book/src/frontmatter_instructors.tex, commit 0130b9a0).
+% Técnico a petición de OS: nombra los archivos de reglas y las herramientas. Las rutas son las del
+% libro en inglés, relativas a la raíz del repositorio (como en el inglés); además, una frase con las
+% rutas de la edición en español, como la edición alemana (decisión 4 de OS, 2026-11-24). Las
+% instrucciones al lector van en "usted" (estilo_es.md R34). DOI y dirección web de
+% src/frontmatter_version.tex.
+\opchemchapterstar{Cómo adaptar este libro}
+
+\noindent Cualquier persona puede cambiar todo en este libro: el texto, las figuras, los datos,
+el orden de los capítulos, la notación y las reglas que guiaron su redacción, incluido el tono.
+Esta página describe cómo está construido el libro y cómo trabajamos con un modelo de lenguaje
+para escribirlo, de modo que usted pueda hacer lo mismo con el modelo que prefiera. Todos los
+archivos que se nombran aquí están en el repositorio del libro en GitHub,
+\url{https://github.com/osteinbock/PChemTextbook}.
+
+\vspace{14pt}% the first heading after the opener loses its space above; this restores it
+\section*{De qué está hecho el libro}
+
+El texto está escrito en \LaTeX{} en \path{book/src/}, un archivo por sección, con sus preguntas
+de práctica y sus soluciones en archivos aparte. Ningún número del texto se escribe a mano. Los
+datos están en \path{book/registry/data.json}, cada uno con su fuente, y las imágenes de otros
+autores, con sus licencias, en \path{book/registry/images.json}. Para cada sección, un script de
+Python en \path{book/compute/} calcula los ejemplos, las respuestas y las figuras de datos a
+partir del registro y los escribe en \path{book/compute/out/}, de donde el texto los toma con la
+instrucción \verb|\val|. Por eso, al cambiar un valor en el registro y volver a ejecutar el
+script, se actualiza cada número que depende de ese valor.
+
+Una sola fuente produce dos ediciones. \path{book/build_print.ps1} compone con Lua\LaTeX{} un
+PDF etiquetado y verifica con veraPDF que cumple PDF/UA-2; \path{book/build_html.ps1}
+convierte los mismos archivos con La\TeX ML en una edición HTML con MathML, que se comprueba con
+axe-core, incluida la adaptación del texto a una pantalla de 320 píxeles de ancho. Los scripts de
+compilación están escritos para Windows y necesitan los programas gratuitos que nombran. Compilar
+no es rápido: en una computadora portátil común, una compilación completa del libro entero, en PDF y en
+HTML, puede llevar unas horas. La edición en español está en \path{translations/es/}: el texto en
+\path{src/}, los textos de las figuras en \path{strings/}, la base terminológica y las reglas de
+estilo en \path{spec/}; \path{build_es.ps1} la compila con los números calculados por los scripts de la edición en inglés
+(instrucciones en \path{BUILD.md}).
+
+\section*{Los archivos de reglas}
+
+Las reglas son texto sin formato, escrito tanto para personas como para modelos. \path{CLAUDE.md}
+es el punto de entrada. \path{spec/voice_textbook.md} describe el tono del texto, con ejemplos de
+lo que hay que conservar y de lo que hay que evitar. \path{spec/style_guide.md} trata las
+oraciones, los términos, la ortografía y las ideas erróneas que el texto no debe reforzar;
+\path{spec/formatting.md} trata la estructura de los capítulos y las secciones, los tipos de
+recuadro, las ecuaciones, los números y las unidades; \path{spec/figures_and_accessibility.md}
+trata las figuras, los textos alternativos y las licencias de las imágenes, y
+\path{spec/notation.md} enumera cada símbolo. Cada cambio en estos archivos se registra, con su
+fecha y su motivo, en \path{spec/CHANGELOG.md}. El esquema de cada sección, con su alcance y su
+extensión prevista en páginas, está en \path{outline/}.
+
+\section*{Trabajar con un modelo de lenguaje}
+
+Cada uno de los agentes que escribieron este libro tenía una sola tarea, descrita en
+\path{agents/}. Un redactor escribía el borrador de una sección y su script a partir de unas
+instrucciones breves; después, cinco revisores leían el borrador por separado, para comprobar la
+ciencia, los números, el estilo, la didáctica y la compilación; un editor resolvía lo que habían
+encontrado, y lectores de capítulo leían los capítulos completos. Las instrucciones que usamos
+están en \path{work/prompts/} y, para la versión 2, en \path{work/v2/prompts/}. Algunas prácticas
+marcaron la diferencia.
+\begin{itemize}
+\item Dé al modelo los archivos de reglas antes de la tarea, completos y no como resumen.
+\item Trabaje una sección cada vez, en una copia del libro, y vuelva a compilar después de cada
+  cambio.
+\item No deje nunca que el modelo escriba un número. Añada los valores al registro y calcule.
+\item Haga que una segunda instancia independiente revise el resultado antes de aceptarlo. Los
+  revisores informan; solo el editor cambia el texto.
+\item Cuando el mismo problema vuelva a aparecer, cambie la regla y no el siguiente borrador, y
+  registre el cambio.
+\end{itemize}
+Los modelos cometen errores y los presentan con total seguridad. Deje las decisiones en manos de una persona que haga de editor.
+Compruebe en sus fuentes las afirmaciones científicas, los hechos históricos, las citas y las
+licencias de las imágenes. Los scripts de \path{tools/} ayudan con las comprobaciones de rutina,
+por ejemplo \path{prose_stats.py} para la longitud de las oraciones y \path{column_gaps.py} para
+la composición impresa.
+
+\section*{Crear y compartir una versión propia}
+
+% build_flags B19 (2026-11-25): the last two lines of this paragraph stood alone on p. vii
+\enlargethispage{2\baselineskip}%
+Lo más sencillo es empezar con un \en{fork}: en GitHub, el botón de ese nombre copia todo el
+repositorio en su propia cuenta, donde usted puede cambiar cualquier cosa y compilar su edición.
+El \en{fork} conserva su vínculo con el original, de modo que más adelante usted puede incorporar
+nuestras correcciones u ofrecer las suyas como \en{pull request}. Los errores y las sugerencias se
+envían a la lista de \en{issues} del repositorio,
+\url{https://github.com/osteinbock/PChemTextbook/issues}. Cada versión que publicamos, con su PDF,
+su edición HTML y sus archivos fuente, se archiva en Zenodo con un DOI permanente (esta versión:
+\opchemdoiurl{\opchemdoiversion}), de modo que también se puede trabajar sin GitHub. La edición en
+línea está en \opchemhtmlurl. El texto, las figuras y las colecciones de datos pueden reutilizarse
+y adaptarse con la licencia CC~BY~4.0, que pide reconocer este libro, incluir un enlace a la
+licencia e indicar qué se ha cambiado.

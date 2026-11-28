@@ -1,0 +1,525 @@
+% Capítulo 14, sección 14.3 Operadores y resultados de una medición (traducción al español, 2026-11-24; de book/src/ch14_03.tex, commit 0130b9a0).
+% Cada número llega por \val{s143-...} desde compute/ch14/ch14_03.py.
+% Las expresiones largas se dividen en líneas, como en el inglés, para que se reajusten a 320 px.
+\section{Operadores y resultados de una medición}\label{sec-ch14-operators}
+\keyidea{Cada observable tiene un operador cuyos valores propios son los únicos valores que puede dar
+una medición; la función de onda, escrita como superposición de las funciones propias, fija la
+probabilidad de cada uno.}
+La luz amarilla de una lámpara de sodio de baja presión contiene fotones de dos energías,
+\SI{\val{s143-na-d2}}{\electronvolt} y \SI{\val{s143-na-d1}}{\electronvolt}, y ninguno de energía
+intermedia (sección~\ref{sec-ch13-discrete}). Cada fotón se lleva la energía que cede un átomo cuando
+desciende de uno de los dos niveles superiores de las líneas D, designados 3p, a su nivel más bajo,
+designado 3s. Por eso, toda medición de esa energía, hecha a través de la luz, da un elemento de una
+lista corta y fija. La lista pertenece al átomo, pero la mecánica cuántica predice solo la
+probabilidad de que un átomo dado dé cada uno de sus elementos.
+
+La teoría produce la lista y las probabilidades en dos pasos separados. Cada magnitud medible tiene
+su propio operador, una instrucción que actúa sobre la función de onda, y el operador fija por sí
+solo la lista de valores que puede dar una medición. La función de onda de la
+sección~\ref{sec-ch14-born} fija después con qué frecuencia aparece cada valor, y de esas
+probabilidades se deduce el promedio de muchas mediciones. Juntas, estas reglas convierten una
+función de onda en números que un laboratorio puede comprobar.
+
+\subsection{Un operador es una instrucción}
+
+Una densidad de probabilidad, como vimos en la sección~\ref{sec-ch14-born}, no contiene todo lo que
+contiene la función de onda, y en particular no puede decirnos cómo se mueve la partícula. Las dos
+ondas de partícula libre $\mathrm{e}^{\mathrm{i}kx}$ y $\mathrm{e}^{-\mathrm{i}kx}$ de la
+sección~\ref{sec-ch14-schrodinger} tienen la misma densidad, $\lvert\mathrm{e}^{\pm\mathrm{i}kx}\rvert^2=1$
+en todas partes, y sin embargo describen partículas que viajan en sentidos opuestos. Para leer la
+diferencia, la teoría necesita una herramienta nueva. Una propiedad medible del estado de la
+partícula, como su posición, su momento o su energía, es un \term{observable}, y cada observable
+tiene un \term{operador}, una regla que convierte una función en otra. La masa y la carga, en cambio,
+son parámetros fijos que aparecen dentro de los operadores. La teoría interroga a una función de onda
+sobre un observable actuando sobre ella con el operador de ese observable.
+
+\begin{mathnote}
+Un operador actúa sobre la función escrita a su derecha, y su acento circunflejo, como en la
+sección~\ref{sec-ch14-schrodinger}, lo distingue de una magnitud ordinaria. La derivada
+$\mathrm{d}/\mathrm{d}x$ ordena “tomar la pendiente”, así que, aplicada a $x^2$, da $2x$, mientras
+que $\hat{x}$ ordena “multiplicar por $x$” y convierte $x^2$ en $x^3$. El hamiltoniano $\hat{H}$ es
+una receta del mismo tipo, formada por una segunda derivada y una multiplicación por $V(x)$. La
+expresión $\hat{A}\psi$ es el resultado de aplicar $\hat{A}$ a $\psi$, no un producto de dos números.
+\end{mathnote}
+
+Escribimos un operador general como $\hat{A}$ y el observable al que corresponde como $A$. La posición
+tiene el \term{operador de posición} $\hat{x}$ de la “Nota de matemáticas”, la energía tiene el
+hamiltoniano $\hat{H}$ y el momento tiene un operador $\hat{p}$ que construimos más abajo.
+
+Todos los operadores de la mecánica cuántica actúan sobre una suma término a término, y dejan pasar
+sin cambio un factor constante,
+\begin{eqchain*}
+  &\hat{A}(c_m\psi_m+c_n\psi_n)\eqbreak
+  &\quad=c_m\hat{A}\psi_m+c_n\hat{A}\psi_n,
+\end{eqchain*}
+donde $\psi_m$ y $\psi_n$ son dos funciones cualesquiera y $c_m$ y $c_n$ son constantes, que pueden
+ser complejas. Un operador con esta propiedad es un \term{operador lineal}. Derivar es una operación
+lineal, porque la pendiente de una suma es la suma de las pendientes, mientras que elevar al cuadrado
+no lo es, ya que $(\psi_m+\psi_n)^2$ difiere de $\psi_m^2+\psi_n^2$ en el término cruzado
+$2\psi_m\psi_n$. La linealidad permite que un operador actúe sobre una superposición
+(sección~\ref{sec-ch13-waves}) término a término.
+
+\subsection{Funciones que conservan su forma}
+
+La mayoría de las funciones salen de un operador con la forma cambiada, del mismo modo que $x^2$ se
+convirtió en $2x$ con $\mathrm{d}/\mathrm{d}x$. Unas pocas vuelven sin cambio, salvo por un factor
+constante, y son estas las que contienen la física. Una función así cumple
+\begin{equation}
+  \hat{A}\psi_n=a_n\psi_n,
+  \label{eq-ch14-ope-eigen}
+\end{equation}
+la \term{ecuación de valores propios} (también ecuación de autovalores) de $\hat{A}$. Una función
+$\psi_n$ que la cumple es una \term{función propia} (también autofunción) de $\hat{A}$, y la constante
+$a_n$ es su \term{valor propio} (también autovalor). El índice $n$ se limita aquí a numerar las funciones
+propias de un operador, $\psi_1$, $\psi_2$ y así sucesivamente; todavía no es un número cuántico.
+
+\begin{mathnote}
+La palabra alemana \textit{eigen} significa “propio”, de modo que un valor propio es un valor que
+pertenece al propio operador. Para someter una función a la prueba, se aplica el operador y se
+comprueba si el resultado es la función multiplicada por una constante; esa constante es el valor
+propio. La función $\mathrm{e}^{2x}$ pasa la prueba para $\mathrm{d}/\mathrm{d}x$, ya que su
+pendiente, $2\mathrm{e}^{2x}$, es la función multiplicada por 2. La función $x^2$ no la pasa, ya que
+su pendiente $2x$ no es una constante multiplicada por $x^2$; el cociente $2x/x^2=2/x$ cambia a lo
+largo de $x$.
+\end{mathnote}
+
+De hecho, ya hemos encontrado antes una ecuación de valores propios, porque la ecuación de
+Schr\"odinger independiente del tiempo de la sección~\ref{sec-ch14-schrodinger},
+$\hat{H}\psi=E\psi$, es la ecuación de valores propios del hamiltoniano. Al actuar sobre un estado
+estacionario, el operador de energía da la misma función multiplicada por una constante, y esa
+constante es la energía del estado. Como vimos en la sección~\ref{sec-ch14-schrodinger}, los valores
+propios llenan un intervalo continuo para una partícula libre y forman una lista para una partícula
+ligada, como los niveles que revela la lámpara de sodio. Las funciones propias de la partícula libre,
+$\mathrm{e}^{\pm\mathrm{i}kx}$, $\sin kx$ y $\cos kx$, no pueden normalizarse sobre todo $x$, y en
+todo lo que sigue las tratamos como la sección~\ref{sec-ch14-born} trata las ondas planas, como
+idealizaciones aceptables en cualquier tramo finito. Schr\"odinger puso la idea de los niveles de
+energía como valores propios en el título de sus artículos de \val{s141-year}, “Quantisierung als
+Eigenwertproblem”: la cuantización como problema de valores propios.
+
+Un sistema cuya función de onda es una función propia de $\hat{A}$ está en un \term{estado propio}
+(también autoestado) del observable $A$; un estado estacionario es, por consiguiente, un estado
+propio de la energía. La ecuación de valores propios se conecta con la medición mediante una regla de
+la mecánica cuántica. Una medición de $A$ puede dar solo uno de los valores propios $a_n$, y en un
+sistema que está en el estado propio $\psi_n$ da $a_n$ todas las veces. Decimos entonces que $A$ tiene
+un valor bien definido en ese estado.
+
+\subsection{Los operadores de momento y de energía}
+
+El operador de momento se obtiene de la relación de De~Broglie para una partícula libre que se mueve
+hacia $x$ positivo, descrita por $\mathrm{e}^{\mathrm{i}kx}$ y con el momento $p=\hbar k$
+(sección~\ref{sec-ch13-matterwaves}). Por tanto, el operador de momento debe dar $\hbar k$
+multiplicado por $\mathrm{e}^{\mathrm{i}kx}$. Derivar casi lo consigue, porque, por la regla de la
+cadena (sección~\ref{sec-ch00-calculus}), la pendiente de $\mathrm{e}^{\mathrm{i}kx}$ es
+$\mathrm{i}k\,\mathrm{e}^{\mathrm{i}kx}$. Multiplicar por $-\mathrm{i}\hbar$ convierte el factor
+$\mathrm{i}k$ en $-\mathrm{i}^2\hbar k=\hbar k$, lo que da el \term{operador de momento} (también
+operador de momentum)
+\begin{equation}
+  \hat{p}=-\mathrm{i}\hbar\,\frac{\mathrm{d}}{\mathrm{d}x}.
+  \label{eq-ch14-ope-p}
+\end{equation}
+Al actuar sobre $\mathrm{e}^{-\mathrm{i}kx}$, da $-\hbar k\,\mathrm{e}^{-\mathrm{i}kx}$, cuyo factor
+es el momento de una partícula que se mueve hacia $x$ negativo. Ambas ondas viajeras de la
+sección~\ref{sec-ch14-schrodinger} son, pues, funciones propias del momento, con los valores bien
+definidos $+\hbar k$ y $-\hbar k$, y la ecuación~\ref{eq-ch14-ope-p} las distingue aunque sus
+densidades sean iguales.
+
+Este argumento motiva el operador de momento en lugar de deducirlo de algo más básico. El operador
+forma parte de la teoría, y lo que lo avala es que da predicciones correctas también para cualquier
+otra función de onda. En tres dimensiones, cada dirección tiene su propio operador de momento,
+$\hat{p}_x=-\mathrm{i}\hbar\,\partial/\partial x$, con la derivada parcial de la
+sección~\ref{sec-ch00-calculus}, y lo mismo ocurre para $y$ y $z$.
+
+Una onda estacionaria como $\sin kx$, en cambio, no es función propia del operador de momento, que la
+convierte en
+\[
+  \hat{p}\sin kx=-\mathrm{i}\hbar k\cos kx,
+\]
+una función que no es una constante multiplicada por $\sin kx$. Una partícula descrita por $\sin kx$
+no tiene, por tanto, un único valor del momento que darían todas las mediciones, aunque su energía
+esté bien definida. Para una partícula libre, con $V=0$, el hamiltoniano es
+\[
+  \hat{H}=-\frac{\hbar^2}{2m}\,\frac{\mathrm{d}^2}{\mathrm{d}x^2}=\frac{\hat{p}^2}{2m},
+\]
+donde $\hat{p}^2$ significa $\hat{p}$ aplicado dos veces, de modo que
+$\hat{p}^2=(-\mathrm{i}\hbar)^2\,\mathrm{d}^2/\mathrm{d}x^2=-\hbar^2\,\mathrm{d}^2/\mathrm{d}x^2$.
+La segunda derivada de $\sin kx$ es $-k^2\sin kx$, y
+\[
+  \hat{H}\sin kx=\frac{\hbar^2k^2}{2m}\sin kx,
+\]
+la energía $E=\hbar^2k^2/(2m)$ que la sección~\ref{sec-ch14-schrodinger} obtuvo para las ondas
+viajeras. Una misma función puede ser función propia de un operador y no de otro, y la onda
+estacionaria tiene una energía bien definida pero no un momento bien definido, mientras que la onda
+viajera tiene ambos.
+
+El orden en que actúan dos operadores también puede importar. Al actuar sobre $x^2$, el producto
+$\hat{x}\hat{p}$ aplica primero $\hat{p}$ y luego multiplica por $x$, lo que da
+$\hat{x}\hat{p}\,x^2=x(-2\mathrm{i}\hbar x)=-2\mathrm{i}\hbar x^2$. El orden inverso primero
+multiplica y luego deriva: $\hat{p}\hat{x}\,x^2=-\mathrm{i}\hbar\,\mathrm{d}(x^3)/\mathrm{d}x$
+${}=-3\mathrm{i}\hbar x^2$. Los dos resultados difieren, a diferencia del producto de dos números,
+que no depende de su orden.
+
+\subsection{Por qué todo valor medido es real}
+
+Una posición, un momento o una energía medidos son números reales. Si los valores propios de un
+operador son los resultados posibles, el operador de todo observable debe tener, por tanto, valores
+propios reales, y el operador de momento muestra que esto no es automático. La derivada
+$\mathrm{d}/\mathrm{d}x$ por sí sola tiene el valor propio $\mathrm{i}k$ para
+$\mathrm{e}^{\mathrm{i}kx}$, un número imaginario, y solo el factor $-\mathrm{i}\hbar$ hace real el
+valor propio de $\hat{p}$. Los valores propios reales están garantizados cuando el operador $\hat{A}$
+es \term{hermítico} (también hermitiano), es decir, cuando
+\begin{eqchain}
+  &\int_{-\infty}^{\infty}\psi_m^{*}\,(\hat{A}\psi_n)\,\mathrm{d}x\eqbreak
+  &\qquad=\int_{-\infty}^{\infty}(\hat{A}\psi_m)^{*}\,\psi_n\,\mathrm{d}x
+  \label{eq-ch14-ope-herm}
+\end{eqchain}
+para todo par de funciones de onda aceptables $\psi_m$ y $\psi_n$; aquí los subíndices solo
+distinguen dos funciones.
+
+Dicho con palabras, el operador puede actuar sobre cualquiera de las dos funciones de la integral,
+siempre que tomemos el complejo conjugado de su resultado cuando actúa sobre la de la izquierda. Un
+número igual a su propio complejo conjugado es real, y un operador hermítico es el equivalente de un
+número así entre los operadores. El operador de posición pasa esta prueba de inmediato, porque $x$ es
+real y ambos lados se convierten en la integral de $x\,\psi_m^{*}\psi_n$. El operador de momento
+también la pasa, aunque la demostración requiere la integración por partes
+(\ref{chl-ch14-ope-hermitian}), y el hamiltoniano, formado por $\hat{p}^2$ y la función real $V(x)$,
+hereda la propiedad. Los operadores hermíticos tienen dos consecuencias, que demuestra la deducción
+siguiente.
+
+\begin{derivation}{Valores propios reales y estados ortogonales}
+\label{der-ch14-ope-real}
+Suponemos que $\hat{A}$ es hermítico, de modo que la ecuación~\ref{eq-ch14-ope-herm} se cumple para
+todo par de funciones de onda aceptables, y que $\psi_m$ y $\psi_n$ son funciones propias aceptables
+(normalizables) de $\hat{A}$, con $\hat{A}\psi_m=a_m\psi_m$ y $\hat{A}\psi_n=a_n\psi_n$.
+
+En el lado izquierdo de la ecuación~\ref{eq-ch14-ope-herm}, $\hat{A}\psi_n=a_n\psi_n$, y la constante
+$a_n$ sale de la integral,
+\begin{eqchain*}
+  &\int_{-\infty}^{\infty}\psi_m^{*}\,(\hat{A}\psi_n)\,\mathrm{d}x\eqbreak
+  &\qquad=a_n\int_{-\infty}^{\infty}\psi_m^{*}\psi_n\,\mathrm{d}x.
+\end{eqchain*}
+En el lado derecho, el complejo conjugado de un producto es el producto de los conjugados, porque la
+conjugación cambia el signo de cada $\mathrm{i}$ (sección~\ref{sec-ch14-schrodinger}), de modo que
+$(\hat{A}\psi_m)^{*}=(a_m\psi_m)^{*}=a_m^{*}\psi_m^{*}$ y
+\begin{eqchain*}
+  &\int_{-\infty}^{\infty}(\hat{A}\psi_m)^{*}\,\psi_n\,\mathrm{d}x\eqbreak
+  &\qquad=a_m^{*}\int_{-\infty}^{\infty}\psi_m^{*}\psi_n\,\mathrm{d}x.
+\end{eqchain*}
+La condición hermítica iguala los dos lados izquierdos, y restando un resultado del otro se obtiene
+\[
+  (a_n-a_m^{*})\int_{-\infty}^{\infty}\psi_m^{*}\psi_n\,\mathrm{d}x=0.
+\]
+
+Un producto se anula solo si se anula uno de sus factores. Tomemos primero las dos funciones iguales,
+$m=n$. La integral es entonces $\int\lvert\psi_n\rvert^2\,\mathrm{d}x$, que es positiva, porque
+$\lvert\psi_n\rvert^2$ no es negativa en ningún punto y $\psi_n$ no es cero en todas partes. El otro
+factor debe anularse, así que $a_n=a_n^{*}$. Un número complejo es igual a su conjugado solo si su
+parte imaginaria es cero, y el valor propio $a_n$ es, por tanto, real.
+
+Tomemos ahora dos funciones propias con valores propios distintos, $a_m\neq a_n$, que ya sabemos que
+son reales. Entonces $a_m^{*}=a_m$, y el primer factor, $a_n-a_m$, no es cero. Es la integral la que
+debe anularse,
+\[
+  \int_{-\infty}^{\infty}\psi_m^{*}\psi_n\,\mathrm{d}x=0.
+\]
+Las unidades concuerdan en todo momento, ya que en cada término el valor propio lleva las unidades de
+$A$, y la integral es un número puro, porque una función de onda normalizada en una dimensión tiene
+unidades de $\mathrm{m^{-1/2}}$.
+\end{derivation}
+
+El primer resultado de la deducción responde a la pregunta de este apartado: un valor medido es real
+porque el operador del observable es hermítico, y los valores propios de un operador hermítico son
+reales. El segundo resultado se refiere a pares de funciones propias. Dos funciones propias de un
+mismo operador hermítico que corresponden a valores propios distintos, $a_m\neq a_n$, son
+\term{ortogonales},
+\begin{equation}
+  \int_{-\infty}^{\infty}\psi_m^{*}\psi_n\,\mathrm{d}x=0.
+  \label{eq-ch14-ope-orth}
+\end{equation}
+
+\begin{mathnote}
+A lo largo de una vuelta completa de $x$, de 0 a $2\pi$, el producto de $\sin x$ y $\sin 2x$ tiene
+dos lóbulos positivos y dos negativos de igual área (figura~\ref{fig-ch14-ope-orth}), así que su
+integral es cero y las dos funciones son ortogonales. Para funciones reales como estas, el complejo
+conjugado de la ecuación~\ref{eq-ch14-ope-orth} no cambia nada.
+\end{mathnote}
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch14_03_orth}{\val{s143-fig1-alt}}{\val{s143-fig1-long}}
+  \caption{Las áreas positiva y negativa del producto de dos funciones ortogonales se cancelan. (a) Las
+  funciones $\sin x$ (línea continua) y $\sin 2x$ (discontinua) se muestran a lo largo de una vuelta
+  completa del ángulo $x$. (b) En su producto (línea continua), los lóbulos situados por encima del eje
+  están sombreados en tono claro y los situados por debajo, en tono más oscuro. Cada lóbulo lleva
+  rotulada su área, calculada numéricamente. Dos lóbulos de $+\val{s143-f1-lobe}$ y dos de
+  $-\val{s143-f1-lobe}$ suman \val{s143-f1-total}.}
+  \label{fig-ch14-ope-orth}
+\end{figure}
+
+Una función nunca es ortogonal a sí misma, ya que la integral de $\lvert\psi_n\rvert^2$ es positiva.
+Cuando además cada función propia está normalizada, $\int\lvert\psi_n\rvert^2\,\mathrm{d}x=1$
+(sección~\ref{sec-ch14-born}), el conjunto es \term{ortonormal}, y la integral
+$\int\psi_m^{*}\psi_n\,\mathrm{d}x$ vale 1 para $m=n$ y 0 para dos miembros distintos cualesquiera.
+Las funciones propias que comparten un valor propio quedan fuera de la deducción, pero siempre pueden
+combinarse en funciones ortogonales, como muestra \ref{chl-ch14-ope-shared} para la partícula libre,
+así que tomamos las funciones propias de todo observable como un conjunto ortonormal.
+
+Las funciones propias del momento
+$\mathrm{e}^{\mathrm{i}kx}$ y $\mathrm{e}^{-\mathrm{i}kx}$ son ortogonales en un sentido algo más
+laxo. No pueden normalizarse sobre todo $x$, pero el producto del conjugado de una por la otra,
+$\mathrm{e}^{-2\mathrm{i}kx}$, oscila como el producto de la figura~\ref{fig-ch14-ope-orth}, y su
+integral sobre cualquier tramo que contenga un número entero de longitudes de onda es cero. La
+integral de $\psi_m^{*}\psi_n$ mide cuánto se solapan las dos funciones, y la
+ecuación~\ref{eq-ch14-ope-orth} dice que los estados con valores bien definidos distintos de un
+observable tienen una integral de solapamiento nula. Esto se cumple aunque ambas funciones sean
+distintas de cero en la misma región, como muestran los senos de la figura~\ref{fig-ch14-ope-orth}.
+
+\subsection{La probabilidad de cada resultado}
+
+La ortogonalidad permite dividir una función de onda en partes que tienen, cada una, un valor bien
+definido. Para los observables de este libro, toda función de onda aceptable puede escribirse como
+superposición (sección~\ref{sec-ch13-waves}) de las funciones propias de cualquier observable,
+\begin{equation}
+  \psi=\sum_n c_n\psi_n,
+  \label{eq-ch14-ope-super}
+\end{equation}
+donde la suma recorre todas las funciones propias de $\hat{A}$, igual que el símbolo $\Sigma$ de la
+sección~\ref{sec-ch03-transitions} recorre las especies. Los coeficientes $c_n$ son constantes, en
+general complejas. Enunciamos esta propiedad sin demostración; es la razón por la que los valores
+propios forman una lista completa de resultados posibles, ya que no queda ninguna parte de $\psi$ que
+necesitara otro valor.
+
+Los coeficientes de la superposición se obtienen de la ortogonalidad. Multiplicamos ambos lados de la
+ecuación~\ref{eq-ch14-ope-super} por $\psi_m^{*}$ e integramos sobre todo $x$. La integral de una
+suma es la suma de las integrales, y cada constante $c_n$ sale de su integral, de modo que
+\begin{align*}
+  &\int_{-\infty}^{\infty}\psi_m^{*}\psi\,\mathrm{d}x\\
+  &\quad=\sum_n c_n\int_{-\infty}^{\infty}\psi_m^{*}\psi_n\,\mathrm{d}x\\
+  &\quad=c_m.
+\end{align*}
+En el último paso, la ortonormalidad elimina cada término con $n\neq m$, mientras que el término con
+$n=m$ da $c_m$ multiplicado por 1. Cada coeficiente es, por tanto, el solapamiento de $\psi$ con una
+función propia, $c_m=\int\psi_m^{*}\psi\,\mathrm{d}x$, una medida de cuánto de esa función propia
+contiene el estado.
+
+Una regla de la mecánica cuántica relaciona estos coeficientes con la medición. Una medición de $A$
+en un sistema en el estado $\psi$ da uno de los valores propios $a_n$, nunca otra cosa, y da $a_n$ con
+la probabilidad
+\begin{equation}
+  P_n=\lvert c_n\rvert^2.
+  \label{eq-ch14-ope-prob}
+\end{equation}
+Cuando varias funciones propias comparten un valor propio, la probabilidad de ese valor es la suma de
+sus $\lvert c_n\rvert^2$. Estas probabilidades suman 1 cuando $\psi$ está normalizada. Sustituimos la
+ecuación~\ref{eq-ch14-ope-super}, junto con su complejo conjugado $\psi^{*}=\sum_mc_m^{*}\psi_m^{*}$,
+en la condición de normalización de la sección~\ref{sec-ch14-born}. Multiplicando las dos sumas y
+sacando las constantes de las integrales como antes se obtiene
+\begin{align*}
+  1&=\int_{-\infty}^{\infty}\lvert\psi\rvert^2\,\mathrm{d}x\\
+  &=\sum_m\sum_nc_m^{*}c_n\int_{-\infty}^{\infty}\psi_m^{*}\psi_n\,\mathrm{d}x\\
+  &=\sum_n\lvert c_n\rvert^2,
+\end{align*}
+donde la ortonormalidad conserva solo los términos con $m=n$, y $c_n^{*}c_n=\lvert c_n\rvert^2$.
+
+Si la propia $\psi$ es una de las funciones propias, su coeficiente vale 1 y todos los demás se
+anulan, y la medición da ese valor propio con certeza: es el valor bien definido de los apartados
+anteriores. La regla de la ecuación~\ref{eq-ch14-ope-prob} convierte la afirmación de la
+sección~\ref{sec-ch14-born} de que una medición da un solo resultado en una receta para las
+probabilidades. No se deduce de las reglas anteriores, sino que es, a su vez, una regla de la teoría,
+un postulado. La prueba de su validez es que las fracciones de los resultados en muchos experimentos
+repetidos coinciden con los valores de $\lvert c_n\rvert^2$.
+
+La interpretación de Born de la sección~\ref{sec-ch14-born} es la misma regla aplicada a la posición.
+Los valores propios de $\hat{x}$ no son una lista de valores separados, sino todos los puntos a lo
+largo de $x$, por lo que la suma sobre $n$ se convierte en una integral sobre $x$. El coeficiente que
+corresponde al punto $x$ es el propio valor $\psi(x)$, y la probabilidad $\lvert c_n\rvert^2$ de un
+resultado se convierte en la probabilidad $\lvert\psi(x)\rvert^2\,\mathrm{d}x$ de encontrar la
+partícula entre $x$ y $x+\mathrm{d}x$. Para la energía, en cambio, un sistema ligado tiene una lista
+de valores propios separados, y la regla asigna una probabilidad a cada elemento, como a los dos
+niveles 3p y al nivel fundamental del sodio.
+
+\begin{example}{Medición del momento de una onda que viaja en ambos sentidos}
+\label{ex-ch14-ope-two}
+Un electrón con una energía cinética de \SI{\val{s143-ex-E}}{\electronvolt}, un valor elegido para
+este ejemplo, se mueve a lo largo de $x$ en el estado
+$\psi\propto\val{s143-ex-a}\,\mathrm{e}^{\mathrm{i}kx}+\val{s143-ex-b}\,\mathrm{e}^{-\mathrm{i}kx}$.
+¿Qué valores puede dar una medición de su momento, con qué probabilidades, y cuál es su promedio?
+¿Qué da una medición de su energía?
+
+\step{Método} Los dos términos son funciones propias de $\hat{p}$ con los valores propios $+\hbar k$
+y $-\hbar k$ (ec.~\ref{eq-ch14-ope-p}), así que estos son los únicos resultados posibles, y la
+ecuación~\ref{eq-ch14-ope-prob} da sus probabilidades. Las ondas planas son idealizaciones, de modo
+que trabajamos en un tramo largo de longitud $L$ que contiene un número entero de longitudes de onda.
+En él, las dos ondas son ortogonales, y cada una tiene el mismo peso
+$\lvert\mathrm{e}^{\pm\mathrm{i}kx}\rvert^2=1$ por unidad de longitud. La integral de
+$\lvert\psi\rvert^2$ sobre el tramo es entonces
+$\val{s143-ex-a2}L+\val{s143-ex-b2}L=\val{s143-ex-sum}L$, porque la integral de los términos cruzados
+es cero. Al normalizar, ambos coeficientes se multiplican por el mismo factor,
+$(\val{s143-ex-sum}L)^{-1/2}$, y por eso el cociente entre sus cuadrados fija las probabilidades. El
+momento $\hbar k$ se obtiene de $E=\hbar^2k^2/(2m_\mathrm{e})$ (sección~\ref{sec-ch14-schrodinger})
+como $\hbar k=(2m_\mathrm{e}E)^{1/2}$.
+
+\step{Resolución} Las probabilidades son
+$\val{s143-ex-a2}/\val{s143-ex-sum}=\val{s143-ex-Pp}$ para $+\hbar k$ y
+$\val{s143-ex-b2}/\val{s143-ex-sum}=\val{s143-ex-Pm}$ para $-\hbar k$, y suman 1. La energía cinética
+es
+$E=\SI{\val{s143-ex-E}}{\electronvolt}\times\val{s143-e}\times10^{-19}\ \mathrm{J\,eV^{-1}}$
+${}=\val{s143-ex-EJ-m}\times10^{\val{s143-ex-EJ-e}}\ \mathrm{J}$, de modo que
+\begin{align*}
+  2m_\mathrm{e}E&=2\times\val{s143-me}\times10^{-31}\ \mathrm{kg}\\
+  &\quad\times\val{s143-ex-EJ-m}\times10^{\val{s143-ex-EJ-e}}\ \mathrm{J}\\
+  &=\val{s143-ex-2mE-m}\times10^{\val{s143-ex-2mE-e}}\ \mathrm{kg^2\,m^2\,s^{-2}}.
+\end{align*}
+Su raíz cuadrada es
+$\hbar k=\val{s143-ex-p-m}\times10^{\val{s143-ex-p-e}}\ \mathrm{kg\,m\,s^{-1}}$, y con
+$\hbar=\val{s143-hbar}\times10^{-34}\ \mathrm{J\,s}$ el número de onda es
+$k=\hbar k/\hbar=\SI{\val{s143-ex-k}}{\per\nano\metre}$. El promedio pondera cada resultado por su
+probabilidad,
+\begin{align*}
+  \langle p\rangle&=\val{s143-ex-Pp}\,(+\hbar k)+\val{s143-ex-Pm}\,(-\hbar k)\\
+  &=-\val{s143-ex-pavg}\,\hbar k\\
+  &=-\val{s143-ex-pavgSI-m}\times10^{\val{s143-ex-pavgSI-e}}\ \mathrm{kg\,m\,s^{-1}}.
+\end{align*}
+
+Ambos términos tienen la misma energía, $\hbar^2k^2/(2m_\mathrm{e})$, que es la energía de partida,
+\SI{\val{s143-ex-E}}{\electronvolt}. Por tanto, el estado es una función propia del hamiltoniano de la
+partícula libre, y toda medición de la energía da \SI{\val{s143-ex-E}}{\electronvolt}, con la
+probabilidad $\val{s143-ex-Pp}+\val{s143-ex-Pm}=1$ de los dos términos que la comparten.
+Un estudiante podría preguntar si el electrón se mueve hacia la izquierda o hacia la derecha. Antes de
+una medición, la mecánica cuántica no le asigna ningún sentido definido, porque el estado contiene
+ambos movimientos. Cada medición encuentra $+\hbar k$ o $-\hbar k$, y el estado fija solo las
+probabilidades, \val{s143-ex-Pp} y \val{s143-ex-Pm} (figura~\ref{fig-ch14-ope-outcomes}).
+
+\vspace{4pt}
+\step{Ahora usted} El peso del segundo término cambia de \val{s143-ex-b} a
+$\val{s143-ex-b}\mathrm{i}$. ¿Cuáles son ahora las probabilidades de los dos resultados, y cuánto
+vale $\langle p\rangle$? [Resultado: no cambian; siguen siendo \val{s143-ex-Pp} y \val{s143-ex-Pm},
+con $\langle p\rangle=-\val{s143-ex-pavg}\,\hbar k$, porque
+$\lvert\val{s143-ex-b}\mathrm{i}\rvert^2=\val{s143-ex-b2}$.]
+\end{example}
+
+El mismo razonamiento resuelve la cuestión del momento de la onda estacionaria $\sin kx$, que, como
+vimos, no tiene un valor bien definido. La sección~\ref{sec-ch14-schrodinger} la escribió como la
+diferencia de las dos ondas viajeras, dividida por $2\mathrm{i}$, de modo que es una superposición de
+las dos funciones propias del momento con coeficientes de igual módulo. Una medición del momento de
+una partícula en este estado da, por consiguiente, $+\hbar k$ o $-\hbar k$, cada uno con probabilidad
+\val{s143-ex-yt-P}, y el promedio de muchas mediciones de este tipo es cero. Una partícula en la onda
+estacionaria no está, pues, en reposo, sino en una superposición a partes iguales de movimiento en
+ambos sentidos.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch14_03_outcomes}{\val{s143-fig2-alt}}{\val{s143-fig2-long}}
+  \caption{Una medición del momento da uno de dos valores, nunca su promedio. Probabilidades de los
+  resultados $-\hbar k$ y $+\hbar k$ para el electrón del ejemplo~\ref{ex-ch14-ope-two}, en el
+  estado
+  $\psi\propto\val{s143-ex-a}\,\mathrm{e}^{\mathrm{i}kx}+\val{s143-ex-b}\,\mathrm{e}^{-\mathrm{i}kx}$,
+  calculadas a partir de la ecuación~\ref{eq-ch14-ope-prob}. La línea discontinua marca el valor
+  esperado $\langle p\rangle=-\val{s143-ex-pavg}\,\hbar k$, que está entre los dos resultados
+  posibles.}
+  \label{fig-ch14-ope-outcomes}
+\end{figure}
+
+\subsection{El promedio de muchas mediciones}
+
+Repetir una medición de $A$ en muchos sistemas preparados en el mismo estado $\psi$ da resultados que
+se reparten entre los valores propios, cada uno de los cuales aparece en una fracción $P_n$ de las
+mediciones. Su promedio es el
+\term{valor esperado} de $A$,
+\begin{eqchain}
+  \langle A\rangle&=\int_{-\infty}^{\infty}\psi^{*}\hat{A}\psi\,\mathrm{d}x\eqbreak
+  &=\sum_n\lvert c_n\rvert^2a_n,
+  \label{eq-ch14-ope-expect}
+\end{eqchain}
+para una $\psi$ normalizada. La suma es la forma conocida de un promedio, en la que cada resultado
+posible se pondera por su probabilidad, del mismo modo que la sección~\ref{sec-ch01-speeds} ponderaba
+cada velocidad molecular por la fracción de moléculas que la tienen. Los corchetes angulares
+significan lo mismo que allí y que en la sección~\ref{sec-ch12-liquids}; solo los pesos provienen
+ahora de $\psi$.
+
+La integral da el mismo número sin hallar primero los coeficientes. Al sustituir la superposición de
+la ecuación~\ref{eq-ch14-ope-super}, el operador actúa sobre cada término por linealidad y, según la
+ecuación~\ref{eq-ch14-ope-eigen}, da $\hat{A}\psi=\sum_nc_na_n\psi_n$. Al multiplicar por
+$\psi^{*}=\sum_mc_m^{*}\psi_m^{*}$ e integrar, la ortonormalidad vuelve a conservar solo los términos
+con $m=n$,
+\begin{align*}
+  &\int_{-\infty}^{\infty}\psi^{*}\hat{A}\psi\,\mathrm{d}x\\
+  &\quad=\sum_m\sum_nc_m^{*}c_na_n\int_{-\infty}^{\infty}\psi_m^{*}\psi_n\,\mathrm{d}x\\
+  &\quad=\sum_n\lvert c_n\rvert^2a_n.
+\end{align*}
+Hay que fijarse en el orden de la integral, con $\psi^{*}$ a la izquierda del operador y $\psi$ a su
+derecha, para que el operador actúe solo sobre $\psi$. Para un operador que deriva, como $\hat{p}$, el
+orden importa. Como $\hat{A}$ es hermítico, la ecuación~\ref{eq-ch14-ope-herm} se cumple con $\psi$
+en ambos lugares. Su lado derecho es entonces el complejo conjugado de su lado izquierdo, ya que el
+conjugado de una integral es la integral del conjugado, y el lado izquierdo es $\langle A\rangle$.
+Por tanto, $\langle A\rangle$ es igual a su propio complejo conjugado, así que el promedio es real,
+como debe serlo un promedio de resultados reales.
+
+El electrón del ejemplo~\ref{ex-ch14-ope-two} muestra que la integral y la suma coinciden. Con
+$\psi=N(\val{s143-ex-a}\,\mathrm{e}^{\mathrm{i}kx}+\val{s143-ex-b}\,\mathrm{e}^{-\mathrm{i}kx})$,
+donde $N$ es la constante de normalización de la sección~\ref{sec-ch14-born}, el operador de momento
+da
+$\hat{p}\psi=N\hbar k(\val{s143-ex-a}\,\mathrm{e}^{\mathrm{i}kx}-\val{s143-ex-b}\,\mathrm{e}^{-\mathrm{i}kx})$,
+y al multiplicar por el complejo conjugado
+$\psi^{*}=N^{*}(\val{s143-ex-a}\,\mathrm{e}^{-\mathrm{i}kx}+\val{s143-ex-b}\,\mathrm{e}^{\mathrm{i}kx})$
+se obtiene
+\begin{eqchain*}
+  \frac{\psi^{*}\hat{p}\psi}{\lvert N\rvert^2\hbar k}&=\val{s143-ex-a2}-\val{s143-ex-b2}\eqbreak
+  &\quad+\val{s143-ex-ab}\,\mathrm{e}^{2\mathrm{i}kx}-\val{s143-ex-ab}\,\mathrm{e}^{-2\mathrm{i}kx}.
+\end{eqchain*}
+En un tramo de longitud $L$ que contiene un número entero de longitudes de onda, la integral de los
+dos términos oscilantes es cero, por la misma razón por la que $\mathrm{e}^{\mathrm{i}kx}$ y
+$\mathrm{e}^{-\mathrm{i}kx}$ son ortogonales. Con
+$\lvert N\rvert^2=1/(\val{s143-ex-sum}L)$, del método del ejemplo~\ref{ex-ch14-ope-two}, lo que queda
+es $\langle p\rangle=-(\val{s143-ex-diff}/\val{s143-ex-sum})\,\hbar k$ ${}=-\val{s143-ex-pavg}\,\hbar k$,
+el resultado de la suma.
+
+Para la posición, la integral toma una forma sencilla, porque $\hat{x}$ se limita a multiplicar por $x$ y el
+integrando se convierte en $\psi^{*}x\psi=x\lvert\psi\rvert^2$, de modo que
+\[
+  \langle x\rangle=\int_{-\infty}^{\infty}x\,\lvert\psi\rvert^2\,\mathrm{d}x
+\]
+es el promedio de $x$ ponderado por la densidad de probabilidad. Para la función de onda gaussiana de
+la sección~\ref{sec-ch14-born}, la densidad
+$\lvert\psi\rvert^2=(2\pi\sigma^2)^{-1/2}\exp(-x^2/(2\sigma^2))$ es simétrica respecto de $x=0$, así
+que las contribuciones de $x$ y de $-x$ se cancelan y $\langle x\rangle=0$.
+
+El valor esperado de $x^2$, cuyo operador multiplica dos veces por $x$, no es cero. La densidad es la
+campana de la “Nota de matemáticas” de la sección~\ref{sec-ch12-liquids} con $w=\sigma$, y la media de
+$x^2$ sobre esa campana es $w^2$, de modo que $\langle x^2\rangle=\sigma^2$
+(\ref{prc-ch14-ope-gauss} evalúa la integral). Por lo tanto, las mediciones de la posición en muchas
+partículas en este estado se dispersan alrededor del centro con una distancia cuadrática media igual a
+$\sigma$. El momento del mismo estado tiene promedio cero, como ocurre para toda función de onda real
+(\ref{prc-ch14-ope-real}).
+
+\begin{misconception}
+\textit{Es frecuente entender un valor esperado como el resultado más probable de una medición
+individual, o al menos como un resultado posible.}
+El electrón del ejemplo~\ref{ex-ch14-ope-two} tiene $\langle p\rangle=-\val{s143-ex-pavg}\,\hbar k$,
+y sin embargo cada medición del momento da $+\hbar k$ o $-\hbar k$, y ninguna da
+$-\val{s143-ex-pavg}\,\hbar k$. El resultado individual más probable es $-\hbar k$, con probabilidad
+\val{s143-ex-Pm}. El valor esperado no es el resultado de una medición concreta, sino el promedio
+sobre muchas, y no tiene por qué ser uno de los valores propios. Solo en un estado propio de $\hat{A}$
+coincide $\langle A\rangle$ con el valor que da cada medición. Del mismo modo, un átomo de sodio
+preparado en una superposición de sus niveles 3s y 3p tiene un valor esperado de la energía en el que
+no tiene ningún nivel (\ref{prc-ch14-ope-sodium}).
+\end{misconception}
+
+El promedio se toma sobre muchos sistemas preparados igual, no sobre mediciones repetidas en un mismo
+sistema, porque una medición cambia el estado que mide. Cuando una medición de $A$ da $a_n$, el
+sistema queda en el estado propio $\psi_n$, y una segunda medición inmediata de $A$ vuelve a dar $a_n$
+con certeza. Cuando varias funciones propias comparten el valor propio $a_n$, la medición conserva la
+parte de $\psi$ que corresponde a $a_n$, la suma de sus términos en la
+ecuación~\ref{eq-ch14-ope-super}, y deja el sistema en esa parte, normalizada de nuevo. El electrón
+del ejemplo~\ref{ex-ch14-ope-two} en el que se encuentra el momento $+\hbar k$ queda descrito después
+únicamente por $\mathrm{e}^{\mathrm{i}kx}$, y una segunda medición del momento hecha de inmediato
+vuelve a dar $+\hbar k$; la probabilidad \val{s143-ex-Pm} de encontrar $-\hbar k$ ya no es válida.
+Repetida en un solo electrón, la medición no haría más que informar de su primer resultado una y otra
+vez. En la interpretación de Copenhague de la sección~\ref{sec-ch14-born}, este cambio súbito de la
+función de onda, a menudo llamado su “colapso”, forma parte de lo que es una medición.
+
+La misma regla indica al laboratorio cómo preparar un estado con un valor bien definido. Medir $A$ en
+muchos sistemas y conservar solo los que dieron $a_n$ deja a cada uno con el valor bien definido $a_n$
+y, cuando ninguna otra función propia comparte ese valor propio, en la función de onda conocida
+$\psi_n$. Una medición de otro observable $B$ en estos sistemas empieza entonces de nuevo, con la
+lista de resultados posibles que da $\hat{B}$ y sus probabilidades fijadas por el estado que dejó la
+primera medición.

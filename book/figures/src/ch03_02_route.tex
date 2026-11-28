@@ -1,0 +1,51 @@
+% Enthalpy diagram for Derivation 3.x (Section 3.2): methane burns to carbon dioxide and liquid
+% water either directly or by way of the elements in their reference states. The levels are
+% drawn to scale from compute/ch03/ch03_02.py through ch03_02_values.tex.
+\documentclass[border=3pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,
+  ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{unicode-math}
+\setmathfont{FiraMath-Regular.otf}% sans math, letters from the label font (OS 2026-11-11)
+\setmathfont[range=it/{latin,Latin}]{texgyreheros-italic.otf}
+\setmathfont[range=up/{latin,Latin,num}]{texgyreheros-regular.otf}
+\setmathfont[range={"03BD,"1D708}]{STIXTwoMath-Regular.otf}% D30: the Greek nu from STIX Two Math, as in the text (OS, 2026-11-21)
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{garnet}{HTML}{782F40}
+\definecolor{steel}{HTML}{2E6DA4}
+\definecolor{slate}{HTML}{2C2A29}
+\definecolor{slateB}{HTML}{565554}
+% the standard-state sign as the text degree glyph (Fira Math sets \circ as a tiny dot)
+\newcommand{\std}{\mbox{°}}
+\input{ch03_02_values.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,color=slate,
+  level/.style={line width=1.4pt,slate},
+  route/.style={steel,line width=1.1pt,dash pattern=on 4pt off 2pt,
+    -{Stealth[length=5pt,width=4.5pt]}},
+  direct/.style={garnet,line width=1.3pt,-{Stealth[length=5pt,width=4.5pt]}}]
+  % enthalpy axis
+  \draw[slateB,line width=0.6pt,-{Stealth[length=4pt,width=3.5pt]}] (0,\frmYprod-0.4) -- (0,0.9);
+  \node[anchor=south] at (0,0.9) {$H$};
+  % levels
+  \draw[level] (0.5,0) -- (7.6,0);
+  \node[anchor=south] at (4.05,0.06) {C(graphite) + 2\,H$_2$(g) + 2\,O$_2$(g)};
+  \draw[level] (0.5,\frmYreac) -- (3.6,\frmYreac);
+  \node[anchor=north] at (1.6,\frmYreac-0.05) {CH$_4$(g) + 2\,O$_2$(g)};
+  \draw[level] (4.9,\frmYprod) -- (7.6,\frmYprod);
+  \draw[slateB,line width=0.6pt,dash pattern=on 1pt off 1.6pt] (2.8,\frmYprod) -- (4.9,\frmYprod);
+  \node[anchor=north] at (6.25,\frmYprod-0.05) {CO$_2$(g) + 2\,H$_2$O(l)};
+  % route through the elements
+  \draw[route] (3.4,\frmYreac) -- (3.4,-0.03);
+  \node[steel,anchor=west] at (3.6,\frmYreac/2) {$+\frmHreac$ kJ mol$^{-1}$};
+  \draw[route] (7.0,-0.03) -- (7.0,\frmYprod+0.03);
+  \node[steel,anchor=east,align=right] at (6.85,0.40*\frmYprod)
+    {$\Delta_\mathrm{f}H\std(\mathrm{CO_2,g})$\\$+\,2\Delta_\mathrm{f}H\std(\mathrm{H_2O,l})$\\
+     $=-\frmHprod$ kJ mol$^{-1}$};
+  % direct combustion
+  \draw[direct] (3.0,\frmYreac-0.03) -- (3.0,\frmYprod+0.03);
+  \node[garnet,anchor=west,align=left] at (3.15,0.66*\frmYprod)
+    {$\Delta_\mathrm{c}H\std$\\$=-\frmHc$ kJ mol$^{-1}$};
+\end{tikzpicture}
+\end{document}

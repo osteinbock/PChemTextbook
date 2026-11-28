@@ -1,0 +1,45 @@
+% Smoke test of the Indonesian pilot pipeline (ID-P, 2026-11-26): the book's \DocumentMetadata with
+% lang=id, the English opchem-print.sty with babel indonesian as the main language (american kept for
+% \en{}), Indonesian hyphenation, \en{} with /Lang en-US, siunitx with a decimal comma {,} and thin
+% digit groups, MathML tagging, and the PILOT watermark as an artifact in the page background.
+% The Indonesian sentences are test text, written from memory (not verified), not book content.
+% Build (from translations/id/smoke): lualatex -include-directory=../../../book smoke_id.tex (twice);
+% check: veraPDF --flavour ua2; python -I ../tools/check_artifact.py smoke_id.pdf 1
+\DocumentMetadata{
+  lang        = id,
+  pdfversion  = 2.0,
+  pdfstandard = ua-2,
+  tagging     = on,
+  tagging-setup = {math/setup=mathml-SE}
+}
+\documentclass[10pt,twocolumn,letterpaper,openany]{book}
+\PassOptionsToPackage{indonesian,main=indonesian}{babel}
+\usepackage{opchem-print}
+\def\opchemidwatermarkword{PILOT}
+\def\opchemidwatermarkhex{E7DCC4}
+\def\opchemidmarker{{,}}
+\def\opchemidgroup{\,}
+\def\opchemidgroupmin{5}
+\usepackage{../opchem-id-pilot}
+\hypersetup{pdftitle={Uji asap: Kimia Fisika}}
+\ExplSyntaxOn
+\NewDocumentCommand\en{m}{\mode_leave_vertical:\tag_mc_end_push:
+  \tag_struct_begin:n{tag=Span,lang=en-US}\tag_mc_begin:n{}\foreignlanguage{american}{#1}%
+  \tag_mc_end:\tag_struct_end:\tag_mc_begin_pop:n{}}
+\ExplSyntaxOff
+\sisetup{output-decimal-marker={\opchemidmarker},group-separator={\opchemidgroup},group-minimum-digits=\opchemidgroupmin}
+\begin{document}
+\onecolumn
+\opchemidpilotmark
+\chapter*{Uji asap}
+Bahasa utama: \languagename; pola pemenggalan \the\csname l@indonesian\endcsname\ (indonesian).
+
+Energi aktivasi suatu reaksi dapat ditentukan dari kemiringan grafik Arrhenius, yaitu grafik
+logaritma tetapan laju terhadap kebalikan suhu mutlak. Istilah Inggrisnya adalah \en{activation
+energy}; konstanta gas bernilai \SI{8.314}{\joule\per\kelvin\per\mole}, dan suhu \SI{340.7}{\kelvin}.
+Bilangan besar: \num{12400} dan \num{1721}. Persamaan:
+\begin{equation}
+  \ln k = \ln A - \frac{E_\mathrm{a}}{RT}, \qquad E_\mathrm{a} = \SI{52.3}{\kilo\joule\per\mole}
+\end{equation}
+Pemenggalan kata panjang: lihat \texttt{smoke\_hyph.tex}.
+\end{document}

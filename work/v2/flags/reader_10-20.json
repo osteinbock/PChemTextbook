@@ -1,0 +1,116 @@
+{
+  "checker": "chapter",
+  "section": "10-20",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "05672ad60e3a7705ffdcfc4f38324076048aed66c4989a512f2f097447c54ba2",
+    "spec/formatting.md": "cac7f46d71128147999ee9be698ff968e8bcbb2cd57bd2ce297b814ad2c87421",
+    "spec/notation.md": "5ed62beb8a44dfd480fd50684a65646ef67447e5961ddddece130b21040f2f31",
+    "spec/figures_and_accessibility.md": "bb9a252dd59c3db1e141706ed42ecf26ee9aae0ffb1ccd0ab7e5a82fcda2b5f4",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05ea895c4a9f28b9b6c352079a2ba70cecf7224e4d1c921854",
+    "agents/chapter_reader.md": "35c5c764762dcbad4e58894a5825375d7146df3fc0497bf837a3da2d459c6fcb",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/v2/decisions.md": "640c3bb7a701534bd646f136a21392448fd0e6711b3b22f351d3799bd32cf264",
+    "work/v2/spec_changes.md": "363e189a35bc21590a0cb10f22e93b71d578f069a40333bf05a5318626a9e107",
+    "process_diary_v2.md": "81bcdc9c238824dbb152e02ad2d98c072c1dbd826bf8fb4469f33050f1e7b9f8"
+  },
+  "flags": [
+    {
+      "id": "C1",
+      "category": "style",
+      "severity": "should-fix",
+      "file": "book/src/ch11_02.tex",
+      "line": 436,
+      "quote": "over \\val{s112-mc-n} repeated",
+      "problem": "D25 (four-digit numbers stay ungrouped in prose) was applied in Chapters 13, 14 and 16 (s134-..., s142-qe-k2 6,871 -> 6871, s163-sc-ratio 2,900 -> 2900) but not to three keys that still print a comma: s112-mc-n prints \"2,000\" here and at ch11_02.tex:451; s122-gas-liq prints \"9,500\" at ch12_02.tex:218 (\"about \\val{s122-gas-liq} times larger\"); s182-p1-kJ prints \"7,623\" at ch18_02_solutions.tex:5 (\"which is \\val{s182-p1-kJ}~$\\mathrm{kJ\\,mol^{-1}}$\"). The scripts format them with f\"{...:,}\".",
+      "rule": "formatting.md §7 (D25, OS 2026-11-21)",
+      "suggested_fix": "Drop the thousands separator in the three format strings: compute/ch11/ch11_02.py:416 f\"{N_MC}\"; compute/ch12/ch12_02.py:171 f\"{int(_gl)}\"; compute/ch18/ch18_02.py:464 f\"{int(fix(p1_kJ, 0))}\" (prints 2000, 9500, 7623; no value changes).",
+      "confidence": "high"
+    },
+    {
+      "id": "C2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "book/src/ch12_02.tex",
+      "line": 404,
+      "quote": "In water at \\SI{\\val{s122-T25}}{\\kelvin}, with $RT=\\SI{\\val{s122-kd-RT}}{\\joule\\per\\mole}$ and",
+      "problem": "The same 25 °C water now appears in Section 12.2 as 25 °C (lines 214, 310), 298 K (s122-T25r, lines 224, 311, changed by the Chapter 12 lead under D24) and 298.15 K (s122-T25, here and in ch12_02_practice.tex:33, 76 and ch12_02_solutions.tex:53, 151). The standard temperature is not meant, so D24 asks for 298 K or 25 °C; Chapter 11 converted all such sites (298.15 K -> 298 K), Chapter 12 only some. Written as 25 °C, RT = 2479 J/mol stays exact, so no value changes.",
+      "rule": "formatting.md §7 (D24: 298.15 K only where the exact standard temperature is meant)",
+      "suggested_fix": "At these sites write \\SI{\\val{s122-c25}}{\\degreeCelsius} in place of \\SI{\\val{s122-T25}}{\\kelvin}; keep s122-T25 inside the computed ratio at line 345 and in the GFP item (s122-p3-Ta), which compares two temperatures in kelvin.",
+      "confidence": "high"
+    },
+    {
+      "id": "C3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/src/ch20_01_practice.tex",
+      "line": 21,
+      "quote": "$k_\\mathrm{B}T$ at \\SI{\\val{s201-T}}{\\kelvin}.}",
+      "problem": "P20.x asks for an energy gap as a multiple of k_BT \"at 298.15 K\" (also ch20_01_solutions.tex:38). No standard quantity is involved, and the same comparison elsewhere in Part III uses room temperature (298 K): ch15_01 and ch16_01 (k_BT = 25.7 meV), ch17_01 (\"about 400 times the thermal energy\"). The Chapter 20 lead kept 298.15 K here without a D24 reason.",
+      "rule": "formatting.md §7 (D24)",
+      "suggested_fix": "Print 298 K (a new key s201-Troom = 298, as s191-Troom in Chapter 19); s201-kT stays 0.0257 eV at three figures.",
+      "confidence": "medium"
+    },
+    {
+      "id": "C4",
+      "category": "style",
+      "severity": "suggestion",
+      "file": "book/src/ch11_03.tex",
+      "line": 114,
+      "quote": "&\\mathrm{A}+\\mathrm{X}\\longrightarrow2\\,\\mathrm{X} &&(k_1)\\\\",
+      "problem": "D27 sets step labels in mechanism displays as the plain step numbers in a second aligned column; Section 10.5 (ch10_05.tex:59, 190, 331), Section 23.3 (ch23_03.tex:321) and Section 27.1 (ch27_01.tex:109) now write \"(1)\", \"(1, $-1$)\". The Lotka-Volterra (lines 114-116) and Brusselator (lines 201-204) displays of 11.3 still label the steps by their rate constants, \"(k_1)\" to \"(k_4)\", so the kinetics part uses two label styles.",
+      "rule": "formatting.md §6 (D27, OS 2026-11-21)",
+      "suggested_fix": "Replace (k_1) ... (k_4) by \\text{(1)} ... \\text{(4)} in both displays; the following sentences already name k_1 to k_4 as the rate constants of the steps.",
+      "confidence": "medium"
+    },
+    {
+      "id": "C5",
+      "category": "style",
+      "severity": "suggestion",
+      "file": "book/src/ch10_03.tex",
+      "line": 72,
+      "quote": "At $t=0$ the exponential equals 1, so",
+      "problem": "Two introductory phrases ending in a symbol are left without the D23 comma, although the pass was applied everywhere else in Chapters 10-20 (a scan for \"For/At/In/With ... $...$ the\" finds only these two): here and ch10_05_practice.tex:98, \"At $t=0$ the gas is pure\".",
+      "rule": "style_guide.md §7 (D23)",
+      "suggested_fix": "\"At $t=0$, the exponential equals 1\"; \"At $t=0$, the gas is pure\".",
+      "confidence": "high"
+    },
+    {
+      "id": "C6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/src/ch13_02.tex",
+      "line": 140,
+      "quote": "Planck reported his law in 1900 and gave a fuller account in 1901, and",
+      "problem": "The v2 fix PC-820 added the year 1900 to the registry entry history.planck-radiation-law-1901 but typed it in the text, beside a typed 1901 and 1918. Chapter 14 applied hard rule 1 to the same kind of statement in v2 (NEW-ch14-1: \"his 1926 papers\" -> \\val{s141-year}), and 13.3 and 17.3 print their new history years through \\val (s133-k-year, s173-kb-year, s173-sg-year-first), so the new year is the one hand-typed number of this change.",
+      "rule": "CLAUDE.md hard rule 1",
+      "suggested_fix": "Add keys for the two years from the registry entry in compute/ch13/ch13_02.py (for example s132-planck-year1, s132-planck-year2) and write \\val{...} for 1900 and 1901.",
+      "confidence": "medium"
+    },
+    {
+      "id": "C7",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "book/src/ch25_04.tex",
+      "line": 129,
+      "quote": "This is the \\term{equipartition theorem}, which Section~\\ref{sec-ch13-photons} stated as a rule of",
+      "problem": "The same idea is defined as a key term twice under two names: \\term{equipartition of energy} in 13.2 (ch13_02.tex:56, kept in v2 \"which Section 25.4 cites\") and \\term{equipartition theorem} here, which the sentence itself calls the rule that 13.2 stated. The index gets two headwords for one concept and the reader two names.",
+      "rule": "style_guide.md §6 (a term is set in bold and defined once)",
+      "suggested_fix": "\"This is the equipartition of energy\\index{equipartition of energy}, also called the equipartition theorem, which Section~\\ref{sec-ch13-photons} stated as a rule of ...\" (no \\term here).",
+      "confidence": "medium"
+    },
+    {
+      "id": "C8",
+      "category": "notation",
+      "severity": "suggestion",
+      "file": "spec/notation.md",
+      "line": 173,
+      "quote": "| *α* | expansion coefficient; Hückel Coulomb integral and spin function; Lagrange multiplier | Different parts: expansion coefficient in Part I, Coulomb integral and spin function in Part III, Lagrange multiplier in Section 25.1 only (OS, 2026-11-21) |",
+      "problem": "The new α row (and the κ and σ rows of 2026-11-15) claim to list every meaning, but Chapters 10-20 use symbols that notation.md never records: α and β as reaction orders (ch10_01.tex:104-112, Part II), β also as the resonance integral (19.2, 20.2) and 1/(k_BT) (Part V) with no β collision row; κ as the tunneling decay constant (ch15_02.tex:268, Part III); σ as the width of a Gaussian (ch14_02.tex:61, 138); L as box length (15.1), angular momentum (16.1) and total orbital quantum number (18.4); S and J as total spin and total angular momentum quantum numbers (ch18_04.tex:284), S also the overlap integral (19.2); J as the rotational quantum number already in Part III (ch16_03.tex:268; §6 lists it under Part IV); D_e, D_0 (ch19_01.tex:59, 74) beside the diffusion coefficient; λ as the mean free path (12.1) beside the wavelength. None meets another in one section, so the text is consistent; the registry is not.",
+      "rule": "notation.md §8-9; agents/chapter_reader.md (notation proposals in one batch for the part editor)",
+      "suggested_fix": "One batch for the part editor: add these meanings to §4-5 and extend the α, κ, σ rows of §8 (α, β: reaction orders in 10.1 only; κ: tunneling decay constant in 15.2; σ: Gaussian width in 14.2), plus rows for β, L, S, J and λ.",
+      "confidence": "high"
+    }
+  ]
+}

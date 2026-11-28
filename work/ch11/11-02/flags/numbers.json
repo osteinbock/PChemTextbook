@@ -1,0 +1,141 @@
+{
+  "checker": "numbers",
+  "section": "11.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "2148fd21c49a01c9e2199ece8b7fb8e4c4fc341a6f73912ac8f5ee51d8f5a0a1",
+    "spec/style_guide.md": "4c262089ffeca8561ea4b69a81978f702e658eebd32a4b212d777693ea5190ce",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "65d0986ccb1a77c7dd8999b41d99dee633aab5881d597dca7c5fb96fbf9650bf",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "a75fd9395ac28cca76b24aefa0a4ae8e730de72a960cde6ce156f7f285fd94b2",
+    "work/ch11/11-02/packet.md": "449f5cb4464225352f56769415ababe197cd20f970ce201e3305f2d1d0203094"
+  },
+  "checked": "Reran compute/ch11/ch11_02.py (python -I) in a scratch copy with SB's registry.py and data.json: compute/out/ch11_02.tex (217 values) and all three CSVs are byte-identical to SB's. Every \\val key used in ch11_02.tex, _practice.tex and _solutions.tex exists (232 uses); no hand-typed values in the three source files (remaining digits are exponents, unit powers, equation constants, names). Script uses the shared sig() from compute/registry.py. Registry entries read in full and matched to what the script reads: Wolfenden Tables 1 and 2 (sucrose, trehalose; invertase, trehalase), Vyas k_acid and E_a, Angeli CA II, Venkatesan Table 1 (all six rows used), Azzan Table 8 (H-Y rows only), H2O viscosity. Every printed result recomputed by hand from the printed inputs (acid catalysis chain 0.52, 2.1e-4, 2.1e-5, 9.2 h, 4e5, 32 kJ/mol, 5.6 decades, pH 7 value; Langmuir 0.449, 0.310, 1.82, 2.23, 1.88e-3, 240, 1.8e-2, -23.3/-11.4, 11.9, 4.80, 120, 2, 0.104, 0.094, mixture 1.45/0.69/0.31; invertase 2e14, 82, 8e15, 1e-16; ceiling 7e9; CA 1.4e5, 0.097, 1.5e8, 50; trehalase 3.9e6, 2e3; DHPS 10.7, 83.7, specificity constants, 170; all practice and challenge answers). Registry findings: N2 handled (ratio 'about 50', 'between one and two orders of magnitude'; derive string not copied); N5 handled (no temperature or pH printed for CA II); N7 handled (440 years = ln 2/5e-11 s-1). Invertase: the text never prints k_cat/K_M itself; the proficiency 8e15 follows from the printed k_cat, K_M and k_non (4.0e5/5e-11 = 8.0e15) and would be the same 8e15 from the source's 4.2e5 (8.4e15); the 4.2 appears nowhere in the text. Simulated data: generated in the script with numpy default_rng, seed 2026 for the 2,000 runs and seed 2027 for the plotted set (first seed meeting the stated selection rule, so no search took place); labeled 'simulated, not measured' in text, caption, alt text, long description and CSV header. The 2,000-run claim reproduces exactly (sd of K_M 2.86 and 6.09 mmol/L; misses 7.35% and 33.4%); no curve_fit warnings, no negative intercepts; with seven other seeds sd NL 2.74-2.93, sd LB 5.47-6.40, misses NL 6.9-8.5%, LB 29.9-34.0%, so the claim is robust. No formation or reaction enthalpy or Gibbs energy is printed; Delta-double-dagger G (131.4) and Delta_ads U (-23.3, -11.4) print to 0.1 kJ/mol.",
+  "not_checked": "Section 11.1 is a placeholder in SB and in book, so the shared 11.1 values (440 years, 131.4 kJ/mol, the ceiling printed to one figure) could not be compared with 11.1's printed text. Sources were not reopened (the registry check verified all 11.2 entries against their sources; no value was added by the writer). Rendered PDF numbers not compared line by line (all text values come through \\val from the verified out file).",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s112/src/ch11_02_solutions.tex",
+      "line": 97,
+      "quote": "ceiling is \\val{s112-ca-ratio2} times larger, so at least about one encounter in \\val{s112-ca-ratio2}, or \\val{s112-ca-pct}\\%, must lead to binding",
+      "problem": "Prints 47, a two-figure ratio from the one-figure ceiling 7e9 (7e9/1.5e8 = 46.7). With the ceiling the script actually computes (7.43e9) the ratio is 49.5, so 47 is both over-precise and off; it also contradicts the Worked example's 'about 50' for the same comparison (and the registry note's 49).",
+      "rule": "style_guide.md §4 and formatting.md §7 (results not more precise than their inputs); checker_numbers.md",
+      "suggested_fix": "Use s112-ca-ratio ('about 50') here, as in Example ex-ch11-cat-ca; keep 'or 2%'. Drop the s112-ca-ratio2 key.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s112/src/ch11_02.tex",
+      "line": 503,
+      "quote": "Eq.~\\ref{eq-ch11-cat-inhib} gives \\SI{\\val{s112-ec-v1}}{\\per\\second}, a slowdown by a factor of~\\val{s112-ec-vfold}.",
+      "problem": "The factor 5.1 is the ratio of the two rates after each was rounded to two figures (0.21/0.041 = 5.12). From the printed inputs ([pABA] = 10, K_M = 7.82, K_M,app = 83.7 umol/L) the slowdown is (83.7 + 10)/(7.82 + 10) = 5.26, i.e. 5.3; double rounding moves the result by 4 percent. The same 5.1 is repeated at line 529 ('slows its own DHPS \\val{s112-ec-vfold}-fold').",
+      "rule": "packet §2 (printed results follow from printed inputs); formatting.md §7 (the script rounds once)",
+      "suggested_fix": "In ch11_02.py compute s112-ec-vfold as (KMapp_ec + S_PABA)/(ec K_M + S_PABA) (or from the unrounded rates): 5.3.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s112/src/ch11_02.tex",
+      "line": 514,
+      "quote": "the rate falls only from \\val{s112-s1-v0} to \\SI{\\val{s112-s1-v1}}{\\per\\second}, to \\val{s112-s1-vpct}\\% of its value without the drug",
+      "problem": "95% is 0.20/0.21, two rates each rounded to two figures. From the printed inputs (K_M = 8.41, K_M,app = 8.98, [pABA] = 10 umol/L) the ratio is (8.41 + 10)/(8.98 + 10) = 97.0%. The printed rates cannot resolve a 3 percent change, so the percentage must come from the unrounded ratio.",
+      "rule": "packet §2 (printed results follow from printed inputs); formatting.md §7",
+      "suggested_fix": "Compute s112-s1-vpct as 100(K_M + [S])/(K_M,app + [S]) = 97; optionally print the two rates to three figures (0.206 and 0.200 s-1) so they show the change.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s112/src/ch11_02_solutions.tex",
+      "line": 35,
+      "quote": "$[\\mathrm{S}]=(\\val{s112-p90f}/\\val{s112-p90r})K_\\mathrm{M}=\\val{s112-p90odds}K_\\mathrm{M}$ ${}=\\SI{\\val{s112-p3-S90}}{\\milli\\mole\\per\\litre}$",
+      "problem": "Prints 9 K_M = 230 mmol/L with K_M = 25 mmol/L printed in the item, so a student gets 225 and sees 230. Under formatting.md §7 the trailing zero of 230 counts as significant, so the answer reads as three figures and is wrong in the third. Same pattern in P11.6's solution (line 59): K_M,app = 9.8 x 17.5 = 171.5, printed '170' umol/L (s112-m1-KMapp).",
+      "rule": "formatting.md §7 (trailing zeros count as significant; OS 2026-11-11); compute/registry.py sig() docstring (use scientific notation when zeros would look significant)",
+      "suggested_fix": "Print these in scientific notation through add_sci: 2.3 x 10^2 mmol/L (or 0.23 mol/L alone) and 1.7 x 10^2 umol/L; or keep three figures (225, 172) if the editor prefers the arithmetic to close visibly.",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s112/src/ch11_02.tex",
+      "line": 512,
+      "quote": "which is \\val{s112-r-s3} times the DHPS value for Sul3 and \\val{s112-r-s1} times for Sul1",
+      "problem": "'140 times' for Sul1 reads as three figures under formatting.md §7, but the three-figure ratio from the printed inputs is 735/5.15 = 143 (the registry derive prints 143); '73' beside it is two figures of 72.5. The other two-figure values with trailing zeros ('about 240 times', 'about 120', '170-fold', 'about 440 years') are softened by 'about' or match 11.1's printing.",
+      "rule": "formatting.md §7 (trailing zeros)",
+      "suggested_fix": "Print 143 and 72.5 (three figures, justified by K_i to three figures), or write 'about 140' and 'about 73'.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s112/src/ch11_02.tex",
+      "line": 446,
+      "quote": "the true $K_\\mathrm{M}$ by more than \\val{s112-mc-thr}\\% in \\val{s112-mc-out-lb}\\% of the runs, against \\val{s112-mc-out-nl}\\% for the nonlinear fit",
+      "problem": "The miss rates are Monte Carlo estimates (147 and 668 of 2,000 runs) with standard errors of 0.6 and 1.1 percentage points; over eight seeds they range 6.9-8.5% and 29.9-34.0%. '7.4%' claims a precision the simulation does not have (the writer note even says 7.3%, from a different rounding of 7.35). The claim itself is robust.",
+      "rule": "style_guide.md §4 (rounded to the figures the inputs justify)",
+      "suggested_fix": "Round the miss rates to one figure in the script ('about 7%' and '33%' or 'a third of the runs').",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s112/compute/ch11/ch11_02.py",
+      "line": 187,
+      "quote": "ax.text(0.5, 62, \"acid,\\npH 1\", ...); fig1-long: \"...catalyzed by acid at pH 1...\", \"...from 0 to about 150 kJ/mol...\", \"...at 298 kelvin.\"; fig2-long: \"...measurements at 298.15 kelvin...\"; CSV row \"acid-catalyzed, pH 1\"; KCAL = ... else 4.184",
+      "problem": "Numbers typed into strings instead of taken from the variables that hold them (pH1, T25, T_L, the y-axis limit); the values agree today but would not follow a change. The 4.184 fallback is a hand-typed constant that bypasses the registry (standards.cal_th exists, so the fallback never runs).",
+      "rule": "CLAUDE.md hard rule 1",
+      "suggested_fix": "Use f-strings with pH1, T25, T_L and the axis limit; read standards.cal_th without a fallback.",
+      "confidence": "high"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s112/compute/ch11/ch11_02.py",
+      "line": 214,
+      "quote": "The dashed curve, the path catalyzed by acid at pH 1, peaks at 99.4 kJ/mol.",
+      "problem": "99.4 is 131.4 minus a lowering known only to about 1 kJ/mol (32, from a one-figure enhancement 4e5), so the tenth is not meaningful. The 0.1 kJ/mol rule covers formation and reaction quantities, not this derived apparent barrier.",
+      "rule": "style_guide.md §4",
+      "suggested_fix": "Print 'about 99 kJ/mol' (round dG_cat to whole kJ/mol) in the long description.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N9",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s112/src/ch11_02_practice.tex",
+      "line": 35,
+      "quote": "Initial rates of \\emph{E.~coli} dihydropteroate synthase with its substrate pABA were measured at \\SI{\\val{s112-dh-c}}{\\degreeCelsius} ... gives a straight line with slope \\SI{\\val{s112-p5-slope}}{\\second} and intercept \\SI{\\val{s112-p5-icpt}}{\\litre\\second\\per\\micro\\mole}",
+      "problem": "The slope and intercept are constructed by the script from the published K_M and k_cat (the authors reported no double-reciprocal line), so the answer returns 7.83 rather than the stored 7.82. The wording presents a computed line as a measured plot.",
+      "rule": "packet §2 (measured against computed: say which)",
+      "suggested_fix": "Write 'The published constants correspond to a double-reciprocal line with slope ... and intercept ...' or 'Suppose a plot ... gives'.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N10",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s112/src/ch11_02.tex",
+      "line": 326,
+      "quote": "Compared at low substrate concentration, through $(k_\\mathrm{cat}/K_\\mathrm{M})/k_\\mathrm{non}$, the advantage of invertase is ${\\val{s112-inv-prof-m}\\times10^{\\val{s112-inv-prof-e}}}\\ \\mathrm{L\\,mol^{-1}}$.",
+      "problem": "Invertase's specificity constant (4.0e5, key s112-inv-spec) is computed but printed nowhere, although the writer note says it is printed; the reader must form it to follow 8e15. Printing it would also settle the 4.0 vs 4.2 question visibly (4.0e5 follows from the printed k_cat and K_M; 8e15 results either way).",
+      "rule": "packet §5 (print the value computed from the inputs you print)",
+      "suggested_fix": "Insert 'its specificity constant, 4.0 x 10^5 L mol-1 s-1 (\\val{s112-inv-spec-m}, -e),' before the proficiency.",
+      "confidence": "low"
+    }
+  ]
+}

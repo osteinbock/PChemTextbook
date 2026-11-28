@@ -1,0 +1,107 @@
+{
+  "checker": "build",
+  "section": "5.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_build.md": "2cf99a0fbd52ef4a26dfc5bc5f3631ad508a1efefb6b6c853db49883a0d13233",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/ch05/05-02/packet.md": "0efead913febf6075639fef8f4d76719478a5f6625d1fb183e70bc1de3b8a495"
+  },
+  "build_summary": {
+    "build_figures": "completed; ch05_02_jt.pdf, .svg, .csv regenerated 2026-11-12 13:31; PDF fonts ArialMT and Arial-ItalicMT (TrueType, Type0), SVG text kept as text",
+    "build_print": "lualatex x3 + makeindex completed; no Overfull boxes and no undefined references in the log; veraPDF: PASS book_print.pdf ua2",
+    "build_html": "LaTeXML: Conversion complete: No obvious problems; postprocess: Ch5.S2.html h1 1, box titles 4, leftovers 0",
+    "axe": "axe-core 4.14 via tools/axe/audit_all.js, FILTER /^(Ch5\\.S2|Ch5|Ch5\\.Sx\\d+|Chx\\d+(\\.Sx\\d+)?|idx)\\.html$/: 11 pages, 44 runs (320 px and 1000 px, details closed and open), 0 violations, 0 pages wider than 320 px",
+    "inner_overflow_check": "at 320 px, math elements extending past the inner edge of their box or paragraph: see B1-B3"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s52/src/ch05_02.tex",
+      "line": 387,
+      "quote": "\\frac{2a}{RT}&=\\frac{2\\times\\val{s52-ex-a}}{\\val{s52-R-lbar}\\times\\val{s52-T0}}\n    \\ \\mathrm{L\\,mol^{-1}}",
+      "problem": "In the HTML edition at 320 px the first line of this align* in Example 5.1 runs 34 px past the inner edge of the example box (math right edge at 312 px, page column ends at 294 px; screenshot shows 'L mol^-1' reaching the box border). The inversion-temperature line at line 400 (\\frac{2\\times...}{...\\times\\val{s52-ex-b}}\\ \\mathrm{K}) runs 18 px past. The page itself does not scroll sideways, so axe and the document-width test pass, but the equation spills out of its box on a phone.",
+      "rule": "spec/formatting.md (Equations must reflow at 320 px, WCAG 1.4.10)",
+      "suggested_fix": "Put the left side on its own line or drop the unit from the fraction line, for example 2a/RT on line 1, '&=\\frac{2\\times 1.3675}{0.083145\\times 298.15}' on line 2 and the result with its unit on line 3 (the text before the display already says the term comes out in liters per mole); the same for the T = 2a/(Rb) display.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s52/src/ch05_02.tex",
+      "line": 268,
+      "quote": "${}=\\SI{\\val{s52-T0}}{\\kelvin}\\times\\SI{\\val{s52-w-ratio}}{\\bar\\per\\kelvin}-\\SI{\\val{s52-p0}}{\\bar}$",
+      "problem": "This unbreakable inline piece in the Quick example is 4 px wider than the inner width of the box at 320 px, so it touches the box border on a phone.",
+      "rule": "spec/formatting.md (split long inline chains at relation signs)",
+      "suggested_fix": "Split it once more, for example before the minus sign: '${}=...\\times\\SI{...}{\\bar\\per\\kelvin}$ ${}-\\SI{...}{\\bar}$'.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s52/src/ch05_02_solutions.tex",
+      "line": 15,
+      "quote": "$(\\partial p/\\partial\\Vm)_T=-RT/(\\Vm-b)^2+2a/\\Vm^3$",
+      "problem": "In the solutions page (Chx1.Sx4.html, solution to E5.2) this inline chain is 286 px wide and runs 3 px past the text column at 320 px.",
+      "rule": "spec/formatting.md (split long inline chains at relation signs)",
+      "suggested_fix": "Split at the equals sign: '$(\\partial p/\\partial\\Vm)_T$ ${}=-RT/(\\Vm-b)^2+2a/\\Vm^3$'.",
+      "confidence": "high"
+    },
+    {
+      "id": "B4",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s52/compute/ch05/ch05_02.py",
+      "line": 319,
+      "quote": "ax.plot([Tinv_meas[\"N2\"]], [0], \"o\", color=GARNET, ms=4.2, zorder=5)",
+      "problem": "In the rendered figure (PDF zoomed at 600 dpi, and the SVG) the filled circle marking the measured inversion temperature (607 K) sits on top of the open circle at 600 K and the two merge into one blob, so the marker the caption points to is hard to pick out. The '607 K' label (xytext 560, -0.065) sits on the inward x tick at 600 K, and the '852 K' label (xytext 852, 0.09) ends against the right axis spine.",
+      "rule": "spec/figures_and_accessibility.md §3 (labels must not overlap curves, each other or the axes; look at the rendered image)",
+      "suggested_fix": "Move the 607 K label left or up (for example xytext near (520, -0.06) or above the zero line) and the 852 K label left (for example xytext (820, 0.09)); make the inversion marker distinct from the 600 K open circle, for example a larger filled marker drawn on the zero line with a short leader, or drop the 600 K open circle's overlap by offsetting the label leader.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B5",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s52/compute/ch05/ch05_02.py",
+      "line": 327,
+      "quote": "ax.text(190, 0.615, \"measured\", ...); alt text '...the measured values at 607 K'; long description 'Open circles, the measured values every 25 K'",
+      "problem": "The caption says the open circles are 'calculated from a reference equation of state fitted to measured data', while the in-figure label, the alt text, the long description and the CSV header ('Measured mu_JT') call them measured values. A screen-reader user gets a different account of the data than the caption gives.",
+      "rule": "spec/figures_and_accessibility.md §1 (model plots say so in the caption; measured data say 'measured') and §5",
+      "suggested_fix": "Make the four agree with the caption, for example 'reference values' or 'from measured data' in the label, alt text, long description and CSV header; or, if the science checker accepts 'measured' for NIST reference-EOS values, align the caption instead.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B6",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s52/compute/ch05/ch05_02.py",
+      "line": 339,
+      "quote": "w.writerow([\"Temperature/K\", \"Measured mu_JT/(K bar-1)\", \"Van der Waals mu_JT/(K bar-1)\"])",
+      "problem": "The CSV header becomes the column headers of the HTML data table in the long description; 'mu_JT' is read aloud as 'mu underscore J T'. Other figures name the quantity in words or as a symbol (for example 'Cp,m', 'f'). The measured column is also empty for 725–900 K, which a screen reader announces as blank cells.",
+      "rule": "spec/figures_and_accessibility.md §5 (long description and data table are literal text for the reader)",
+      "suggested_fix": "Use 'Measured Joule–Thomson coefficient/(K bar−1)' and 'Van der Waals Joule–Thomson coefficient/(K bar−1)' (or 'μJT'), and either write a dash or 'none' in the empty cells or end the measured column's range in the long description (it already says 150 to 700 K).",
+      "confidence": "medium"
+    },
+    {
+      "id": "B7",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s52/src/ch05_02.tex",
+      "line": 417,
+      "quote": "\\begin{figure}[!tb]",
+      "problem": "In the sandbox print build, Figure 5.1 is first referenced on page 57 but floats to the top of page 58, after the Chapter summary and among the exercises (log: '(./src/ch06_opener.tex [58<./figures/ch05_02_jt.pdf>]'). This is probably an artifact of Sections 5.3 and 5.4 being placeholders here; with real text after Section 5.2 it should land inside the chapter body.",
+      "rule": "spec/formatting.md §5 (figures float near their first reference)",
+      "suggested_fix": "No change now; recheck the figure's page after the chapter merge.",
+      "confidence": "low"
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "checker": "numbers",
+  "section": "registry ch11-12",
+  "status": "final (2026-11-13)",
+  "checked": "All 48 entries in work/ch11/registry_values.md were read in book/registry/data.json. Source checks: Svehla 1962 Table I(a) and I(b) (all 13 rows and their method codes match); Kestin 1984 Tables 1 and 3, 300 K rows, and Table a (match); Boushehri 1987 Table 1, 300 K row, and Table a (match); Wolfenden and Yuan 2008 Tables 1 and 2 (match); Vyas and Nidetzky 2023 (match); Angeli 2019 Table 1 (match); Venkatesan 2023 Table 1, all 6 rows (match); Azzan 2023 Table 8, all 9 rows (match); Songsaeng 2023 recipe and periods (match); Savtchenko and Rusakov 2007 sentences (match); Swaminathan 1997 abstract (match); Maneval 2023 Table 1 (match); BioNumbers 115123 (match); WebBook rows spot-checked at both ends: N2 isobar at 200, 300 and 700 K, He isotherm (all 11 rows), H2O isobar at 275, 300, 310 and 370 K, H2O at 298.15 and 310.15 K, CO2 kappa at 298.15 K (all match). Every derivation in the notes reproduces in a python -I scratch script (steric factors 0.53, 0.29, 0.0075; Eyring; kcat/K_M; competitive inhibition; Langmuir; Oregonator k1-k3, epsilon, epsilon', q; Schmidt numbers; Eucken ratios; D = v lambda/3; k_d; Stokes-Einstein; random walks; glutamate 0.61 us across 20 nm), except the points flagged below.",
+  "not_checked": "JPL Evaluation 20 (F + CH4, F + H2, OH + CH4): the PDF (about 20 MB) exceeds the fetch limit, so the A, E/R, T ranges, f and g, and the page and note numbers are not confirmed. The stored k(298 K) values do follow from the stored A and E/R. Scholarpedia 'Oregonator' (Field 2007): the site's TLS certificate has expired and the page could not be fetched, so Table 1 and the Figure 2 values were not read; the Oregonator values reproduce from the stored FKN values. Not open: the primary sources for invertase, trehalase and beta-amylase (Neumann and Lampen 1967; Lee et al. 2001; Wolfenden et al. 1998), Torres et al. 1994, Holz et al. 2000 (publisher refused), Jordan et al. 1956, Nielsen et al. 2004 and the Methods of Swaminathan et al. 1997. Helium entry: Kestin et al. head the helium column 'D(1.013 bar)' like the others and define D as the 'binary or self-diffusion coefficient', but validate helium only against 3He-4He binary diffusion (Fig. D5). rho D/eta = 1.48 for He against 1.34 for Ne and 1.31 for Ar from the same paper; the excess (1.10) matches the 3He-4He mass factor of 1.079. The agent's reading as 3He-4He interdiffusion is therefore supported, but it is an inference and not printed in the paper; the entry says so.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "units",
+      "severity": "should-fix",
+      "file": "book/registry/data.json",
+      "quote": "kinetics.BZ_reaction.fkn_rate_constants_field R4: \"kf\": 3000.0, \"kf_unit\": \"M-1 s-1\"; oregonator_parameters_field derive: k4 = kR4[H+] = 2400, \"k1-k4 and kc in M-1 s-1\"",
+      "problem": "The units do not close. If kR4 is in M-1 s-1, then k4 = kR4[H+] is in s-1, not M-1 s-1. k1 = kR3[H+]^2, k2 = kR2[H+] and k3 = kR5[H+] all come out in M-1 s-1. Either the source prints R4 as H+-dependent with kR4 in M-2 s-1, or k4 = kR4 = 3000 M-1 s-1 and the factor 0.8 is wrong.",
+      "rule": "checker_numbers.md (units and dimensions); formatting.md §7",
+      "suggested_fix": "Read Table 1 and the Figure 2 caption of the Scholarpedia article (or Field and Forsterling 1986), then correct either the stored unit of the R4 forward constant or the k4 derivation.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "book/registry/data.json",
+      "quote": "kinetics.carbonic_anhydrase_II.kcat_angeli derive: \"kcat/K_M = ... 1.5e8 L mol-1 s-1, within an order of magnitude of the diffusion limit k_d = 8RT/(3 eta) = 7.4e9 L mol-1 s-1\"",
+      "problem": "7.4e9/1.5e8 = 49. That is between one and two orders of magnitude, not within one. The registry notes (registry_values.md) correctly say 49 times and within two orders. A writer copying the registry derive would print a false comparison.",
+      "rule": "checker_numbers.md (derivations reproduce)",
+      "suggested_fix": "Change to: kcat/K_M = 1.5e8 L mol-1 s-1, about 50 times below k_d = 7.4e9 L mol-1 s-1.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "book/registry/data.json",
+      "quote": "species.H2O.self_diffusion_holz: {\"theta_C\": 37, \"D\": 3.1, \"extrapolated\": true}",
+      "problem": "The 37 degC value is not a Holz et al. measurement. The reproducing paper marks it 'extrapolated' without saying by whom or how. Holz et al. fitted their 0-100 degC data (a range that includes 37 degC) to a Speedy-Angell law. Their fit parameters (D0 = 1.635e-8 m2 s-1, TS = 215.05 K, gamma = 2.063, as implemented in chempy) give 2.299 (25 degC) and 2.594 (30 degC), reproducing the table, but 3.04e-9 m2 s-1 at 37 degC. That is 2% below 3.100, outside Holz's stated error (<1%). The source string attributes the row to Holz.",
+      "rule": "checker_numbers.md (value supported by its stated source)",
+      "suggested_fix": "Drop the 37 degC row, or relabel it as Maneval et al.'s extrapolated value. Better: obtain Holz's 35 and 40 degC table values, or use the Holz fit with its parameters stored and sourced.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "book/registry/data.json",
+      "quote": "kinetics.BZ_reaction.fkn_rate_constants_field / oregonator_parameters_field: source \"R. J. Field, 'Oregonator', Scholarpedia 2(5), 1386 (2007)\"",
+      "problem": "Scholarpedia is acceptable as a source: it is a curated, peer-reviewed open encyclopedia, and this article is by Field, a coauthor of the mechanism. But it is a secondary source for constants measured elsewhere, and the entry names no primary paper. The constants are the revised set (Tyson 1985; Field and Forsterling, J. Phys. Chem. 90, 5400 (1986)), not those of the original FKN paper (J. Am. Chem. Soc. 94, 8649 (1972)) or Field and Noyes (J. Chem. Phys. 60, 1877 (1974)). Those used much larger HBrO2 rate constants: with kR3 2.1, kR4 4e7, kR2 2e9 and kR5 1e4, q = 2kR3kR4/(kR2kR5) = 8.4e-6, matching the q = 8.375e-6 reported for Field and Noyes, against 7.62e-5 here. A writer who cites 'the FKN constants' or 'Field and Noyes 1974' with these numbers would be wrong.",
+      "rule": "checker_numbers.md (source supports the value); CLAUDE.md rule 1",
+      "suggested_fix": "Add the primary references (Field and Forsterling 1986; Tyson 1985) to the source string. Add a note that the 1972/1974 constants differ (q about 8.4e-6). Confirm the table against the Scholarpedia image once the site is reachable.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "book/registry/data.json",
+      "quote": "kinetics.carbonic_anhydrase_II.kcat_angeli = 1.4e6 s-1; K_M_angeli = 9.3 mmol L-1",
+      "problem": "Angeli et al. did not measure these values. Footnote d of their Table 1 takes them 'from Supuran' (a 2018 review), which in turn quotes an earlier measurement. The stored source is therefore third hand, and the pH of the measurement is unknown. The paper's own assay (pH 8.4, 25 degC) does not apply to the human values. The 25 degC in the conditions comes from the table title, which covers the authors' own assays.",
+      "rule": "checker_numbers.md (missing or vague source; conditions)",
+      "suggested_fix": "Identify the primary stopped-flow measurement for human CA II (for example Khalifah, J. Biol. Chem. 246, 2561 (1971), open at JBC) and store its kcat, K_M, pH and temperature. Otherwise mark pH and temperature as not stated for these values.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "book/registry/data.json",
+      "quote": "species.GFP_S65T.diffusion_saline_swaminathan derive: \"Stokes-Einstein hydrodynamic radius at 298.15 K in water: r = ... 2.82 nm\"",
+      "problem": "The measurement temperature is not stated (the entry was taken from the abstract only), but the derived radius assumes 298.15 K. The result depends on that assumption: 2.82 nm at 298.15 K, 2.59 nm at 295 K with the matching water viscosity, and 3.78 nm at 310.15 K. The full text is free in PMC.",
+      "rule": "checker_numbers.md (conditions)",
+      "suggested_fix": "Read the Methods of Swaminathan et al. 1997 for the FRAP temperature and saline composition, and store them. Until then, keep any Stokes-Einstein radius out of the text or state the assumed temperature.",
+      "confidence": "high"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "quote": "kinetics.sucrose_hydrolysis.uncatalyzed_wolfenden derive: \"Eyring k(298.15 K) = 6.0e-11 s-1 against the printed 5e-11 ...; t1/2 = ln 2/k = 4.4e2 years\"",
+      "problem": "The half-life of 440 years follows from the printed k = 5e-11 s-1 (439 years) and agrees with the paper's text. With the Eyring value of 6.0e-11 s-1 just quoted in the same sentence, it would be 366 years. As written, the k behind the half-life is ambiguous.",
+      "suggested_fix": "Write 't1/2 = ln 2/(5e-11 s-1) = 4.4e2 years (the printed k; the paper's text gives 440 years)'.",
+      "confidence": "high"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "quote": "kinetics.sucrose_hydrolysis.uncatalyzed_wolfenden row anhydrocellobiitol: dG_act_25C 37.9, dH_act 35.0, TdS_act_25C -2.5",
+      "problem": "The values are copied correctly, but the printed row is inconsistent in the source: dH - TdS = 35.0 + 2.5 = 37.5, not 37.9 kcal mol-1. Every other row closes. The entry notes the glucose inconsistency but not this one. The row comes from Baty and Sinnott, Can. J. Chem. 83, 1516 (2005), the paper's ref. 15.",
+      "suggested_fix": "Add a note to the conditions field, as for glucose; do not use this row for a Delta G = Delta H - T Delta S example.",
+      "confidence": "high"
+    },
+    {
+      "id": "N9",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "quote": "kinetics.collision_parameters.lennard_jones_svehla conditions: \"Values for H, F, O and OH are estimates (methods 2, 13, 16), not fits to data on those species\"",
+      "problem": "For H, sigma is method 2 ('Graphically determined using experimental viscosity data'), and Svehla lists an experimental viscosity reference for H (ref. 85). Only H's eps/k (method 23, quantum-mechanical) is not from H data. F, O and OH are estimates as stated. All 13 stored sigma, eps/k and method codes match Table I(a).",
+      "suggested_fix": "Write 'F, O and OH are estimates (methods 13, 15, 16); for H, sigma is from viscosity data (method 2) and eps/k is set equal to that of H2 (method 23)'.",
+      "confidence": "high"
+    },
+    {
+      "id": "N10",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "quote": "species.O2.diffusion_water_25C_bionumbers = 2120 um2 s-1",
+      "problem": "The value matches BioNumbers 115123, but BioNumbers is a secondary compilation, and the value has not been confirmed in Jordan, Ackerman and Berger (1956), which is not open. The entry documents this. The value is fine for an order-of-magnitude estimate; do not give it four significant figures in the text.",
+      "suggested_fix": "Round to two significant figures in compute scripts (2.1e-9 m2 s-1), or replace it with an open primary measurement if one is found.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N11",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "quote": "kinetics.BZ_reaction.recipe_songsaeng: \"KBr\": 0.02, \"CH2(COOH)2\": 0.1",
+      "problem": "The source prints 20 mM and 100 mM (and 77 mM, 8 mM). Converting to mol L-1 in JSON drops the trailing zeros, so a script would treat 0.1 as one significant figure where the source has 100 mM. The agent's own convention ('printed keeps a value as typeset where JSON or a unit change would alter it') was not applied here.",
+      "suggested_fix": "Add a 'printed' field: H2SO4 0.9 M, KBrO3 77 mM, KBr 20 mM, malonic acid 100 mM, Ce(NH4)2(NO3)6 8 mM, ferroin 0.05% (w/v).",
+      "confidence": "high"
+    }
+  ]
+}

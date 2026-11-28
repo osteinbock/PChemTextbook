@@ -1,0 +1,485 @@
+% Kapitel 25, Abschnitt 25.1 Die Boltzmann-Verteilung (deutsche Übersetzung, 2026-11-22; aus
+% book/src/ch25_01.tex, commit 976908b). Jede Zahl kommt über \val{s251-...} aus compute/ch25/ch25_01.py.
+\section{Die Boltzmann-Verteilung}\label{sec-ch25-boltzmann}
+\keyidea{Teilen sich viele Moleküle eine feste Energie, so liegen fast alle Mikrozustände nahe bei
+einer einzigen Konfiguration, deren Besetzungen exponentiell mit der Energie abfallen; zwei Zustände
+enthalten Moleküle im Verhältnis $\mathrm{e}^{-\Delta\varepsilon/(k_\mathrm{B}T)}$.}
+Vier frühere Abschnitte stützten sich auf eine Regel, die keiner von ihnen bewiesen hat: Die Zahl der
+Moleküle in einem Zustand der Energie $\varepsilon$ ist proportional zu
+$\exp(-\varepsilon/(k_\mathrm{B}T))$. Die Regel bestimmte in Abschnitt~\ref{sec-ch11-collisions} den
+Anteil der energiereichen Stöße und in Abschnitt~\ref{sec-ch13-photons} die Energie eines
+Oszillators. Sie bestimmte auch die Besetzungen der Niveaus von Kohlenstoffmonoxid in
+Abschnitt~\ref{sec-ch22-light} und den kleinen Überschuss an Protonen, den ein NMR-Spektrometer in
+Abschnitt~\ref{sec-ch24-nuclear} nachweist. Zwei Fragen sind offen geblieben: warum die Besetzungen
+exponentiell mit der Energie abfallen sollten und nicht auf irgendeine andere Weise, und warum
+derselbe Faktor für Moleküle, Atome und Kernspins gleichermaßen gelten sollte. Beide Antworten
+ergeben sich aus dem Abzählen. Unter allen Möglichkeiten, eine feste Energie auf viele Moleküle
+aufzuteilen, liegen fast alle Mikrozustände nahe bei einer einzigen Konfiguration. Die Form
+dieser Konfiguration wird von der Umgebung festgelegt. Entnimmt ein Molekül der Umgebung die
+Energie $\Delta\varepsilon$, so wird die Zahl der Mikrozustände der Umgebung mit dem Faktor
+$\exp(-\Delta\varepsilon/(k_\mathrm{B}T))$ multipliziert.
+
+\subsection{Zwei Würfel}
+
+Ein Paar Würfel zeigt das Abzählen in seiner einfachsten Form. Wir machen die Würfel unterscheidbar:
+Einer ist rot, der andere blau. So unterscheidet sich eine rote \val{s251-dice-ex-r} mit einer blauen
+\val{s251-dice-ex-b} von einer roten \val{s251-dice-ex-b} mit einer blauen \val{s251-dice-ex-r}. In der Sprache von Abschnitt~\ref{sec-ch04-spontaneous} ist das
+geordnete Paar der Augenzahlen dann der Mikrozustand dieses kleinen Systems. Die Summe der
+Augenzahlen ist sein Makrozustand; ein Spieler, der nur die Summe abliest, hält nichts anderes fest.
+Jeder Würfel hat \val{s251-dice-faces} Seiten; nach der Abzählregel jenes Abschnitts gibt
+es für die beiden Würfel also
+$\val{s251-dice-faces}\times\val{s251-dice-faces}=\val{s251-dice-pairs}$ geordnete Paare. Bei
+fairen Würfeln ist jedes geordnete Paar gleich wahrscheinlich. Das entspricht bei den Würfeln der
+Grundannahme der statistischen Thermodynamik, dass jeder Mikrozustand eines abgeschlossenen Systems
+gleich wahrscheinlich ist.
+
+Die Summen reichen von \val{s251-dice-lo} bis \val{s251-dice-hi}, sind aber alles andere als gleich
+wahrscheinlich. Eine Summe von \val{s251-dice-lo} verlangt auf jedem Würfel eine
+\val{s251-dice-f1}; das ist ein einziges geordnetes Paar. Eine Summe von \val{s251-dice-top} lässt sich auf
+\val{s251-dice-top-w} Arten bilden, von roter \val{s251-dice-f1} und blauer \val{s251-dice-faces}
+bis zu roter \val{s251-dice-faces} und blauer \val{s251-dice-f1}. Die Zahl der geordneten Paare, die
+eine Summe ergeben, ist die Multiplizität dieser Summe. Ihre Wahrscheinlichkeit ist die
+Multiplizität, geteilt durch die \val{s251-dice-pairs} Paare. Eine Summe von \val{s251-dice-top} erscheint also mit
+der Wahrscheinlichkeit $\val{s251-dice-top-w}/\val{s251-dice-pairs}=\val{s251-dice-top-p}$, eine
+Summe von \val{s251-dice-lo} oder \val{s251-dice-hi} dagegen nur mit
+$\val{s251-dice-end-w}/\val{s251-dice-pairs}=\val{s251-dice-end-p}$. Die mittlere Summe gewinnt
+nicht, weil irgendeine Seite bevorzugt wäre, sondern weil sie sich auf die meisten Arten bilden
+lässt.
+
+Beim Schritt zu Molekülen tritt an die Stelle jedes Teils der Würfel sein molekulares Gegenstück.
+Aus den Würfeln werden Moleküle, und aus den Seiten werden die Energieniveaus, die jedes Molekül
+besetzen kann (Abschnitt~\ref{sec-ch13-discrete}). Die Gesamtenergie eines abgeschlossenen Systems
+ist fest; diese Bedingung gab es bei den Würfeln nicht. Unter den Anordnungen, die ihr genügen,
+halten wir nur fest, wie viele Moleküle jedes Niveau besetzen. Diese Besetzungen übernehmen die
+Rolle der Summe bei den Würfeln. Die Zahl $W$ der Mikrozustände eines solchen Satzes von
+Besetzungen entscheidet, welcher Satz gewinnt, so wie die Zahl der geordneten Paare entschied, welche
+Summe gewann. Die Moleküle in den beiden Hälften eines Kastens in
+Abbildung~\ref{fig-ch04-spo-four} wurden ebenso abgezählt, und ihre gleichmäßige Aufteilung gewann
+aus demselben Grund wie die mittlere Summe der Würfel.
+
+\subsection{Moleküle auf einer Leiter von Niveaus}
+
+Eine \term{Konfiguration} gibt an, wie viele Moleküle jedes Niveau besetzen, und zu jeder
+Konfiguration gehören viele Mikrozustände. Wir nehmen $N$ Moleküle mit den Energieniveaus
+$\varepsilon_0$, $\varepsilon_1$, $\varepsilon_2$ und so weiter. Die Besetzung $N_i$ des Niveaus $i$
+ist die Zahl der Moleküle darin; der Index $i$ der Niveaus tritt an die
+Stelle des L, mit dem Gl.~\ref{eq-ch04-spo-binom} in $N_\mathrm{L}$ die linke Hälfte des Kastens bezeichnete. Der Satz der
+Besetzungen $N_0$, $N_1$, $N_2,\ldots$ legt die Konfiguration fest. Ein Mikrozustand gibt
+zusätzlich an, welches Molekül in welchem Niveau ist, so wie ein Mikrozustand der Würfel angibt,
+welcher Würfel welche Seite zeigt. Drei Moleküle, die sich ein Energiequant teilen, haben zum
+Beispiel nur die eine Konfiguration (\val{s251-tiny-c}), mit zwei Molekülen im Grundniveau und einem
+im nächsten. Sie hat \val{s251-tiny-w} Mikrozustände, einen für jedes Molekül, das das Quant tragen
+könnte. Wir zählen die Moleküle als unterscheidbar, wie die Würfel durch ihre Farben; Moleküle in
+einem Kristall oder auf den Plätzen einer Oberfläche lassen sich daran unterscheiden, wo sie sitzen.
+
+Nicht jede Konfiguration ist erlaubt, denn zwei Bedingungen schränken die Besetzungen ein. Ihre
+Summe muss die Zahl der Moleküle ergeben, und die Energien der Moleküle müssen zusammen die feste
+Gesamtenergie $E$ ergeben,
+\begin{align*}
+  \sum_i N_i &= N,\\
+  \sum_i N_i\varepsilon_i &= E.
+\end{align*}
+Die Zahl der Mikrozustände, die eine Konfiguration verwirklichen, ist ihr \term{statistisches
+Gewicht} (engl. \engl{\textit{weight}}),
+\begin{eqchain}
+  W&=\frac{N!}{N_0!\,N_1!\,N_2!\cdots}\eqbreak
+   &=\frac{N!}{\prod_i N_i!},
+  \label{eq-ch25-bol-weight}
+\end{eqchain}
+wobei das Produktzeichen $\prod_i$ für die Multiplikation dasselbe leistet wie $\sum_i$ für die Addition.
+Die Abzählung folgt der Überlegung zu Gl.~\ref{eq-ch04-spo-binom}. Wir stellen die $N$ Moleküle in
+einer der $N!$ möglichen Reihenfolgen auf ($N!$, gelesen „$N$ Fakultät“, ist das Produkt
+$1\times2\times\cdots\times N$) und setzen die ersten $N_0$ von ihnen in Niveau 0, die nächsten
+$N_1$ in Niveau 1 und so weiter. Reihenfolgen, die sich nur innerhalb eines Niveaus unterscheiden,
+ergeben denselben Mikrozustand, also teilen wir durch $N_0!$, durch $N_1!$ und so weiter. Ein leeres
+Niveau trägt $0!=1$ bei und fällt heraus. Die Abzählung sagt nur, welches Molekül in welchem Niveau
+ist; sie ist also gleich der Zahl der Mikrozustände, wenn jedes Niveau ein einzelner Zustand ist, wie
+auf der äquidistanten Leiter eines Oszillators. Für zwei Niveaus mit $N_1=N-N_0$ wird
+Gl.~\ref{eq-ch25-bol-weight} zu $N!/[N_0!\,(N-N_0)!]$. Das ist die Abzählung von
+Gl.~\ref{eq-ch04-spo-binom}, mit Niveau 0 anstelle der linken Hälfte des Kastens.
+
+\subsection{Eine Konfiguration überwiegt}
+
+Die Konfigurationen mit derselben Gesamtenergie haben sehr verschiedene Gewichte, schon in einem
+System aus wenigen Molekülen. Als Modell, das klein genug ist, um es von Hand abzuzählen, nehmen wir
+sieben Moleküle, die sich vier Energiequanten auf einer äquidistanten Leiter teilen; dieses Modell hat fünf
+Konfigurationen. Beispiel~\ref{ex-ch25-bol-ladder} zählt ihre Mikrozustände ab, und
+Abbildung~\ref{fig-ch25-bol-weights} zeigt das Ergebnis.
+
+\begin{example}{Sieben Moleküle teilen sich vier Quanten}
+\label{ex-ch25-bol-ladder}
+Sieben Moleküle sitzen auf den Plätzen eines Modellkristalls, und jedes hat eine äquidistante Leiter
+von Niveaus bei $0$, $\Delta\varepsilon$, $2\Delta\varepsilon$ und so weiter. Zusammen tragen sie
+vier Quanten, also die Energie $\val{s251-we-Q}\,\Delta\varepsilon$. Welche Konfiguration hat die
+meisten Mikrozustände, und wie nahe kommen ihre Besetzungen einer Exponentialfunktion?
+
+\step{Vorgehen} Alle Möglichkeiten auflisten, die vier Quanten auf die Moleküle zu verteilen, die
+Besetzungen jeder Konfiguration aufschreiben und ihre Mikrozustände mit
+Gl.~\ref{eq-ch25-bol-weight} abzählen. Dann die Besetzungen aufeinanderfolgender Niveaus in der
+Konfiguration größten Gewichts vergleichen.
+
+\step{Lösung} Ein Molekül kann alle vier Quanten tragen (Besetzungen \val{s251-we-c1}, von Niveau 0
+an aufwärts), oder eines kann drei tragen und ein anderes eins (\val{s251-we-c2}). Zwei können je
+zwei tragen (\val{s251-we-c3}), eines kann zwei und zwei andere je eins tragen (\val{s251-we-c4}),
+oder vier können je eins tragen (\val{s251-we-c5}). Mit $\val{s251-we-N}!=\val{s251-we-Nfact}$ ist
+\begin{align*}
+  W(\val{s251-we-c1}) &= \frac{\val{s251-we-N}!}{\val{s251-we-den1}} = \val{s251-we-w1},\\
+  W(\val{s251-we-c2}) &= \frac{\val{s251-we-N}!}{\val{s251-we-den2}} = \val{s251-we-w2},\\
+  W(\val{s251-we-c3}) &= \frac{\val{s251-we-N}!}{\val{s251-we-den3}} = \val{s251-we-w3},\\
+  W(\val{s251-we-c4}) &= \frac{\val{s251-we-N}!}{\val{s251-we-den4}} = \val{s251-we-w4},\\
+  W(\val{s251-we-c5}) &= \frac{\val{s251-we-N}!}{\val{s251-we-den5}} = \val{s251-we-w5}.
+\end{align*}
+Die Gewichte ergeben zusammen \val{s251-we-tot} Mikrozustände, und die Konfiguration
+(\val{s251-we-best}) allein enthält \val{s251-we-best-w} davon; sie tritt also mit der Wahrscheinlichkeit
+\val{s251-we-best-p} auf. Das ist \val{s251-we-factor}-mal so viel wie das Gewicht der Konfiguration, in
+der ein Molekül die ganze Energie trägt. Die Besetzungen \val{s251-we-best-n0}, \val{s251-we-best-n1} und
+\val{s251-we-best-n2} der Konfiguration größten Gewichts werden von Stufe zu Stufe mit
+demselben Faktor \val{s251-we-best-ratio-frac} multipliziert, wie bei einer Exponentialfunktion. Die
+Übereinstimmung ist allerdings nur grob. Das nächsthöhere Niveau ist leer, während eine
+Exponentialfunktion dort ein halbes Molekül hinsetzen würde, und sieben ganze Moleküle können keiner
+glatten Kurve folgen.
+
+\step{Jetzt Sie} Dieselben sieben Moleküle tragen ein Quant mehr, insgesamt fünf. Welche
+Konfiguration hat das größte Gewicht, und mit welcher Wahrscheinlichkeit tritt sie auf?
+[Ergebnis: (\val{s251-yt-best}), mit $W=\val{s251-yt-best-w}$ von \val{s251-yt-tot} Mikrozuständen,
+also die Wahrscheinlichkeit \val{s251-yt-best-p}]
+\end{example}
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch25_01_weights}{\val{s251-fig2-alt}}{\val{s251-fig2-long}}
+  \caption{Eine Konfiguration von sieben Molekülen mit vier Quanten überwiegt jede der vier anderen
+  und enthält \val{s251-we-best-w} aller \val{s251-we-tot} Mikrozustände. Aufgetragen ist das
+  Gewicht $W$ jeder Konfiguration, berechnet mit Gl.~\ref{eq-ch25-bol-weight}. Jede Konfiguration
+  ist durch ihre Besetzungen $N_0$, $N_1$, $N_2,\ldots$ vom Grundniveau aufwärts bezeichnet. Die
+  wahrscheinlichste Konfiguration ist der dunkle Balken.}
+  \label{fig-ch25-bol-weights}
+\end{figure}
+
+Die Konfiguration größten Gewichts ist ein Kompromiss zwischen zwei Tendenzen, die in
+entgegengesetzte Richtungen ziehen. Verteilen wir die Moleküle über viele Niveaus, so wächst $W$,
+weil die Fakultäten im Nenner von Gl.~\ref{eq-ch25-bol-weight} am kleinsten sind, wenn kein Niveau
+viele Moleküle enthält. Jedes Molekül in einem höheren Niveau verbraucht jedoch einen Teil der festen
+Energie, und die Energie ist schnell aufgebraucht, wenn viele Moleküle hoch steigen. Die
+Konfiguration größten Gewichts hält daher die meisten Moleküle unten und dünnt die höheren Niveaus
+Stufe für Stufe aus. Konzentrieren wir in Beispiel~\ref{ex-ch25-bol-ladder} die Energie auf ein
+Molekül, so bleiben \val{s251-we-c1-n0} Moleküle im Grundniveau zusammengedrängt. Verteilen wir die Energie
+dagegen als einzelne Quanten auf \val{s251-we-c5-n1} Moleküle, so drängen sich diese alle im ersten
+Niveau, und beide Konfigurationen haben ein kleineres Gewicht als der Kompromiss.
+
+Die Vorherrschaft einer Konfiguration wächst rasch mit der Zahl der Moleküle, und ein Logarithmus
+zeigt, warum. Nach den Regeln $\ln(a/b)=\ln a-\ln b$ und $\ln(ab)=\ln a+\ln b$ für den
+Logarithmus eines Quotienten und eines Produkts folgt aus Gl.~\ref{eq-ch25-bol-weight} die
+Beziehung $\ln W=\ln N!-\sum_i\ln N_i!$. Für große Besetzungen lässt sich dann jede Fakultät durch
+eine glatte Funktion ersetzen.
+\begin{mathnote}
+Die Stirling-Formel, $\ln N!\approx N\ln N-N$ (Abschnitt~\ref{sec-ch07-ideal}), weicht für
+$N=\val{s251-st-N0}$ um \val{s251-st-7-pct}\,\% ab, für $N=\val{s251-st-N1}$ um
+\val{s251-st-70-pct}\,\% und für $N=\val{s251-st-N2}$ um \val{s251-st-700-pct}\,\%; für kleine
+Zahlen wie die Besetzungen von Beispiel~\ref{ex-ch25-bol-ladder} ist sie also schlecht.
+\end{mathnote}
+Auf jede Fakultät angewandt, wie bei der Abzählung der Mischung in Abschnitt~\ref{sec-ch07-ideal},
+ergibt sie
+\begin{align*}
+  \ln W &\approx N\ln N-N-\sum_i(N_i\ln N_i-N_i)\\
+        &= N\ln N-\sum_i N_i\ln N_i\\
+        &= -\sum_i N_i\ln\frac{N_i}{N}\\
+        &= -N\sum_i\frac{N_i}{N}\ln\frac{N_i}{N}.
+\end{align*}
+Die Terme $-N$ und $+\sum_iN_i$ der ersten Zeile fallen heraus, weil $\sum_iN_i=N$ ist; das
+ergibt die zweite Zeile. Schreiben wir $N\ln N$ als $\sum_iN_i\ln N$ und fassen jedes Paar von
+Logarithmen mit $\ln a-\ln b=\ln(a/b)$ zusammen, so erhalten wir die dritte, und mit
+$N_i=(N_i/N)\,N$ die vierte. Bei festen Anteilen $N_i/N$ ändert sich die Summe in der letzten Zeile
+nicht, $\ln W$ wächst also proportional zu $N$. Ergeben die Anteile zweier Konfigurationen
+verschiedene Werte dieser Summe, so unterscheiden sich ihre Werte von $\ln W$ daher um einen Betrag,
+der proportional zu $N$ ist. Weil $W=\mathrm{e}^{\ln W}$ ist, wächst das Verhältnis ihrer Gewichte
+exponentiell mit der Zahl der Moleküle.
+
+Was das für die Besetzung des Grundniveaus bedeutet, zeigt Abbildung~\ref{fig-ch25-bol-narrow}.
+Systeme aus \val{s251-nar-n70} Molekülen mit \val{s251-nar-q70} Quanten und aus \val{s251-nar-n700}
+Molekülen mit \val{s251-nar-q700} Quanten haben dieselbe Energie pro Molekül wie
+Beispiel~\ref{ex-ch25-bol-ladder}. Bei \val{s251-nar-n70} Molekülen haben \val{s251-nar-share70}\,\%
+aller Mikrozustände einen Anteil $N_0/N$ im Grundniveau, der um höchstens \val{s251-nar-band} vom
+wahrscheinlichsten Anteil abweicht. Bei \val{s251-nar-n700} Molekülen gilt das für alle außer
+\val{s251-nar-miss700}\,\%. Bei einem Mol Moleküle betrachten wir die Mikrozustände, deren Besetzung des
+Grundniveaus um \val{s251-mole-dev}\,\% der Moleküle hinter der wahrscheinlichsten zurückbleibt. Sie sind um
+den Faktor $10^{\val{s251-mole-lg-m}\times10^{\val{s251-mole-lg-e}}}$ seltener als die Mikrozustände am
+Maximum. Dieselbe Verengung zeigte sich für Moleküle in zwei Hälften eines Kastens in
+Abbildung~\ref{fig-ch04-spo-narrow}; hier legt sie fest, wie sich die Moleküle einer Probe über ihre
+Energieniveaus verteilen.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch25_01_narrow}{\val{s251-fig3-alt}}{\val{s251-fig3-long}}
+  \caption{Mit wachsender Zahl der Moleküle wird die Besetzung des Grundniveaus scharf. Aufgetragen
+  ist die Zahl der Mikrozustände mit $N_0$ der $N$ Moleküle im Grundniveau, bezogen auf ihren
+  größten Wert, gegen $N_0/N$. Die Rechnung gilt für \val{s251-nar-q7} Quanten pro \val{s251-nar-n7}
+  Moleküle auf einer äquidistanten Leiter. Sie verwendet Gl.~\ref{eq-ch25-bol-weight}, summiert über
+  die Konfigurationen, für $N=\val{s251-nar-n7}$ (durchgezogen, Kreise), \val{s251-nar-n70}
+  (gestrichelt) und \val{s251-nar-n700} (strichpunktiert). Die gepunktete Linie markiert den Anteil,
+  den die Boltzmann-Verteilung, Gl.~\ref{eq-ch25-bol-dist}, bei derselben Energie ergibt.}
+  \label{fig-ch25-bol-narrow}
+\end{figure}
+
+Demnach sind die Besetzungen einer makroskopischen Probe scharf, weil die Konfiguration mit dem
+größten Gewicht und die Konfigurationen in ihrer Nähe fast alle Mikrozustände enthalten. Diese
+Konfiguration ist die \term{wahrscheinlichste Konfiguration}, und für jede Messung, die wir vornehmen
+können, ist sie der Gleichgewichtszustand. Es bleibt, ihre Form zu finden, ohne die Konfigurationen
+eines Mols von Molekülen aufzulisten. Herleitung~\ref{der-ch25-bol-lagrange} geht einen Weg über die Methode der
+Lagrange-Multiplikatoren: Sie macht $\ln W$ so groß, wie die beiden Bedingungen es
+zulassen. Der Rest des Abschnitts erreicht dieselbe Form auf einem kürzeren Weg, über die Umgebung
+eines einzelnen Moleküls, und braucht die Herleitung nicht.
+
+\begin{derivation}{Die wahrscheinlichste Konfiguration mit Lagrange-Multiplikatoren}
+\label{der-ch25-bol-lagrange}
+Wir nehmen an, dass jedes Niveau ein einzelner Zustand ist, wie Gl.~\ref{eq-ch25-bol-weight}
+voraussetzt, und dass die Besetzungen groß genug für die Stirling-Form von $\ln W$ sind. Die
+wahrscheinlichste Konfiguration macht $\ln W$ so groß, wie die beiden Bedingungen $\sum_iN_i=N$ und
+$\sum_iN_i\varepsilon_i=E$ es zulassen.
+
+Ohne Nebenbedingungen kann eine Funktion mehrerer Variablen ein Maximum nur dort haben, wo ihre
+partielle Ableitung (Abschnitt~\ref{sec-ch00-calculus}) nach jeder Variablen null ist.
+\begin{mathnote}
+Die partielle Ableitung $\partial F/\partial N_i$ ist die gewöhnliche Ableitung von $F$ nach $N_i$,
+bei der jede andere Besetzung festgehalten wird (Abschnitt~\ref{sec-ch00-calculus}).
+\end{mathnote}
+Hier können sich die Besetzungen nicht alle unabhängig voneinander ändern, weil jede Änderung beide
+Bedingungen einhalten muss; die Ableitungen von $\ln W$ müssen am Maximum also nicht verschwinden.
+Die Methode von Lagrange zieht jede Bedingung, mit einer Konstanten multipliziert, von der Funktion
+ab. Mit den \term{Lagrange-Multiplikatoren} $\alpha$ für die Zahl der Moleküle und $\beta$ für die
+Energie bilden wir
+\begin{eqchain*}
+  F&=\ln W-\alpha\sum_iN_i\eqbreak
+   &\quad-\beta\sum_iN_i\varepsilon_i.
+\end{eqchain*}
+Jede Konfiguration, die die Bedingungen erfüllt, hat $F=\ln W-\alpha N-\beta E$; unter diesen
+Konfigurationen unterscheiden sich $F$ und $\ln W$ also nur um eine Konstante und haben ihr Maximum
+an derselben Stelle. Wir wählen $\alpha$ und $\beta$ so, dass die partiellen Ableitungen von $F$
+nach $N_0$ und $N_1$ dort verschwinden. Ändern wir dann irgendeine andere Besetzung und führen $N_0$
+und $N_1$ so nach, dass die Bedingungen erhalten bleiben, so ändert sich $F$ nur über die
+Ableitung von $F$ nach dieser Besetzung. Am Maximum muss diese Änderung verschwinden. Am Maximum
+gilt daher $\partial F/\partial N_i=0$ für jedes Niveau $i$, mit einem Multiplikator für jede
+Bedingung.
+
+In der Stirling-Form $\ln W=N\ln N-\sum_jN_j\ln N_j$ ist die Gesamtzahl $N$ selbst die Summe der
+Besetzungen; wächst $N_i$ um eins, so wächst also auch $N$ um eins. Mit
+$\mathrm{d}(x\ln x)/\mathrm{d}x=\ln x+1$ (Produktregel) ist
+\begin{align*}
+  &\frac{\partial\ln W}{\partial N_i}\\
+  &\quad=(\ln N+1)-(\ln N_i+1)\\
+  &\quad=-\ln\frac{N_i}{N},
+\end{align*}
+und $\partial F/\partial N_i=0$ wird zu $-\ln(N_i/N)-\alpha-\beta\varepsilon_i=0$, also
+\[
+  \frac{N_i}{N}=\mathrm{e}^{-\alpha}\,\mathrm{e}^{-\beta\varepsilon_i}.
+\]
+Die Besetzungen der wahrscheinlichsten Konfiguration fallen exponentiell mit der Energie ab. Die
+Bedingung $\sum_iN_i=N$ legt $\mathrm{e}^{-\alpha}$ als $1/(\sum_j\mathrm{e}^{-\beta\varepsilon_j})$
+fest, und die Energiebedingung legt $\beta$ für eine gegebene Energie pro Molekül fest.
+
+Der Multiplikator $\beta$ hat auch eine eigene Bedeutung. Steigt die Energie bei festem $N$ um
+$\mathrm{d}E$, so verschiebt sich die wahrscheinlichste Konfiguration, und $\ln W$ ändert sich um
+$\sum_i(\partial\ln W/\partial N_i)\,\mathrm{d}N_i$
+${}=\sum_i(\alpha+\beta\varepsilon_i)\,\mathrm{d}N_i$. Die Bedingungen ergeben
+$\sum_i\mathrm{d}N_i=0$ und $\sum_i\varepsilon_i\,\mathrm{d}N_i=\mathrm{d}E$, also ist
+$\mathrm{d}\ln W=\beta\,\mathrm{d}E$, und $\beta$ ist der Zuwachs von $\ln W$ pro Joule. In einer
+großen Probe liegen fast alle Mikrozustände nahe der wahrscheinlichsten Konfiguration, sodass das
+$\ln W$ dieser Konfiguration als $S/k_\mathrm{B}$ dienen kann (Gl.~\ref{eq-ch04-spo-boltzmann}). Bei festen Niveaus, und
+damit festem Volumen, wird die Energie als Wärme zugeführt, und es gilt $\mathrm{d}S=\mathrm{d}E/T$
+(Gl.~\ref{eq-ch04-ent-def}). Daher ist $k_\mathrm{B}\beta=1/T$ oder $\beta=1/(k_\mathrm{B}T)$ mit der Einheit
+$\mathrm{J^{-1}}$, sodass jeder Exponent $\beta\varepsilon_i$ eine reine Zahl ist. Der Weg von
+Herleitung~\ref{der-ch25-bol-ratio} erreicht dieselbe Exponentialfunktion und dasselbe $\beta$ über
+die Umgebung eines einzelnen Moleküls.
+\end{derivation}
+
+\subsection{Besetzungen aus einem Verhältnis}
+
+Die Form folgt aus einer Abkürzung, die überhaupt keine Konfigurationen auflistet. Wir verfolgen ein
+einzelnes Molekül und behandeln alles, womit es Energie austauscht, als seine Umgebung. Für ein
+Molekül in einem Gas sind das alle anderen Moleküle, und bei einem gelösten Stoff gehört das
+Lösungsmittel dazu. Ein Molekül, das von Niveau $j$ in Niveau $i$ aufsteigt, entnimmt der Umgebung
+die Energiedifferenz, und die Zahl der Mikrozustände der Umgebung wird mit dem Faktor
+$\exp(-\Delta\varepsilon/(k_\mathrm{B}T))$ multipliziert. Die Schritte von
+Herleitung~\ref{der-ch25-bol-ratio} machen aus diesem Faktor das Verhältnis zweier Besetzungen,
+\begin{equation}
+  \frac{N_i}{N_j}=\frac{g_i}{g_j}\,\mathrm{e}^{-(\varepsilon_i-\varepsilon_j)/k_\mathrm{B}T},
+  \label{eq-ch25-bol-ratio}
+\end{equation}
+wobei $g_i$ die Entartung des Niveaus $i$ ist (Abschnitt~\ref{sec-ch15-tunneling}), also die Zahl
+der Zustände mit seiner Energie, und $T$ die Temperatur der Umgebung.
+
+\begin{derivation}{Zwei Besetzungen aus der Abzählung der Umgebung}
+\label{der-ch25-bol-ratio}
+Wir machen drei Annahmen. (1)~Das Molekül und seine Umgebung sind zusammen abgeschlossen, mit einer
+festen Energie $E$, und jeder Mikrozustand des Ganzen ist gleich wahrscheinlich
+(Abschnitt~\ref{sec-ch04-spontaneous}). (2)~Die Umgebung ist so groß, dass sich ihre Temperatur $T$ nicht
+ändert, wenn sie die Energie für einen Schritt des Moleküls aufnimmt oder abgibt; sie bleibt
+im inneren Gleichgewicht, und der Austausch ist für sie reversibel. (3)~Jeder Zustand des Moleküls
+lässt sich mit jedem Mikrozustand der Umgebung kombinieren (die Abzählregel von
+Abschnitt~\ref{sec-ch04-spontaneous}).
+
+Wir betrachten zuerst zwei Niveaus $i$ und $j$ mit je einem Zustand. Ist das Molekül im Zustand der
+Energie $\varepsilon_i$, so hat die Umgebung die Energie $E-\varepsilon_i$ und
+$W_\mathrm{Umg}(E-\varepsilon_i)$ Mikrozustände. Weil sich jeder Zustand des Moleküls mit jedem von
+ihnen kombiniert (Annahme~3), hat das Ganze ebenso viele Mikrozustände mit dem Molekül in diesem
+Zustand. Jeder Mikrozustand des Ganzen ist gleich wahrscheinlich (Annahme~1), also ist die
+Wahrscheinlichkeit, das Molekül dort anzutreffen, proportional zu dieser Zahl. Jedes Molekül
+verbringt diesen Anteil seiner Zeit in dem Zustand. In einer großen Probe liegt der Anteil $N_i/N$
+der Moleküle in dem Zustand daher in jedem Augenblick nahe bei dieser Wahrscheinlichkeit, wie die
+Verengung in Abbildung~\ref{fig-ch25-bol-narrow} zeigt, und es gilt
+\[
+  \frac{N_i}{N_j}=\frac{W_\mathrm{Umg}(E-\varepsilon_i)}{W_\mathrm{Umg}(E-\varepsilon_j)}.
+\]
+Steigt das Molekül vom Zustand bei $\varepsilon_j$ in den bei $\varepsilon_i$ auf, so gibt die
+Umgebung die Energie $\Delta\varepsilon=\varepsilon_i-\varepsilon_j$ als Wärme ab. Weil sie groß
+ist, gibt sie diese reversibel und bei der konstanten Temperatur $T$ ab (Annahme~2). Setzen wir in
+Gl.~\ref{eq-ch04-ent-def} die von der Umgebung aufgenommene Wärme gleich $-\Delta\varepsilon$, so
+ergibt sich für die Entropieänderung der Umgebung $\Delta S_\mathrm{Umg}=-\Delta\varepsilon/T$.
+\begin{mathnote}
+Die Exponentialfunktion und der natürliche Logarithmus machen einander rückgängig, also lässt sich
+$S=k_\mathrm{B}\ln W$ (Gl.~\ref{eq-ch04-spo-boltzmann}) nach der Zahl auflösen,
+$W=\exp(S/k_\mathrm{B})$. Weil $\mathrm{e}^a/\mathrm{e}^b=\mathrm{e}^{a-b}$ ist, multipliziert eine
+Änderung $\Delta S$ die Zahl $W$ mit $\exp(\Delta S/k_\mathrm{B})$, gleichgültig, wie groß $W$
+vorher war.
+\end{mathnote}
+Die Zahl der Mikrozustände der Umgebung wird daher mit $\exp(\Delta S_\mathrm{Umg}/k_\mathrm{B})$
+${}=\exp(-\Delta\varepsilon/(k_\mathrm{B}T))$ multipliziert, und
+\[
+  \frac{N_i}{N_j}=\mathrm{e}^{-(\varepsilon_i-\varepsilon_j)/k_\mathrm{B}T}.
+\]
+Hier kommt es auf Annahme~(2) an. In einer kleinen Umgebung würde sich die Temperatur ändern,
+während sie die Energie des Schritts abgibt, und der Faktor wäre keine einzelne Exponentialfunktion
+des Schritts mehr. Ein Niveau $i$ aus $g_i$ Zuständen gleicher Energie enthält das $g_i$-Fache der
+Besetzung eines seiner Zustände, weil jeder seiner Zustände mit derselben Wahrscheinlichkeit besetzt
+ist; das ergibt Gl.~\ref{eq-ch25-bol-ratio}. Der Exponent ist eine Energie geteilt durch
+$k_\mathrm{B}T$, in $\mathrm{J}/(\mathrm{J\,K^{-1}}\times\mathrm{K})$, also eine reine Zahl, wie es
+ein Exponent sein muss.
+\end{derivation}
+
+In seinen Grenzfällen liefert das Verhältnis von Gl.~\ref{eq-ch25-bol-ratio} das Erwartete. Zwei
+Niveaus gleicher Energie enthalten Moleküle im Verhältnis $g_i/g_j$ der Zahl ihrer Zustände. Für
+$T\to\infty$ geht der Exponent gegen null, und das Verhältnis nähert sich bei jedem Abstand dem Wert
+$g_i/g_j$; für $T\to0$ verschwindet die Exponentialfunktion, und das obere Niveau leert sich. Weil
+das Verhältnis nur von der Differenz der beiden Energien abhängt, fällt der Nullpunkt, von dem aus
+die Energien gemessen werden, heraus.
+
+\subsection{Die Herkunft des Faktors \texorpdfstring{$1/T$}{1/T}}
+
+Die Temperatur im Exponenten ist die der Umgebung, und sie geht über Gl.~\ref{eq-ch04-ent-def} ein,
+also über die Entropie, die der Umgebung mit der abgegebenen Wärme verloren geht. Als Abzählung gelesen,
+besagt Herleitung~\ref{der-ch25-bol-ratio}: Gibt die Umgebung Energie ab, so teilt jedes
+$k_\mathrm{B}T$ davon die Zahl ihrer Mikrozustände durch den Faktor $\mathrm{e}$, gleichgültig, woraus
+sie besteht. In Abschnitt~\ref{sec-ch04-spontaneous} haben wir festgestellt, dass die von der Umgebung
+gewonnene Entropie genau wie $1/T$ von ihrer Temperatur abhängt. Für die Zahl der Mikrozustände
+bedeutet diese Aussage die Teilung durch $\mathrm{e}$ pro $k_\mathrm{B}T$. Ein Schritt von
+einem $k_\mathrm{B}T$ kostet den Faktor \val{s251-cost-1}, ein Schritt von
+\val{s251-cost-5x}~$k_\mathrm{B}T$ den Faktor \val{s251-cost-5}. In einer kalten Umgebung ist ein
+gegebener Schritt $\Delta\varepsilon$ ein Vielfaches von $k_\mathrm{B}T$, und das obere Niveau bleibt
+fast leer. In einer heißen Umgebung ist derselbe Schritt ein kleiner Bruchteil von $k_\mathrm{B}T$,
+und die Besetzungen nähern sich dem Verhältnis der Zahlen von Zuständen.
+
+Die Kombination $1/(k_\mathrm{B}T)$ kehrt in der ganzen statistischen Thermodynamik wieder und hat ein
+eigenes Symbol,
+\begin{equation}
+  \beta=\frac{1}{k_\mathrm{B}T},
+  \label{eq-ch25-bol-beta}
+\end{equation}
+mit der Einheit $\mathrm{J^{-1}}$. Die Entropie der Umgebung ist $k_\mathrm{B}\ln W_\mathrm{Umg}$;
+nimmt die Umgebung ein Joule Wärme auf, so steigt diese Entropie um $1/T$. Demnach ist $\beta$ der
+Zuwachs von $\ln W_\mathrm{Umg}$ pro aufgenommenem Joule Energie. Die Größe $\beta$ misst also, wie
+steil die Zahl der Mikrozustände der Umgebung mit ihrer Energie ansteigt. Damit nimmt
+Gl.~\ref{eq-ch25-bol-ratio} die Form
+$N_i/N_j=(g_i/g_j)\,\mathrm{e}^{-\beta(\varepsilon_i-\varepsilon_j)}$ an.
+
+\begin{misconception}
+\textit{Man meint leicht, die Temperatur sei eine Eigenschaft jedes einzelnen Moleküls, sodass ein
+schnelles Molekül in einem Gas ein heißes ist.}
+Ein einzelnes Molekül hat eine Energie, keine Temperatur. In Gl.~\ref{eq-ch25-bol-ratio} beschreibt
+$T$ die Umgebung, mit der das Molekül Energie austauscht. Über diese Umgebung beschreibt $T$ auch, wie sich eine große Zahl von
+Molekülen über ihre Niveaus verteilt. Dasselbe Molekül sitzt jetzt in einem hohen Niveau und nach
+seinem nächsten Stoß in einem tiefen, und $T$ legt nur fest, welchen Anteil der Zeit es in jedem
+verbringt. Das ist die molekulare Seite dessen, was Abschnitt~\ref{sec-ch01-speeds} über
+Geschwindigkeiten gesagt hat.
+\end{misconception}
+
+\subsection{Verhältnisse vieler Besetzungen}
+
+Weil Gl.~\ref{eq-ch25-bol-ratio} für jedes Paar von Niveaus gilt, legt sie alle Besetzungen zugleich
+fest. Jede Besetzung ist proportional zu $g_i\mathrm{e}^{-\beta\varepsilon_i}$, mit derselben
+Proportionalitätskonstante für alle Niveaus. Teilen wir durch die Summe dieser Terme über alle
+Niveaus, so addieren sich die Anteile zu 1, und der Anteil der Moleküle im Niveau $i$ ist
+\begin{equation}
+  \frac{N_i}{N}=\frac{g_i\mathrm{e}^{-\beta\varepsilon_i}}{\sum_j g_j\mathrm{e}^{-\beta\varepsilon_j}},
+  \label{eq-ch25-bol-dist}
+\end{equation}
+wobei die Summe im Nenner über alle Niveaus vom Grundniveau an aufwärts läuft; ausgeschrieben lautet sie
+\begin{eqchain*}
+  \sum_j g_j\mathrm{e}^{-\beta\varepsilon_j}
+  &=g_0\mathrm{e}^{-\beta\varepsilon_0}+g_1\mathrm{e}^{-\beta\varepsilon_1}\eqbreak
+  &\quad+g_2\mathrm{e}^{-\beta\varepsilon_2}+\cdots.
+\end{eqchain*}
+Das ist die \term{Boltzmann-Verteilung}. Ihr Nenner, die normierende Summe, hängt nur vom Molekül und
+von der Temperatur ab, und Abschnitt~\ref{sec-ch25-partition} nennt ihn die Zustandssumme.
+
+Pro Zustand nehmen die Besetzungen der Boltzmann-Verteilung mit der Energie immer ab; pro Niveau muss
+das nicht so sein, wie die Rotationsniveaus in Abschnitt~\ref{sec-ch22-rotation} gezeigt haben.
+
+Die Regel der vier früheren Abschnitte ist diese Verteilung. Der Faktor, den
+Abschnitt~\ref{sec-ch11-collisions} Boltzmann-Faktor nannte, hat die Form von
+$\mathrm{e}^{-\beta\varepsilon_i}$, mit einer molaren Energie geteilt durch $RT$ anstelle von
+$\varepsilon_i/(k_\mathrm{B}T)$. Dort ist er allerdings nicht die Besetzung eines Zustands, sondern
+der Anteil der Stöße, deren Energie entlang der Verbindungslinie der Mittelpunkte eine Schwelle
+überschreitet. Der Oszillator von Abschnitt~\ref{sec-ch13-photons} hat die äquidistante Leiter von
+Beispiel~\ref{ex-ch25-bol-ladder} mit einem Zustand pro Niveau; seine Besetzungen werden pro Stufe
+mit dem Faktor $\mathrm{e}^{-\beta\Delta\varepsilon}$ multipliziert. Das Besetzungsverhältnis von
+Gl.~\ref{eq-ch22-lig-pop} ist Gl.~\ref{eq-ch25-bol-ratio}, mit den Zahlen von Zuständen der beiden
+Niveaus in den Rollen von $g_i$ und $g_j$. Die Überlegung von Herleitung~\ref{der-ch25-bol-ratio}
+hat nie gefragt, mit welcher Art von Niveaus sie es zu tun hat. Kernspins in einem Magneten
+(Gl.~\ref{eq-ch24-nuc-excess}), rotierende Moleküle und Atome mit mehreren elektronischen Niveaus
+tauschen alle Energie mit einer Umgebung der Temperatur $T$ aus. Derselbe Faktor legt daher ihre
+Besetzungen fest, und das beantwortet die zweite Frage vom Anfang des Abschnitts.
+
+Die Besetzungen, die das Verhältnis vorhersagt, stimmen mit denen überein, die das Abzählen liefert.
+Wir nehmen die äquidistante Leiter von Beispiel~\ref{ex-ch25-bol-ladder} bei
+$k_\mathrm{B}T=\val{s251-dist-kT}\,\Delta\varepsilon$. Bei dieser Temperatur ergeben die Anteile der
+Moleküle in den Niveaus, jeweils mit der Zahl der Quanten des Niveaus multipliziert, zusammen die
+\val{s251-we-Q} Quanten pro \val{s251-we-N} Moleküle jenes Beispiels. Dort ist
+$\mathrm{e}^{-\beta\Delta\varepsilon}=\val{s251-dist-x}$, und die normierende Summe, gliedweise
+addiert, beträgt \val{s251-dist-sum}. Gleichung~\ref{eq-ch25-bol-dist} setzt dann den Anteil
+\val{s251-dist-f0} ins Grundniveau und den Anteil \val{s251-dist-f1} ins erste angeregte Niveau. Der
+erste dieser Werte ist die gepunktete Linie von Abbildung~\ref{fig-ch25-bol-narrow}; auf dieser Linie liegt das
+Maximum für \val{s251-nar-n700} Moleküle. Unser Skript findet außerdem die wahrscheinlichste
+Konfiguration von \val{s251-nar-n700} Molekülen mit \val{s251-nar-q700} Quanten, indem es exakte
+Gewichte vergleicht. Ihr Grundniveau enthält \val{s251-big-n0} Moleküle; die Boltzmann-Verteilung sagt
+$\val{s251-nar-n700}/\val{s251-dist-sum}=\val{s251-big-b0}$ vorher. Keine der vier tiefsten
+Besetzungen dieser Konfiguration weicht um mehr als \val{s251-big-maxdiff}
+Moleküle von der Vorhersage ab, in guter Übereinstimmung mit der Verteilung. Die sieben Moleküle von
+Beispiel~\ref{ex-ch25-bol-ladder}, deren Besetzung sich von Stufe zu Stufe um den Faktor
+\val{s251-we-best-ratio-frac} änderte, waren zu wenige, um den Faktor \val{s251-dist-x} zu zeigen.
+
+\begin{figure}[!tb]
+  \centering
+  \figphoto[0.61]{boltzmann_grave_vienna_2021.jpg}{Foto einer weißen Marmorbüste Boltzmanns auf
+  einer Säule, darüber in goldenen Buchstaben die Formel S = k log W.}{Die Büste eines bärtigen
+  Mannes aus weißem Marmor steht auf einer schmalen weißen Säule vor einer hellen Steinwand, zu beiden
+  Seiten von hohen grünen Hecken eingerahmt. Hoch an der Wand über der Büste steht in goldenen
+  Buchstaben die Inschrift S = k. log W, mit einem Punkt nach dem k. Die Säule trägt den Namen Ludwig
+  Boltzmann und seine Lebensdaten, und zu beiden Seiten sind Namen von Familienangehörigen in die Wand
+  gemeißelt.}
+  \caption{Über Boltzmanns Büste auf seinem Grabmal ist die Formel eingemeißelt, die die Entropie
+  durch eine Abzählung ausdrückt. In $S=k\log W$ ist die Konstante $k$ gleich $k_\mathrm{B}$, und
+  $\log$ bedeutet den natürlichen Logarithmus, wie zu Boltzmanns Zeit üblich. Dieses Buch schreibt
+  ihn $\ln$.}
+  \label{fig-ch25-bol-grave}
+\end{figure}
+
+\begin{lookback}{Boltzmanns Abzählung}
+Im Jahr 1877 setzte Ludwig Boltzmann die Entropie eines Gases mit der Zahl der Möglichkeiten in
+Beziehung, wie sich seine Moleküle über ihre Zustände verteilen können. Er zählte die Anordnungen ab,
+die zu jeder Verteilung gehören, wie es dieser Abschnitt mit Gl.~\ref{eq-ch25-bol-weight} tut, und
+nahm die Entropie als proportional zum Logarithmus dieser Zahl an. Die Formel $S=k\log W$ ist in
+seinen Grabstein eingraviert (Abbildung~\ref{fig-ch25-bol-grave}), obwohl Boltzmann sie nie in dieser
+Form geschrieben hat. Sie ist Gl.~\ref{eq-ch04-spo-boltzmann} mit $k$ für $k_\mathrm{B}$. Die
+Inschrift hält den Gedanken dieses Kapitels fest, dass die Eigenschaften der Materie im Großen aus
+dem Abzählen der Zustände ihrer Moleküle folgen.
+\end{lookback}

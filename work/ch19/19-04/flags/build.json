@@ -1,0 +1,89 @@
+{
+  "checker": "build",
+  "section": "19.4",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "build",
+      "severity": "error",
+      "file": "sandboxes/s194/src/ch19_04.tex",
+      "line": 264,
+      "quote": "\\begin{example}{The charge that the H--F bond moves onto fluorine}",
+      "problem": "In book_print.pdf (built 23:45, newer than every section source) the title bar \"Example 19.1 The charge that the H–F bond moves onto fluorine\" sits alone at the foot of the left column of printed page 11 (PDF page 17); the box body starts at the top of the right column, under Figure 19.1. A broken box must never leave its title alone. tools/column_gaps.py reports 0 gaps on pages 9–13, so it does not catch this.",
+      "rule": "formatting.md §5 (a broken box never leaves its title alone or with a single line)",
+      "suggested_fix": "Keep the title with at least two lines of the body. A local fix: \\needspace{6\\baselineskip} (or the box's own \"break at\"/\"before upper\" penalty) before the example, or move the example's \\begin to after the next paragraph so that it starts in the right column. If the style file allows it, give the tcolorbox title a widow/club penalty for the whole book. Rebuild the print and check page 11 again.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "error",
+      "file": "sandboxes/s194/src/ch19_04.tex",
+      "line": 93,
+      "quote": "$(\\Delta\\alpha^2+4\\beta^2)^{1/2}\\approx\\Delta\\alpha+2\\beta^2/\\Delta\\alpha$, so that $E_+\\approx\\alpha_\\mathrm{B}-\\beta^2/\\Delta\\alpha$ and $c_\\mathrm{B}^2\\approx1-\\beta^2/\\Delta\\alpha^2$ ... the energy that sharing gains, $\\beta^2/\\Delta\\alpha$, becomes small",
+      "problem": "Four inline fractions with the two-token denominator Δα reach MathML in Ch19.S4.html with the slash binding only Δ: the parsed trees are mrow[2β² / Δ]·α, mrow[β² / Δ]·α (twice) and mrow[β² / Δ]·α², so a screen reader hears \"β squared over Δ, times α\". All four are in lines 93–96. Every other slash in the section, practice and solutions pages parses correctly (checked all 60 slash nodes).",
+      "rule": "figures_and_accessibility.md §7 (math must read correctly in MathML); build brief (\\tfrac fixes it)",
+      "suggested_fix": "Write \\tfrac{2\\beta^2}{\\Delta\\alpha}, \\tfrac{\\beta^2}{\\Delta\\alpha} and \\tfrac{\\beta^2}{\\Delta\\alpha^2} (or \\beta^2/(\\Delta\\alpha) with parentheses) in lines 93, 94 and 96.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s194/src/ch19_04.tex",
+      "line": 376,
+      "quote": "\\SI{\\val{s194-na-coul}}{\\electronvolt} ${}-\\SI{\\val{s194-na-cost}}{\\electronvolt}$",
+      "problem": "Splitting a short difference before its minus sign makes the minus look like a sign in both editions: the HTML shows \"6.099 eV −1.526 eV = 4.573 eV\" (space before the minus, none after), and the print shows uneven gaps (\"6.099 eV  − 1.526 eV  = 4.573 eV\"). The whole chain is far shorter than 300 px, so the split at the minus is not needed for the 320 px reflow; the split before \"=\" is enough.",
+      "rule": "formatting.md (split long inline chains at relation signs)",
+      "suggested_fix": "$\\SI{\\val{s194-na-coul}}{\\electronvolt}-\\SI{\\val{s194-na-cost}}{\\electronvolt}$ ${}=\\SI{\\val{s194-na-net}}{\\electronvolt}$, splitting only at the equals sign.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B4",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s194/compute/ch19/ch19_04.py",
+      "quote": "\\opchemsetval{s194-fig-long}{Horizontal bars for eight diatomic molecules, ... and CO lies lowest.}",
+      "problem": "The long description of Figure 19.1 is 175 words, above the 50–150 words the spec asks for; the eight per-molecule value lists repeat the data table that the HTML shows directly below it. (Alt text is 151 characters, within \"about 150\".)",
+      "rule": "figures_and_accessibility.md §5 (long description 50–150 words)",
+      "suggested_fix": "Give the axis, the encoding and the pattern with three or four anchor values (LiF 83.7%, HF 41.5%, HI 5.80%, CO 2.07% with its negative end on carbon) and leave the rest to the data table.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B5",
+      "category": "build",
+      "severity": "should-fix",
+      "file": "sandboxes/s194/src/ch19_opener.tex",
+      "line": 5,
+      "quote": "19 Chemical bonding: valence-bond and molecular-orb",
+      "problem": "Outside my section's files: the chapter title band on printed page 9 (PDF page 15) is cut off after \"molecular-orb\". book_print.log reports \"Overfull \\hbox (95.22734pt too wide) in paragraph at lines 5--5\" for the Chapter 19 opener stub (and 26.7 pt for Chapter 20). The band does not wrap a long title.",
+      "rule": "formatting.md §3 (opener title band)",
+      "suggested_fix": "For the chapter editor or style owner: let the band's title wrap to two lines (or shorten the running title), not a change to 19.4.",
+      "confidence": "high"
+    },
+    {
+      "id": "B6",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s194/src/ch19_04_solutions.tex",
+      "line": 21,
+      "quote": "$(\\SI{\\val{s194-D0-H2}}{\\kilo\\joule\\per\\mole}+\\SI{\\val{s194-D0-Cl2}}{\\kilo\\joule\\per\\mole})/2$",
+      "problem": "Several solution lines are stretched with very wide word gaps in print (P19.3: \"(432.1 kJ mol−1 + 239.3 kJ mol−1)/2   =   335.7 kJ mol−1, so Δ =\"; P19.5 and C19.3(a) similarly); book_print.log has Underfull \\hbox (badness 10000) at lines 35 and 127 of ch19_04_solutions.tex. Readable, but ragged.",
+      "rule": "formatting.md §11 (page design)",
+      "suggested_fix": "Optional: add a split point (${}=$ piece) inside the long unbreakable math in P19.3(a) or rephrase so the line can break; or leave it for the final layout pass.",
+      "confidence": "medium"
+    }
+  ]
+}

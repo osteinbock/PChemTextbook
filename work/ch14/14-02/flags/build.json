@@ -1,0 +1,54 @@
+{
+  "checker": "build",
+  "section": "14.2",
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s142/compute/ch14/ch14_02.py",
+      "line": 375,
+      "quote": "it is narrower than the envelope of the thin curve and is the same density as in Figure 1.",
+      "problem": "The long description of Figure 14.2 sends the reader to a \"Figure 1\" that does not exist. The book numbers the figure 14.1. The text is literal, so \\ref cannot fix it. The wrong number reaches both editions: the PDF /Alt of the Figure structure element and the HTML \"Long description and data\" block.",
+      "rule": "spec/figures_and_accessibility.md §5 (long description gives what a sighted reader takes from the figure); spec/formatting.md §9",
+      "suggested_fix": "Write \"the same density as in the preceding figure\" (no number needed), or \"Figure 14.1\".",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s142/compute/ch14/ch14_02.py",
+      "line": 336,
+      "quote": "ax.plot(x, re_rel, color=BLUE, lw=0.9)\nax.plot(x, d_rel, color=GARNET, lw=1.9)",
+      "problem": "In Figure 14.2 the second series (steel blue) is solid at 0.9 pt, and the first is 1.9 pt. The palette pairs series 2 with the dashed pattern, and data lines are 1.2–1.6 pt. The writer note gives the reason: a dashed line on a 50 pm oscillation was unreadable. The two curves still differ by width and by direct labels, so color is not the only cue, and the rendered PDF and SVG read clearly. The flag records the deviation for the editor; no change is required.",
+      "rule": "spec/figures_and_accessibility.md §3 (palette with dash patterns; line widths 1.2–1.6 pt)",
+      "suggested_fix": "Accept the deviation, because width plus direct labels carry the distinction. If the editor wants the rule kept, set the thin line to 1.2 pt and the thick line to 1.6 pt (still solid, for the reason given).",
+      "confidence": "medium"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s142/compute/ch14/ch14_02.py",
+      "line": 322,
+      "quote": "from −0.4 to 0.4 nanometers ... from 0 to 4.6 ... from −1.05 to 1.15 ... dying out beyond about ±0.3 nanometers",
+      "problem": "The figures' long descriptions take their other values from script variables, but the axis ranges (−0.4 to 0.4 nm, 0 to 4.6, −1.05 to 1.15) and \"about ±0.3 nanometers\" are typed into the f-strings. They match the plots now, but they are a second copy of the set_xlim/set_ylim values and could drift.",
+      "rule": "CLAUDE.md hard rule 1; spec/figures_and_accessibility.md §5 (numbers in a long description come from the compute script)",
+      "suggested_fix": "Format the ranges from XMAX and the ylim tuples, and compute the ±0.3 nm (for example, where the envelope falls below a stated fraction), or drop that phrase.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B4",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s142/compute/ch14/ch14_02.py",
+      "line": 350,
+      "quote": "ax.set_ylabel(\"Value relative to its peak at x = 0\")",
+      "problem": "Some symbols in the figures are set upright: x in the Figure 14.2 axis label, and σ in the Figure 14.1 labels (−σ, +σ, \"area between −σ and +σ\"). The same figures set x and ψ in italic, and the caption and text use italic x and σ. Separately, the leader of \"real part of ψ\" ends at (−0.205, −0.36), in the gap beside a trough of the curve, not on it. Neither point blocks reading.",
+      "rule": "spec/formatting.md §6 (quantity symbols italic); spec/figures_and_accessibility.md §3 (look at the rendered image; labels placed cleanly)",
+      "suggested_fix": "Use r\"Value relative to its peak at $x$ = 0\" and r\"$\\sigma$\" in the labels (mathtext uses Arial italic). End the leader on the curve, for example at the trough near x = −0.225 nm.",
+      "confidence": "medium"
+    }
+  ]
+}

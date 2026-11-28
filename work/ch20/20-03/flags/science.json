@@ -1,0 +1,196 @@
+{
+  "checker": "science",
+  "section": "20.3",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch20/20-03/packet.md": "b9266f08701171b84517e0dc6b2e2a1ff63ed4fff0c49db856b4e5c67af55b54",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "verified": "Checked independently in a python -I scratch script: helium HF with the stored exponents (own integrals) reproduces all eight ladder energies and Psi4's helium_check to 1e-9 E_h; N = 8 gives eps_1 = -0.91792 E_h, J = 1.02579 E_h and E_HF = 2 eps_1 - J = -2.86162 E_h; four Gaussians lie below -(27/16)^2 = -2.84766 E_h and three above; the four-function iteration starts at -2.74320 E_h and the change falls below 1e-6 E_h in round 6; measured He -(IE1 + IE2) = -2.90339 E_h. The three-Gaussian least-squares fit reproduces the published STO-3G exponents for zeta = 1 (2.2277, 0.4058, 0.1098), reaching 0.806 at r = 0; one-Gaussian crossings at 1.09 and 2.60 a0; three-Gaussian maximum deviation beyond 0.5 a0 is 0.0121. Figures 20.1 and 20.2 rendered and checked against captions and long descriptions. Psi4 JSON agrees with ch20_03_psi4.log.water (final energies, orbital energies); the printed listing equals the stored listing and the script's run; a rerun of the printed cc-pVTZ listing with Psi4 1.11 (2 threads, 2 GB) gives E = -76.05776970 E_h and the same orbital energies to 1e-12. Koopmans derivation, E_HF = 2 eps_1 - J, Challenge C20.1 (zeta = 8/(9 pi), E = -4/(3 pi) E_h), C20.2 geometric tail, the phosphoric-acid iterations (fixed points 5.60 and 0.889 mmol/L, slopes -0.64, 4.0, -0.11), basis-function counts (7, 13, 19, 24, 58, 115, 172) and primitive counts (21, 30) all verified. History: names only (N6 handled); consistent with 18.2 (best single orbital -2.8616 E_h; HF limit recovers the smaller part of the Z_eff miss).",
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "error",
+      "file": "sandboxes/s203/src/ch20_03.tex",
+      "line": 239,
+      "quote": "lowers the energy by \\val{s203-w-d-321}~m$E_\\mathrm{h}$, and polarization functions take off \\val{s203-w-d-631s}~m$E_\\mathrm{h}$ more.",
+      "problem": "The 3-21G to 6-31G* step (424.7 mE_h) changes two things: the contractions (core 3 to 6 Gaussians, valence 2+1 to 3+1) and the d functions. The stored Psi4 run has 6-31G at -75.98536 E_h, so 3-21G to 6-31G gives 399.4 mE_h and the d functions (6-31G to 6-31G*) only 25.4 mE_h. Students would learn that polarization functions lower water's energy by 0.42 E_h, about 17 times too much.",
+      "suggested_fix": "Attribute the 424.7 mE_h to the step to 6-31G* as a whole (better fitted functions plus polarization), and if wanted give the d-function share separately from the JSON's 6-31G row (6-31G to 6-31G*, 25.4 mE_h), computed in the script.",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "error",
+      "file": "sandboxes/s203/src/ch20_03.tex",
+      "line": 102,
+      "quote": "Each round multiplies it by about \\val{s203-it-fac}, the factor $|g'|$ of the Math note,",
+      "problem": "The factor 0.0747 is the ratio of energy deviations, which is the square of the orbital's |g'|. Measured by <r^2> of the orbital, the error ratio per round is -0.273 (0.273^2 = 0.0747): the orbital overshoots, too compact, then too diffuse, then too compact. Because the energy is stationary at the solution, its deviation is second order in the orbital error, always positive and never alternating, so it cannot show the Math note's |g'| or its sign.",
+      "suggested_fix": "Say that each round multiplies the error of the orbital by about -0.27 (computed in the script, for example from <r^2>), so that the orbital overshoots back and forth as in the Math note for negative g', while the energy, which depends on the square of that error, approaches from above and falls by about 0.07 per round. Or drop 'the factor |g'| of the Math note'.",
+      "confidence": "high"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s203/src/ch20_03.tex",
+      "line": 118,
+      "quote": "The variation principle of Section~\\ref{sec-ch18-approx} requires this of a better trial function, and \\val{s203-it-Nw} adjustable coefficients shape an orbital more freely than one exponent.",
+      "problem": "The variation principle does not order two unrelated trial functions. The four-Gaussian space does not contain 18.2's exponential, and 'better' here can only mean 'lower in energy', which makes the sentence circular. The reason given is also contradicted 36 lines later: three Gaussians, with three coefficients, do worse than the single exponent. What the principle does guarantee is that the Hartree-Fock limit (the best single doubly occupied orbital) lies at or below 18.2's orbital product.",
+      "suggested_fix": "For example: 'The Hartree-Fock limit must lie below it, because 18.2's orbital product is one of the single-orbital functions over which Hartree-Fock finds the best (Section 18.1); four Gaussians already get there, while three do not (next subsection).'",
+      "confidence": "high"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s203/src/ch20_03.tex",
+      "line": 21,
+      "quote": "The orbital energies of the best set then place water's photoelectron bands in the right order, each \\val{s203-ex-errmin}--\\val{s203-ex-errmax}~eV too high.",
+      "problem": "The 0.9-4.2 eV range comes from cc-pVTZ (Worked example), not from the best set. With aug-cc-pVQZ, the largest set in Table 20.1, the stored run gives errors of 1.3, 1.1, 1.3 and 4.4 eV (range 1.1-4.4 eV).",
+      "suggested_fix": "Write 'of a large set (cc-pVTZ)', or compute the range from aug-cc-pVQZ in the script if 'best' is kept.",
+      "confidence": "high"
+    },
+    {
+      "id": "S5",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s203/src/ch20_03.tex",
+      "line": 187,
+      "quote": "Every atomic orbital keeps the shape it has in the free atom, although a bonded atom is squeezed or swollen by its neighbors.",
+      "problem": "STO-3G functions do not have free-atom shapes. Their Slater exponents are standard molecular values, for example 1.24 for hydrogen against 1.0 in the free atom. Section 19.2, as edited, says the minimal Gaussian set is fitted to 'a 1s orbital that is already contracted for use in molecules', so this sentence contradicts it. The point the text needs is only that each shape is fixed.",
+      "suggested_fix": "For example: 'Every atomic orbital has one fixed shape, chosen once for typical molecules, although a bonded atom is squeezed or swollen differently by different neighbors.'",
+      "confidence": "high"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s203/src/ch20_03.tex",
+      "line": 141,
+      "quote": "A Slater function shares two features with every real orbital. It has a sharp point (cusp) at the nucleus, where its slope is not zero, and a tail that falls exponentially far from it.",
+      "problem": "Only s orbitals, and molecular orbitals with s character at a nucleus, have a cusp there. p and d orbitals, and p- and d-type Slater functions, vanish at the nucleus and have no cusp. The exponential tail holds for every bound orbital; the cusp does not.",
+      "suggested_fix": "'... shares two features with every real s orbital: a sharp point (cusp) at the nucleus ... and a tail that falls exponentially', or name the 1s function.",
+      "confidence": "high"
+    },
+    {
+      "id": "S7",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s203/src/ch20_03.tex",
+      "line": 327,
+      "quote": "With every larger set our runs give between \\val{s203-k-min-rest} and \\val{s203-k-max-rest}~eV",
+      "problem": "s203-k-min-rest is the 3-21G value itself (12.99 eV), because the script takes the minimum over every basis except STO-3G. Over the sets larger than 3-21G, the stored values run from 13.44 eV (cc-pVDZ) to 13.92 eV.",
+      "suggested_fix": "Exclude 3-21G from 'rest' in the script (range 13.44-13.92 eV), or write 'With 3-21G and every larger set'.",
+      "confidence": "high"
+    },
+    {
+      "id": "S8",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s203/src/ch20_03.tex",
+      "line": 14,
+      "quote": "is the Hartree--Fock method, the first step of nearly every electronic-structure calculation.",
+      "problem": "This overstates. Most calculations today are density-functional (Kohn-Sham) calculations, which run their own self-consistent loop and do not run Hartree-Fock first. Hartree-Fock is the starting point of the correlated wavefunction methods. Section 20.4, which teaches DFT, would contradict the claim.",
+      "suggested_fix": "For example: '..., the starting point of the more accurate wavefunction methods, and its loop of guess and repeat is shared by nearly every electronic-structure calculation.'",
+      "confidence": "medium"
+    },
+    {
+      "id": "S9",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s203/src/ch20_03_solutions.tex",
+      "line": 74,
+      "quote": "$x_1=(K_\\mathrm{a}c)^{1/2}=\\SI{\\val{s203-c3-x1}}{\\milli\\mole\\per\\litre}$",
+      "problem": "Outside my categories. The value prints as 2.670 mmol/L, but (7.11e-3 x 1.00e-3)^(1/2) = 2.667e-3. The script rounds to three significant figures (sig(..., 3) gives 0.00267) and then formats with three decimals, which adds a false trailing zero.",
+      "suggested_fix": "Format the unrounded value, f\"{1000*math.sqrt(Ka*C3c):.3f}\" (2.667), or print 2.67.",
+      "confidence": "high"
+    },
+    {
+      "id": "S10",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s203/src/ch20_03.tex",
+      "line": 245,
+      "quote": "A set that can do everything the previous one could gives an energy at least as low, as the variation principle requires. The series accordingly settles toward the \\term{Hartree--Fock limit},",
+      "problem": "The conditional is true, but the rows of Table 20.1 are not nested. 6-31G* is not contained in cc-pVDZ, and 3-21G is not contained in 6-31G*. Their falling energies are therefore observed, not guaranteed. The stored 11-basis run has a counterexample to 'more functions, lower energy': aug-cc-pVDZ (41 functions, -76.0418 E_h) lies above 6-311G** (30, -76.0470). The 19.2 editor removed a similar claim (19.2 editor log, P19.5).",
+      "suggested_fix": "Apply the guarantee to the cc-pVnZ series, whose sets grow by adding functions, and call the order of the other rows observed.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S11",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s203/src/ch20_03.tex",
+      "line": 284,
+      "quote": "Its one assumption is that the remaining orbitals do not change when an electron leaves.",
+      "problem": "Equating -eps_i with the measured ionization energy also assumes the mean field, that is, no change in the correlation energy. The Worked example then names exactly this as the second of 'two errors'. A student may wonder how a theorem with one assumption can have two errors.",
+      "suggested_fix": "'Beyond the average field itself, its one assumption is ...', or 'Within the Hartree-Fock method, its one assumption is ...'.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S12",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s203/src/ch20_03.tex",
+      "line": 329,
+      "quote": "The last step, from \\mbox{aug-cc-pVTZ} to \\mbox{aug-cc-pVQZ}, changes the value by only \\val{s203-k-last}~meV,",
+      "problem": "Outside my categories. The 10 meV is the difference of two values each rounded to 0.01 eV (13.92 - 13.91). The unrounded difference is 7 meV in the Psi4 run and 6 meV in the CCCBDB. The aug-cc-pVTZ value is not printed, so a reader cannot follow the rounding.",
+      "suggested_fix": "Compute s203-k-last from the unrounded values (7 meV).",
+      "confidence": "high"
+    },
+    {
+      "id": "S13",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s203/src/ch20_03.tex",
+      "line": 112,
+      "quote": "logarithmic vertical axis. The dotted line marks the tolerance of $10^{-\\val{s203-it-tol-exp}}\\ E_\\mathrm{h}$.",
+      "problem": "The tolerance applies to the change between rounds, which passes 1e-6 E_h in round 6. The plotted quantity is the distance from the converged energy, which crosses the dotted line between rounds 4 and 5. A reader of the figure alone would infer round 5. The long description says this correctly, but the caption does not.",
+      "suggested_fix": "Add to the caption 'the iteration stops when the change between rounds falls below it (round 6)', or plot the change between rounds.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S14",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s203/src/ch20_03.tex",
+      "line": 138,
+      "quote": "with the exponent $\\zeta$ in units of $a_0^{-1}$; for p and d functions it is multiplied by the angular factors of Section~\\ref{sec-ch17-orbitals}.",
+      "problem": "A Slater function's radial part is r^(n-1) e^(-zeta r) in general. e^(-zeta r) alone is the 1s form, and a 2p Slater function carries a factor r besides the angular factor. As written, the text suggests a p function is e^(-zeta r) times an angular factor.",
+      "suggested_fix": "'... whose radial part for an s function is ...; p and d functions carry in addition a power of r and the angular factors of Section 17.2.'",
+      "confidence": "medium"
+    },
+    {
+      "id": "S15",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s203/src/ch20_03.tex",
+      "line": 57,
+      "quote": "made from the occupied orbitals with two electrons of opposite spin in each.",
+      "problem": "This describes the closed-shell (restricted) case only. The text reads as the definition of the Hartree-Fock method, which also treats open-shell molecules such as O2 (Section 19.3).",
+      "suggested_fix": "'... for a molecule with all electrons paired, such as water, two electrons of opposite spin in each.'",
+      "confidence": "medium"
+    },
+    {
+      "id": "S16",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s203/src/ch20_03.tex",
+      "line": 58,
+      "quote": "named after the physicists Douglas Hartree and Vladimir Fock.",
+      "problem": "The history entries support the names (N6 handled correctly: no years, no claim about who did what). 'Physicists' is a descriptor that the registry entries do not state, and Hartree is usually described as a mathematician and physicist.",
+      "suggested_fix": "Drop 'the physicists'.",
+      "confidence": "low"
+    }
+  ]
+}

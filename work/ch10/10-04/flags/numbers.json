@@ -1,0 +1,140 @@
+{
+  "checker": "numbers",
+  "section": "10.4",
+  "summary": "Numbers checker (claude-opus-5-5), 2026-11-13. Reran compute/ch10/ch10_04.py with python -I: it runs cleanly, and compute/out/ch10_04.tex comes out byte-identical to the file the PDF was built from. All 209 + 65 + 148 \\val uses in the section, practice and solution files resolve; apart from structural integers (1/T, 10^, ln 2, Delta nu_g = +1, 0 and 1) there are no hand-typed digits. Independent recomputation (scratch script): unweighted least squares through the 14 Berg points gives E_a/R = 1720.8 +/- 37.5 K, E_a = 14.31 +/- 0.31 kJ/mol, A = 2.078e-12 (standard error of ln A 0.12), rms scatter 2.48%. A fit weighted by the stated uncertainties gives 1711 K, which supports the text's remark on weighting. The two-temperature E_a (1846 K, 15.3 kJ/mol, A = 3.2e-12), the canister-B Your turn (1742 K, 14.5), the misconception factors (49.5 kJ/mol; 1.22, 3.65, 1.52), the N2O4 balance (53.7 vs 57.3 - 2.48 = 54.8), the N2O5 balance (92.4 - 0.50 = 91.9 vs 93.1), the NO + O3 reverse barrier (10.9 + 199.8 = 210.7 kJ/mol, factors 0.012 and 1.2e-37), the curved-plot values (14.1, 15.2, 37.1 kJ/mol; 4.34e-12 and 4.70e-13 at 1234 K, ratio 9.1), the In practice ratios (5.3, 5.5, 3%), and every practice and challenge answer all reproduce and follow from the printed inputs, apart from the last-digit cases flagged below. Every reaction enthalpy printed (57.3, 95.6, -199.8, 57.1) and every Delta_rH - RT (54.8, 93.1) is at 0.1 kJ/mol (formatting.md section 7). Registry findings: N1 (Kc_298_iupac not used), N2 (no N2O5 half-life; kinf used as an elementary step), N6 (the Arrhenius and three-parameter forms are each evaluated from their own stored parameters, the conversion is not shown, and the In practice box gives their 3% difference as within the reliability) and N7 (14 measurements at seven nominal temperatures per canister, paired points within 1.6 K, in the text, alt text and long description) are all handled correctly. The P10.4 values 7.7%/K and 9.0 K match Section 8.2's printed s82-t-n298 and s82-t-ndbl.",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "9b4823455bad91361fc3bab40c412b58abb43dcc8744c58555dee52d883d775b",
+    "spec/style_guide.md": "6c8bcb0a880608112b28147c5a1e78ad3d42060c66567d5a4b66a15dc6a70a27",
+    "spec/formatting.md": "2bb274a1b49b95100d543a16ac8ee086bfd874bef49ded00aa14b669575bb67c",
+    "spec/notation.md": "3a38d1cbad8a2259a85cbc2f08f80b94759bda09c3cd07f0bc1f03677d43461c",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch10/10-04/packet.md": "b29e499936f6f10246a5f4af348dce264b5b0bb56b1148a86fd138ce66d9ed24",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "a75fd9395ac28cca76b24aefa0a4ae8e730de72a960cde6ce156f7f285fd94b2"
+  },
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s104/src/ch10_04.tex",
+      "line": 76,
+      "quote": "$A=\\val{s104-f-A}\\times10^{\\val{s104-f-A-exp}}\\ \\mathrm{cm^3\\,molecule^{-1}\\,s^{-1}}$, or $\\val{s104-f-Amol}\\times10^{\\val{s104-f-Amol-exp}}\\ \\mathrm{L\\,mol^{-1}\\,s^{-1}}$ (prints 2.08 x 10^-12 and 1.25 x 10^9)",
+      "problem": "The fitted A is printed to three significant figures, but its standard error from the same unweighted fit is 0.12 in ln A, that is 12% in A, so only two figures are justified. The authors print (2.0 +/- 0.2) x 10^-12 right after it, and E_a/R = 1721 +/- 38 K and E_a = 14.3 +/- 0.3 kJ/mol are fine as printed.",
+      "rule": "checker_numbers.md: results are not more precise than their inputs; style_guide.md section 4",
+      "suggested_fix": "In ch10_04.py, add_sci('s104-f-A', A_fit, 2) (2.1 x 10^-12) and add_sci('s104-f-Amol', ..., 2) (1.3 x 10^9); s104-w-Apct then follows from 2.1 (3.2/2.1: 52%).",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s104/src/ch10_04.tex",
+      "line": 191,
+      "quote": "$E_\\mathrm{a}=\\SI{\\val{s104-y-Ea}}{\\kilo\\joule\\per\\mole}$, within \\val{s104-y-pct}\\% of the fit] (prints 14.5 kJ/mol, within 1% of the fit)",
+      "problem": "14.5 against 14.3 is 1.4% (unrounded 14.48 against 14.31 is 1.2%), so the statement \"within 1%\" is false. sig(1.4, 1) rounds the percentage down to 1, and the text then reads it as a bound.",
+      "rule": "checker_numbers.md: printed results follow from printed inputs",
+      "suggested_fix": "Print the percentage to two figures (sig(..., 2), giving 1.4) and write \"1.4% above the fit\", or keep one figure and write \"about 1% above the fit\".",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s104/src/ch10_04_practice.tex",
+      "line": 66,
+      "quote": "\\val{s104-p2-k7} at \\SI{\\val{s104-p2-T7}}{\\kelvin}, each uncertain by about \\val{s104-w-u1}\\%. (prints 4.0%)",
+      "problem": "C10.2 reuses s104-w-u1, the relative uncertainty of the coldest canister-A point alone (0.02/0.50). The seven canister-A uncertainties run from 4.0% to 5.1% (mean 4.6%), so \"each uncertain by about 4.0%\" understates six of them, and the second figure suggests a precision the statement does not have. The solution repeats \"An error of 4.0% in one rate constant\".",
+      "rule": "checker_numbers.md: each number matches what it describes",
+      "suggested_fix": "Add a key from the mean of the seven canister-A relative uncertainties at one figure (5%) and use it in the challenge and in the solution's part (c); s104-p2-dlnerr then becomes ln 1.05 = 0.05.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s104/src/ch10_04.tex",
+      "line": 12,
+      "quote": "\\val{s104-b-ratio} times that at \\SI{\\val{s104-b-Tlo}}{\\kelvin} (prints 2.75)",
+      "problem": "The ratio 1.32/0.48 is printed to three figures, but 0.48 has two (and a stated uncertainty of 6%), so the lead sentence's 2.75 claims more than the data give (0.475 to 0.485 alone moves it from 2.72 to 2.78).",
+      "rule": "checker_numbers.md: results are not more precise than their inputs",
+      "suggested_fix": "Print sig(..., 2) = 2.8 in the lead. The Your turn can keep its four-figure ln(k2/k1) by computing s104-y-ln from the two rate constants directly rather than from s104-b-ratio.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s104/src/ch10_04_practice.tex",
+      "line": 29,
+      "quote": "$\\Delta_\\mathrm{r}H^\\circ=\\SI{\\val{s104-e4-H}}{\\kilo\\joule\\per\\mole}$ (Section~\\ref{sec-ch08-shifting}) (prints 57.1; the text prints 57.3 for the same reaction)",
+      "problem": "The section prints two different standard reaction enthalpies for N2O4(g) <=> 2 NO2(g): 57.3 kJ/mol in the text (IUPAC data-sheet header, s104-n4-dH) and 57.1 kJ/mol in P10.4 (JANAF, as in 8.2), with nothing to tell the student why. Separately, Section 8.2 as merged in book/ still prints this value as 57.11 (s82-n-H, two decimals, written before the 0.1 kJ/mol rule of 2026-11-13). P10.4's 57.1 follows the rule, so the 8.2 side is what needs the conversion.",
+      "rule": "formatting.md section 7 (0.1 kJ/mol); checker_common_v4.md: values shared with earlier chapters print as those chapters print them",
+      "suggested_fix": "Name the source in P10.4 in a clause, for example \"Section 8.2's value from the JANAF tables\", or use one value for the reaction throughout the section. Report the 8.2 value (57.11) to the orchestrator for the 0.1 kJ/mol conversion of Chapter 8.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s104/src/ch10_04.tex",
+      "line": 90,
+      "quote": "\\SI{-\\val{s104-r-EoR}}{\\kelvin}, close to the fitted value (prints -1710 K)",
+      "problem": "The slope read off the graph has three significant figures (-1.71 per unit of the axis), but -1710 K, with its trailing zero next to the fitted -1721 K, reads as four. The book's rule counts a written trailing zero as significant (formatting.md section 7), and the docstring of sig() says to use scientific notation when the zeros would look significant.",
+      "rule": "formatting.md section 7; compute/registry.py sig() docstring",
+      "suggested_fix": "Print it as $-1.71\\times10^{3}\\ \\mathrm{K}$ (mantissa and exponent keys).",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s104/src/ch10_04.tex",
+      "line": 213,
+      "quote": "$E_\\mathrm{a}=\\SI{\\val{s104-o-Ea}}{\\kilo\\joule\\per\\mole}$, rises by a factor of only \\val{s104-m-no} (prints 10.9 kJ/mol and 1.16)",
+      "problem": "The factor comes from the unprinted E/R = 1310 K (exp(0.15264) = 1.1649, which gives 1.16). A reader who uses the printed 10.9 kJ/mol gets exp(0.15275) = 1.1650, which gives 1.17. This is only a last-digit difference, but the next sentence (N2O5, 3.65) does follow from its printed 92.4.",
+      "rule": "checker_numbers.md: printed results follow from printed inputs",
+      "suggested_fix": "Compute s104-m-no from F(s104-o-Ea), or give the factor to two figures (1.2).",
+      "confidence": "medium"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s104/src/ch10_04_solutions.tex",
+      "line": 109,
+      "quote": "with a mean of \\SI{\\val{s104-p2-mean}}{\\kilo\\joule\\per\\mole} (prints 15.5)",
+      "problem": "The six printed values (19.3, 13.0, 10.9, 15.8, 11.6, 22.7) average to exactly 15.55, which rounds half up to 15.6. The script gets 15.5 only because the floating-point sum is 93.2999…, and it averages the rounded strings anyway.",
+      "rule": "checker_numbers.md: printed results follow from printed inputs",
+      "suggested_fix": "Since the solution asks for the mean of the six printed values, average them as Decimal strings and round half up (15.6).",
+      "confidence": "medium"
+    },
+    {
+      "id": "N9",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s104/src/ch10_04_solutions.tex",
+      "line": 78,
+      "quote": "lowers the rate constant by about \\val{s104-e6-pct}\\%. (prints 37%)",
+      "problem": "This is double rounding. The factor exp(-0.4535) = 0.63546 gives a 36.5% drop, which rounds to 36, but the script takes 1 - 0.635 = 0.365 from the already rounded factor and rounds that up to 37 (the script's own comment expects 36).",
+      "rule": "style_guide.md section 4: computed results are rounded in code once",
+      "suggested_fix": "s104-e6-pct = sig(100 * (1 - math.exp(F(s_e6x))), 2), giving 36.",
+      "confidence": "high"
+    },
+    {
+      "id": "N10",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s104/src/ch10_04_solutions.tex",
+      "line": 97,
+      "quote": "underestimates the rate constant by more than a factor of three",
+      "problem": "Number words that restate computed ratios are typed by hand, not printed through \\val: \"a factor of three\" (ratio 3.70, line 98), \"nearly twice as large\" (27.0/15.2 = 1.78, line 88), and \"a third of its value\" (0.04/0.12, line 114). Each is true today but would not follow a change in the script. In the script, the alt text and long descriptions also type tick and axis values by hand (\"290 to 340 kelvin\", \"200, 300, 500 and 1000 kelvin\", \"from 200 to 1234 K\", the y limits −33.2/−31.7 and −36.2/−25.2) instead of building them from TT1, TT2, HT['T'] and the set_ylim values. All of these match the rendered figures now.",
+      "rule": "CLAUDE.md hard rule 1",
+      "suggested_fix": "Either drop the restatements, since the ratio is printed alongside, or emit them as keys. In the script, build the long-description strings from the variables that draw the axes.",
+      "confidence": "medium"
+    }
+  ]
+}

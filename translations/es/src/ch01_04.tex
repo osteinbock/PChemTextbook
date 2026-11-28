@@ -1,0 +1,471 @@
+% Sección 1.4 Ecuación de van der Waals y punto crítico (traducción al español, 2026-11-24; de book/src/ch01_04.tex, commit 0130b9a0).
+% Cada número llega por \val{s14-...} desde compute/ch01/ch01_04.py.
+\section{Ecuación de van der Waals y punto crítico}\label{sec-ch01-vdw}
+\keyidea{Corregir la ley de los gases ideales para tener en cuenta el tamaño de las moléculas y sus atracciones
+da la ecuación de van der Waals, que predice una temperatura crítica por encima de la cual ninguna
+compresión produce un líquido.}
+A \SI{\val{s14-lead-T}}{\kelvin}, el dióxido de carbono de un cilindro de acero se condensa en
+líquido en cuanto su presión llega a \SI{\val{s14-co2-psat300}}{\bar}, mientras que el nitrógeno a
+la misma temperatura nunca forma un líquido separado, por mucho que se comprima. La diferencia está
+en la temperatura crítica, \SI{\val{s14-co2-Tc}}{\kelvin} para el dióxido de carbono y
+\SI{\val{s14-n2-Tc}}{\kelvin} para el nitrógeno, porque un gas solo puede licuarse por debajo de
+ella. La ley de los gases ideales no puede describir esto, ya que sus moléculas ni ocupan espacio
+ni se atraen. Añadir estos dos efectos, cada uno con una constante, da la ecuación de van der
+Waals. Esta ecuación predice el punto crítico y relaciona las constantes críticas de un gas con el
+tamaño y las atracciones de sus moléculas. También sugiere una regla que se cumple incluso mejor que
+la propia ecuación: los gases que están a la misma fracción de su temperatura y de su presión
+críticas se comportan de forma parecida.
+
+\subsection{Dos correcciones a la ley de los gases ideales}
+
+Las moléculas reales tienen un tamaño, y el volumen excluido de la sección~\ref{sec-ch01-real}
+crece en proporción a la cantidad de gas. Lo escribimos como $nb$, de modo que el volumen que queda
+para el movimiento libre es $V-nb$. Poner este volumen libre en lugar de $V$ en la ley de los gases
+ideales de la sección~\ref{sec-ch01-ideal} da la presión $nRT/(V-nb)$, que es mayor que la presión
+del gas ideal. La constante $b$ resulta cercana al volumen molar del líquido, en el que las
+moléculas casi se tocan. Para el dióxido de carbono, $b=\SI{\val{s14-co2-b}}{\litre\per\mole}$, y
+el líquido a \SI{\val{s14-liq-T}}{\kelvin} ocupa \SI{\val{s14-liq-Vm}}{\litre\per\mole}.
+
+Las atracciones entre las moléculas actúan en sentido opuesto y bajan la presión. Una molécula en
+lo profundo del gas es atraída por igual en todas las direcciones, pero una cercana a una pared
+tiene todas sus vecinas a un lado y es atraída hacia ellas, de modo que menos moléculas chocan
+contra la pared (sección~\ref{sec-ch01-real}). La atracción hacia el interior y, con ella, la fracción de
+moléculas retenidas crecen en proporción a la densidad molar $n/V$, y lo mismo
+ocurre con el número de moléculas que se acercan a la pared. Por lo tanto, la presión disminuye en
+un valor proporcional a $(n/V)^2$, que escribimos como $a(n/V)^2$. Juntas, las dos correcciones
+dan la \term{ecuación de van der Waals},
+\begin{equation}
+  p=\frac{nRT}{V-nb}-a\frac{n^2}{V^2},
+  \label{eq-ch01-vdw-n}
+\end{equation}
+donde la constante $a$ mide la intensidad de las atracciones y $b$ el volumen excluido por mol. Cada
+gas tiene sus propios valores (tabla~\ref{tab-ch01-vdw-critical}), con $a$ en
+$\mathrm{bar\,L^2\,mol^{-2}}$ y $b$ en $\mathrm{L\,mol^{-1}}$. Escribir $V=n\Vm$, con el volumen
+molar $\Vm=V/n$, elimina $n$ de ambos términos y convierte la ecuación~\ref{eq-ch01-vdw-n} en una
+relación entre magnitudes intensivas,
+\begin{equation}
+  p=\frac{RT}{\Vm-b}-\frac{a}{\Vm^2}.
+  \label{eq-ch01-vdw}
+\end{equation}
+
+Ambas correcciones se desvanecen cuando el volumen molar es grande en comparación con $b$ y el
+término $a/\Vm^2$ es pequeño en comparación con la presión, y entonces la ecuación se reduce a
+$p\Vm=RT$. Todo gas se vuelve ideal a una densidad suficientemente baja, y hacer $a=b=0$ da el
+mismo resultado a cualquier densidad. A alta densidad, las dos correcciones compiten, y el resultado
+depende del gas y de la temperatura.
+
+\begin{quick}
+Comprimir \SI{\val{s14-qe-n}}{\mole} de dióxido de carbono en \SI{\val{s14-qe-V}}{\litre} a
+\SI{\val{s14-qe-T}}{\kelvin} da, según la ley de los gases ideales, $p=RT/\Vm$
+${}=\SI{\val{s14-qe-pid}}{\bar}$. En la ecuación~\ref{eq-ch01-vdw}, el volumen libre de
+\SI{\val{s14-qe-free}}{\litre\per\mole} eleva el primer término a \SI{\val{s14-qe-rep}}{\bar}, y
+las atracciones, con $a=\SI{\val{s14-tab-co2-a}}{\bar\litre\squared\per\mole\squared}$
+(tabla~\ref{tab-ch01-vdw-critical}), restan $a/\Vm^2=\SI{\val{s14-qe-att}}{\bar}$, de modo que
+$p=\SI{\val{s14-qe-p}}{\bar}$. A esta densidad, las atracciones pesan más que el tamaño de las
+moléculas.
+\end{quick}
+
+Qué corrección gana depende de la temperatura, y el desarrollo del virial de la
+sección~\ref{sec-ch01-real} muestra cómo. Multiplicar la ecuación~\ref{eq-ch01-vdw} por
+$\Vm/(RT)$ da el factor de compresibilidad, y dividir el numerador y el denominador de la primera
+fracción por $\Vm$ la lleva a una forma que podemos desarrollar,
+\begin{eqchain*}
+  Z=\frac{p\Vm}{RT}&=\frac{\Vm}{\Vm-b}-\frac{a}{RT\Vm}\eqbreak
+   &=\frac{1}{1-b/\Vm}-\frac{a}{RT\Vm}.
+\end{eqchain*}
+Para $b/\Vm<1$, la serie geométrica de la sección~\ref{sec-ch01-real} con $x=b/\Vm$ convierte la
+primera fracción en $1+b/\Vm+b^2/\Vm^2+\cdots$, de modo que
+\[
+  Z=1+\left(b-\frac{a}{RT}\right)\frac{1}{\Vm}+\frac{b^2}{\Vm^2}+\cdots.
+\]
+Comparar el término en $1/\Vm$ con el desarrollo del virial $Z=1+B/\Vm+\cdots$ identifica el
+segundo coeficiente del virial de un gas de van der Waals,
+\begin{equation}
+  B=b-\frac{a}{RT}.
+  \label{eq-ch01-vdw-B}
+\end{equation}
+A baja temperatura domina el término atractivo, de modo que $B<0$ y $Z$ baja de 1 al aumentar la
+densidad; a alta temperatura gana el tamaño de las moléculas y $B>0$. Los dos se equilibran a la
+temperatura de Boyle, $T_\mathrm{B}=a/(Rb)$. Para el nitrógeno esto da
+\SI{\val{s14-n2-TB-vdw}}{\kelvin}, mientras que la temperatura de Boyle obtenida de datos medidos
+(sección~\ref{sec-ch01-real}) es de \SI{\val{s13-tb-n2}}{\kelvin}. Por lo tanto, la ecuación de van
+der Waals reproduce el cambio de signo de $B$, pero lo sitúa un \val{s14-n2-TB-pct}\,\% demasiado
+alto.
+
+\subsection{Isotermas de van der Waals}
+
+Representar la ecuación~\ref{eq-ch01-vdw} a temperatura constante da las \term{isotermas} de la
+figura~\ref{fig-ch01-vdw-isotherms}. A \SI{\val{s14-f1-Thigh}}{\kelvin}, la presión del dióxido de
+carbono disminuye sin cesar al crecer el volumen, y la curva se parece mucho a la hipérbola de un
+gas ideal, pero con más pendiente a volúmenes pequeños, donde el primer término crece sin límite
+cuando $\Vm$ se acerca a $b$. A temperaturas más bajas, la curva cambia de forma. A
+\SI{\val{s14-f1-Tlow}}{\kelvin}, baja hasta un mínimo de \SI{\val{s14-loop-pmin}}{\bar}, en
+\SI{\val{s14-loop-Vmin}}{\litre\per\mole}, sube hasta un máximo de \SI{\val{s14-loop-pmax}}{\bar},
+en \SI{\val{s14-loop-Vmax}}{\litre\per\mole}, y solo entonces vuelve a bajar, trazando uno de los
+“bucles de van der Waals”.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch01_04_isotherms}{\val{s14-f1-alt}}{\val{s14-f1-long}}
+  \caption{Por debajo de la temperatura crítica, una isoterma de van der Waals forma un bucle con un
+  mínimo y un máximo; a la temperatura crítica, ambos se funden en el punto crítico. Las isotermas
+  del dióxido de carbono se calculan con la ecuación de van der Waals y las constantes de la
+  tabla~\ref{tab-ch01-vdw-critical}. La línea punteada corresponde a
+  \SI{\val{s14-f1-Thigh}}{\kelvin}, la continua a la temperatura crítica y la discontinua a
+  \SI{\val{s14-f1-Tlow}}{\kelvin}. Los círculos vacíos marcan el mínimo y el máximo del bucle, y el
+  círculo relleno, el punto crítico.}
+  \label{fig-ch01-vdw-isotherms}
+\end{figure}
+
+Entre el mínimo y el máximo, la presión aumenta al crecer el volumen, y ningún fluido puede
+permanecer en un estado así. Si su volumen se redujera ligeramente, su presión caería por debajo de
+la del entorno, que lo comprimiría todavía más. Un fluido real no sigue el bucle, sino que se
+condensa. Al comprimir dióxido de carbono a \SI{\val{s14-f1-Tlow}}{\kelvin}, su presión sube hasta
+alcanzar la presión de vapor medida, \SI{\val{s14-co2-psatlow}}{\bar}, y luego se mantiene
+constante mientras el vapor se convierte en líquido. Solo cuando todo el gas se ha condensado vuelve a subir la
+presión, de forma abrupta, porque se comprime el líquido. La propia ecuación de van
+der Waals sitúa ese tramo horizontal donde corta áreas iguales del bucle por encima y por debajo de
+él, a \SI{\val{s14-loop-peq}}{\bar}, muy por encima de la presión de vapor medida.
+
+Al subir la temperatura, el mínimo y el máximo se acercan entre sí y el bucle se encoge. A una
+temperatura, la de la curva continua de la figura~\ref{fig-ch01-vdw-isotherms}, se funden en un
+solo punto en el que la isoterma es horizontal, mientras que en todos los demás puntos desciende.
+Este punto es el \term{punto crítico}. Su temperatura es la \term{temperatura crítica}
+$T_\mathrm{c}$, su presión la presión crítica $p_\mathrm{c}$, y su volumen molar el volumen molar
+crítico $V_\mathrm{c}$; juntas, son las \term{constantes críticas} del gas. Por encima de
+$T_\mathrm{c}$, ninguna isoterma tiene bucle, y ninguna presión produce un líquido separado.
+
+\begin{misconception}
+\textit{Algunos estudiantes piensan que cualquier gas se convierte en líquido si se comprime lo
+suficiente.} La compresión solo produce un líquido separado por debajo de la temperatura crítica.
+El nitrógeno a \SI{\val{s14-lead-T}}{\kelvin} está muy por encima de su temperatura crítica de
+\SI{\val{s14-n2-Tc}}{\kelvin}, y en un cilindro de gas a \SI{\val{s14-n2-pcyl}}{\bar} alcanza una
+densidad molar de \SI{\val{s14-n2-rho200}}{\mole\per\litre} sin ninguna superficie
+entre un líquido y un gas. Su densidad aumenta de forma continua con la presión, y el fluido llena
+el cilindro de manera uniforme. Un fluido que está por encima de su temperatura y de su presión
+críticas se llama fluido supercrítico.
+\end{misconception}
+
+Para localizar el punto crítico necesitamos la pendiente de una isoterma, la derivada de $p$
+respecto de $\Vm$ a $T$ constante. La escribimos como $(\partial p/\partial\Vm)_T$, donde la
+$\partial$ redondeada y el subíndice $T$ indican que la temperatura se mantiene fija mientras $\Vm$
+cambia.
+
+\begin{mathnote}
+Como en el máximo de la distribución de velocidades de la sección~\ref{sec-ch01-speeds}, la primera
+derivada de una curva suave es cero en un máximo o en un mínimo, donde la tangente es horizontal. La
+segunda derivada, la pendiente de la pendiente, distingue entre ambos, porque un valor negativo
+indica un máximo y un valor positivo, un mínimo. Donde la segunda derivada es cero y cambia de
+signo, la curva cambia de concavidad, y ese punto es un punto de
+inflexión. En la isoterma crítica, el máximo y el mínimo se han fundido en un punto de inflexión con
+tangente horizontal, de modo que allí se anulan a la vez ambas derivadas.
+\end{mathnote}
+
+El punto crítico cumple, pues, dos condiciones, $(\partial p/\partial\Vm)_T=0$ y
+$(\partial^2p/\partial\Vm^2)_T=0$. Aplicadas a la ecuación~\ref{eq-ch01-vdw}, dan
+(deducción~\ref{der-ch01-vdw-critical})
+\begin{align}
+  V_\mathrm{c}&=3b,\nonumber\\
+  T_\mathrm{c}&=\frac{8a}{27Rb},\nonumber\\
+  p_\mathrm{c}&=\frac{a}{27b^2}.
+  \label{eq-ch01-vdw-crit}
+\end{align}
+
+Como en el punto crítico $(\partial p/\partial\Vm)_T=0$, la presión del fluido apenas cambia allí
+cuando cambia su densidad, de modo que la densidad fluctúa ampliamente de una pequeña región a otra.
+Regiones de un tamaño parecido a la longitud de onda de la luz difieren entonces en densidad y
+dispersan fuertemente la luz, y el fluido transparente se vuelve lechoso, un efecto llamado
+\term{opalescencia crítica}.
+
+Un gas con atracciones intensas, y por lo tanto con un $a$ grande en relación con $b$, tiene una
+temperatura crítica alta, porque sus moléculas se mantienen unidas como líquido incluso cuando se
+mueven deprisa. El agua, con $a=\SI{\val{s14-h2o-a-r}}{\bar\litre\squared\per\mole\squared}$, se
+vuelve crítica a \SI{\val{s14-h2o-Tc-r}}{\kelvin}, y el helio, con
+$a=\SI{\val{s14-tab-he-a}}{\bar\litre\squared\per\mole\squared}$, a
+\SI{\val{s14-tab-he-Tc}}{\kelvin} (tabla~\ref{tab-ch01-vdw-critical}). Ninguna presión licua el
+helio por encima de esa temperatura, y Heike Kamerlingh Onnes lo licuó por primera vez en Leiden en
+1908, en un laboratorio que había construido para poner a prueba la teoría de van der Waals en un
+amplio intervalo de temperaturas (figura~\ref{fig-ch01-vdw-leiden}). Un gas de moléculas grandes,
+con un $b$ grande, tiene un volumen crítico grande.
+
+\begin{figure}[!b]
+  \centering
+  \figphoto[0.8]{kamerlingh_onnes_van_der_waals_leiden_1908.jpg}{Fotografía en blanco y negro de
+  dos hombres junto al licuador de helio, un montaje alto de recipientes de vidrio, tuberías y
+  manómetros.}{Kamerlingh Onnes, calvo, con bigote y chaqueta de color claro, está agachado a la
+  izquierda; van der Waals, con barba blanca, gafas y abrigo oscuro, está de pie a la derecha.
+  Entre ellos y detrás se alzan las partes del licuador, con un recipiente de vidrio cerca del
+  suelo, una maraña de tubos y cables encima y un manómetro de esfera arriba a la derecha.}
+  \caption{El helio solo se vuelve líquido por debajo de su temperatura crítica de
+  \SI{\val{s14-tab-he-Tc}}{\kelvin}, y el licuador de helio de Leiden fue el primer aparato que
+  alcanzó una temperatura tan baja. La fotografía muestra a Heike Kamerlingh Onnes (izquierda) y a
+  Johannes Diderik van der Waals (derecha) junto al licuador en Leiden.}
+  \label{fig-ch01-vdw-leiden}
+\end{figure}
+
+\begin{derivation}{Constantes críticas de un gas de van der Waals}
+\label{der-ch01-vdw-critical}
+Suponemos que el gas cumple la ecuación~\ref{eq-ch01-vdw} y buscamos el punto de una isoterma en el
+que se anulan tanto la primera como la segunda derivada de $p$ respecto de $\Vm$. Primero escribimos
+ambos términos como potencias, $p=RT(\Vm-b)^{-1}-a\Vm^{-2}$. A $T$ constante, derivamos cada
+término con la regla de la potencia, que baja el exponente en uno y multiplica por el exponente
+anterior, de modo que $\mathrm{d}(\Vm^{-1})/\mathrm{d}\Vm=-\Vm^{-2}$ y
+$\mathrm{d}(\Vm^{-2})/\mathrm{d}\Vm=-2\Vm^{-3}$. En el primer término, la regla se aplica a
+$\Vm-b$, y, por la regla de la cadena, su derivada se multiplica por
+$\mathrm{d}(\Vm-b)/\mathrm{d}\Vm=1$. Derivando dos veces, obtenemos
+\begin{align*}
+  \left(\frac{\partial p}{\partial\Vm}\right)_T&=-\frac{RT}{(\Vm-b)^2}+\frac{2a}{\Vm^3},\\
+  \left(\frac{\partial^2p}{\partial\Vm^2}\right)_T&=\frac{2RT}{(\Vm-b)^3}-\frac{6a}{\Vm^4}.
+\end{align*}
+Igualando ambas a cero, pasando los términos negativos al otro miembro y dividiendo la segunda
+ecuación por 2 se obtiene
+\begin{align*}
+  \frac{RT}{(\Vm-b)^2}&=\frac{2a}{\Vm^3},\\
+  \frac{RT}{(\Vm-b)^3}&=\frac{3a}{\Vm^4}.
+\end{align*}
+Dividir la primera ecuación por la segunda elimina $RT$ y $a$, y en cada miembro los exponentes se
+restan, $(\Vm-b)^3/(\Vm-b)^2=\Vm-b$ y $\Vm^4/\Vm^3=\Vm$, lo que deja $\Vm-b=\frac{2}{3}\Vm$.
+Restando $\frac{2}{3}\Vm$ y sumando $b$ en ambos miembros se obtiene $\Vm/3=b$, de modo que
+$\Vm=3b$, que es $V_\mathrm{c}$. Con $\Vm=3b$, la primera ecuación queda $RT/(4b^2)=2a/(27b^3)$, de
+modo que $RT=8a/(27b)$ y $T_\mathrm{c}=8a/(27Rb)$. La presión en este punto se obtiene de la propia
+ecuación~\ref{eq-ch01-vdw},
+\begin{align*}
+  p_\mathrm{c}&=\frac{RT_\mathrm{c}}{3b-b}-\frac{a}{(3b)^2}\\
+   &=\frac{4a}{27b^2}-\frac{3a}{27b^2}\\
+   &=\frac{a}{27b^2}.
+\end{align*}
+Las unidades son coherentes, porque $a/b^2$ tiene unidades de
+$\mathrm{bar\,L^2\,mol^{-2}}/(\mathrm{L^2\,mol^{-2}})=\mathrm{bar}$, y $a/(Rb)$ tiene unidades de
+$\mathrm{bar\,L^2\,mol^{-2}}$ divididas por
+$\mathrm{L\,bar\,K^{-1}\,mol^{-1}}\times\mathrm{L\,mol^{-1}}$, que es $\mathrm{K}$. El factor de
+compresibilidad crítico de un gas de van der Waals es entonces
+\begin{eqchain*}
+  Z_\mathrm{c}&=\frac{p_\mathrm{c}V_\mathrm{c}}{RT_\mathrm{c}}\eqbreak
+  &=\frac{a}{27b^2}\times3b\times\frac{27b}{8a}=\frac{3}{8},
+\end{eqchain*}
+el mismo número para todos los gases.
+\end{derivation}
+
+\subsection{Constantes de van der Waals a partir de datos críticos}
+
+Usada en sentido inverso, la ecuación~\ref{eq-ch01-vdw-crit} da las constantes de van der Waals a
+partir de las constantes críticas medidas. Bastan dos de las tres, y la temperatura y la presión
+críticas se miden con más precisión que el volumen crítico. Dividir $T_\mathrm{c}$ por
+$p_\mathrm{c}$ elimina $a$,
+\[
+  \frac{T_\mathrm{c}}{p_\mathrm{c}}=\frac{8a}{27Rb}\times\frac{27b^2}{a}=\frac{8b}{R},
+\]
+de modo que $b=RT_\mathrm{c}/(8p_\mathrm{c})$. Despejando $a$ de $p_\mathrm{c}=a/(27b^2)$ se
+obtiene $a=27p_\mathrm{c}b^2$, e introduciendo este $b$ y elevando al cuadrado se obtiene
+$a=27p_\mathrm{c}R^2T_\mathrm{c}^2/(64p_\mathrm{c}^2)$, donde se simplifica un $p_\mathrm{c}$.
+En conjunto,
+\begin{equation}
+  b=\frac{RT_\mathrm{c}}{8p_\mathrm{c}},\qquad a=\frac{27R^2T_\mathrm{c}^2}{64p_\mathrm{c}}.
+  \label{eq-ch01-vdw-ab}
+\end{equation}
+Para ocho gases, la tabla~\ref{tab-ch01-vdw-critical} recoge las constantes críticas medidas y las
+constantes de van der Waals obtenidas de ellas con la ecuación~\ref{eq-ch01-vdw-ab} y
+$R=\SI{\val{s14-R-lbar}}{\litre\bar\per\kelvin\per\mole}$; estos son los valores que se usan en toda
+esta sección.
+
+\begin{table*}[!t]
+  \centering
+  \caption{Los factores de compresibilidad críticos medidos quedan muy por debajo del valor de van
+  der Waals, \val{s14-Zc-vdw}. Constantes críticas de ocho gases y constantes de van der Waals
+  obtenidas de ellas.}
+  \label{tab-ch01-vdw-critical}
+  \tablefont
+  \begin{tabular}{@{}lrrrrrr@{}}
+    \toprule
+    Gas & $T_\mathrm{c}$/K & $p_\mathrm{c}$/bar & $V_\mathrm{c}$/(\si{\litre\per\mole})
+      & \textit{Z}\textsubscript{c} & $a$/(\si{\bar\litre\squared\per\mole\squared})
+      & $b$/(\si{\litre\per\mole})\\
+    \midrule
+    He & \val{s14-tab-he-Tc} & \val{s14-tab-he-pc} & \val{s14-tab-he-Vc} & \val{s14-tab-he-Zc}
+      & \val{s14-tab-he-a} & \val{s14-tab-he-b}\\
+    H$_2$ & \val{s14-tab-h2-Tc} & \val{s14-tab-h2-pc} & \val{s14-tab-h2-Vc}
+      & \val{s14-tab-h2-Zc} & \val{s14-tab-h2-a} & \val{s14-tab-h2-b}\\
+    N$_2$ & \val{s14-tab-n2-Tc} & \val{s14-tab-n2-pc} & \val{s14-tab-n2-Vc}
+      & \val{s14-tab-n2-Zc} & \val{s14-tab-n2-a} & \val{s14-tab-n2-b}\\
+    Ar & \val{s14-tab-ar-Tc} & \val{s14-tab-ar-pc} & \val{s14-tab-ar-Vc} & \val{s14-tab-ar-Zc}
+      & \val{s14-tab-ar-a} & \val{s14-tab-ar-b}\\
+    CH$_4$ & \val{s14-tab-ch4-Tc} & \val{s14-tab-ch4-pc} & \val{s14-tab-ch4-Vc}
+      & \val{s14-tab-ch4-Zc} & \val{s14-tab-ch4-a} & \val{s14-tab-ch4-b}\\
+    CO$_2$ & \val{s14-tab-co2-Tc} & \val{s14-tab-co2-pc} & \val{s14-tab-co2-Vc}
+      & \val{s14-tab-co2-Zc} & \val{s14-tab-co2-a} & \val{s14-tab-co2-b}\\
+    NH$_3$ & \val{s14-tab-nh3-Tc} & \val{s14-tab-nh3-pc} & \val{s14-tab-nh3-Vc}
+      & \val{s14-tab-nh3-Zc} & \val{s14-tab-nh3-a} & \val{s14-tab-nh3-b}\\
+    H$_2$O & \val{s14-tab-h2o-Tc} & \val{s14-tab-h2o-pc} & \val{s14-tab-h2o-Vc}
+      & \val{s14-tab-h2o-Zc} & \val{s14-tab-h2o-a} & \val{s14-tab-h2o-b}\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{$T_\mathrm{c}$, $p_\mathrm{c}$ y $V_\mathrm{c}$ son valores medidos (para el
+  hidrógeno, hidrógeno normal); $Z_\mathrm{c}=p_\mathrm{c}V_\mathrm{c}/(RT_\mathrm{c})$; $a$ y $b$
+  se calculan a partir de $T_\mathrm{c}$ y $p_\mathrm{c}$ con la ecuación~\ref{eq-ch01-vdw-ab}.}
+\end{table*}
+
+El volumen crítico, que no intervino en la determinación de $a$ y $b$, pone ahora a prueba la
+ecuación. Con $b$ obtenido de $T_\mathrm{c}$ y $p_\mathrm{c}$, la ecuación~\ref{eq-ch01-vdw-crit}
+predice para el dióxido de carbono un volumen crítico de
+$3b=\SI{\val{s14-co2-Vc-vdw}}{\litre\per\mole}$, mientras que el valor medido es
+\SI{\val{s14-co2-Vc}}{\litre\per\mole}, de modo que la predicción es demasiado grande, en un factor
+de \val{s14-co2-Vc-ratio}. El \term{factor de compresibilidad crítico},
+$Z_\mathrm{c}=p_\mathrm{c}V_\mathrm{c}/(RT_\mathrm{c})$, hace la misma comparación para todos los
+gases a la vez. La ecuación de van der Waals da $Z_\mathrm{c}=\val{s14-Zc-vdw}$ para todos los
+gases (deducción~\ref{der-ch01-vdw-critical}), mientras que los valores medidos de la
+tabla~\ref{tab-ch01-vdw-critical} están entre \val{s14-Zc-min}, para el agua, y \val{s14-Zc-max},
+para el helio. Por lo tanto, la ecuación sobrestima el volumen crítico de todos los gases de la
+tabla; el exceso es mínimo para el helio y el hidrógeno y máximo para las dos moléculas polares, el amoníaco y el
+agua. Aunque acierta la temperatura y la presión críticas por construcción, solo describe de forma
+aproximada el fluido denso cercano al punto crítico.
+
+\subsection{Volumen molar a partir de la ecuación de van der Waals}
+
+La ecuación de van der Waals da la presión a partir de la temperatura y del volumen molar, pero en
+la práctica la pregunta suele ser la inversa: cuánto gas contiene un recipiente a una presión y una
+temperatura dadas. Multiplicar ambos miembros por $\Vm^2(\Vm-b)$ da
+$p\Vm^2(\Vm-b)=RT\Vm^2-a(\Vm-b)$. Desarrollando los productos se obtiene
+\[
+  p\Vm^3-pb\Vm^2=RT\Vm^2-a\Vm+ab,
+\]
+y agrupar las potencias de $\Vm$ en un miembro y dividir por $p$ convierte la ecuación en una
+cúbica,
+\begin{eqchain}
+  &\Vm^3-\left(b+\frac{RT}{p}\right)\Vm^2\eqbreak
+  &\qquad{}+\frac{a}{p}\Vm-\frac{ab}{p}=0.
+  \label{eq-ch01-vdw-cubic}
+\end{eqchain}
+
+\begin{mathnote}
+Una ecuación cúbica tiene una raíz real o tres, y la fórmula que las da es engorrosa, así que las
+obtenemos numéricamente. En el método de bisección partimos de dos valores de la incógnita para los
+que la cúbica tiene signos opuestos, de modo que entre ellos hay una raíz. Luego evaluamos la cúbica
+en el punto medio y nos quedamos con la mitad en la que el signo sigue cambiando; cada paso reduce
+el intervalo a la mitad, y unas pocas decenas de pasos fijan la raíz con muchas cifras. Las rutinas
+de cálculo, como \texttt{numpy.roots} en Python, dan todas las raíces a la vez.
+\end{mathnote}
+
+Por encima de $T_\mathrm{c}$, la cúbica de la ecuación~\ref{eq-ch01-vdw-cubic} tiene una sola raíz
+física a cada presión. Por debajo de $T_\mathrm{c}$ y a presiones entre el mínimo y el máximo del
+bucle, tiene tres, y su significado físico decide entre ellas. La menor corresponde a un líquido, la
+mayor a un gas, y la intermedia está en la parte ascendente del bucle, donde ningún fluido puede
+permanecer.
+
+\begin{example}{Dióxido de carbono en un recipiente de extracción}
+\label{ex-ch01-vdw-vessel}
+Un recipiente de acero de \SI{\val{s14-ex-V}}{\litre} que se usa para extraer aromas con dióxido de
+carbono se mantiene a \SI{\val{s14-ex-T}}{\kelvin} y \SI{\val{s14-ex-p}}{\bar}. Calcule la
+cantidad de dióxido de carbono que contiene con la ecuación de van der Waals y con la ley de los
+gases ideales.
+
+\step{Método} Obtenemos $\Vm$ como la raíz de la ecuación~\ref{eq-ch01-vdw-cubic} por bisección;
+entonces $n=V/\Vm$. Las constantes de van der Waals se obtienen de los datos críticos de la
+tabla~\ref{tab-ch01-vdw-critical} con la ecuación~\ref{eq-ch01-vdw-ab}; usamos
+$a=\SI{\val{s14-tab-co2-a}}{\bar\litre\squared\per\mole\squared}$, como en la tabla, y
+$b=\SI{\val{s14-ex-b}}{\litre\per\mole}$, con dos cifras de guarda.
+
+\step{Resolución} Aquí $RT/p=\SI{\val{s14-ex-RTp}}{\litre\per\mole}$, y, con
+$x=\Vm/(\mathrm{L\,mol^{-1}})$, la cúbica queda
+\begin{eqchain*}
+  &x^3-\val{s14-ex-c2}\,x^2\eqbreak
+  &\qquad{}+\val{s14-ex-c1}\,x-\val{s14-ex-c0}=0.
+\end{eqchain*}
+El extremo inferior de la búsqueda debe estar por encima de $b$, porque ningún volumen molar puede
+ser menor, y el extremo superior, donde el primer miembro es positivo. Cuando dominan las
+atracciones, como aquí, sirve el valor del gas ideal; cuando no dominan, hace falta un valor algo
+mayor. En $x=\val{s14-ex-lo}$, el primer miembro vale $\val{s14-ex-flo}$, y en el valor del gas
+ideal, $x=\val{s14-ex-hi}$, vale $+\val{s14-ex-fhi}$, de modo que entre ellos hay una raíz. En el
+punto medio, $x=\val{s14-ex-mid}$, el primer miembro vale $+\val{s14-ex-fmid}$, así que la raíz está
+en la mitad inferior, entre \val{s14-ex-lo} y \val{s14-ex-mid}. Tras \val{s14-ex-nsteps} pasos de
+este tipo, el intervalo es más estrecho que \val{s14-ex-tol}, y la bisección converge a
+$\Vm=\SI{\val{s14-ex-Vm}}{\litre\per\mole}$, la única raíz real, porque \SI{\val{s14-ex-T}}{\kelvin}
+está por encima de $T_\mathrm{c}$. El recipiente contiene entonces
+\begin{eqchain*}
+  n&=\frac{V}{\Vm}=\frac{\SI{\val{s14-ex-V}}{\litre}}{\SI{\val{s14-ex-Vm}}{\litre\per\mole}}\eqbreak
+  &=\SI{\val{s14-ex-n}}{\mole}.
+\end{eqchain*}
+La ley de los gases ideales da $\Vm=RT/p=\SI{\val{s14-ex-Vid}}{\litre\per\mole}$ y solo
+\SI{\val{s14-ex-nid}}{\mole}. El volumen molar medido en estas condiciones es de
+\SI{\val{s14-ex-Vmeas}}{\litre\per\mole}, de modo que el recipiente contiene
+\SI{\val{s14-ex-nmeas}}{\mole}. El resultado de van der Waals concuerda bien con este valor,
+mientras que la ley de los gases ideales deja fuera la mayor parte del dióxido de carbono, porque
+las atracciones bajan el factor de compresibilidad hasta \val{s14-ex-Zmeas}. La buena concordancia
+es en parte casual; a \SI{\val{s14-ex-p2}}{\bar}, el mismo cálculo da un volumen molar un
+\val{s14-ex-pct2}\,\% demasiado grande.
+
+\step{Ahora usted} Calcule el volumen molar del nitrógeno a \SI{\val{s14-yt-T}}{\kelvin} y
+\SI{\val{s14-yt-p}}{\bar} con la ecuación de van der Waals. [Resultado:
+\SI{\val{s14-yt-Vm}}{\litre\per\mole}]
+\end{example}
+
+\subsection{Variables reducidas y estados correspondientes}
+
+Las constantes críticas dan a cada gas su propia escala natural de temperatura, de presión y de
+volumen. Medir el estado de un gas en estas escalas define las \term{variables reducidas}
+\[
+  T_\mathrm{r}=\frac{T}{T_\mathrm{c}},\qquad p_\mathrm{r}=\frac{p}{p_\mathrm{c}},\qquad
+  V_\mathrm{r}=\frac{\Vm}{V_\mathrm{c}}.
+\]
+Así, el dióxido de carbono del ejemplo~\ref{ex-ch01-vdw-vessel} tiene
+$T_\mathrm{r}=\val{s14-ex-Tr}$ y $p_\mathrm{r}=\val{s14-ex-pr}$, justo por encima de su punto
+crítico.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch01_04_corresponding}{\val{s14-f2-alt}}{\val{s14-f2-long}}
+  \caption{A la misma temperatura reducida y la misma presión reducida, gases distintos tienen casi
+  el mismo factor de compresibilidad. La gráfica da el factor de compresibilidad del nitrógeno
+  (círculos), el argón (cuadrados), el metano (triángulos) y el dióxido de carbono (rombos). La
+  banda inferior corresponde a $T_\mathrm{r}=\val{s14-cs-Tr1}$, y la superior, a
+  $T_\mathrm{r}=\val{s14-cs-Tr2}$. Los valores se calculan con ecuaciones de estado de referencia
+  ajustadas a datos medidos, no con la ecuación de van der Waals. Todos los marcadores son vacíos y
+  de distinto tamaño, para que los puntos que coinciden sigan siendo visibles. La línea punteada es
+  el gas ideal.}
+  \label{fig-ch01-vdw-corresponding}
+\end{figure}
+
+Escrita en variables reducidas, la ecuación de van der Waals pierde sus constantes. Sustituimos
+$T=T_\mathrm{r}T_\mathrm{c}$, $p=p_\mathrm{r}p_\mathrm{c}$ y $\Vm=V_\mathrm{r}V_\mathrm{c}$ en la
+ecuación~\ref{eq-ch01-vdw}, con las constantes críticas de la ecuación~\ref{eq-ch01-vdw-crit}; $R$
+se simplifica en el primer término, porque $RT=8aT_\mathrm{r}/(27b)$,
+\[
+  p_\mathrm{r}\frac{a}{27b^2}=\frac{8aT_\mathrm{r}}{27b\,(3bV_\mathrm{r}-b)}
+  -\frac{a}{9b^2V_\mathrm{r}^2}.
+\]
+Escribir $3bV_\mathrm{r}-b=b(3V_\mathrm{r}-1)$ y multiplicar ambos miembros por $27b^2/a$ elimina
+$a$ y $b$ y deja la ecuación reducida
+\begin{equation}
+  p_\mathrm{r}=\frac{8T_\mathrm{r}}{3V_\mathrm{r}-1}-\frac{3}{V_\mathrm{r}^2}.
+  \label{eq-ch01-vdw-reduced}
+\end{equation}
+En consecuencia, todos los gases de van der Waals comparten las mismas isotermas en variables
+reducidas, sean cuales sean sus valores de $a$ y $b$. Como $Z=p\Vm/(RT)$
+${}=Z_\mathrm{c}p_\mathrm{r}V_\mathrm{r}/T_\mathrm{r}$, dos gases con las mismas isotermas reducidas
+tienen el mismo factor de compresibilidad solo si también comparten $Z_\mathrm{c}$, como ocurre con
+todos los gases de van der Waals. La afirmación de que los gases reales a la misma temperatura
+reducida y la misma presión reducida tienen casi el mismo factor de compresibilidad es el
+\term{principio de los estados correspondientes} (también ley de los estados correspondientes).
+
+La ecuación~\ref{eq-ch01-vdw-reduced} no puede poner a prueba este principio, porque lo lleva
+incorporado, y una figura de $Z$ calculado con ella mostraría por construcción una sola curva para
+todos los gases. La prueba debe venir de la medición, y la figura~\ref{fig-ch01-vdw-corresponding}
+muestra los factores de compresibilidad de cuatro gases, obtenidos de ecuaciones de estado de
+referencia ajustadas a datos medidos, a dos temperaturas reducidas. El nitrógeno a
+$T_\mathrm{r}=\val{s14-cs-Tr1}$ está a \SI{\val{s14-cs-n2-T12}}{\kelvin} y el metano a
+\SI{\val{s14-cs-ch4-T12}}{\kelvin}, y sin embargo sus puntos casi coinciden. A esta temperatura
+reducida, los factores de compresibilidad del nitrógeno, el argón y el metano bajan hasta mínimos de
+\val{s14-cs-simple-lo} a \val{s14-cs-simple-hi} cerca de $p_\mathrm{r}=\val{s14-cs-n2-prmin}$, y
+los tres gases difieren en no más de un \val{s14-cs-spread-simple}\,\% a todas las presiones
+representadas. Sus factores de compresibilidad críticos medidos también son casi iguales, de
+\val{s14-cs-zc-lo} a \val{s14-cs-zc-hi} (tabla~\ref{tab-ch01-vdw-critical}). El dióxido de
+carbono, con $Z_\mathrm{c}=\val{s14-tab-co2-Zc}$, se aparta hasta un \val{s14-cs-spread}\,\%,
+probablemente porque sus moléculas son más alargadas que las de los otros tres gases y se atraen con
+más fuerza en unas orientaciones que en otras.
+
+El principio se cumple, por lo tanto, mejor que la ecuación que lo sugirió. La ecuación de van der
+Waals sitúa $Z_\mathrm{c}$ en \val{s14-Zc-vdw}, cuando los valores medidos están entre
+\val{s14-Zc-min} y \val{s14-Zc-max}, y sin embargo los gases reales de moléculas pequeñas y casi
+esféricas cumplen el principio de los estados correspondientes con desviaciones de no más de un \val{s14-cs-spread-simple}\,\%. Así,
+una sola curva medida de $Z$ en función de $p_\mathrm{r}$ a cada $T_\mathrm{r}$ sirve para toda una
+familia de gases y, con las constantes críticas de la tabla~\ref{tab-ch01-vdw-critical}, da la
+densidad de un gas en condiciones en las que nunca se ha medido.

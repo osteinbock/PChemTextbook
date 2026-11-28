@@ -1,0 +1,63 @@
+{
+  "checker": "numbers",
+  "section": "12",
+  "rule_hashes": {
+    "work/v2/prompts/checkers.md": "4210bccad23f3099e835cfb08e96574dad7c8f3e0da508fe9189f5e94482fc31",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05ea895c4a9f28b9b6c352079a2ba70cecf7224e4d1c921854",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "spec/formatting.md": "cac7f46d71128147999ee9be698ff968e8bcbb2cd57bd2ce297b814ad2c87421",
+    "work/v2/decisions.md": "40f8f05a103397d01f4e4d3bcbf10295989ead1bf4958fc8abf44a21016cc767"
+  },
+  "notes": "Scripts ch12_01.py and ch12_02.py rerun in a scratch copy of the sandbox (compute, registry): both exit 0; compute/out/ch12_0[12].tex and the four figure CSVs are byte-identical to the sandbox (SVGs differ only in dates and path IDs). Regression (compare.py): 38 differences, 0 untraced. Against v1 out files, exactly the changelog's changed keys differ (s121-T0, s121-yt-den-m, s121-yt-lam-m, s121-ip-J-ar, s121-he-fprod, s122-kd-tau-us, s122-gfp-tc, s122-p7-f-m, s122-fig2-long) plus the new s122-T25r; no key removed. All 370 \\val keys used in src/ch12*.tex are defined. Registry entry species.H2O.self_diffusion_holz identical in book/ and the sandbox; outputs unchanged by dropping the 37 degC row. New concept items use only s121-p3-T1/T2 (300, 600) and pure counts. Shown chains checked by hand and consistent: Eq. 12.12 dimensions (8RT/3eta), se-er 0.890/0.798 = 1.115 and 1.017 x 1.115 = 1.13, p4 1.040 x 1.288 = 1.34, kd25 8 x 2479/(3 x 0.890e-3) = 7.43e6, he-fc 12.47/20.81 = 0.599. s121-yt-den-m and s121-yt-lam-m are not printed anywhere. P12.4(b) and P12.10(b) solutions match their new wording. No hand-typed P/C numbers. The four flags below are the same class as ch03 N1: under D24 a printed result no longer follows from the printed inputs shown beside it.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "error",
+      "file": "sandboxes/v2c12/src/ch12_02_solutions.tex",
+      "line": 73,
+      "quote": "$\\val{s122-p7-k-m}\\times10^{\\val{s122-p7-k-e}}$ ${}/(\\val{s122-p7-kd-m}\\times10^{\\val{s122-p7-kd-e}})$ ${}=\\val{s122-p7-f-m}\\times10^{\\val{s122-p7-f-e}}$ (prints 4.0e-4/(8.42e9) = 4.7e-14)",
+      "problem": "P12.14(b) (prc-ch12-dif-sucrose) shows the division explicitly, and its printed inputs give 4.0e-4/8.42e9 = 4.751e-14, which rounds to 4.8e-14, not the printed 4.7e-14 (full precision 8.4229e9 gives 4.749e-14). The D24 change turns a consistent v1 chain into one a student cannot reproduce; the value sits on a rounding boundary.",
+      "rule": "formatting.md §7 (D24: Method lines and solutions keep the full justified precision); §10 (numbers in the solution from the script so question, solution and answer cannot disagree)",
+      "suggested_fix": "Show the intermediate with one guard digit so the chain reproduces 4.7: RT = 2520.5 J/mol (s122-p7-RT), 8RT/3eta = 8.423e6 m3 mol-1 s-1 and 8.423e9 L mol-1 s-1 (s122-p7-kd-m3-m, s122-p7-kd-m at 4 s.f.); then 4.0e-4/8.423e9 = 4.7e-14. Otherwise keep v1's 4.8, which its printed inputs reproduce.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c12/src/ch12_02.tex",
+      "line": 425,
+      "quote": "$k_\\mathrm{d}[\\mathrm{A}]=\\val{s122-kd-kA-m}\\times10^{\\val{s122-kd-kA-e}}\\ \\mathrm{s^{-1}}$ ... a B molecule survives for $1/k_\\mathrm{d}[\\mathrm{A}]$, on average about \\SI{\\val{s122-kd-tau-us}}{\\micro\\second} (prints 7.4e6 s-1 ... about 0.13 us)",
+      "problem": "1/(7.4e6 s-1) = 0.135 us, which rounds to 0.14 us (v1), not the printed 0.13 us; 0.13 comes from the unprinted 7.427e6. The step is shown, so the reader's arithmetic and the text disagree at the last digit.",
+      "rule": "formatting.md §7 (D24)",
+      "suggested_fix": "Print s122-kd-kA with 3 s.f. (7.43e6 s-1, as k_d = 7.43e9 and [A] = 1.0 mM give); 1/7.43e6 = 0.1346 us = 0.13 us then follows.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c12/src/ch12_01.tex",
+      "line": 216,
+      "quote": "raises the mean speed by a factor of \\val{s121-he-fm} ... lowers the cross-section by a factor of \\val{s121-he-fs}, while the smaller heat capacity costs a factor of \\val{s121-he-fc}. Together they predict that helium conducts \\val{s121-he-fprod} times as well (prints 2.65, 2.22, 0.599; together 3.51)",
+      "problem": "The printed factors multiply to 2.65 x 2.22 x 0.599 = 3.524, which is 3.52 (v1), not the printed 3.51 (full precision 3.514). \"Together\" invites the multiplication, and the result disagrees with it.",
+      "rule": "formatting.md §7 (D24: at most three figures in prose)",
+      "suggested_fix": "Print the product to two figures (about 3.5, which both 3.514 and 3.524 give), or keep v1's 3.52.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c12/src/ch12_02.tex",
+      "line": 459,
+      "quote": "so that $D\\approx\\val{s122-gfp-Dcyt}\\times10^{-11}\\ \\mathrm{m^2\\,s^{-1}}$ and the crossing takes about \\SI{\\val{s122-gfp-tc}}{\\second} (prints D = 2.7e-11, about 1.8 s)",
+      "problem": "With t = x^2/2D from the preceding paragraph, (10 um)^2/(2 x 2.7e-11 m2 s-1) = 1.85 s, about 1.9 s (v1), while the text now prints 1.8 s (full D 2.72e-11 gives 1.84 s). The other route, 0.57 s x 3.2 = 1.8 s, agrees, and the text says \"about\" and \"approximately\", so this is minor. The same 1.8 now appears in the Fig. 12.4 long description and CSV, consistently.",
+      "rule": "formatting.md §7 (D24)",
+      "suggested_fix": "None needed if the editor accepts the \"about\"; otherwise print D_cyt as 2.72e-11 m2 s-1 (s122-gfp-Dcyt at 3 s.f.).",
+      "confidence": "medium"
+    }
+  ]
+}

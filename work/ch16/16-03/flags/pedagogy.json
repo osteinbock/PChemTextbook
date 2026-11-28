@@ -1,0 +1,163 @@
+{
+  "checker": "pedagogy",
+  "section": "16.3",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch16/16-03/packet.md": "52e096cdabbfa444482b2f247ac277eed4157959fae8c09de032de1cb74dd58a",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_pedagogy.md": "695aa8c44e54e4d991bcc4b785f2895fb8867b1252109384eb818068a5b65ba0",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "flags": [
+    {
+      "id": "P1",
+      "category": "math-scaffold",
+      "severity": "should-fix",
+      "file": "sandboxes/s163/src/ch16_03.tex",
+      "line": 63,
+      "quote": "Because $\\int_0^\\pi\\sin\\theta\\,\\mathrm{d}\\theta=[-\\cos\\theta]_0^\\pi=2$ and the integral over $\\varphi$ gives $2\\pi$",
+      "problem": "The Math note that teaches the volume element skips the two steps a weak student needs: why the antiderivative of sin is -cos, and the evaluation -cos(pi) + cos(0) = 1 + 1. Chapter 0 states only that the derivative of sin is cos (0.3), and no earlier section integrates sin. The arc lengths r d(theta) and r sin(theta) d(phi) also rest on arc = radius x angle, which 16.1's Math note teaches but the note does not cite.",
+      "rule": "style_guide.md §5a (never skip obvious algebra); formatting.md §5a",
+      "suggested_fix": "Write \"...$=[-\\cos\\theta]_0^\\pi$, because the derivative of $-\\cos\\theta$ is $\\sin\\theta$, and $-\\cos\\pi+\\cos0=1+1=2$\". Optionally add \"(an arc is its radius times its angle, Section 16.1)\" after the edges r d(theta) and r sin(theta) d(phi). The note stays at four sentences.",
+      "confidence": "high"
+    },
+    {
+      "id": "P2",
+      "category": "math-scaffold",
+      "severity": "should-fix",
+      "file": "sandboxes/s163/src/ch16_03.tex",
+      "line": 232,
+      "quote": "The balance $m_1r_1=m_2r_2$, together with $r_1+r_2=r_\\mathrm{e}$, gives $r_1=m_2r_\\mathrm{e}/(m_1+m_2)$ ... &=\\frac{m_1m_2(m_2+m_1)}{(m_1+m_2)^2}\\,r_\\mathrm{e}^2",
+      "problem": "The derivation of I = mu r_e^2 skips two steps. It does not show how r1 follows from the two conditions, and the aligned display jumps from m1 r1^2 + m2 r2^2 to the factored form without the line where r1 and r2 are substituted. This is the section's one derivation, and a reader who has not kept their algebra loses it at exactly these points.",
+      "rule": "style_guide.md §5 (derivations show every step) and §5a",
+      "suggested_fix": "Add \"Writing r2 = r_e - r1 in the balance gives m1 r1 = m2(r_e - r1), so r1(m1 + m2) = m2 r_e\" before the results for r1 and r2. In the align, insert the line \"&=\\frac{m_1m_2^2r_\\mathrm{e}^2}{(m_1+m_2)^2}+\\frac{m_2m_1^2r_\\mathrm{e}^2}{(m_1+m_2)^2}\" before the factored line, and say that one factor m1 + m2 cancels.",
+      "confidence": "high"
+    },
+    {
+      "id": "P3",
+      "category": "math-scaffold",
+      "severity": "suggestion",
+      "file": "sandboxes/s163/src/ch16_03.tex",
+      "line": 128,
+      "quote": "The gaps between neighboring levels, $E_{l+1}-E_l=(l+1)\\hbar^2/I$, widen up the ladder.",
+      "problem": "The gap (l+1)hbar^2/I (line 128, again at line 257 for J) and the ratio 2/J (line 267) are stated without the one-line algebra behind them, (l+1)(l+2) - l(l+1) = 2(l+1). This line is the whole content of the misconception box, so it is worth showing once.",
+      "rule": "style_guide.md §5a",
+      "suggested_fix": "At line 128: \"...since (l+1)(l+2) - l(l+1) = 2(l+1), the gaps ... are E_{l+1} - E_l = 2(l+1)hbar^2/2I = (l+1)hbar^2/I\". At line 267, one clause: \"(J+1)hbar^2/I divided by J(J+1)hbar^2/2I\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "P4",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s163/src/ch16_03.tex",
+      "line": 209,
+      "quote": "The densities for $m_l=\\pm1$ and $\\pm2$, proportional to $\\sin^2\\theta\\cos^2\\theta$ and $\\sin^4\\theta$, give four lobes at \\SI{\\val{s163-lobe-deg}}{\\degree} to the axis and a flatter doughnut.",
+      "problem": "|Y_2^{±1}|^2 is symmetric about z, so in three dimensions it is two cones of density, one above and one below the xy plane, not four lobes. The text translated the l = 1 panel into 3D (\"In three dimensions they form a doughnut\") but does not translate this one. A student who knows the general-chemistry d_xz cloverleaf will read the four-lobed panel of Figure 16.2 as that orbital, and 17.2 has to undo it.",
+      "rule": "checker_pedagogy.md (the text never implies a misconception); spec/style_guide.md §9",
+      "suggested_fix": "\"...give, in the plane of Figure 16.2, four lobes at 45° to the axis, which in three dimensions are two cones of density, one above and one below the xy plane, and, for m_l = ±2, a flatter doughnut.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "P5",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s163/src/ch16_03.tex",
+      "line": 364,
+      "quote": "The rigid rotor thus misses by \\val{s163-ip-pct}\\%. The likely reason is that $r_\\mathrm{e}$ is the bond length at the bottom of the potential well, while the measured line belongs to the molecule in its lowest vibrational state, which samples a slightly longer average bond.",
+      "problem": "The box never says which way the model misses (the computed line is high), and it does not link a longer bond to a lower line (a larger I gives a smaller step). It also does not say why the lowest state samples a longer average bond. Section 15.3 teaches that in a parabolic well the average bond length equals r_e, so a reader fresh from 15.3 will find this reason contradictory. 15.3 also says that a real well is softer on the stretched side, and that sentence resolves it.",
+      "rule": "style_guide.md §5 (what the equation means); checker_pedagogy.md (steps a student cannot skip)",
+      "suggested_fix": "\"The rigid rotor thus places the line \\val{s163-ip-pct}% too high. The likely reason is that r_e is the bond length at the bottom of the well, while the measured line belongs to the molecule in its lowest vibrational state, which, because a real well is softer on the stretched side (Section 15.3), samples a slightly longer average bond. A longer bond means a larger moment of inertia and a smaller step.\" Keep the hedge.",
+      "confidence": "high"
+    },
+    {
+      "id": "P6",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s163/src/ch16_03.tex",
+      "line": 335,
+      "quote": "A reduced mass lies close to the mass of the lighter atom whenever the other atom is much heavier (\\ref{prc-ch16-rot-chlorine}).",
+      "problem": "This re-teaches Section 15.3, whose draft says the same thing: \"When a light atom is bound to a heavy one, mu approaches the lighter mass\", and computes that mu of H35Cl is only a few percent below the hydrogen mass. P16.5(a) then asks the student to explain exactly this (\"explain why it lies only a few percent below m_H\"). The sentence sends the reader to a practice item for an idea that an earlier section already teaches.",
+      "rule": "checker_common_v4.md (flag material that re-teaches an earlier chapter); packet §2 (cite 15.3 for the reduced mass)",
+      "suggested_fix": "Cite instead: \"...whenever the other atom is much heavier (Section 15.3)\". In P16.5, drop \"and explain why it lies only a few percent below m_H\" from (a), or drop (a), and keep (b) and (c), which are new (the isotope effect of the heavy atom on the rotation).",
+      "confidence": "medium"
+    },
+    {
+      "id": "P7",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s163/src/ch16_03_practice.tex",
+      "line": 19,
+      "quote": "The moment of inertia of carbon monoxide is $I=\\val{s163-p4-I-m}\\times10^{\\val{s163-p4-I-e}}\\ \\mathrm{kg\\,m^2}$ (the In practice box of Section~\\ref{sec-ch16-rotor} gives it to four figures).",
+      "problem": "No practice item or challenge asks the student to compute a moment of inertia from a bond length and the atomic masses. P16.4 hands over CO's I, and P16.5 needs only a ratio of reduced masses. The calculation that the rigid-rotor subsection and the Worked example teach (masses to mu to I = mu r_e^2 to the step) is trained only in the Your turn. The packet's own suggestion was to compute CO's moment of inertia.",
+      "rule": "checker_pedagogy.md (the set covers the section's content; the section's math practiced inside chemical questions)",
+      "suggested_fix": "Give P16.4 another molecule whose r_e the registry holds (N2, O2, HF or I2 in diatomic_constants_X_huber_herzberg; N2 is the main gas of air, and I2's heavy atoms give a striking contrast). Give r_e and the nuclide masses, and ask for I, hbar^2/2I and E1 to E3 in meV, and then (b).",
+      "confidence": "medium"
+    },
+    {
+      "id": "P8",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s163/src/ch16_03_practice.tex",
+      "line": 48,
+      "quote": "(a) Taking $E=k_\\mathrm{B}T$ at \\SI{\\val{s163-T}}{\\kelvin}, calculate $L/\\hbar$ for carbon monoxide",
+      "problem": "For CO, C16.3 repeats P16.4(b). J(J+1) compared with k_BT/(hbar^2/2I) and [J(J+1)]^{1/2} compared with (2Ik_BT)^{1/2}/hbar are the same comparison, and both give J = \\val{s163-p4-J} for CO at 298 K. The challenge adds new content only through HCl and part (c).",
+      "rule": "checker_pedagogy.md (one idea each; challenges combine ideas)",
+      "suggested_fix": "Make C16.3 use HCl and the molecule chosen for P16.4 (if P7 is taken), or drop P16.4(b) and let the challenge carry the k_BT comparison.",
+      "confidence": "high"
+    },
+    {
+      "id": "P9",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s163/src/ch16_03.tex",
+      "line": 266,
+      "quote": "Relative to the energy already stored, the steps shrink as the molecule climbs, since $(E_{J+1}-E_J)/E_J=2/J$.",
+      "problem": "This paragraph repeats the closing argument of Section 16.1 (draft: the gap's ratio to the energy, (2m_l+1)/m_l^2, falls toward zero, and the rotation looks classical, \"as the correspondence principle of Section 15.1 requires\"). The writer note says it was added to reach the word target, and it is not a step of the storyline.",
+      "rule": "checker_common_v4.md (re-teaching); voice_textbook.md §6 items 5 and 10",
+      "suggested_fix": "Shorten it to one or two sentences that cite 16.1 (\"As on the ring of Section 16.1, the steps shrink relative to the energy already stored, here as 2/J ...\"), or drop it. The section stays inside the length band either way.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P10",
+      "category": "math-scaffold",
+      "severity": "suggestion",
+      "file": "sandboxes/s163/src/ch16_03_practice.tex",
+      "line": 10,
+      "quote": "Use the substitution $u=\\cos\\theta$, for which $\\mathrm{d}u=-\\sin\\theta\\,\\mathrm{d}\\theta$.",
+      "problem": "Substitution in an integral is not taught in Chapter 0 or in Chapters 13 to 16.2 (searched), and the item gives du but not the change of limits. Without that step, a weak student cannot finish this (Math skill) item. The solution shows it, but only after the fact.",
+      "rule": "style_guide.md §5a; formatting.md §10",
+      "suggested_fix": "Add to the item: \"...so that the limits theta = 0 and pi become u = 1 and -1\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "P11",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s163/src/ch16_03.tex",
+      "line": 85,
+      "quote": "Its energy is then the kinetic energy of its rotation, classically $E=L^2/2I$ (Section~\\ref{sec-ch16-ring})",
+      "problem": "16.1 derives E = L^2/2I for motion about one fixed axis. On a sphere the axis of the motion can change from moment to moment, so a careful reader may wonder whether the formula still holds. One clause closes the gap.",
+      "rule": "checker_pedagogy.md (prerequisites used as taught)",
+      "suggested_fix": "\"...classically E = L^2/2I (Section 16.1), which holds here too because the velocity of a particle on a sphere is always perpendicular to its radius, so that L = mrv at every instant\".",
+      "confidence": "low"
+    },
+    {
+      "id": "P12",
+      "category": "notation",
+      "severity": "suggestion",
+      "file": "sandboxes/s163/src/ch16_03.tex",
+      "line": 293,
+      "quote": "gives the reduced mass $\\mu=\\val{s163-ex-muu}\\,m_\\mathrm{u}$",
+      "problem": "Section 15.3's draft prints the same reduced mass of H35Cl in the unit u (\"mu = ... u\", with u defined there as one twelfth of the mass of carbon-12). 16.3 writes it as a multiple of the constant m_u. A student who compares the two sections meets one quantity written two ways.",
+      "rule": "checker_pedagogy.md (prerequisites); notation consistency across sections",
+      "suggested_fix": "Follow 15.3's form (u), or leave it for the chapter reader to choose one form for Chapters 15 and 16. The same applies at lines 327 and 353 and in P16.5.",
+      "confidence": "high"
+    }
+  ]
+}

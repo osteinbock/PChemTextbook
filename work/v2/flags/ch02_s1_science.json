@@ -1,0 +1,56 @@
+{
+  "checker": "science",
+  "section": "2.1",
+  "scope": "Version 2 sample edit, sandboxes/v2c02/src/ch02_01.tex against git show v1.0:book/src/ch02_01.tex; changelog work/v2/changelog/ch02_s1.md, letter work/v2/letter/ch02_s1.md, triage work/v2/triage/ch02.md (rows OS [034]-[040], PC-137, PC-138, NEW-ch02-1). Science checker, Opus 5.5 (claude-opus-5-5), 2026-11-21. Scripts not run: no number, equation, label or compute output changes in the diff (changelog says compute/out/ch02_01.tex is identical; the numbers checker reruns it).",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "05672ad60e3a7705ffdcfc4f38324076048aed66c4989a512f2f097447c54ba2",
+    "spec/formatting.md": "94488c05ffde74d7bc9e6aa7d54a6daa3916035a08b62764b0e8ec752c761d34",
+    "spec/notation.md": "9dbec84246290b168810166024f03ca155f2a5ee6de2186585ce7f37759c146a",
+    "spec/figures_and_accessibility.md": "f0953a02d23e0c7aa88ec031aa548494f85091e37971942430fe509aeb4982cb",
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05ea895c4a9f28b9b6c352079a2ba70cecf7224e4d1c921854",
+    "work/v2/prompts/checkers.md": "4210bccad23f3099e835cfb08e96574dad7c8f3e0da508fe9189f5e94482fc31",
+    "work/v2/decisions.md": "bb3cd19b67eccedede0b62efdd30ebd85b9a1c355fc80bbb362fba103208e496",
+    "process_diary_v2.md": "5be49337dcbcddcedfec7e6740f8ee36c8dd727d60dbaee9d100660e2426bc83"
+  },
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c02/src/ch02_01.tex",
+      "line": 126,
+      "quote": "the internal energy of a closed system at rest changes by exactly the heat and the work it receives",
+      "problem": "PC-137's qualifier \"at rest\" (here and at line 133, \"every process in a closed system at rest\") means no change in the motion or height of the system as a whole, but twenty lines earlier the untouched text uses \"at rest\" for a system that is not undergoing any process: \"A system at rest in a given state has an internal energy, but no heat and no work\" (line 106). Read with that sense, the new first-law statement says that q + w is exchanged by a system in which no heat and no work occur. The change is right in substance; the word is ambiguous in this section.",
+      "rule": "checkers.md (e): a change now contradicts untouched text; checker_science.md (conditions stated)",
+      "suggested_fix": "Tie the qualifier to the definition at line 90 (\"the kinetic energy of the system as a whole\"): \"of a closed system at rest as a whole\" at lines 126 and 133. Alternatively leave lines 126 and 133 and change line 106 to \"A system that sits in a given state has an internal energy, but no heat and no work\"; that touches untouched text, so the first option is the minimal one.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c02/src/ch02_01.tex",
+      "line": 95,
+      "quote": "the internal energy of a fixed amount of the gas depends only on its temperature, not on its volume or pressure",
+      "problem": "PC-138 named two conditions, a fixed amount and an unchanged composition; the edit states only the first. For a reacting ideal-gas mixture whose amount stays fixed (for example H2 + Cl2 -> 2HCl) U changes at constant temperature, and the triage's reason (\"exact for the amounts and reactions students meet next\") claims more than the four words deliver. In Chapter 2, where every gas is a single unreacting substance, a student is unlikely to be misled, so this is a suggestion only.",
+      "rule": "checker_science.md (true as stated, conditions); triage row PC-138",
+      "suggested_fix": "Either leave as is and correct the triage reason, or write \"the internal energy of a fixed amount of a given gas depends only on its temperature\" (\"a given gas\" excludes a change of species without a new clause).",
+      "confidence": "low"
+    }
+  ],
+  "checked_without_flag": [
+    "OS [034] Key idea: \"although q and w depend on the path, their sum, ΔU = q + w, depends only on the initial and final states\" is correct; the omission of \"at rest\" from the Key idea follows the triage verdict for PC-137 (scope stated where U is defined and the law stated), so not flagged.",
+    "OS [035], [037]: wording only; no change of meaning.",
+    "OS [036]: the new lead sentence is correct and removes the \"heat or work stored inside it\" misreading; \"accordingly\" still follows from \"Nothing in the warmed water records which way the energy arrived\" (line 12).",
+    "OS [038]: \"whether they permit energy transfer as heat\" agrees with the diathermic and adiabatic definitions that follow (lines 36-40).",
+    "OS [039]: \"If the water ends in the same equilibrium state, its internal energy is the same ...\" is the state-function property, stated with its condition; \"in the end\" correctly applies to work, whose energy first appears as ordered motion, and is harmless for heat.",
+    "OS [040], text (lines 179-182) and caption (a) (lines 191-193): work -> bulk swirling -> viscous dissipation into random molecular motion is the correct mechanism; q = 0, w = +5.00 kJ, ΔU = w unchanged and consistent; the unchanged alt text and long description of Fig. 2.3 describe the drawing and do not contradict the new caption.",
+    "PC-137 ripples: the isolated and adiabatic limiting cases (lines 135-141) and the engine cycle (lines 167-173) are stated as cases of Eq. 2.1 and inherit its scope; Derivation 2.4 already assumes negligible bulk kinetic energy; ch05_02.tex:128 (\"any change of a closed system of fixed composition that does expansion work only\") is not contradicted. No other \"every process in a closed system\" statement in book/src at v1.0.",
+    "PC-138 ripples: ch02_01_solutions.tex:40, ch02_02.tex:238, ch02_04.tex:26 and ch05_02_solutions.tex:5 use the unqualified ideal-gas U(T) statement inside fixed-amount, single-gas contexts; none is contradicted.",
+    "NEW-ch02-1: opener only; the box's physics (heat as energy in transit, internal energy as the state property) unchanged and correct.",
+    "No change in the diff lacks a trace (category b); every triage verdict for Section 2.1 is applied as worded (category c); Eq. 2.1, its label, the quick example, Example 2.1 and its Your turn, and all \\val keys are unchanged (category d)."
+  ]
+}

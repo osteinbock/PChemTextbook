@@ -1,0 +1,72 @@
+% Spanish overlay of the HTML edition (translations/es/opchem-html-es.tex), input by the Spanish HTML
+% wrapper (build/gen/<job>_html.tex, written by tools/make_wrappers.py from book/book_html.tex)
+% right before \begin{document}, after book_html.tex's own definitions and after the words file
+% build/gen/<job>_words.tex (strings_es.NAMES); then come macros/*.tex. Adapted from the German
+% overlay (translations/de/opchem-html-de.tex) by the build agent, 2026-11-23.
+% It replaces the words that book_html.tex defines; the words that the LaTeXML binding
+% (book/opchemhtml.sty.ltxml) or the English post-processor write are replaced afterwards by
+% postprocess_es.py. LaTeXML loads no babel (estilo_es.md R57).
+\makeatletter
+\providecommand{\opchemesmarker}{.}
+% numbers (R13, R14): siunitx prints the build's marker; \val prints the Spanish form
+% (tools/es_values.py) outside \SI and \num, the English value inside them
+\sisetup{output-decimal-marker={\opchemesmarker},group-separator={\,},group-minimum-digits=5}
+\renewcommand{\figurename}{\opchemesFigure}
+\renewcommand{\tablename}{\opchemesTable}
+\providecommand{\partname}{}\renewcommand{\partname}{\opchemesPart}
+\providecommand{\contentsname}{}\renewcommand{\contentsname}{\opchemesContents}
+\providecommand{\indexname}{}\renewcommand{\indexname}{\opchemesIndex}
+% sine as "sen" (R46; strings_es.OPERATORS)
+\ifdefined\opchemessin\renewcommand{\sin}{\operatorname{\opchemessin}}\fi
+\ifdefined\opchemesarcsin\renewcommand{\arcsin}{\operatorname{\opchemesarcsin}}\fi
+% English words in the Spanish text: \en{...} is an inline element with lang="en" (WCAG 3.1.2),
+% a constructor in opchemhtml-es.sty.ltxml (\lxWithClass would split a paragraph that \en opens)
+\usepackage{opchemhtml-es}
+\newif\ifopchem@insi
+\newcommand{\opchemdecsep}{\mathord{,}}
+\newcommand{\opchemsetvales}[3]{\@namedef{opchemest@#1}{#2}\@namedef{opchemesm@#1}{#3}}
+\renewcommand{\val}[1]{\ifopchem@insi\csname opchemval@#1\endcsname
+  \else\ifcsname opchemest@#1\endcsname\csname opchemes\ifmmode m\else t\fi @#1\endcsname
+  \else\csname opchemval\ifmmode\ifcsname opchemvalm@#1\endcsname m\fi\fi @#1\endcsname\fi\fi}
+\let\opchem@SI\SI
+\renewcommand{\SI}[2]{{\opchem@insitrue\opchem@SI{#1}{#2}}}
+\let\opchem@num\num
+\renewcommand{\num}[1]{{\opchem@insitrue\opchem@num{#1}}}
+% references outside the build (build/gen/extlabels_<job>.tex holds only labels the build does
+% not define, so here the outside number simply wins)
+\newcommand{\opchemextlabel}[2]{\@namedef{opchemext@#1}{#2}}
+\let\opchem@origref\ref
+\renewcommand{\ref}[1]{\ifcsname opchemext@#1\endcsname\@nameuse{opchemext@#1}\else\opchem@origref{#1}\fi}
+% index form of an inflected \term (build/gen/indexforms.tex; as in opchem-es.sty)
+\newcommand{\opchemindexform}[2]{\expandafter\gdef\csname opchemidx@\detokenize{#1}\endcsname{#2}}
+\def\opchem@esindex#1{\index{#1}}
+\renewcommand{\term}[2][]{\opchemterm{#2}%
+  \if\relax\detokenize{#1}\relax
+    \ifcsname opchemidx@\detokenize{#2}\endcsname
+      \expandafter\expandafter\expandafter\opchem@esindex\expandafter\expandafter\expandafter
+        {\csname opchemidx@\detokenize{#2}\endcsname}%
+    \else\index{#2}\fi
+  \else\index{#1@#2}\fi}
+% words (estilo_es.md §9)
+\renewcommand{\keyidea}[1]{\opchemkeyidea{#1}\g@addto@macro\opchem@summary{\item #1}}
+\renewcommand{\chaptersummary}{%
+  \section*{\opchemesChapterSummary}\begin{itemize}\opchem@summary\end{itemize}%
+  \gdef\opchem@summary{}}
+\renewenvironment{mathnote}{\begin{opchemmathnote}\opchemmathlabel{\opchemesMath}}{\end{opchemmathnote}}
+\renewenvironment{quick}{\begin{opchembox}{quick}{\opchemesQuickExample}}{\end{opchembox}}
+\renewenvironment{misconception}{\begin{opchembox}{misconception}{\opchemesCommonMisconception}}%
+  {\end{opchembox}}
+\renewenvironment{practice}[1]{\begin{opchembox}{practice}{\opchemesInPractice\opchem@titlesep{#1}}}{\end{opchembox}}
+\renewenvironment{lookback}[1]{\begin{opchembox}{lookback}{\opchemesALookBack\opchem@titlesep{#1}}}{\end{opchembox}}
+\renewcommand{\thepracticeitem}{\opchemesP\thechapter.\arabic{practiceitem}}
+\renewcommand{\thechallengeitem}{\opchemesC\thechapter.\arabic{challengeitem}}
+\renewcommand{\practiceheading}{\section*{\opchemesPracticeAndChallenges}}
+\renewcommand{\practicegroup}[1]{\paragraph*{\opchemesSection\ \ref{#1}}}
+\renewcommand{\solutionschapter}[1]{\section*{\opchemesChapter\ #1}}
+\renewcommand{\backmatter}{\part*{\opchemesBackMatter}}
+% semester pages (book build)
+\renewcommand{\semester}[2]{\part*{\opchemesSemester\ #1}\opchemdividerlist{#2}}
+% data collections (back matter): the column heads of a card
+\renewenvironment{datacard}[1]{\begin{opchembox}{datacard}{#1}\begin{tabular}{llll}%
+  \toprule \opchemesdcQuantity & \opchemesdcValue & \opchemesdcSource & \opchemesdcUsedin\\\midrule}{\bottomrule\end{tabular}\end{opchembox}}
+\makeatother

@@ -1,0 +1,92 @@
+{
+  "checker": "numbers",
+  "section": "19.3",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch19/19-03/packet.md": "f9f19dbe35643644c4efb875cd5e271f6be9bcb94c1e657c78f7a5e92a6e648c",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "summary": "Script rerun on a copy (python -I, scratch folder): compute/out/ch19_03.tex and figures/ch19_03_pes.csv reproduce byte for byte; every assert passes. The section's registry keys are identical in SB and book/registry. Every \\val in text, captions, alt text, long description, practice items and solutions checked against the output and by hand: all arithmetic follows from the printed inputs (cycles 8.712 and 6.665 eV, ion-state ladder 16.699 and 18.751 eV, zero-point terms, 1263 nm, 94.72 kJ/mol, 4.7 kJ/mol vs 3.2's 498.4, ratios 1.9 and 3.5, bond-length differences). Split equation lines in the PDF (Eq. 19.1, the O2 configuration, Eq. 19.2, the Answer, the inline chains in the P19.2 and C19.1 solutions) keep every term. si_comma_check: 0 hits. Shared values agree: D0 of H2 432.1 kJ/mol and 4.478 eV (19.1, 19.2, 19.4), N2 941.6 and 9.759 (19.1), F2 154.5 kJ/mol (19.4), F2 bond 141.2 pm (18.3), omega_e of N2 2358.57 and O2 1580.193 cm-1 (15.3), 96.485 kJ/mol per eV (19.1, 19.2); differences in rounding are flagged N3 and N4. Registry-check findings: N1 handled as the packet asks (X T_e = 0, comment, nothing printed about the splitting). N2 handled correctly and better than the packet worded it: the zero-point terms must be those of the ion state and the ion's ground state X+, not the neutral (I(M2) already runs v = 0 to v = 0); the N2+ values reproduce the WebBook nu_00 within 0.07 cm-1. The writer's O2+ A value, 17.050 eV, is the consistent one (see N6). Open questions: B2's +-18 kJ/mol is right (2 x 5 for the doubled atom value, in quadrature with 15); the packet's +-16 treats the two atoms as independent (and sqrt(275) would round to 17 anyway). F2's 1.601 eV comes from converting the printed 154.5 kJ/mol rather than 154.54; the table note states that rule, the P19.2 solution follows it, and the 0.001 eV difference is below the +-0.006 eV uncertainty of D0(F2), so it is acceptable as is (the same double rounding gives D0(N2+) = 8.712 rather than 8.713 eV, again printed-from-printed and acceptable).",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s193/src/ch19_03_solutions.tex",
+      "line": 95,
+      "quote": "The ratios are \\SI{\\val{s193-d0pb-b2}}... \\SI{\\val{s193-d0pb-n2}}{\\kilo\\joule\\per\\mole} for $\\mathrm{N_2}$, \\SI{\\val{s193-d0pb-o2}}... \\SI{\\val{s193-d0pb-f2}}{\\kilo\\joule\\per\\mole} for $\\mathrm{F_2}$ (prints 290, 300, 314, 247 and 155 kJ/mol)",
+      "problem": "C19.2 divides D_0 by an exact count, yet the script rounds the quotient to three significant figures (sig(..., 3), ch19_03.py line 237). A student dividing Table 19.1's 154.5 kJ/mol for F2 by its bond order 1 gets 154.5, not the printed 155; N2 gives 313.9 (941.6/3) and O2 246.9 (493.7/2), not 314 and 247. The printed result does not follow from the printed input.",
+      "rule": "checker_numbers.md (results not less or more precise than inputs; printed results follow from printed inputs); formatting.md §7",
+      "suggested_fix": "In ch19_03.py, round the per-bond-order values with the precision of the table entry they come from: fx(D0/BO, 1) for N2, O2 and F2 (313.9, 246.9, 154.5), and keep 290 and 300 for B2 and C2, whose D_0 is rounded to 10 kJ/mol.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s193/compute/ch19/ch19_03.py",
+      "line": 182,
+      "quote": "val.add(\"s193-n2-nb\", \"8\")\nval.add(\"s193-n2-na\", \"2\")\nval.add(\"s193-o2-nb\", \"8\")\nval.add(\"s193-o2-na\", \"4\")",
+      "problem": "Four electron counts used in the text (ch19_03.tex lines 149-157) are typed into the script, guarded by an assert, while the filling routine already writes the same counts as s193-nb-n2, s193-na-n2, s193-nb-o2 and s193-na-o2 (8, 2, 8, 4). The H2 row's counts (s193-ve-h2 \"2\", BO 1, unpaired 0) are also typed. The values are right; the duplication is the only issue.",
+      "rule": "CLAUDE.md hard rule 1",
+      "suggested_fix": "Use \\val{s193-nb-n2}, \\val{s193-na-n2}, \\val{s193-nb-o2}, \\val{s193-na-o2} in the text and drop the four typed keys; optionally fill H2 (2 electrons in a 1sg/1su ladder) with the same routine.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s193/src/ch19_03.tex",
+      "line": 185,
+      "quote": "H$_2$ & \\val{s193-ve-h2} & \\val{s193-bo-h2} & \\val{s193-unp-h2} & \\val{s193-re-h2} (prints 74.1 pm)",
+      "problem": "The equilibrium bond length of H2 prints as 74.1 pm in Table 19.1 (and 74.1 pm in 19.2's draft), but as 74.14 pm in 15.3 (final, s153-hd-re-h2) and in 19.1's draft (s191-Re-pm). The 0.1 pm precision is consistent within the table's column, so this is for the chapter reader to harmonize, not an error in 19.3.",
+      "rule": "task brief (values shared with earlier chapters print the same way)",
+      "suggested_fix": "Leave the table at 0.1 pm; the chapter reader decides whether 19.1 and 19.2 should match each other (74.14 vs 74.1).",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s193/src/ch19_03.tex",
+      "line": 300,
+      "quote": "$I(\\mathrm{N})=\\SI{\\val{s193-I-n}}{\\electronvolt}$ (14.534 eV; I(O) 13.618 eV in the Your turn)",
+      "problem": "The ionization energies of N and O print as 14.534 and 13.618 eV here (and 13.618 in 19.4's draft), but as 14.53 and 13.62 eV in 18.3's draft (s183-ie-n, s183-ie-o, text and solutions). The three decimals are justified here, because the cycle is done to 0.001 eV with I(N2) and I(O2) as stored; the chapter reader may want a sentence's worth of consistency or simply accept the difference.",
+      "rule": "task brief (values shared with Chapters 0-18 print the same way)",
+      "suggested_fix": "Keep 19.3 as is; note the difference for the chapter reader of Part III.",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "work/ch19/registry_values.md",
+      "line": 91,
+      "quote": "D_0: B2 290.01 kJ/mol (3.006 eV, ±16 kJ/mol)",
+      "problem": "The registry note's ±16 kJ/mol combines the two boron atoms as independent errors (sqrt(5^2 + 5^2 + 15^2) = 16.6). D_0 = 2 dHf_0(B) - dHf_0(B2) uses one atom value twice, so its error doubles: sqrt(10^2 + 15^2) = 18 kJ/mol, as the 19.3 script, table note and P19.2 solution state. The section is right; the note (and the packet's ±16) should not be copied elsewhere.",
+      "rule": "checker_numbers.md (derivation must reproduce what it claims)",
+      "suggested_fix": "Correct the note to ±18 kJ/mol (about 0.19 eV) when the registry notes are next edited; no change in 19.3.",
+      "confidence": "high"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s193/src/ch19_03.tex",
+      "line": 402,
+      "quote": "Removal of a $1\\pi_\\mathrm{u}$ electron leaves two ion states, near \\SI{\\val{s193-pes-o2-1pu-lo}}{\\electronvolt} and \\SI{\\val{s193-pes-o2-1pu-hi}}{\\electronvolt}.",
+      "problem": "The writer rounded the O2 ion states to the nearest eV (16, 17) and 0.1 eV (18.2) because the A state came out at 17.050 eV against the registry checker's 17.038 eV from the WebBook nu_00. The 98.6 cm-1 gap is half of the X-state spin-orbit splitting (197.3/2 = 98.65 cm-1), so the printed nu_00 is referred to the center of the X doublet, while T_e and I(O2) = 12.070 eV are referred to its lower component: the script's 17.050 eV is the consistent value, and the CSV's 16.10, 17.05 and 18.17 eV are sound. The text could print the O2 states to 0.01 eV like N2's, matching the CSV (inference from the numbers; the WebBook footnote convention was not read).",
+      "rule": "checker_numbers.md (precision justified by the inputs)",
+      "suggested_fix": "Optional: print the O2 states as 16.10, 17.05 and 18.17 eV (fx(..., 2)) in the text and long description, and correct the script comment that calls nu_00 \"probably referred to another component\" to say the center of the X doublet; or keep the rounded values, which are not wrong.",
+      "confidence": "medium"
+    }
+  ]
+}

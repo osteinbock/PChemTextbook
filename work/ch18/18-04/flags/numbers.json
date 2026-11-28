@@ -1,0 +1,116 @@
+{
+  "checker": "numbers",
+  "section": "18.4",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch18/18-04/packet.md": "647008b5894a1cc188de8ba9a36d0a5d28a6c99636f12c377a6ce1f91a34e024",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "summary": "Script rerun on a scratch copy (python -I): compute/out/ch18_04.tex and both CSV files are byte-identical to the sandbox. All 250 \\val uses resolve (4 keys defined but unused: s184-fig1-conf-ev, -fig2-off-hi, -ip-x2, -na-split-mev). Every registry value used (C I, He I, Hg I levels and lines, Na I levels and D lines, B-Ne ground levels, h, c, e, k_B, mu_B, epsilon_0) matches the registry; sandbox and book registry entries are identical; the script uses the shared sig(). Hand-checked every printed result (carbon 1.26/2.68 eV, ratio 230, intervals 16.42/26.99, ratio 1.64; Hg 6398, 14,656, 0.44, rate ratio 89, 253.65/253.73/184.95 nm; He 0.796 eV, 2048.05 cm-1, 0.254 eV, 58.43/2059/1083 nm, spread 1.06 cm-1; magnetic 5.4e-5 eV and 2e4; Na 2.104 eV, kT 0.2154 eV, 9.768, 1.7e-4, 8.8e-4, 99.9%; all practice and challenge arithmetic; Table 18.1 and the 2p3p table by enumeration). si_comma_check: 0 hits; PDF and HTML print 10,193, 14,656, 159,855.97, 3,628,800 with commas. Split equation lines in the PDF (Eqs. 18.1, 18.2, selection-rule display, In practice display, inline chains in the Math note and solutions) keep every factor. Shared values agree with Chapters 13 and 17 (Na D lines 589.0/589.6 nm in air as in 13.1/13.2, 17.3 prints vacuum and says so; the 3p mean 2.104 eV here, 2.10 eV in 17.3, same quantity at one more figure for arithmetic closure; Hg 253.65 nm here, 253.7 nm in 13.2). No k_BT at 298 K and no ionization energy is printed in 18.4. Registry-check findings: N1, N4, N6, N11 handled in the script docstring; helium called 'tabulated' in the text, Figure 18.2 caption and P18.6.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "error",
+      "file": "sandboxes/s184/src/ch18_04_solutions.tex",
+      "line": 34,
+      "quote": "(e) Forbidden: $\\Delta S=-1$, and since both levels belong to the same configuration, no electron changes its orbital at all; $\\Delta L=+1$ and $\\Delta J=0$ alone would be allowed.",
+      "problem": "Both signs are reversed. The line runs from 1D2 (S = 0, L = 2) to 3P2 (S = 1, L = 1), so with the convention of parts (a)-(c) (final minus initial) Delta S = +1 and Delta L = -1. Part (b) of the same solution correctly gives Delta S = -1 for a triplet-to-singlet line, so (e) contradicts it.",
+      "rule": "agents/checker_numbers.md (each solution answers its item with the same numbers)",
+      "suggested_fix": "(e) Forbidden: $\\Delta S=+1$, ... ; $\\Delta L=-1$ and $\\Delta J=0$ alone would be allowed.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s184/src/ch18_04.tex",
+      "line": 301,
+      "quote": "emits to the ground level at \\SI{\\val{s184-he-l1}}{\\nano\\metre} and to $1\\mathrm{s}2\\mathrm{s}\\ {}^{1}\\mathrm{S}_{0}$ at \\SI{\\val{s184-he-l2}}{\\nano\\metre}. The triplet ... at \\SI{\\val{s184-he-l3}}{\\nano\\metre}.",
+      "problem": "The three helium wavelengths in the text (58.43, 2059 and 1083 nm) are vacuum wavelengths computed from the levels, but the text does not say so; only the Figure 18.2 caption does. Two paragraphs later the text quotes mercury in air. The 2059 nm line is 2058.1 nm in standard air, the value tables of air wavelengths print, so a reader comparing would find a disagreement in the last digit.",
+      "rule": "packet §2 (vacuum and air: say which); spec/formatting.md §7",
+      "suggested_fix": "Add 'in vacuum' once, for example '... emits to the ground level at 58.43 nm and to 1s2s 1S0 at 2059 nm (wavelengths in vacuum).'",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "units",
+      "severity": "should-fix",
+      "file": "sandboxes/s184/src/ch18_04_solutions.tex",
+      "line": 47,
+      "quote": "\\SI{1}{\\electronvolt} corresponds to $e/(hc)=\\SI{\\val{s184-ev-cm}}{\\per\\centi\\metre}$",
+      "problem": "Dimensionally inconsistent: e/(hc) has units C J-1 m-1 (V-1 m-1), not cm-1. The wavenumber that corresponds to 1 eV is (1 eV)/(hc) = e(1 V)/(hc). The same shorthand carries into the divisions '6421.47/8065.54 = 0.796 eV' and C3's '39,412.24/8065.54 = 4.886 eV', where a pure-number quotient is labeled eV.",
+      "rule": "agents/checker_numbers.md (units and dimensions in every equation)",
+      "suggested_fix": "'1 eV corresponds to $(\\SI{1}{\\electronvolt})/(hc)=\\SI{8065.54}{\\per\\centi\\metre}$', and write the conversions with units, e.g. $\\SI{6421.47}{\\per\\centi\\metre}/(\\SI{8065.54}{\\per\\centi\\metre\\per\\electronvolt})$, or keep the bare numbers and say 'dividing the wavenumber in cm-1 by 8065.54 gives the energy in eV'.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s184/src/ch18_04.tex",
+      "line": 161,
+      "quote": "These \\val{s184-n-levels} levels are the five measured levels of the carbon atom.",
+      "problem": "Pure counts below ten are printed as digits through \\val in running prose, against the rule to spell out one to nine; here the same sentence prints '5 levels' and 'the five measured levels'. Other instances: 'has 6 spin-orbitals' (l. 93), 'it takes 5 microstates' (l. 151), 'a 3P term of 9 microstates' (l. 153), 'with 5, 3 and 1 states' (l. 159-160), 'one of the 9 microstates' (l. 163), 'With 3 times as many states to fill' (l. 345; the packet asked for 'three times as many'), and in the solutions 'has 2 spin-orbitals and a 2p subshell 6' (P18.7). Pure counts need no \\val (checker_numbers.md), so words are allowed.",
+      "rule": "spec/style_guide.md §7 (spell out one to nine); agents/checker_numbers.md (pure counts)",
+      "suggested_fix": "Write the counts as words in prose ('These five levels are the measured levels of the carbon atom', 'six spin-orbitals', 'three times as many states'); keep digits in sums and products such as 5 + 9 + 1 = 15.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s184/src/ch18_04_solutions.tex",
+      "line": 118,
+      "quote": "the exponent is $-\\val{s184-c3-x2}$ and the ratio $\\val{s184-c3-f2-m}\\times10^{\\val{s184-c3-f2-e}}$, \\val{s184-c3-ratio} times more.",
+      "problem": "The temperature ratios are computed from the two-figure mantissas, which inflates them: C3 prints 45 (1.9e-8/4.2e-10), but the printed exponents give exp(22.68 - 18.90) = exp(3.78) = 44, which is also the unrounded value (43.97). The In practice box likewise prints 5.2 (8.8/1.7) for an unrounded ratio of 5.10. A student who takes the ratio of the exponentials directly gets 44 and 5.1.",
+      "rule": "spec/formatting.md §7 (significant figures follow from the inputs); style_guide.md §4",
+      "suggested_fix": "Compute both ratios as exp(x1 - x2) from the printed exponents (C3: 44; In practice: 5.1, printing s184-ip-x2 or the step), or print the fractions to three figures (1.72e-4, 8.76e-4; 4.23e-10, 1.86e-8).",
+      "confidence": "medium"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s184/src/ch18_04.tex",
+      "line": 223,
+      "quote": "their energy of interaction is of the order of $\\val{s184-mag-E-m}\\times10^{\\val{s184-mag-E-e}}\\ \\mathrm{eV}$",
+      "problem": "An order-of-magnitude estimate (a chosen 100 pm, a bar-magnet formula whose orientation factor can be 1 or 2) printed to two figures, 5.4e-5 eV, claims more precision than the estimate has.",
+      "rule": "spec/formatting.md §7 (significant figures follow from the inputs)",
+      "suggested_fix": "Round to one figure in the script (mant_exp(E_mag, 1)): 'of the order of 5 x 10^-5 eV'; the ratio 2 x 10^4 is unchanged.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s184/compute/ch18/ch18_04.py",
+      "line": 30,
+      "quote": "N6 (He I levels refer to 4He, ...): no printed digit is affected (He differences printed to 0.01 cm-1, uncertainties below 1e-4 cm-1).",
+      "problem": "The handling is right (no printed digit changes), but the stated uncertainty covers only differences between excited levels. P18.6 prints the levels themselves above the ground level, and N6 says their uncertainties combine in quadrature with the ground level's 0.0012 cm-1; still well below the printed 0.01 cm-1.",
+      "rule": "work/ch17/flags_registry.json N6",
+      "suggested_fix": "Docstring: 'excited-level differences below 1e-4 cm-1; excitation energies (P18.6) about 0.0012 cm-1 with the ground level's uncertainty; neither reaches the printed 0.01 cm-1'.",
+      "confidence": "high"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s184/compute/ch18/ch18_04.py",
+      "line": 622,
+      "quote": "\"The vertical axis gives the energy above the ground level in electronvolts; it is broken between 0 and 19.5 eV and runs from 19.5 to 21.5 eV above the break.\" ... val.add(\"s184-fig2-off-lo\", \"19.5\")",
+      "problem": "The axis values in the Figure 18.2 long description and the caption key s184-fig2-off-lo are typed as literal strings, separately from the tick list that draws the axis (line 596), so they can drift if the ticks change. They are axis choices, not data, so nothing is wrong now.",
+      "rule": "CLAUDE.md hard rule 1",
+      "suggested_fix": "Define TICKS = (19.5, 20.0, 20.5, 21.0, 21.5) once and build the tick labels, s184-fig2-off-lo/-hi and the long description from TICKS[0] and TICKS[-1].",
+      "confidence": "high"
+    }
+  ]
+}

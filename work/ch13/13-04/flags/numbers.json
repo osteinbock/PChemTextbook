@@ -1,0 +1,102 @@
+{
+  "checker": "numbers",
+  "section": "13.4",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "65d0986ccb1a77c7dd8999b41d99dee633aab5881d597dca7c5fb96fbf9650bf",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d",
+    "work/ch13/13-04/packet.md": "ce7b75e21376e15e333db6614b8528bfb4aa9d67e4fa2c5fd4683e7f299c700c"
+  },
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "error",
+      "file": "sandboxes/s134/src/ch13_04.tex",
+      "line": 201,
+      "quote": "$hc/\\lambda=\\SI{\\val{s134-xr-ph}}{\\electronvolt}$",
+      "problem": "The value is the string \"8,048\", and siunitx reads the comma as a decimal marker. The rendered PDF (p. 11) and Ch13.S4.html both print \"hc/λ = 8.048 eV\", which is 1,000 times too small and contradicts \"about 130 times less\" than 63.4 eV in the same sentence.",
+      "rule": "agents/checker_numbers.md (printed value must match the script); spec/formatting.md §7",
+      "suggested_fix": "Keep the comma value but print it outside siunitx, as earlier chapters do (for example $hc/\\lambda=\\text{\\val{s134-xr-ph}}\\ \\mathrm{eV}$ or \\val{s134-xr-ph}~eV). Alternatively pass a comma-free key to \\SI.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "error",
+      "file": "sandboxes/s134/src/ch13_04.tex",
+      "line": 273,
+      "quote": "over about \\SI{\\val{s134-ds-env}}{\\micro\\radian} on either side",
+      "problem": "s134-ds-env is \"1,000\", and inside \\SI it renders as \"1.000 µrad\" (PDF p. 11; Ch13.S4.html). The single-slit envelope's half-width is about 1,000 µrad (λ/w = 1001 µrad), so the printed value is 1,000 times too small. The long descriptions print \"±1,000 microradians\" correctly, because they do not go through siunitx.",
+      "rule": "agents/checker_numbers.md; spec/formatting.md §7",
+      "suggested_fix": "Print it as \\val{s134-ds-env}~µrad (or $\\text{\\val{s134-ds-env}}\\ \\mu\\mathrm{rad}$) outside \\SI.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "error",
+      "file": "sandboxes/s134/src/ch13_04_solutions.tex",
+      "line": 51,
+      "quote": "$\\SI{\\val{s134-p3-el}}{\\electronvolt}/\\SI{\\val{s134-p3-ph}}{\\electronvolt}$",
+      "problem": "s134-p3-ph is \"6,200\", and inside \\SI it renders as \"37.6 eV/6.200 eV\" (PDF solutions page; Chx4.Sx1.html). The stated ratio, 6.1 × 10⁻³, then does not follow from the printed numbers.",
+      "rule": "agents/checker_numbers.md; spec/formatting.md §7",
+      "suggested_fix": "Divide by the keV value that part (a) prints, \\SI{\\val{s134-p3-ph-k}}{\\kilo\\electronvolt}, or print 6,200 eV outside siunitx.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "error",
+      "file": "sandboxes/s134/src/ch13_04_solutions.tex",
+      "line": 59,
+      "quote": "the energy $eV$ must rise fourfold, to \\SI{\\val{s134-p4-E}}{\\electronvolt}",
+      "problem": "s134-p4-E is \"2,400\", and it renders as \"2.400 eV\" (PDF; Chx4.Sx1.html), which is not four times 600 eV.",
+      "rule": "agents/checker_numbers.md; spec/formatting.md §7",
+      "suggested_fix": "Print \\val{s134-p4-E}~eV outside siunitx, or pass a comma-free key to \\SI.",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s134/src/ch13_04_solutions.tex",
+      "line": 101,
+      "quote": "$\\lambda=\\SI{\\val{s134-c1-he20-lam}}{\\pico\\metre}$ (prints 280 pm)",
+      "problem": "The value is 282.4 pm, rounded to two figures and printed as \"280\". By spec/formatting.md §7 a trailing zero counts as significant, so \"280 pm\" reads as a three-figure value and misstates it: the three-figure value is 282 pm. The same rounding gives the \"130\" of \"about 130 times less\" (true 126.9), but \"about\" softens that one.",
+      "rule": "spec/formatting.md §7 (trailing zeros count as significant figures)",
+      "suggested_fix": "Print the helium-at-20-K wavelength to three figures (282 pm; the inputs M, R and T support that), or as 2.8 × 10² pm.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s134/src/ch13_04.tex",
+      "line": 290,
+      "quote": "In the computed pattern, about \\val{s134-ds-cfrac}\\% of the electrons land in the central bright fringe.",
+      "problem": "The 20% (19.7%) is the central fringe's share of arrivals sampled only inside the plotted ±1,200 µrad window. Over the whole ideal pattern the script's own model gives 17.8%, because the envelope's side lobes beyond ±1,000 µrad are cut off. A reader takes \"the computed pattern\" to mean the pattern.",
+      "rule": "agents/checker_numbers.md (printed results follow from the stated model)",
+      "suggested_fix": "Integrate over the full pattern (about 18%), or say \"of the electrons within the plotted range\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "units",
+      "severity": "suggestion",
+      "file": "sandboxes/s134/src/ch13_04.tex",
+      "line": 90,
+      "quote": "The C--C bond of ethane, for comparison, is \\SI{\\val{s134-p1-cc}}{\\pico\\metre} long (Section~\\ref{sec-ch00-units}), and Eq.~\\ref{eq-ch13-mat-electron} gives \\SI{\\val{s134-lam54-nm}}{\\nano\\metre}",
+      "problem": "The comparison sets 153.6 pm against 0.167 nm, so the reader must convert units to see that the two lengths are similar.",
+      "suggested_fix": "Give the electron wavelength in pm here (167 pm, a new key from lam54), or keep Section 0.1's pm for both.",
+      "confidence": "medium"
+    }
+  ]
+}

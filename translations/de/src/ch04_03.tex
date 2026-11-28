@@ -1,0 +1,549 @@
+% Kapitel 04, Abschnitt 4.3 Wärmekraftmaschinen und Carnot-Prozess (deutsche Übersetzung,
+% 2026-11-22; aus book/src/ch04_03.tex, commit 976908b). Jede Zahl kommt über \val{s43-...} aus
+% compute/ch04/ch04_03.py. Indizes w und k für warm und kalt (stil_de.md §4a, D18).
+\section{Wärmekraftmaschinen und Carnot-Prozess}\label{sec-ch04-carnot}
+\keyidea{Eine Maschine, die in Zyklen zwischen zwei Reservoiren arbeitet, wandelt höchstens den Anteil
+$1-T_\mathrm{k}/T_\mathrm{w}$ der aufgenommenen Wärme in Arbeit um, weil die abgegebene Wärme die
+ganze aufgenommene Entropie wieder abführen muss.}
+Im Jahr 2025 wandelten die Kohlekraftwerke der Vereinigten Staaten \val{s43-fl-coal-pct}\,\% der von
+ihrem Brennstoff freigesetzten Wärme in Strom um, die Kernkraftwerke \val{s43-fl-nuc-pct}\,\% und die
+Gaskraftwerke \val{s43-fl-gas-pct}\,\%. Der Rest der Energie -- mehr als die Hälfte der vom Brennstoff
+freigesetzten Wärme -- verließ die Kraftwerke als Wärme in warmem Wasser und warmer Luft. Der erste
+Hauptsatz hätte nichts gegen eine Maschine einzuwenden, die ihre ganze Wärme in Arbeit umwandelt; der
+Verlust ist also keine Frage der Energiebilanz, sondern eine der Entropie. Jede Maschine, die zwischen
+einem heißen und einem kalten Reservoir arbeitet, muss einen Teil ihrer Wärme an das kalte abgeben,
+und der größte Anteil, den sie umwandeln kann, hängt von nichts anderem ab als von den beiden
+Temperaturen. Auf eine rückwärts betriebene Maschine angewandt, setzt dieselbe Überlegung auch
+Kältemaschinen und Wärmepumpen eine Grenze.
+
+\subsection{Wärmekraftmaschinen und ihr Wirkungsgrad}
+
+Eine \term{Wärmekraftmaschine} ist eine Vorrichtung, die in Zyklen (Kreisprozessen) arbeitet und einen Teil der Wärme,
+die sie von einem heißen Körper aufnimmt, in Arbeit umwandelt. Ein Dampfkraftwerk ist eine solche Maschine, ebenso der
+Dieselmotor aus Abschnitt~\ref{sec-ch02-adiabatic} und der Ottomotor eines Autos. In jeder kehrt das
+Arbeitsmedium (engl. \engl{\textit{working substance}}), Dampf oder ein Gemisch aus Luft und Kraftstoff, am
+Ende jedes Zyklus in seinen Anfangszustand zurück oder wird durch frisches Medium in diesem Zustand
+ersetzt. Der heiße Körper wird als \term{Wärmereservoir} idealisiert: als ein Körper, der so groß ist,
+dass sich seine Temperatur nicht ändert, wenn er Wärme abgibt oder aufnimmt. Ein zweites Reservoir bei
+niedrigerer Temperatur nimmt die Wärme auf, die die Maschine nicht umwandelt. Wir schreiben
+$T_\mathrm{w}$ und $T_\mathrm{k}$ für die Temperaturen des heißen und des kalten Reservoirs und
+$q_\mathrm{w}$ und $q_\mathrm{k}$ für die Wärme, die das Arbeitsmedium in einem Zyklus von jedem der
+beiden erhält. Für eine Wärmekraftmaschine ist $q_\mathrm{w}>0$ und $q_\mathrm{k}<0$.
+
+In einem Dampfkraftwerk lässt sich der Zyklus an den Anlagenteilen verfolgen. Wasser wird mit hohem
+Druck in einen Kessel gepumpt, wo die bei der Verbrennung des Brennstoffs freigesetzte Wärme es in heißen Dampf verwandelt.
+Der Dampf entspannt sich in einer Turbine, die den Generator antreibt, und verlässt sie mit niedrigem
+Druck und niedriger Temperatur. Im Kondensator gibt er Wärme an Kühlwasser aus einem Fluss, einem See
+oder einem Kühlturm ab und wird wieder flüssig, und die Pumpe führt die Flüssigkeit in den Kessel
+zurück. Im Kessel tritt $q_\mathrm{w}$ ein, an der Turbine verlässt die Arbeit die Anlage, im Kondensator $q_\mathrm{k}$, während das Wasser selbst den Kreislauf immer wieder
+durchläuft.
+
+Dass eine Maschine den kalten Körper braucht, liegt an der zweiten Hälfte ihres Zyklus, dem Rückweg. Ein Gas, das gegen
+einen Kolben expandiert, verrichtet Arbeit, aber um erneut zu arbeiten, muss es wieder auf sein
+Anfangsvolumen komprimiert werden, und diese Kompression kostet Arbeit. Würde das Gas bei derselben
+Temperatur komprimiert, bei der es expandiert ist, so liefe es auf derselben Isotherme zurück, und die Kompression würde genau die Arbeit kosten, die die Expansion geliefert hat (Abschnitt~\ref{sec-ch02-work}).
+Kühlen wir das Gas vor der Kompression ab, so sinkt sein Druck bei jedem Volumen; die Kompression
+kostet dann weniger, als die Expansion geliefert hat, und der Unterschied ist die Nettoarbeit. Das Gas
+abzukühlen heißt jedoch, Wärme an etwas Kälteres abzugeben, und diese Wärme ist $q_\mathrm{k}$.
+
+Weil die innere Energie eine Zustandsfunktion ist, kehrt sie am Ende jedes Zyklus zu ihrem
+Anfangswert zurück, und es ist $\Delta U=0$. Der erste Hauptsatz verlangt dann
+$q_\mathrm{w}+q_\mathrm{k}+w=0$; für die Arbeit, die die Maschine in einem Zyklus verrichtet, gilt also
+\begin{equation}
+  -w=q_\mathrm{w}+q_\mathrm{k}.
+  \label{eq-ch04-car-firstlaw}
+\end{equation}
+Sie ist die aufgenommene Wärme abzüglich der abgegebenen (Abbildung~\ref{fig-ch04-car-flows}a).
+Bezahlen müssen wir $q_\mathrm{w}$, meist die beim Verbrennen von Brennstoff freigesetzte Wärme, und
+haben wollen wir die Arbeit. Der \term{Wirkungsgrad} einer Wärmekraftmaschine ist das Verhältnis der beiden,
+\begin{equation}
+  \eta=\frac{-w}{q_\mathrm{w}}=1+\frac{q_\mathrm{k}}{q_\mathrm{w}},
+  \label{eq-ch04-car-eff}
+\end{equation}
+wobei die zweite Form aus Gl.~\ref{eq-ch04-car-firstlaw} folgt. Dabei ist das Minuszeichen in der
+ersten Form wichtig. In diesem Buch ist $w$ die \emph{am} System verrichtete Arbeit
+(Abschnitt~\ref{sec-ch02-systems}); eine Maschine, die Arbeit abgibt, hat also $w<0$, und $-w$ ist der
+positive Betrag, den sie abgibt. Wer dieses Vorzeichen weglässt, erhält einen negativen Wirkungsgrad,
+und das ist das übliche Warnsignal, dass das Vorzeichen verloren gegangen ist.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch04_03_flows}{\val{s43-flow-alt}}{\val{s43-flow-long}}
+  \caption{Die Arbeit einer Wärmekraftmaschine oder einer Wärmepumpe ist der Unterschied zwischen
+  den Wärmen, die sie mit den beiden Reservoiren austauscht. (a) Ein überkritisches Kohlekraftwerk
+  wandelt etwa \val{s43-fa-w}\,\% der von seiner Kohle freigesetzten Wärme $q_\mathrm{w}$ in Arbeit
+  um. Die übrigen \val{s43-fa-c}\,\% gibt es an seine Umgebung ab, den größten Teil an das
+  Kühlwasser und den Rest mit dem Rauchgas. (b) Eine Luft-Wärmepumpe hat die in einem Feldtest
+  gemessene mittlere Leistungszahl. Sie braucht Arbeit in Höhe von \val{s43-fb-w}\,\% der Wärme, die
+  sie abgibt, und entnimmt die übrigen \val{s43-fb-c}\,\% der Außenluft. Die Breite der Pfeile ist
+  proportional zu den Energien. Schema, nicht maßstabsgetreu.}
+  \label{fig-ch04-car-flows}
+\end{figure}
+
+Gleichung~\ref{eq-ch04-car-eff} zeigt bereits, wohin die Verluste eines Kraftwerks gehen. Ein
+Wirkungsgrad von 1 würde $q_\mathrm{k}=0$ verlangen, also eine Maschine, die überhaupt keine Wärme abgibt. Das
+überkritische Kohlekraftwerk von Abbildung~\ref{fig-ch04-car-flows}a, ein Referenzentwurf des
+US-Energieministeriums, erreicht $\eta=\val{s43-pl-eta}$ und gibt die übrigen
+\val{s43-pl-rej-pct}\,\% der von seiner Kohle freigesetzten Wärme ab. Keine Maschine kommt ohne
+diesen zweiten Pfeil aus. Der Carnot-Prozess zeigt, warum das so ist und wie schmal sich der Pfeil
+machen lässt.
+
+\subsection{Der Carnot-Prozess}
+
+Sadi Carnot nahm diese Frage 1824 in seinem kurzen Buch \emph{Réflexions sur la puissance motrice du
+feu} auf, das mit der Wärme als Ursache der großen Bewegungen auf der Erde, von den Winden bis zu den
+Flüssen, beginnt (Abbildung~\ref{fig-ch04-car-plate}). Er wollte wissen, ob die Arbeit, die sich aus
+Wärme gewinnen lässt, eine obere Grenze hat und ob ein anderer Stoff als Dampf mehr davon liefern
+könnte. Er argumentierte mit der Wärmestofftheorie, nach der die Wärme ein gewichtsloses Fluid ist, und
+doch überstand sein zentrales Ergebnis den Untergang dieser Theorie. Der Wirkungsgrad seiner idealen
+Maschine hängt nur von den Temperaturen des heißen und des kalten Körpers ab und nicht vom Stoff, der
+die Arbeit verrichtet. Die Maschine, die er sich vorstellte, ist Luft in einem Zylinder mit Kolben,
+die abwechselnd mit einem heißen und einem kalten Körper in Kontakt gebracht wird. In einer
+Dampfmaschine oder im Ottomotor eines Autos verwandeln Pleuelstange und Kurbel die Hin- und
+Herbewegung eines solchen Kolbens in die Drehung einer Welle. Das Buch wurde erst weithin bekannt, nachdem
+Clapeyron seine Argumentation 1834 in mathematische Form gebracht hatte. Carnots Gedanken gingen
+später in die Thermodynamik von Clausius und von William Thomson ein; Thomson wurde 1892 zum Baron
+Kelvin erhoben und ist besser als Lord Kelvin bekannt.
+
+\begin{figure}[!tb]
+  \centering
+  \figphoto[0.78]{carnot_reflections_1897_p37_crop.jpg}{Erste Seite von Carnots Réflexions in
+  Thurstons englischer Übersetzung, die mit „Every one knows that heat can produce motion.“
+  beginnt.}{Eine vergilbte Buchseite in einer alten Antiquaschrift. Sie lautet auf Englisch: „\engl{III.
+  Reflections on the motive-power of heat, and on machines fitted to develop that power.* By S.
+  Carnot. Every one knows that heat can produce motion. That it possesses vast motive-power no one
+  can doubt, in these days when the steam-engine is everywhere so well known. To heat also are due
+  the vast movements which take place on the earth. It causes the agitations of the atmosphere, the
+  ascension of clouds, the fall of rain and of meteors, the currents of water which channel the
+  surface of the globe, and of which}“ (der Satz geht auf der nächsten Seite weiter). Unter einem
+  Strich steht die Fußnote: „\engl{* Sadi Carnot's Réflexions sur la puissance motrice du feu (Paris,
+  Bachelier 1824) was long ago completely exhausted. As but a small number of copies were printed,
+  this remarkable work remained long unknown to the earlier writers on Thermodynamics. It was
+  therefore for the benefit of savants unable to study a work out of print, as well as to render
+  honor to the memory of Sadi Carnot, that the new publishers of the Annales Scientifique de l'École
+  Normale supérieure (ii. series, t. 1, 1872) published a new edition, from which this translation
+  is reproduced.}“ Die Seitenzahl ist 37.}
+  \caption{Carnot beginnt sein Buch mit der Wärme als Ursache der großen Bewegungen auf der Erde:
+  Winde, Wolken, Regen und Flüsse. Gezeigt ist die erste Seite seines Texts in der englischen
+  Übersetzung von R.~H. Thurston (1897). Carnots „météores“ sind keine Sternschnuppen, sondern
+  Wetter jeder Art (Regen, Schnee, Hagel, Donner und Blitz). Diese Bedeutung lebt in „Meteorologie“
+  fort. Sein französischer Text lautet „la chute des pluies et des autres météores“ (der Fall des
+  Regens und der anderen Meteore).}
+  \label{fig-ch04-car-plate}
+\end{figure}
+
+In heutiger Form führt der \term{Carnot-Prozess} ein ideales Gas durch vier reversible Schritte zwischen zwei Reservoiren (Abbildung~\ref{fig-ch04-car-cycle}). Zuerst expandiert das Gas in
+Kontakt mit dem heißen Reservoir isotherm bei $T_\mathrm{w}$ von Zustand~1 nach Zustand~2 und nimmt
+dabei die Wärme $q_\mathrm{w}$ auf. Dann expandiert es, gegen beide Reservoire isoliert, adiabatisch
+von Zustand~2 nach Zustand~3 und kühlt sich dabei auf $T_\mathrm{k}$ ab. Drittens wird es in Kontakt
+mit dem kalten Reservoir bei $T_\mathrm{k}$ isotherm auf Zustand~4 komprimiert und gibt Wärme ab,
+sodass $q_\mathrm{k}<0$ ist. Schließlich wird es, wieder isoliert, adiabatisch zurück auf Zustand~1
+komprimiert und dabei auf $T_\mathrm{w}$ erwärmt. Jeder Schritt ist reversibel; das Gas tauscht also mit jedem Reservoir nur so lange Wärme aus, wie seine eigene Temperatur gleich der des Reservoirs ist.
+
+Die beiden adiabatischen Schritte machen das möglich, weil sie die Temperatur des Gases ohne jeden
+Wärmefluss ändern. Ein Gas bei $T_\mathrm{w}$, das man unmittelbar mit dem kalten Reservoir in Kontakt
+brächte, gäbe bei dem endlichen Temperaturunterschied $T_\mathrm{w}-T_\mathrm{k}$ Wärme ab; das wäre eine irreversible
+Zustandsänderung (Abschnitt~\ref{sec-ch04-spontaneous}). Die adiabatische Expansion lässt das Gas
+stattdessen abkühlen, indem es Arbeit verrichtet, bis es die Temperatur des kalten Reservoirs erreicht
+hat, und die adiabatische Kompression am Ende erwärmt es wieder auf die Temperatur des heißen.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch04_03_cycle}{\val{s43-fig-cycle-alt}}{\val{s43-fig-cycle-long}}
+  \caption{Ein Carnot-Prozess wandelt einen Teil der bei der hohen Temperatur aufgenommenen Wärme in
+  Arbeit um und gibt den Rest bei der tiefen Temperatur ab. Gezeigt ist ein reversibler Zyklus von
+  \SI{\val{s43-cy-n}}{\mole} eines einatomigen idealen Gases zwischen \SI{\val{s43-cy-Th}}{\kelvin}
+  und \SI{\val{s43-cy-Tc}}{\kelvin}, berechnet aus dem idealen Gasgesetz und
+  Gl.~\ref{eq-ch02-adi-tv}. Die durchgezogene Kurve ist die Isotherme bei $T_\mathrm{w}$, die
+  gestrichelte die bei $T_\mathrm{k}$. Die strichpunktierten Kurven sind Adiabaten. Die Pfeile geben
+  die Umlaufrichtung an, und die schattierte, von den vier Kurven eingeschlossene Fläche ist die vom
+  Gas verrichtete Nettoarbeit.}
+  \label{fig-ch04-car-cycle}
+\end{figure}
+
+Der Zyklus in Abbildung~\ref{fig-ch04-car-cycle} läuft zwischen \SI{\val{s43-cy-Th}}{\kelvin} und
+\SI{\val{s43-cy-Tc}}{\kelvin}. Im ersten Schritt expandiert das Gas um den Faktor
+\val{s43-cy-r}, von
+\SI{\val{s43-cy-V1}}{\litre} auf \SI{\val{s43-cy-V2}}{\litre}. Entlang der heißen Isotherme bleibt
+die innere Energie des idealen Gases konstant, also ist $q=-w$, und Gl.~\ref{eq-ch02-wrev} ergibt
+$q_\mathrm{w}=nRT_\mathrm{w}\ln(V_2/V_1)$ ${}=\SI{\val{s43-cy-qh}}{\kilo\joule}$. Die adiabatische
+Expansion verrichtet dann nach Gl.~\ref{eq-ch02-adi-w} die Arbeit
+$nC_{V,\mathrm{m}}(T_\mathrm{w}-T_\mathrm{k})$ ${}=\SI{\val{s43-cy-wad}}{\kilo\joule}$, und die
+adiabatische Kompression am Ende nimmt genau denselben Betrag zurück, weil sie zwischen denselben beiden Temperaturen verläuft. Entlang der kalten Isotherme gibt das Gas
+$q_\mathrm{k}=\SI{\val{s43-cy-qc}}{\kilo\joule}$ ab. Nach Gl.~\ref{eq-ch04-car-firstlaw} verrichtet
+das Gas in einem Zyklus die Nettoarbeit $-w=\SI{\val{s43-cy-w-mag}}{\kilo\joule}$, und sein
+Wirkungsgrad ist $\eta=\val{s43-cy-eta}$. Die Nettoarbeit ist die vom Zyklus eingeschlossene Fläche
+(Abschnitt~\ref{sec-ch02-work}). Die vom Gas bei den Expansionen verrichtete Arbeit ist die Fläche
+unter den oberen Kurven, die bei den Kompressionen am Gas verrichtete Arbeit die kleinere Fläche unter
+den unteren.
+
+\begin{mathnote}
+Abschnitt~\ref{sec-ch02-systems} hat $\oint\mathrm{d}U=0$ für die Summe der kleinen Änderungen einer
+Zustandsfunktion entlang eines geschlossenen Wegs geschrieben. Dasselbe gilt für jede Zustandsfunktion,
+auch für die Entropie, also ist $\oint\mathrm{d}S=0$. Wärme und Arbeit sind keine Änderungen einer
+Zustandsfunktion, und ihre Summen über einen Zyklus müssen nicht verschwinden. Für den Zyklus von
+Abbildung~\ref{fig-ch04-car-cycle} ist die Nettoarbeit
+$w=\oint\dbar w=\SI{\val{s43-cy-w}}{\kilo\joule}$, nicht null. Ein Ringintegral, das für jeden Zyklus
+null ergibt, kennzeichnet daher die Änderung einer Zustandsfunktion.
+\end{mathnote}
+
+Dieselbe Bilanz gilt für beliebige Temperaturen und Volumina, und sie führt auf einen Wirkungsgrad,
+der allein von den beiden Temperaturen abhängt.
+
+\begin{derivation}{Wirkungsgrad des Carnot-Prozesses mit einem idealen Gas}
+\label{der-ch04-car-eta}
+Wir nehmen ein geschlossenes System ($n$ konstant) aus idealem Gas an, dessen molare Wärmekapazität
+$C_{V,\mathrm{m}}$ zwischen $T_\mathrm{k}$ und $T_\mathrm{w}$ konstant bleibt und das reversibel die
+vier Schritte des Carnot-Prozesses durchläuft. Auf den beiden Isothermen ist $\Delta U=0$, also
+$q=-w$, und Gl.~\ref{eq-ch02-wrev} ergibt
+\begin{align*}
+  q_\mathrm{w} &= nRT_\mathrm{w}\ln\frac{V_2}{V_1},\\
+  q_\mathrm{k} &= nRT_\mathrm{k}\ln\frac{V_4}{V_3}\\
+                  &= -nRT_\mathrm{k}\ln\frac{V_3}{V_4},
+\end{align*}
+wobei die letzte Zeile $\ln(a/b)=-\ln(b/a)$ verwendet; das folgt aus der Regel für den Logarithmus eines Quotienten aus Abschnitt~\ref{sec-ch04-spontaneous} mit $\ln1=0$. Die Adiabaten verknüpfen die Volumina. Wenden wir
+Gl.~\ref{eq-ch02-adi-tv} auf den Schritt von 2 nach 3 an, der das Gas von $T_\mathrm{w}$ auf
+$T_\mathrm{k}$ bringt, und auf den Schritt von 4 nach 1, der es zurückbringt, so erhalten wir
+\begin{align*}
+  \frac{T_\mathrm{k}}{T_\mathrm{w}} &= \left(\frac{V_2}{V_3}\right)^{R/C_{V,\mathrm{m}}},\\
+  \frac{T_\mathrm{w}}{T_\mathrm{k}} &= \left(\frac{V_4}{V_1}\right)^{R/C_{V,\mathrm{m}}}.
+\end{align*}
+Gehen wir in der zweiten Gleichung auf beiden Seiten zum Kehrwert über, mit $1/x^a=(1/x)^a$, so wird
+daraus $T_\mathrm{k}/T_\mathrm{w}=(V_1/V_4)^{R/C_{V,\mathrm{m}}}$. Die beiden Ausdrücke für
+$T_\mathrm{k}/T_\mathrm{w}$ sind daher gleich, $(V_2/V_3)^{R/C_{V,\mathrm{m}}}$
+${}=(V_1/V_4)^{R/C_{V,\mathrm{m}}}$. Erheben wir beide Seiten nach der Regel $(x^a)^b=x^{ab}$ in
+die Potenz $C_{V,\mathrm{m}}/R$, so bleibt $V_2/V_3=V_1/V_4$.
+Multiplizieren beider Seiten mit $V_3/V_1$ ergibt
+\[
+  \frac{V_3}{V_4}=\frac{V_2}{V_1}.
+\]
+Die beiden Logarithmen in den Wärmen sind also gleich, und bei der Division von $q_\mathrm{k}$ durch $q_\mathrm{w}$ fallen sie zusammen mit $nR$ heraus,
+\[
+  \frac{q_\mathrm{k}}{q_\mathrm{w}}=-\frac{T_\mathrm{k}}{T_\mathrm{w}}.
+\]
+Mit Gl.~\ref{eq-ch04-car-eff} ist $\eta=1+q_\mathrm{k}/q_\mathrm{w}$
+${}=1-T_\mathrm{k}/T_\mathrm{w}$. Die Einheiten stimmen, denn der Wirkungsgrad ist ein Verhältnis
+zweier Energien und $T_\mathrm{k}/T_\mathrm{w}$ ein Verhältnis zweier Temperaturen, beides reine
+Zahlen.
+\end{derivation}
+
+Der Wirkungsgrad einer Carnot-Maschine ist demnach
+\begin{equation}
+  \eta=1-\frac{T_\mathrm{k}}{T_\mathrm{w}}.
+  \label{eq-ch04-car-eta}
+\end{equation}
+Für den Zyklus von Abbildung~\ref{fig-ch04-car-cycle} ist
+$1-\SI{\val{s43-cy-Tc}}{\kelvin}/\SI{\val{s43-cy-Th}}{\kelvin}$
+${}=\val{s43-cy-eta}$, in Übereinstimmung mit den Wärmen und Arbeiten, die wir Schritt für Schritt
+addiert haben. Weder die Gasmenge noch die Volumina noch $C_{V,\mathrm{m}}$ kommen in
+Gl.~\ref{eq-ch04-car-eta} vor. Die beiden Grenzfälle zeigen, was die Temperaturen bewirken. Nähert
+sich $T_\mathrm{k}$ dem Wert $T_\mathrm{w}$, so fällt der Wirkungsgrad auf null, weil das Gas dann
+nahezu auf demselben Weg zurückläuft, auf dem es gekommen ist, und keine Fläche einschließt. Geht
+$T_\mathrm{k}$ gegen null, so nähert sich der Wirkungsgrad dem Wert 1. Kein reales kaltes Reservoir
+erreicht diese Grenze.
+
+Das Verhältnis der Wärmen aus der Herleitung sagt auch etwas über die Entropie. Umgestellt lautet es
+$q_\mathrm{w}/T_\mathrm{w}+q_\mathrm{k}/T_\mathrm{k}=0$, und auf den Adiabaten tritt keine Wärme über
+die Systemgrenze. Jede Wärme wurde reversibel bei einer einzigen Temperatur ausgetauscht, also ist
+jeder Term die Entropieänderung des Gases auf seiner Isotherme. Für unseren Zyklus sind das
+$+\SI{\val{s43-cy-qhT}}{\joule\per\kelvin}$ auf der heißen und derselbe Betrag mit Minuszeichen auf der
+kalten. Über den ganzen Zyklus ist also $\oint\dbar q_\mathrm{rev}/T=0$, und das bestätigt für diesen
+Zyklus die Behauptung aus Abschnitt~\ref{sec-ch04-entropy}, dass $\mathrm{d}S=\dbar q_\mathrm{rev}/T$
+die Änderung einer Zustandsfunktion ist.
+
+Die Prüfung lässt sich auf jeden reversiblen Zyklus des Gases ausdehnen, gleich welchen Weg er nimmt.
+Dicht beieinanderliegende Adiabaten zerschneiden das Gebiet, das der Weg in einem $p$-$V$-Diagramm
+einschließt, in schmale Streifen. Schließen wir jeden Streifen an seinen Schnittstellen mit dem Weg durch zwei
+kurze Isothermen, so ist er ein kleiner Carnot-Prozess; seine Wärmen, geteilt durch ihre
+Temperaturen, ergeben zusammen null. Auf den Adiabaten fließt keine Wärme, also ist die Summe über
+alle Streifen die Summe entlang ihrer äußeren Ränder. Diese bilden einen Zickzackweg, der im Grenzfall schmaler
+Streifen dieselben Wärmen bei denselben Temperaturen aufnimmt wie der Weg selbst. Demnach ist
+$\oint\dbar q_\mathrm{rev}/T=0$ für jeden reversiblen Zyklus; das ist die allgemeine Form der Prüfung mit zwei
+Wegen aus Abschnitt~\ref{sec-ch04-entropy}. Die Formulierung von Clausius gegen Ende dieses Abschnitts
+dehnt das Ergebnis auf jedes Arbeitsmedium aus.
+
+\subsection{Die obere Grenze für jede Maschine}
+
+Der Carnot-Prozess verwendet reversible Schritte zwischen zwei Reservoiren, und es mag scheinen, als
+könne ein geschickterer Zyklus mehr leisten. Carnots eigene Schlussfolgerung und der zweite Hauptsatz
+sagen, dass das keiner kann. Das Argument braucht nur die Entropie der beiden Reservoire und die
+Tatsache, dass die Maschine in ihren Anfangszustand zurückkehrt. Über einen Zyklus kehrt die Entropie
+des Arbeitsmediums zu ihrem Anfangswert zurück, also liegt die ganze Entropieänderung in den
+Reservoiren. Das heiße Reservoir gibt die Wärme $q_\mathrm{w}$ ab, das kalte erhält $-q_\mathrm{k}$,
+jedes bei seiner eigenen festen Temperatur, also gilt nach Gl.~\ref{eq-ch04-spo-sur} und
+\ref{eq-ch04-spo-tot}
+\[
+  \Delta S_\mathrm{ges}=-\frac{q_\mathrm{w}}{T_\mathrm{w}}-\frac{q_\mathrm{k}}{T_\mathrm{k}}\geq0.
+\]
+Multiplizieren wir mit $T_\mathrm{k}/q_\mathrm{w}$, das positiv ist, und bringen den ersten Term auf
+die rechte Seite, so erhalten wir $-q_\mathrm{k}/q_\mathrm{w}\geq T_\mathrm{k}/T_\mathrm{w}$. Eine
+Maschine muss daher mindestens den Anteil $T_\mathrm{k}/T_\mathrm{w}$ der aufgenommenen Wärme wieder
+abgeben, und nach Gl.~\ref{eq-ch04-car-eff} ist
+\[
+  \eta\leq1-\frac{T_\mathrm{k}}{T_\mathrm{w}}.
+\]
+
+Nichts in diesem Argument bezieht sich auf das Arbeitsmedium, die Bauart der Maschine oder den
+Mechanismus, mit dem sie Wärme in Arbeit umwandelt. Das Gleichheitszeichen gilt nur für
+$\Delta S_\mathrm{ges}=0$, also für eine reversible Maschine, und jede reversible Maschine zwischen
+denselben beiden Reservoiren hat denselben Wirkungsgrad, den Carnot-Wirkungsgrad aus
+Gl.~\ref{eq-ch04-car-eta}. Eine reale Maschine bleibt aus zwei Gründen dahinter zurück. Zum einen
+verwandelt Reibung einen Teil der Arbeit wieder in Wärme. Zum anderen erzeugt jeder Wärmefluss über einen
+endlichen Temperaturunterschied, etwa von einer Flamme in ein Kesselrohr oder von Dampf in Kühlwasser,
+Entropie, die ebenfalls an das kalte Reservoir abgegeben werden muss. Beides hebt $-q_\mathrm{k}$ über
+sein Minimum und senkt $\eta$.
+
+Weil jede reversible Maschine zwischen zwei Reservoiren denselben Wirkungsgrad hat, hängt das
+Verhältnis ihrer Wärmen allein von den Reservoiren ab und von keiner Eigenschaft irgendeines Stoffs.
+Thomson schlug 1848 vor, eine absolute Temperaturskala auf Carnots Theorie zu gründen. In der späteren
+Form dieser Skala ist die thermodynamische Temperatur aus Abschnitt~\ref{sec-ch01-ideal} so definiert,
+dass $T_\mathrm{k}/T_\mathrm{w}$ gleich $-q_\mathrm{k}/q_\mathrm{w}$ ist, also gleich der von einer
+reversiblen Maschine abgegebenen Wärme geteilt durch die aufgenommene. Die Herleitung hat gezeigt, dass diese
+Skala mit der des idealen Gases übereinstimmt; das $T$ des idealen Gasgesetzes und das $T$ aus
+Gl.~\ref{eq-ch04-car-eta} sind also dieselbe Größe.
+
+Der Zyklus von Abbildung~\ref{fig-ch04-car-cycle} beziffert auch, was ein Temperaturabstand kostet.
+Angenommen, sein Gas nimmt die Wärme bei \SI{\val{s43-gp-Tgas}}{\kelvin}
+statt bei den \SI{\val{s43-cy-Th}}{\kelvin} des heißen Reservoirs auf, damit die Wärme hinreichend
+schnell einströmen kann. Das Gas durchläuft dann einen Carnot-Prozess zwischen
+\SI{\val{s43-gp-Tgas}}{\kelvin} und \SI{\val{s43-cy-Tc}}{\kelvin}, und sein Wirkungsgrad fällt von
+\val{s43-cy-eta} auf \val{s43-gp-eta}. Je \SI{\val{s43-gp-q}}{\kilo\joule}, die über den
+Temperaturabstand gehen, senken die Entropie des Reservoirs um weniger, als sie die des Gases erhöhen,
+und erzeugen \SI{\val{s43-gp-dS}}{\joule\per\kelvin} Entropie, die mit zusätzlicher Wärme am kalten
+Ende abfließt. Eine reale Maschine tauscht daher Wirkungsgrad gegen Schnelligkeit, denn eine
+reversible liefe unendlich langsam.
+
+\begin{misconception}
+\textit{Manche Studierende erwarten, dass eine bessere Maschine, mit weniger Reibung, einem anderen
+Arbeitsgas oder besseren Werkstoffen, den Carnot-Wirkungsgrad übertreffen könnte.}
+Die Grenze kommt nicht vom Gas oder von der Mechanik, sondern von der Entropie, die die beiden
+Reservoire austauschen, und das Argument oben gilt für jede beliebige Maschine. Eine bessere Bauart
+kann eine Maschine nur näher an die Grenze bringen, indem sie Reibung und Temperaturunterschiede
+verringert. Die einzigen Stellschrauben für die Grenze selbst sind die beiden Temperaturen. Zwischen
+Reservoiren bei \SI{\val{s43-cy-Th}}{\kelvin} und \SI{\val{s43-cy-Tc}}{\kelvin}, wie für den Zyklus
+von Abbildung~\ref{fig-ch04-car-cycle}, kann keine Maschine irgendeiner Bauart
+\val{s43-cy-eta-pct}\,\% übertreffen. Wer als Kraftwerksplaner mehr will, muss den Dampf
+heißer oder den Kondensator kälter machen.
+\end{misconception}
+
+Ein reales Kraftwerk ist der Ort, an dem sich eine Maschine mit ihrer Grenze vergleichen lässt. Im
+Dampfkreislauf, der am Anfang des Abschnitts beschrieben wurde, ist das heiße Reservoir praktisch der
+Dampf, der in die Turbine eintritt, und das kalte Reservoir der kondensierende Dampf, der bei der
+Sättigungstemperatur bleibt, die der Kondensatordruck festlegt.
+
+\begin{example}{Carnot-Wirkungsgrad eines Kohlekraftwerks}
+\label{ex-ch04-car-plant}
+In einem überkritischen Kohlekraftwerk, einem Referenzentwurf des US-Energieministeriums,
+tritt Dampf mit \SI{\val{s43-pl-steam-C}}{\degreeCelsius} in die Turbine ein. Der Abdampf kondensiert
+bei \SI{\val{s43-pl-pcond-kPa}}{\kilo\pascal}, einem Druck, bei dem Wasser bei \SI{\val{s43-pl-Tc}}{\kelvin} siedet. Das
+Kraftwerk wandelt \val{s43-pl-eta-pct}\,\% der beim Verbrennen seiner Kohle freigesetzten Wärme in
+Strom um. Berechnen Sie seinen Carnot-Wirkungsgrad, den Anteil dieser Grenze, den es erreicht, und die
+Wärme, die es je Megajoule Strom abgibt, und vergleichen Sie diese Wärme mit dem Mindestbetrag, den
+jede Maschine zwischen denselben Temperaturen abgeben muss.
+
+\step{Vorgehen} Die Dampftemperatur in Kelvin umrechnen und für die Grenze
+Gl.~\ref{eq-ch04-car-eta} verwenden. Je Einheit Arbeit ist die aufgenommene Wärme $1/\eta$, und nach
+Gl.~\ref{eq-ch04-car-firstlaw} ist die abgegebene Wärme $1/\eta-1=(1-\eta)/\eta$.
+
+\step{Lösung} Die Dampftemperatur beträgt \SI{\val{s43-pl-Th}}{\kelvin}, also ist der
+Carnot-Wirkungsgrad
+\begin{eqchain*}
+  1-\frac{T_\mathrm{k}}{T_\mathrm{w}}
+   &= 1-\frac{\SI{\val{s43-pl-Tc}}{\kelvin}}{\SI{\val{s43-pl-Th}}{\kelvin}}\eqbreak
+   &= 1-\val{s43-pl-ratio}\eqbreak
+   &= \val{s43-pl-etaC},
+\end{eqchain*}
+also \val{s43-pl-etaC-pct}\,\%. Das Kraftwerk erreicht
+$\val{s43-pl-eta-pct}\,\%/\val{s43-pl-etaC-pct}\,\%$ ${}=\val{s43-pl-frac}\,\%$ seiner Grenze. Je
+Megajoule Strom nimmt es \SI{\val{s43-pl-in}}{\mega\joule} Wärme auf, und die abgegebene Wärme beträgt in Megajoule
+\[
+  \frac{1-\eta}{\eta}=\frac{\val{s43-pl-1meta}}{\val{s43-pl-eta}}
+  =\val{s43-pl-rej}.
+\] Eine Carnot-Maschine zwischen denselben Temperaturen gäbe nur
+$\val{s43-pl-1metaC}/\val{s43-pl-etaC}$ ${}=\val{s43-pl-rejC}$ Megajoule ab; das reale Kraftwerk gibt
+also das \val{s43-pl-rejx}-Fache des Minimums ab. Ein Teil des Abstands entsteht gar nicht in der
+Turbine, weil der Wirkungsgrad des Kraftwerks auf die von der Kohle freigesetzte Wärme bezogen ist und
+ein Teil dieser Wärme mit dem Rauchgas entweicht, bevor er den Dampf erreicht.
+
+\step{Jetzt Sie} Das Kühlwasser tritt mit \SI{\val{s43-pl-cw-in}}{\degreeCelsius} in den Kondensator
+ein. Berechnen Sie den Carnot-Wirkungsgrad für den Fall, dass sich der Abdampf bei dieser Temperatur
+kondensieren ließe. [Ergebnis: \val{s43-yt-etaC-pct}\,\%]
+\end{example}
+
+Der Abdampf kondensiert bei \SI{\val{s43-pl-Tc-C}}{\degreeCelsius}, deutlich über der Temperatur
+des Kühlwassers, das sich nur von \SI{\val{s43-pl-cw-in}}{\degreeCelsius} auf
+\SI{\val{s43-pl-cw-out}}{\degreeCelsius} erwärmt. Wärme fließt nur wegen dieses Temperaturunterschieds
+durch die Kondensatorrohre. Dieser Unterschied kostet, zusammen mit der Erwärmung des
+Kühlwassers, die \val{s43-yt-gain} Prozentpunkte zwischen der Grenze aus
+Beispiel~\ref{ex-ch04-car-plant} und der aus „Jetzt Sie“. Dasselbe gilt am heißen Ende, wo die Flamme
+weit heißer ist als der Dampf. Das durchschnittliche Kohlekraftwerk der US-Flotte bleibt mit
+\val{s43-fl-coal-pct}\,\% der von seinem Brennstoff freigesetzten Wärme noch weiter hinter der Grenze
+dieses Referenzentwurfs zurück.
+
+Von den beiden Stellschrauben für die Grenze ist das kalte Ende, Kelvin für Kelvin, die wirksamere.
+Ein um \SI{\val{s43-lv-d}}{\kelvin} kälterer Kondensator höbe den Carnot-Wirkungsgrad des Kraftwerks
+von \val{s43-pl-etaC-pct}\,\% auf \val{s43-lv-cold-pct}\,\%, während um \SI{\val{s43-lv-d}}{\kelvin}
+heißerer Dampf ihn nur auf \val{s43-lv-hot-pct}\,\% höbe. Der Grund liegt im Verhältnis
+$T_\mathrm{k}/T_\mathrm{w}$ aus Gl.~\ref{eq-ch04-car-eta}. Dieselben
+\SI{\val{s43-lv-d}}{\kelvin} sind ein größerer Bruchteil der kleineren Temperatur und ändern daher den
+Zähler um einen größeren Bruchteil als den Nenner. Der Kondensator kann jedoch nicht kälter sein als
+der Fluss, der See oder die Luft, die ihn kühlt; deshalb setzen die Konstrukteure am heißen Ende an.
+
+\subsection{Kältemaschinen und Wärmepumpen}
+
+Weil jeder Schritt des Carnot-Prozesses reversibel ist, lässt sich der Zyklus rückwärts betreiben. Das
+Gas nimmt dann Wärme aus dem kalten Reservoir auf, erhält Arbeit und gibt eine größere Wärmemenge an
+das heiße Reservoir ab. Eine \term{Kältemaschine} nutzt diesen umgekehrten Zyklus, um einem kalten
+Raum Wärme zu entziehen, und eine \term{Wärmepumpe} nutzt ihn, um einem warmen Raum Wärme zuzuführen,
+etwa einem Haus im Winter. Beide sind dieselbe Maschine (Abbildung~\ref{fig-ch04-car-flows}b) und
+unterscheiden sich nur darin, welche Wärme wir haben wollen. Jede wird anhand ihrer \term{Leistungszahl}
+(engl. \engl{\textit{coefficient of performance}}, COP) bewertet. Das ist das Verhältnis der gewünschten
+Wärme zu der Arbeit, die wir aufwenden. Jetzt ist $w>0$, $q_\mathrm{k}>0$ und $q_\mathrm{w}<0$, also gilt für eine
+Kältemaschine $\mathrm{COP}=q_\mathrm{k}/w$ und für eine Wärmepumpe $\mathrm{COP}=-q_\mathrm{w}/w$.
+
+Ein Haushaltskühlschrank durchläuft keinen Carnot-Prozess, sondern einen Kaltdampfprozess, bei dem ein
+Kältemittel in einem geschlossenen Kreislauf umläuft; der umgekehrte Carnot-Prozess setzt seiner
+Leistung die Grenze. Das
+Kältemittel verdampft bei niedrigem Druck in Rohrschlangen im Innenraum und nimmt beim Sieden Wärme aus
+den Lebensmitteln auf. Ein Kompressor erhöht dann den Druck des Dampfs und mit ihm die Temperatur, und in
+Rohrschlangen außerhalb des Gehäuses kondensiert das Kältemittel und gibt Wärme an die Küche ab, bevor
+es durch ein Drosselventil zurück auf die Niederdruckseite strömt. Der Kompressor liefert die Arbeit,
+und an den warmen Rohrschlangen hinter oder unter dem Gehäuse verlässt $-q_\mathrm{w}$ das Gerät. Eine
+Wärmepumpe nutzt denselben Kreislauf, mit den kalten Rohrschlangen im Freien und den warmen im Haus.
+
+Die Grenzen folgen aus derselben Entropiebilanz wie bei der Wärmekraftmaschine. Über einen Zyklus gibt
+das kalte Reservoir $q_\mathrm{k}$ ab, und das heiße erhält $-q_\mathrm{w}$, also ist
+\[
+  \Delta S_\mathrm{ges}=-\frac{q_\mathrm{k}}{T_\mathrm{k}}-\frac{q_\mathrm{w}}{T_\mathrm{w}}\geq0.
+\]
+Multiplizieren wir mit $T_\mathrm{w}/q_\mathrm{k}$, das positiv ist und daher die Richtung der
+Ungleichung erhält, so ergibt sich $-q_\mathrm{w}/q_\mathrm{k}\geq T_\mathrm{w}/T_\mathrm{k}$, mit dem
+Gleichheitszeichen für einen umgekehrten Carnot-Prozess. Der erste Hauptsatz liefert die Arbeit,
+$w=-q_\mathrm{w}-q_\mathrm{k}$. Weil $-q_\mathrm{w}$ mindestens gleich
+$q_\mathrm{k}T_\mathrm{w}/T_\mathrm{k}$ und $q_\mathrm{k}$ höchstens gleich
+$-q_\mathrm{w}T_\mathrm{k}/T_\mathrm{w}$ ist, gehorcht die Arbeit den Ungleichungen
+\begin{align*}
+  w &\geq q_\mathrm{k}\left(\frac{T_\mathrm{w}}{T_\mathrm{k}}-1\right)\\
+    &= q_\mathrm{k}\,\frac{T_\mathrm{w}-T_\mathrm{k}}{T_\mathrm{k}},\\
+  w &\geq -q_\mathrm{w}\left(1-\frac{T_\mathrm{k}}{T_\mathrm{w}}\right)\\
+    &= -q_\mathrm{w}\,\frac{T_\mathrm{w}-T_\mathrm{k}}{T_\mathrm{w}}.
+\end{align*}
+Wir teilen die gewünschte Wärme durch die Arbeit, und weil ein größerer Divisor ein kleineres Ergebnis
+liefert, gehorcht die Leistungszahl einer Kältemaschine der Ungleichung
+\begin{equation}
+  \mathrm{COP}\leq\frac{T_\mathrm{k}}{T_\mathrm{w}-T_\mathrm{k}}
+  \label{eq-ch04-car-cop-ref}
+\end{equation}
+und die einer Wärmepumpe der Ungleichung
+\begin{equation}
+  \mathrm{COP}\leq\frac{T_\mathrm{w}}{T_\mathrm{w}-T_\mathrm{k}}.
+  \label{eq-ch04-car-cop-hp}
+\end{equation}
+Beide Obergrenzen werden beliebig groß, wenn sich die beiden Temperaturen einander nähern, weil es
+wenig Arbeit kostet, Wärme über eine kleine Temperaturstufe zu heben. Ein Gefrierschrank bei
+\SI{\val{s43-fz-Tc-C}}{\degreeCelsius} (\SI{\val{s43-fz-Tc}}{\kelvin}) in einer Küche bei
+\SI{\val{s43-fz-Th-C}}{\degreeCelsius} (\SI{\val{s43-fz-Th}}{\kelvin}) hat die Grenze
+$\SI{\val{s43-fz-Tc}}{\kelvin}/\SI{\val{s43-fz-dT}}{\kelvin}$ ${}=\val{s43-fz-cop}$; um seinem Inhalt
+ein Joule zu entziehen, braucht er also mindestens \SI{\val{s43-fz-wmin}}{\joule} Arbeit. Im anderen
+Grenzfall,
+wenn $T_\mathrm{k}$ gegen null geht, fällt die Leistungszahl einer Kältemaschine auf null, und jedes
+entzogene Joule kostet immer mehr Arbeit.
+
+\begin{practice}{Heizen mit der Wärmepumpe}
+Eine Wärmepumpe liefert mehr Wärme als die elektrische Arbeit, die sie verbraucht, und ein Feldtest in
+neuen Einfamilienhäusern in Deutschland beziffert, wie viel mehr. Über ein Jahr lieferten
+Luft-Wärmepumpen im Mittel \val{s43-hp-spf}-mal so viel Wärme, wie sie an Strom verbrauchten, Erdwärmepumpen
+\val{s43-hp-spf-gnd}-mal so viel. Bei einzelnen Luft-Wärmepumpen lag diese Jahresarbeitszahl zwischen \val{s43-hp-spf-lo} und \val{s43-hp-spf-hi}. Eine elektrische Widerstandsheizung liefert dagegen genau die
+elektrische Energie, die sie verbraucht. Weder der erste noch der zweite Hauptsatz wird verletzt. Je
+\SI{\val{s43-hp-w}}{\kilo\joule} Arbeit entnimmt die durchschnittliche Luft-Wärmepumpe der Außenluft
+\SI{\val{s43-hp-qc}}{\kilo\joule} und liefert die Summe, \SI{\val{s43-hp-qh}}{\kilo\joule}, an das
+Haus. Wird die Wärme aus Außenluft bei \SI{\val{s43-hp-Tc-C}}{\degreeCelsius}
+(\SI{\val{s43-hp-Tc}}{\kelvin}) an eine Fußbodenheizung bei \SI{\val{s43-hp-Th-C}}{\degreeCelsius}
+(\SI{\val{s43-hp-Th}}{\kelvin}) geliefert, so erlaubt Gl.~\ref{eq-ch04-car-cop-hp} eine Leistungszahl
+von bis zu $\SI{\val{s43-hp-Th}}{\kelvin}/\SI{\val{s43-hp-dT}}{\kelvin}$ ${}=\val{s43-hp-copC}$; das
+durchschnittliche Gerät erreicht also etwa \val{s43-hp-frac}\,\% der Carnot-Grenze.
+Erdwärmepumpen schneiden besser ab, weil sie die Wärme dem Erdreich entnehmen, das im Winter wärmer
+bleibt als die Luft. Bei einer Temperatur des Erdreichs von \SI{\val{s43-hp-gnd-C}}{\degreeCelsius}
+(\SI{\val{s43-hp-gnd}}{\kelvin}) steigt die Grenze auf \val{s43-hp-copC-gnd}; die gemessenen
+\val{s43-hp-spf-gnd} sind davon etwa \val{s43-hp-frac-gnd}\,\%.
+\end{practice}
+
+\subsection{Drei Formen des zweiten Hauptsatzes}
+
+Für den zweiten Hauptsatz, den Abschnitt~\ref{sec-ch04-spontaneous} als $\Delta S_\mathrm{ges}\geq0$
+ausgesprochen hat, gibt es außerdem zwei klassische Formulierungen über Maschinen und Kältemaschinen, und
+jede folgt in einer Zeile aus $\Delta S_\mathrm{ges}\geq0$. Die
+\term{Formulierung von Kelvin} besagt, dass kein in Zyklen ablaufender Vorgang als einziges Ergebnis
+haben kann, dass einem einzigen Reservoir Wärme entzogen und vollständig in Arbeit umgewandelt wird.
+Eine Maschine, die sie verletzte, ein „Perpetuum mobile zweiter Art“, würde keine Energie erzeugen,
+anders als das in Abschnitt~\ref{sec-ch02-systems} ausgeschlossene Perpetuum mobile erster Art. Eine
+solche Maschine entzöge ihrem einzigen Reservoir die Entropie $q_\mathrm{w}/T_\mathrm{w}$ und gäbe
+keine weiter, weil Arbeit keine Entropie mit sich führt. Die Gesamtentropie würde sinken, was der
+zweite Hauptsatz verbietet.
+
+Die \term{Formulierung von Clausius} besagt, dass kein Vorgang als einziges Ergebnis haben kann, dass
+Wärme von einem kälteren Körper auf einen wärmeren übergeht. Wärme, die von selbst aus dem kalten
+Inneren eines Gefrierschranks in die wärmere Küche überginge, würde die Entropie des Gefrierschranks
+stärker senken, als sie die der Küche erhöhte (Gl.~\ref{eq-ch04-spo-hotcold} mit umgekehrter Richtung
+der Wärme), und die Gesamtentropie würde sinken.
+
+Die beiden Formulierungen lassen sich auch auseinander herleiten, und jede zieht die Carnot-Grenze des Wirkungsgrads nach sich, die nichts anderes ist als $\Delta S_\mathrm{ges}\geq0$ für die beiden Reservoire.
+Angenommen, eine Vorrichtung könnte ohne jede andere Wirkung Wärme von einem kalten Körper auf einen
+heißen übertragen. Zusammen mit einer gewöhnlichen Wärmekraftmaschine zwischen denselben beiden Körpern
+könnte sie die Wärme, die die Maschine abgibt, unmittelbar zum heißen Körper zurückbringen, und das
+Paar würde Wärme allein aus dem heißen Körper vollständig in Arbeit umwandeln, was die Formulierung von
+Kelvin verbietet. Ebenso könnte eine Maschine, die die Formulierung von Kelvin verletzte, eine
+Kältemaschine antreiben und so die Formulierung von Clausius verletzen. Eine Maschine schließlich, die
+den Carnot-Wirkungsgrad überträfe, könnte einen umgekehrten Carnot-Prozess antreiben, der dem heißen
+Körper mehr Wärme zurückgibt, als die Maschine ihm entnommen hat, und das Paar würde ohne jede andere
+Wirkung Wärme vom kalten Körper auf den heißen übertragen. Die beiden Formulierungen und
+$\Delta S_\mathrm{ges}\geq0$ sind demnach drei Formen eines einzigen Hauptsatzes.
+
+\subsection{Die Clausius-Ungleichung}
+
+Die Entropiebilanz, die Maschinen begrenzt, gilt für jeden kleinen Schritt jedes Vorgangs. Ein
+geschlossenes System nimmt die Wärme $\dbar q$ aus einer Umgebung auf, die bei der Temperatur
+$T_\mathrm{Umg}$ bleibt (dem $T$ aus Gl.~\ref{eq-ch04-spo-sur}). Die Umgebung verliert die Entropie
+$\dbar q/T_\mathrm{Umg}$, während sich die Entropie des Systems um $\mathrm{d}S$ ändert. Die
+Gesamtentropie kann nicht sinken, also ist $\mathrm{d}S-\dbar q/T_\mathrm{Umg}\geq0$, das heißt
+\begin{equation}
+  \mathrm{d}S\geq\frac{\dbar q}{T_\mathrm{Umg}}.
+  \label{eq-ch04-car-clausius}
+\end{equation}
+Das ist die \term{Clausius-Ungleichung}. Das Gleichheitszeichen gilt für eine reversible
+Zustandsänderung, bei der $T_\mathrm{Umg}$ gleich der Temperatur des Systems ist und
+Gl.~\ref{eq-ch04-car-clausius} in die Beziehung $\mathrm{d}S=\dbar q_\mathrm{rev}/T$ aus
+Abschnitt~\ref{sec-ch04-entropy} übergeht. Bei einer irreversiblen Zustandsänderung übersteigt
+$\mathrm{d}S$ den Wert $\dbar q/T_\mathrm{Umg}$, und der Überschuss ist die Entropie, die die
+Zustandsänderung selbst erzeugt. Die Temperatur in
+Gl.~\ref{eq-ch04-car-clausius} ist dabei die der Umgebung, die die Wärme liefert, nicht die des
+Systems. Während einer plötzlichen Expansion oder einer schnellen Reaktion hat das System womöglich
+nicht einmal eine einheitliche Temperatur; jedem Reservoir, das Wärme liefert, schreibt man dagegen
+eine zu.
+
+Die einstufige Verdopplung des Volumens eines Mols idealen Gases aus Abschnitt~\ref{sec-ch04-entropy}
+zeigt die Ungleichung am Werk. Das Bad bei \SI{\val{s42-ex-T}}{\kelvin} lieferte die Wärme
+$q=\SI{\val{s42-ex-qone}}{\kilo\joule}$ und verlor die Entropie $q/T_\mathrm{Umg}$,
+$\Delta S_\mathrm{Umg}=\SI{\val{s42-ex-Ssur-one}}{\joule\per\kelvin}$, während die Entropie des Gases
+um $nR\ln2=\SI{\val{s42-iso-Rln2}}{\joule\per\kelvin}$ stieg (Gl.~\ref{eq-ch04-ent-iso}). Das Gas
+gewann also \SI{\val{s42-ex-Stot-one}}{\joule\per\kelvin} mehr als die erhaltene Wärme geteilt durch
+die Temperatur des Bades, und dieser Überschuss ist die Entropie, die entstand, als das Gas aus dem
+Gleichgewicht herausströmte.
+
+Für ein System, das keine Wärme austauscht, abgeschlossen oder in adiabatischen Wänden, wird die
+Ungleichung zu $\mathrm{d}S\geq0$; seine Entropie kann also nur gleich bleiben oder steigen. Über einen
+vollständigen Zyklus, in dem die Entropie des Systems zu ihrem Anfangswert zurückkehrt, wird die
+Ungleichung zu $\oint\dbar q/T_\mathrm{Umg}\leq0$, und jede reale Maschine muss ihr gehorchen. Für das
+Kraftwerk aus Beispiel~\ref{ex-ch04-car-plant} nehmen wir an, dass je \SI{\val{s43-cl-qh}}{\mega\joule} der von seiner Kohle freigesetzten Wärme bei der Dampftemperatur eintreten und dass die \SI{\val{s43-cl-qc-mag}}{\mega\joule}, die das Kraftwerk nicht in Strom umwandelt, es bei der Kondensatortemperatur verlassen ($q_\mathrm{k}=\SI{\val{s43-cl-qc}}{\mega\joule}$). Dann ist
+\begin{align*}
+  \oint\frac{\dbar q}{T_\mathrm{Umg}}
+  &=\frac{\SI{\val{s43-cl-qh}}{\mega\joule}}{\SI{\val{s43-pl-Th}}{\kelvin}}
+   +\frac{\SI{\val{s43-cl-qc}}{\mega\joule}}{\SI{\val{s43-pl-Tc}}{\kelvin}}\\
+  &=\SI{\val{s43-cl-t1}}{\joule\per\kelvin}\SI{\val{s43-cl-t2}}{\joule\per\kelvin}\\
+  &=\SI{\val{s43-cl-sum}}{\joule\per\kelvin}.
+\end{align*}
+Die Summe ist negativ, wie es sein muss. Tatsächlich ist die Kohleflamme weit heißer als der Dampf,
+und die abgegebene Wärme landet in Kühlwasser und Luft, die kälter sind als der Kondensator; die wahre
+Summe ist also noch negativer. Das Kraftwerk erzeugt daher mindestens
+\SI{\val{s43-cl-sum-mag}}{\joule\per\kelvin} Entropie je Megajoule der von seiner Kohle freigesetzten
+Wärme. Eine Carnot-Maschine zwischen denselben beiden Temperaturen würde keine erzeugen.

@@ -1,0 +1,140 @@
+{
+  "checker": "numbers",
+  "section": "27.2",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "ce643c2e2a1f3d7fb138af2f83e542e657ff2ce9bf6ff0e6479558d3bc666009",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch27/27-02/packet.md": "e6e704be9092f549ff492379c496ce3b5e39c7efe1ac8f80705f925aa9e08c4c",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "summary": "Script rerun on a scratch copy (registry and book/compute/out copied): compute/out/ch27_02.tex and both CSVs byte-identical, all asserts pass. Every printed chain recomputed independently from the printed inputs (Quick example, count after it, 2RT, Worked example, antisymmetric check, Your turn, temperature paragraph, lipoxygenase, Figures 1-2 long descriptions, P1-P6, C1, C2): all agree. Every registry value used checked against its stored entry and the registry check (N6 followed in text and script; N8 is a locator only, no number affected). No hand-typed values in text, captions, alt text, long descriptions, items or solutions. All Answer: lines match their solutions. No registry additions by the writer.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s272/src/ch27_02_practice.tex",
+      "line": 32,
+      "quote": "Hydroxyl radicals attack C--H bonds both in the cold upper troposphere and in warmer air near the ground. ... at \\SI{\\val{s272-p4-T1}}{\\kelvin} and at \\SI{\\val{s272-p4-T2}}{\\kelvin}",
+      "problem": "T2 = 350 K (77 °C) is not a temperature of air near the ground, so the context does not match the number (250 K is also warmer than the typical upper troposphere, but passable).",
+      "rule": "style_guide.md §12 (realistic data)",
+      "suggested_fix": "Set s272-p4-T2 to a realistic surface temperature such as 300 K (or 310 K for a hot day) in the script, or reword the context (for example a heated flow reactor at 350 K).",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s272/src/ch27_02_practice.tex",
+      "line": 8,
+      "quote": "and the activation energy \\SI{\\val{s272-p1-Ea}}{\\kilo\\joule\\per\\mole}",
+      "problem": "The activation energy of N2O5 dissociation (k_inf, 298 K) prints as 92.37 kJ/mol here but as 92.4 kJ/mol in Section 10.4 (s104-n5-Eaf, same registry entry, same formula R(E/R + nT)); the script asserts k_inf against 10.5 but not this value against 10.4. The fourth figure matters in the chain (E_a/RT = 37.28 sets A to about 1%), but the text does not say why it differs.",
+      "rule": "writer_part5_2026-11-15.md (values of earlier chapters: same rounding, asserted); formatting.md §7 (more digits only where a calculation needs them, said where it happens)",
+      "suggested_fix": "Either print 92.4 (asserted against ch10_04 s104-n5-Eaf) and compute the chain from it (A = 1.08e15 s-1, Delta-S about 34.6), or keep 92.37 and add a clause that the fourth figure is kept for the exponential.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s272/src/ch27_02_solutions.tex",
+      "line": 131,
+      "quote": "rounded to $\\val{s272-c2-step}\\ \\mathrm{kcal\\,mol^{-1}}$ in $T\\Delta^\\ddagger S$, which alone makes $\\Delta^\\ddagger S$ uncertain by about \\SI{\\val{s272-c2-unc}}{\\joule\\per\\kelvin\\per\\mole}",
+      "problem": "1.4 J K-1 mol-1 is the whole rounding step (0.1 kcal/298 K); rounding to 0.1 kcal leaves an uncertainty of half a step, about ±0.7 J K-1 mol-1, so 'uncertain by about 1.4' overstates it twofold if read as ±.",
+      "rule": "checker_numbers.md (results not more or less precise than inputs)",
+      "suggested_fix": "Write 'which alone leaves a step of 1.4 J K-1 mol-1 in Delta-S' or compute the half step (0.70) and write 'uncertain by about ±0.7'.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s272/compute/ch27/ch27_02.py",
+      "line": 215,
+      "quote": "mH = add(\"s272-mH\", ...); mD = add(\"s272-mD\", ...); mO = add(\"s272-mO\", ...); Tb = add(\"s272-p3-T\", ...); rt3 = add(\"s272-p3-RT\", ...); add_sci(\"s272-p2-kmeas\", k298, 2); e2 = add(\"s272-e2\", ...)",
+      "problem": "Several values that earlier chapters also print are not asserted against book/compute/out, although they currently match: 1.00783, 2.01410, 15.9949 u (15.3 s153-hd-mh, s153-hd-md, s153-yt-mo), 310 K and RT = 2.577 kJ/mol (8.3 s83-Tbody, s83-RT310), OH + CH4 k(298 K) 6.3e-15 (11.1 s111-k-oh-m), e^2 = 7.389 (13.2 s132-p6-exb). The brief asks the script to assert shared values so that a later change in an earlier chapter is caught.",
+      "rule": "writer_part5_2026-11-15.md (values of earlier chapters: compute and assert)",
+      "suggested_fix": "Add same(...) asserts for these keys, as the script already does for 11.1, 10.5, 15.2, 22.5 and 4.2.",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s272/src/ch27_02_practice.tex",
+      "line": 18,
+      "quote": "$E_\\mathrm{a}=R\\times\\SI{\\val{s272-q-EoR}}{\\kelvin}=\\SI{\\val{s272-p2-Ea}}{\\kilo\\joule\\per\\mole}$",
+      "problem": "The same quantities print at two precisions in one section: E_a of OH + CH4 is 14.8 kJ/mol and 2RT is 4.96 kJ/mol in the text (line 126-128, as 11.1 prints E_a), but 14.76 and 4.956 in P27.2 and its solution. The extra figure is justified (1775 K has four figures; the difference 14.76 - 4.956 needs it) but not said. Related: the factor N_A hc prints as 11.96 J mol-1 per cm-1 here and as 11.963 in Sections 19.1 (solutions) and 20.4; 11.96 follows the four-figure rule, so no change is needed here.",
+      "rule": "formatting.md §7 (more digits only where a calculation needs them, and the text says so)",
+      "suggested_fix": "Add a few words in P27.2, for example 'kept to four figures for the subtraction', or let the item use 14.8 and 4.96 (Delta-H = 9.8 kJ/mol).",
+      "confidence": "medium"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s272/src/ch27_02.tex",
+      "line": 24,
+      "quote": "limits the ratio to about \\val{s272-w-kie} at room temperature",
+      "problem": "'about' with three significant figures (6.72) reads oddly, and the lead says 'room temperature' for the 293 K of the Worked example; the writer note itself writes 'about 6.7'.",
+      "rule": "style_guide.md §4 (values with their stated precision)",
+      "suggested_fix": "Add a two-figure key (sig(kie_w, 2) = 6.7) for the lead, or drop 'about'.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s272/src/ch27_02.tex",
+      "line": 285,
+      "quote": "a limit of \\val{s272-as-kie} at \\SI{\\val{s272-w-T}}{\\kelvin}. Within this picture a primary C--H isotope effect at room temperature hence stays below about \\val{s272-as-kie-1}.",
+      "problem": "The bound just computed is 7.17, and the next sentence rounds it down to 'below about 7' (sig to one figure); a reader sees a bound lower than the value it summarizes.",
+      "rule": "checker_numbers.md (significant figures)",
+      "suggested_fix": "Write 'stays near or below 7' or 'below about 7.2' (two-figure key).",
+      "confidence": "low"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s272/src/ch27_02_solutions.tex",
+      "line": 123,
+      "quote": "divided by the number open to the reactant: about one in \\val{s272-c2-inv}",
+      "problem": "s272-c2-inv is 1/9.8e-4 = 1020 rounded to two figures by sig(), which prints '1000'; by formatting.md §7 trailing zeros count as significant, so it reads as four figures (sig() docstring: write such values in scientific notation if the zeros would look significant). 'about' softens it; the same key appears in the Answer line.",
+      "rule": "formatting.md §7 (trailing zeros)",
+      "suggested_fix": "Keep 'about one in 1000' if the editor accepts it, or print 1.0 x 10^3.",
+      "confidence": "low"
+    },
+    {
+      "id": "N9",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s272/src/ch27_02.tex",
+      "line": 9,
+      "quote": "was approved in the United States in \\val{s272-drug-year}",
+      "problem": "The year 2017 is parsed by regex from the registry's source string and _name ('Initial U.S. Approval: 2017'), not stored as a registry value; it is correct and sourced (registry check read the AUSTEDO label), but a change of wording in the source string would break or silently change it.",
+      "rule": "CLAUDE.md hard rule 1 (data values from registry/data.json)",
+      "suggested_fix": "Accept the writer's proposal: store materials.deutetrabenazine.us_approval_year_fda_label with the AUSTEDO label source and read it as a value.",
+      "confidence": "high"
+    },
+    {
+      "id": "N10",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s272/compute/ch27/ch27_02.py",
+      "line": 356,
+      "quote": "\"Δ‡$E_0$(D)\" ... \"C–H, $v$ = 0\" ... \"Molar energy/(kJ mol$^{-1}$)\" ... \"Isotope effect, $k_{\\\\mathrm{H}}/k_{\\\\mathrm{D}}$\"",
+      "problem": "Outside my categories. The packet (§5) says to write subscripts and superscripts in matplotlib labels as plain Unicode, never mathtext; both figures use mathtext, and in the SVGs these labels become one text element per character (for example 'M','o','l','a','r'), which a screen reader may read letter by letter.",
+      "rule": "packet §5 (matplotlib labels in plain Unicode)",
+      "suggested_fix": "Use Unicode (E₀, kJ mol⁻¹, k_H written with Unicode subscripts or 'kH/kD' in italic font) as the packet asks; the build checker can confirm the SVG reading.",
+      "confidence": "medium"
+    }
+  ]
+}

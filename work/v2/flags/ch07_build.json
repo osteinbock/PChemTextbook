@@ -1,0 +1,58 @@
+{
+  "checker": "build",
+  "section": "7",
+  "scope": "Version 2 edit of Chapter 7 in sandboxes/v2c07 (short book, Chapter 7 only), against v1.0; changelog work/v2/changelog/ch07.md. Build checker, Opus 5.5 (claude-opus-5-5), 2026-11-22. Pages audited: Ch7.html (opener), Ch7.S1-S5, Ch7.Sx1 (summary), Ch7.Sx2 (practice), Chx6.Sx1 (Chapter 7 solutions), Chx5.Sx1 (data collection, lysozyme card), idx.html.",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06",
+    "spec/voice_textbook.md": "b3ccdfd48e042615",
+    "spec/style_guide.md": "05672ad60e3a7705",
+    "spec/formatting.md": "cac7f46d71128147",
+    "spec/notation.md": "9dbec84246290b16",
+    "spec/figures_and_accessibility.md": "f0953a02d23e0c7a",
+    "agents/checker_build.md": "366e13353647409f",
+    "agents/flag_schema.json": "68668c2407e70d56",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05",
+    "work/v2/prompts/checkers.md": "4210bccad23f3099",
+    "work/v2/decisions.md": "874794a355cf865b"
+  },
+  "checks": {
+    "regression": "python -I work/v2/regression/compare.py work/v2/regression/v1 sandboxes/v2c07 --chapters 07 --changelog work/v2/changelog/ch07.md: 'Differences: 126; untraced: 0' (as the changelog states).",
+    "print_build": "build_print.ps1 rerun by this checker (17.8 min; no source newer than the lead's 00:28 build): 'Output written on book_print.pdf (69 pages, 14275253 bytes)'. Log: no undefined reference, no overfull box, no LaTeX warning; only the four 'ignoring duplicate destination page.1/page.2' backend warnings of every build. Printed pages 13 (7.3: Fig. 7.5, Example 7.3, misconception box with the new opener and 'usually attributed') and 25 (P7.15-P7.25 with the new conceptual P7.21 and the renumbered items) rendered and looked at: clean.",
+    "verapdf_ua2": "PASS sandboxes\\v2c07\\book_print.pdf ua2",
+    "column_gaps": "python -I tools/column_gaps.py sandboxes/v2c07/book_print.pdf (whole PDF): '0 column(s) with a gap over 10% of the text height'",
+    "html_build": "build_html.ps1 rerun by this checker (9.9 min): 'Conversion complete: No obvious problems'; postprocess: every page h1 1, leftovers 0. No ltx_ERROR or missing reference in the ten Chapter 7, solution and data pages. Lysozyme data card shows 14,305.1 (PC-857).",
+    "axe": "axe-core 4.14 in headless Chrome (tools/axe/headless_axe.mjs with audit_all.js filtered to Ch7, Ch7.S*, Chx6.Sx1, Chx5.Sx1, idx; own server on 127.0.0.1:8817, stopped afterward; axe.min.js removed), tags wcag2a, wcag2aa, wcag21a, wcag21aa, best-practice; 320 and 1000 px; details closed and open: {\"pages\":11,\"runs\":44,\"viol\":[],\"overflow\":[]}.",
+    "reflow_320_per_element": "python -I tools/v2_reflow_check.py sandboxes/v2c07/html Ch7 Ch7.S1 Ch7.S2 Ch7.S3 Ch7.S4 Ch7.S5 Ch7.Sx1 Ch7.Sx2 Chx6.Sx1 Chx5.Sx1 idx: 'SUMMARY: 11 pages checked in 8 s (0 missing, 0 errors); 0 with page-level overflow; FAIL 0, OVERHANG 3, OK-SCROLL 7'. OVERHANG: Ch7.Ex11 (Gibbs-Duhem display, 7.1, 302 px in a 298 px container), Eq. 7.14 and Eq. 7.15 (7.3); none of the three displays is touched by the diff, all stay inside the 320 px viewport. OK-SCROLL: the figure-data tables of Figs. 7.3 and 7.5-7.10 in focusable scroll regions. The OS [092] display (V*_m,A Pi = -RT ln x_A ~ RT x_B, now one line) fits.",
+    "figures": "All ten Chapter 7 figures in HTML: img present with alt (132-150 characters), 'Long description and data' details, CSV link resolving. Changed figures rendered and looked at: Fig. 7.2 (x_A ln x_A, x_B ln x_B, axis x_B), Fig. 7.4 (axis x_ethanol), Fig. 7.9 (axis x_ethanol), Fig. 7.10 (unchanged image); no overlap, palette and dash patterns as in v1, SVG text kept as text. CSVs differ from v1 only in the Fig. 7.2 header (yA ln yA -> xA ln xA). Long descriptions 99-161 words; no TeX shortcuts in any alt or long description. No figure color changed, so contrast is as in v1."
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c07/compute/ch07/ch07_05.py",
+      "quote": "curve above it as it grows; ... fall faster, and bend above their line; at a CaCl2 molality of 0.05 mol per kilogram (ionic strength 0.15) they reach −0.239 against −0.395 on the line, which leaves the plot near a square root of 0.41. The last squares, at molality 0.1 (ionic strength 0.3), reach −0.286.",
+      "problem": "The PC-328 edit of the Fig. 7.10 long description (s75-fig-long) went beyond what the changelog records, apparently to stay at 150 words: 'as the ionic strength grows' became 'as it grows' (now ambiguous, 'it' can be read as the line), 'than NaCl' and 'also' and 'the bottom of' were dropped, and the units the changelog promises ('ionic strength 0.15 mol per kilogram', 'a CaCl2 molality of 0.1 mol per kilogram') are missing in the built text ('ionic strength 0.15', 'at molality 0.1').",
+      "rule": "checkers.md (b), (c); figures_and_accessibility.md §5",
+      "suggested_fix": "Restore 'as the ionic strength grows' and write 'at a CaCl2 molality of 0.1 mol per kilogram (ionic strength 0.3)'; 150 words is the guideline's upper end, not a hard cap, or trim elsewhere.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c07/compute/ch07/ch07_02.py",
+      "line": 375,
+      "quote": "Graph of vapor pressures over benzene–toluene solutions: both partial pressures and their sum are straight lines, and the measured totals lie on it.",
+      "problem": "PC-349 rewrote the caption's first sentence so that the measured totals lie within 3% of Raoult's law rather than on it, but the alt text of Fig. 7.3 (s72-fig2-alt, unchanged) still says they 'lie on it' (also 'it' after a plural). The long description already says 'within 3 percent'. A ripple of the caption change, not an error at plot scale.",
+      "rule": "checkers.md (e); figures_and_accessibility.md §5",
+      "suggested_fix": "For example '..., and the measured totals lie close to the sum.'",
+      "confidence": "medium"
+    }
+  ],
+  "notes_for_editor": [
+    "The build results reproduce the lead's own gate (changelog build section) exactly: 69 pages, PDF/UA-2 pass, axe 0, reflow FAIL 0 / OVERHANG 3 / OK-SCROLL 7, 126 differences with 0 untraced.",
+    "No practice item in the sandbox's HTML links forward to its solution (OS, 2026-11-21, formatting.md §10); only the solutions link back to the items. This is the same for every Chapter 7 item, old or new, so it belongs to the book-level infrastructure, not to this chapter's edit.",
+    "The two images to place (OS [012] critical opalescence, OS [161] erythrocytes) are not in the sandbox yet; they belong to the images/integration agent and were not checked."
+  ]
+}

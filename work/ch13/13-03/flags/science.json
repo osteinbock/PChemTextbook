@@ -1,0 +1,120 @@
+{
+  "checker": "science",
+  "section": "13.3",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "65d0986ccb1a77c7dd8999b41d99dee633aab5881d597dca7c5fb96fbf9650bf",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s133/src/ch13_03.tex",
+      "line": 5,
+      "quote": "solids hold less heat than classical physics predicts because their vibrations take energy only in steps $h\\nu$.",
+      "problem": "The section repeatedly says a solid or a vibration \"holds heat\": the Key idea (line 5), the subsection heading \"Solids that hold less heat than they should\" (line 249), the Worked example title \"How much heat graphite holds at room temperature\" (line 399), \"Whether a vibration holds heat\" and \"the missing heat of a cold crystal\" (lines 469-471). A body containing heat is one of the misconceptions the text must never imply (heat is energy transferred because of a temperature difference); what the solid has less of is heat capacity, or thermal energy taken up per kelvin. The heading wording came from the packet's suggestion, but the rule file wins.",
+      "rule": "spec/style_guide.md §9 (A body \"contains heat\")",
+      "suggested_fix": "Key idea: \"solids have smaller heat capacities than classical physics predicts because ...\". Heading: for example \"Solids that take up less energy than they should\" or \"Heat capacities below the classical value\". Example title: \"Graphite's heat capacity at room temperature\". Close: \"Whether a vibration takes up energy depends on ...\" and \"the missing heat capacity of a cold crystal\".",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s133/src/ch13_03.tex",
+      "line": 152,
+      "quote": "The constant in front, $4/\\lambda_\\infty=\\val{s133-c4-m}\\times10^{\\val{s133-c4-e}}\\ \\mathrm{cm^{-1}}$,\nis the only number in the formula. It turns out to be a constant of nature, explained with the\nhydrogen atom in Section~\\ref{sec-ch17-hydrogen}.",
+      "problem": "The printed 1.09709 x 10^5 cm-1 is fitted to air wavelengths, so it is not itself a constant of nature: the vacuum value for hydrogen is 109677.6 cm-1 (R_inf corrected for the reduced mass) and R_inf is 109737.3 cm-1. The six printed figures disagree with what 17.1 will print in the fourth figure (0.03 percent, the refractive index of air), so a student who compares the two will find the claim false as printed. The air caveat two paragraphs earlier is about lambda_inf and does not reach this sentence.",
+      "rule": "agents/checker_science.md (true as stated, conditions stated)",
+      "suggested_fix": "Either print the constant to four figures (1.097 x 10^5 cm-1, where air, vacuum, R_H and R_inf agree) or add the condition: \"Corrected to vacuum wavelengths, it turns out to be a constant of nature, ...\". The same applies to the 109709 used in C13.3's solution only if that is presented as the constant of nature (it is not; fine there).",
+      "confidence": "high"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s133/src/ch13_03.tex",
+      "line": 216,
+      "quote": "Collisions in a gas at room temperature therefore almost never lift an atom from one of\nthese levels to the next (\\ref{prc-ch13-dis-halpha}).",
+      "problem": "At room temperature a hydrogen atom is in its lowest level (n = 1), about 10 eV below level 2, so no atom sits in level 2 to be lifted to level 3. The section never says that level 2 is not hydrogen's lowest level, and it calls level 2 \"that common floor\" (line 197) and \"the floor\" (line 214). Together with this sentence and P13.3 (\"how often collisions in a gas at room temperature lift hydrogen atoms from level 2 to level 3\"), a student will read level 2 as the state hydrogen atoms occupy at room temperature. The comparison of 1.89 eV with k_BT is right; the scenario it is attached to is not.",
+      "rule": "agents/checker_science.md (statement true as stated)",
+      "suggested_fix": "Add one clause where the zero is chosen, for example \"level 2 is the common lower level of these lines, not the lowest level of the atom\" (no pointer needed), and phrase the thermal comparison without implying a population in level 2, for example \"Even the smallest of these steps, 1.89 eV, is about 70 times k_BT at 298.15 K, so thermal collisions at room temperature practically never supply it.\" Rephrase P13.3's last question the same way (\"... supply the energy of this jump\").",
+      "confidence": "medium"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s133/src/ch13_03.tex",
+      "line": 462,
+      "quote": "Their sum makes the heat capacity fall not exponentially\nbut rather as the cube of the temperature.",
+      "problem": "The T^3 law holds only near absolute zero (Section 4.4 states the condition: well below the temperatures at which the heat capacity levels off, and for crystals that do not conduct electricity). Here it follows directly on graphite at 100 K, so a student reads that graphite's measured heat capacity near 100 K falls as T^3. It does not: from 100 K to 200 K the JANAF values rise by a factor of 2.99 (about T^1.6, not 8), and graphite, a layered conductor, is a poor example of the T^3 law. The approximation needs its condition.",
+      "rule": "agents/checker_science.md (an approximation must state its condition)",
+      "suggested_fix": "\"Near absolute zero, their sum makes the heat capacity fall not exponentially but rather as the cube of the temperature.\" Optionally keep graphite only as the case of the too-steep exponential and let the T^3 sentence stand on its own.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S5",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s133/src/ch13_03.tex",
+      "line": 68,
+      "quote": "Brightness is drawn as shading, darkest where the eye is least\n  sensitive.",
+      "problem": "The registry and the image entry do not support this interpretation of the shading. The shading shows how bright each part of the spectrum appeared to Fraunhofer, which depends on the Sun's light as well as on the eye; attributing it to eye sensitivity alone is an unsourced claim next to a historical image.",
+      "rule": "spec/figures_and_accessibility.md §1a (historical statements next to an image carry a checked source)",
+      "suggested_fix": "\"Shading shows how bright each part of the spectrum appeared, darkest where it looked faintest.\" Or drop the sentence.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s133/src/ch13_03.tex",
+      "line": 42,
+      "quote": "The line D, he\nnoted, consists of two strong lines",
+      "problem": "On the plate shown, D is drawn as one line (the long description says \"a single strong line\"), so a reader who looks from the text to Figure 13.1 sees an apparent contradiction. Not wrong, but a student may wonder.",
+      "suggested_fix": "Add a clause to the caption or long description: \"at the scale of the plate the pair of lines at D is drawn as one\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "S7",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s133/src/ch13_03.tex",
+      "line": 45,
+      "quote": "The explanation came in \\val{s133-kb-year} from Gustav Kirchhoff and Robert Bunsen. A flame containing\nsodium, placed in full sunlight, darkened Fraunhofer's double line D.",
+      "problem": "Consistent with the registry entry, which is fine to print. Historically, the sodium-flame-in-sunlight experiment was Kirchhoff's own (reported to the Berlin Academy in October 1859, published 1860 in Pogg. Ann. 109, which the registry's source note says the joint memoir cites). The text is not wrong as a summary of the 1860 memoir; flagged only so that the editor knows the attribution is simplified.",
+      "suggested_fix": "No change needed. If wanted, \"Kirchhoff, working with Bunsen, ...\" stays within the registry.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s133/src/ch13_03.tex",
+      "line": 385,
+      "quote": "The graphite curve stays within \\val{s133-gr-dev}\\% from room\ntemperature to \\SI{\\val{s133-T1000}}{\\kelvin}, over a range in which the heat capacity nearly\ntriples.",
+      "problem": "Outside my categories. The largest departure between 298.15 K and 1000 K is 10.2% (at 500 K: model 0.646 against measured 0.586 of 3R), so \"within 10%\" is marginally false; and 8.517 to 21.610 J K-1 mol-1 is a factor of 2.54, which reads oddly as \"nearly triples\".",
+      "suggested_fix": "\"stays within about 10%\" and \"in which the heat capacity rises by a factor of 2.5\" (both through \\val).",
+      "confidence": "high"
+    },
+    {
+      "id": "S9",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s133/src/ch13_03.tex",
+      "line": 127,
+      "quote": "are each listed in the source table as \\val{s133-ncomp-w} components less than\n  \\SI{\\val{s133-fs-max}}{\\nano\\metre} apart",
+      "problem": "Outside my categories. The H-alpha components span 0.01408 nm, slightly more than the printed 0.014 nm, so \"less than 0.014 nm\" is false at the printed precision.",
+      "suggested_fix": "\"within about 0.014 nm of one another\", or round the bound up (less than 0.015 nm) in the script.",
+      "confidence": "high"
+    }
+  ]
+}

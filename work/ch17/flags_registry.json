@@ -1,0 +1,137 @@
+{
+  "checker": "numbers",
+  "section": "registry 17-18",
+  "status": "complete (2026-11-14). Verified against the live sources: all 10 CODATA 2022 constants (allascii.txt, value, uncertainty, printed form); every row of both ASD ionization-energy queries (H-Kr I; Rb, Ag, Cd, Cs, Au, Hg I; He II, Li II, Li III, Be IV) and the cm-1 query; H I levels (all fine-structure rows n = 1-3, shell rows n = 2-12, limit), D I levels, He I, Li I, C I, Na I, Hg I levels; H Lyman (vacuum) and Balmer (air) shell lines, D Balmer alpha (air), Na D lines (air), Hg 184.9 nm (vacuum) and 253.7 nm (air), each with A value and accuracy code; CCCBDB Release 22 diagonal bond lengths (all 8); Stepkin et al. and Ye et al. abstracts; BioNumbers BNID 100001; Daedalus pp. 178-181 and notes 11, 15, 19 (p. 188); Bauer's translation of Gerlach and Stern 1922 (pp. 2-5); Schmidt-Bocking et al. arXiv pp. 11-14. Every value, unit, medium and flag matched its source. All derivations in work/ch17/registry_values.md reproduce (scratch script nc1718_check.py, python -I). ITS-90 values confirmed by a secondary listing (its-90.com) and agree with Table 1 as commonly reproduced; Metrologia/TN 1265 PDF not opened.",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb"
+  },
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "book/registry/data.json",
+      "quote": "constants.mu_B.derive: \"electron spin magnetic moment z component -g_e mu_B m_s\"",
+      "problem": "Sign error. The registry stores g_e with CODATA's negative sign (constants.g_e = -2.00231930436092); with that convention the z component is mu_z = g_e mu_B m_s. The stored formula -g_e mu_B m_s gives +9.28e-24 J T-1 for m_s = +1/2, a moment parallel to the spin, the opposite of the CODATA row the same field quotes (electron mag. mom. -9.2847646917e-24 J T-1).",
+      "rule": "agents/checker_numbers.md (derivation must reproduce its source)",
+      "suggested_fix": "mu_z = g_e mu_B m_s (g_e negative, CODATA convention), equivalently -|g_e| mu_B m_s",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "book/registry/data.json",
+      "quote": "species.D.balmer_alpha_asd.derive: \"isotope shift H alpha - D alpha = 6562.819 - 6561.012 = 1.807 angstrom (Ritz, air); predicted ... = 1.785 angstrom\"",
+      "problem": "The 1.807 against 1.785 angstrom mismatch is an artifact of comparing shell rows that ASD defines differently, not a physical isotope shift. ASD's H I page says the bare-n rows 'represent centers of groups of all fine-structure levels' derived 'from line series observed in emission from solar corona' and are 'relevant only for this type of observations'; the H n = 2 row (82259.158) is close to the 2p-only centroid (82259.163), not the all-level centroid (82259.111), whereas the bracketed D n = 2 row (82281.493) is exactly the all-level centroid. Computed consistently (all-level centroids of n = 2 and 3 from ASD's fine-structure levels for both isotopes, or the single component 2p 2P3/2 - 3d 2D5/2), the H - D shift of Balmer alpha is 1.7857 angstrom (vacuum), equal to the reduced-mass prediction. A writer using the stored Ritz pair would report a 1% disagreement that does not exist. The same caveat affects the n = 2 offset of 0.08 cm-1 in the Rydberg-formula check of species.H.energy_levels_asd (0.03 cm-1 with the all-level centroid).",
+      "rule": "agents/checker_numbers.md (derivation must reproduce; conditions and conventions exact)",
+      "suggested_fix": "Add ASD's note on the shell rows to species.H.energy_levels_asd; replace the isotope-shift derive with the consistent value (shift from the mass ratio, lambda_H (1 - (1 + m_e/m_p)/(1 + m_e/m_d)) = 1.785 angstrom, which ASD's fine-structure levels reproduce), or store the D I fine-structure rows and compute the shift from matching components; mark the D alpha Ritz value as not comparable with the H alpha shell value.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "book/registry/data.json",
+      "quote": "species.Li.energy_levels_asd.source: \"primary compilation: C. E. Moore, Atomic Energy Levels, NSRDS-NBS 35, Vol. I (1971; reprint of NBS Circ. 467, 1949) ... (ASD reference L3462)\"",
+      "problem": "ASD's own Li I levels page names a different primary source and a warning the entry omits: 'Primary data source: Unpublished level list prepared for line classifications published in Kelly 1987' and 'These data are not critically evaluated by NIST.' The identification of L3462 as Moore could not be confirmed (the ASD bibliography link fails), and work/ch17/registry_values.md repeats 'Moore 1949'. The values themselves match ASD.",
+      "rule": "agents/checker_numbers.md (flag a value with a source that does not support it)",
+      "suggested_fix": "Cite the source as ASD prints it (unpublished level list, line classifications in Kelly 1987; not critically evaluated) and add that caveat to 'note'; resolve L3462 or drop the Moore attribution. The values are adequate for the penetration and quantum-defect argument (unc 0.10 cm-1).",
+      "confidence": "medium"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "quote": "species.H.lyman_lines_asd: Lyman alpha \"Aki\": 469860000.0 (shell row 1s - n = 2)",
+      "problem": "The A values of the shell-to-shell rows are averaged over all sublevels of the upper shell. For Lyman alpha that average includes the metastable 2s level, so 4.6986e8 s-1 is 3/4 of the 2p decay rate; ASD lists 6.2648e8 s-1 for 2p 2P1/2 -> 1s and 6.2647e8 s-1 for 2p 2P3/2 -> 1s. A writer computing the 2p lifetime from the stored value would get 2.13 ns instead of 1.60 ns. The same averaging applies to the Balmer shell rows.",
+      "suggested_fix": "Add a note to both line entries: 'Aki of a shell row is averaged over all upper sublevels (for n = 2 including the metastable 2s); for the 2p lifetime use the 2p -> 1s component, 6.2648e8 s-1 (ASD)', or store that component.",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "quote": "species.H.energy_levels_asd.source: \"the limit row cites ASD code HDEL (not resolved)\"",
+      "problem": "HDEL can be resolved: ASD's H I page says the values in parentheses 'were derived from the theoretical values in the NIST Database of Energy Levels of Hydrogen and Deuterium'. The limit rows of H I and D I and the H I row of the ionization-energy table therefore come from that NIST database (theory), which the entries should name.",
+      "suggested_fix": "Name the NIST 'Energy Levels of Hydrogen and Deuterium' database (NIST SRD 142) as the source of the parenthesized limit rows in species.H, species.D and atomic_data.ionization_energies_asd; remove 'not resolved' from registry_values.md.",
+      "confidence": "high"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "quote": "species.He.energy_levels_asd.conditions: \"helium atom (He I) ...\"; species.Hg.energy_levels_asd.source: \"primary compilation: E. B. Saloman ... (2006)\"; atomic_data.ionization_energies_asd.conditions: \"each for the most abundant isotope as evaluated by ASD\"",
+      "problem": "Conditions printed on the ASD pages are missing or unsupported. He I: 'The energy level data refer to the isotope 4He', and 'Uncertainties are specified relative to the ionization limit' (combine in quadrature with the ground level's 0.0012 cm-1 for excitation energies). Hg I: 'The level values were re-optimized ... by Kramida 2010', not only Saloman 2006. The ionization-energy pages make no statement about isotopes, so 'each for the most abundant isotope' is not supported for every row.",
+      "suggested_fix": "Add '4He' and the uncertainty note to species.He; add Kramida 2010 to species.Hg's source; delete or qualify the isotope clause in atomic_data.ionization_energies_asd.conditions.",
+      "confidence": "high"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "quote": "history.stern-gerlach-1922.statement: \"The split deposit was about 0.2 mm across (1922 paper: width b of the split trace 0.20 mm, length 1.1 mm)\"",
+      "problem": "The 1922 paper gives two widths of the split deposit, not one: 'Length 1.1 mm, width a 0.11 mm, width b 0.20 mm' (translation p. 4, defined in its Fig. 5). Width a = 0.11 mm accounts for Schmidt-Bocking et al.'s 'about 0.1 mm' (arXiv p. 13), and b = 0.20 mm for Friedrich and Herschbach's 0.2 mm (Daedalus p. 180). The entry records only b, so the conflict looks unexplained.",
+      "suggested_fix": "Record both widths with their Fig. 5 definitions (a 0.11 mm, b 0.20 mm) and keep the advice to write 'a fraction of a millimeter' or 'about 0.1 to 0.2 mm'.",
+      "confidence": "high"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "quote": "history.stern-gerlach-1922.statement: \"from it they found the silver atom's magnetic moment equal to one Bohr magneton within about 10 percent\"",
+      "problem": "The March 1922 paper defers the size of the magneton to a later publication (translation p. 5), as the entry's note says, but the statement's 'from it' ties the 10 percent result to that paper's deposit. Daedalus p. 181 supports the 10 percent figure without naming the paper.",
+      "suggested_fix": "Reword as 'a short follow-up paper the same spring gave ...' and, if wanted, cite W. Gerlach and O. Stern, 'Das magnetische Moment des Silberatoms', Z. Phys. 9, 353 (1922), after checking it.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N9",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "quote": "history.stern-gerlach-postcard.page: \"Schmidt-Bocking et al., Sect. 2, arXiv p. 13\"",
+      "problem": "Wrong locator: the sentence 'Gerlach immediately sent him a postcard with a photo of the result on February 8th' is on arXiv p. 14, not p. 13. Daedalus note 19 on p. 188 is correct, and the quoted message matches it word for word.",
+      "suggested_fix": "arXiv p. 14",
+      "confidence": "high"
+    },
+    {
+      "id": "N10",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "quote": "history.stern-gerlach-cigar: \"year\": 1921; note: \"The episode belongs to the early runs (late 1921) ... Schmidt-Bocking et al. (Sect. 2) confirm black silver sulfide on the plate in November 1921\"",
+      "problem": "The date is inferred. Daedalus tells the story undated, before the paragraph saying Stern left for Rostock (pp. 178-179); Schmidt-Bocking et al. date Stern's departure to October 1921 and the black silver sulfide spot to November 4, 1921, when Stern was already in Rostock (arXiv p. 12). Neither source places the cigar episode in late 1921 or links it to the November spot. The words and the 'as told to' status (note 11, note 15, p. 188) are correct.",
+      "suggested_fix": "Mark the year as approximate ('1920-1921, undated in the source') and drop the link to the November 1921 observation.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N11",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "quote": "new top-level group \"atomic_data\" (ionization_energies_asd, ionization_energies_hydrogenlike_asd_cm, homonuclear_bond_lengths_cccbdb)",
+      "problem": "Mostly defensible, with two duplications. The IE table spans 42 elements, of which only a few have species keys, and no species entry stores atomic IEs; 'nuclides' and 'kinetics' already set the precedent for cross-cutting groups, so it can stay. But (1) ionization_energies_hydrogenlike_asd_cm repeats three rows of ionization_energies_asd in cm-1 (they agree to 1e-11 through the exact hc/e), and its H value is stored a third time as the limit row of species.H.energy_levels_asd; (2) homonuclear_bond_lengths_cccbdb holds molecular data, and its H2 row duplicates species.H2.bond_length_HH_cccbdb. The registry's top-level '_about' does not list atomic_data (nor nuclides or kinetics).",
+      "suggested_fix": "Keep atomic_data for the IE table; drop the cm-1 table (compute scripts convert with h c / e) or turn it into a derive line; store X2 bond lengths as species.<X2>.bond_length_XX_cccbdb in the existing pattern (or keep the table but drop the H2 row and point to species.H2); add atomic_data to the top-level _about.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N12",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "quote": "atomic_data.homonuclear_bond_lengths_cccbdb (half bond lengths of X2 as atomic radii; registry_values.md: 'IEs carry the across-the-period trend')",
+      "problem": "Half the X2 single-bond length is a standard definition of covalent radius, so the down-a-group use is defensible: Li 1.34, Na 1.54, K 1.95, Cl 0.99, Br 1.14, I 1.33 angstrom agree with the usual covalent radii within about 0.01 angstrom (F 0.71 is the known exception). I also found no open, measured atomic-radius set. For the across-the-period trend the outline asks for, the same CCCBDB Release 22 matrix holds single-bond X-H lengths for all of period 2: LiH 1.595, BeH 1.343, BH 1.232, CH 1.120, NH 1.036, OH 0.970, HF 0.917 angstrom (and NaH 1.887 to HCl 1.275 for period 3). These give a clean monotonic decrease from one source.",
+      "suggested_fix": "Consider storing the CCCBDB diatomic X-H bond lengths (period 2 and 3) as the across-the-period radius proxy; the editor chooses the radius definition.",
+      "confidence": "medium"
+    }
+  ]
+}

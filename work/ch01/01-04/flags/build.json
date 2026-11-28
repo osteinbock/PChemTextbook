@@ -1,0 +1,97 @@
+{
+  "checker": "build",
+  "section": "1.4",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "f4f9cc230ec55510a25be4941ad36ca0acdb0c62fbcdf52f90bac1056961cf81",
+    "spec/style_guide.md": "db4f4ae36a09c17ba14e892d9197079d46d05f334bd395b15a91e782a5f0d396",
+    "spec/formatting.md": "006a8a4968794bdffbe0e966f376123f807ae0300829a23365e72a6803da90df",
+    "spec/notation.md": "9ceeb7b8f877c03f3a2c5215f470220325a59c0164554cac176612fe30753337",
+    "spec/figures_and_accessibility.md": "c18dccfb66ff54adb4b1b6a59642974c128fbd1accced0657a11b57a22ec88d2",
+    "work/ch01/01-04/packet.md": "f2d067d0f47aa85dafea6ed916f3c3937faa48b7bbaf50571d6bc0e5416d83dc",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_build.md": "2cf99a0fbd52ef4a26dfc5bc5f3631ad508a1efefb6b6c853db49883a0d13233",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a"
+  },
+  "build_summary": {
+    "figures": "build_figures.ps1 ran; compute/ch01/ch01_04.py exit 0; ch01_04_isotherms and ch01_04_corresponding written as PDF, SVG (text as text, dash patterns present) and CSV",
+    "print": "build_print.ps1: lualatex x3 + makeindex, no undefined references or overfull boxes; veraPDF 1.30.4: PASS sandboxes/s14/book_print.pdf ua2",
+    "html": "build_html.ps1: LaTeXML 'Conversion complete: No obvious problems'; postprocess: Ch1.S4.html h1 1, box titles 4, leftovers 0",
+    "axe": "tools/axe/audit_all.js with FILTER /^(Ch1\\.S4|Ch1|Ch1\\.Sx\\d+|Chx\\d+(\\.Sx\\d+)?|idx)\\.html$/: 8 pages (Ch1, Ch1.S4, Ch1.Sx1, Ch1.Sx2, Chx1, Chx1.Sx1, Chx1.Sx2, idx), 32 runs (320 px and 1000 px, details closed and open), 0 violations; overflow at 320 px: Chx1.Sx1.html (closed and open)",
+    "html_checks": "lang=en-US; both figure SVGs load, alt text present (125 and 132 characters, no TeX shortcuts); each figure has a 'Long description and data' details with long description (133 and 127 words), data table with thead and a CSV link in a focusable container; Table 1.1 has a marked header row; headings h1 > h2 > h3 in order; no raw \\val or ?? leftovers; all section terms in the index"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "error",
+      "file": "sandboxes/s14/src/ch01_04_solutions.tex",
+      "line": 9,
+      "quote": "$RT/(\\Vm-b)=\\SI{\\val{s14-e1-RT}}{\\litre\\bar\\per\\mole}/\\SI{\\val{s14-e1-free}}{\\litre\\per\\mole}$",
+      "problem": "This inline math piece in the E1.1 solution does not reflow and widens the Chapter 1 solutions page at phone width. Audit output: Chx1.Sx1.html at 320 px has documentElement.scrollWidth 373 > innerWidth 320; the only overflowing element is the math 'RT/(Vm−b)=24.94 L bar mol−1/0.207 L mol−1' (anchor p1.m6), with details closed and open.",
+      "rule": "formatting.md, 'Equations must reflow at 320 px (WCAG 1.4.10)'; checker_build.md",
+      "suggested_fix": "Split the chain into shorter math pieces, for example '$\\Vm-b=\\SI{\\val{s14-e1-free}}{\\litre\\per\\mole}$, so $RT/(\\Vm-b)$ ${}=\\SI{\\val{s14-e1-rep}}{\\bar}$', or break the quotient after the relation sign so that no single piece carries both quantities with units.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "build",
+      "severity": "should-fix",
+      "file": "sandboxes/s14/src/ch01_04.tex",
+      "line": 381,
+      "quote": "\\begin{figure}[!tb]\n  \\centering\n  \\figimage{ch01_04_corresponding}",
+      "problem": "In the print PDF (book_print.pdf, printed page 7) Figure 1.2 floats past the end of the section: it appears at the top of the page after the 'Chapter summary' and the 'Exercises, Section 1.4' heading, directly above E1.1, so it reads as part of the exercises. The figure is defined at the end of the last section of the chapter, after its last text, leaving it no room before the chapter-end material.",
+      "rule": "formatting.md §5 (figures float to the top or bottom of a column, near their first reference)",
+      "suggested_fix": "Move the figure environment earlier in the source, for example to just before the paragraph 'Written in reduced variables, the van der Waals equation loses its constants', so it can float onto the page where it is cited. Recheck after the four Chapter 1 sections are merged, because pagination will change.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s14/compute/ch01/ch01_04.py",
+      "line": 375,
+      "quote": "ax.legend(loc=\"lower right\", fontsize=7.5, frameon=False, handletextpad=0.3, borderaxespad=0.3,",
+      "problem": "In ch01_04_corresponding (PDF and SVG) the legend's nitrogen marker touches the data markers at p_r = 4 (Z about 0.62, T_r = 1.2), so the legend circle reads as an extra data point. Seen in an 8x render of the PDF crop around the legend.",
+      "rule": "figures_and_accessibility.md §3 (labels must not overlap curves, each other or the axes)",
+      "suggested_fix": "Place the legend in the empty region between the two marker bands, for example around p_r 2 to 4 and Z 0.70 to 0.92 (ax.legend(loc='center', bbox_to_anchor=...)), and render again.",
+      "confidence": "high"
+    },
+    {
+      "id": "B4",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s14/compute/ch01/ch01_04.py",
+      "line": 365,
+      "quote": "ax.plot([q[0] for q in pts], [q[1] for q in pts], ls=\"none\", marker=mk, ms=3.6,",
+      "problem": "In ch01_04_corresponding the nitrogen circles and argon squares are almost completely hidden under the methane triangles and carbon dioxide diamonds at most reduced pressures, so a reader in grayscale or with a color-vision deficiency cannot pick out those two gases. The figure's message (the gases coincide) survives, and the CSV table carries the values.",
+      "rule": "figures_and_accessibility.md §3 (never color alone; series must be distinguishable)",
+      "suggested_fix": "Optional: draw nitrogen and argon with open or slightly larger markers beneath smaller filled ones, or offset nothing and accept the overlap as the message; the caption could note that the markers largely coincide.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B5",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s14/compute/ch01/ch01_04.py",
+      "line": 428,
+      "quote": "f\"The horizontal axis shows reduced pressure from 0 to 6 and the vertical axis the \" ... f\"falls from about 0.9 to a minimum\" ... f\"and then rises to about 0.8. At \"",
+      "problem": "Several numbers in the long description of Figure 1.2 are typed as literals in the f-string rather than taken from the plotted data or the axis settings: 'about 0.9', 'about 0.8', 'reduced pressures 0.5 to 6.0', and the axis range '0 to 6' (the axis actually runs to 6.3, ax.set_xlim(0, 6.3)); the alt text also types 1.2 and 2.0. They are correct now but will not follow a data change.",
+      "rule": "figures_and_accessibility.md §5 (numbers in a long description come from the compute script); CLAUDE.md hard rule 1",
+      "suggested_fix": "Format these from cs_data, the Tr list and the axis limits, as the other values in the same string already are.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B6",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s14/html/Chx1.Sx1.html",
+      "quote": "title=\"1.4 ‣ 1.4 ‣ 1.4 ‣ 1.4 ‣ 1.4 ‣ 1.4 ‣ 1.4 ‣ 1.4 ‣ Section 1.4 ‣ Exercises ‣ Chapter 1 Gases ‣ Part I Thermodynamics ‣ Physical Chemistry\"",
+      "problem": "Outside the section's files: each solution's link back to its exercise carries a title attribute with the section number repeated once per preceding exercise. Chapter 2 shows the same pattern ('2.1 ‣ 2.1 ‣ …'), so it comes from the shared HTML pipeline (exercise anchors in the LaTeXML binding or postprocess), not from this section. Screen readers may read the title as a tooltip.",
+      "rule": "figures_and_accessibility.md §7 (link text says where it goes)",
+      "suggested_fix": "For the orchestrator: strip or shorten these title attributes in postprocess_html.py, or fix the anchor nesting in opchemhtml.sty.ltxml.",
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "checker": "build",
+  "section": "6.3",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "work/ch06/06-03/packet.md": "6e0386b3af60c5c1917f2d3fabc4b0a21a52f5610f428b4c7ebef11ea5beea9a",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_build.md": "2cf99a0fbd52ef4a26dfc5bc5f3631ad508a1efefb6b6c853db49883a0d13233",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a"
+  },
+  "build_summary": {
+    "figures": "build_figures.ps1 ran; ch06_03.py exit 0, wrote compute/out/ch06_03.tex, ch06_03_vapor.pdf/.svg/.csv (76 data rows)",
+    "print": "build_print.ps1: no undefined references, overfull boxes or missing characters in book_print.log; veraPDF: PASS sandboxes\\s63\\book_print.pdf ua2",
+    "html": "build_html.ps1: 'Conversion complete: No obvious problems' (only imagesize warnings); Ch6.S3, Ch6.Sx2 (exercises), Chx1.Sx5 (solutions) produced; solution links resolve to exr-ch06-bnd-* anchors",
+    "axe": "audit_all.js with FILTER /^(Ch6\\.S3|Ch6|Ch6\\.Sx\\d+|Chx\\d+(\\.Sx\\d+)?|idx)\\.html$/: 12 pages, 48 runs (320 and 1000 px, details closed and open), viol [], overflow []",
+    "reflow": "At 320 px no math element in Ch6.S3, Ch6.Sx2 or Chx1.Sx5 is wider than the content box; Table 6.1 has a thead with th cells and row headers, numeric cells right-aligned, serif font; it scrolls inside a focusable container (367/283 px)",
+    "figure": "Rendered PDF and SVG inspected: no overlapping labels; garnet markers (series 1) and steel-blue dashed line (series 2), told apart by marker vs dash; alt text 130 characters"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s63/compute/ch06/ch06_03.py",
+      "line": 358,
+      "quote": "Two panels share the horizontal axis, 1000 K/T from 1.4 to 3.8, that is from about 714 K on the left to 263 K on the right. ... and −27 percent at the triple point.",
+      "problem": "The long description of Figure ch06_03_vapor (\\val{s63-fig-long}) is 178 words (wc -w on the compute/out value); the rule is prose of 50–150 words.",
+      "rule": "figures_and_accessibility.md §5",
+      "suggested_fix": "Cut about 30 words, for example the sentence 'The points follow the line closely near the boiling point and lie slightly below it toward both ends', which panel b's description repeats in numbers.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s63/src/ch06_03_solutions.tex",
+      "line": 80,
+      "quote": "$p^*=\\SI{\\val{s63-p1-pb2}}{\\bar}$, \\val{s63-p1-pb2-pct}\\% off, at the",
+      "problem": "\\val{s63-p1-pb2-pct} is −22 in text mode, so both editions print a hyphen-minus: PDF page 96 and Chx1.Sx5.html read '20.5 bar, -22% off'. Negative values need a true minus in math mode; a hyphen is also read inconsistently by screen readers.",
+      "rule": "formatting.md §7 (negative values use a true minus sign, math mode)",
+      "suggested_fix": "Write it in math mode, e.g. $\\val{s63-p1-pb2-pct}\\%$, or print the magnitude ('22% too low'), as the (a) part does with 'too high'.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "notation",
+      "severity": "should-fix",
+      "file": "sandboxes/s63/src/ch06_03_solutions.tex",
+      "line": 90,
+      "quote": "$mg/A=\\SI{\\val{s63-sk-m}}{\\kilo\\gram}\\times\\SI{\\val{s63-g}}{\\metre\\per\\second\\squared}$",
+      "problem": "Outside my categories: the solution to P6.2 uses A for the blade's contact area (and m for mass, not in notation.md); the packet says A is the Helmholtz energy only and the contact area is written in words. Rendered as 'mg/A = 70 kg × …' in PDF page 96.",
+      "rule": "packet.md §4 (Collisions); notation.md §3, §8",
+      "suggested_fix": "Write it in words: 'The pressure above the atmosphere is the weight divided by the contact area, 70 kg × 9.807 m s⁻² / (0.50 cm²) = 14 MPa.'",
+      "confidence": "high"
+    },
+    {
+      "id": "B4",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s63/compute/ch06/ch06_03.py",
+      "line": 334,
+      "quote": "bx.set_ylabel(\"Departure from\\nthe line, %\")",
+      "problem": "The panel (b) axis label is not in quantity-calculus form, unlike the CSV header and the rule's examples.",
+      "rule": "figures_and_accessibility.md §3 (Axes: labels in quantity-calculus form)",
+      "suggested_fix": "\"Departure from\\nthe line/%\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "B5",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s63/compute/ch06/ch06_03.py",
+      "line": 335,
+      "quote": "bx.text(0.03, 0.06, \"(b)\", transform=bx.transAxes, fontsize=8, fontweight=\"bold\", va=\"bottom\")",
+      "problem": "The panel label (b) sits in the lower left; the rule puts panel labels in the upper left. The upper left of panel b is empty (the curve starts at −15% at the left edge), so (b) fits there.",
+      "rule": "figures_and_accessibility.md §2 (label panels (a), (b) in the upper left)",
+      "suggested_fix": "bx.text(0.03, 0.94, \"(b)\", ..., va=\"top\"), then re-render and check it clears the dotted zero line.",
+      "confidence": "low"
+    },
+    {
+      "id": "B6",
+      "category": "notation",
+      "severity": "suggestion",
+      "file": "sandboxes/s63/compute/ch06/ch06_03.py",
+      "line": 327,
+      "quote": "ax.set_ylabel(\"Vapor pressure, ln($p$*/$p$°)\")",
+      "problem": "Outside my categories: in the figure the asterisk of p* is set on the baseline as a text character, while the text, caption and table write p^* with a superscript asterisk.",
+      "rule": "packet.md §4 (p* as p^*)",
+      "suggested_fix": "ln($p^*$/$p$°) in mathtext.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B7",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s63/src/ch06_03.tex",
+      "line": 122,
+      "quote": "\\begin{tabular}{@{}lrrr@{}}",
+      "problem": "At 320 px, Table 6.1 is 367 px wide inside a 283 px box; the whole figure.ltx_table (caption and note included) scrolls sideways and the slope column starts off-screen, and the header cells wrap after the opening parenthesis ('ΔtrsH/(' over 'kJ mol−1)'). It passes axe (focusable scroll container, no page overflow), so this is a readability note; the wrapping and the scrolling caption come from the shared table CSS, not the section.",
+      "rule": "formatting.md (Equations must reflow at 320 px, WCAG 1.4.10, applied to the table)",
+      "suggested_fix": "None needed in the section; the orchestrator may want the scroll container around the table only, and no break inside '/(…)' in header cells.",
+      "confidence": "medium"
+    }
+  ]
+}

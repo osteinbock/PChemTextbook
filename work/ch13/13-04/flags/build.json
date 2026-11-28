@@ -1,0 +1,101 @@
+{
+  "checker": "build",
+  "section": "13.4",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "65d0986ccb1a77c7dd8999b41d99dee633aab5881d597dca7c5fb96fbf9650bf",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch13/13-04/packet.md": "ce7b75e21376e15e333db6614b8528bfb4aa9d67e4fa2c5fd4683e7f299c700c",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "build",
+      "severity": "error",
+      "file": "sandboxes/s134/src/ch13_04.tex",
+      "line": 201,
+      "quote": "$hc/\\lambda=\\SI{\\val{s134-xr-ph}}{\\electronvolt}$",
+      "problem": "siunitx reads the comma in the grouped value as a decimal marker, so the X-ray photon energy 8,048 eV (\\opchemsetval{s134-xr-ph}{8,048}) prints as \"8.048 eV\" in both editions (print page 5; the HTML shows the same), a factor-of-1,000 error. The paragraph then says the electron's 63.4 eV is \"about 130 times less\", which contradicts the printed 8.048 eV.",
+      "rule": "formatting.md §7 (commas for thousands); CLAUDE.md hard rule 1",
+      "suggested_fix": "Keep the grouped string out of siunitx: write the number with \\val and the unit with \\si, for example \\val{s134-xr-ph}~\\si{\\electronvolt}, so the comma stays a thousands separator in both editions (or have the script write an ungrouped value for keys that go into \\SI).",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "build",
+      "severity": "error",
+      "file": "sandboxes/s134/src/ch13_04.tex",
+      "line": 273,
+      "quote": "over about \\SI{\\val{s134-ds-env}}{\\micro\\radian} on either side",
+      "problem": "siunitx reads the comma in the grouped value as a decimal marker, so the single-slit envelope 1,000 µrad (\\opchemsetval{s134-ds-env}{1,000}) prints as \"about 1.000 µrad\" in both editions (print page 5; the HTML shows the same), a factor-of-1,000 error. The figure and its long description show about ±1,000 µrad.",
+      "rule": "formatting.md §7",
+      "suggested_fix": "Keep the grouped string out of siunitx: write the number with \\val and the unit with \\si, for example \\val{s134-ds-env}~\\si{\\micro\\radian}, so the comma stays a thousands separator in both editions (or have the script write an ungrouped value for keys that go into \\SI).",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "build",
+      "severity": "error",
+      "file": "sandboxes/s134/src/ch13_04_solutions.tex",
+      "line": 51,
+      "quote": "\\SI{\\val{s134-p3-el}}{\\electronvolt}/\\SI{\\val{s134-p3-ph}}{\\electronvolt}",
+      "problem": "siunitx reads the comma in the grouped value as a decimal marker, so the photon energy 6,200 eV (\\opchemsetval{s134-p3-ph}{6,200}) prints as \"37.6 eV/6.200 eV = 6.1 × 10⁻³\" in both editions (print page 15 (Solutions); the HTML shows the same), a factor-of-1,000 error. Same in Chx4.Sx1.html.",
+      "rule": "formatting.md §7",
+      "suggested_fix": "Keep the grouped string out of siunitx: write the number with \\val and the unit with \\si, for example \\val{s134-p3-ph}~\\si{\\electronvolt}, so the comma stays a thousands separator in both editions (or have the script write an ungrouped value for keys that go into \\SI).",
+      "confidence": "high"
+    },
+    {
+      "id": "B4",
+      "category": "build",
+      "severity": "error",
+      "file": "sandboxes/s134/src/ch13_04_solutions.tex",
+      "line": 59,
+      "quote": "\\SI{\\val{s134-p4-E}}{\\electronvolt}.",
+      "problem": "siunitx reads the comma in the grouped value as a decimal marker, so the energy 2,400 eV (\\opchemsetval{s134-p4-E}{2,400}) prints as \"to 2.400 eV\" in both editions (print page 15 (Solutions); the HTML shows the same), a factor-of-1,000 error. Same in Chx4.Sx1.html.",
+      "rule": "formatting.md §7",
+      "suggested_fix": "Keep the grouped string out of siunitx: write the number with \\val and the unit with \\si, for example \\val{s134-p4-E}~\\si{\\electronvolt}, so the comma stays a thousands separator in both editions (or have the script write an ungrouped value for keys that go into \\SI).",
+      "confidence": "high"
+    },
+    {
+      "id": "B5",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s134/compute/ch13/ch13_04.py",
+      "quote": "Figure 13.2 (ch13_04_buildup.pdf/.svg), strips (a) and (b)",
+      "problem": "The random vertical positions reach the strip edges, so some dots sit on the frame and are cut in half: in strip (a) the dot near +400 µrad lies on the bottom frame line, and several dots in (b) are clipped at the top and bottom. In strip (a) a reader counting the 10 electrons may miss one.",
+      "rule": "figures_and_accessibility.md §3 (look at the rendered figure; nothing overlaps the axes)",
+      "suggested_fix": "Draw the vertical positions from about 0.06 to 0.94 of the strip height.",
+      "confidence": "high"
+    },
+    {
+      "id": "B6",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s134/compute/ch13/ch13_04.py",
+      "quote": "Figure 13.3 label \"both slits open\"",
+      "problem": "The direct label \"both slits open\" floats in the upper right of the plot, away from the solid curve and without a leader line, while \"one slit closed\" has a leader to its curve. Only its garnet color ties it to the solid curve (the caption's solid/dashed rescues it).",
+      "rule": "figures_and_accessibility.md §3 and §7 (labels next to the lines; never color alone)",
+      "suggested_fix": "Place the label beside the central solid peak (for example left of the 0 µrad peak near 300) or give it a short leader to a solid peak.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B7",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s134/compute/out/ch13_04.tex",
+      "quote": "The dashed curve, one slit closed, is a single smooth hump with a maximum of 171 electrons",
+      "problem": "The dashed histogram is visibly noisy, not smooth: near the center it swings between 126 and 171 electrons per bin (CSV rows −90 to +70 µrad), with dips a sighted reader could mistake for weak fringes. \"Smooth\" describes the model, not the plotted counts.",
+      "rule": "figures_and_accessibility.md §5 (long description says what a sighted reader sees)",
+      "suggested_fix": "\"is a single broad hump, with counting noise but no fringes, ...\" (as the alt text says, \"one broad hump\").",
+      "confidence": "medium"
+    }
+  ]
+}

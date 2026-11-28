@@ -1,0 +1,30 @@
+{
+  "checker": "build",
+  "section": "0.2",
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s02/compute/ch00/ch00_02.py",
+      "line": 399,
+      "quote": "on a volume axis from 0 to 32 L and a pressure axis from 0 to 5.2 bar. The pressure falls from 6.19 bar at 4 L to 2.48 bar at 10.0 L",
+      "problem": "Figure 0.2 (ch00_02_area) clips the curve at the top of the axis: ax.set_ylim(0, 5.2) while the curve starts at 4 L with 6.19 bar, so in the PDF and SVG the curve leaves the frame near 4.8 L. The long description and the CSV give the 6.19 bar value and in the same sentence an axis that ends at 5.2 bar, so a screen-reader user is told about a point that a sighted reader cannot see.",
+      "rule": "figures_and_accessibility.md §5 (long description: the key values a sighted reader would take from the figure)",
+      "suggested_fix": "Either start the plotted curve where it enters the axes (about 4.8 L) or raise the pressure axis to about 6.5 bar; then the long description and CSV match what is drawn.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s02/compute/ch00/ch00_02.py",
+      "line": 366,
+      "quote": "ax.fill_between([SV, SV + SW], [sp, sp], 0, color=GOLD, lw=0)",
+      "problem": "The darker strip in Figure 0.2, the one element the caption names, is FSU gold #CEB888 drawn on the gold tint #E7DCC4. That is about 1.4:1, below the 3:1 for meaningful graphics. The leader line and its label identify it, so the figure still works; the strip itself is faint in print and on screen.",
+      "rule": "figures_and_accessibility.md §7 (3:1 for meaningful graphics against their background)",
+      "suggested_fix": "Give the strip a thin slate or garnet outline (0.6 pt), which keeps the gold fills and makes the strip visible.",
+      "confidence": "medium"
+    }
+  ]
+}

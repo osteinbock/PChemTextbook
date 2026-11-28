@@ -1,0 +1,93 @@
+{
+  "checker": "style",
+  "section": "Chapter 16 (version 2 diff, sandbox sandboxes/v2c16)",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "05672ad60e3a7705ffdcfc4f38324076048aed66c4989a512f2f097447c54ba2",
+    "spec/formatting.md": "cac7f46d71128147999ee9be698ff968e8bcbb2cd57bd2ce297b814ad2c87421",
+    "spec/notation.md": "9dbec84246290b168810166024f03ca155f2a5ee6de2186585ce7f37759c146a",
+    "spec/figures_and_accessibility.md": "f0953a02d23e0c7aa88ec031aa548494f85091e37971942430fe509aeb4982cb",
+    "agents/checker_style.md": "de5ce57099e45b6f4cbd41ebd58e714135e65ed74ff8ffc2391981c9c402fdbf",
+    "agents/checker_pedagogy.md": "695aa8c44e54e4d991bcc4b785f2895fb8867b1252109384eb818068a5b65ba0",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/v2/prompts/checkers.md": "4210bccad23f3099e835cfb08e96574dad7c8f3e0da508fe9189f5e94482fc31",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05ea895c4a9f28b9b6c352079a2ba70cecf7224e4d1c921854",
+    "work/v2/decisions.md": "874794a355cf865b76eceb97b4adb52d38e10b275c2a0e48c22bdde6d037f087"
+  },
+  "notes": "Read in full: CLAUDE.md, the five spec files, process_diary_v2.md, decisions.md, common.md, checkers.md, checker_style.md, checker_pedagogy.md, flag_schema.json, changelog/letter/triage ch16. Diff: git show v1.0:book/src/ch16*.tex and compute/ch16/*.py against the sandbox. prose_stats.py v1 -> v2: 16.1 3456 -> 3451 words, median 22 -> 21, short openers 0 -> 0, colons 0.3 -> 0.3 per 1k; 16.2 3573 -> 3585, median 21, short openers 0, colons 1.4 per 1k; 16.3 3010 -> 3016, median 21, short openers 1 -> 1 (unchanged v1 sentence), colons 1.3 per 1k. No British forms, no words to avoid, no commercial feature names in the diff. Misconception and concept openers all differ (It is tempting / Some students picture / A common expectation / Some students conclude). Regression compare.py: 45 differences, 0 untraced. Letter: all 17 review items present; item numbers checked against book_print.aux (P16.1, P16.3, P16.6, P16.10-P16.19, C16.3, C16.6 correct).",
+  "flags": [
+    {
+      "id": "S1",
+      "category": "style",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c16/src/ch16_02.tex",
+      "line": 6,
+      "quote": "so only its length and one component can be sharp at once, unless it is zero.",
+      "problem": "The new \"it\" has two antecedents; the nearest is \"one component\", and \"unless the component is zero\" is exactly the wrong reading (a state with m_l = 0 and l > 0 still has only one sharp component). The Key idea is the sentence students memorize and it feeds the chapter summary.",
+      "rule": "style_guide.md §3 (plain, precise); voice_textbook.md §1.4 (protect the reader from a misreading)",
+      "suggested_fix": "so only its length and one component can be sharp at once, unless the angular momentum is zero.",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c16/src/ch16_03.tex",
+      "line": 382,
+      "quote": "The reason is that $r_\\mathrm{e}$, obtained from rotational constants extrapolated to the bottom of the potential well, is the bond length there, while the measured line belongs to the molecule in its lowest vibrational state.",
+      "problem": "\"Rotational constants\" appears nowhere else in Chapters 13-16 (it is introduced in Part IV), so the new clause rests on a term the student has not met; the long insertion also separates the subject from its verb and leaves the weak \"is the bond length there\".",
+      "rule": "checker_pedagogy.md (nothing used before it is introduced); style_guide.md §3 (no long insertions between subject and verb)",
+      "suggested_fix": "The reason is that $r_\\mathrm{e}$ is the bond length at the bottom of the potential well, found by extrapolating spectra of several vibrational states to that point, while the measured line belongs to the molecule in its lowest vibrational state.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S3",
+      "category": "style",
+      "severity": "should-fix",
+      "file": "work/v2/letter/ch16.md",
+      "line": 62,
+      "quote": "the electron is about 1.83 times as likely to be found nearer carbon 1",
+      "problem": "The letter (and changelog row PC-783, line 16) quotes the book as printing 1.83, but s161-p4-ratio prints 1.8 (compute/out/ch16_01.tex:64); the quotation is not what the reader sees.",
+      "rule": "checkers.md (letter entries accurate to the diff)",
+      "suggested_fix": "the electron is about 1.8 times as likely to be found nearer carbon 1 in the standing wave as in the running wave, although both states have the same energy.",
+      "confidence": "high"
+    },
+    {
+      "id": "S4",
+      "category": "voice",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c16/src/ch16_01_practice.tex",
+      "line": 4,
+      "quote": "Explain in words why the angular momentum of a particle on a ring about the ring's axis can only be a whole multiple of $\\hbar$, while a free particle on an endless line can have any momentum.",
+      "problem": "Stacked prepositional phrases (\"of a particle on a ring about the ring's axis\") read awkwardly, and \"a free particle\" for the line only implies that the ring particle is not free, while the new Key idea of 16.1 calls it free.",
+      "rule": "checker_style.md (awkward prose that breaks no listed rule)",
+      "suggested_fix": "(Concept) Explain in words why a particle moving freely on a ring can have only whole multiples of $\\hbar$ as its angular momentum about the ring's axis, while a free particle on an endless line can have any momentum.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S5",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c16/src/ch16_03_practice.tex",
+      "line": 11,
+      "quote": "with the substitution $u=\\cos\\theta$ of \\ref{prc-ch16-rot-norm}",
+      "problem": "The new part (c) of P16.18 points to the next item, P16.19, for the substitution; the 16.3 text does not introduce it, so a student working in order meets it before it is explained.",
+      "rule": "checker_pedagogy.md (nothing used before it is introduced)",
+      "suggested_fix": "with the substitution $u=\\cos\\theta$, for which $\\mathrm{d}u=-\\sin\\theta\\,\\mathrm{d}\\theta$,",
+      "confidence": "medium"
+    },
+    {
+      "id": "S6",
+      "category": "style",
+      "severity": "suggestion",
+      "file": "work/v2/changelog/ch16.md",
+      "line": 55,
+      "quote": "Left as they are: openers of three words or fewer that end in a word",
+      "problem": "The changelog states this policy, but D23 commas were also added after \"In general,\" (ch16_03.tex:222) and \"In each case,\" (ch16_03_solutions.tex:109), which the rule does not require. The commas are harmless; the description is inaccurate.",
+      "rule": "common.md §2 (no unexplained change); style_guide.md §7",
+      "suggested_fix": "Either note these two as optional commas kept for consistency, or remove them to match the stated policy.",
+      "confidence": "medium"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "checker": "numbers",
+  "section": "20.1",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch20/20-01/packet.md": "0f6fa78e0ef56562d22a55f1cc98c614bd9f27d04feda8ef5dd8b59f3ff60125",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "verified": "Script rerun on a copy (python -I, scratch folder numchk_s201_20260115): compute/out/ch20_01.tex, figures/src/ch20_01_values.tex and figures/ch20_01_levels.csv are byte-identical to the sandbox; all asserts pass; the work-folder copy of the script equals the sandbox copy. Uses the shared sig() from compute/registry.py. No hand-typed values in the section, practice items, challenges or solutions (only counts, exact fractions, axis ticks of a schematic and the 10-35 eV axis range). Every registry entry used (Pohl IEs, the four CCCBDB angles, seven dHf_298_g values, e, N_A, k_B, T_conventional) is identical in the sandbox and book registries. Every printed result follows from its printed inputs: cos(104.48 deg) = -0.2500, 0.2500/1.2500 = 0.200, 0.400/0.600/0.300, p:s 4.00; NH3 -0.2869, 0.223, 0.669, 0.331; H2S -0.03682, 0.0355, 3.6%, 93%; CH4 -0.3333, 0.250; lone-pair angle 115.4 deg; ideal angles 109.47, 120, 180 deg; 2.2 x 96.49 = 212.3 -> 2.1e2 kJ/mol; 2.2/0.02569 = 86; 210/463.5 = 0.45 ('nearly half'). Section 3.2 values reproduce exactly (s32-b-OH 463.5, s32-b-CHme 415.9, s32-ch-spread 3.0 kJ/mol, printed in the same form). Water's four IEs print as 20.3 prints them (s203-ex-meas-*: 12.6, 14.8, 18.6, 32.6 eV); water's angle prints as 20.4 prints it (s204-exp-th 104.48). Hybrid s characters agree with 19.1 (25, 33, 50% = one quarter, one third, one half). N8: the script never reads ion_state; no ion-state label appears in text, table, figures, CSV, alt text or long descriptions (PDF and HTML text checked); N1-N7, N9, N10 touch nothing here. The schematic Walsh curves (arbitrary units) are consistent with the text's electron-count argument: net change on bending +0.2 (4 electrons, linear), -0.8 (6), -1.0 (8); order 1b1 > 3a1 > 1b2 > 2a1 holds at both marked angles, as the long description says. Split equation lines in the PDF (Eq. 20.2, the overlap expansion, Example 20.1, solutions P20.1, P20.3, P20.4, C20.1) keep every factor. si_comma_check: 0 hits. HTML spot check: the same values appear in Ch20.S1 and the solutions page.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s201/src/ch20_01_solutions.tex",
+      "line": 28,
+      "quote": "$eN_\\mathrm{A}=\\SI{\\val{s201-evkj}}{\\kilo\\joule\\per\\mole}$ (prints 96.49 kJ mol−1)",
+      "problem": "Every other section that prints this conversion prints 96.485 kJ/mol (s01-ev-kJ in 0.1, s133-p3-evkJ, s171-p2-evkj, s182-p1-kJeV, s191-eV-kJ, s192-ev-kj, s193-eVkJ, s194-eNA, s202-evkj); 20.1 alone prints 96.49, so the same constant prints two ways in the book.",
+      "rule": "orchestrator brief (shared values print the same way); packet §2 units ('about 96.485 kJ mol−1')",
+      "suggested_fix": "In compute/ch20/ch20_01.py write val.add(\"s201-evkj\", fx(eV_kJ, 3)) and use eV_kJ_p = r(eV_kJ, 3). The printed product is unchanged: 2.2 × 96.485 = 212.267, printed 212.3; 2.1 × 10^2 kJ/mol unchanged.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s201/src/ch20_01.tex",
+      "line": 234,
+      "quote": "The measured H--O--H angle of a water molecule is \\SI{\\val{s201-th-h2o}}{\\degree} (104.48°); Ammonia, with one lone pair and an angle of \\SI{\\val{s201-th-nh3}}{\\degree} (106.67°)",
+      "problem": "Section 19.1 (draft) prints the same measured angles to 0.1°: water 104.5° (s191-ang-h2o) and ammonia 106.7° (s191-ang-nh3), in its table and text. 20.1 prints 104.48° and 106.67° (also in P20.1 and C20.2), so a reader meets the same measured angle in two forms in consecutive sections. 20.4 prints water's experimental angle as 104.48° (s204-exp-th), so Chapter 20 is consistent with itself and the split is between 19.1 and Chapter 20. At 0.1° nothing in 20.1 changes but the printed cosines (−0.2504, −0.2874; s characters 0.200, 0.223, lone pairs 0.300, 0.331 unchanged).",
+      "rule": "orchestrator brief (NH3 and H2O angles against 19.1 and 20.4); formatting.md §7 (consistent precision)",
+      "suggested_fix": "Editor's decision across the two chapters. The smaller change is to have 19.1 print 104.48° and 106.67°, as 20.1 and 20.4 do (the registry precision; H2S and CH4 are also at 0.01°). Otherwise 20.1 rounds water and ammonia to 0.1°, but then it no longer matches 20.4's 104.48°.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s201/src/ch20_01_solutions.tex",
+      "line": 32,
+      "quote": "$k_\\mathrm{B}T=\\SI{\\val{s201-kT}}{\\electronvolt}$ (prints 0.02569 eV)",
+      "problem": "Sections 13.3, 15.1 and 19.3 print k_B T at 298.15 K as 0.0257 eV (s133-kT-eV, s151-qe-kT, s193-kT-ev); 20.1 prints 0.02569 eV. Both are correct, but the same quantity prints two ways.",
+      "rule": "orchestrator brief (shared values print the same way)",
+      "suggested_fix": "Print sig(kT_eV, 3) = 0.0257 eV; the result is unchanged (2.2/0.0257 = 85.6, printed 86).",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s201/src/ch20_01.tex",
+      "line": 286,
+      "quote": "Dashed vertical lines mark the measured angles of water, \\SI{\\val{s201-th-h2o-1}}{\\degree}, and hydrogen sulfide, \\SI{\\val{s201-th-h2s-1}}{\\degree}. (104.5°, 92.1°)",
+      "problem": "The Figure 20.2 caption and its long description print the two angles to 0.1°, but the text on the same and the previous page prints 104.48° and 92.11° (Example 20.1, the Your turn, the H2S paragraph). The writer chose this on purpose (note, Precision); a reader sees one measured angle in two forms within the section.",
+      "rule": "formatting.md §7 (consistent precision)",
+      "suggested_fix": "Either print s201-th-h2o and s201-th-h2s in the caption and long description, or keep the rounded values; this is low priority and resolves with N2.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s201/src/ch20_01.tex",
+      "line": 260,
+      "quote": "The S--H bonding hybrids hold only \\val{s201-fs-h2s-pct}\\% s (3.6%) ... with \\val{s201-lp-total-h2s-pct}\\% of the sulfur 3s orbital left to its lone pairs (93%)",
+      "problem": "Everywhere else the section gives s character as a fraction (water 0.200, 0.400, 0.600; the Your turn answer 0.0355 two sentences earlier), but for H2S it switches to percent, and 3.6% is the printed 0.0355 rounded again. The values are correct (unrounded 3.55%, 92.9%); the switch of form within one comparison is the only issue.",
+      "rule": "formatting.md §7 (the text never re-rounds by hand; consistent presentation)",
+      "suggested_fix": "Print the fractions (\\val{s201-fs-h2s}, i.e. 0.0355, and \\val{s201-lp-total-h2s}, 0.929) as for water, or keep the percentages; either is acceptable.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N6",
+      "category": "notation",
+      "severity": "should-fix",
+      "file": "sandboxes/s201/src/ch20_01.tex",
+      "line": 105,
+      "quote": "\\phi_\\pm=\\frac{\\psi_1\\pm\\psi_2}{\\sqrt{2}}",
+      "problem": "Outside my categories. The chapter-wide symbol for localized orbitals is written \\varphi in 19.1, 19.2 and 19.4 (for example \\varphi_3 in ch19_01.tex), which prints U+1D711 (curly φ), while 20.1 writes \\phi throughout (text, P20.3, C20.1, solutions), which prints U+1D719, the straight ϕ (checked in the PDF text layer). The same symbol therefore has two glyphs in consecutive chapters.",
+      "rule": "notation.md (one symbol, one form); packet §4 (chapter-wide forms set in Chapter 19)",
+      "suggested_fix": "Replace \\phi by \\varphi in ch20_01.tex, ch20_01_practice.tex and ch20_01_solutions.tex (or settle the form for both chapters in notation.md).",
+      "confidence": "high"
+    }
+  ]
+}

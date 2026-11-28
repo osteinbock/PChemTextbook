@@ -1,0 +1,79 @@
+{
+  "checker": "numbers",
+  "section": "16.3",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch16/16-03/packet.md": "52e096cdabbfa444482b2f247ac277eed4157959fae8c09de032de1cb74dd58a",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "summary": "Compute script rerun on a scratch copy (python -I): compute/out/ch16_03.tex and the harmonics CSV are byte-identical to the sandbox's; every \\val key used is defined (s163-c and s163-ex-inv are defined but unused). No hand-typed values: the only digits outside \\val are counts, l(l+1) integers, exponents and exact factors. Every printed chain was recomputed from its printed inputs with decimal arithmetic (Example 16.1, Your turn, energy scale, HCl/CO comparison, misconception, In practice, P16.1-P16.6, C16.1-C16.3): all agree except the two sums in F1. Registry inputs (HCl and CO r_e, B_e check, CO J = 1-0 line, nuclide masses and Cl abundances, constants) match the entries verified by work/ch15/flags_registry.json; the script uses the shared sig(); no Angstrom, no B-tilde printed. Registry findings: N1 handled (no 'first', month and year from the entry, line and wavelength computed from CDMS; the sandbox entry still has the old locator, the editor's fix); N5 handled (2.6008 mm, asserted); N6 not applicable; N4 no effect. si_comma_check: 0 hits. Split display and inline lines in book_print.pdf (pp. 6-10, 15-16) keep every factor and denominator (L-hat squared, Y_2^0, Eq. 16.4, the hbar^2/I fraction of Example 16.1, h/4 pi^2 I, P16.3, P16.4, C16.1, C16.3).",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s163/src/ch16_03.tex",
+      "line": 292,
+      "quote": "$\\val{s163-ex-mh}\\times\\val{s163-ex-mcl}/\\val{s163-ex-msum}$, gives the reduced mass $\\mu=\\val{s163-ex-muu}\\,m_\\mathrm{u}$ (prints 1.007825 x 34.96885/35.97668 ... 0.979593); solutions line 64: 1.007825 x 36.96590/37.97372",
+      "problem": "The printed sums are rounded, so the printed results do not follow from them at the last digit. 1.007825 x 34.96885/35.97668 = 0.979592, not the printed 0.979593 (which comes from the exact sum 35.976675). In P16.5 the printed sum 37.97372 is itself wrong: 1.007825 + 36.96590 = 37.973725, which rounds half up to 37.97373; sig() was applied to the float 37.973724999..., which rounds down (the script comment says 37.97373).",
+      "rule": "printed results follow from printed inputs (packet §2 rules; checker_common_v4 numbers role)",
+      "suggested_fix": "Print the exact sums of the printed masses, 35.976675 and 37.973725 (for example val.add(key, str(Decimal(sig(a,7)) + Decimal(sig(b,7))))). Then 0.979593 and 0.981077 both follow from the printed inputs.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s163/src/ch16_03_solutions.tex",
+      "line": 48,
+      "quote": "${}=\\SI{\\val{s163-kT-mev}}{\\milli\\electronvolt}$ (prints k_BT = 25.68 meV at 298 K); also used in P16.4(b): 25.68/0.23945 = 107.2",
+      "problem": "Section 16.1 prints k_BT at 298 K as 25.7 meV (s161-kT), as do 14.4, 17.2 and 17.3; 16.3 prints 25.68 meV. The fourth figure is not needed: with 25.7, J(J+1) > 107.3 and the answer stays J = 10 (90 < 107.3 < 110). The joule value, 4.114 x 10^-21 J, matches Chapters 4, 12, 14.4, 15.3 and 17.3.",
+      "rule": "values shared with earlier sections print the same way (orchestrator brief; checker_common_v4 numbers role)",
+      "suggested_fix": "Print s163-kT-mev to three figures (25.7 meV) and compute s163-p4-jj from it (107.3).",
+      "confidence": "medium"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s163/src/ch16_03.tex",
+      "line": 281,
+      "quote": "$r_\\mathrm{e}=\\SI{\\val{s163-ex-re}}{\\pico\\metre}$ (127.4552 pm); mu = 0.979593 m_u = 1.62665 x 10^-27 kg; m_u = 1.660539 x 10^-27 kg; In practice: 6.85621 m_u, 1.13850 x 10^-26 kg, r_e = 112.8323 pm",
+      "problem": "The same registry quantities print to different precision in 15.3 (draft): HCl r_e 127.46 pm, mu 0.9796 u and 1.627 x 10^-27 kg, mass sum 35.9767, m_u 1.6605 x 10^-27 kg; CO mu 6.856 u, 1.138 x 10^-26 kg, r_e 112.8 pm. 19.4 (draft) prints HCl's bond length as 127.5 pm from the CCCBDB entry, a different compilation. The values agree after rounding, and 16.3 needs its extra figures (with 15.3's printed mu and r_e the moment of inertia comes out 2.643, not 2.642 x 10^-47 kg m^2), but a reader comparing the sections sees three forms of one bond length and two of each reduced mass.",
+      "rule": "values shared with Chapters 15.3 and 19-21 print the same way (orchestrator brief)",
+      "suggested_fix": "For the chapter reader: keep 16.3's precision (its four-figure I needs it) and either add one clause in Example 16.1 that the masses and bond length carry more figures than in Section 15.3 because I is quoted to four, or have 15.3 print HCl's r_e and mu to six figures. Flag 19.4's CCCBDB 127.5 pm to the Chapter 19 reader (the packet chose the WebBook r_e for 16.3 so that masses and bond length come from one compilation).",
+      "confidence": "medium"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s163/compute/ch16/ch16_03.py",
+      "line": 121,
+      "quote": "hbar_p = add_sci(\"s163-hbar\", HBAR, 7) (1.054572 x 10^-34 J s); h 6.62607 x 10^-34 J s; N_A 6.02214 x 10^23 mol^-1; e 1.602177 x 10^-19 C",
+      "problem": "Chapter 16 prints hbar three ways: 1.0546 (16.1, also 14.3, 14.4), 1.055 (16.2, also 13.2, 14.1, 15.2, 15.3, 17.3) and 1.054572 here. Six figures (1.05457) are enough for every chain here; 1.0546 would turn the printed 4.209 x 10^-22 J into 4.210. The exact constants also print differently from Chapters 0-12 (h 6.626; N_A 6.022 or 6.02214076; e 1.602 or 1.602176634), and four figures of h and N_A reproduce every printed result in this section; e needs 1.6022 for P16.4 (0.23945 meV).",
+      "rule": "values shared with earlier chapters print the same way; results not more precise than needed",
+      "suggested_fix": "Chapter reader decides one printed form per constant; within this section, hbar to six figures, h 6.626, N_A 6.022 and e 1.6022 keep every printed result (checked).",
+      "confidence": "medium"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s163/src/ch16_03.tex",
+      "line": 345,
+      "quote": "For HCl the first three steps are \\val{s163-mc-step1}, \\val{s163-mc-step2}, and \\SI{\\val{s163-mc-step3}}{\\milli\\electronvolt}, in the ratio 1\\,:\\,2\\,:\\,3. (2.63, 5.25, 7.88 meV)",
+      "problem": "Each value is correctly rounded, but the sentence invites the reader to multiply: 2 x 2.63 = 5.26 and 3 x 2.63 = 7.89, so the printed numbers seem to contradict the printed ratio. The writer note anticipates this.",
+      "suggested_fix": "Print the three steps to four figures (2.627, 5.254 and 7.880 meV), or print 2 x and 3 x the printed first step.",
+      "confidence": "medium"
+    }
+  ]
+}

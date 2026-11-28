@@ -1,0 +1,77 @@
+{
+  "checker": "science",
+  "section": "Chapter 2 (version 2 diff, sandboxes/v2c02; Section 2.1 review items as approved, plus the book-wide passes and Sections 2.2-2.5, opener, practice and solutions)",
+  "rule_hashes": {
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "05672ad60e3a7705ffdcfc4f38324076048aed66c4989a512f2f097447c54ba2",
+    "spec/formatting.md": "cac7f46d71128147999ee9be698ff968e8bcbb2cd57bd2ce297b814ad2c87421",
+    "spec/notation.md": "9dbec84246290b168810166024f03ca155f2a5ee6de2186585ce7f37759c146a",
+    "spec/figures_and_accessibility.md": "f0953a02d23e0c7aa88ec031aa548494f85091e37971942430fe509aeb4982cb",
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "work/v2/prompts/checkers.md": "4210bccad23f3099e835cfb08e96574dad7c8f3e0da508fe9189f5e94482fc31",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05ea895c4a9f28b9b6c352079a2ba70cecf7224e4d1c921854"
+  },
+  "notes": "Re-derived every changed statement and result: PC-048 (with dV < 0 and p_ex >= p, -p_ex dV >= -p dV, so w >= w_rev: correct); PC-572 (p_iV_i - p_fV_f = Delta U: correct); PC-143, PC-848, PC-391, PC-010 (all four sites and the misconception box), PC-033, PC-140, PC-683, PC-708 (He 2.500 - 1.500 = 1.000R), PC-760, PC-257, PC-258, PC-649, PC-139, PC-152 (sec-ch00-calculus is Section 0.2 and its 'The integral as an area' subsection does find the work of an expanding gas as an area), PC-802 solution, both D47 answers, and D24/PC-031 in Example 2.3 (2.00 mol x R x 700 K = 11.64 kJ; 66.67 - 11.64 = 55.03 -> 55.0 kJ) and the rising-air Quick example (288.15 K x 0.887^(2/7) = 278.445 K, drop 9.705 K -> 9.71). Regression (compare.py, Chapter 2, concatenated changelogs): 43 differences, 0 untraced.",
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c02/src/ch02_03.tex",
+      "line": 206,
+      "quote": "The rise comes from molecular vibrations, which take up more energy as the temperature rises.",
+      "problem": "The new wording (PC-195) no longer explains a rising heat capacity: every kind of motion, translation included, takes up more energy as T rises, while its heat capacity stays constant. What makes C_p,m rise is that the vibrations take up more energy per kelvin as T rises; as written, a student can read 'energy grows with T' as the cause of a growing C.",
+      "rule": "checker_science.md (statement true as stated)",
+      "suggested_fix": "\"…molecular vibrations, which take up more energy per kelvin as the temperature rises.\" The Chapter 25 quotation of this sentence (ch25_04.tex, PC-403) should then quote the same words.",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c02/src/ch02_04_practice.tex",
+      "line": 43,
+      "quote": "The piston of a hand pump compresses the air in its insulated cylinder … (b) The compressed air is then held at that volume, as in a rigid tire, and cools to \\SI{\\val{s24-p2-T}}{\\kelvin}.",
+      "problem": "The PC-802 rewording keeps the air in the pump's cylinder for part (b) and now calls that cylinder insulated, so part (b) asks the air to lose heat through insulated walls. In v1 the air moved to a tire, so the cooling was coherent. 'So quickly that no heat escapes' already makes part (a) adiabatic.",
+      "rule": "checker_science.md (conditions stated consistently)",
+      "suggested_fix": "Drop \"insulated\": \"The piston of a hand pump compresses the air in its cylinder from … so quickly that no heat escapes.\" Part (b) can then stay as written, or say \"and slowly cools\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c02/src/ch02_02_solutions.tex",
+      "line": 4,
+      "quote": "so $\\Delta U$ is the same; for an ideal gas at constant temperature it is zero.",
+      "problem": "In the new conceptual answer (D47), the one-step path is not at constant temperature throughout: the gas first cools and then warms again in the bath. That is the point PC-139 fixed in the Figure 2.5 caption of the same section. ΔU = 0 because the initial and final temperatures are equal.",
+      "rule": "checker_science.md (conditions stated)",
+      "suggested_fix": "\"…for an ideal gas that starts and ends at the bath temperature it is zero.\" (The word count stays near 60.)",
+      "confidence": "medium"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c02/src/ch02_04.tex",
+      "line": 364,
+      "quote": "Air that rises further cools by about \\SI{\\val{s24-qe-dT2}}{\\kelvin} for every additional kilometer",
+      "problem": "D24/PC-031 changed this general rate from 9.8 to 9.7 K per km by rounding the first-kilometer result (9.705 K) to two figures. The rate for dry air that rises adiabatically is the dry adiabatic lapse rate, g/c_p = 9.76 K/km for gamma = 1.400, which every reference gives as 9.8 K/km. So v1's 9.8 was right for the general claim, and 9.7 is now a model-specific figure stated as a general rate. The Quick example's 9.71 K for the first kilometer is correct.",
+      "rule": "checker_science.md (statement true as stated); formatting.md §7 (D24)",
+      "suggested_fix": "Leave 9.71 K in the Quick example. For the general rate, either compute g/c_p in ch02_04.py (9.8 K/km) or tie the sentence to the example: \"cools by about as much for every additional kilometer\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "S5",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "work/v2/letter/ch02.md",
+      "line": 221,
+      "quote": "which of ΔU, $q$ and $w$ are the same for a reversible and a one-step isothermal expansion between the same states",
+      "problem": "The letter calls the one-step expansion isothermal, which is the reading PC-139 removed from the Figure 2.5 caption. The item itself says the more careful 'in the same constant-temperature bath … from the same initial state to the same final state'.",
+      "rule": "checkers.md (letter accurate to the diff)",
+      "suggested_fix": "\"…for a reversible and a one-step expansion between the same two states at the bath temperature\".",
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "checker": "numbers",
+  "section": "1.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "f4f9cc230ec55510a25be4941ad36ca0acdb0c62fbcdf52f90bac1056961cf81",
+    "spec/style_guide.md": "db4f4ae36a09c17ba14e892d9197079d46d05f334bd395b15a91e782a5f0d396",
+    "spec/formatting.md": "006a8a4968794bdffbe0e966f376123f807ae0300829a23365e72a6803da90df",
+    "spec/notation.md": "9ceeb7b8f877c03f3a2c5215f470220325a59c0164554cac176612fe30753337",
+    "spec/figures_and_accessibility.md": "c18dccfb66ff54adb4b1b6a59642974c128fbd1accced0657a11b57a22ec88d2",
+    "work/ch01/01-02/packet.md": "4237280e13431b76ccb1ab81e0b2154769455a09bc3dab3d3a38b2556759bfe8",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_numbers.md": "8c4424b43e9d5a13994bd40177ac9f124cceb39339e5df25a81149754eefcc6d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb"
+  },
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "error",
+      "file": "sandboxes/s12/src/ch01_02_solutions.tex",
+      "line": 39,
+      "quote": "The distribution falls much faster on the high-speed side of the peak than on the low-speed side.",
+      "problem": "The computed ratios do not support this, and the claim is the opposite of the truth. The solution compares 2v_mp (one v_mp above the peak, ratio 0.199) with v_mp/2 (only half a v_mp below, ratio 0.529). At equal distances the high side is always higher: f(1.5 v_mp)/f(v_mp) = 0.645 against 0.529 at 0.5 v_mp, and 0.199 at 2 v_mp against 0 at v = 0. The section itself (line 276) says the fast side has the long tail.",
+      "rule": "checker_numbers.md: each solution answers its exercise with the same numbers; claims must follow from them",
+      "suggested_fix": "Drop the sentence, or replace it with a comparison the numbers support, for example that the distribution is lopsided, with a long tail on the fast side (taking 1.5 v_mp from the compute script if a number is wanted).",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "units",
+      "severity": "should-fix",
+      "file": "sandboxes/s12/src/ch01_02_solutions.tex",
+      "line": 81,
+      "quote": "With $M=\\SI{\\val{s12-p2-Ar-M}}{\\gram\\per\\mole}$, Eq.~\\ref{eq-ch01-spd-vrms} gives",
+      "problem": "The molar mass goes into Eq. 1.x (v_rms) in g mol^-1 (39.948 g mol^-1), yet the section (line 123) insists that M must be in kg mol^-1 there. A student who plugs the printed value in gets a speed too high by a factor of 1000^(1/2), about 31.6. Every other solution gives M in kg mol^-1.",
+      "rule": "checker_numbers.md: units in every numerical result; formatting.md §7",
+      "suggested_fix": "Give M as 0.039948 kg mol^-1 (a new key such as s12-p2-Ar-M-kg, written like s12-e1-M-kg).",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s12/src/ch01_02.tex",
+      "line": 369,
+      "quote": "Gas molecules at room temperature and \\SI{\\val{s12-p}}{\\bar} travel a hundred or more of their own diameters between collisions.",
+      "problem": "\"a hundred\" is a hand-typed quantitative claim derived from computed data, so it would not follow the script if the inputs changed. It is also marginally untrue: for carbon dioxide, lambda/d = 99.6 (printed as \"about 100\" on line 365 through s12-tab-lod-min).",
+      "rule": "CLAUDE.md hard rule 1; checker_numbers.md (every number from \\val)",
+      "suggested_fix": "Use \"about \\val{s12-tab-lod-min} or more\", or reword without a number, for example \"travel many of their own diameters\", and let the text on line 365 carry the values.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s12/src/ch01_02.tex",
+      "line": 209,
+      "quote": "\\SI{\\val{s12-Thot}}{\\kelvin} it is \\val{s12-fig-hot-pct}\\%, \\val{s12-fig-ratio} times more.",
+      "problem": "The printed values are 1.0% and 34%, whose ratio a reader computes as 34, but the text prints 33, the ratio of the unrounded fractions (0.3381/0.01018 = 33.2). The same 33 is repeated on line 211.",
+      "rule": "checker_numbers.md: significant figures; a result must follow from the printed numbers",
+      "suggested_fix": "Print the two fractions to three figures (1.02% and 33.8%) so that 33 follows from them, or say \"about 30 times more\" with the ratio rounded to one figure in the script.",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s12/src/ch01_02.tex",
+      "line": 415,
+      "quote": "so $v_\\mathrm{mean}=\\SI{\\val{s12-n2-vmean4}}{\\metre\\per\\second}$",
+      "problem": "The example asks for the mean speed as one of its three results, and the Answer gives it only as 474.6 m/s, four figures from a 298 K input, while z and lambda are given to three figures and the lead paragraph and line 275 print 475 m/s. The four-figure value is fine as an intermediate but not as the stated answer.",
+      "rule": "formatting.md §7 (significant figures follow from the inputs); checker_numbers.md",
+      "suggested_fix": "Say \"so v_mean = 474.6 m/s (475 m/s to three figures)\" with \\val{s12-n2-vmean}, keeping 474.6 for the following steps.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s12/src/ch01_02.tex",
+      "line": 374,
+      "quote": "& \\val{s12-tab-he-lam}\\\\ ... & \\val{s12-tab-n2t-lam}\\\\",
+      "problem": "The lambda/nm column mixes precisions: 198 for helium, and 67.6, 73.1, 71.9 and 45.1 for the others, because each value is rounded to three significant figures. formatting.md §8 asks for consistent precision within a column, aligned on the decimal point.",
+      "rule": "formatting.md §8",
+      "suggested_fix": "Round the column to one decimal place (198.5, 67.6, 73.1, 71.9, 45.1) or to whole nanometers (198, 68, 73, 72, 45) in the script.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s12/src/ch01_02.tex",
+      "line": 291,
+      "quote": "square root gives \\SI{\\val{s12-qe-rms}}{\\metre\\per\\second}, the values of the formulas to four figures.",
+      "problem": "The Quick example claims agreement \"to four figures\", but the four-figure values of the formulas are not printed anywhere before it (the text gives 475 and 515 m/s), so the reader cannot see the check. The script already writes s12-qe-mean-formula and s12-qe-rms-formula (474.6, 515.1), but they are unused.",
+      "rule": "checker_numbers.md",
+      "suggested_fix": "Print the formula values next to the strip sums using the two existing keys.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N8",
+      "category": "units",
+      "severity": "suggestion",
+      "file": "sandboxes/s12/compute/ch01/ch01_02.py",
+      "line": 416,
+      "quote": "faster than {V_CUT:.0f} m/s from {sig(fa_cold, 2)} to",
+      "problem": "The alt text and the long description write the unit as \"m/s\" (and \"2 percent\"). The reviewed Section 2.3 descriptions spell units out for screen readers (\"J per kelvin per mole\"), and formatting.md §7 asks for negative exponents rather than slashes in text.",
+      "rule": "formatting.md §7; figures_and_accessibility.md §5",
+      "suggested_fix": "Write \"meters per second\" in s12-fig-alt and s12-fig-long.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N9",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s12/src/ch01_02_solutions.tex",
+      "line": 29,
+      "quote": "works well here because the curve is nearly straight between the two speeds, so the rectangle gains on one side about as much area as it loses on the other.",
+      "problem": "Outside my categories. Between 400 and 500 m/s the curve is not nearly straight: it contains the peak (421 m/s), with f = 1.964, 1.974, 1.955 and 1.845 (x 10^-3 s m^-1) at 400, 421, 450 and 500 m/s. Its curvature is exactly why the midpoint rectangle overestimates, by 0.9%. The estimate is good because the interval is narrow compared with the width of the distribution.",
+      "rule": "checker_science (outside my categories)",
+      "suggested_fix": "Say the rectangle works well because 100 m/s is narrow compared with the width of the distribution, so f changes little across it; the slight curvature near the peak makes the estimate a little high.",
+      "confidence": "medium"
+    }
+  ]
+}

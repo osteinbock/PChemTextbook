@@ -1,0 +1,86 @@
+{
+  "checker": "numbers",
+  "section": "Chapter 11 (version 2, sandbox sandboxes/v2c11)",
+  "rule_hashes": {
+    "work/v2/prompts/checkers.md": "4210bccad23f3099 (first 16 hex)",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3",
+    "spec/formatting.md": "cac7f46d71128147",
+    "work/v2/decisions.md": "874794a355cf865b"
+  },
+  "notes": "Scripts ch11_01/02/03.py rerun in a scratch copy: compute/out/ch11_0[1-3].tex and all seven Chapter 11 CSVs identical to the sandbox. Every \\val key used in src/ch11_*.tex exists. Regression (compare.py): 120 differences, 0 untraced. Every value change in the changelog rows recomputed by hand and matches (bromide chain 4.9e-6 -> 5e-6, ratios 2e4/7e4, Your turn 2e-6, P11.20 1e-5 and 9e3; trehalase 1.3e6, 2.6e17, 40.1, 99.4 kJ/mol; P11.6 5.7e6 yr; C11.1 13.5; C11.2 5.95/6.19/61; P11.13 0.0419/4.60/9.64/0.460; P11.16 -0.371). Units of Example 11.3 (L mol-1 s-1 / L2 mol-2 s-1 = mol L-1) correct. No hand-typed values in added prose. Sources checked: the Commons file page (dish recipe, CC BY 4.0, credit) matches recipe_steinbock_dish exactly; Mori et al. 2009 (J-STAGE PDF) Table 1 gives Km 0.66 mM, k0 860 s-1, the Fig. 4 legend corrects 86.2 to 860 s-1, assay 0.1 M sodium phosphate pH 6.7, 35 degC: matches trehalase_mori_2009.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "compute/ch11/ch11_02.py",
+      "line": 355,
+      "quote": "add_sci(\"s112-tre-ratio\", kd_p / spec_tre_x, 1)                           # 5e3 (ceiling printed 7e9)",
+      "problem": "The trehalase ratio to the encounter ceiling is computed from the printed, one-figure ceiling kd_p = 7e9, although the comment two lines up and the changelog (row PC-801, pass 8) say the trehalase values are computed from unrounded values and rounded once. From the unrounded ceiling (7.43e9 L mol-1 s-1) the ratio is 5.7e3, which prints as 6e3, not 5e3.",
+      "rule": "formatting.md section 7 (D24: a printed value is never fed back into a later calculation)",
+      "suggested_fix": "Use kd (unrounded) for s112-tre-ratio (prints 6x10^3), or record in the changelog that this ratio, like the carbonic anhydrase ratio, stays on the v1 printed-input rule (question 2).",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "src/ch11_01_solutions.tex",
+      "line": 110,
+      "quote": "$E_\\mathrm{min}=\\SI{\\val{s111-Emin-oh}}{\\kilo\\joule\\per\\mole}-\\SI{\\val{s111-halfRT}}{\\kilo\\joule\\per\\mole}$ ${}=\\SI{\\val{s111-c1-Emin}}{\\kilo\\joule\\per\\mole}$",
+      "problem": "After the D24 change the C11.1 key prints 14.8 kJ/mol - 1.24 kJ/mol = 13.5 kJ/mol; the printed subtraction gives 13.56, i.e. 13.6. The unrounded result (14.758 - 1.2395 = 13.52) is right, but the printed line now looks wrong, and unlike P11.13 and P11.16 the key does not say that unrounded values are carried.",
+      "rule": "formatting.md section 7 (solutions keep the full justified precision); agents/checker_numbers.md (solution consistent with its numbers)",
+      "suggested_fix": "Print E_min of OH + CH4 in this key to four figures (R x 1775 K = 14.76 kJ/mol; 1775 K has four), so the line reads 14.76 - 1.24 = 13.5; or add the P11.13 sentence on carrying unrounded values.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "src/ch11_01_solutions.tex",
+      "line": 126,
+      "quote": "product is \\val{s111-c2-x}, and $\\mathrm{e}^{\\val{s111-c2-x}}=\\val{s111-c2-ex}$",
+      "problem": "C11.2 key now prints e^1.78 = 5.95 (from the unrounded exponent 1.7842); a student evaluating e^1.78 gets 5.93, the v1 value. The same printed-chain mismatch as N2, with no sentence saying the unrounded exponent is carried.",
+      "rule": "formatting.md section 7 (solutions keep the full justified precision)",
+      "suggested_fix": "Print the exponent s111-c2-x to four figures (1.784, the precision of its two four-figure factors), so that e^1.784 = 5.95 checks.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "src/ch11_03_solutions.tex",
+      "line": 49,
+      "quote": "In the fourth decimal they differ slightly, because the coordinates of the second point are rounded to three figures.",
+      "problem": "The unrounded totals are -0.37120 and -0.37126, a difference of 6e-5, in the fifth decimal; and the four-decimal terms the key prints sum to -0.3712 at both points, so the reader cannot see any difference in the fourth decimal.",
+      "rule": "agents/checker_numbers.md (solution consistent with the numbers it prints)",
+      "suggested_fix": "\"They differ only in the fifth decimal, because the coordinates of the second point are rounded to three figures.\" (or drop the sentence: the printed three-decimal values agree).",
+      "confidence": "medium"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "compute/ch11/ch11_02.py",
+      "line": 350,
+      "quote": "val.add(\"s112-tre-c\", \"35\")                                               # assay, degC\nval.add(\"s112-tre-pH\", \"6.7\")",
+      "problem": "The new assay temperature and pH are typed into the script as strings; in the registry they exist only inside the conditions text of trehalase_mori_2009, so nothing ties the printed 35 degC and pH 6.7 to the registry entry.",
+      "rule": "CLAUDE.md hard rule 1 (data values come from registry/data.json)",
+      "suggested_fix": "Add T_C = 35 and pH = 6.7 to the entry's value (or parse them from the conditions string with an assert, as v1 did for the Songsaeng volume) and read them in the script.",
+      "confidence": "high"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "src/ch11_01_solutions.tex",
+      "line": 73,
+      "quote": "$k=\\val{s111-p4-k-m}\\times10^{\\val{s111-p4-k-e}}\\ \\mathrm{s^{-1}}$. This Eyring rate constant gives $t_{1/2}=\\ln2/k$, which with $1\\ \\mathrm{year}=\\val{s111-yr-m}\\times10^{\\val{s111-yr-e}}\\ \\mathrm{s}$ is about $\\val{s111-p4-th-yr-m}\\times10^{\\val{s111-p4-th-yr-e}}$ years.",
+      "problem": "P11.6 key: ln 2/(3.9e-15 s-1 x 3.156e7 s) = 5.6e6 years from the printed numbers; the key now prints 5.7e6 (from the unrounded k = 3.85e-15). Intended by PC-031 and softened by \"about\", but it is the same visible mismatch as N2 and N3.",
+      "rule": "formatting.md section 7",
+      "suggested_fix": "Print k to three figures in the key (3.85e-15 s-1), or leave as is under \"about\".",
+      "confidence": "medium"
+    }
+  ]
+}

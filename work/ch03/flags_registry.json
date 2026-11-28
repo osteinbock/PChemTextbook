@@ -1,0 +1,78 @@
+{
+  "checker": "numbers",
+  "section": "registry ch03",
+  "status": "final (2026-11-12). All 77 new entries checked against their sources: CODATA Key Values table (all 19 rows, values and uncertainties match); NIST-JANAF tables C-067, C-127, C-128, N-005, N-007, N-032, O-056, H-070, Cl-036, Cl-053, Fe-030 (298.15 K rows match) and H-064, H-083 (all 9 rows match); WebBook fluid pages for H2O (4 rows and Cp), N2, NH3, C6H6 (2 rows), CH3OH (2 rows) match to all 8 digits; WebBook thermochemistry and phase-change rows for every organic entry, Shomate sets for H2 and NH3, and all WebBook molar masses match; IAPWS R10-06(2009) Table 6 h = -0.333 444 253 966e6 J/kg matches and uses the IAPWS-95 reference state; SRM 39j certified value, bomb conditions and dates match; USGS Bulletin 2131 p. 268 calcite -1207.4 matches; Seelig and Seelig 2023 (Tm 62 C, Fig. 2: 110 kcal/mol and 2.2 kcal/(mol K), Figs. 3 and 6: 107 and 2.27) and the Hinz-Schwarz abstract (331.2 K, 405 kJ/mol) match; Green Book p. 137 and p. 58 match. Every derivation in work/ch03/registry_values.md reproduces in an independent script (Hess cycle, water and other vaporization, fusion and sublimation enthalpies, nine combustion and five formation enthalpies, Delta_c U of methane, both bond-enthalpy schemes, benzene resonance, Kirchhoff tables for NH3 and H2O, benzoic acid bomb comparison, energy per gram, molar masses). No value disagrees with its source. Flags below are one should-fix (a Hess cycle across mixed sources) and suggestions.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "species.K+.dHf_298_aq (with species.Cl-.dHf_298_aq and species.KCl.dHf_298_s)",
+      "quote": "enthalpy of solution of KCl at infinite dilution: dHf(K+,aq) + dHf(Cl-,aq) - species.KCl.dHf_298_s (CODATA ions with the JANAF solid: mixed sources)",
+      "problem": "The mixed-source cycle gives +17.464 kJ/mol, but the measured enthalpy of solution of KCl at infinite dilution is 17.22 kJ/mol (V. B. Parker, NSRDS-NBS 2, 1965, as tabulated in standard references). The 0.24 kJ/mol (1.4%) gap comes from combining the CODATA ions with the older JANAF KCl(cr) value: CODATA's ions together with 17.22 would imply KCl(cr) = -436.44, not JANAF's -436.684. KCl is the reference substance for solution calorimetry, so a reader who checks will find the mismatch. The same mix would give 3.70 instead of the measured 3.88 kJ/mol for NaCl if Na+(aq) is added later.",
+      "rule": "task: mixed sources within one table that make a Hess cycle inconsistent; CLAUDE.md hard rule 1",
+      "suggested_fix": "Store the measured infinite-dilution enthalpy of solution of KCl as its own entry (Parker 1965, NSRDS-NBS 2, open at nvlpubs.nist.gov) and use it for the solution-calorimetry example, or take the solid and both ions from one internally consistent set. Keep the JANAF KCl(cr) value for formation-enthalpy tables only.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "species.CH4.dHf_298_g",
+      "quote": "-74.873 ... the JANAF value is used for consistency with the JANAF Shomate and Cp data",
+      "problem": "The value matches JANAF C-067, but ethane, propane and butane come from Pittam and Pilcher 1972, whose own methane value is -74.5 +/- 0.4 kJ/mol (same WebBook page). The 0.4 kJ/mol gap between the derived methane combustion enthalpy (-890.297) and the measured one (-890.7, Pittam and Pilcher) is therefore a difference between two source sets, not a test of Hess's law; in bond-enthalpy scheme A it shifts C-C by about 0.6 kJ/mol. Readers will also meet -74.6 (Gurvich, Manion) or -74.8/-74.87 in other books. Real difference, not an error.",
+      "suggested_fix": "If the text compares derived and measured methane combustion enthalpies, say that the two numbers come from different evaluations; for the alkane series and bond enthalpies the Pittam and Pilcher set is internally consistent. No change to the registry value is needed.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "species.C7H6O2.massic_energy_combustion_srm39j",
+      "quote": "\"value\": 26434, \"unit\": \"J g-1\"",
+      "problem": "The value and bomb conditions match the SRM 39j certificate, which certifies the energy evolved (positive) under standard bomb conditions at constant volume. The key name says 'energy of combustion', a quantity that every other Chapter 3 entry stores as negative (dHc_298_*). The note and derive field explain the sign, but a compute script that multiplies this value by the molar mass gets +3228 kJ/mol. The bomb-versus-standard-state distinction itself is handled correctly (the 2.5 kJ/mol gap to -3226.87 is the Washburn correction: -3226.87 kJ/mol corresponds to a standard massic energy of combustion of -26413 J/g).",
+      "suggested_fix": "Consider renaming the key to massic_energy_evolved_srm39j, or state the sign in the unit field (for example 'J g-1, energy evolved, positive').",
+      "confidence": "medium"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "species.H2O.ice_enthalpy_triple_point",
+      "quote": "the fusion enthalpy is taken at the triple point (273.16 K) rather than at 273.15 K",
+      "problem": "Readers expect the enthalpy of fusion of ice at the normal melting point (273.15 K, 1 atm), usually quoted as 6.01 kJ/mol. The registry gives 6.0071 kJ/mol (333.44 J/g) at 273.16 K and 611.657 Pa. The difference is real but negligible: IAPWS R10-06 Table 6 also gives h(ice) = -0.333 354 873 637e6 J/kg at the normal-pressure melting point (273.152519 K, 101325 Pa), which with the liquid enthalpy there gives about 333.43 J/g, 6.0068 kJ/mol. Both print as 6.01 kJ/mol. Not an error.",
+      "suggested_fix": "None needed for the number; if the text says 'at 0 C' or '273.15 K', a compute script may print 6.01 kJ/mol from this entry with a note that the triple-point and normal-melting values agree to 0.005%.",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "species.H.dHf_298_g (mean bond enthalpies derived from atomization enthalpies)",
+      "quote": "C–C | 329.8 (ethane) | 347.8 ... C=C | 589.3 (ethylene) | 601.3 ... C≡C | 810.9 (acetylene) | 816.8 ... C–O | 328.7 (methanol, with O–H) | 337.7",
+      "problem": "Both schemes reproduce exactly. Readers will compare with the familiar table values (about 413 C-H, 348 C-C, 612-614 C=C, 837-839 C≡C, 358-360 C-O, 799 C=O). Scheme B matches C-H and C-C; the single-molecule C=C, C≡C and C-O values are 11-21 kJ/mol below the averaged table values, and scheme A's C-C (329.8) is 18 kJ/mol low. These differences are real (single-molecule derivation versus averages over many compounds), not errors, as the registry notes say.",
+      "suggested_fix": "Writers should print only the derived values and say how they were derived; a table of 'usual' mean bond enthalpies would need its own sourced registry entries before it can appear.",
+      "confidence": "high"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "species.C6H12O6.dHc_298_s; species.Fe2O3.dHf_298_s; species.CaCO3.dHf_298_s; species.CH3OH.dHf_298_l",
+      "quote": "-2805.0 ± 1.3 ... -825.503 ... -1207.4 ... -239.5 ± 0.2",
+      "problem": "Each matches its source, but readers will meet different numbers elsewhere: glucose combustion is usually quoted as about -2808 kJ/mol (registry -2805.0, the only WebBook measurement); Fe2O3 -824.2 in the NBS tables (JANAF -825.5, so a thermite enthalpy comes out about 1.3 kJ/mol more negative); calcite decomposition about +178.3 kJ/mol from NBS values (registry +178.97 with CODATA CaO and USGS calcite; USGS's own CaO gives +178.8); methanol(g) about -201 kJ/mol in JANAF and NBS (registry-derived -202.04, from the Chao and Rossini liquid value and the saturated-vapor, not ideal-gas, vaporization enthalpy). All are real differences between evaluations, within about 1 kJ/mol, not errors.",
+      "suggested_fix": "No registry change needed. If a worked example states a result readers can look up (glucose, thermite, lime burning), print it to no more digits than the source spread supports, for example 178 or 179 kJ/mol rather than 178.97.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "species.lysozyme.dH_unfold; species.lysozyme.dCp_unfold; species.lysozyme.dH_unfold_interlab",
+      "quote": "Figure 2 caption, 'parameters typical for lysozyme, ΔH0 = 110 kcal/mol and ΔCp0 = 2.2 kcal/molK'",
+      "problem": "The values match the paper, but in Figure 2 they are input parameters for a model curve, not a fit to the measured thermogram; the paper's fit to the lysozyme DSC data is 107 kcal/mol and 2.27 kcal/(mol K) (Figures 3 and 6), which the registry keeps only in a note. Separately, the IUPAC report's full text is openly hosted by IUPAC (iupac.org, Pure Appl. Chem. 73(4), 745-759), so the heat-capacity change need not be missing; and the NIST page cited as an alternative lists the work under J. Chem. Thermodyn. rather than Pure Appl. Chem.",
+      "suggested_fix": "If the book plots or analyzes the measured lysozyme curve, add keyed entries for the fitted 107 kcal/mol and 2.27 kcal/(mol K); otherwise describe 110 and 2.2 as representative parameters. Optionally replace the NIST page pointer with the IUPAC-hosted PDF.",
+      "confidence": "medium"
+    }
+  ]
+}

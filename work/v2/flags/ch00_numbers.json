@@ -1,0 +1,50 @@
+{
+  "checker": "numbers",
+  "section": "Chapter 0 (version 2, sandbox sandboxes/v2c00)",
+  "rule_hashes": {
+    "work/v2/prompts/checkers.md": "4210bccad23f3099e835cfb08e96574dad7c8f3e0da508fe9189f5e94482fc31",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05ea895c4a9f28b9b6c352079a2ba70cecf7224e4d1c921854",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "spec/formatting.md": "cac7f46d71128147999ee9be698ff968e8bcbb2cd57bd2ce297b814ad2c87421",
+    "work/v2/decisions.md": "874794a355cf865b76eceb97b4adb52d38e10b275c2a0e48c22bdde6d037f087"
+  },
+  "notes": "Scripts ch00_01.py, ch00_02.py, ch00_03.py rerun in a scratch copy of the sandbox (compute, registry, figures): all exit 0, every assert passes, compute/out/ch00_0{1,2,3}.tex byte-identical to the sandbox, figure CSVs identical to the sandbox and to v1.0 (PDF/SVG differ only in embedded metadata). Regression (compare.py, Chapter 0, changelog ch00.md): 121 differences, 0 untraced. Every value in the changelog's 'Values changed' list recomputed by hand from registry inputs and the printed chains (Quick example 3.61e3, P0.3 224.9/90.7/2.33, C0.2(c) 2.464 mol/444 g, water 0.9970/997.0/55.34, P0.7 0.08643/2.593/0.0748/0.00647/34.7, P0.11 2.6021/1.8513/0.0375/0.0864/8.02, C0.4 0.587 N/m, N2 0.0280 kg/mol and 517 m/s, Ex. 0.3 2000 m2/2.5 nm/45 m/1.8e10, P0.13 2.46/2.50 nm/1.4%, P0.17 0.05924/0.94076/0.94248/0.9532/0.9550, tools for estimates 32 fs/3.2/55 fs/5.5, dry air 28.58 g/mol, 1.34% and 0.049%, droplets 1e6 and 100, breath 450 L/0.45 m3, concept item 43,200 s/290 s/5 min): all agree. New registry inputs (tidal volume, respiratory rate, vibration period, dry-air composition, molar masses, water isotherm) carry sources that state the values used. Chapter 0 water amount equals Section 7.2's s72-cw (55.34). No hand-typed values found in the diff. No other chapter reads a Chapter 0 key that changed.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c00/src/ch00_01.tex",
+      "line": 82,
+      "quote": "between milli and kilo lie centi (c, $10^{\\val{s01-pfx-centi}}$) and deci (d, $10^{\\val{s01-pfx-deci}}$), as in cm and dL.",
+      "problem": "Between milli (10^-3) and kilo (10^3) the SI also has deca (10^1) and hecto (10^2), and hecto is used in this chapter (hPa in the P0.16 solution). The new note reads as a complete list of the prefixes in that gap.",
+      "rule": "checkers.md (a), error in a change (OS [154])",
+      "suggested_fix": "Name the four: '...between milli and kilo lie centi (c, 10^-2), deci (d, 10^-1), deca (da, 10^1) and hecto (h, 10^2), as in cm, dL and hPa', with the two new exponents from standards.si_prefixes through new keys; or say 'lie, among others, centi and deci'.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c00/src/ch00_03_solutions.tex",
+      "line": 11,
+      "quote": "$d=\\SI{\\val{s03-p1-Vusm3}}{\\metre\\cubed}/\\SI{\\val{s03-fr-A}}{\\metre\\squared}$ ${}=\\SI{\\val{s03-p1-dus}}{\\nano\\metre}$; with the food-label teaspoon, $d=\\SI{\\val{s03-p1-dlab}}{\\nano\\metre}$",
+      "problem": "After OS [097] the area is 'about 2000 m2', rounded to one figure because it is a guess, yet P0.13 still prints the two thicknesses to three figures (2.46 and 2.50 nm). The three figures serve only to show the 1.4% difference, which the solution already gets from the volumes alone. Under formatting.md 7, 2000 with trailing zeros would count as four figures, which contradicts the 'about' and 'rounded' wording.",
+      "rule": "formatting.md 7 (significant figures follow from the inputs; trailing zeros count)",
+      "suggested_fix": "Either print the thicknesses to two figures (2.5 nm both; the difference then comes from the volume ratio, as the solution already says), or leave them and add nothing. Editor's call; no number is wrong.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c00/src/ch00_01.tex",
+      "line": 219,
+      "quote": "liquid water has a density of \\SI{\\val{s01-w-rho}}{\\gram\\per\\milli\\litre}, so one liter, or \\SI{\\val{s01-w-mL}}{\\milli\\litre}, has a mass of \\SI{\\val{s01-w-m}}{\\gram}. Dividing by the molar mass, \\SI{\\val{s01-w-M}}{\\gram\\per\\mole}, gives \\SI{\\val{s01-w-n}}{\\mole}",
+      "problem": "The new running-prose paragraph prints 0.9970 g/mL, 997.0 g, 18.015 g/mol and 55.34 mol (four and five figures) and then concludes 'about 55 mol/L'. D24 / formatting.md 7 allows more than three figures in prose only where the argument needs them; the stated reason (matching Section 7.2's 55.34) is legitimate but not said in the text. The values are all correct and consistent.",
+      "rule": "formatting.md 7 (at most three figures in running prose unless the argument needs more)",
+      "suggested_fix": "Keep as is (the guard digits make the printed chain reproduce 55.34, the value 7.2 uses), or name the reason in a clause. No change needed if the editor judges the 7.2 match to be the argument.",
+      "confidence": "low"
+    }
+  ]
+}

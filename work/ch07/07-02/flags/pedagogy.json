@@ -1,0 +1,126 @@
+{
+  "checker": "pedagogy",
+  "section": "7.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "c242c0a5c0e9f09982d0f3472698ebb381ab8918e61cfdbc6fc9609693a0289e",
+    "spec/style_guide.md": "f509b7da681d6e27c1fabf72bbe6b6095e60e4c6435c8eeda2dd7735cb86a0ea",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch07/07-02/packet.md": "58587f3b464d621f672ef8b4bfc9b09c8c051c44a1ed34bb68d0d51d84142ce6",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_pedagogy.md": "2871d506c3a429b4b9163113ddbc6ba42c6b6e51bd9198a2568a3344499c72d1",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v2.md": "9e6dd51c85e253d51087055b43449a613a51938da3a5b1f75f394c82cfce3ed2"
+  },
+  "flags": [
+    {
+      "id": "P1",
+      "category": "math-scaffold",
+      "severity": "should-fix",
+      "file": "sandboxes/s72/src/ch07_02.tex",
+      "line": 268,
+      "quote": "With Stirling's approximation for each of the three factorials, the terms $-N$, $+N_\\mathrm{A}$, and $+N_\\mathrm{B}$ cancel, and writing $N\\ln N$ as $N_\\mathrm{A}\\ln N+N_\\mathrm{B}\\ln N$ gives",
+      "problem": "The counting algebra skips the steps a weak student needs. The first step, ln W = ln N! - ln N_A! - ln N_B! (the quotient rule of Section 4.1's Math note), is never written; the cancellation of -N, +N_A, +N_B needs N = N_A + N_B, which is not said; the sentence announces the rewriting of N ln N but the first displayed line does not use it, so the jump from line 1 to line 2 (N_A ln N - N_A ln N_A = -N_A ln(N_A/N) = -N_A ln x_A, quotient rule plus x_A = N_A/N, the number fraction equal to the mole fraction) is unexplained; and 'Nk_B = nR' needs N = nN_A and R = N_A k_B.",
+      "rule": "style_guide.md §5 (every step shown, elementary steps name their rule), §5a",
+      "suggested_fix": "Open the align with ln W = ln N! - ln N_A! - ln N_B! ('by the quotient rule of Section 4.1'); say the linear terms cancel 'because N = N_A + N_B'; after writing N ln N = N_A ln N + N_B ln N add the line -N_A ln(N_A/N) - N_B ln(N_B/N) before the x line, with 'N_A/N = x_A'; write 'N = nN_A and N_A k_B = R, so Nk_B = nR'.",
+      "confidence": "high"
+    },
+    {
+      "id": "P2",
+      "category": "math-scaffold",
+      "severity": "suggestion",
+      "file": "sandboxes/s72/src/ch07_02.tex",
+      "line": 262,
+      "quote": "For large $N$, Stirling's approximation $\\ln N!\\approx N\\ln N-N$ replaces a factorial by a simple function.",
+      "problem": "Judgment on the writer's added Math note, as the orchestrator asked. It is needed: this is the book's first use of Stirling's approximation (no earlier section has it) and the counting paragraph cannot run without it, and the paragraph itself earns its place, because it gives the liquid its molecular basis where the Section 4.2 expansion check does not apply, and it fits inside the word target. The numerical check at N = 100 is good. But the note gives the student no reason to believe the formula, so it can be followed only on trust.",
+      "rule": "formatting.md §5a; style_guide.md §5a",
+      "suggested_fix": "Add one sentence a student can check with tools already taught: adding one more factor raises ln N! by ln N, and the slope of N ln N - N is also ln N (derivative of N ln N by the product rule is ln N + 1), so the two grow alike. This keeps the note within four sentences.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P3",
+      "category": "math-scaffold",
+      "severity": "should-fix",
+      "file": "sandboxes/s72/src/ch07_02.tex",
+      "line": 125,
+      "quote": "because its slope with respect to $y_\\mathrm{B}$, $\\ln y_\\mathrm{B}-\\ln y_\\mathrm{A}$, grows without limit as $y_\\mathrm{B}\\to0$",
+      "problem": "The slope is stated without the step that gives it: the product rule (the derivative of y ln y is ln y + 1) and dy_A/dy_B = -1, after which the +1 terms cancel. The packet's Math-note item names this slope (ln x + 1) as the reason for the steep ends, and P7.2(a)'s solution does the step, but the text, where the claim is made, does not. 'Grows without limit' also hides the sign: the slope falls toward minus infinity; its magnitude grows.",
+      "rule": "style_guide.md §5, §5a; packet §6 item 1",
+      "suggested_fix": "One clause: 'by the product rule the slope of y ln y is ln y + 1, and because y_A = 1 - y_B the slope of the sum is ln y_B - ln y_A, which grows without limit in magnitude as y_B -> 0'.",
+      "confidence": "high"
+    },
+    {
+      "id": "P4",
+      "category": "math-scaffold",
+      "severity": "suggestion",
+      "file": "sandboxes/s72/src/ch07_02.tex",
+      "line": 110,
+      "quote": "Each gas expands at constant temperature from its own volume $y_\\mathrm{J}V$ into the whole volume $V$, and Eq.~\\ref{eq-ch04-ent-iso} gives $n_\\mathrm{J}R\\ln(V/y_\\mathrm{J}V)=-n_\\mathrm{J}R\\ln y_\\mathrm{J}$",
+      "problem": "Two small steps are unstated: why the initial volume is y_J V (at the same T and p the volume of an ideal gas is proportional to its amount), and ln(1/y) = -ln y (Section 2.2's Math note), which turns ln(V/y_J V) into -ln y_J.",
+      "rule": "style_guide.md §5 (elementary steps name their rule)",
+      "suggested_fix": "Add 'because at the same temperature and pressure each gas occupies a volume proportional to its amount' and 'using ln(1/y) = -ln y (Section 2.2)'.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P5",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s72/src/ch07_02.tex",
+      "line": 166,
+      "quote": "Averaged over the whole capture, from the Gibbs energies of mixing before and after, the minimum is \\SI{\\val{s72-ip-w-cap}}{\\kilo\\joule\\per\\mole}.",
+      "problem": "A student cannot reproduce this number: the box does not say how the Gibbs energies of mixing before and after give an average (the least work is the Gibbs energy of mixing of the depleted gas minus that of the feed, the captured CO2 being pure, divided by the amount captured). I reproduced 6.75 kJ/mol this way, so the number is right; only the method is hidden.",
+      "rule": "voice_textbook.md §1.5; style_guide.md §5",
+      "suggested_fix": "Replace 'from the Gibbs energies of mixing before and after' with 'the Gibbs energy of mixing of the depleted gas minus that of the feed, divided by the amount of carbon dioxide removed', or cut the third paragraph if room is short.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P6",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s72/src/ch07_02_exercises.tex",
+      "quote": "\\exercise{exr-ch07-idl-benzene}",
+      "problem": "Coverage gap: the six exercises and three problems cover gas mixing, least work, Raoult's law and Henry's law well, but none uses the chemical potential of a component of an ideal solution (Eq. eq-ch07-idl-mu) or the mixing functions in the x form numerically (P7.1 uses Eq. mu only symbolically), and none asks the student to read or classify a deviation from Raoult's law, the last subsection's content.",
+      "rule": "checker_pedagogy.md (the set covers the section's content); style_guide.md §13",
+      "suggested_fix": "Extend E7.3 with a part (c): the chemical potential of benzene in the x = 0.400 solution relative to the pure liquid, and Δ_mix G and Δ_mix S for one mole of that solution. Optionally add a short qualitative exercise on Figure fig-ch07-idl-deviation (which side of the Raoult line, positive or negative deviation, and where Henry's law applies). There is room: the set has 6 exercises against the 4 to 8 allowed.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P7",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s72/src/ch07_02.tex",
+      "line": 444,
+      "quote": "with a slope of about \\val{s72-ew-kslope-e} for dilute ethanol and \\val{s72-ew-kslope-w} for dilute water. The Henry's law constant of ethanol in water is hence about \\val{s72-ew-kslope-e} times the vapor pressure of pure ethanol.",
+      "problem": "The 'hence' depends on a step the student is not shown: dividing Henry's law by p_J* gives p_J/p_J* = (K_H/p_J*) x_J, so the slope on this scale is K_H/p_J*. Because the data are isobaric, this ratio also belongs to the temperature of the most dilute point (about 368 K), which a student may otherwise read as a room-temperature constant.",
+      "rule": "style_guide.md §5",
+      "suggested_fix": "Add 'because on this scale Henry's law reads p_J/p_J* = (K_H/p_J*) x_J' and 'near the boiling point of water'.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P8",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s72/src/ch07_02.tex",
+      "line": 4,
+      "quote": "\\keyidea{In an ideal mixture the chemical potential of each component is that of the pure substance plus $RT$ times the logarithm of its mole fraction, so mixing lowers the Gibbs energy through entropy alone.}",
+      "problem": "At 34 words the Key idea is above the 'at most about 30' of formatting.md §4. It also feeds the chapter summary, and it leaves out the dilute solute (Henry's law), one of the outline's three scope items.",
+      "rule": "formatting.md §4",
+      "suggested_fix": "For example: 'In an ideal mixture each component's chemical potential is a constant plus RT ln of its mole fraction, so mixing lowers the Gibbs energy through entropy alone; a dilute solute follows the same form with Henry's constant.' Trim to 30 words.",
+      "confidence": "low"
+    },
+    {
+      "id": "P9",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s72/src/ch07_02.tex",
+      "line": 33,
+      "quote": "The second is $RT\\ln y_\\mathrm{B}$, which is negative because a mole fraction below 1 has a negative logarithm.",
+      "problem": "The reason given here is repeated as the first sentence of the x ln x Math note 65 lines later. That is a small instance of saying a thing twice, since a step explained in a Math note is not explained again in the text.",
+      "rule": "voice_textbook.md §6.5; packet §6",
+      "suggested_fix": "Cite Section 2.2 here ('a mole fraction below 1 has a negative logarithm, Section 2.2') and start the Math note at the product: 'Because ln y < 0 for 0 < y < 1, a positive number times a negative one ...'.",
+      "confidence": "low"
+    }
+  ]
+}

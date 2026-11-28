@@ -1,0 +1,205 @@
+%=====================================================================
+%  opchem-id.sty: Indonesian overlay for the print edition, loaded right after the English
+%  opchem-print.sty (unchanged). Copied from the Spanish overlay (translations/es/opchem-es.sty,
+%  2026-11-23, itself adapted from the German one) by the Indonesian pilot pipeline (ID-P,
+%  2026-11-26).
+%  - babel: the wrapper passes the options of strings_id.BABEL_OPTIONS ("indonesian,main=indonesian")
+%    before opchem-print loads babel with "american". indonesian.ldf (babel-indonesian v1.0n) defines
+%    no shorthands and no layout changes, so there are no active characters and the book's layout is
+%    kept. Indonesian hyphenation (hyph-id 1.3) with the supplement hyphenation_id.tex.
+%  - Words: no Indonesian word is written here. The wrapper inputs build_*/gen/<job>_words.tex first
+%    (\opchemidDerivation, \opchemidKeyIdea, ..., from strings_id.NAMES; a name the decider has not
+%    chosen yet prints its English word), so a name changes in strings_id.py only.
+%  - Numbers: \opchemidmarker (from the words file) is the decimal marker of this build, "{,}" in the
+%    comma build (the provisional default) and "." in the point build (build_id.ps1 -Point);
+%    \opchemidgroup is the digit-group separator (\, or {.}, strings_id.GROUP) from
+%    \opchemidgroupmin digits. Outside siunitx \val prints the Indonesian form written by
+%    tools/id_values.py (\opchemsetvalid{key}{text}{math}).
+%  - The PILOT mark: opchem-id-pilot.sty; \opchemidpilotnote (the small-print page) prints the pilot
+%    sentence and puts the watermark behind that page.
+%  The definitions below copy the English ones of book/opchem-print.sty (v2) with only the words
+%  changed, as the Spanish and German overlays do; when the English definition changes, change the
+%  copy here.
+%=====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{opchem-id}[2026/11/26 Open physical chemistry textbook, Indonesian overlay]
+\makeatletter
+\providecommand{\opchemidmarker}{{,}}
+\providecommand{\opchemidgroup}{\,}
+\providecommand{\opchemidgroupmin}{5}
+
+%---------------------------------------------------------------------
+%  Language: captions, hyphenation, operators, English insertions
+%---------------------------------------------------------------------
+% captions (babel sets them at \begin{document}; indonesian.ldf has Bab, Gambar, Tabel, Bagian,
+% Daftar Isi, Indeks: the words file may change them)
+\addto\captionsindonesian{\def\contentsname{\opchemidContents}\def\indexname{\opchemidIndex}%
+  \def\figurename{\opchemidFigure}\def\tablename{\opchemidTable}\def\partname{\opchemidPart}%
+  \def\chaptername{\opchemidChapter}}
+% hyphenation supplement for hyph-id 1.3 (the suffix -kan, ng before a consonant, single words)
+\input{hyphenation_id}
+% operator names (strings_id.OPERATORS; none changed so far): \sin and \arcsin print the names the
+% wrapper gives, \opchemidsin, \opchemidarcsin; the English source is unchanged.
+\AtBeginDocument{%
+  \ifdefined\opchemidsin\renewcommand{\sin}{\operatorname{\opchemidsin}}\fi
+  \ifdefined\opchemidarcsin\renewcommand{\arcsin}{\operatorname{\opchemidarcsin}}\fi}
+% \en{...}: English words in the Indonesian text (an English term named once, a title, the pilot
+% placeholder): English hyphenation and a tagged Span with /Lang en-US, so screen readers switch
+% voice (WCAG 3.1.2). In bookmarks the text alone. (\foreignlanguage alone puts no /Lang on the
+% structure; Spanish pipeline test, 2026-11-23.)
+\ExplSyntaxOn
+\NewDocumentCommand\en{m}{\mode_leave_vertical:\tag_mc_end_push:
+  \tag_struct_begin:n{tag=Span,lang=en-US}\tag_mc_begin:n{}\foreignlanguage{american}{#1}%
+  \tag_mc_end:\tag_struct_end:\tag_mc_begin_pop:n{}}
+\ExplSyntaxOff
+\pdfstringdefDisableCommands{\let\en\@firstofone}
+
+%---------------------------------------------------------------------
+%  Numbers
+%---------------------------------------------------------------------
+% siunitx: the build's decimal marker and digit groups (the English style groups integers with a
+% comma). Set again at the end of \begin{document}, after babel and siunitx have read the language.
+\sisetup{output-decimal-marker={\opchemidmarker},group-separator={\opchemidgroup},
+  group-minimum-digits=\opchemidgroupmin}
+\AddToHook{begindocument/end}{\sisetup{output-decimal-marker={\opchemidmarker},
+  group-separator={\opchemidgroup},group-minimum-digits=\opchemidgroupmin}}
+% \val: the stored values (compute/out) stay English. Inside \SI, \num and \qty, \val gives the
+% English value (siunitx parses it and prints the build's marker); elsewhere the Indonesian form
+% (tools/id_values.py), in math with \opchemdecsep: an ordinary comma (\mathord{,}) in the comma
+% build, so that the comma is not punctuation and MathML keeps one number.
+\protected\def\opchemdecsep{\mathord{,}}
+\newif\ifopchem@insi
+\newcommand{\opchemsetvalid}[3]{\@namedef{opchemidt@#1}{#2}\@namedef{opchemidm@#1}{#3}}
+\renewcommand{\val}[1]{\ifcsname opchemval@#1\endcsname
+  \ifopchem@insi\csname opchemval@#1\endcsname
+  \else\ifcsname opchemidt@#1\endcsname
+    \csname opchemid\ifmmode m\else t\fi @#1\endcsname
+  \else\csname opchemval@#1\endcsname\fi\fi
+  \else\opchemmissingval{#1}\fi}
+\NewCommandCopy\opchem@SI\SI
+\RenewDocumentCommand\SI{O{}mom}{\begingroup\opchem@insitrue
+  \IfNoValueTF{#3}{\opchem@SI[#1]{#2}{#4}}{\opchem@SI[#1]{#2}[#3]{#4}}\endgroup}
+\NewCommandCopy\opchem@num\num
+\RenewDocumentCommand\num{O{}m}{\begingroup\opchem@insitrue\opchem@num[#1]{#2}\endgroup}
+\NewCommandCopy\opchem@qty\qty
+\RenewDocumentCommand\qty{O{}mm}{\begingroup\opchem@insitrue\opchem@qty[#1]{#2}{#3}\endgroup}
+
+%---------------------------------------------------------------------
+%  The PILOT mark (shared brief, OS 2026-11-26): \opchemidpilotnote on the small-print page prints
+%  the pilot sentence (strings_id.PILOT_NOTE, through \opchemidpilotnotetext of the words file) as
+%  its own paragraph and puts the watermark behind that page. make_wrappers.py checks that the
+%  small-print page has it exactly once (and adds it to the English fallback copy).
+%---------------------------------------------------------------------
+\RequirePackage{opchem-id-pilot}
+\providecommand{\opchemidpilotnotetext}{}
+\newcommand{\opchemidpilotnote}{\opchemidpilotmark\par\textbf{\opchemidpilotnotetext}\par}
+
+%---------------------------------------------------------------------
+%  References outside the build (build/gen/extlabels_<job>.tex, written by tools/make_wrappers.py
+%  from the English book_print.aux): \opchemextlabel{label}{number} prints the number as plain
+%  text, without a link. A label this build defines always wins.
+%---------------------------------------------------------------------
+\newcommand{\opchemextlabel}[2]{\@namedef{opchemext@#1}{#2}}
+\def\opchem@idref#1#2{\ifcsname r@#2\endcsname\opchem@origref#1{#2}%
+  \else\ifcsname opchemext@#2\endcsname\@nameuse{opchemext@#2}%
+  \else\opchem@origref#1{#2}\fi\fi}
+\AddToHook{begindocument/end}{\NewCommandCopy\opchem@origref\ref
+  \DeclareRobustCommand\ref{\@ifstar{\opchem@idref*}{\opchem@idref{}}}}
+
+%---------------------------------------------------------------------
+%  Index: letter groups with a heading (tools/index_id.ist; sort keys by tools/index_id.py)
+%---------------------------------------------------------------------
+\newcommand{\opchemindexform}[2]{\expandafter\gdef\csname opchemidx@\detokenize{#1}\endcsname{#2}}
+\def\opchem@idindex#1{\index{#1}}
+\renewcommand{\term}[2][]{\opchemterm{#2}%
+  \if\relax\detokenize{#1}\relax
+    \ifcsname opchemidx@\detokenize{#2}\endcsname
+      \expandafter\expandafter\expandafter\opchem@idindex\expandafter\expandafter\expandafter
+        {\csname opchemidx@\detokenize{#2}\endcsname}%
+    \else\index{#2}\fi
+  \else\index{#1@#2}\fi}
+\newcommand{\opchemindexletter}[1]{\par\addvspace{2pt}\noindent
+  {\sffamily\bfseries\color{garnet}#1}\par\nobreak\vspace{1pt}}
+
+%---------------------------------------------------------------------
+%  Words (the names are macros from strings_id.NAMES)
+%---------------------------------------------------------------------
+\renewcommand{\chapteropener}[4]{%
+  \clearpage
+  \setcounter{chapter}{\numexpr#1-1\relax}%
+  \gdef\opchem@summary{}%
+  \twocolumn[{%
+    \chapter{#2}%
+    \begin{tcolorbox}[enhanced,colback=goldC,boxrule=0pt,arc=0pt,
+      left=8pt,right=8pt,top=4pt,bottom=4pt,fontupper=\small,
+      borderline west={1.5pt}{0pt}{gold},before skip=0pt,after skip=8pt]
+    \openerfield{\opchemidWhyItMatters}#3\par\smallskip
+    {\raggedright\openerfield{\opchemidSections}\opchem@sectionlist{\thechapter}\par}\smallskip
+    \openerfield{\opchemidBeforeYouStart}#4
+    \end{tcolorbox}\vspace{12pt}}]%
+  \markboth{\thechapter\quad #2}{\thechapter\quad #2}%
+  \thispagestyle{opener}}
+\renewcommand{\opchem@sectionlist}[1]{%
+  \gdef\opchem@secsep{}\@ifundefined{opchem@seclist@#1}{(\opchemidRunLatexAgain)}%
+    {\@nameuse{opchem@seclist@#1}}}
+\renewcommand{\keyidea}[1]{%
+  \par\noindent{\small\textsf{\textbf{\color{garnet}\opchemidKeyIdea}}}\enspace\textit{#1}\par
+  \smallskip\g@addto@macro\opchem@summary{\item #1}\@afterindentfalse\@afterheading}
+\renewcommand{\chaptersummary}{%
+  \section*{\opchemidChapterSummary}\begin{itemize}\opchem@summary\end{itemize}}
+\renewcommand{\thepracticeitem}{\opchemidP\thechapter.\arabic{practiceitem}}
+\renewcommand{\thechallengeitem}{\opchemidC\thechapter.\arabic{challengeitem}}
+\renewcommand{\practiceheading}{\section*{\opchemidPracticeAndChallenges}}
+\renewcommand{\practicegroup}[1]{\par\addvspace{6pt}\noindent
+  \textsf{\textbf{\normalsize\color{slateB}\opchemidSection~\ref{#1}}}\par\nobreak\vspace{2pt}}
+\renewcommand{\opchem@setpclabelwd}{{\SuspendTagging{pclabel}%
+  \sbox0{\textsf{\textbf{\small\opchemidP\thechapter.88}}}%
+  \sbox2{\textsf{\textbf{\small\opchemidC\thechapter.88}}}%
+  \ResumeTagging{pclabel}%
+  \global\opchem@pclabelwd\ifdim\wd0>\wd2 \wd0\else\wd2\fi
+  \global\advance\opchem@pclabelwd 0.45em}}
+\renewcommand{\solutionschapter}[1]{\section*{\opchemidChapter\ #1}}
+\edef\opchem@yourturn{\opchemidYourTurn}
+\renewcommand{\tryit}[2]{%
+  \begin{tcolorbox}[base,colback=white,borderline west={1.5pt}{0pt}{garnet,dashed},
+    title={\opchemidTryItInTheWebEdition},attach title to upper={\quad}]#2\end{tcolorbox}}
+% boxes: the English definitions with Indonesian titles
+\renewtcolorbox{derivation}[1]{base,breakable,colback=offwhite,
+  borderline west={1.2pt}{0pt}{slateB},
+  code={\LinkTargetOff\refstepcounter{derivation}\LinkTargetOn},
+  title={\MakeLinkTarget{derivation}\opchemidDerivation~\thederivation\opchem@titlesep{#1}}}
+\renewtcolorbox{example}[1]{base,breakable,colback=goldC,
+  borderline north={0.8pt}{0pt}{garnet},borderline south={0.8pt}{0pt}{garnet},
+  code={\LinkTargetOff\refstepcounter{example}\LinkTargetOn},
+  title={\MakeLinkTarget{example}\opchemidExample~\theexample\opchem@titlesep{#1}}}
+\renewtcolorbox{quick}{base,colback=white,borderline west={1.5pt}{0pt}{gold},
+  title={\opchemidQuickExample},attach title to upper={\quad}}
+\renewtcolorbox{misconception}{base,breakable,colback=white,
+  borderline west={2pt}{0pt}{garnet},title={\opchemidCommonMisconception}}
+\renewtcolorbox{practice}[1]{base,breakable,colback=goldC,borderline west={2pt}{0pt}{garnet},
+  title={\opchemidInPractice\opchem@titlesep{#1}}}
+\renewtcolorbox{lookback}[1]{base,breakable,colback=white,
+  borderline north={0.8pt}{0pt}{gold},borderline south={0.8pt}{0pt}{gold},
+  title={\opchemidALookBack\opchem@titlesep{#1}}}
+\renewtcolorbox{mathnote}{enhanced,breakable,frame hidden,colback=white,opacityback=0,boxrule=0pt,
+  arc=0pt,borderline west={0.8pt}{0pt}{gold},left=6pt,right=0pt,top=1pt,bottom=1pt,
+  before skip=5pt,after skip=5pt,
+  before upper={\clubpenalty=10000\widowpenalty=10000%
+    \textsf{\textbf{\small\color{garnet}\opchemidMath}}\enspace}}
+% semester pages (book build): the English \semester of opchem-print.sty with the word from the
+% words file (\opchemidSemester, strings_id.NAMES); Spanish infrastructure agent, 2026-11-24
+\renewcommand{\semester}[2]{%
+  \clearpage\onecolumn\opchem@edgestrip{garnet}\thispagestyle{empty}%
+  \def\opchem@accent{garnet}%
+  \vspace*{0.26\textheight}%
+  \part*{\opchemidSemester\ #1}%
+  \addtocontents{toc}{\protect\opchemtocsemestersize}%
+  {\def\toclevel@part{-2}\addcontentsline{toc}{part}{\opchemidSemester\ #1}}%
+  \addtocontents{toc}{\protect\opchemtocpartsize}%
+  \begin{opchem@dividerlist}#2\end{opchem@dividerlist}%
+  \clearpage\twocolumn}
+% A blank verso left by \cleardoublepage carries no running head or page number (as German B24)
+\renewcommand{\cleardoublepage}{\clearpage\if@twoside\ifodd\c@page\else
+  \hbox{}\thispagestyle{empty}\newpage\if@twocolumn\hbox{}\newpage\fi\fi\fi}
+\makeatother
+\endinput

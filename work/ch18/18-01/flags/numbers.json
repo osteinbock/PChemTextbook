@@ -1,0 +1,101 @@
+{
+  "checker": "numbers",
+  "section": "18.1",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s181/src/ch18_01_solutions.tex",
+      "line": 76,
+      "quote": "First order is \\val{s181-c3a-fopct}\\% high, and the other three agree to the figures shown.",
+      "problem": "For Delta V = E1 the solution prints first order 1.500 E1 and exact 1.489 E1, which give (1.500 - 1.489)/1.489 = 0.74%, but it prints 0.73% (computed in the script from the unrounded exact energy 1.48919). The printed result does not follow from the printed inputs.",
+      "rule": "brief: printed results follow from printed inputs; packet §2 Rounding",
+      "suggested_fix": "Either print the four estimates for Delta V = E1 to five figures (1.5000, 1.4892, 1.4892, 1.4892; then 0.0108/1.4892 = 0.73%) or compute s181-c3a-fopct from the printed 1.500 and 1.489 (0.74%). Five figures also matches the text, which quotes the error as 0.0108 E1 for the same tilt.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s181/compute/ch18/ch18_01.py",
+      "line": 282,
+      "quote": "val.add(\"s181-p3-U\", \"0.100\")\np3_dv = 0.100\nval.add(\"s181-p3-dv\", \"0.100\")\nval.add(\"s181-p3-shift\", \"0.0500\")",
+      "problem": "Two answers are typed into the script as strings instead of computed: the first-order shift of P18.3 (0.0500 eV) and of P18.5 (0.025 eV, line 311). Delta V of P18.3 is also typed separately from the voltage it comes from (e times 0.100 V), and no assert ties the shifts to Delta V/2. Changing an input would leave the printed answer unchanged.",
+      "rule": "CLAUDE.md hard rule 1 (answers computed by the section's script); spec/style_guide.md §12",
+      "suggested_fix": "Set p3_U = 0.100 (V) and p3_dv = p3_U (eV, e times U), print both with sig(); compute s181-p3-shift = sig(p3_dv / 2, 3) and s181-p5-shift = sig(p5_dv / 2, 2) from p5_dv = 0.050.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s181/src/ch18_01_solutions.tex",
+      "line": 13,
+      "quote": "$E_1=h^2/(8m_\\mathrm{e}L^2)=\\SI{\\val{s181-p2-E1J}}{\\joule}$, and dividing by $e=\\SI{\\val{s181-p2-e}}{\\coulomb}$ gives $E_1=\\SI{\\val{s181-p2-E1-4}}{\\electronvolt}$",
+      "problem": "P18.2's box length is 1.00 nm (three figures), but the solution prints E1 to five figures in joules (6.0247 x 10^-20 J) and four in eV (0.3760 eV, then 0.3810 eV), and prints e to ten figures (1.602176634 x 10^-19 C) against the book's four-figure convention for constants. The extra digits exist only so that the difference 0.3810 - 0.3760 eV keeps two figures.",
+      "rule": "spec/formatting.md §7 (significant figures follow from the inputs; 1.00 counts as three); brief: constants to four figures in text unless a chain needs more",
+      "suggested_fix": "Print E1 = 6.02 x 10^-20 J, e = 1.602 x 10^-19 C, E1 = 0.376 eV, the trial energy 1.013 x 0.376 eV = 0.381 eV, and the gap directly as (10/pi^2 - 1)E1 = 0.01321 x 0.376 eV = 4.97 meV (all from the script), so that no difference of rounded values is needed.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s181/src/ch18_01_solutions.tex",
+      "line": 48,
+      "quote": "${}=(\\val{s181-p6-lo}-(\\val{s181-p6-h11}))/(\\val{s181-p6-h12})$ ${}=\\val{s181-p6-c21}$",
+      "problem": "c2/c1 = 0.28 is computed from the rounded root -1.27 eV, so its numerator, -0.07 eV, has one figure; the unrounded root -1.2717 eV gives 0.287, which rounds to 0.29. The printed value follows from the printed inputs but carries one more figure than they justify and misses the true value in its last digit. The same happens in C18.2, where 0.0014% is computed from E = 4.93487 and 4.93480, whose difference has one figure (unrounded: 0.00147%).",
+      "rule": "spec/formatting.md §7 (significant figures follow from the inputs)",
+      "suggested_fix": "P18.6: print the roots to three decimals (-1.272 eV, -0.328 eV) so that c2/c1 = (-1.272 + 1.20)/(-0.25) = 0.29, or print c2/c1 to one figure (0.3). C18.2: print E and pi^2/2 to seven figures (4.934875, 4.934802; 0.0015%) or the percent to one figure (0.001%).",
+      "confidence": "medium"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s181/compute/ch18/ch18_01.py",
+      "line": 140,
+      "quote": "ax.annotate(f\"best Gaussian\\n{neg(sig(e_min, 3))} at {sig(u_min, 3)}\"",
+      "problem": "The figure labels the minimum \"-0.424 at 0.283\" while its caption, the long description and Example 18.1 print the same point as -0.4244 E_h at 0.2829. One quantity appears at two precisions on the same figure.",
+      "rule": "brief: values print the same way; spec/style_guide.md §4",
+      "suggested_fix": "Use sig(e_min, 4) and sig(u_min, 4) in the annotation, or drop the numbers from the label and leave them to the caption.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N6",
+      "category": "units",
+      "severity": "suggestion",
+      "file": "sandboxes/s181/src/ch18_01.tex",
+      "line": 301,
+      "quote": "$H_{11}=\\val{s181-sl-h11}E_1$, $H_{22}=\\val{s181-sl-h22}E_1$ and $H_{12}=\\val{s181-sl-h12}E_1$, and the roots are $E_-=\\val{s181-sl-lo}E_1$",
+      "problem": "Energies in units of E1 print with no space (1.9574E1, -0.3602E1, 0.0432E1; also in the challenges and solutions), while the same section separates a number from its energy unit with a thin space elsewhere (0.0756 E_h, -0.4244 E_h, 0.1801 Delta V). In print, \"1.9574E1\" also reads like a computer exponent.",
+      "rule": "spec/formatting.md §7 (a space separates a number from its unit)",
+      "suggested_fix": "Write \\val{...}\\,E_1 throughout the section, its practice items, challenges and solutions, as for E_h.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s181/compute/ch18/ch18_01.py",
+      "line": 146,
+      "quote": "ax.set_ylim(YMIN, YMAX)",
+      "problem": "Outside my categories: in the rendered Figure 18.1 (print PDF page 16) the y tick label \"-0.6\" sits on the x tick label \"0.00\" at the origin corner, so the two labels touch.",
+      "rule": "spec/figures_and_accessibility.md §3 (labels must not overlap each other or the axes)",
+      "suggested_fix": "Drop the -0.6 tick label (or set yticks to -0.4 ... 0.2), or pad the x tick labels.",
+      "confidence": "medium"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "checker": "numbers",
+  "section": "11.3",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "2148fd21c49a01c9e2199ece8b7fb8e4c4fc341a6f73912ac8f5ee51d8f5a0a1",
+    "spec/style_guide.md": "4c262089ffeca8561ea4b69a81978f702e658eebd32a4b212d777693ea5190ce",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "65d0986ccb1a77c7dd8999b41d99dee633aab5881d597dca7c5fb96fbf9650bf",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "a75fd9395ac28cca76b24aefa0a4ae8e730de72a960cde6ce156f7f285fd94b2"
+  },
+  "checked": "Script rerun from a scratchpad copy (compute/registry.py, registry/data.json, compute/ch11/ch11_03.py): compute/out/ch11_03.tex byte-identical to SB's (187 values), both CSVs identical. Every \\val key used in ch11_03.tex, _practice.tex and _solutions.tex exists; no hand-typed values found (remaining digits are stoichiometric coefficients, step names, exponents, ln 2, 2 pi, the model's 1 + [A]^2 and atom/charge counts in the P11 net-step solution, all checked). Registry use: H2SO4 0.9, KBrO3 0.077, KBr 0.02, malonic acid 0.1, Ce 0.008, ferroin 0.05, periods 1.143 and 0.894 min, kR2 3e6 and kR5 42 M-2 s-1, all read from kinetics.BZ_reaction. N11: the strings 77, 20, 100, 8 mmol L-1 are asserted against the stored values (tolerance 1e-12) and the assertion passes, so they still come from the registry. N1: no R4 constant, Oregonator rate constant or scaled parameter is printed or used (R4 appears in Table 11.x without a constant). N4: the text says only 'current rate constants' / 'evaluated table', never 1972 or an attribution of the constants to FKN. [Br-]crit: kR5[BrO3-] = 42 x 0.077 = 3.234 -> printed 3.2 L mol-1 s-1; 3.2/3e6 = 1.07e-6 -> 1 x 10^-6 mol L-1; one figure is justified by kR2 = 3 x 10^6 (one figure; the true range for 2.5e6-3.5e6 is 0.92e-6 to 1.29e-6), so the packet's 1.1 x 10^-6 would overstate it; units reduce correctly. Your turn 5 x 10^-7, doubled bromate 6.5 -> 2 x 10^-6, KBr ratio 2 x 10^4 all follow from printed inputs. Periods 68.6 s, 53.6 s, about 69 s, 11.4 min for 10 cycles, 8.75 / 11.2 oscillations, 21.8%, Brusselator periods and percentages (0.1%, 0.2% from the printed 7.170, 7.163, 7.157), peaks, about 700 steps per cycle, spike about 1 time unit and 100 points, LV periods 6.4 / 7.4 and 2 pi = 6.3, the hand Euler steps of P11 (exact to five decimals), errors 0.0120 / 0.00223 and ratio 5.4, threshold cases, the artifact challenge (2.4115, 2.4679, 2.4390, increments 0.0564 / 0.0275, ratio 2.1, 336 / 672 steps), the net-step atom and charge balance, and every number in both long descriptions all reproduce.",
+  "not_checked": "kR2 and kR5 against Field 2007 Table 1: the Scholarpedia page still fails with an expired certificate (the chapter registry check could not read it either). The Songsaeng recipe and periods were verified by the chapter registry check and not re-read. The rendered PDF and HTML were not inspected (build checker).",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s113/src/ch11_03_solutions.tex",
+      "line": 33,
+      "quote": "$\\val{s113-plv-v1-a}-\\val{s113-plv-v1-b}+\\val{s113-plv-v1-c}-\\val{s113-plv-v1-d}=\\val{s113-plv-v1-3}$ (prints 1.500 - 1.099 + 2.000 - 2.773 = -0.372; same -0.372 at the second point)",
+      "problem": "The printed value of the conserved quantity, -0.372 at both points, is the sum of terms already rounded to three decimals. From the printed points (3, 4) and (1.44, 4.92) the quantity is -0.3712 and -0.3713, that is -0.371, so a student who evaluates it directly, as the item asks, gets a different last digit from the solution.",
+      "rule": "formatting.md §7 (the script rounds, no re-rounding of intermediates); checker_numbers.md (printed results follow from printed inputs)",
+      "suggested_fix": "Print the four terms to four decimals (1.5000, 1.0986, 2.0000, 2.7726 and 0.7200, 0.3646, 2.4600, 3.1866); both sums are then -0.3712, consistent with the terms and with a direct evaluation.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s113/src/ch11_03.tex",
+      "line": 52,
+      "quote": "about ${\\val{s113-ratio-bro3-m}\\times10^{\\val{s113-ratio-bro3-e}}}$ times more (prints 8 x 10^4)",
+      "problem": "The ratio is computed as 0.077 mol L-1 divided by the already rounded [Br-]crit = 1 x 10^-6, a double rounding. Since [BrO3-]/[Br-]crit = kR2/kR5 exactly, the printed constants give 3e6/42 = 7.1 x 10^4, so the same ratio would print as 7 x 10^4 by the direct route. (The KBr ratio, 2 x 10^4, comes out the same either way.)",
+      "rule": "formatting.md §7 (significant figures follow from the inputs; no re-rounding)",
+      "suggested_fix": "Compute r_bro3 from the unrounded crit (equivalently kR2/kR5) and print 7 x 10^4, or say 'tens of thousands of times more' as the packet suggested.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s113/src/ch11_03.tex",
+      "line": 267,
+      "quote": "3 & \\val{s113-eu-t3} & \\val{s113-eu-x3} & \\val{s113-eu-y3} & $\\val{s113-eu-fx3}$ & \\val{s113-eu-fy3}\\\\ (prints 0.9418, 1.0588, -1.8280, 1.8862)",
+      "problem": "The caption says the rates are evaluated with the values in the same row, but from the printed 0.9418 and 1.0588 the rates are -1.8281 and 1.8863; the script evaluates them with the unrounded values. Rows 0, 1, 2 and 4 reproduce.",
+      "rule": "checker_numbers.md (printed results follow from printed inputs)",
+      "suggested_fix": "Evaluate the table's rates from the four-decimal values the table prints (stepping with the rounded values gives the same [X]n and [Y]n in every row), or print five decimals.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s113/compute/ch11/ch11_03.py",
+      "line": 81,
+      "quote": "VOL_ML = 3                                     # mL, from the entry's conditions",
+      "problem": "The 3 mL batch volume is typed into the script; in the registry it exists only inside the conditions string of recipe_songsaeng ('3 mL in a glass vial'). The value is correct and traceable, but it is the one data value of the section not read from the registry.",
+      "rule": "CLAUDE.md hard rule 1",
+      "suggested_fix": "Read it from the conditions string with an assertion (as for PRINTED_MMOL), or ask the registry agent to add a numeric volume field.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s113/compute/ch11/ch11_03.py",
+      "line": 132,
+      "quote": "val.add(\"s113-yt-bro3\", sig(half * 1000, 2))   # 38.5 -> 39? keep two figures of the input",
+      "problem": "Twenty keys are written but never used (s113-yt-bro3, s113-plv-v1, s113-plv-v2, s113-lc-*, s113-low-dev20, s113-p-pct-un, s113-f2-first, s113-steps-per, and others). One of them would misprint if used: half of 77 mmol L-1 is 38.5 (an exact halving), but the key holds 39.",
+      "suggested_fix": "Remove the unused keys, at least s113-yt-bro3 (or set it to 38.5 if the Your turn is to print the bromate).",
+      "confidence": "high"
+    }
+  ]
+}

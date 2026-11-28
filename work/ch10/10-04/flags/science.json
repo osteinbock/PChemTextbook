@@ -1,0 +1,90 @@
+{
+  "checker": "science",
+  "section": "10.4",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "9b4823455bad91361fc3bab40c412b58abb43dcc8744c58555dee52d883d775b",
+    "spec/style_guide.md": "6c8bcb0a880608112b28147c5a1e78ad3d42060c66567d5a4b66a15dc6a70a27",
+    "spec/formatting.md": "2bb274a1b49b95100d543a16ac8ee086bfd874bef49ded00aa14b669575bb67c",
+    "spec/notation.md": "3a38d1cbad8a2259a85cbc2f08f80b94759bda09c3cd07f0bc1f03677d43461c",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "a75fd9395ac28cca76b24aefa0a4ae8e730de72a960cde6ce156f7f285fd94b2"
+  },
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s104/src/ch10_04.tex",
+      "line": 328,
+      "quote": "The measured \\SI{\\val{s104-n4-Eaf}}{\\kilo\\joule\\per\\mole} lies \\SI{\\val{s104-n4-res}}{\\kilo\\joule\\per\\mole}\nbelow this",
+      "problem": "The 53.7 kJ/mol is not a measured activation energy but R times the E/R of the IUPAC evaluated expression (the text itself calls it \"the evaluated forward rate constant\" four lines earlier). The registry's own note on kinf_iupac says the data sheet ties this temperature coefficient to a temperature-independent recombination rate constant, so the forward E/R is at least partly built from the reverse rate constant and the equilibrium data; the agreement with Delta_rH - RT is then a consistency check of the evaluation rather than an independent \"test\" (line 309: \"puts Eq. ... to the test\").",
+      "rule": "checker_science.md: true as stated",
+      "suggested_fix": "\"The evaluated 53.7 kJ/mol lies 1.1 kJ/mol below this\"; and at line 309 \"puts Eq. ... to a check\" (or \"shows Eq. ... at work\").",
+      "confidence": "medium"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s104/src/ch10_04.tex",
+      "line": 387,
+      "quote": "Solid curve, computed from the evaluated three-parameter expression; dashed line,\n  computed from the evaluated Arrhenius expression for\n  \\val{s104-c-Arr-Tlo}--\\SI{\\val{s104-c-Arr-Thi}}{\\kelvin} (shaded) and extended beyond it",
+      "problem": "The three-parameter expression was fitted to measurements between 195 K and 420 K (text, line 372; registry), but the solid curve is drawn to 1300 K without saying so, while the dashed line is marked as extended. A caption must make sense without the text; as written, a reader takes the curve above 420 K as evaluated data rather than an extrapolation that happens to meet the 1234 K point (and 800 K data within 12%).",
+      "rule": "figures_and_accessibility.md §1 (computed vs measured said in the caption); style_guide.md §11",
+      "suggested_fix": "\"Solid curve, computed from the evaluated three-parameter expression (fitted between 195 and 420 K and extended above)\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s104/src/ch10_04.tex",
+      "line": 399,
+      "quote": "the path with the higher\nbarrier, negligible in the cold, gains faster on heating until it dominates.",
+      "problem": "For k = k1 + k2 with E2 > E1, the higher-barrier path gains share on heating, but it comes to dominate only if its pre-exponential factor is also larger (k2/k1 tends to A2/A1 as T rises). The conclusion that follows (local E_a rises, the plot bends upward) holds without that condition, so only the clause \"until it dominates\" overstates.",
+      "rule": "checker_science.md: true as stated",
+      "suggested_fix": "\"gains faster on heating, and its share of the total grows.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s104/src/ch10_04_practice.tex",
+      "line": 48,
+      "quote": "(b) Evaluate\n$E_\\mathrm{a}$ at \\SI{\\val{s104-T298}}{\\kelvin} and at \\SI{\\val{s104-p1-T}}{\\kelvin}",
+      "problem": "The set gives two different activation energies for OH + CH4 near room temperature without a word on why: P (prc-ch10-arr-percent) uses 14.3 kJ/mol at 298 K from the Berg fit, C (chl-ch10-arr-local) gives 15.2 kJ/mol at 298 K from the IUPAC three-parameter form. Recomputed: over the Berg range (284-341 K) the three-parameter form has a chord slope E/R = 1864 K (15.5 kJ/mol), against 1721 K unweighted and 1706 +/- 35 K from the authors, so the 2024 data and the 2006 evaluation differ in slope by about 8% while agreeing in k at 298 K (6.45 vs 6.40 x 10^-15). The fit's 14.3 kJ/mol agrees with the authors' 14.2 and with IUPAC's Arrhenius 14.05 (+/- 0.8, centered at 250 K), so nothing printed is wrong; a student who works both items may think one is an error.",
+      "rule": "checker_science.md: flag claims the book cannot back / misleading",
+      "suggested_fix": "One clause in the C solution (b): the evaluated form gives 15.2 kJ/mol at 298 K, about 1 kJ/mol above the fit of Figure 10.x to the newer measurements; evaluations and single studies differ by this much.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s104/src/ch10_04.tex",
+      "line": 347,
+      "quote": "${}=\\SI{\\val{s104-o-Ear}}{\\kilo\\joule\\per\\mole}$",
+      "problem": "Outside my categories in part. The reverse barrier of NO + O3 is correct in method (Delta nu_g = 0, so E_a,r = E_a,f - Delta_rH = 10.9 + 199.8; recomputed 210.69), but printing 210.7 kJ/mol implies a precision of 0.1 kJ/mol for a quantity whose forward part carries the evaluation's E/R reliability of +/-200 K, +/-1.7 kJ/mol. The 0.1 kJ/mol rule of formatting.md §7 covers reaction enthalpies, not a derived barrier.",
+      "rule": "formatting.md §7 (significant figures follow from the inputs)",
+      "suggested_fix": "Print \"about 211 kJ/mol\" (sig 3 in the script), keeping the sum shown.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s104/src/ch10_04_practice.tex",
+      "line": 65,
+      "quote": "each uncertain by about\n\\val{s104-w-u1}\\%",
+      "problem": "The value printed is the 286.0 K point's 4.0%; the other six canister-A points carry 4.1-5.1% (0.07/1.40 = 5.0%, 0.05/0.99 = 5.1%). \"About 4.0%\" with two significant figures understates the stated uncertainties.",
+      "rule": "checker_science.md: true as stated",
+      "suggested_fix": "\"each uncertain by 4 to 5%\" from the script (min and max of KU/KB over canister A).",
+      "confidence": "high"
+    }
+  ]
+}

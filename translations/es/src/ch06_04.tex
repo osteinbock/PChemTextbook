@@ -1,0 +1,441 @@
+% Capítulo 06, sección 6.4 Gotas, burbujas y ascenso capilar (traducción al español, 2026-11-24; de book/src/ch06_04.tex, commit 0130b9a0).
+% Cada número llega por \val{s64-...} desde compute/ch06/ch06_04.py, con el punto decimal de la
+% fuente inglesa; la construcción con coma decimal lo cambia.
+\section{Gotas, burbujas y ascenso capilar}\label{sec-ch06-surfaces}
+\keyidea{Toda superficie entre dos fases cuesta energía libre de Gibbs, lo que eleva la presión en
+el interior de las gotas pequeñas, hace subir el agua en los tubos estrechos y obliga a una fase
+nueva a superar una barrera para formarse.}
+El agua de una gota de lluvia de radio \SI{\val{s64-lap-r1}}{\milli\metre} está a una presión
+\SI{\val{s64-lap-dp1}}{\kilo\pascal} mayor que la del aire que la rodea, y en una gota de radio
+\SI{\val{s64-lap-r3}}{\nano\metre} la diferencia alcanza $\val{s64-lap-dp3}\ \mathrm{bar}$. Ambas
+sobrepresiones proceden de la superficie de la gota, que los diagramas de fases de las
+secciones~\ref{sec-ch06-diagrams} a~\ref{sec-ch06-boundaries} dejan de lado, porque tratan cada
+fase como un cuerpo grande con una frontera plana. Para un vaso de precipitados con agua, ese
+tratamiento es preciso, pero para las gotas pequeñas, los tubos estrechos y las burbujas recién
+formadas la superficie importa tanto como el seno de la fase. La superficie explica también por
+qué las nubes, el hielo y las burbujas de vapor no aparecen en el momento en que el diagrama de
+fases lo permite, sino que necesitan un empujón.
+
+\subsection{Tensión superficial}
+
+Las moléculas de un líquido se atraen entre sí, como describe para un par de moléculas de gas la
+curva de energía potencial de la sección~\ref{sec-ch01-real}. Una molécula del interior del líquido
+está rodeada de vecinas por todos lados, mientras que una molécula de la superficie solo tiene
+vecinas a los lados y por debajo. Para agrandar la superficie hay que llevar moléculas desde el
+interior, y cada una de ellas renuncia a parte de sus atracciones. Por eso la energía libre de
+Gibbs de un líquido aumenta en proporción al área de superficie nueva, y a temperatura y presión
+constantes el aumento por unidad de área define la \term{tensión superficial},
+\[
+  \gamma=\left(\frac{\partial G}{\partial A_\mathrm{s}}\right)_{T,p},
+\]
+donde $A_\mathrm{s}$ es el área de la superficie. De forma equivalente, $\gamma\,\mathrm{d}A_\mathrm{s}$
+es el trabajo reversible necesario para agrandar la superficie en $\mathrm{d}A_\mathrm{s}$, un
+trabajo distinto del trabajo de expansión de la sección~\ref{sec-ch02-work}.
+
+La unidad de $\gamma$ es $\mathrm{J\,m^{-2}}$, que equivale a $\mathrm{N\,m^{-1}}$, porque un joule
+es un newton metro. La segunda forma describe la misma magnitud como una fuerza por unidad de
+longitud, y de ella procede el nombre. Una superficie líquida tira de cada metro de su borde con una
+fuerza $\gamma$, dirigida a lo largo de la superficie, y una película, que tiene dos superficies,
+tira con $2\gamma$. Este tirón contrae una gota libre hasta darle forma de esfera, la forma con la
+menor superficie para su volumen. Los valores suelen darse en $\mathrm{mN\,m^{-1}}$.
+
+La tensión superficial mide con qué intensidad se atraen las moléculas de un líquido, como muestran
+los cinco líquidos de la tabla~\ref{tab-ch06-srf-gamma}. El hexano, cuyas moléculas se atraen solo
+mediante fuerzas de dispersión, tiene el valor más bajo. El benceno tiene uno más alto, y el agua,
+con su red de enlaces de hidrógeno, alcanza $\gamma=\SI{\val{s64-gw}}{\milli\newton\per\metre}$ a
+\SI{\val{s64-T}}{\kelvin}. El mercurio, cuyos átomos se mantienen unidos por enlace metálico,
+tiene una tensión superficial \val{s64-hg-water-ratio} veces la del agua. El etanol es la excepción, ya que sus
+moléculas forman enlaces de hidrógeno y, sin embargo, su tensión superficial es menor que la del
+benceno. La razón probable es que en la superficie sus moléculas orientan los grupos OH hacia el
+líquido y los grupos etilo hacia fuera, de modo que la superficie se parece a la de un
+hidrocarburo.
+
+\begin{table}[!tb]
+  \centering
+  \caption{La tensión superficial aumenta con la intensidad de las atracciones entre las moléculas
+  de un líquido. Tensiones superficiales medidas de cinco líquidos a \SI{\val{s64-T}}{\kelvin}.}
+  \label{tab-ch06-srf-gamma}
+  \tablefont
+  \begin{tabular}{@{}lrl@{}}
+    \toprule
+    Líquido & $\gamma$/(\si{\milli\newton\per\metre}) & Atracción principal\\
+    \midrule
+    Hexano & \val{s64-tab-hexane} & dispersión\\
+    Etanol & \val{s64-tab-ethanol} & enlaces de hidrógeno, dispersión\\
+    Benceno & \val{s64-tab-benzene} & dispersión\\
+    Agua & \val{s64-tab-water} & enlaces de hidrógeno\\
+    Mercurio & \val{s64-tab-mercury} & enlace metálico\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{Donde hizo falta, valores interpolados a \SI{\val{s64-T}}{\kelvin} a partir de
+  mediciones a temperaturas cercanas.}
+\end{table}
+
+La tensión superficial disminuye al subir la temperatura, porque el líquido y su vapor se vuelven
+parecidos. El líquido se dilata mientras su vapor se vuelve más denso, de modo que una molécula que
+pasa a la superficie renuncia a menos. Para el agua, $\gamma$ baja de
+\SI{\val{s64-gw-tp}}{\milli\newton\per\metre} en el punto triple, \SI{\val{s64-T-tp}}{\kelvin}, a
+\SI{\val{s64-gw-373}}{\milli\newton\per\metre} a \SI{\val{s64-T-373}}{\kelvin}, unos
+\SI{\val{s64-gw-slope}}{\milli\newton\per\metre} por cada kelvin cerca de la temperatura ambiente.
+A la temperatura crítica, \SI{\val{s64-Tc}}{\kelvin}, el líquido y el vapor se convierten en una
+sola fase (sección~\ref{sec-ch06-diagrams}), la superficie entre ellos desaparece y $\gamma$ se
+anula.
+
+\subsection{Presión en el interior de gotas y burbujas}
+
+El tirón de una superficie curva a lo largo de sí misma comprime todo lo que queda en su interior,
+de modo que la presión dentro de una gota es mayor que la presión fuera. Llamamos $\Delta p$ a la
+diferencia, la presión en el interior menos la presión en el exterior. Para calcularla, dejamos que el radio
+$r$ de la gota crezca en $\mathrm{d}r$ y comparamos el trabajo de la sobrepresión con el costo de
+la superficie nueva, lo que requiere la geometría de una esfera.
+
+\begin{mathnote}
+Una esfera de radio $r$ tiene el área $A_\mathrm{s}=4\pi r^2$ y el volumen $V=4\pi r^3/3$. Según la
+regla de la potencia, que reduce el exponente en uno y multiplica por el exponente anterior, sus
+derivadas respecto de $r$ son $8\pi r$ y $3\times4\pi r^2/3=4\pi r^2$; los factores constantes se
+conservan. Una derivada es el cambio por unidad de aumento de $r$, de modo que un crecimiento en
+$\mathrm{d}r$ añade el área $\mathrm{d}A_\mathrm{s}=8\pi r\,\mathrm{d}r$ y el volumen
+$\mathrm{d}V=4\pi r^2\,\mathrm{d}r$. Al dividir la primera por el segundo se cancelan
+$\mathrm{d}r$, $4\pi$ y una $r$, de modo que
+$\mathrm{d}A_\mathrm{s}/\mathrm{d}V=8\pi r/(4\pi r^2)=2/r$. Por tanto,
+$\mathrm{d}A_\mathrm{s}=(2/r)\,\mathrm{d}V$, y cuanto más pequeña es la esfera, más superficie trae
+consigo cada volumen añadido.
+\end{mathnote}
+
+\begin{derivation}{Presión en el interior de una gota y de una burbuja de jabón}
+\label{der-ch06-srf-laplace}
+Suponemos una gota esférica de radio $r$ en equilibrio con su entorno a temperatura constante, y
+una tensión superficial que no depende de $r$. Dejamos que el radio crezca de forma reversible en
+$\mathrm{d}r$. El líquido del interior empuja la superficie hacia fuera y el entorno se opone, de
+modo que el trabajo neto disponible cuando el volumen crece en $\mathrm{d}V$ es
+$\Delta p\,\mathrm{d}V$, mientras que el área nueva cuesta $\gamma\,\mathrm{d}A_\mathrm{s}$. En el
+equilibrio ambos son iguales, porque una gota con más trabajo disponible del que cuesta su
+superficie nueva crecería, y una con menos se encogería,
+\[
+  \Delta p\,\mathrm{d}V=\gamma\,\mathrm{d}A_\mathrm{s}.
+\]
+Con $\mathrm{d}A_\mathrm{s}=(2/r)\,\mathrm{d}V$, de la “Nota de matemáticas”, esto se convierte en
+$\Delta p\,\mathrm{d}V=(2\gamma/r)\,\mathrm{d}V$, y $\mathrm{d}V$ se cancela en ambos miembros,
+\[
+  \Delta p=\frac{2\gamma}{r}.
+\]
+Las unidades concuerdan, ya que $\mathrm{N\,m^{-1}}$ dividido por $\mathrm{m}$ es
+$\mathrm{N\,m^{-2}}$, es decir, $\mathrm{Pa}$. El mismo argumento vale para una burbuja de gas en
+un líquido, que también tiene una sola superficie, con el gas en el interior.
+
+Una burbuja de jabón es una película delgada de líquido con dos superficies, una hacia el aire del
+interior y otra hacia el aire del exterior. La película es delgada en comparación con $r$, de modo
+que ambas superficies tienen casi el radio $r$ y juntas tienen el área $8\pi r^2$. Un crecimiento
+en $\mathrm{d}r$ añade entonces $16\pi r\,\mathrm{d}r$ de superficie, el doble que para una gota,
+de modo que $\mathrm{d}A_\mathrm{s}=(4/r)\,\mathrm{d}V$ y la sobrepresión se duplica hasta
+\[
+  \Delta p=\frac{4\gamma}{r}.
+\]
+\end{derivation}
+
+Por lo tanto, la sobrepresión en el interior de una gota de líquido o de una burbuja de gas en un
+líquido viene dada por la \term{ecuación de Young-Laplace} (también ecuación de Laplace),
+\begin{equation}
+  \Delta p=\frac{2\gamma}{r},
+  \label{eq-ch06-srf-laplace}
+\end{equation}
+y $\Delta p$ se llama \term{presión de Laplace}. Crece a medida que la gota se encoge, en
+proporción inversa al radio. Para una superficie plana, $r\to\infty$ y $\Delta p\to0$, y por eso
+los diagramas de fases de la sección~\ref{sec-ch06-diagrams} no necesitan ningún término de
+superficie. Una gota de agua de radio \SI{\val{s64-lap-r2}}{\micro\metre} a
+\SI{\val{s64-T}}{\kelvin} mantiene su líquido \SI{\val{s64-lap-dp2}}{\bar} por encima de la presión
+del aire que la rodea. Una burbuja de aire del mismo radio en agua mantiene su aire con la misma
+sobrepresión respecto del agua, porque también tiene una sola superficie. El jabón reduce la
+tensión superficial del agua e impide que una película delgada se rompa durante el tiempo
+suficiente para inflar una burbuja, cuyas dos superficies duplican la sobrepresión.
+
+\begin{misconception}
+\textit{Es tentador imaginar la superficie del agua como una piel elástica estirada.} Una piel
+estirada tira con más fuerza cuanto más se estira, porque el propio material de la piel se deforma
+más. Una superficie líquida tira con la misma $\gamma$ por mucho que se extienda. La superficie
+nueva no está hecha de enlaces estirados, sino de moléculas traídas desde el interior, de modo que
+cada metro cuadrado nuevo cuesta la misma $\gamma$, sea cual sea el área que ya existe. Del
+resultado para la burbuja de jabón de la deducción~\ref{der-ch06-srf-laplace} se sigue una
+consecuencia. Como la película de una burbuja grande no tira con más fuerza que la de una pequeña,
+la sobrepresión $4\gamma/r$ depende solo del radio. Dos burbujas de jabón de radios
+\SI{\val{s64-soap-r1}}{\centi\metre} y \SI{\val{s64-soap-r2}}{\centi\metre} unidas por un tubo no
+terminan con el mismo tamaño, porque la sobrepresión en la pequeña es \val{s64-soap-ratio} veces la
+de la grande. El aire de la burbuja pequeña fluye hacia la grande hasta que la pequeña queda reducida a un casquete
+sobre el extremo del tubo, con una curvatura tan suave como la de la burbuja grande.
+\end{misconception}
+
+\subsection{Ascenso capilar}
+
+El agua en un tubo de vidrio estrecho sube por encima del nivel exterior, mientras que el mercurio
+en el mismo tubo queda por debajo de él (figura~\ref{fig-ch06-srf-capillary}). Tanto el
+\term{ascenso capilar} (también ascensión capilar) del agua como la \term{depresión capilar} del
+mercurio se deducen de la ecuación de Young-Laplace una vez que sabemos cómo se encuentra el
+líquido con el vidrio. El ángulo entre la pared y la superficie del líquido en el punto donde se
+encuentran, medido a través del líquido, es el \term{ángulo de contacto} $\theta$. El agua se
+extiende sobre el vidrio limpio, porque el vidrio atrae sus moléculas al menos con la
+misma intensidad con que se atraen entre sí, y su ángulo de contacto allí es cercano a
+\SI{\val{s64-ex-thw}}{\degree}. El mercurio no se extiende sobre el vidrio, y su ángulo de contacto
+es de unos \SI{\val{s64-thhg}}{\degree}.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch06_04_capillary}{Esquema de dos tubos de vidrio colocados en líquidos: el agua sube
+  por encima del nivel exterior y el mercurio queda por debajo de él.}{Dos paneles. En el panel
+  (a), un tubo de vidrio vertical de radio r está dentro de un vaso de precipitados con agua. Dentro
+  del tubo, el agua está más alta que fuera, en la altura h, y su superficie, el menisco, está
+  curvada hacia abajo en el centro, cóncava hacia el aire. El ángulo de contacto theta, medido a
+  través del agua entre la pared y el menisco, es pequeño. En el panel (b), el mismo tubo está
+  dentro de un vaso de precipitados con mercurio. Dentro del tubo, el mercurio está más bajo que
+  fuera, en la profundidad −h (h se mide hacia arriba y aquí es negativa). Su menisco se abomba hacia
+  arriba como la parte superior de una gota. El ángulo de contacto theta, medido a través del
+  mercurio, es mayor que un ángulo recto.}
+  \caption{Un líquido que moja el vidrio sube en un tubo estrecho, y uno que no lo moja queda
+  empujado hacia abajo. (a) El agua sube hasta la altura $h$ bajo un menisco cóncavo. (b) El
+  mercurio queda a la profundidad $-h$ por debajo del nivel exterior bajo un menisco convexo,
+  porque $h$ se mide hacia arriba y aquí es negativa. El ángulo de contacto $\theta$ se mide a
+  través del líquido, y $r$ es el radio del tubo. Esquema, no a escala. El ángulo de contacto del
+  agua sobre vidrio limpio es cercano a cero y se dibuja mayor para que pueda verse.}
+  \label{fig-ch06-srf-capillary}
+\end{figure}
+
+En un tubo de radio $r$, la superficie del líquido, el menisco, se curva formando parte de una
+esfera. Donde se encuentra con la pared con el ángulo $\theta$, el radio de esa esfera es
+perpendicular al menisco, de modo que forma el mismo ángulo $\theta$ con la horizontal, y su cateto
+horizontal va de la pared al eje del tubo, una longitud $r$. El coseno es el cateto contiguo
+dividido por la hipotenusa, de modo que la esfera tiene el radio $r/\lvert\cos\theta\rvert$, que
+es $r/\cos\theta$ para el agua, cuyo ángulo de contacto es menor que un ángulo recto. Para el agua,
+el menisco es cóncavo, con la concavidad hacia el aire, y la presión más alta está siempre en el lado cóncavo de
+una superficie curva, igual que está en el interior de una gota.
+
+Con el radio $r/\cos\theta$ en la ecuación~\ref{eq-ch06-srf-laplace}, el agua situada justo debajo
+del menisco está a una presión menor que la del aire de encima en
+$2\gamma/(r/\cos\theta)=2\gamma\cos\theta/r$. El agua sube por el tubo hasta que el peso de la
+columna elevada compensa esta diferencia. Una columna de altura $h$ y densidad $\rho$ tiene la masa
+$\rho h$ por unidad de área de su sección transversal, de modo que ejerce sobre su base la presión
+$\rho gh$, donde $g$ es la aceleración de la caída libre. Al igualar $\rho gh=2\gamma\cos\theta/r$
+se obtiene la altura del ascenso,
+\begin{equation}
+  h=\frac{2\gamma\cos\theta}{\rho gr},
+  \label{eq-ch06-srf-rise}
+\end{equation}
+donde $h$ se mide hacia arriba desde el nivel exterior al tubo.
+
+El ascenso crece a medida que el tubo se estrecha, en proporción inversa a su radio, y es grande
+para un líquido de tensión superficial alta y densidad baja. Cuando $\theta$ es un ángulo recto, el
+menisco es plano, $\cos\theta=0$, y el líquido ni sube ni baja. Por encima de ese ángulo,
+$\cos\theta$ y $h$ son negativos, y el líquido desciende hasta la profundidad $-h$, como el
+mercurio, bajo un menisco que se abomba hacia arriba como la parte superior de una gota. La
+ecuación supone que el menisco es parte de una esfera, lo que se cumple cuando el peso del líquido
+no lo aplana. La presión de Laplace del menisco, del orden de $\gamma/r$, debe ser entonces grande
+frente a la presión hidrostática a lo largo de su propia altura, del orden de $\rho gr$, y las dos
+son iguales para $r=\sqrt{\gamma/(\rho g)}$, que para el agua a \SI{\val{s64-T}}{\kelvin} es de
+\SI{\val{s64-caplen}}{\milli\metre}.
+
+\begin{example}{Agua y mercurio en el mismo tubo de vidrio}
+\label{ex-ch06-srf-capillary}
+Un capilar de vidrio limpio de radio \SI{\val{s64-ex-r}}{\milli\metre} está colocado en agua, y
+otro idéntico en mercurio, ambos a \SI{\val{s64-T}}{\kelvin}. Calcule cuánto queda cada líquido,
+dentro del tubo, por encima o por debajo del nivel exterior.
+
+\step{Método} Use la ecuación~\ref{eq-ch06-srf-rise} con las tensiones superficiales de la
+tabla~\ref{tab-ch06-srf-gamma} y los ángulos de contacto dados antes. La densidad del agua es
+\SI{\val{s64-rhow}}{\kilo\gram\per\cubic\metre}, y la del mercurio, su masa molar dividida por su
+volumen molar, es \SI{\val{s64-rhohg}}{\kilo\gram\per\cubic\metre}; $g=\val{s64-g}\
+\mathrm{m\,s^{-2}}$.
+
+\step{Resolución} Para el agua, $\theta=\SI{\val{s64-ex-thw}}{\degree}$ y $\cos\theta=1$, de modo
+que el numerador es $2\gamma=\SI{\val{s64-ex-num-w}}{\newton\per\metre}$. Con
+$r=\val{s64-ex-r-m}\ \mathrm{m}$, el denominador es $\rho gr=\SI{\val{s64-ex-den-w}}{\pascal}$, y
+\begin{eqchain*}
+  h&=\frac{\SI{\val{s64-ex-num-w}}{\newton\per\metre}}{\SI{\val{s64-ex-den-w}}{\pascal}}\eqbreak
+  &=\SI{\val{s64-ex-hw}}{\milli\metre}.
+\end{eqchain*}
+Para el mercurio, $\theta=\SI{\val{s64-thhg}}{\degree}$ y $\cos\theta=-\val{s64-coshg}$, de modo que
+$2\gamma\cos\theta$ ${}=2\times\SI{\val{s64-ghg}}{\milli\newton\per\metre}\times(-\val{s64-coshg})$
+${}=-\SI{\val{s64-ex-num-hg}}{\newton\per\metre}$. El denominador es
+$\rho gr=\SI{\val{s64-ex-den-hg}}{\pascal}$. Por tanto, el mercurio queda
+\SI{\val{s64-ex-hhg}}{\milli\metre} por debajo del nivel exterior, un valor dado con dos cifras
+significativas porque el ángulo de contacto solo se conoce de forma aproximada. Aunque la tensión
+superficial del mercurio es \val{s64-hg-water-ratio} veces la del agua, su alta densidad mantiene
+pequeña su depresión, y la altura que sube el agua es \val{s64-ex-ratio} veces la profundidad que
+baja el mercurio.
+
+\step{Ahora usted} ¿Qué radio, como máximo, debe tener un tubo de vidrio limpio para que el agua a
+\SI{\val{s64-T}}{\kelvin} suba \SI{\val{s64-yt-h}}{\metre}? [Resultado:
+$r=\SI{\val{s64-yt-r}}{\micro\metre}$]
+\end{example}
+
+\subsection{Presión de vapor sobre una superficie curva}
+
+La sobrepresión en el interior de una gota cambia también la facilidad con que se evapora su
+líquido. El potencial químico de un líquido aumenta con la presión en $\Vm\Delta p$, donde $\Vm$ es
+el volumen molar del líquido, casi constante porque un líquido apenas es compresible
+(sección~\ref{sec-ch05-gtp}). En una gota de radio $r$, el líquido está a una presión $2\gamma/r$
+mayor que la del gas que lo rodea, de modo que el potencial químico $\mu_\mathrm{B}(\mathrm{l})$
+del líquido B de la gota supera en $2\gamma\Vm/r$ al que tiene bajo una superficie plana. En el
+equilibrio, el vapor debe tener el mismo potencial químico que el líquido
+(sección~\ref{sec-ch06-criterion}), de modo que el vapor sobre una gota debe estar a una presión
+más alta que sobre una superficie plana.
+
+Para el vapor usamos el potencial químico de un gas ideal,
+$\mu_\mathrm{B}(\mathrm{g})=\mu_\mathrm{B}^\circ+RT\ln(p/p^\circ)$, de la
+sección~\ref{sec-ch05-fugacity}. Sobre una superficie plana, el vapor en equilibrio está a la
+presión de vapor $p^*$ (sección~\ref{sec-ch06-diagrams}), y sobre la gota está a una presión $p$.
+Entre estos dos estados, el potencial químico del vapor difiere en
+$RT\ln(p/p^\circ)-RT\ln(p^*/p^\circ)$, que es $RT\ln(p/p^*)$, porque $\mu_\mathrm{B}^\circ$ se
+cancela y los dos logaritmos se combinan como en la “Nota de matemáticas” de la
+sección~\ref{sec-ch06-boundaries}. Al igualar esto al aumento del potencial químico del líquido se
+obtiene $RT\ln(p/p^*)=2\gamma\Vm/r$, y al dividir por $RT$ se obtiene la \term{ecuación de
+Kelvin},
+\begin{equation}
+  \ln\frac{p}{p^*}=\frac{2\gamma\Vm}{rRT}.
+  \label{eq-ch06-srf-kelvin}
+\end{equation}
+Hemos despreciado el pequeño aumento del potencial químico del líquido causado por el propio cambio
+de la presión de vapor. Para un mismo cambio de presión, el potencial químico del líquido cambia en
+$V_\mathrm{m}(\mathrm{l})\Delta p$ y el del vapor en aproximadamente
+$V_\mathrm{m}(\mathrm{g})\Delta p$, y a \SI{\val{s64-T}}{\kelvin} el volumen molar del agua líquida
+es solo $\val{s64-volratio}$ veces el de su vapor.
+
+Para el agua a \SI{\val{s64-T}}{\kelvin}, con $\gamma=\SI{\val{s64-gw}}{\milli\newton\per\metre}$,
+$\Vm=\val{s64-Vmw}\ \mathrm{cm^3\,mol^{-1}}$ y $RT=\val{s64-RT}\ \mathrm{J\,mol^{-1}}$, la
+combinación $2\gamma\Vm/(RT)$ del segundo miembro de la ecuación de Kelvin es una longitud de
+\SI{\val{s64-LK}}{\nano\metre}, ya que $\mathrm{J\,m^{-2}}$ multiplicado por
+$\mathrm{m^3\,mol^{-1}}$ y dividido por $\mathrm{J\,mol^{-1}}$ deja $\mathrm{m}$. El logaritmo
+$\ln(p/p^*)$ es esta longitud dividida por el radio de la gota, un número puro, como debe ser. Al
+aplicar la exponencial a ambos miembros, lo que deshace el logaritmo
+(sección~\ref{sec-ch02-adiabatic}), se obtiene el propio $p/p^*$. Sobre una gota de radio
+\SI{\val{s64-lap-r2}}{\micro\metre}, la presión de vapor es solo un \val{s64-kel-pct1}\,\% mayor que
+sobre agua plana, pero sobre una gota de radio \SI{\val{s64-lap-r3}}{\nano\metre} es un
+\val{s64-kel-pct2}\,\% mayor, y sobre una de \SI{\val{s64-kel-r3}}{\nano\metre} es
+\val{s64-kel-ratio3} veces la de agua plana. Para una gota grande, $r\to\infty$ y $p\to p^*$. En
+consecuencia, una gota pequeña se evapora en un aire saturado respecto del agua plana. En una
+niebla de gotas de distintos tamaños, el vapor que hay entre ellas se estabiliza a una presión
+superior al valor de equilibrio de las gotas grandes e inferior al de las pequeñas, de modo que las
+gotas grandes crecen a costa de las pequeñas.
+
+\subsection{Por qué una fase nueva necesita un empujón}
+
+Un vapor cuya presión supera la presión de vapor $p^*$ del líquido plano está \term{sobresaturado},
+y el cociente $p/p^*$ se llama su sobresaturación. Según el diagrama de fases, un vapor así debería
+condensarse; sin embargo, sus primeras gotas deben empezar siendo pequeñas, y la ecuación de Kelvin
+dice que una gota pequeña necesita una presión de vapor más alta que una grande. El vapor de agua a
+$p/p^*=\val{s64-S1}$ está en equilibrio solo con gotas de radio
+\SI{\val{s64-nuc-rc1}}{\nano\metre}, y toda gota más pequeña vuelve a evaporarse. La formación de
+una fase nueva empieza con un primer fragmento pequeño de ella, una etapa llamada
+\term{nucleación}, y por eso esta etapa se encuentra con una barrera.
+
+Podemos ver esta barrera en la energía libre de Gibbs de formación de una gota de radio $r$ a
+partir de vapor sobresaturado a temperatura constante. Tratamos la gota como líquido macroscópico más una
+superficie separada. Al pasar una cantidad $\mathrm{d}n$ de B del vapor al líquido macroscópico, $G$
+cambia en
+$[\mu_\mathrm{B}(\mathrm{l})-\mu_\mathrm{B}(\mathrm{g})]\,\mathrm{d}n=-RT\ln(p/p^*)\,\mathrm{d}n$,
+una disminución, porque el potencial químico del líquido plano es igual al del vapor a $p^*$. En
+un vapor lo bastante grande para que una gota no cambie la presión del vapor, esta diferencia se mantiene
+igual mientras la gota se llena, de modo que condensar la cantidad $n$ cambia $G$ en $n$ veces ese
+valor. Una gota contiene la cantidad $n=(4\pi r^3/3)/\Vm$ y tiene la superficie $4\pi r^2$, de modo
+que
+\begin{eqchain}
+  \Delta G(r)&=4\pi r^2\gamma\eqbreak
+  &\quad-\frac{4\pi r^3}{3\Vm}RT\ln\frac{p}{p^*}.
+  \label{eq-ch06-srf-nucleus}
+\end{eqchain}
+El primer término, el costo de la superficie, crece como $r^2$, y el segundo, la ganancia de
+convertir vapor en líquido, es negativo y crece en valor absoluto como $r^3$
+(figura~\ref{fig-ch06-srf-nucleation}). Para una gota pequeña, gana el término de superficie y
+$\Delta G$ aumenta con $r$; para una gota grande, gana el término de volumen y $\Delta G$
+disminuye. Entre ambos casos, $\Delta G$ pasa por un máximo.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch06_04_nucleation}{\val{s64-fig-alt}}{\val{s64-fig-long}}
+  \caption{Una gota nueva debe superar una barrera de energía libre de Gibbs antes de poder crecer,
+  y la barrera se reduce a medida que aumenta la sobresaturación. La gráfica da la energía libre de
+  Gibbs de formación de una gota esférica de agua a partir de vapor sobresaturado a
+  \SI{\val{s64-T}}{\kelvin}, en función de su radio. Se calcula con la
+  ecuación~\ref{eq-ch06-srf-nucleus} con la tensión superficial y el volumen molar medidos del
+  agua, en unidades de $k_\mathrm{B}T=\val{s64-kT-tex}\ \mathrm{J}$. La línea discontinua es el
+  término de superficie, y la de trazo y punto, el término de volumen a $p/p^*=\val{s64-S1}$. La
+  línea continua es su suma a $p/p^*=\val{s64-S1}$, y la punteada, la suma a
+  $p/p^*=\val{s64-S2}$. Los puntos marcan los máximos, en el radio crítico.}
+  \label{fig-ch06-srf-nucleation}
+\end{figure}
+
+\begin{mathnote}
+Una curva suave tiene su máximo donde su pendiente, la primera derivada, es cero
+(sección~\ref{sec-ch01-vdw}), como en el pico de la distribución de velocidades de la
+sección~\ref{sec-ch01-speeds}. Cada término de $\Delta G(r)$ se deriva con la regla de la potencia
+de la primera “Nota de matemáticas” de esta sección.
+\end{mathnote}
+
+Al igualar a cero la pendiente de la ecuación~\ref{eq-ch06-srf-nucleus},
+$\mathrm{d}\Delta G/\mathrm{d}r=8\pi r\gamma$ ${}-(4\pi r^2/\Vm)RT\ln(p/p^*)$ (el factor 3 de
+$\mathrm{d}(r^3)/\mathrm{d}r$ ha cancelado el 3 de $3\Vm$), y dividir por $4\pi r$ se obtiene
+$0=2\gamma$ ${}-(r/\Vm)RT\ln(p/p^*)$. Al despejar $r$ se obtiene el \term{radio crítico},
+\[
+  r_\mathrm{crit}=\frac{2\gamma\Vm}{RT\ln(p/p^*)},
+\]
+que es la ecuación de Kelvin con $r$ despejado. La gota del máximo está en equilibrio con el vapor,
+pero el equilibrio es inestable, como el de una bola colocada sobre la cima de una colina. Una
+gota que pierde una molécula se encoge más, y una que gana una molécula crece. La palabra “crítico”
+no tiene aquí nada que ver con el punto crítico de un fluido (sección~\ref{sec-ch06-diagrams}). Al
+sustituir $r_\mathrm{crit}$ en la ecuación~\ref{eq-ch06-srf-nucleus}, usando
+$RT\ln(p/p^*)/\Vm=2\gamma/r_\mathrm{crit}$ en el segundo término, que se convierte en
+$(4\pi r_\mathrm{crit}^3/3)(2\gamma/r_\mathrm{crit})$ ${}=(8\pi/3)\gamma r_\mathrm{crit}^2$, se
+obtiene la altura de la barrera,
+\begin{eqchain*}
+  \Delta G_\mathrm{crit}&=4\pi\gamma r_\mathrm{crit}^2-\frac{8\pi}{3}\gamma r_\mathrm{crit}^2\eqbreak
+  &=\frac{4\pi}{3}\gamma r_\mathrm{crit}^2,
+\end{eqchain*}
+un tercio del término de superficie a ese radio.
+
+Para el agua a \SI{\val{s64-T}}{\kelvin}, el radio crítico es \SI{\val{s64-LK}}{\nano\metre}
+dividido por $\ln(p/p^*)$. Con una sobresaturación de \val{s64-S1}, la gota crítica, del radio
+\SI{\val{s64-nuc-rc1}}{\nano\metre} hallado antes, contiene unas \val{s64-nuc-N1} moléculas, y la
+barrera es \val{s64-nuc-kT1} veces la energía térmica $k_\mathrm{B}T$. Con una sobresaturación de
+\val{s64-S2}, la gota crítica se reduce a \SI{\val{s64-nuc-rc2}}{\nano\metre} y unas
+\val{s64-nuc-N2} moléculas, y la barrera baja a \val{s64-nuc-kT2}$\,k_\mathrm{B}T$. El movimiento
+térmico da a unas pocas moléculas a la vez energías del orden de $k_\mathrm{B}T$, de modo que una
+barrera de \val{s64-nuc-kT1}$\,k_\mathrm{B}T$ prácticamente nunca se supera. Una de unas pocas
+decenas de $k_\mathrm{B}T$, como la de la sobresaturación más alta, sí puede superarse, porque los
+agregados pequeños se forman y se deshacen con mucha frecuencia. Con qué frecuencia se supera es
+una cuestión de velocidades a la que la termodinámica no responde. Aunque estas estimaciones muestran
+la tendencia, una gota de unas pocas docenas de moléculas difícilmente es una esfera con una
+superficie nítida, y atribuirle la tensión superficial del agua plana es una aproximación burda.
+
+La misma barrera se interpone en el camino de toda fase nueva, no solo de las gotas. El agua
+enfriada por debajo de su punto de fusión debe formar primero un pequeño cristal de hielo, cuya
+superficie hacia el líquido cuesta energía libre de Gibbs, de modo que el agua pura puede seguir
+líquida al enfriarse, como el agua sobreenfriada de la sección~\ref{sec-ch04-entropy}. Un líquido
+calentado por encima de su punto de ebullición debe formar primero una burbuja de vapor, y el vapor
+de una burbuja de radio $r$ debe vencer a la vez la presión externa y la presión de Laplace,
+$p_\mathrm{ex}+2\gamma/r$, antes de que la burbuja pueda crecer. Estos líquidos sobreenfriados y
+sobrecalentados son metaestables en el sentido de la sección~\ref{sec-ch06-criterion}. Persisten no
+porque sean estables, sino porque el primer fragmento pequeño de la fase nueva cuesta más energía
+libre de Gibbs de la que devuelve.
+
+\begin{practice}{Piedras de ebullición y ebullición violenta}
+Una burbuja de vapor de radio \SI{\val{s64-ip-ra}}{\micro\metre} en agua abierta a la atmósfera, a
+\val{s64-atm}~atm, solo puede crecer si el vapor de su interior alcanza esa presión más su presión
+de Laplace. Con la tensión superficial del agua caliente,
+\SI{\val{s64-ip-ga}}{\milli\newton\per\metre}, la suma es \SI{\val{s64-ip-pa}}{\bar}. Las presiones
+de vapor tabuladas muestran que el agua la alcanza a \SI{\val{s64-ip-Ta}}{\kelvin}, es decir,
+\SI{\val{s64-ip-dTa}}{\kelvin} por encima del punto de ebullición normal, \SI{\val{s64-Tb}}{\kelvin}.
+Así, en un matraz limpio y liso, el agua puede calentarse bastante más allá de su punto de
+ebullición hasta que por fin se forma una burbuja que crece violentamente, lo que los químicos
+llaman ebullición violenta (\en{bumping}). Una piedra de ebullición es una piedra porosa cuyos poros
+retienen bolsas de aire. Una bolsa de radio \SI{\val{s64-ip-rb}}{\milli\metre}, por ejemplo, crece
+en cuanto la presión de vapor alcanza como mucho \SI{\val{s64-ip-pb}}{\bar} (el aire que contiene
+ayuda), solo \SI{\val{s64-ip-dTb}}{\kelvin} por encima del punto de ebullición, de modo que las
+burbujas se forman de manera continua y el líquido hierve suavemente.
+\end{practice}
+
+La mayoría de las fases nuevas, sin embargo, no empiezan de la nada. Una mota de polvo, una rayadura en
+una pared de vidrio o una bolsa de gas atrapado ofrecen una superficie sobre la que la fase nueva
+puede empezar como un casquete poco profundo en lugar de una esfera completa. Un casquete curvado
+con el radio crítico contiene muchas menos moléculas que la esfera completa y tiene menos
+superficie, de modo que la barrera es más baja. Esta \term{nucleación heterogénea} sobre una
+superficie ajena es el caso habitual, y la \term{nucleación homogénea}, en el seno de una fase
+limpia, el caso raro. Las gotas de las nubes se forman sobre partículas suspendidas en el aire, el
+hielo de una bandeja del congelador aparece primero en las paredes, y las burbujas de un hervidor suben desde los
+mismos pocos puntos de su fondo.

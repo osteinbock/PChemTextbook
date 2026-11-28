@@ -1,0 +1,173 @@
+{
+ "checker": "science",
+ "section": "20.4",
+ "rule_hashes": {
+  "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+  "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+  "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+  "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+  "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+  "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+  "work/ch20/20-04/packet.md": "221ba772294b59fffc1d3c1e4be60b0000bc5a852e0a1e50168d1df0a497355c",
+  "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+  "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+  "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+  "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+ },
+ "flags": [
+  {
+   "id": "S1",
+   "category": "numbers",
+   "severity": "error",
+   "file": "sandboxes/s204/src/ch20_04.tex",
+   "line": 349,
+   "quote": "more than \\val{s204-ex-tcc2-d} days",
+   "problem": "Outside my categories. 110 h is 4.58 days, which is less than the printed 4.6, and the unrounded chain (16073 s x 2^4.6) gives 4.5 days. So \"more than 4.6 days\" is false.",
+   "suggested_fix": "\"about \\val{s204-ex-tcc2-d} days\"",
+   "confidence": "high"
+  },
+  {
+   "id": "S2",
+   "category": "science",
+   "severity": "should-fix",
+   "file": "sandboxes/s204/src/ch20_04.tex",
+   "line": 109,
+   "quote": "A higher rung also does not guarantee a better bond energy. MP2 gives an atomization energy of \\SI{\\val{s204-de-mp2}}{...}, \\SI{\\val{s204-de-mp2-cc}}{...} above the CCSD(T) value in the same basis, because its errors for the molecule and for the atoms do not cancel exactly.",
+   "problem": "\"Better\" is measured only against CCSD(T), and the error is blamed on MP2. Against the measured 927.0 kJ/mol, MP2/cc-pVTZ (908.8) is closer than CCSD(T)/cc-pVTZ (894.3; lines 273-277). The P20.6 solution gets this right: MP2 overestimates the binding while the incomplete basis underestimates it, so the two errors partly cancel. Lines 273-277 print the MP2 and B3LYP values without saying that they beat CCSD(T). A student is left thinking that MP2 is the method in error here.",
+   "suggested_fix": "Make the point against experiment, for example: in cc-pVTZ the lower rung MP2 lands closer to the measured atomization enthalpy than CCSD(T), because its overestimate of the binding partly cancels the basis error (hedged as in the P20.6 solution). Drop \"because its errors for the molecule and for the atoms do not cancel exactly\".",
+   "confidence": "high"
+  },
+  {
+   "id": "S3",
+   "category": "science",
+   "severity": "should-fix",
+   "file": "sandboxes/s204/src/ch20_04.tex",
+   "line": 170,
+   "quote": "Hartree--Fock makes the bonds of water too short and its angle too wide, while correlated methods and B3LYP come within about a picometer and a degree of experiment.",
+   "problem": "The table's first row contradicts the caption's opening claim: HF/STO-3G makes the bond 3.1 pm too long and the angle 4.45 degrees too narrow. The text (line 193) correctly limits the claim to a large basis.",
+   "suggested_fix": "\"With a large basis, Hartree--Fock makes the bonds of water too short and its angle too wide, ...\"",
+   "confidence": "high"
+  },
+  {
+   "id": "S4",
+   "category": "science",
+   "severity": "should-fix",
+   "file": "sandboxes/s204/src/ch20_04.tex",
+   "line": 431,
+   "quote": "Second, no frequency may be imaginary, which Psi4 marks with an \\texttt{i}.",
+   "problem": "The run's own output (compute/ch20/ch20_04_water.out) prints imaginary-looking values for modes that are not vibrations: the pre-projection modes '45.1198i' and '17.6966i', and four translation/rotation modes '0.0000i ... (TR)'. Only the 'Freq [cm^-1]' row of the 'Vibration 7 8 9' table holds the three vibrations. A student who follows the text will find several i's and wrongly decide that the structure is not a minimum. Also, the output never says 'converged' for the optimization. Convergence shows only as the starred criteria and the 'Final optimized geometry and variables' block, so the first check (line 429) does not tell the student what to look for.",
+   "suggested_fix": "Name the rows to read: the Freq row of the vibration table (Vibrations 7-9), not the pre-projection or translation/rotation lines; and for convergence, the line 'Final optimized geometry and variables'.",
+   "confidence": "high"
+  },
+  {
+   "id": "S5",
+   "category": "science",
+   "severity": "should-fix",
+   "file": "sandboxes/s204/src/ch20_04.tex",
+   "line": 288,
+   "quote": "On logarithmic axes each method rises roughly along a line ... In the small bases the lines flatten, because a fixed overhead of each run dominates there.",
+   "problem": "Figure 20.1 shows sharply kinked lines, not roughly straight ones. Between aug-cc-pVDZ (82 functions) and cc-pVTZ (116), HF jumps from 26 s to 277 s and MP2 from 42 s to 340 s, local slopes of about 6.8 and 6.0. In that segment HF and MP2 are steeper than CCSD(T) (4.7). The jump coincides with the change of basis family (cc-pVTZ is the first set here with f functions), so overhead alone does not explain the shape. The text's later caveat (\"do not form one family\") is right but comes after a description the figure contradicts.",
+   "suggested_fix": "Describe the lines as rising steeply but unevenly, with the largest jump where the basis family changes, and keep overhead as one reason for the flat start (hedged).",
+   "confidence": "medium"
+  },
+  {
+   "id": "S6",
+   "category": "science",
+   "severity": "should-fix",
+   "file": "sandboxes/s204/src/ch20_04.tex",
+   "line": 366,
+   "quote": "On macOS and Linux, run the downloaded file in a terminal with \\texttt{bash} followed by its name, and open a new terminal when it has finished.",
+   "problem": "The interactive Miniforge installer for macOS and Linux first asks the user to accept its license and later asks whether to initialize conda for the shell (the Miniforge README: \"The interactive installation will prompt you to initialize conda with your shell\"). If the student declines or takes the default (no, as I recall the constructor installers default; not verified), 'conda' is not found in the new terminal and step 2 fails. The steps are meant to be complete in themselves.",
+   "suggested_fix": "Add: answer yes to accept the license and yes when asked whether to initialize conda. Optionally, on Windows warn that Notepad may save 'water.in' as 'water.in.txt' (line 376).",
+   "confidence": "medium"
+  },
+  {
+   "id": "S7",
+   "category": "science",
+   "severity": "suggestion",
+   "file": "sandboxes/s204/src/ch20_04.tex",
+   "line": 13,
+   "quote": "or \\val{s204-lead-ratio}\\% of the \\SI{\\val{s204-at-h2o}}{...} needed to take a mole of water molecules apart into atoms",
+   "problem": "The lead compares water's whole correlation energy (780 kJ/mol) with the atomization enthalpy. Most of that energy is still present in the separated atoms; in cc-pVTZ the oxygen atom alone has about 426 kJ/mol. Only about 296 kJ/mol changes on atomization (line 59). A student may read the 84% as the share of the bond energy that HF misses. The paragraph at line 55 corrects this, so this is a framing risk, not an error.",
+   "suggested_fix": "Leave as is, or add one clause there linking the size comparison to the 31% that actually changes.",
+   "confidence": "medium"
+  },
+  {
+   "id": "S8",
+   "category": "science",
+   "severity": "suggestion",
+   "file": "sandboxes/s204/src/ch20_04.tex",
+   "line": 85,
+   "quote": "each from total energies at the structure optimized with the same method and basis",
+   "problem": "Eq. 20.1 defines E_corr at fixed nuclei, but Table 20.1 subtracts the HF energy at the HF minimum from the correlated energy at its own minimum. With Psi4 at one fixed (measured) structure, CCSD(T)/cc-pVTZ minus HF gives -275.1 mE_h, against the table's -274.4. The difference is small and the caption is candid, but it is not the quantity the equation defines.",
+   "suggested_fix": "Optionally add a clause that the geometries differ slightly, so these are within a few tenths of a percent of the fixed-nuclei values.",
+   "confidence": "high"
+  },
+  {
+   "id": "S9",
+   "category": "science",
+   "severity": "suggestion",
+   "file": "sandboxes/s204/src/ch20_04.tex",
+   "line": 56,
+   "quote": "at water's measured structure give the energy needed to separate the molecule into one oxygen and two hydrogen atoms, measured from the bottom of the potential well",
+   "problem": "At the measured structure, each method sits slightly above its own minimum. For HF/cc-pVTZ the gap is 0.66 mE_h (1.7 kJ/mol: Psi4 -76.057112 against the CCCBDB minimum -76.057770), so 'the bottom of the well' is only approximate. The same wording appears in P20.6. It changes no conclusion.",
+   "suggested_fix": "\"measured from the bottom of the well (at the measured structure, close to each method's minimum)\" or similar.",
+   "confidence": "high"
+  },
+  {
+   "id": "S10",
+   "category": "science",
+   "severity": "suggestion",
+   "file": "sandboxes/s204/src/ch20_04.tex",
+   "line": 144,
+   "quote": "the B3LYP energy of water is $-\\val{s204-b3-e}\\ E_\\mathrm{h}$, $\\val{s204-b3-below}\\ \\mathrm{m}E_\\mathrm{h}$ below the CCSD(T) energy",
+   "problem": "The registry's CCSD(T) totals are frozen core, while B3LYP treats all electrons. Part of the 127.6 mE_h gap is the oxygen core correlation that the CCSD(T) number leaves out. The trap argument stands (B3LYP/cc-pVTZ lies below even the exact nonrelativistic energy, about -76.44 E_h), but the comparison mixes all-electron and frozen-core energies.",
+   "suggested_fix": "Optional: one clause noting that the CCSD(T) total leaves the core uncorrelated. Do not add hedges beyond that.",
+   "confidence": "medium"
+  },
+  {
+   "id": "S11",
+   "category": "science",
+   "severity": "suggestion",
+   "file": "sandboxes/s204/src/ch20_04.tex",
+   "line": 151,
+   "quote": "judged not by their total energies but rather by differences, such as bond lengths and reaction energies",
+   "problem": "A bond length is not an energy difference. It is the position of the minimum, which depends only on how the energy changes with structure. The intended point (only relative energies and the shape of the surface matter) is right, but the example is misfiled.",
+   "suggested_fix": "\"by energy differences and by the shape of the energy surface, such as reaction energies and bond lengths\"",
+   "confidence": "medium"
+  },
+  {
+   "id": "S12",
+   "category": "science",
+   "severity": "suggestion",
+   "file": "sandboxes/s204/src/ch20_04.tex",
+   "line": 247,
+   "quote": "It seems natural to expect that a perfect calculation would reproduce the bands a spectrometer records.",
+   "problem": "Taken literally, the 'wrong idea' is true: an exact surface with an anharmonic vibrational treatment does reproduce the bands. The reply is about harmonic frequencies, so the box could teach that calculations can never give fundamentals.",
+   "suggested_fix": "\"... that a perfect calculation of the harmonic frequencies would reproduce ...\" (or say once that the error lies in the harmonic step, not in the electronic structure).",
+   "confidence": "low"
+  },
+  {
+   "id": "S13",
+   "category": "notation",
+   "severity": "suggestion",
+   "file": "sandboxes/s204/src/ch20_04.tex",
+   "line": 264,
+   "quote": "Each free atom carries an enthalpy of $\\tfrac{5}{2}RT$, its translational energy of $\\tfrac{3}{2}RT$ plus $RT$",
+   "problem": "In this section R means the gas constant (in RT, here and in P20.6) while R_e is the bond length, which comes from 19.1's R for internuclear distance. Bare R never appears as a distance here, and the subscript separates them the way k and k_B are separated, so I judge it acceptable. But notation.md §8 lists no rule for R, and the packet's own collision note ('R never the gas constant here') conflicts with its §12. Also, the extra RT (pV for an ideal gas) is not named.",
+   "suggested_fix": "Keep RT; propose an R / R_e line for notation.md §8. Optionally write \"plus $pV=RT$\".",
+   "confidence": "medium"
+  },
+  {
+   "id": "S14",
+   "category": "science",
+   "severity": "suggestion",
+   "file": "sandboxes/s204/src/ch20_04.tex",
+   "line": 460,
+   "quote": "Every number in this section is the end of a chain of stated approximations",
+   "problem": "The section also prints measured structures, spectra, enthalpies and timings, which are not the end of a chain of approximations.",
+   "suggested_fix": "\"Every computed number in this section ...\"",
+   "confidence": "high"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+  "checker": "build",
+  "section": "Chapter 21",
+  "scope": "Build checker (Opus 5.5, claude-opus-5-5), 2026-11-22, about 01:13-01:30 ET, sandbox sandboxes/v2c21 (short book, Chapter 21 only). Audited the existing outputs, no rebuild: every input is older than the outputs (latest src/ch21_02.tex 00:45:13, compute/out/ch21_* 00:45:46, figures 21:22 on 11-21; print build 00:59:37, 58 pages; HTML build finished 01:09:42, LaTeXML Status:conversion:1; only src/credits.tex, data.tex and frontmatter_constants.tex are newer, and those are written by the build itself). Checks: book_print.log has no undefined or multiply defined references, no Overfull boxes and no errors; veraPDF 1.30.4 PDF/UA-2: PASS; tools/column_gaps.py on the whole PDF: 0 columns. axe-core 4.14 (tools/axe/headless_axe.mjs with audit_all.js) on all 30 HTML pages at 320 and 1000 px, details closed and open, 120 runs: 0 violations; page overflow at 320 px on Ch21.S2 only. tools/v2_reflow_check.py on Ch21, Ch21.S1-S3, Ch21.Sx1, Ch21.Sx2, Chx6, Chx6.Sx1, Chx3.Sx4, Chx7, idx: FAIL 1, OVERHANG 2, OK-SCROLL 2, 1 page with page-level overflow (Ch21.S2). The same check on the v1 build (book/html, Ch21.S1-S3) gives FAIL 0, OVERHANG 2 (the same two: D(C3) quick example, n(A1) align), OK-SCROLL 1 (Table 21.4), so the one failure is a regression of the pass-15 join. Fig. 21.2 as \\figimagewide (NEW-ch21-2): in print it spans both columns at the top of p. 5, labels legible, no overlaps, no overfull box; in HTML the figure carries class figwide and its image sits in a focusable div.fig-scroll (role=region, tabindex=0, aria-label) that scrolls 613 px in 298 px at 320 px (OK-SCROLL, the designed behavior from postprocess_html.py) and fits at 1000 px. Changed figure text: Fig. 21.2 alt 132 characters, Fig. 21.1 alt 143 characters with the serial-comma long description, Fig. 21.3 long description (s212-fig-long) shows the new wording, 150 words; all literal Unicode, no TeX residue. Chapter 21 has no data plots, so no CSV. New conceptual items prc-ch21-pgr-concept and prc-ch21-sel-concept: present in print (P21.1 on p. 14, solutions on p. 43) and in HTML as item blocks on Ch21.Sx2 with ids, and the solutions page Chx6.Sx1 links to both. Tables: no table changed beyond the Table 21.2 caption; header rows present (axe). Print rendering of the changed pages 5-8 inspected: the joined D(C2) display fits the print column on p. 7. LaTeXML math-parser warnings (4 kinds) are all at the unchanged reduction formulas of ch21_02.tex:348-356 and 396-401, as in v1. Regression: compare.py, 42 differences, 0 untraced. axe.min.js was copied into html/ for the audit and removed afterward. Not done: PC-224 row headers are deferred by the lead to the infrastructure pass, so not checked here.",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06",
+    "spec/figures_and_accessibility.md": "f0953a02d23e0c7a",
+    "spec/formatting.md": "cac7f46d71128147",
+    "spec/notation.md": "9dbec84246290b16",
+    "spec/style_guide.md": "05672ad60e3a7705",
+    "spec/voice_textbook.md": "b3ccdfd48e042615",
+    "agents/checker_build.md": "366e13353647409f",
+    "agents/flag_schema.json": "68668c2407e70d56"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "error",
+      "file": "sandboxes/v2c21/src/ch21_02.tex",
+      "line": 72,
+      "quote": "\\[\n  \\begin{pmatrix}-a_x\\\\ -a_y\\\\ a_z\\end{pmatrix}\n  =\\begin{pmatrix}-1&0&0\\\\ 0&-1&0\\\\ 0&0&1\\end{pmatrix}\n  \\begin{pmatrix}a_x\\\\ a_y\\\\ a_z\\end{pmatrix}.\n\\]",
+      "problem": "The D(C2) matrix equation, joined onto one line by pass 15, does not fit a 320 px screen: it is 319 px wide in a 298 px column and widens Ch21.S2 to 330 px, so the page scrolls sideways on a phone. The changelog row says it fits 'a 320 px screen (checked in the build)'; it does not. Tool output: 'PAGE OVERFLOW [closed+open] scrollWidth 330 > 320 ... FAIL [closed+open] equation table.ltx_equation.ltx_eqn_table #Ch21.Ex2: widens the page; element 319 px (scroll 319, client 319, right edge 330), container 298 px (right edge 309), viewport 320 px'. The v1 two-line align (book/html Ch21.S2) had no failure. axe also lists Ch21.S2 as the only page with overflow at 320 px.",
+      "rule": "spec/formatting.md (Equations must reflow at 320 px); work/v2/triage/book.md item 15 (break a display only where one line would not fit the print column or a 320 px screen)",
+      "suggested_fix": "Restore the v1 break at the relation sign (v1 ch21_02.tex:72-76: the left column vector alone on line 1, '&\\quad=' and the matrix product on line 2), and correct the pass-15 row of the changelog (and the letter entry, if any) to say the join was tried and does not fit 320 px. Rerun tools/v2_reflow_check.py on Ch21.S2.",
+      "confidence": "high"
+    }
+  ]
+}

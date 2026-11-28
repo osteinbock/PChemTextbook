@@ -1,0 +1,121 @@
+# Implementation record: Codex German audit 2026-11-23
+
+Applied by Claude Opus 5.5 (claude-opus-5-5), 2026-11-23, on OS authorization ("do it"). Scope: the 67 ERROR/SHOULD-FIX groups (I-VII) and the 111 deep high-confidence groups (XII-C, XII-E); BM-08 skipped by OS instruction; XII-D, OPTIONAL and OPEN items not applied. One line per file, written as each file is finished.
+
+- `src/frontmatter_instructors.tex`: applied FM-01, FM-02, FM-04, FM-05; skipped -
+- `src/frontmatter_preface.tex`: applied FM-03, FM-06, FM-07, FM-09; skipped -
+- `backmatter/strings_back.py`: applied BM-01, BM-02, BM-03, E07, BM-04, BM-05, BM-06; skipped -
+- `backmatter/strings_data.py`: applied BM-07, BM-09, BM-10a, BM-10b, BM-10c, BM-11; skipped BM-08 (skipped by OS instruction: both spellings correct)
+- `src/ch00_01.tex`: applied B01, T00-01; skipped -
+- `src/ch00_01_solutions.tex`: applied B02, B03, B04; skipped -
+- `src/ch00_03_solutions.tex`: applied B05; skipped -
+- `strings/ch00_01.py`: applied S00-01; skipped -
+- `strings/ch00_02.py`: applied S00-02; skipped -
+- `src/ch01_02.tex`: applied H06; skipped -
+- `strings/ch01_02.py`: applied S01-01; skipped -
+- `src/ch02_01.tex`: applied H07; skipped -
+- `strings/ch02_01.py`: applied S02-01, L01; skipped -
+- `src/ch03_01.tex`: applied H12; skipped -
+- `src/ch03_01_solutions.tex`: applied T03-01; skipped -
+- `src/ch03_02.tex`: applied H13, M07; skipped -
+- `src/ch03_02_solutions.tex`: applied H14; skipped -
+- `src/ch03_03_solutions.tex`: applied H17; skipped -
+- `src/ch04_01.tex`: applied H19; skipped -
+- `src/ch04_01_solutions.tex`: applied T04-01; skipped -
+- `src/ch04_03.tex`: applied H21; skipped -
+- `src/ch05_04.tex`: applied H28; skipped -
+- `strings/ch05_03.py`: applied S05-01; skipped -
+- `strings/ch05_04.py`: applied H61; skipped -
+- `src/ch06_02_solutions.tex`: applied B07; skipped -
+- `src/ch06_03.tex`: applied C03; skipped -
+- `strings/ch06_02.py`: applied F01; skipped -
+- `strings/ch06_03.py`: applied H62; skipped -
+- `strings/ch06_04.py`: applied S06-01; skipped -
+- `src/ch07_01.tex`: applied T07-01; skipped -
+- `src/ch07_02.tex`: applied T07-02, T07-03, B08, F03; skipped -
+- `src/ch07_03.tex`: applied H36, H38, H41; skipped -
+- `src/ch07_05.tex`: applied H46, H48; skipped -
+- `strings/ch07_04.py`: applied S07-01, S07-02a, S07-02b; skipped -
+- Note (ch05-07): H62 adapted to "Die Kurve weicht höchstens um #16 Prozent von null ab" (the audit wording "Der Betrag der Abweichung" would become the subject of the following "fällt auf #18 Prozent", which is wrong for a magnitude); H48 keeps "(als Bruch geschrieben)" in parentheses.
+- `src/ch08_01.tex`: applied T08-01; skipped -
+- `src/ch08_01_solutions.tex`: applied H53; skipped -
+- `src/ch08_02.tex`: applied C04; skipped -
+- `src/ch08_02_practice.tex`: applied T08-02; skipped -
+- `src/ch08_03.tex`: applied E01, T08-03; skipped -
+- `src/ch08_04.tex`: applied H55, H56, T08-04; skipped -
+- `src/ch08_04_solutions.tex`: applied B09; skipped -
+- `strings/ch08_03.py`: applied S08-01; skipped -
+- `src/ch09_01.tex`: applied H57, H58, T09-01; skipped -
+- `src/ch09_02.tex`: applied T09-02; skipped T09-03 (false positive: "folgt diese Änderung der der freien Reaktionsenthalpie" is demonstrative ("that of"), deleting one "der" would change the meaning)
+- `src/ch09_03.tex`: applied T09-04, H59, H60; skipped -
+- `src/ch09_03_practice.tex`: applied T09-05; skipped -
+- `strings/ch09_02.py`: applied H65; skipped -
+- `src/ch10_02.tex`: applied T10-02; skipped -
+- `src/ch10_02_practice.tex`: applied T10-03; skipped -
+- `src/ch10_02_solutions.tex`: applied H02, S07; skipped -
+- `src/ch10_03.tex`: applied MLT02, T10-04, T10-05; skipped T10-06 (already changed)
+- `src/ch10_04.tex`: applied T10-07; skipped -
+- `src/ch10_05_solutions.tex`: applied H10, H11; skipped -
+- `strings/ch10_02.py`: applied S10-01; skipped -
+- `strings/ch10_03.py`: applied S10-02, S10-03; skipped -
+- `src/ch11_01.tex`: applied H12; skipped -
+- `src/ch11_01_practice.tex`: applied H13; skipped -
+- `src/ch11_02.tex`: applied H15; skipped -
+- `src/ch11_03.tex`: applied B10, F04; skipped T11-01, T11-02 (already changed)
+- `strings/ch11_02.py`: applied F02; skipped -
+- `strings/ch12_02.py`: applied S12-01, S12-02; skipped -
+- `src/ch13_03.tex`: applied H17; skipped -
+- `strings/ch13_04.py`: applied S13-01, S13-02, S13-03a, S13-03b, S13-03c; skipped -
+- `src/ch10_01_practice.tex`: applied -; skipped T10-01 (already changed (Änderungsraten fixed before this run))
+- `src/ch11_03_solutions.tex`: applied -; skipped T11-03 (already changed)
+- Note (ch10-11): H02 uses the QA wording ("entsprechend den zwei signifikanten Stellen von $k$ also"); H15 uses a comma instead of the QA dash (the source uses no parenthetical dashes).
+- `src/ch15_02.tex`: applied H18a, H18b, H19, H21; skipped -
+- `src/ch15_02_solutions.tex`: applied H20; skipped -
+- `src/ch15_03.tex`: applied H22; skipped -
+- `src/ch16_02.tex`: applied MLT06, MLT07, MLT08, MLT09, MLT10, MLT11; skipped -
+- `src/ch16_02_solutions.tex`: applied MLT12; skipped -
+- `src/ch16_03.tex`: applied MLT13, H23; skipped -
+- `strings/ch16_01.py`: applied S16-01; skipped -
+- `src/ch17_03.tex`: applied L03a, L03b, H24, H25, H26a, H26b, H27; skipped -
+- `strings/ch17_02.py`: applied S17-01; skipped -
+- `strings/ch17_03.py`: applied S17-02; skipped -
+- `src/ch18_04.tex`: applied H28; skipped -
+- `strings/ch18_02.py`: applied H29; skipped -
+- `strings/ch18_03.py`: applied S18-01; skipped -
+- `strings/ch18_04.py`: applied S18-02, A01; skipped -
+- `src/ch19_03.tex`: applied A02, A03; skipped -
+- `src/ch19_03_practice.tex`: applied E01; skipped -
+- `src/ch19_04.tex`: applied B11, T19-01; skipped -
+- `src/ch20_02_practice.tex`: applied F05; skipped -
+- `strings/ch20_01.py`: applied E02; skipped -
+- `src/ch21_03.tex`: applied B12, B13; skipped -
+- `src/ch22_03.tex`: applied A04, B14; skipped -
+- `src/ch22_04.tex`: applied A05, B15; skipped -
+- `strings/ch22_01.py`: applied C05; skipped -
+- `src/ch23_01_solutions.tex`: applied B16; skipped -
+- `src/ch23_03.tex`: applied L04; skipped -
+- `src/ch23_03_solutions.tex`: applied B17; skipped -
+- `strings/ch23_01.py`: applied L02; skipped -
+- `src/ch24_01.tex`: applied A06; skipped -
+- `src/ch24_02_solutions.tex`: applied B18, B19; skipped -
+- `src/ch24_03.tex`: applied A07; skipped -
+- `strings/ch24_01.py`: applied A08; skipped -
+- `src/ch25_01_practice.tex`: applied C01; skipped -
+- `src/ch25_01_solutions.tex`: applied C02; skipped -
+- `src/ch25_03.tex`: applied E02; skipped -
+- `src/ch25_03_solutions.tex`: applied E03; skipped -
+- `src/ch25_04.tex`: applied B20; skipped -
+- `src/ch25_04_solutions.tex`: applied E04; skipped -
+- `src/ch26_01.tex`: applied B21; skipped -
+- `src/ch26_02.tex`: applied E05; skipped -
+- `src/ch26_03.tex`: applied B22, B23, B24; skipped -
+- `src/ch27_01.tex`: applied L05, B25, B26; skipped -
+- `src/ch27_02.tex`: applied B27; skipped -
+- Note (ch09): T09-03 not applied (see line above). Note (ch25_04): B20 keeps "also mit" for the second factor.
+- Note (ch07_04.py): S07-01 shortened to "Zwei Phasendiagramme von Benzol und Toluol (feste Temperatur; #0 atm): Die Dampfkurve liegt jeweils ..." because the audit wording made the alt text 172 characters (limit about 150; build error).
+- `strings/ch00_01.py`: applied S00-01 (shortened); skipped -
+- `strings/ch01_02.py`: applied S01-01 (shortened); skipped -
+- `strings/ch12_02.py`: applied S12-01 (shortened), S12-02 (shortened); skipped -
+- `strings/ch18_04.py`: applied S18-02 (shortened); skipped -
+- Note (alt-text length): the audit wording made five alt texts exceed the runner limit (max(160, English+10)): S00-01, S01-01, S12-01, S12-02, S18-02. Each was shortened while keeping the fix (S00-01 "unter den Werten für Wasserstoffbrücke, sichtbares Licht, kovalente Bindung und Verbrennung"; S01-01 "Anteil der Moleküle über #2 m/s"; S12-01 "je Verzehnfachung der Zeit"; S12-02 "synaptischer Spalt: unter einer Mikrosekunde; ein Zentimeter Wasser: Stunden"; S18-02 "Niveaudiagramm ..., der Term ³P in drei ..."). All changed string sections now pass compute/run_de.py.
+- Build check: `build_de.ps1 -Chapters 7,9 -NoHtml -Job de_audit_check` passes (veraPDF PDF/UA-2 PASS, 0 English fallbacks, no LaTeX errors); `numbers_de.py` on all changed chapters: 318 files, 0 problems. HTML and the whole book not rebuilt; nothing committed.

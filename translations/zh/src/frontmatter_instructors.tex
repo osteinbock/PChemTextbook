@@ -1,0 +1,59 @@
+% Front matter, changing this book (simplified-Chinese translation, ZH-T2, 2026-11-26; from book/src/frontmatter_instructors.tex, tag v2.1.1, commit 8ae61457).
+% Technical by request (OS): names the rule files and tools. Paths are those of the English book,
+% relative to the root of the repository (as in the English); added, as in the German and Spanish
+% editions (OS decision 4, 2026-11-24): one sentence with the paths of the Chinese edition. The reader
+% is addressed with 你 where the English addresses the reader (style_zh.md R11: the reader makes a fork
+% in their own account; the heading keeps 你的, R53). GitHub words from termbase_zh_pilot.md F (GitHub
+% Docs zh): 存储库, 复刻, 拉取请求, 议题. DOI and web address from src/frontmatter_version.tex.
+\opchemchapterstar{修改本书}
+
+\noindent 本书的一切都可以由任何人修改：正文、图、数据、章的顺序、符号，以及指导写作的规则，包括文风。
+这一部分介绍本书是怎样组织起来的，以及我们如何与语言模型合作写成本书，以便你用自己选择的模型做同样的事。
+这里提到的所有文件都在本书的 GitHub 存储库中：\url{https://github.com/osteinbock/PChemTextbook}。
+
+\vspace{14pt}% the first heading after the opener loses its space above; this restores it
+\section*{本书的组成}
+
+正文是 \path{book/src/} 中的 \LaTeX{} 文件，每节一个文件，其练习题和解答放在单独的文件中。正文中没有一个数字是手工输入的。
+数据值存放在 \path{book/registry/data.json} 中，每个都附有来源；他人的图片及其许可记录在
+\path{book/registry/images.json} 中。每一节都有一个位于 \path{book/compute/} 的 Python 脚本，它根据数据登记库计算例题、
+答案和数据图，并写入 \path{book/compute/out/}，正文再通过命令 \verb|\val| 从那里读取。因此，修改数据登记库中的一个值并重新运行脚本，
+就会更新所有依赖于它的数字。
+
+同一套源文件生成两个版本。\path{book/build_print.ps1} 用 Lua\LaTeX{} 排版出带标签的 PDF，并用 veraPDF 按 PDF/UA-2
+进行检查；\path{book/build_html.ps1} 用 La\TeX ML 把同样的文件转换为带 MathML 的 HTML 版，再用 axe-core 检查，包括在
+320 像素宽的屏幕上的重排。构建脚本是为 Windows 编写的，需要脚本中列出的免费程序。重新构建并不快：在一台普通笔记本电脑上，
+完整构建全书的 PDF 版和 HTML 版可能需要几个小时。中文版位于 \path{translations/zh/}：正文在 \path{src/}，图中的文字在
+\path{strings/}，术语库和体例规则在 \path{spec/}；\path{build_zh.ps1} 用英文版脚本计算出的数字构建中文版（说明见
+\path{BUILD.md}）。
+
+\section*{规则文件}
+
+这些规则是纯文本，既写给人看，也写给模型看。\path{CLAUDE.md} 是入口。\path{spec/voice_textbook.md} 描述正文的文风，
+并举例说明哪些要保留、哪些要避免。\path{spec/style_guide.md} 涉及句子、术语、拼写以及正文不得强化的错误观念；\path{spec/formatting.md}
+涉及章和节的结构、栏目类型、公式、数字和单位；\path{spec/figures_and_accessibility.md}
+涉及图、替代文本和图片许可；\path{spec/notation.md} 列出所有符号。对这些文件的每一处修改都连同日期和理由记录在
+\path{spec/CHANGELOG.md} 中。每一节的大纲及其范围和页数预算在 \path{outline/} 中。
+
+\section*{与语言模型合作}
+
+编写本书的智能体各有一项任务，说明见 \path{agents/}。撰写者根据一份简短的任务说明起草一节及其脚本；随后五个检查者各自独立地审读草稿，
+检查科学内容、数字、体例、教学和构建；编辑处理他们的发现；章审读者通读整章。我们使用的任务说明在 \path{work/prompts/}
+中，第~2~版的在 \path{work/v2/prompts/} 中。有几种做法起了决定性作用。
+\begin{itemize}
+\item 布置任务之前，先把规则文件交给模型，要给全文，不要给摘要。
+\item 一次只处理一节，在本书的副本中工作，每次修改后都重新构建。
+\item 绝不让模型输入数字。把数值加入数据登记库，然后计算。
+\item 接受结果之前，让第二个独立的实例检查它。检查者只报告问题；只有编辑修改正文。
+\item 同一个问题再次出现时，修改规则，而不是修改下一份草稿，并记录这一修改。
+\end{itemize}
+模型会自信地犯错。要让一个人担任做决定的编辑，并对照来源核查科学论断、历史事实、引文和图片许可。\path{tools/}
+中的脚本可以帮助完成常规检查，例如用 \path{prose_stats.py} 检查句子长度，用 \path{column_gaps.py} 检查印刷版式。
+
+\section*{制作并分享你的版本}
+
+最简单的起点是复刻（\en{fork}）：在 GitHub 上，同名按钮 \en{Fork} 会把整个存储库复制到你自己的账户中，你可以在那里修改任何内容，
+构建自己的版本。你的复刻保留着与原存储库的关联，因此你以后可以引入我们的修正，也可以通过拉取请求把你的修正提供回来。错误和建议可以提交到存储库的议题列表：\url{https://github.com/osteinbock/PChemTextbook/issues}。
+我们发布的每个版本，连同其 PDF、HTML 版和源文件，都以永久
+DOI 存档于 Zenodo（本版本：\opchemdoiurl{\opchemdoiversion}），因此不用 GitHub 也可以工作。在线版的网址是
+\opchemhtmlurl{}。正文、图和数据汇编可以按照 CC~BY~4.0 重复使用和改编；该许可要求署明本书、提供许可协议的链接，并说明你所作的修改。

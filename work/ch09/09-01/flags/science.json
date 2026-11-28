@@ -1,0 +1,118 @@
+{
+  "checker": "science",
+  "section": "9.1",
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "error",
+      "file": "sandboxes/s91/src/ch09_01.tex",
+      "line": 350,
+      "quote": "Only \\SI{\\val{s91-al-gkg}}{\\mega\\joule} per kilogram, about \\val{s91-al-share}\\% of the electrical energy, is stored as Gibbs energy of the products. The other \\SI{\\val{s91-al-heat}}{\\mega\\joule} leaves as heat in the bath",
+      "problem": "Electrical work minus Gibbs energy (39 MJ/kg) is the work dissipated beyond the minimum. It is not the heat released, because the reaction forms CO2 and takes up T*drS as heat even when run reversibly. From the registry's own JANAF rows at 1233 K, drH = +2196.6 kJ per 4 mol Al (thermoneutral 1.897 V), i.e. 20.4 MJ/kg stored as enthalpy, T*drS = 816 kJ = 7.6 MJ/kg absorbed. So the bath receives about 52 - 20.4 = 32 MJ/kg, not 39. As written, the box treats Gibbs energy as conserved energy (electrical energy = Gibbs stored + heat). It also contradicts the section's own P9.2 solution, which correctly separates 'dissipated beyond the minimum' (W - drG) from 'heat released' (W - drH) and explains that they differ by T*drS.",
+      "rule": "agents/checker_science.md (energy bookkeeping; first law at constant p)",
+      "suggested_fix": "Either call the 39 MJ 'work beyond the minimum, which the products do not store and which is dissipated in the bath' and drop 'leaves as heat', or have the script form drH at 1233 K from the JANAF dHf rows already in the registry and state the net heat released, W - drH (about 32 MJ/kg), which keeps the cryolite molten.",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "error",
+      "file": "sandboxes/s91/src/ch09_01.tex",
+      "line": 14,
+      "quote": "John Frederic Daniell built a cell of this kind in 1836, with zinc sulfate solution inside a porous ceramic jar that stood in copper sulfate solution. Because it used two salt solutions rather than sulfuric acid, it gave off no hydrogen bubbles.",
+      "problem": "(1) The chemistry is wrong. In a zinc-copper cell in acid, the hydrogen bubbles form at the copper, where H+ takes the electrons. Daniell's cell avoided them because the copper stood in copper sulfate, so Cu2+ rather than H+ was reduced there. The zinc side of the 1836 cell held dilute sulfuric acid, so 'rather than sulfuric acid' is not the reason. (2) The 1836 construction is not backed by the history entry's own source. The Linda Hall page (history.daniell-cell-1836) describes the original as zinc sulfate and copper sulfate 'in separate but adjacent jars' joined by a salt bridge, and says the ceramic jar came later. Wikipedia's account of the 1836 paper has an ox-gullet membrane, with zinc in sulfuric acid, and credits the switch to zinc sulfate to Fuller (1853). The primary paper was not read (the writer note says its page refused access). The Atlantic-cable sentence is supported by the source.",
+      "rule": "style_guide.md §10 (history only as a checked source confirms it); figures_and_accessibility.md §1a",
+      "suggested_fix": "State only what the source and the chemistry support. For example: 'John Frederic Daniell built a cell of this kind in 1836, with the copper standing in copper sulfate solution and the zinc kept apart from it by a porous barrier. At the copper, copper ions rather than hydrogen ions took up the electrons, so the cell gave off no hydrogen bubbles and held its voltage steady.' Update the registry history entry to match, or check the 1836 paper.",
+      "confidence": "high"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s91/src/ch09_01.tex",
+      "line": 10,
+      "quote": "The Gibbs energy that the reaction gives up leaves as heat.",
+      "problem": "In the beaker the heat released at constant pressure is -drH (218.3 kJ/mol), not -drG (212.2 kJ/mol). The Gibbs energy is the work that is lost, not the heat. The Worked example says it correctly ('releases its whole reaction enthalpy as heat'), so the lead and the example disagree.",
+      "suggested_fix": "'The energy that the reaction gives up leaves as heat, and the work it could have done is lost.' or simply 'The reaction gives up its energy as heat.'",
+      "confidence": "high"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s91/src/ch09_01.tex",
+      "line": 206,
+      "quote": "A cell potential of about a volt is many times this, and a reaction with such a potential lies far on the side of its products.",
+      "problem": "E here is the potential at the composition the cell holds (zero current, not standard), so a large E says that drG at the present composition is many RT below zero. That means the cell is far from equilibrium, not that the reaction 'lies far on the side of its products'. That equilibrium-position reading holds for E° (through K, which is 9.2's). The RT/F scale also applies to z = 1 only; for z = 2 the corresponding drG is twice as large.",
+      "suggested_fix": "'A cell potential of about a volt is many times this, so the reaction in such a cell is still far from equilibrium, its drG many times RT below zero.' Add 'per electron transferred' or 'with z = 1' to the scale statement.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S5",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s91/src/ch09_01.tex",
+      "line": 337,
+      "quote": "in good agreement with the \\SI{\\val{s91-al-Edoe}}{\\volt} quoted for industrial cells",
+      "problem": "The registry entry (materials.aluminum_smelting.cell_reaction_voltage_doe) is the DOE report's 'theoretical minimum voltage required for the reduction reaction', a computed value, not a measurement on industrial cells. The book's model-data verdict 'in good agreement with' and 'quoted for industrial cells' present one calculation agreeing with another as a check against practice. Industrial cells run at the 4.60 V given two sentences later.",
+      "suggested_fix": "'which matches the 1.2 V that the industry's energy analysis gives as the theoretical minimum'",
+      "confidence": "high"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s91/src/ch09_01.tex",
+      "line": 202,
+      "quote": "A potential is a property of the electrodes, not of how many moles of reaction we choose to count",
+      "problem": "Line 20 says the reading 'belongs to the reaction rather than to the hardware', and line 109 says the sign of E concerns the reaction, 'not the apparatus'. 'A property of the electrodes' contradicts both and also hints at single-electrode potentials, which the text has just called unmeasurable. The point being made is that E is intensive.",
+      "suggested_fix": "'A potential is an intensive property of the cell, like a temperature, and does not depend on how many moles of reaction we choose to count'",
+      "confidence": "medium"
+    },
+    {
+      "id": "S7",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s91/src/ch09_01.tex",
+      "line": 295,
+      "quote": "It flows through the cell much as water flows through a water wheel, which uses up no water, only the height through which the water falls.",
+      "problem": "In this analogy the height stands for the voltage, but a cell does not use up its voltage. E stays nearly constant while the reactants are consumed. Also, mill water drains from an upper pond, which is close to the 'tank' picture the box argues against. The analogy muddles the point that what is used up is the reactants' Gibbs energy.",
+      "suggested_fix": "Drop the water-wheel sentence, or recast it as 'just as a water wheel uses up no water, only the energy the water gives up as it falls'.",
+      "confidence": "low"
+    },
+    {
+      "id": "S8",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s91/src/ch09_01.tex",
+      "line": 55,
+      "quote": "In a cell, oxidation and reduction take place at different electrodes, so the electrons of the reaction must pass through the external wire.",
+      "problem": "The figure draws electron and ion flow arrows through a 'high-resistance voltmeter', and line 143 says that voltmeter 'draws almost no current'. A student may wonder what the arrows show. The figure itself matches its caption and long description in every part (anode/negative zinc on the left, cathode/positive copper on the right, half-reactions, anions toward zinc, cations toward copper, electrons left to right).",
+      "suggested_fix": "Add a clause to the caption: 'the arrows show the directions in which electrons and ions move when the cell delivers a current'.",
+      "confidence": "low"
+    },
+    {
+      "id": "S9",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s91/src/ch09_01.tex",
+      "line": 21,
+      "quote": "This potential is the reaction Gibbs energy per unit of charge passed",
+      "problem": "Sign and per-mole factor dropped: E = -drG/(zF), so the potential is the decrease in Gibbs energy per unit charge, and a positive E goes with a negative drG.",
+      "suggested_fix": "'This potential is the fall in Gibbs energy of the reaction per unit of charge passed'",
+      "confidence": "medium"
+    },
+    {
+      "id": "S10",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s91/src/ch09_01.tex",
+      "line": 338,
+      "quote": "At \\SI{\\val{s91-T}}{\\kelvin} the same reaction would need \\SI{\\val{s91-al-E298}}{\\volt}",
+      "problem": "The 1.711 V comes from JANAF values with solid aluminum (the reference state at 298.15 K), while the displayed reaction forms Al(l). The difference is small, but 'the same reaction' is not quite the same.",
+      "suggested_fix": "'At 298.15 K, with solid aluminum, the reaction would need 1.711 V'",
+      "confidence": "medium"
+    }
+  ]
+}

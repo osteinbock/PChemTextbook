@@ -1,0 +1,141 @@
+{
+  "checker": "numbers",
+  "section": "25.3",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "ce643c2e2a1f3d7fb138af2f83e542e657ff2ce9bf6ff0e6479558d3bc666009",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch25/25-03/packet.md": "1b107fb7fe7685c3698fb7b3f714833dde8e6f4448af46881a8618cfca8d003f",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d",
+    "work/prompts/writer_part5_2026-11-15.md": "85cbd8b2bba39e23f0e170ed1904178f6b95d2f621bc16ccd1cf471aa254f639"
+  },
+  "summary": "Script rerun on a copy (scratch folder with the sandbox registry and book/compute/out): exit 0, compute/out/ch25_03.tex and both CSVs byte-identical to the sandbox. Every \\val key used in the three source files exists (5 written keys unused). Independent recomputation from the registry reproduces Theta_R of all six diatomics, q_R of NH3 (70.95), CH4 (36.69), H2O (43.10), the N2 populations (J = 6 at 11.1%, J = 0-15 for 91.1%), the para fractions (99.79% at 20.37 K, 50.4% at 77.35 K), the largest gap to Woolley Table 12 (0.105 pp), the conversion step (1.4193 kJ/mol) and D2 at 20.37 K (98.01% ortho). Every printed chain checked by hand from its printed inputs; all Answer lines match their solutions. Registry inputs match their entries (dry air 0.78084, Huber-Herzberg constants, JPL NH3, CCCBDB CH4/H2O, NUBASE spins, WebBook saturation rows, Woolley k1). The script asserts the boiling points, Delta_vap H(H2) and the NH3/CH4 constants against Sections 4.2 and 22.2. Registry check N1-N10: none concerns a number here, and the writer and script say so correctly.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s253/src/ch25_03.tex",
+      "line": 426,
+      "quote": "\\val{s253-ip-ratio-pct}\\% more than the $\\val{s253-dvaph-h2}\\ \\mathrm{kJ\\,mol^{-1}}$ needed to boil it",
+      "problem": "Prints \"1.06 kJ/mol, 20% more than the 0.905 kJ/mol\", but 1.06/0.905 = 1.17, so the printed inputs give 17% more. The script rounds the ratio to 1.2 first (s253-ip-ratio, 2 sf) and then takes sig(100 x (1.2 - 1), 1) = 20: a double rounding to one figure that the three-figure inputs do not call for. The registry notes give the same ratio, 1.17.",
+      "rule": "packet §2 (printed results follow from printed inputs); spec/style_guide.md §4 (significant figures the inputs justify)",
+      "suggested_fix": "In the script: val.add(\"s253-ip-ratio-pct\", sig(100 * (ip_heat / float(dvaph) - 1), 2)), which gives 17. Update the writer note's \"20% more\" to match.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s253/src/ch25_03.tex",
+      "line": 183,
+      "quote": "The integral is \\val{s253-f1-r5}\\% low at $T=5\\Theta_\\mathrm{R}$ and \\val{s253-f1-r10}\\% low at $10\\Theta_\\mathrm{R}$",
+      "problem": "The script computes s253-f1-r5/r10 as 100 x (sum/integral - 1): how far the sum lies above the integral (6.9%, 3.4%). Measured against the sum, which is what \"the integral is X% low\" says, the integral is 6.5% low at 5 Theta_R and 3.3% low at 10 Theta_R. The long description of Figure 1 says it correctly (\"6.9 percent above the integral\").",
+      "rule": "checker_numbers.md (printed value matches what it describes)",
+      "suggested_fix": "Either reword to \"The sum lies 6.9% above the integral at T = 5 Theta_R and 3.4% above at 10 Theta_R\", or compute 100 x (1 - t/sum) for the current wording.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s253/src/ch25_03.tex",
+      "line": 107,
+      "quote": "about \\val{s253-n2-lamre} times shorter than the \\SI{\\val{s253-n2-re}}{\\pico\\metre} bond of the molecule",
+      "problem": "Section 19.3 prints the N2 bond length from the same registry entry as 109.8 pm (s193-re-n2, its Table and text at line 226); this section prints it as 110 pm (sig 3 of 109.77) and does not assert against 19.3. A value shared with an earlier chapter must print the same way. With 109.8 pm the ratio becomes 109.8/19.1 = 5.7, not 5.8.",
+      "rule": "work/prompts/writer_part5_2026-11-15.md (values printed by an earlier chapter: same rounding, asserted)",
+      "suggested_fix": "Compute s253-n2-re to one decimal (109.8), assert it equals book_val(\"ch19_03\", \"s193-re-n2\"), and recompute s253-n2-lamre from the printed values.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s253/src/ch25_03_practice.tex",
+      "line": 8,
+      "quote": "Compare each with the Bohr radius,\n\\SI{\\val{s253-p1-a0}}{\\pico\\metre}",
+      "problem": "The Bohr radius prints as 52.9 pm (three figures). The Part V rule is constants at four figures, and Sections 13.4, 14.2, 14.4, 17.1 and 19.2 print it as 52.92 pm (17.2 also has a 52.9). The script does not assert it against an earlier chapter. With 52.92 pm the helium ratio in the solution becomes 50/52.92 = 0.94, not 0.95.",
+      "rule": "work/prompts/writer_part5_2026-11-15.md (constants at four figures; shared values asserted)",
+      "suggested_fix": "addv(\"s253-p1-a0\", A0 * 1e12, 4) with an assert against book_val(\"ch14_04\", \"s144-a0-pm\"); recompute s253-p1-r-e and s253-p1-r-he.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s253/compute/ch25/ch25_03.py",
+      "line": 458,
+      "quote": "near 100 \"\n        \"percent below 30 K, falling to the 25 percent limit by 250 K. ... stays near 100 percent up to about 25 K ... above about 200 K ... Above about T/ΘR = 2 the two run parallel, the sum higher by about one third",
+      "problem": "The alt texts and long descriptions of Figures 1 and 2 carry hand-typed readings of the curves (30 K, 250 K, 25 K, 200 K, T/Theta_R = 2, one third) rather than computed values, and the alt text and long description of Figure 2 disagree with each other (near 100% below 30 K against up to about 25 K; the limit by 250 K against above about 200 K). At 30 K the curve is at 97.0%; at 200 K it is still 26.0%. Axis ranges are fine as typed.",
+      "rule": "CLAUDE.md hard rule 1; spec/figures_and_accessibility.md §5 (numbers in a long description come from the compute script)",
+      "suggested_fix": "Compute the thresholds (for example the temperature where x_para falls below 99% and where it comes within 1 point of 25%, and qsum(1/t) - t at large t for the offset) and use the same numbers in the alt text and long description.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s253/src/ch25_03.tex",
+      "line": 280,
+      "quote": "\\val{s253-tab-h2-th} ... \\val{s253-tab-n2-th} ... \\val{s253-tab-hcl-th}",
+      "problem": "The Theta_R column mixes precisions (85.4, 2.875, 2.080, 2.779, 15.2: three or four figures by the rule 4 if Theta < 10 else 3), and HCl prints as 15.2 K in Table 25.1 but 15.24 K in the Your turn answer of the same section.",
+      "rule": "spec/formatting.md §8 (consistent precision within a column)",
+      "suggested_fix": "Use one rule for the column (for example four figures throughout: 85.35, 2.875, 2.080, 2.779, 15.24), which also makes the table and the Your turn agree for HCl; recompute the q_R column from the printed values.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s253/src/ch25_03.tex",
+      "line": 406,
+      "quote": "agree with the curve within\n  \\val{s253-f2-dev} percentage points",
+      "problem": "The largest gap is 0.105 percentage points (Woolley Table 12, all 21 rows), printed as 0.10; \"within 0.10\" is then slightly less than the computed gap. The same phrase is in the long description.",
+      "rule": "checker_numbers.md (printed value matches the claim)",
+      "suggested_fix": "Print the bound to one figure (\"within 0.1 percentage point\") or round the bound up.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s253/src/ch25_03.tex",
+      "line": 427,
+      "quote": "Even without a catalyst, about \\val{s253-ip-rate}\\% of the molecules\nin the liquid convert per hour at first, and the heat released by the conversion boils off about\n\\val{s253-ip-boil}\\% of the liquid per hour.",
+      "problem": "The 0.64% per hour comes from Woolley's measured k1 and the 1.0% per hour boil-off is computed by the script from k1, the rigid-rotor step and Delta_vap H (the registry notes say no boil-off figure was found in a source); the sentence does not say which is measured and which is computed.",
+      "rule": "packet §2 (measured, computed by our script, or computed elsewhere: text says which)",
+      "suggested_fix": "Add a few words, for example \"the measured rate of the uncatalyzed conversion, about 0.64% ... per hour at first, would by our estimate boil off about 1.0% ...\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "N9",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s253/compute/ch25/ch25_03.py",
+      "line": 28,
+      "quote": "The registry notes' In practice calculation used B_0 and D (1417.0 J/mol); this script keeps the\nchapter's rigid-rotor convention with B_e (2.7 percent higher step) and says \"rigid-rotor levels\".",
+      "problem": "The docstring and several value comments are stale: the code uses B_0 for H2 (line 150), giving a step of 1.419 kJ/mol (0.16% above the registry's 1417.0 J/mol, not 2.7%); comments still give 1.456 and 1.09 kJ/mol, 87.6 K, 1.88, j90 = 14, 4.652e-26 and 6.647e-27, while the script prints 1.419, 1.06, 85.4, 1.92, 15, 4.651 and 6.646. Nothing printed is wrong, but an editor reading the comments would be misled.",
+      "rule": "checker_numbers.md (script documents its handling of the registry findings)",
+      "suggested_fix": "Update the docstring paragraph to the B_0 convention for H2 and refresh or drop the stale value comments.",
+      "confidence": "high"
+    },
+    {
+      "id": "N10",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s253/src/ch25_03.tex",
+      "line": 184,
+      "quote": "at $T=5\\Theta_\\mathrm{R}$ and \\val{s253-f1-r10}\\% low at $10\\Theta_\\mathrm{R}$",
+      "problem": "The two reduced temperatures at which the script evaluates s253-f1-r5 and s253-f1-r10 are typed in the text, while the third one in the same paragraph (0.5) comes through \\val{s253-f1-half}; a change in the script would not reach the text.",
+      "rule": "CLAUDE.md hard rule 1",
+      "suggested_fix": "Write the 5 and 10 through \\val keys set from the same variables the script uses.",
+      "confidence": "low"
+    }
+  ]
+}

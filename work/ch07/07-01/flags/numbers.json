@@ -1,0 +1,56 @@
+{
+  "checker": "numbers",
+  "section": "7.1",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "c242c0a5c0e9f09982d0f3472698ebb381ab8918e61cfdbc6fc9609693a0289e",
+    "spec/style_guide.md": "f509b7da681d6e27c1fabf72bbe6b6095e60e4c6435c8eeda2dd7735cb86a0ea",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_numbers.md": "8c4424b43e9d5a13994bd40177ac9f124cceb39339e5df25a81149754eefcc6d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v2.md": "9e6dd51c85e253d51087055b43449a613a51938da3a5b1f75f394c82cfce3ed2",
+    "work/ch07/07-01/packet.md": "bd82e118b8b60d0d3ccdd508c9c603bc7d7c2f9dafc6413cb851d442c42844f9"
+  },
+  "summary": "Numbers checker, 2026-11-12. compute/ch07/ch07_01.py reruns cleanly and rewrites compute/out/ch07_01.tex byte-identical (132 keys); every \\val key in the section, exercises and solutions exists; no hand-typed values (only counts, 0/1 limits, 10^-6 and 10^5 conversions, and the cross-reference 'Chapter~6'). Writer's registry additions checked against downloaded sources: Onuk et al., Sci. Rep. 15, 29005 (2025) (Europe PMC full-text XML, PMC12334640, CC BY 4.0) Table 1 gives NaCl 16.37 (0.09) / 16.43 (0.12) and MgSO4 -4.74 (0.10) / -4.71 (0.11) at 25 degC, literature columns 16.8 [Zen 1957], 16.620 [Krumgalz, Pogorelsky and Pitzer, JPCRD 25, 663 (1996)], -3.9 [Zen], -3.4 [Chen, Emmet and Millero 1977]; the abstract says every salt except MgSO4 is positive; densities measured 20-40 degC in 5 degC steps at 0.001-0.03 mol/kg with the Debye-Hueckel slope. WebBook CAS 7487-88-9: molecular weight 120.368. 27 CFR 5.1 (proof at 60 degF, twice percent by volume; liter defined at 15.56 degC (60 degF)), 5.65, 30.21 and 30.61 (title) read on LII: every quoted phrase matches. Independent check of the OIML-derived values (V(nA, nB) differentiated numerically in the amounts, not through the script's mass-fraction formulas): V_A* 18.0687, V_B* 58.6893, V_B(inf) 55.126, V_A(inf) 13.794, V_B minimum 53.056 and V_A maximum 18.114 both at x_B = 0.064, slopes 6.600 and -2.829 at x_B = 0.30, Gibbs-Duhem integral 16.7508 at x_B = 0.50, lead mixture 96.548 mL, P1 molar volumes 28.4262/29.2180/30.0135, E2 densities 0.98855/0.98707, In practice water volume 63.43 mL (same at exactly 60 degF): all printed values agree. Values shared with earlier chapters (18.0153, 46.0684, 18.07) print as Chapters 3-6 print them. Registry check findings: N5 (OIML range below 0 degC) is irrelevant because the script evaluates only at 25 and 15.56 degC; N1-N4 concern data 7.1 does not use. Script rounds with sig() for three keys and a local decimal-places helper dec() for the rest, as Chapters 1-6 do; dec() is not a copy of sig().",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s71/src/ch07_01_exercises.tex",
+      "line": 18,
+      "quote": "A chemist dissolves \\SI{\\val{s71-e3-m}}{\\gram} of anhydrous magnesium sulfate in \\SI{\\val{s71-e3-VL}}{\\litre} of water ... Treating both solutions as infinitely dilute",
+      "problem": "5.00 g of MgSO4 in 1.000 L is 0.0415 mol/kg, above the 0.001-0.03 mol/kg range the registry value was measured in, and for a 2:2 salt the Debye-Hueckel limiting slope for volumes (about 8 x 1.868 cm3 L^1/2 mol^-3/2) raises the apparent molar volume by about 3 cm3/mol there, so the real volume change is about -0.07 mL, not the printed -0.197 mL (NaCl: about 1.45 against 1.40 mL). In addition, the source's own Table 1 lists -3.9 and -3.4 beside -4.74 for MgSO4, so three figures (0.197) overstate what the input supports.",
+      "rule": "checker_numbers.md (significant figures; registry value used within its stated conditions); style_guide.md §4",
+      "suggested_fix": "Keep 5.00 g but dissolve it in a large tank (for example 200 L, which brings MgSO4 to about 2 x 10^-4 mol/kg, where the limiting value holds within a few percent; the answer n_B V_B does not depend on the water volume, as the solution already says), and print the two results to two significant figures with sig(..., 2).",
+      "confidence": "medium"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s71/src/ch07_01_solutions.tex",
+      "line": 11,
+      "quote": "together \\SI{\\val{s71-e1-Vsep}}{\\milli\\litre}, so the blend is \\SI{\\val{s71-e1-dV}}{\\milli\\litre} smaller.",
+      "problem": "E7.1 prints V = 1052.2 mL and a contraction of 32.1 mL, but the fit gives V = 1051.93 mL and 1084.26 - 1051.93 = 32.3 mL. The partial molar volumes given to two decimals (17.91 for 17.9057) multiplied by 38.86 mol carry about +-0.2 mL, so the last printed digit of both V (five figures) and the contraction is not supported; a student who keeps n_A = 38.856 gets 1052.1 and 32.2. The script's tolerance (assert ... < 0.5) lets this pass. The Your turn of Example 7.1 has the same issue at a smaller size: printed 517.3 mL and 11.3 mL, fit 517.41 mL and 11.2 mL (the worked example itself agrees with the fit, 579.1 against 579.14).",
+      "rule": "formatting.md §7 (significant figures follow from the inputs); checker_numbers.md",
+      "suggested_fix": "Give V_A and V_B in E7.1 and the Your turn to three decimals (17.906, 54.697; 18.092, 53.302) so that the one-decimal results follow, and tighten the two asserts to 0.05 mL; or print V and the contraction to whole milliliters (1052 mL, 32 mL; 517 mL, 11 mL).",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s71/registry/data.json",
+      "line": 3351,
+      "quote": "\"uncertainty\": \"0.09 (standard error, as printed)\"",
+      "problem": "Table 1 of Onuk et al. does not say what its parenthesized values are; only the caption of Table 2 and the text call the parenthesized values standard errors. The same wording is at line 4581 (MgSO4, 0.10). The values themselves match the source.",
+      "rule": "checker_numbers.md (value supported by its stated source)",
+      "suggested_fix": "\"0.09 (in parentheses in Table 1; the paper calls its parenthesized values standard errors, Table 2 caption)\", and the same for MgSO4.",
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,439 @@
+% Kapitel 24, Abschnitt 24.3 Puls-NMR, MRT und ESR (deutsche Übersetzung, 2026-11-22; aus book/src/ch24_03.tex, commit 976908b).
+% Jede Zahl kommt über \val{s243-...} aus compute/ch24/ch24_03.py; die deutsche Präambel setzt sie
+% mit Dezimalkomma. EPR heißt hier nach der Termbank ESR (EPR einmal genannt); MRI heißt MRT.
+\section{Puls-NMR, MRT und ESR}\label{sec-ch24-pulsed}
+
+\keyidea{Ein kurzer Radiopuls kippt die Nettomagnetisierung, deren abklingendes Signal alle
+Frequenzen zugleich enthält; Relaxationszeiten geben der MRT ihren Kontrast, und dieselbe Physik mit
+Elektronenspins ist die ESR.}
+
+Eine MRT-Aufnahme des Kopfes zeigt graue und weiße Substanz in zwei deutlich verschiedenen
+Grautönen, obwohl kein Farbstoff eine von beiden markiert und beide größtenteils aus Wasser bestehen.
+In einem Gerät mit \SI{\val{s243-B0-src}}{\tesla} beträgt die Zeitkonstante, mit der sich die Wasserprotonen
+von einem Radiopuls erholen, in der weißen Substanz \SI{\val{s243-wm-T1}}{\milli\second} und in der grauen
+Substanz der Großhirnrinde \SI{\val{s243-gm-T1}}{\milli\second}. Die beiden unterscheiden sich um
+den Faktor \val{s243-gw-ratio}, und das Gerät macht aus diesem Unterschied einen Kontrast.
+
+Um zu verstehen, wie das gelingt, verfolgen wir die Protonen durch ein Experiment. Ihr kleiner Überschuss entlang des
+Feldes (Abschnitt~\ref{sec-ch24-nuclear}) summiert sich zu einer Nettomagnetisierung, die ein kurzer
+Radiopuls quer zum Feld kippt, wo sie präzediert und abklingt. Das Signal, das sie induziert, enthält
+alle Frequenzen der Probe zugleich, und eine Fourier-Transformation zerlegt es in ein Spektrum. Die
+Magnetisierung kehrt dann mit zwei charakteristischen Zeiten zurück, die davon abhängen, wie sich das
+Wasser in jedem Gewebe bewegt, und die der MRT ihren Kontrast geben. Ungepaarte Elektronen folgen
+derselben Physik bei weit höherer Frequenz, in der Elektronenspinresonanz.
+
+\subsection{Nettomagnetisierung und rotierendes Koordinatensystem}
+
+Jedes Proton in einem statischen Feld $B_0$ trägt ein magnetisches Moment, das mit der
+Larmor-Frequenz um das Feld präzediert. Etwas mehr Momente liegen entlang des Feldes als entgegengesetzt dazu.
+Über eine Probe addiert, ergeben die Momente die \term{Nettomagnetisierung} $\vect{M}$, das gesamte
+magnetische Moment pro Volumeneinheit. Im Gleichgewicht zeigt $\vect{M}$ entlang des Feldes (der
+$z$-Achse); ihren Betrag $M_0$ legt der Besetzungsüberschuss fest. Eine Komponente quer zum Feld
+hat sie nicht, weil die einzelnen Momente mit zufälligen Phasen präzedieren und sich ihre
+transversalen Anteile aufheben. Wir schreiben $M_z$ für die Komponente von $\vect{M}$ entlang des
+Feldes und $M_{\mathit{xy}}$ für ihre Komponente quer dazu.
+
+Wie das mittlere Moment eines einzelnen Spins bewegt sich die Magnetisierung wie ein klassischer
+Vektor. Weil sie eine Summe über eine enorme Zahl von Kernen ist, ist sie groß genug, um gemessen zu
+werden, und kann in jede Richtung zeigen, nicht nur entlang der Kegel eines einzelnen Spins. In einem
+Feld präzediert sie wie jeder ihrer Anteile mit der Larmor-Frequenz aus Gl.~\ref{eq-ch24-nuc-larmor}.
+Mit den Gewebedaten ist das Feld des Geräts als \SI{\val{s243-B0-src}}{\tesla} angegeben;
+in unseren Rechnungen verwenden wir dafür den Wert \SI{\val{s243-B0}}{\tesla}. Dort ist
+$\nu_\mathrm{L}=\val{s241-gammap-2pi}\ \mathrm{MHz\,T^{-1}}\times\SI{\val{s243-B0}}{\tesla}$
+${}=\SI{\val{s243-nuL}}{\mega\hertz}$; diese Frequenz liegt im Radiofrequenzbereich.
+
+Um $\vect{M}$ zu kippen, erzeugt eine Spule um die Probe ein schwaches Magnetfeld $\vect{B}_1$
+senkrecht zum statischen Feld $\vect{B}_0$. Das Feld $\vect{B}_1$ dreht sich mit der Larmor-Frequenz um die $z$-Achse.
+Für eine kurze Zeit $t_\mathrm{p}$ eingeschaltet, ist dieses Feld ein \term{Radiofrequenzpuls}
+(RF-Puls). Seine Wirkung sehen wir am einfachsten im \opchemterm{rotierenden Koordinatensystem}\index{rotierendes Koordinatensystem}, einem Satz
+von Achsen $x'$, $y'$ und $z$, der sich zusammen mit $\vect{B}_1$ um $z$ dreht. In diesem
+Koordinatensystem steht $\vect{B}_1$ entlang $x'$ still.
+
+Die eigene Drehung des Koordinatensystems nimmt die Präzession um $\vect{B}_0$ heraus; bei Resonanz
+scheint das statische Feld daher zu verschwinden. Dort präzediert $\vect{M}$ allein um $\vect{B}_1$,
+und zwar mit der Kreisfrequenz $\gamma B_1$, die Gl.~\ref{eq-ch24-nuc-larmor} für dieses Feld ergibt.
+In der Zeit $t_\mathrm{p}$ dreht sich die Magnetisierung um den Kippwinkel
+\begin{equation}
+  \theta=\gamma B_1t_\mathrm{p},
+  \label{eq-ch24-pul-angle}
+\end{equation}
+im Bogenmaß, wobei $B_1$ der Betrag von $\vect{B}_1$ ist.
+
+Ein Puls, der die Magnetisierung um $\theta=\pi/2$ dreht, heißt \term{90°-Puls}, und er legt
+$\vect{M}$ in die $x'y'$-Ebene, quer zum Feld (Abbildung~\ref{fig-ch24-pul-frame}). Ein doppelt so
+langer Puls, ein \term{180°-Puls}, stellt die Magnetisierung auf den Kopf, nach $-z$. Mit
+$B_1=\SI{\val{s243-B1}}{\milli\tesla}$, einem typischen Wert für ein Spektrometer (hier gewählt),
+dauert ein 90°-Puls für das Proton
+\begin{eqchain*}
+  t_\mathrm{p}&=\frac{\pi/2}{\gamma B_1}
+  =\frac{\val{s243-pi2}}{\val{s243-gB1-m}\times10^{\val{s243-gB1-e}}\ \mathrm{rad\,s^{-1}}}\eqbreak
+  &=\SI{\val{s243-t90}}{\micro\second}.
+\end{eqchain*}
+Der Puls ist weit kürzer als die Zeit, die die Magnetisierung braucht, um ins Gleichgewicht
+zurückzukehren; während des Pulses dreht sich die Magnetisierung also nur.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch24_03_frame}{Schema des rotierenden Koordinatensystems: Ein Feld B1 entlang x′ dreht
+    die Magnetisierung M aus der z-Achse in die x′y′-Ebene.}%
+    {Schema, nicht maßstabsgetreu, perspektivisch gezeichnet. Die senkrechte Achse z zeigt auf der
+    Seite nach oben, entlang des statischen Feldes B0, das links außerdem als eigener Pfeil nach oben
+    gezeichnet ist. Die Achse y′ zeigt nach rechts, und die Achse x′ zeigt auf den Betrachter zu,
+    nach links unten gezeichnet. Eine blasse Scheibe markiert die x′y′-Ebene quer zum Feld. Das
+    Radiofrequenzfeld B1 ist ein Pfeil entlang x′. Die Magnetisierung M ist zweimal gezeichnet: vor
+    dem Puls als gestrichelter Pfeil entlang z und nach einem 90-Grad-Puls als durchgezogener Pfeil
+    entlang y′, der in der Scheibe liegt. Ein gebogener Pfeil mit der Beschriftung Theta gleich
+    90 Grad führt von der ersten zur zweiten Lage, eine Vierteldrehung um die x′-Achse.}
+  \caption{Im rotierenden Koordinatensystem dreht ein Puls entlang $x'$ den Vektor $\vect{M}$ um
+  $x'$, und ein 90°-Puls hinterlässt ihn quer zum Feld. Das Koordinatensystem dreht sich mit der
+  Larmor-Frequenz um $z$. Darin steht $\vect{B}_1$ also entlang $x'$ still, und das statische Feld
+  $\vect{B}_0$ hat darin keine Wirkung. Gezeichnet ist der Fall eines Kerns mit positivem $\gamma$,
+  etwa \isotope{1}{H}, bei dem das Drehmoment auf $\vect{M}$ diesen Vektor von $z$ in Richtung $y'$
+  führt. Schema, nicht maßstabsgetreu.}
+  \label{fig-ch24-pul-frame}
+\end{figure}
+
+\subsection{Alle Frequenzen in einem Signal}
+
+Nach einem 90°-Puls liegt $\vect{M}$ quer zum Feld und präzediert, vom Labor aus gesehen, mit der
+Larmor-Frequenz um $\vect{B}_0$. Die sich drehende Magnetisierung induziert in der Spule um die Probe
+eine Wechselspannung; ebenso induziert in einem Generator ein Magnet, der sich in einer Spule dreht, eine Spannung. Das Signal
+klingt ab, während die Momente, aus denen $\vect{M}$ besteht, aus dem Takt geraten. Weil kein Feld
+es mehr antreibt, heißt es \term{freier Induktionszerfall}
+(FID).\index{FID|see{freier Induktionszerfall}}
+
+Der Empfänger zieht eine feste Referenzfrequenz ab; das aufgezeichnete Signal schwingt daher mit der
+Frequenz im rotierenden Koordinatensystem. Für eine Protonenart lautet es
+\begin{equation}
+  S(t)=S_0\cos(2\pi\nu t)\,\mathrm{e}^{-t/T_2},
+  \label{eq-ch24-pul-fid}
+\end{equation}
+wobei $S_0$ die Anfangsamplitude ist, $\nu$ die Frequenz dieser Protonen im rotierenden
+Koordinatensystem und $T_2$ eine Zeitkonstante, die der nächste Unterabschnitt erklärt. Das Signal
+beginnt bei $S_0$ und schwingt, und seine Amplitude schrumpft in jeder Zeit $T_2$ um den Faktor e.
+Enthält eine Probe mehrere Protonenarten, jede mit ihrer eigenen chemischen Verschiebung $\delta$
+(Abschnitt~\ref{sec-ch24-shifts}), so ergibt sich nach dem Superpositionsprinzip aus
+Abschnitt~\ref{sec-ch13-waves} eine Summe solcher Terme mit je einem Term bei jeder Frequenz.
+
+Wasser und Fett zeigen, wie eine solche Summe aussieht. In der menschlichen Leber bei
+Körpertemperatur erscheinen die Protonen des Wassers bei $\delta=\val{s243-d-water}$~ppm und die der
+$\mathrm{CH_2}$-Gruppen des Fetts bei \val{s243-d-fat}~ppm. In einem Feld von
+\SI{\val{s243-B0}}{\tesla} und in einem Koordinatensystem, das sich mit der Frequenz von $\delta=0$
+dreht, entspricht eine Verschiebung von 1~ppm einer Frequenz von \SI{\val{s243-nuL}}{\hertz}. Wasser
+schwingt dann mit \SI{\val{s243-nu-water}}{\hertz} und Fett mit \SI{\val{s243-nu-fat}}{\hertz}. Der
+berechnete FID einer Probe mit doppelt so vielen Wasser- wie Fettprotonen
+(Abbildung~\ref{fig-ch24-pul-fid}a) ist ein Gewirr, in dem sich keine der beiden Frequenzen mit dem
+Auge ablesen lässt.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch24_03_fid}{\val{s243-fig2-alt}}{\val{s243-fig2-long}}
+  \caption{Ein freier Induktionszerfall enthält zwei Frequenzen, und seine Fourier-Transformation
+  trennt sie in zwei Linien. (a) Die durchgezogene Kurve zeigt die ersten
+  \SI{\val{s243-f2-tmax}}{\milli\second} des Signals von Wasser- und Fettprotonen bei
+  \SI{\val{s243-B0}}{\tesla}. Es ist in einem Koordinatensystem gezeigt, das sich mit der Frequenz
+  von $\delta=0$ dreht. Wasser- und Fettprotonen stehen im Verhältnis \val{s243-f2-ratio}:1, und
+  beide haben die gewählte Abklingzeit $T_2=\SI{\val{s243-f2-T2}}{\milli\second}$. Die gestrichelte
+  Kurve ist die abklingende Einhüllende. (b) Gezeigt ist seine Fourier-Transformation,
+  Gl.~\ref{eq-ch24-pul-ft}, ausgewertet als diskrete Summe über die gesamte Aufzeichnung von
+  \SI{\val{s243-f2-trec}}{\milli\second}. Die Aufzeichnung ist alle
+  \SI{\val{s243-f2-dt}}{\micro\second} abgetastet. Beide Teilbilder sind aus den Verschiebungen von
+  Wasser und Fett berechnet, die in der menschlichen Leber und in einem Fett-Wasser-Phantom gemessen
+  wurden.}
+  \label{fig-ch24-pul-fid}
+\end{figure}
+
+Um herauszufinden, welche Frequenzen ein Signal enthält, fragen wir, wie viel es von einer
+Testfrequenz $\nu$ enthält. Wir multiplizieren das Signal mit $\cos 2\pi\nu t$ und integrieren über
+die Zeit,
+\begin{equation}
+  F(\nu)=\int_0^{\infty}S(t)\cos 2\pi\nu t\,\mathrm{d}t,
+  \label{eq-ch24-pul-ft}
+\end{equation}
+wobei $F(\nu)$ den Anteil der Frequenz $\nu$ am Signal $S(t)$ misst. Stimmt $\nu$ mit der Frequenz
+einer Komponente überein, so steigen und fallen diese Komponente und der Testkosinus gemeinsam. Ihr
+Produkt ist dann in jedem Augenblick positiv, und das Integral wächst, solange die Komponente
+andauert. Weicht $\nu$ ab, so schwankt das Produkt zwischen positiven und negativen Bögen, die sich
+aufheben, wie das Produkt zweier orthogonaler Funktionen in Abbildung~\ref{fig-ch14-ope-orth}, und
+das Integral bleibt klein.
+
+Wiederholt man dies für jede Testfrequenz $\nu$, so wird aus dem Signal ein Spektrum mit einem
+Maximum bei jeder vorhandenen Frequenz. Diese Operation ist die \term{Fourier-Transformation}. Auf den
+FID aus Abbildung~\ref{fig-ch24-pul-fid}a angewandt, ergibt sie zwei Linien bei \SI{\val{s243-nu-fat}}{\hertz} und
+\SI{\val{s243-nu-water}}{\hertz} (Abbildung~\ref{fig-ch24-pul-fid}b); ihre Flächen stehen im Verhältnis der Fett- und Wasserprotonen.
+
+Die Breite jeder Linie hängt davon ab, wie schnell das Signal abklingt. Eine Komponente, die nur etwa
+$T_2$ lang andauert, lässt sich von Frequenzen, die ihr näher als etwa $1/T_2$ liegen, nicht
+unterscheiden. Für einen exponentiellen Abfall beträgt die Halbwertsbreite $1/(\pi T_2)$, hier
+\SI{\val{s243-f2-width}}{\hertz}. Das ist das NMR-Gegenstück zur Lebensdauerverbreiterung aus
+Abschnitt~\ref{sec-ch22-light}. Weil $T_2$ die Abklingzeit der Amplitude des Signals ist und nicht
+die Lebensdauer einer Besetzung, beträgt die Breite $1/(\pi T_2)$ und nicht $1/(2\pi T_2)$.
+
+Der Kosinus aus Gl.~\ref{eq-ch24-pul-fid} ist für eine Linie oberhalb der Referenzfrequenz derselbe
+wie für eine gleich weit darunter. Ein echtes Spektrometer zeichnet daher auch einen zweiten Kanal gegen eine Referenz
+auf, die um ein Viertel der Periodendauer verschoben ist. In diesem Kanal lautet das Signal
+$S_0\sin(2\pi\nu t)\,\mathrm{e}^{-t/T_2}$. Dieser Sinusanteil hat für Linien oberhalb und
+unterhalb der Referenz entgegengesetzte Vorzeichen; die Kombination beider Kanäle zeigt also, auf
+welcher Seite der Referenz jede Linie liegt. Die Transformation multipliziert das Signal außerdem mit
+$\sin 2\pi\nu t$; so erfasst sie Komponenten, die phasenverschoben beginnen. Die beiden Ergebnisse
+werden mit den komplexen Exponentialfunktionen aus Gl.~\ref{eq-ch14-sch-euler} kombiniert. Ein
+Computer berechnet die Integrale als Summen über das abgetastete Signal. Ein Puls regt alle Protonen
+der Probe zugleich an, und der FID dauert einen Bruchteil einer Sekunde. Das Experiment lässt sich
+daher viele Male wiederholen, und die Signale lassen sich addieren, um ein schwaches Signal aus dem
+Rauschen zu heben. Dieser Vorteil ist der Hauptgrund dafür, dass NMR-Spektrometer Spektren mit Pulsen
+und Fourier-Transformation aufnehmen. Die Spektren aus Abschnitt~\ref{sec-ch24-shifts} wurden auf
+diese Weise aufgenommen, und Folgen mehrerer Pulse führen zur zweidimensionalen NMR.
+
+\subsection{Relaxation nach dem Puls}
+
+Nach einem Puls kehrt $\vect{M}$ auf zwei verschiedene Weisen ins Gleichgewicht zurück. Seine
+Komponente entlang des Feldes wächst wieder gegen $M_0$, während die Spins die Energie, die sie dem
+Puls entnommen haben, an ihre Umgebung abgeben. Das ist die \term{longitudinale Relaxation}, auch
+Spin-Gitter-Relaxation genannt, und sie folgt
+\begin{eqchain}
+  M_z(t)&=M_0-\bigl[M_0-M_z(0)\bigr]\eqbreak
+  &\quad\times\mathrm{e}^{-t/T_1},
+  \label{eq-ch24-pul-t1}
+\end{eqchain}
+wobei $M_z(0)$ der Wert unmittelbar nach dem Puls ist und $T_1$ die longitudinale
+Relaxationszeit\index{T1@$T_1$|see{longitudinale Relaxation}}. Nach einem 90°-Puls ist $M_z(0)=0$ und
+$M_z=M_0(1-\mathrm{e}^{-t/T_1})$; nach einem 180°-Puls ist $M_z(0)=-M_0$ und
+$M_z=M_0(1-2\mathrm{e}^{-t/T_1})$. Bei $t=0$ liefert die Gleichung den Anfangswert. Für Zeiten,
+die viel länger als $T_1$ sind, verschwindet die Exponentialfunktion, und $M_z$ erreicht seinen
+Gleichgewichtswert $M_0$.
+
+Durch die \term{transversale Relaxation}, auch Spin-Spin-Relaxation genannt, klingt die Komponente quer zum Feld
+auf null ab, während die Momente ihre gemeinsame Phase verlieren:
+\begin{equation}
+  M_{\mathit{xy}}(t)=M_{\mathit{xy}}(0)\,\mathrm{e}^{-t/T_2},
+  \label{eq-ch24-pul-t2}
+\end{equation}
+mit der transversalen Relaxationszeit $T_2$\index{T2@$T_2$|see{transversale Relaxation}}. Der
+Phasenverlust erfordert keinen Energieaustausch mit der Umgebung. Benachbarte Spins lassen das lokale
+Feld von Kern zu Kern leicht verschieden ausfallen. Manche Momente präzedieren dann etwas schneller
+als andere, und die Momente fächern sich in der Ebene auf.
+
+Jeder Vorgang, der $M_z$ ins Gleichgewicht zurückführt, bringt auch die Phasen durcheinander, während
+das Auffächern allein auftreten kann. In Flüssigkeiten und im Gewebe ist $T_2$ in der Praxis
+höchstens so lang wie $T_1$, und im Gewebe ist es weit kürzer. Weiße Substanz hat bei
+\SI{\val{s243-B0-src}}{\tesla} die Werte $T_1=\SI{\val{s243-wm-T1}}{\milli\second}$ und
+$T_2=\SI{\val{s243-wm-T2}}{\milli\second}$.
+
+\begin{mathnote}
+Beide Gesetze haben die Form der Relaxation aus Abschnitt~\ref{sec-ch10-sequence}
+(Gl.~\ref{eq-ch10-seq-relax}). Dort schrumpft die Abweichung vom Gleichgewicht in jeder
+Relaxationszeit um den Faktor e, wie ein Reaktant erster Ordnung in jeder Lebensdauer
+(Abschnitt~\ref{sec-ch10-time}). Hier ist die Abweichung $M_0-M_z$ oder $M_{\mathit{xy}}$, und beim
+ersten Gesetz ist sie, als Bruchteil ihres Anfangswerts, die reine Zahl
+$[M_0-M_z(t)]/[M_0-M_z(0)]$ ${}=\mathrm{e}^{-t/T_1}$. Weil der Logarithmus die Exponentialfunktion
+rückgängig macht ($\ln\mathrm{e}^{x}=x$), ist der Logarithmus dieses Bruchteils gleich $-t/T_1$; in
+einem halblogarithmischen Diagramm (Abschnitt~\ref{sec-ch00-calculus}) liegt er also auf einer
+Geraden mit der Steigung $-1/T_1$. Wir logarithmieren das Verhältnis und nicht eine Magnetisierung,
+deren Logarithmus allein keinen Sinn hat.
+\end{mathnote}
+
+Beide Zeiten hängen davon ab, wie schnell sich die Moleküle um einen Spin drehen und diffundieren. Im
+üblichen Bild schwankt das Feld jedes benachbarten Spins, während sich die Moleküle bewegen. Diese
+Schwankungen relaxieren die Spins am wirksamsten, wenn ihre Frequenzen die Larmor-Frequenz
+einschließen. Reines, sauerstofffreies Wasser bei Körpertemperatur hat
+$T_1=\SI{\val{s243-pw-T1}}{\second}$. Die Gehirn-Rückenmarks-Flüssigkeit (Liquor) um das Gehirn
+ist nahezu freies Wasser und kommt diesem Wert mit $T_1=\SI{\val{s243-csf-T1}}{\milli\second}$ bei
+\SI{\val{s243-B0-src}}{\tesla} nahe. Das Wasser der weißen Substanz, das auf Proteine und Membranen trifft,
+relaxiert \val{s243-csf-wm-ratio}-mal so schnell wie der Liquor.
+
+In einem realen Magneten schwankt das Feld außerdem leicht über die Probe, sodass der FID etwas
+schneller abklingt, als es $T_2$ allein bewirken würde. Ein 180°-Puls, den man einige Zeit nach dem
+90°-Puls einstrahlt, dreht den Fächer der Momente um, sodass die Momente, die vorausgeeilt waren, nun
+hinterherlaufen. Weil sie weiterhin schneller präzedieren, holen sie nach einer gleich langen Zeit
+auf, und die Momente laufen wieder im Takt. Die Höhe dieses \opchemterm{Spinechos}\index{Spinecho} fällt nur mit
+$T_2$; deshalb lesen MRT-Geräte ihre Signale als Spinechos aus, wenn sie das wahre $T_2$ brauchen.
+
+Die longitudinale Relaxationszeit wird mit der \term{Inversion-Recovery} gemessen, einer Folge von
+zwei Pulsen im Abstand einer gewählten Verzögerung $t$. Der erste, ein 180°-Puls, kehrt $\vect{M}$
+um, und $M_z$ erholt sich dann während der Verzögerung; ein 90°-Puls dreht, was nachgewachsen ist, in
+die $x'y'$-Ebene. Dort ergibt es einen FID, dessen Höhe mit Vorzeichen gleich $M_z(t)$ ist.
+Wiederholt man die Folge mit mehreren Verzögerungen, so zeichnet man Gl.~\ref{eq-ch24-pul-t1} von
+$-M_0$ bis $M_0$ nach.
+
+\begin{example}{Die longitudinale Relaxation der grauen Substanz}
+\leavevmode\label{ex-ch24-pul-t1}% Label in der ersten Zeile, damit der Titel nicht allein steht
+Ein Inversion-Recovery-Experiment an der grauen Substanz der Großhirnrinde bei
+\SI{\val{s243-B0-src}}{\tesla} verwendet Verzögerungen von \val{s243-ex-t1}, \val{s243-ex-t2},
+\val{s243-ex-t3} und \SI{\val{s243-ex-t4}}{\milli\second}. Als Bruchteile von $M_0$ betragen die
+Signale $\val{s243-ex-sgn1}\val{s243-ex-s1}$; $\val{s243-ex-sgn2}\val{s243-ex-s2}$;
+$\val{s243-ex-sgn3}\val{s243-ex-s3}$ und $\val{s243-ex-sgn4}\val{s243-ex-s4}$. (Die Signale sind aus
+dem hinterlegten $T_1$ der grauen Substanz berechnet, nicht gemessen.) Gesucht sind $T_1$ und die
+Verzögerung, bei der das Signal durch null geht. Warum invertiert man zuerst, statt um 90° zu kippen?
+
+\step{Vorgehen} Nach einem 180°-Puls ergibt Gl.~\ref{eq-ch24-pul-t1} die Beziehung
+$M_z/M_0=1-2\mathrm{e}^{-t/T_1}$; der Bruchteil $(1-M_z/M_0)/2$, also die Abweichung bezogen auf ihren
+Anfangswert $2M_0$, ist daher gleich $\mathrm{e}^{-t/T_1}$. Im halblogarithmischen Diagramm des
+Mathe-Hinweises ist sein Logarithmus eine Gerade, und zwei Punkte legen sie fest.
+
+\step{Lösung} Bei \SI{\val{s243-ex-t1}}{\milli\second} beträgt die Abweichung
+$(1+\val{s243-ex-s1})/2=\val{s243-ex-gap1}$, und bei \SI{\val{s243-ex-t4}}{\milli\second} beträgt sie
+$(1-\val{s243-ex-s4})/2=\val{s243-ex-gap4}$. Ihre Logarithmen, mit einer Schutzstelle, sind
+$-\val{s243-ex-ln1-abs}$ und $-\val{s243-ex-ln4-abs}$; die Steigung beträgt also
+$-(\val{s243-ex-ln4-abs}-\val{s243-ex-ln1-abs})/(\SI{\val{s243-ex-dt}}{\milli\second})$, und es ist
+\[
+  T_1=\frac{\SI{\val{s243-ex-dt}}{\milli\second}}{\val{s243-ex-dln}}=\SI{\val{s243-ex-T1ms}}{\milli\second},
+\]
+also \SI{\val{s243-ex-T1}}{\second} auf die drei signifikanten Stellen der Signale. Das Signal ist
+null, wenn $\mathrm{e}^{-t/T_1}=1/2$ ist, also bei
+$t=T_1\ln 2=\SI{\val{s243-ex-T1ms}}{\milli\second}\times\val{s243-ex-ln2}$ ${}=\SI{\val{s243-ex-null}}{\milli\second}$,
+zwischen der zweiten und der dritten Verzögerung, wo das Signal das Vorzeichen wechselt. Das
+Invertieren verdoppelt den Bereich des Signals, von $-M_0$ bis $M_0$, und der Nulldurchgang allein
+liefert $T_1$, ohne dass man $M_0$ kennen muss.
+
+\medskip
+\step{Jetzt Sie} Das Inversion-Recovery-Signal der weißen Substanz bei \SI{\val{s243-B0-src}}{\tesla}
+geht \SI{\val{s243-yt-null}}{\milli\second} nach dem 180°-Puls durch null. Wie groß ist ihr $T_1$?
+[Ergebnis: \SI{\val{s243-yt-T1}}{\milli\second}]
+\end{example}
+
+\subsection{Bilder aus Kernspins}
+
+Ein Spektrum sagt, welche Frequenzen vorhanden sind, aber ein Bild muss auch angeben, woher jedes
+Signal kommt. Die \term{Magnetresonanztomographie} (MRT; engl. \engl{\textit{magnetic resonance imaging}},
+MRI)\index{MRT|see{Magnetresonanztomographie}} bestimmt den Ort mit einem
+\opchemterm{Feldgradienten}\index{Feldgradient}, einem kleinen, dem statischen Feld überlagerten Feld, das entlang
+einer Richtung $x$ gleichmäßig wächst. Die Larmor-Frequenz wächst dann ebenfalls entlang $x$,
+\begin{equation}
+  \nu(x)=\frac{\gamma}{2\pi}\left(B_0+\frac{\mathrm{d}B}{\mathrm{d}x}\,x\right),
+  \label{eq-ch24-pul-gradient}
+\end{equation}
+wobei $\mathrm{d}B/\mathrm{d}x$ der Gradient ist.
+
+Ein Gradient von \SI{\val{s243-grad}}{\milli\tesla\per\metre} (ein typischer Wert, hier gewählt)
+verschiebt die Frequenz der Wasserprotonen um
+$\val{s241-gammap-2pi}\ \mathrm{MHz\,T^{-1}}\times\SI{\val{s243-grad}}{\milli\tesla\per\metre}$
+${}=\SI{\val{s243-grad-m}}{\kilo\hertz\per\metre}$, also um \SI{\val{s243-grad-cm}}{\kilo\hertz} pro
+Zentimeter. Das ist weit mehr als der Abstand von Wasser und Fett in
+Abbildung~\ref{fig-ch24-pul-fid}. Die Fourier-Transformation des Signals wird dann zu einem Ortsprofil,
+dessen Höhe bei jeder Frequenz die Protonen an der zugehörigen Stelle $x$ zählt. Werden in wiederholten Experimenten Gradienten verschiedener Stärke entlang der
+beiden anderen Richtungen angelegt, so kodieren diese Gradienten
+die beiden anderen Koordinaten und erweitern das Profil zu einem Bild.
+
+Die Helligkeit jedes Punktes hängt von mehr ab als von der Zahl der Protonen dort, weil der zeitliche
+Ablauf der Pulse bestimmt, wie viel von der Magnetisierung jedes Gewebes beim Auslesen des Signals zur
+Verfügung steht. Wiederholen wir 90°-Pulse alle \SI{\val{s243-TR}}{\milli\second}, schneller als
+die vollständige Erholung, so hinterlässt jeder Puls $M_z=0$. Bis zum nächsten Puls ist
+$M_z=M_0(1-\mathrm{e}^{-t/T_1})$ nachgewachsen, wobei $t$ jetzt der Abstand zwischen den Pulsen
+ist. Gewebe mit dem kürzeren $T_1$ ergibt dann das größere Signal. Der Bruchteil beträgt für weiße
+Substanz \val{s243-t1w-wm} und für graue Substanz \val{s243-t1w-gm}; weiße Substanz erscheint also
+heller. Der Liquor erscheint mit \val{s243-t1w-csf} dunkel. Ein Bild, das mit so schnell wiederholten
+Pulsen aufgenommen wird, heißt „$T_1$-gewichtet“.
+
+Erholt sich die Magnetisierung dagegen zwischen den Pulsen vollständig, und wird das Signal
+\SI{\val{s243-TE}}{\milli\second} nach dem Puls ausgelesen, so ergibt Gl.~\ref{eq-ch24-pul-t2} die
+verbleibenden Bruchteile \val{s243-t2w-wm} für weiße Substanz
+($T_2=\SI{\val{s243-wm-T2}}{\milli\second}$), \val{s243-t2w-gm} für graue Substanz
+(\SI{\val{s243-gm-T2}}{\milli\second}) und \val{s243-t2w-csf} für den Liquor
+(\SI{\val{s243-csf-T2}}{\milli\second}). In diesem „$T_2$-gewichteten“ Bild erscheint der Liquor am
+hellsten, und graue Substanz ist heller als weiße, umgekehrt wie im ersten Bild. Ein MRT-Gerät
+unterscheidet die beiden Gewebe demnach ohne jeden Farbstoff, indem es einen zeitlichen Ablauf wählt,
+bei dem ihre Erholung verschieden verläuft.
+
+\begin{misconception}
+\textit{Eine verbreitete Deutung eines MRT-Bildes ist, dass seine Helligkeit zeigt, wo die Protonen
+sind, sodass die hellsten Bereiche das meiste Wasser enthalten.} Die Helligkeit zeigt nicht die
+Dichte der Protonen, sondern das Signal beim gewählten zeitlichen Ablauf, das von dieser Dichte und
+von $T_1$ und $T_2$ zusammen abhängt. Der Liquor ist nahezu reines Wasser, ist aber in einem
+$T_1$-gewichteten Bild dunkel und in einem $T_2$-gewichteten hell. Protonen, deren $T_2$ weit kürzer
+ist als die Zeit bis zum Auslesen, etwa die im Knochen gebundenen, haben bis dahin fast ihr ganzes
+Signal verloren; Knochen erscheint daher dunkel, obwohl er Wasserstoff enthält. Dasselbe gilt für die
+Flächen eines NMR-Spektrums, die Protonen nur dann zählen, wenn die Pulse so weit auseinanderliegen,
+dass sich jede Art vollständig erholt.
+\end{misconception}
+
+Eine Verbindung, die $T_1$ dort verkürzt, wo sie sich anreichert, kann einen Kontrast hinzufügen, der
+dem Gewebe fehlt. Ein paramagnetisches Ion wirkt auf diese Weise. Seine ungepaarten Elektronen haben
+ein magnetisches Moment, das weit größer ist als ein Kernmoment, und ihr schwankendes Feld relaxiert
+die Protonen jedes Wassermoleküls, das in die Nähe des Ions kommt. Relaxationsraten unabhängiger Vorgänge
+addieren sich, wie die Geschwindigkeitskonstanten konkurrierender Zerfallsschritte
+(Abschnitt~\ref{sec-ch23-fluorescence}). Das Ion addiert daher zu $1/T_1$ eine Rate, die gleich
+seiner Konzentration mal seiner Relaxivität ist. Die Relaxivität ist die Rate, die pro Konzentrationseinheit des Ions
+hinzukommt. Eine solche Verbindung ist ein \term{Kontrastmittel}.
+
+\begin{practice}{Gadolinium macht ein Leck sichtbar}
+Das Gadolinium(III)-Ion hat sieben ungepaarte Elektronen, eines in jedem 4f-Orbital, und ist stark
+paramagnetisch (Abschnitt~\ref{sec-ch19-diatomics}). In einem stabilen Komplex wie Gadoterat gebunden,
+wird es ins Blut injiziert. Gadoterat hat in menschlichem Blut bei \SI{\val{s243-B0-src}}{\tesla} und
+Körpertemperatur eine gemessene Relaxivität von \SI{\val{s243-gd-r1}}{\litre\per\milli\mole\per\second}.
+Wasser mit dem $T_1$ der grauen Substanz von \SI{\val{s243-gm-T1}}{\milli\second} relaxiert mit der
+Rate \SI{\val{s243-gd-rgm}}{\per\second}. Trifft es auf das Mittel in einer Konzentration von
+\SI{\val{s243-gd-c}}{\milli\mole\per\litre} (eine gewählte Konzentration) und relaxiert das Mittel die Wasserprotonen
+so wie im Blut, so steigt die Rate des Wassers um \SI{\val{s243-gd-add}}{\per\second} auf
+\SI{\val{s243-gd-rtot}}{\per\second}, und $T_1$ fällt auf \SI{\val{s243-gd-T1}}{\milli\second}. Wo die
+Blut-Hirn-Schranke geschädigt ist, wie um viele Tumoren, tritt das Mittel ins Gewebe
+aus, das dann in einem $T_1$-gewichteten Bild aufleuchtet.
+\end{practice}
+
+\subsection{Ungepaarte Elektronen}
+
+Ein ungepaartes Elektron ist ebenfalls ein Magnet, und in einem Feld $B$ spalten sich auch seine beiden
+Spinzustände auf. Mit dem Moment $\mu_z=g_\mathrm{e}\mu_\mathrm{B}m_s$ aus
+Gl.~\ref{eq-ch17-spi-moment} und der Energie $E=-\mu_zB$ finden wir für die Zustände
+$m_s=\pm\tfrac{1}{2}$ den Abstand
+$E(+\tfrac{1}{2})-E(-\tfrac{1}{2})$ ${}=-g_\mathrm{e}\mu_\mathrm{B}B$ ${}=|g_\mathrm{e}|\mu_\mathrm{B}B$;
+er ist positiv, weil $g_\mathrm{e}$ negativ ist. Das Elektron absorbiert Strahlung, deren Frequenz $\nu$ die Bedingung
+\begin{equation}
+  h\nu=g\mu_\mathrm{B}B
+  \label{eq-ch24-pul-epr}
+\end{equation}
+erfüllt; dabei ist $g$ der \term[g-Wert]{$g$-Wert}.
+
+Die ESR gibt $g$ als positive Zahl an; für das freie Elektron ist $g=|g_\mathrm{e}|=\val{s243-g}$. Sein
+unteres Niveau ist der Zustand $m_s=-\tfrac{1}{2}$; in ihm zeigt das Moment entlang des Feldes. Diese
+Übergänge anzuregen, ist die \term{Elektronenspinresonanz} (ESR), auch elektronenparamagnetische
+Resonanz (EPR) genannt.
+
+Das Moment des Elektrons ist so viel größer als das des Protons, dass seine Resonanz im selben Feld
+weit höher liegt. Teilen wir $\nu=g\mu_\mathrm{B}B/h$ durch das $\nu_\mathrm{L}=\gamma B/(2\pi)$ des
+Protons, so kürzt sich das Feld weg, und mit $h=2\pi\hbar$ ist das Verhältnis gleich
+$g\mu_\mathrm{B}/(\hbar\gamma)=\val{s243-epr-ratio}$; um diesen Faktor übertrifft das Moment des Elektrons das
+des Protons (\ref{prc-ch24-nuc-magneton}). ESR-Spektrometer arbeiten daher mit
+Mikrowellen. Bei \SI{\val{s243-nuX}}{\giga\hertz}, einer typischen Frequenz des verbreiteten X-Bands
+(hier gewählt), liegt die Resonanz des freien Elektrons nach Gl.~\ref{eq-ch24-pul-epr} bei
+$B=h\nu/(g\mu_\mathrm{B})=\SI{\val{s243-BX}}{\milli\tesla}$. In diesem Feld resonieren Protonen nur bei
+\SI{\val{s243-BX-H}}{\mega\hertz}.
+
+Nur Spezies mit ungepaarten Elektronen ergeben ein Signal, darunter Radikale, viele
+Übergangsmetallionen und $\mathrm{O_2}$, dessen Paramagnetismus Abschnitt~\ref{sec-ch19-diatomics}
+erklärt. Die ESR hebt sie aus einer Probe heraus, deren übrige Moleküle diamagnetisch sind; damit ist
+die ESR ein direkter Weg, die in einer Reaktion gebildeten Radikale nachzuweisen. Der $g$-Wert eines
+Radikals weicht wegen der Spin-Bahn-Kopplung (Abschnitt~\ref{sec-ch17-spin}) leicht von dem des
+freien Elektrons ab. Das Ausmaß der Abweichung spiegelt die Atome wider, an denen das ungepaarte Elektron sitzt,
+ähnlich wie eine chemische Verschiebung die Elektronen um einen Kern widerspiegelt.
+
+Die magnetischen Kerne eines Radikals fügen dem angelegten Feld ihre eigenen kleinen Felder hinzu.
+Jedes Proton nahe dem ungepaarten Elektron verschiebt das Feld, bei dem das Elektron in Resonanz
+kommt, um $+a/2$ oder $-a/2$, je nach seinem eigenen Spinzustand. Mit $n$ äquivalenten Protonen
+spaltet sich die Linie nach derselben Abzählung wie in Abschnitt~\ref{sec-ch24-shifts} in $n+1$ Linien
+mit den Binomialintensitäten des Pascalschen Dreiecks auf. Das ist die \term{Hyperfeinkopplung}, und
+der Abstand $a$, meist in mT angegeben, ist die \term{Hyperfeinkopplungskonstante}. Das
+Methylradikal, $\mathrm{CH_3}$, zeigt vier Linien im Verhältnis 1:3:3:1
+(Abbildung~\ref{fig-ch24-pul-epr}). ESR-Spektrometer variieren das Feld leicht und weisen die
+Änderung der Absorption nach; sie zeichnen also die erste Ableitung der Absorption nach dem Feld auf,
+und jede Linie erscheint als Auf-und-ab-Ausschlag, der in ihrer Mitte durch null geht.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch24_03_epr}{\val{s243-fig3-alt}}{\val{s243-fig3-long}}
+  \caption{Drei äquivalente Protonen spalten die ESR-Linie des Methylradikals in vier auf, mit den
+  Binomialintensitäten 1:3:3:1. Aufgetragen ist die erste Ableitung der Absorption (so zeichnen
+  ESR-Spektrometer sie auf) gegen das Feld. Das Feld ist von der Mitte $B_\mathrm{c}$ des Musters
+  aus gemessen, in Einheiten der Hyperfeinkopplungskonstante $a$. Das Spektrum ist mit einer
+  gewählten Halbbreite der Linien von $\val{s243-f3-width}\,a$ berechnet. Die Markierungen geben die
+  relative Intensität an, also die Fläche unter jeder Absorptionslinie. Bei Linien gleicher Breite
+  stehen die Ausschläge der Ableitung im selben Verhältnis.}
+  \label{fig-ch24-pul-epr}
+\end{figure}
+
+Ein \term{Spinlabel} macht aus diesem Muster eine Sonde für große Moleküle. Ein stabiles
+Nitroxidradikal, in dem das ungepaarte Elektron an einer N--O-Gruppe sitzt, wird an eine gewählte
+Stelle eines Proteins gebunden. Sein \isotope{14}{N}-Kern hat $I=1$, mit den drei nahezu gleich
+besetzten Orientierungen $m_I=-1$, 0 und $+1$; das Spektrum hat daher drei Linien gleicher
+Intensität. Rotiert das Label schnell, so sind die drei Linien scharf; hält das Protein es starr fest,
+so verbreitern sie sich und ändern ihre Form. Das Spektrum zeigt also, wie frei sich dieser Teil
+des Proteins bewegt.

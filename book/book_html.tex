@@ -1,0 +1,124 @@
+%=====================================================================
+%  HTML edition, build test: LaTeXML -> one HTML5 page per section, MathML.
+%  Build: build_html.ps1. Semantic commands are mapped by opchemhtml.sty.ltxml.
+%=====================================================================
+\documentclass{book}
+\usepackage[T1]{fontenc}  % text-mode | < > " print as themselves (OT1 gave an em dash, inverted
+                          % marks and a curly quote; found in 14.1 alt text, 2026-11-14)
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[per-mode=reciprocal]{siunitx}  % LaTeXML's siunitx knows the v2 name
+\DeclareSIUnit\litre{L}                      % LaTeXML's default is a lowercase l
+\sisetup{group-separator={,},group-digits=integer}  % thousands with a comma (formatting.md §7)
+\usepackage{hyperref}
+\usepackage{makeidx}
+\makeindex
+\usepackage{opchemhtml}
+% the PDF's title too (PC-003, 2026-11-21)
+\title{Physical Chemistry: A living, adaptable textbook}
+% Constants page (src/frontmatter_constants.tex): decimals grouped in threes; the table goes
+% into a focusable scroll region (postprocess_html.py, tables) so it never widens a phone
+% screen (2026-11-15)
+\usepackage{latexml}
+\newcommand{\opchemconstantstable}[1]{{\sisetup{group-digits=decimal,group-separator={\,}}%
+  \lxWithClass{opchem-scroll}{#1}}}
+
+\renewcommand{\theequation}{\thechapter.\arabic{equation}}
+\renewcommand{\thefigure}{\thechapter.\arabic{figure}}
+\renewcommand{\thetable}{\thechapter.\arabic{table}}
+\setcounter{secnumdepth}{1}
+
+\makeatletter
+% Key ideas collected for the chapter summary (reset by each chapter opener)
+\def\opchem@summary{}
+\newcommand{\keyidea}[1]{\opchemkeyidea{#1}\g@addto@macro\opchem@summary{\item #1}}
+\newcommand{\chaptersummary}{%
+  \section*{Chapter summary}\begin{itemize}\opchem@summary\end{itemize}%
+  \gdef\opchem@summary{}}
+\newenvironment{mathnote}{\begin{opchemmathnote}\opchemmathlabel{Math}}{\end{opchemmathnote}}
+
+% Numbered boxes count through the chapter
+\newcounter{derivation}[chapter]
+\renewcommand{\thederivation}{\thechapter.\arabic{derivation}}
+\newcounter{example}[chapter]
+\renewcommand{\theexample}{\thechapter.\arabic{example}}
+% The derivation and example environments are defined in opchemhtml.sty.ltxml (they need
+% their own ids so that \ref prints the box number).
+\newenvironment{quick}{\begin{opchembox}{quick}{Quick example}}{\end{opchembox}}
+\newenvironment{misconception}{\begin{opchembox}{misconception}{Common misconception}}%
+  {\end{opchembox}}
+
+% Computed values (compute/out/*.tex) and figures
+% A plain number with thousands commas also gets a math form (opchemvalm@key, written by
+% \opchemmathcommas in opchemhtml.sty.ltxml) whose commas are \opchemthsep, an ordinary comma:
+% LaTeXML then writes one <mn>27,000</mn> instead of 27 , 000 (2026-11-15, as in print)
+\newcommand{\opchemthsep}{\mathord{,}}
+\newcommand{\opchemsetval}[2]{\expandafter\gdef\csname opchemval@#1\endcsname{#2}%
+  \opchemmathcommas{#1}{#2}}
+\newcommand{\val}[1]{\csname opchemval\ifmmode\ifcsname opchemvalm@#1\endcsname m\fi\fi
+  @#1\endcsname}
+\graphicspath{{figures/}{figures/thirdparty/}}
+\newcommand{\dbar}{\text{đ}}  % inexact differential, math mode: $\dbar q$ (OS, 2026-11-12)
+% A relation chain broken for narrow screens only (pass 15; OS [067], [092], [101], [140];
+% 2026-11-22): eqchain (one number, on the last line) and eqchain* are align and align* here, with
+% a line break at each \eqbreak, so the display reflows at 320 px; print sets the same body on one
+% line as equation / equation* (opchem-print.sty, where the mechanism is described).
+\newenvironment{eqchain}{\begin{align}}{\end{align}}
+\newenvironment{eqchain*}{\begin{align*}}{\end{align*}}
+\newcommand{\eqbreak}{\notag\\}
+% Box titles (D22, OS [016]/[017], 2026-11-21): label, colon, no-break space, title, as in print;
+% an empty title prints the label alone (the numbered boxes are in opchemhtml.sty.ltxml)
+\newcommand{\opchem@titlesep}[1]{\def\opchem@tmp{#1}\ifx\opchem@tmp\@empty\else:\nobreakspace#1\fi}
+\newenvironment{practice}[1]{\begin{opchembox}{practice}{In\nobreakspace practice\opchem@titlesep{#1}}}{\end{opchembox}}
+\newenvironment{lookback}[1]{\begin{opchembox}{lookback}{A\nobreakspace look\nobreakspace back\opchem@titlesep{#1}}}{\end{opchembox}}
+\newcommand{\lookbackimage}[2]{\includegraphics[alt={#2}]{#1}}
+\newcommand{\imagecredit}[2]{\par\opchemnum{#1}#2\par}
+
+% Semester and part pages
+\newcommand{\semester}[2]{\part*{Semester #1}\opchemdividerlist{#2}}
+\newcommand{\opchempart}[2]{\part{#1}\opchemdividerlist{#2}}
+\newcommand{\opchemchapterstar}[1]{\chapter*{#1}}
+% (print: a contents line and bookmark for a starred chapter set by hand, PC-002; LaTeXML already
+% lists every chapter* in its navigation)
+\newcommand{\opchemcontentsline}[1]{}
+
+% Practice and challenges (renamed from Exercises and Problems by OS, 2026-11-12) and solutions
+\newcounter{practiceitem}[chapter]
+\renewcommand{\thepracticeitem}{P\thechapter.\arabic{practiceitem}}
+\newcommand{\practiceheading}{\section*{Practice and challenges}}
+\newcommand{\practicegroup}[1]{\paragraph*{Section \ref{#1}}}
+% Each item is its own block with id = label (hence no colons in item labels), so
+% solution links land on it and \ref prints its number (opchempcitem, opchemhtml.sty.ltxml;
+% before 2026-11-12, \hypertarget{#1}{} was attached to the enclosing group heading).
+% The number is remembered for the solution's link text.
+\newcommand{\practiceitem}[2]{\par\begin{opchempcitem}{practiceitem}{#1}#2\end{opchempcitem}%
+  \expandafter\xdef\csname opchempc@#1\endcsname{\thepracticeitem}}
+% challenges (C2.1, ...): same blocks and number memory as practice items
+\newcounter{challengeitem}[chapter]
+\renewcommand{\thechallengeitem}{C\thechapter.\arabic{challengeitem}}
+\newcommand{\challengeitem}[2]{\par\begin{opchempcitem}{challengeitem}{#1}#2\end{opchempcitem}%
+  \expandafter\xdef\csname opchempc@#1\endcsname{\thechallengeitem}}
+\newcommand{\solutionschapter}[1]{\section*{Chapter #1}}
+\newcommand{\solution}[2]{\par
+  \opchemnum{\hyperlink{#1}{\csname opchempc@#1\endcsname}}#2\par}
+% Back matter outside the last part (LaTeXML would otherwise nest it in Part III)
+\renewcommand{\backmatter}{\part*{Back matter}}
+% Data collections (back matter): src/data.tex, written by compute/make_data.py from the registry
+% (formatting.md 1, item 7; OS, 2026-11-15). A card is a box with a real heading and one table;
+% build_html.ps1 writes registry.csv and registry.json next to the pages.
+\newcommand{\datachapter}[1]{\chapter*{#1}\setcounter{table}{0}%
+  \renewcommand{\thetable}{D.\arabic{table}}}
+\newcommand{\datasection}[1]{\section*{#1}}
+\newcommand{\datapart}[1]{\section*{#1}}
+\newcommand{\datatables}[1]{\section*{#1}}
+\newcommand{\opchemdatafile}[2]{\href{#1}{#2}}
+\newenvironment{datacard}[1]{\begin{opchembox}{datacard}{#1}\begin{tabular}{llll}%
+  \toprule Quantity & Value & Source & Used in\\\midrule}{\bottomrule\end{tabular}\end{opchembox}}
+\newcommand{\datarow}[4]{#1 & #2 & #3 & #4\\}
+\newcommand{\datasource}[1]{\par\opchemnum{#1}}
+\makeatother
+
+\begin{document}
+\input{src/book_body}
+\end{document}

@@ -1,0 +1,40 @@
+{
+  "checker": "build",
+  "section": "8.4",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "d2174e417d4fda4ae27a0181d2e28e58897ea70e9a827413be073af691437cef",
+    "spec/style_guide.md": "5de0824fb225ab24c7a430177c46df3275fe62be668f564905353d7d51457f61",
+    "spec/formatting.md": "e1e9905d9a69cc37661e5561c6bf25ce3bdb004b621992a6f6440ad0926a08e0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v3.md": "1034fe954e71b8889de0aaa4bbbf73929d6bad05ac2751522826b94e85ecf7a3"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "build",
+      "severity": "should-fix",
+      "file": "sandboxes/s84/src/ch08_04.tex",
+      "line": 339,
+      "quote": "\\begin{practice}{The Haber--Bosch process}",
+      "problem": "column_gaps.py on printed pages 113-120: \"page  118  L  gap  49.2%  last line: temperature (P8.1).\" The left column of p. 118 ends after the simultaneous-equilibria paragraph because the In practice box (about 590 pt tall) did not fit in the remaining space and moved whole to the right column. The sandbox's opchem-print.sty defines practice without 'breakable' (line 306); the book's current opchem-print.sty makes it breakable, so the gap should close at the merge. No other column of the section's pages (115-118) is listed.",
+      "rule": "formatting.md §5 (boxes other than Quick examples may break); checker_build.md (column gaps)",
+      "suggested_fix": "No change to the section. Rerun tools/column_gaps.py on the merged book; if a gap remains on this page, look again at the box placement.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s84/opchem-print.sty",
+      "quote": "Because a single pass converts so little, the plant runs as a loop.",
+      "problem": "Outside the section's files. In print, paragraphs inside tcolorbox boxes start flush left with no indent and no extra space, so the four paragraphs of the In practice box (p. 118) and the closing paragraph of Example 8.1 (\"The extent at 1.00 bar is the minimum...\", p. 116) read as one block; the paragraph breaks are invisible. The book's opchem-print.sty sets no box paragraph indent or skip either, so this affects every multi-paragraph box in the book.",
+      "rule": "formatting.md §5 (boxes are light, readable); readability",
+      "suggested_fix": "For the editor-in-chief to decide in the style file (for example parskip of about 0.45 em inside boxes, matching the body's paragraph spacing); no change to the section.",
+      "confidence": "medium"
+    }
+  ]
+}

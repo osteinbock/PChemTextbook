@@ -1,0 +1,500 @@
+% Sección 10.4 Energía de activación y gráfica de Arrhenius (traducción al español, 2026-11-24; de book/src/ch10_04.tex, commit 0130b9a0; rehecha a partir del piloto de v2.0).
+% Cada número llega por \val{s104-...} desde compute/ch10/ch10_04.py, con el punto decimal de la
+% fuente inglesa; la construcción con coma decimal lo cambia. Las expresiones largas en línea se
+% parten en los signos de relación para que se reacomoden a 320 px.
+\section{Energía de activación y gráfica de Arrhenius}\label{sec-ch10-arrhenius}
+\keyidea{Una constante de velocidad suele aumentar con la temperatura según
+$k=A\exp(-E_\mathrm{a}/(RT))$, de modo que $\ln k$, representado en función de $1/T$, es una recta
+cuya pendiente, $-E_\mathrm{a}/R$, da la energía de activación.}
+Las mediciones en tubo de flujo de
+$\mathrm{OH}+\mathrm{CH_4}\rightarrow\mathrm{H_2O}+\mathrm{CH_3}$ descritas en la
+sección~\ref{sec-ch10-rates} se realizaron también a varias temperaturas, y la constante de
+velocidad a \SI{\val{s104-b-Thi}}{\kelvin} es \val{s104-b-ratio} veces la que se mide a
+\SI{\val{s104-b-Tlo}}{\kelvin}, aunque la temperatura termodinámica aumentó solo un \val{s104-b-Tpct}\,\%
+y la velocidad media de las moléculas un \val{s104-b-vpct}\,\% (sección~\ref{sec-ch01-speeds}).
+Las constantes de velocidad responden a la temperatura de forma mucho más pronunciada que las
+velocidades moleculares. En la mayoría de las reacciones, esa respuesta sigue una ley que vincula
+la constante de velocidad con una única energía, la altura de una barrera entre reactivos y
+productos. La misma ley convierte las constantes de velocidad medidas a unas pocas temperaturas en
+una recta cuya pendiente da esa altura.
+
+\subsection{Constantes de velocidad y temperatura}
+
+En la mayoría de los encuentros entre un radical hidroxilo y una molécula de metano, ambos se
+separan de nuevo sin cambios. Antes de que puedan formarse los productos, los enlaces tienen que
+estirarse y reorganizarse, y eso cuesta energía, que solo pueden aportar las colisiones de mayor
+energía. La fracción de moléculas suficientemente rápidas crece de forma pronunciada con la
+temperatura, como muestra la cola de la distribución de Maxwell-Boltzmann en la
+figura~\ref{fig-ch01-spd-mb}, y la constante de velocidad crece con ella. La magnitud de la energía
+que debe aportar una colisión determina cuán pronunciado es ese crecimiento.
+
+La dependencia de la constante de velocidad respecto de la temperatura que resulta de ello se
+resume en la \term{ecuación de Arrhenius},
+\begin{equation}
+  k=A\exp\left(-\frac{E_\mathrm{a}}{RT}\right),
+  \label{eq-ch10-arr-arrhenius}
+\end{equation}
+con dos parámetros: la \term{energía de activación} $E_\mathrm{a}$, una energía por mol de
+reacción, que suele expresarse en $\mathrm{kJ\,mol^{-1}}$, y el \term{factor preexponencial} $A$,
+también llamado factor de frecuencia. Ambos son constantes para una reacción dada en un intervalo
+limitado de temperatura. El factor exponencial es un número puro, así que $A$ lleva la unidad de
+$k$. Para $\mathrm{OH}+\mathrm{CH_4}$ esa unidad es $\kcm$, y $E_\mathrm{a}/R$ es una temperatura,
+en kelvins.
+
+Para una energía de activación positiva, la ecuación dice que $k$ es el producto del factor $A$
+por un número entre 0 y 1, que crece al aumentar $T$. Para $\mathrm{OH}+\mathrm{CH_4}$ a
+\SI{\val{s104-T298}}{\kelvin}, ese número vale
+$\val{s104-f-boltz}\times10^{\val{s104-f-boltz-exp}}$, de modo que la constante de velocidad es
+solo el \val{s104-f-boltzpct}\,\% de $A$. Cuando $T\to\infty$, el exponente tiende a cero, el
+factor exponencial a 1 y $k$ a $A$, la constante de velocidad que tendría la reacción si la
+barrera no influyera en absoluto. Del mismo modo, una reacción con una energía de activación
+pequeña tiene una constante de velocidad que apenas cambia con la temperatura, y una reacción con
+$E_\mathrm{a}=0$ tiene $k=A$ a cualquier temperatura.
+
+\subsection{Forma lineal de la ecuación de Arrhenius}
+
+Tomando logaritmos naturales en ambos miembros de la ecuación~\ref{eq-ch10-arr-arrhenius} se
+obtiene
+\begin{eqchain*}
+  \ln k&=\ln A+\ln\exp\left(-\frac{E_\mathrm{a}}{RT}\right)\eqbreak
+  &=\ln A-\frac{E_\mathrm{a}}{RT},
+\end{eqchain*}
+y, si escribimos $E_\mathrm{a}/(RT)$ como $(E_\mathrm{a}/R)(1/T)$, de modo que $1/T$ aparezca por
+separado, obtenemos
+\begin{equation}
+  \ln k=\ln A-\frac{E_\mathrm{a}}{R}\,\frac{1}{T}.
+  \label{eq-ch10-arr-lin}
+\end{equation}
+Como en la sección~\ref{sec-ch10-rates}, $\ln k$ representa el logaritmo del cociente entre $k$ y
+su unidad, aquí $\ln[k/(\kcm)]$, y lo mismo vale para $\ln A$.
+
+\begin{mathnote}
+El logaritmo de un producto es la suma de los logaritmos (sección~\ref{sec-ch10-rates}), y el
+logaritmo deshace la exponencial, $\ln\exp x=x$ (sección~\ref{sec-ch10-time}). Por eso la forma
+lineal, la ecuación~\ref{eq-ch10-arr-lin}, tiene el aspecto de una recta, $y=b+mx$, con $y=\ln k$
+y $x=1/T$, pendiente $m=-E_\mathrm{a}/R$ y ordenada en el origen $b=\ln A$. Elegir variables nuevas
+de modo que una curva se convierta en una recta se llama linealizar una ecuación.
+\end{mathnote}
+
+Una gráfica de $\ln k$ en función de $1/T$ es una \term{gráfica de Arrhenius}, y la
+figura~\ref{fig-ch10-arr-plot} muestra una para $\mathrm{OH}+\mathrm{CH_4}$. Sus \val{s104-b-n}
+mediciones se hicieron a \val{s104-b-nT} temperaturas nominales, en cada una por separado con
+metano de uno y otro recipiente, y los dos puntos de cada par difieren en temperatura como máximo en
+\SI{\val{s104-b-dTmax}}{\kelvin}. Los puntos quedan sobre una recta, con una dispersión de
+aproximadamente el \val{s104-f-rms}\,\% en $k$. Una recta de mínimos cuadrados sin ponderar,
+ajustada a los \val{s104-b-n} puntos, tiene una pendiente de \SI{-\val{s104-f-EoR}}{\kelvin}, de
+modo que $E_\mathrm{a}=R\times\SI{\val{s104-f-EoR}}{\kelvin}$
+${}=\SI{\val{s104-f-Ea}}{\kilo\joule\per\mole}$. Su ordenada en el origen, $\ln A=\val{s104-f-lnA}$,
+está en $1/T=0$, muy fuera de la gráfica, por lo que se calcula a partir de la recta ajustada en
+lugar de leerse. Aplicando la exponencial, que deshace el logaritmo, y restituyendo la unidad que
+se eliminó en la ecuación~\ref{eq-ch10-arr-lin}, se obtiene
+$A=\mathrm{e}^{\val{s104-f-lnA}}\ \kcm$
+${}=\val{s104-f-A}\times10^{\val{s104-f-A-exp}}\ \kcm$, o bien
+$\val{s104-f-Amol}\times10^{\val{s104-f-Amol-exp}}\ \mathrm{L\,mol^{-1}\,s^{-1}}$ tras la
+conversión de la sección~\ref{sec-ch10-rates}. El ajuste publicado junto con las mediciones dio
+$E_\mathrm{a}/R=\SI{\val{s104-p-EoR}}{\kelvin}\pm\nobreak\SI{\val{s104-p-EoRu}}{\kelvin}$ y
+$A=(\val{s104-p-A}\pm\val{s104-p-Au})\times10^{\val{s104-p-A-exp}}\ \kcm$, en buena concordancia.
+Las dos pendientes difieren en menos que la incertidumbre indicada. Un ajuste que pondera cada
+punto con el inverso de la varianza de $\ln k$, es decir, con el inverso del cuadrado de la
+incertidumbre relativa de $k$, da $E_\mathrm{a}/R=\SI{\val{s104-f-EoRw}}{\kelvin}$, aún más cerca del valor
+publicado.
+
+La pendiente también puede leerse en la gráfica con una regla. Como el eje inferior muestra
+$\val{s104-fig-xs}\ \mathrm{K}/T$ en lugar de $1/T$, una pendiente leída en sus unidades debe
+multiplicarse por \SI{\val{s104-fig-xs}}{\kelvin}. La recta pasa por $\ln k=\val{s104-r-y1}$ en la
+abscisa \val{s104-r-x1} y por $\val{s104-r-y2}$ en la abscisa \val{s104-r-x2}, un descenso de
+\val{s104-r-dy-mag} a lo largo de un tramo de \val{s104-r-dx}. La pendiente es $\val{s104-r-sl}$
+por unidad del eje, es decir, $-\val{s104-r-EoR}\times10^{\val{s104-r-EoR-exp}}\ \mathrm{K}$, un
+valor cercano al del ajuste. Representar $\ln k$ en función de la propia $T$ daría una curva,
+porque la temperatura entra en el exponente de la ecuación~\ref{eq-ch10-arr-arrhenius} como $1/T$.
+El precio de la recta es un eje en el que la temperatura avanza al revés, con el punto de temperatura
+más alta a la izquierda.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch10_04_plot}{\val{s104-fig1-alt}}{\val{s104-fig1-long}}
+  \caption{El logaritmo de la constante de velocidad de $\mathrm{OH}+\mathrm{CH_4}$ queda sobre una
+  recta en $1/T$, cuya pendiente es $-E_\mathrm{a}/R$. La gráfica da el logaritmo natural de $k$ en
+  función de $\val{s104-fig-xs}\ \mathrm{K}/T$ (escala inferior), con la temperatura en la escala
+  superior. Los círculos y los cuadrados se midieron con metano de dos recipientes, con barras de
+  error según las incertidumbres indicadas. La línea continua es un ajuste por mínimos cuadrados sin
+  ponderar a los \val{s104-b-n} puntos, de pendiente \SI{-\val{s104-f-EoR}}{\kelvin} respecto de
+  $1/T$.}
+  \label{fig-ch10-arr-plot}
+\end{figure}
+
+La gráfica de Arrhenius es la tercera gráfica de este tipo en el libro. El logaritmo de una presión
+de vapor, representado en función de $1/T$, tiene la pendiente $-\Delta_\mathrm{vap}H/R$
+(sección~\ref{sec-ch06-boundaries}), y el de una constante de equilibrio, la pendiente
+$-\Delta_\mathrm{r}H^\circ/R$ (sección~\ref{sec-ch08-shifting}). Aquí la pendiente es
+$-E_\mathrm{a}/R$ y da una energía, la de activación, asociada a la cinética de la reacción
+y no a la diferencia entre los estados inicial y final.
+
+Nada garantiza que un $\ln k$ medido dependa de forma exactamente lineal de $1/T$, y por eso la IUPAC define la
+energía de activación a cada temperatura mediante la pendiente de la gráfica de Arrhenius en ese
+punto, escrita como una derivada respecto de $T$,
+\begin{equation}
+  E_\mathrm{a}=RT^2\,\frac{\mathrm{d}\ln k}{\mathrm{d}T}.
+  \label{eq-ch10-arr-ea}
+\end{equation}
+Para una constante de velocidad que cumple la ecuación~\ref{eq-ch10-arr-arrhenius}, esta definición
+reproduce la energía de activación constante $E_\mathrm{a}$ de esa ecuación. Para una que no la
+cumple, define una energía de activación local, que cambia con la temperatura.
+
+\begin{mathnote}
+La derivada $\mathrm{d}\ln k/\mathrm{d}(1/T)$ es la pendiente de la gráfica de Arrhenius; para la
+ecuación~\ref{eq-ch10-arr-lin} es igual a $-E_\mathrm{a}/R$. Por la regla de la cadena,
+$\mathrm{d}\ln k/\mathrm{d}T=[\mathrm{d}\ln k/\mathrm{d}(1/T)]$ ${}\times[\mathrm{d}(1/T)/\mathrm{d}T]$,
+y con $\mathrm{d}(1/T)/\mathrm{d}T=-1/T^2$ (la “Nota de matemáticas” de la
+sección~\ref{sec-ch08-shifting}) esto da $(-E_\mathrm{a}/R)(-1/T^2)$ ${}=E_\mathrm{a}/(RT^2)$, que
+es la ecuación~\ref{eq-ch10-arr-ea} con la derivada despejada. Como
+$\mathrm{d}\ln k/\mathrm{d}T=(1/k)\,\mathrm{d}k/\mathrm{d}T$, esta derivada es el aumento relativo
+de $k$ por kelvin. En una gráfica curvada, la pendiente varía de un punto a otro, y con ella
+$E_\mathrm{a}$.
+\end{mathnote}
+
+Dos constantes de velocidad bastan para fijar una recta. Si escribimos la
+ecuación~\ref{eq-ch10-arr-lin} a $T_2$ y a $T_1$ y restamos la segunda de la primera, $\ln A$
+desaparece,
+\begin{eqchain*}
+  \ln k_2-\ln k_1&=-\frac{E_\mathrm{a}}{R}\,\frac{1}{T_2}\eqbreak
+  &\quad+\frac{E_\mathrm{a}}{R}\,\frac{1}{T_1}.
+\end{eqchain*}
+Como una diferencia de logaritmos es el logaritmo de un cociente, sacando $-E_\mathrm{a}/R$ como
+factor común se obtiene
+\begin{eqchain}
+  \ln\frac{k_2}{k_1}&=-\frac{E_\mathrm{a}}{R}\eqbreak
+  &\quad\times\left(\frac{1}{T_2}-\frac{1}{T_1}\right),
+  \label{eq-ch10-arr-two}
+\end{eqchain}
+donde $k_1$ y $k_2$ son las constantes de velocidad a $T_1$ y $T_2$. Esta ecuación tiene la forma
+de la ecuación de van 't Hoff integrada (ec.~\ref{eq-ch08-shf-vthint}), con $E_\mathrm{a}$ en lugar
+de $\Delta_\mathrm{r}H^\circ$.
+
+\begin{example}{Energía de activación a partir de dos temperaturas}
+\label{ex-ch10-arr-two}
+Con metano del recipiente A, la constante de velocidad de $\mathrm{OH}+\mathrm{CH_4}$ fue
+$\val{s104-w-k1}\times10^{\val{s104-kexp}}\ \kcm$ a
+$T_1=\SI{\val{s104-w-T1}}{\kelvin}$ y
+$\val{s104-w-k2}\times10^{\val{s104-kexp}}\ \kcm$ a
+$T_2=\SI{\val{s104-w-T2}}{\kelvin}$, los puntos de temperatura más baja y más alta de ese recipiente. Calcule
+$E_\mathrm{a}$ y $A$ solo a partir de estos dos puntos, y compárelos con el ajuste de la
+figura~\ref{fig-ch10-arr-plot}.
+
+\step{Método} Despejamos $E_\mathrm{a}/R$ de la ecuación~\ref{eq-ch10-arr-two}; luego, de la
+ecuación~\ref{eq-ch10-arr-arrhenius}, despejamos $A=k/\exp(-E_\mathrm{a}/(RT))$
+${}=k\exp(E_\mathrm{a}/(RT))$, ya que dividir por $\mathrm{e}^{-x}$ es multiplicar por
+$\mathrm{e}^{x}$, y sustituimos los datos de cualquiera de los dos puntos.
+
+\step{Resolución} El cociente de las constantes de velocidad es
+$\val{s104-w-k2}/\val{s104-w-k1}=\val{s104-w-r}$, y $\ln\val{s104-w-r}=\val{s104-w-ln}$. Las
+temperaturas inversas son $\val{s104-w-i1}\times10^{\val{s104-w-i-exp}}\ \mathrm{K^{-1}}$ y
+$\val{s104-w-i2}\times10^{\val{s104-w-i-exp}}\ \mathrm{K^{-1}}$, de modo que
+$1/T_2-1/T_1=-\val{s104-w-d}\times10^{\val{s104-w-d-exp}}\ \mathrm{K^{-1}}$. Entonces
+\begin{eqchain*}
+  \frac{E_\mathrm{a}}{R}&=-\frac{\val{s104-w-ln}}
+     {-\val{s104-w-d}\times10^{\val{s104-w-d-exp}}\ \mathrm{K^{-1}}}\eqbreak
+  &=\SI{\val{s104-w-EoR}}{\kelvin},
+\end{eqchain*}
+y $E_\mathrm{a}=\SI{\val{s104-R}}{\joule\per\kelvin\per\mole}\times\SI{\val{s104-w-EoR}}{\kelvin}$
+${}=\SI{\val{s104-w-Ea}}{\kilo\joule\per\mole}$. A partir del punto de temperatura más baja,
+$E_\mathrm{a}/(RT_1)=\val{s104-w-EoR}/\val{s104-w-T1}=\val{s104-w-x1}$, y
+$A=\val{s104-w-k1}\times10^{\val{s104-kexp}}\ \kcm$
+${}\times\mathrm{e}^{\val{s104-w-x1}}$
+${}=\val{s104-w-A}\times10^{\val{s104-w-A-exp}}\ \kcm$, con
+$\mathrm{e}^{\val{s104-w-x1}}=\val{s104-w-ex1}$.
+
+La energía de activación obtenida con dos puntos queda un \val{s104-w-pct}\,\% por encima del
+ajuste, y $A$ queda un \val{s104-w-Apct}\,\% por encima. El error de cada punto extremo se
+traslada íntegro al resultado. Las incertidumbres indicadas de las dos constantes de velocidad,
+\val{s104-w-u1}\,\% y \val{s104-w-u2}\,\%, pueden desplazar juntas $\ln(k_2/k_1)$ en
+aproximadamente un \val{s104-w-lnu}\,\% de su valor, mientras que el ajuste promedia sobre los
+\val{s104-b-n} puntos. La ordenada en el origen sale peor parada que la pendiente, porque es una
+extrapolación desde valores de $1/T$ cercanos a
+$\val{s104-w-inv}\times10^{\val{s104-w-inv-exp}}\ \mathrm{K^{-1}}$ hasta $1/T=0$, donde un pequeño
+cambio de pendiente la desplaza mucho.
+
+\vspace{4pt}
+\step{Ahora usted} Con el recipiente B, las mediciones a la temperatura más baja y a la más alta dieron
+$\val{s104-b-klo}\times10^{\val{s104-kexp}}\ \kcm$ a
+\SI{\val{s104-b-Tlo}}{\kelvin} y
+$\val{s104-b-khi}\times10^{\val{s104-kexp}}\ \kcm$ a
+\SI{\val{s104-b-Thi}}{\kelvin}. Calcule $E_\mathrm{a}$. [Resultado:
+$E_\mathrm{a}/R=\SI{\val{s104-y-EoR}}{\kelvin}$ y
+$E_\mathrm{a}=\SI{\val{s104-y-Ea}}{\kilo\joule\per\mole}$, un \val{s104-y-pct}\,\% por encima del
+ajuste]
+\end{example}
+
+\subsection{Efecto de un pequeño calentamiento}
+
+La forma para dos temperaturas, la ecuación~\ref{eq-ch10-arr-two}, también nos dice cuánto
+acelera una reacción un calentamiento dado, y la respuesta depende tanto de la energía de
+activación como de la temperatura. En química general se suele resumir en una única regla
+práctica.
+
+\begin{misconception}
+\textit{Es tentador trasladar desde la química general la regla según la cual la velocidad de
+toda reacción se duplica por cada aumento de \SI{\val{s104-m-step}}{\kelvin} en la temperatura.}
+Si escribimos los dos términos del paréntesis de la ecuación~\ref{eq-ch10-arr-two} en el orden
+inverso, su signo menos desaparece, $\ln(k_2/k_1)$ ${}=(E_\mathrm{a}/R)(1/T_1-1/T_2)$. Aplicando
+la exponencial en ambos miembros, lo que deshace el logaritmo, vemos que calentar de $T_1$ a $T_2$
+multiplica $k$ por
+$k_2/k_1$ ${}=\exp[(E_\mathrm{a}/R)(1/T_1-1/T_2)]$. Entre
+\SI{\val{s104-m-T1}}{\kelvin} y \SI{\val{s104-m-T2}}{\kelvin},
+$1/T_1-1/T_2=\val{s104-m-d}\times10^{\val{s104-m-d-exp}}\ \mathrm{K^{-1}}$, de modo que duplicar
+$k$ requiere
+$E_\mathrm{a}=R\ln2/(\val{s104-m-d}\times10^{\val{s104-m-d-exp}}\ \mathrm{K^{-1}})$
+${}=\SI{\val{s104-m-Ea}}{\kilo\joule\per\mole}$.
+Pocas reacciones tienen exactamente este valor. Para el mismo aumento de
+\SI{\val{s104-m-step}}{\kelvin}, la constante de velocidad de
+$\mathrm{NO}+\mathrm{O_3}\rightarrow\mathrm{NO_2}+\mathrm{O_2}$, con
+$E_\mathrm{a}=\SI{\val{s104-o-Ea}}{\kilo\joule\per\mole}$, aumenta solo en un factor de
+\val{s104-m-no}, y la de $\mathrm{OH}+\mathrm{CH_4}$, en un factor de \val{s104-m-oh}. La
+disociación $\mathrm{N_2O_5}\rightarrow\mathrm{NO_2}+\mathrm{NO_3}$, con
+$E_\mathrm{a}=\SI{\val{s104-n5-Eaf}}{\kilo\joule\per\mole}$, se acelera en un factor de \val{s104-m-n5}.
+
+La temperatura de partida importa, además de la energía de activación. La misma energía de
+activación de \SI{\val{s104-m-Ea}}{\kilo\joule\per\mole} aumenta $k$
+solo en un factor de \val{s104-m-hot} entre \SI{\val{s104-m-T3}}{\kelvin} y
+\SI{\val{s104-m-T4}}{\kelvin}, porque un aumento de \SI{\val{s104-m-step}}{\kelvin} cambia menos
+el valor de $1/T$ a temperatura más alta, aproximadamente en proporción a $1/T^2$. La regla es una
+guía aceptable solo para energías de activación cercanas a \SI{\val{s104-m-Ea}}{\kilo\joule\per\mole}
+y para temperaturas cercanas a la ambiente. La constante de equilibrio de la
+sección~\ref{sec-ch08-shifting} sigue una regla parecida, con $\Delta_\mathrm{r}H^\circ$ en lugar
+de $E_\mathrm{a}$.
+\end{misconception}
+
+\subsection{Una barrera vista desde ambos lados}
+
+Una reacción que avanza en sentido directo también puede avanzar en sentido inverso, y, en una
+reacción de una sola etapa, la reacción inversa cruza la misma barrera desde el otro lado. Lo
+esbozamos en la figura~\ref{fig-ch10-arr-profile} como un \term{perfil de energía} (también
+diagrama de energía), es decir, la energía de las moléculas que reaccionan representada en función
+del progreso de la reacción. El perfil va desde los reactivos, a la izquierda, pasando por la cima
+de la barrera, hasta los productos, a la derecha. La energía de activación de la reacción directa,
+$\Eadir$, es aproximadamente la altura de esa cima sobre los reactivos, por mol, y la de la
+reacción inversa, $\Eainv$, es su altura sobre los productos. Su diferencia es el exceso de energía de
+los productos sobre los reactivos, la energía de reacción. En química general, este
+mismo diagrama rotula esa diferencia como $\Delta_\mathrm{r}H$, y la
+deducción~\ref{der-ch10-arr-diff} muestra qué es exactamente.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch10_04_profile}{\val{s104-fig3-alt}}{\val{s104-fig3-long}}
+  \caption{Las energías de activación directa e inversa son las alturas de una misma barrera vista
+  desde los dos lados, y su diferencia es la energía de reacción. La figura muestra el perfil de energía
+  de una sola etapa reversible que absorbe energía, con los reactivos a la izquierda y los productos a la
+  derecha. Esquema, no está a escala.}
+  \label{fig-ch10-arr-profile}
+\end{figure}
+
+\begin{derivation}{Energías de activación y energía de reacción}
+\label{der-ch10-arr-diff}
+Suponemos una sola etapa reversible entre gases ideales, con ambas constantes de velocidad en
+unidades de concentración y cada energía de activación definida por la
+ecuación~\ref{eq-ch10-arr-ea}. En el equilibrio, las velocidades de las reacciones directa e
+inversa son iguales, de modo que (sección~\ref{sec-ch10-sequence})
+\[
+  K_\mathrm{c}=\frac{\kdir}{\kinv}.
+\]
+
+Como el logaritmo de un cociente es una diferencia,
+$\ln K_\mathrm{c}=\ln\kdir-\ln\kinv$. Derivamos respecto de $T$ y multiplicamos por $RT^2$,
+\begin{eqchain*}
+  RT^2\,\frac{\mathrm{d}\ln K_\mathrm{c}}{\mathrm{d}T}
+  &=RT^2\,\frac{\mathrm{d}\ln\kdir}{\mathrm{d}T}\eqbreak
+  &\quad-RT^2\,\frac{\mathrm{d}\ln\kinv}{\mathrm{d}T}\eqbreak
+  &=\Eadir-\Eainv,
+\end{eqchain*}
+donde la última línea usa la ecuación~\ref{eq-ch10-arr-ea} para cada constante de velocidad.
+
+La ecuación de van 't Hoff (ec.~\ref{eq-ch08-shf-vth}) es válida para el $K$ termodinámico, cuyas
+actividades para gases son $p_\mathrm{B}/p^\circ$, y no para $K_\mathrm{c}$. Para un gas ideal,
+$p_\mathrm{B}=c_\mathrm{B}RT$, de modo que $p_\mathrm{B}/p^\circ=(c_\mathrm{B}/c^\circ)(c^\circ RT/p^\circ)$,
+con la concentración estándar $c^\circ$ de la sección~\ref{sec-ch10-sequence}. Reuniendo los
+segundos factores de todos los gases se obtiene
+\[
+  K=\frac{K_\mathrm{c}}{(c^\circ)^{\Delta\nu_\mathrm{g}}}
+  \left(\frac{c^\circ RT}{p^\circ}\right)^{\Delta\nu_\mathrm{g}},
+\]
+con $\Delta\nu_\mathrm{g}$ de la ecuación~\ref{eq-ch03-trn-dnug}. Tomando logaritmos, con las
+reglas para productos y potencias,
+\begin{eqchain*}
+  \ln K&=\ln\frac{K_\mathrm{c}}{(c^\circ)^{\Delta\nu_\mathrm{g}}}\eqbreak
+  &\quad+\Delta\nu_\mathrm{g}\ln\frac{c^\circ RT}{p^\circ}.
+\end{eqchain*}
+Las constantes $c^\circ$, $R$ y $p^\circ$ solo aportan términos constantes, cuyas derivadas se
+anulan, y la derivada de $\ln T$ es $1/T$, así que
+\[
+  \frac{\mathrm{d}\ln K}{\mathrm{d}T}=\frac{\mathrm{d}\ln K_\mathrm{c}}{\mathrm{d}T}
+  +\frac{\Delta\nu_\mathrm{g}}{T}.
+\]
+
+Por último, sustituimos en el miembro izquierdo $\Delta_\mathrm{r}H^\circ/(RT^2)$, de la
+ecuación~\ref{eq-ch08-shf-vth}, multiplicamos por $RT^2$ y usamos el primer resultado, lo que da
+\begin{eqchain}
+  &\Eadir-\Eainv\eqbreak
+  &\quad=\Delta_\mathrm{r}H^\circ-\Delta\nu_\mathrm{g}RT.
+  \label{eq-ch10-arr-diff}
+\end{eqchain}
+Cada término es una energía por mol de reacción, ya que $\Delta\nu_\mathrm{g}$ es un número puro y
+$RT$ tiene la unidad $\mathrm{J\,K^{-1}\,mol^{-1}}\times\mathrm{K}=\mathrm{J\,mol^{-1}}$.
+\end{derivation}
+
+Según la ecuación~\ref{eq-ch03-trn-hu}, el miembro derecho de la ecuación~\ref{eq-ch10-arr-diff}
+es la energía interna estándar de reacción, de modo que, para una reacción entre gases con
+constantes de velocidad en unidades de concentración, la diferencia de las dos energías de
+activación es $\Delta_\mathrm{r}U^\circ$, no $\Delta_\mathrm{r}H^\circ$. Ambos coinciden cuando
+$\Delta\nu_\mathrm{g}=0$. Para una reacción en solución diluida, donde $c_\mathrm{B}/c^\circ$ hace
+de actividad y el factor $c^\circ RT/p^\circ$ no aparece nunca, la diferencia es directamente
+$\Delta_\mathrm{r}H^\circ$.
+
+La disociación $\mathrm{N_2O_4(g)}\rightleftharpoons2\,\mathrm{NO_2(g)}$, cuyas constantes de
+velocidad se han medido en ambos sentidos, permite comprobar la coherencia de la
+ecuación~\ref{eq-ch10-arr-diff}. En el límite de alta presión, en el que las constantes de
+velocidad ya no dependen de la presión, la constante de velocidad de la reacción directa que
+recomienda la evaluación de datos entre \SI{\val{s104-n4-Tlo}}{\kelvin} y
+\SI{\val{s104-n4-Thi}}{\kelvin} es
+\begin{eqchain*}
+  \kdir&=\val{s104-n4-C}\times10^{\val{s104-n4-C-exp}}\ \mathrm{s^{-1}}\eqbreak
+  &\quad\times\exp(-\SI{\val{s104-n4-EoR}}{\kelvin}/T),
+\end{eqchain*}
+de modo que $\Eadir=R\times\SI{\val{s104-n4-EoR}}{\kelvin}$ ${}=\SI{\val{s104-n4-Eaf}}{\kilo\joule\per\mole}$.
+La reacción inversa, la recombinación de dos moléculas de dióxido de nitrógeno, tiene
+$\kinv=\val{s104-n4-kr}\times10^{\val{s104-n4-kr-exp}}\ \kcm$
+a cualquier temperatura del mismo intervalo, de modo que $\Eainv=0$. Con
+$\Delta\nu_\mathrm{g}=+1$ y $\Delta_\mathrm{r}H^\circ=\SI{\val{s104-n4-dH}}{\kilo\joule\per\mole}$,
+obtenido de las entalpías de formación (el valor de la sección~\ref{sec-ch08-shifting}), la
+ecuación~\ref{eq-ch10-arr-diff} predice a \SI{\val{s104-T298}}{\kelvin}
+\begin{eqchain*}
+  \Eadir&=\SI{\val{s104-n4-dH}}{\kilo\joule\per\mole}\eqbreak
+  &\quad-\SI{\val{s104-RT298}}{\kilo\joule\per\mole}\eqbreak
+  &=\SI{\val{s104-n4-dU}}{\kilo\joule\per\mole}.
+\end{eqchain*}
+El valor recomendado, \SI{\val{s104-n4-Eaf}}{\kilo\joule\per\mole}, queda
+\SI{\val{s104-n4-res}}{\kilo\joule\per\mole} por debajo de este, muy dentro del margen de
+$\pm\SI{\val{s104-n4-rel}}{\kilo\joule\per\mole}$ que permite la incertidumbre indicada de
+$\pm\SI{\val{s104-n4-relK}}{\kelvin}$ en $E_\mathrm{a}/R$. Frente al propio
+$\Delta_\mathrm{r}H^\circ$, la diferencia sería de \SI{\val{s104-n4-gap}}{\kilo\joule\per\mole}, y
+el término $RT$ explica la mayor parte de ella. Conviene notar que esta concordancia comprueba la
+coherencia y no pone a prueba la ecuación de forma independiente, porque la evaluación vincula este
+coeficiente de temperatura de la reacción directa con una constante de velocidad de recombinación
+que no cambia con la temperatura.
+
+La cima de una barrera no puede estar por debajo de los productos, de modo que una etapa
+endotérmica tiene una energía de activación directa que, aproximadamente, es como mínimo igual a su
+energía de reacción. Romper el enlace del tetraóxido de dinitrógeno cuesta
+\SI{\val{s104-n4-Eaf}}{\kilo\joule\per\mole}, aproximadamente toda la energía de reacción, mientras
+que los dos radicales de dióxido de nitrógeno se recombinan sin ninguna barrera que superar. Las
+recombinaciones de radicales suelen comportarse así, y por eso sus constantes de velocidad cambian
+poco con la temperatura.
+
+Una etapa exotérmica muestra el otro lado del perfil de la figura~\ref{fig-ch10-arr-profile}. Para
+la etapa única $\mathrm{NO}+\mathrm{O_3}\rightarrow\mathrm{NO_2}+\mathrm{O_2}$, con
+$\Eadir=\SI{\val{s104-o-Ea}}{\kilo\joule\per\mole}$,
+$\Delta_\mathrm{r}H^\circ=\SI{\val{s104-o-dH}}{\kilo\joule\per\mole}$ y
+$\Delta\nu_\mathrm{g}=0$, la ecuación~\ref{eq-ch10-arr-diff} sitúa la barrera inversa en
+$\Eainv=\SI{\val{s104-o-Ea}}{\kilo\joule\per\mole}+\SI{\val{s104-o-dH-mag}}{\kilo\joule\per\mole}$
+${}\approx\SI{\val{s104-o-Ear}}{\kilo\joule\per\mole}$. A \SI{\val{s104-T298}}{\kelvin}, el factor
+exponencial de la ecuación~\ref{eq-ch10-arr-arrhenius} vale \val{s104-o-ff} para la reacción
+directa y aproximadamente $10^{\val{s104-o-fr-exp}}$ para la inversa. Por tanto, el dióxido de
+nitrógeno y el oxígeno no vuelven a formar ozono y monóxido de nitrógeno por esta vía, y el enorme
+cociente $\kdir/\kinv$ es la cara cinética de una constante de equilibrio igualmente grande.
+
+\subsection{Gráficas de Arrhenius curvadas}
+
+En los \SI{\val{s104-b-dT}}{\kelvin} de la figura~\ref{fig-ch10-arr-plot}, la gráfica de Arrhenius
+de $\mathrm{OH}+\mathrm{CH_4}$ es recta, pero en un intervalo más amplio no lo es, como muestra la
+figura~\ref{fig-ch10-arr-curved} desde \SI{\val{s104-c-Arr-Tlo}}{\kelvin} hasta
+\SI{\val{s104-c-Thigh}}{\kelvin}. La expresión de Arrhenius recomendada para
+\val{s104-c-Arr-Tlo}--\SI{\val{s104-c-Arr-Thi}}{\kelvin},
+$k=\val{s104-c-Arr-A}\times10^{\val{s104-c-Arr-A-exp}}\ \kcm$
+${}\times\exp(-\SI{\val{s104-c-Arr-EoR}}{\kelvin}/T)$, da una recta y, prolongada hasta
+\SI{\val{s104-c-Thigh}}{\kelvin}, predice $\val{s104-c-kline}\times10^{\val{s104-c-kline-exp}}\ \kcm$.
+La constante de velocidad medida a esa temperatura es
+$(\val{s104-c-khigh}\pm\val{s104-c-khighu})\times10^{\val{s104-c-khigh-exp}}\ \kcm$, unas
+\val{s104-c-over} veces el valor predicho.
+
+La evaluación da también una expresión de tres parámetros,
+\begin{align*}
+  k&=\val{s104-c-3p-C}\times10^{\val{s104-c-3p-C-exp}}\ \kcm\\
+  &\quad\times(T/\mathrm{K})^{\val{s104-c-3p-n}}\exp(-\SI{\val{s104-c-3p-D}}{\kelvin}/T),
+\end{align*}
+ajustada a mediciones entre \SI{\val{s104-c-3p-Tlo}}{\kelvin} y \SI{\val{s104-c-3p-Thi}}{\kelvin}.
+Esta expresión sigue la recta a baja temperatura, se curva hacia arriba y alcanza
+$\val{s104-c-k3p}\times10^{\val{s104-c-k3p-exp}}\ \kcm$ a
+\SI{\val{s104-c-Thigh}}{\kelvin}, en buena concordancia con el valor medido. Aplicada a esta
+expresión, la ecuación~\ref{eq-ch10-arr-ea} da una energía de activación local que aumenta desde
+\SI{\val{s104-c-Ea250}}{\kilo\joule\per\mole}, a \SI{\val{s104-c-Tlow}}{\kelvin}, hasta
+\SI{\val{s104-c-Ea1234}}{\kilo\joule\per\mole}, a \SI{\val{s104-c-Thigh}}{\kelvin}
+(\ref{chl-ch10-arr-local}).
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch10_04_curved}{\val{s104-fig2-alt}}{\val{s104-fig2-long}}
+  \caption{En un intervalo amplio de temperatura, incluso la gráfica de Arrhenius de una sola etapa
+  se curva, de modo que su energía de activación cambia con la temperatura. La gráfica da el
+  logaritmo natural de $k$ para $\mathrm{OH}+\mathrm{CH_4}$ en función de
+  $\val{s104-fig-xs}\ \mathrm{K}/T$, con la temperatura en la escala superior. La curva continua se
+  calcula con la expresión recomendada de tres parámetros. Esa expresión se ajustó a mediciones
+  entre \SI{\val{s104-c-3p-Tlo}}{\kelvin} y \SI{\val{s104-c-3p-Thi}}{\kelvin}, y aquí se prolonga
+  más allá de ellas. La línea discontinua se calcula con la expresión de Arrhenius recomendada para
+  \val{s104-c-Arr-Tlo}--\SI{\val{s104-c-Arr-Thi}}{\kelvin} (sombreado) y se prolonga fuera de ese
+  intervalo. El cuadrado vacío es el valor medido a \SI{\val{s104-c-Thigh}}{\kelvin}, con su
+  incertidumbre.}
+  \label{fig-ch10-arr-curved}
+\end{figure}
+
+La reacción $\mathrm{OH}+\mathrm{CH_4}$ es una sola etapa, en la que el radical hidroxilo abstrae
+un átomo de hidrógeno del metano. Su gráfica no se curva porque intervengan varias etapas, sino
+porque el propio factor preexponencial crece con la temperatura: es el factor
+$T^{\val{s104-c-3p-n}}$ de la expresión. Por tanto, una gráfica de Arrhenius curvada solo nos dice
+que $E_\mathrm{a}$ cambia con la temperatura. Eso puede ocurrir dentro de una etapa, como aquí.
+También puede ocurrir cuando dos vías con barreras distintas actúan en paralelo. Sus constantes de
+velocidad se suman entonces, y la vía de barrera más alta, despreciable en frío, gana terreno más
+deprisa al calentar y, si su $A$ es mayor, acaba dominando. La energía de activación local aumenta
+entonces con la temperatura, y la gráfica se curva hacia arriba del mismo modo. Una secuencia de
+etapas también puede curvar una gráfica, y la gráfica por sí sola no permite distinguir estos
+casos.
+
+La reacción del monóxido de nitrógeno con el ozono muestra una curvatura más suave. La expresión de
+Arrhenius de la evaluación, con $E_\mathrm{a}=\SI{\val{s104-o-Ea}}{\kilo\joule\per\mole}$, solo se
+recomienda entre \SI{\val{s104-o-Tlo}}{\kelvin} y \SI{\val{s104-o-Thi}}{\kelvin}, porque las
+mediciones en un intervalo más amplio se curvan. Un estudio que llegó hasta
+\SI{\val{s104-o-T3}}{\kelvin} encontró una energía de activación local de
+\SI{\val{s104-o-Ea1}}{\kilo\joule\per\mole} por debajo de \SI{\val{s104-o-T2}}{\kelvin} y de
+\SI{\val{s104-o-Ea2}}{\kilo\joule\per\mole} por encima.
+
+Una constante de velocidad que disminuye al aumentar la temperatura es una señal más clara. Para la
+reacción de tercer orden $2\,\mathrm{NO}+\mathrm{O_2}\rightarrow2\,\mathrm{NO_2}$ de la
+sección~\ref{sec-ch10-rates}, la expresión recomendada entre \SI{\val{s104-t-Tlo}}{\kelvin} y
+\SI{\val{s104-t-Thi}}{\kelvin} es
+\begin{eqchain*}
+  k&=\val{s104-t-A}\times10^{\val{s104-t-A-exp}}\ \kcmseis\eqbreak
+  &\quad\times\exp(+\SI{\val{s104-t-EoR}}{\kelvin}/T),
+\end{eqchain*}
+y la ecuación~\ref{eq-ch10-arr-ea} da $E_\mathrm{a}=\SI{\val{s104-t-Ea}}{\kilo\joule\per\mole}$.
+Cerca de \SI{\val{s104-t-Tmin}}{\kelvin}, la constante de velocidad pasa por un mínimo y luego
+vuelve a aumentar, de modo que allí su energía de activación local (ec.~\ref{eq-ch10-arr-ea}) pasa
+por cero y se vuelve positiva. Una energía de activación negativa no puede ser la altura de una
+barrera que los reactivos deban superar. Suele indicar que la constante de velocidad medida combina
+varias etapas, y la sección~\ref{sec-ch10-mechanisms} muestra cómo un equilibrio rápido que
+precede a la etapa lenta produce una energía de activación negativa.
+
+\begin{practice}{Metano en el aire frío}
+El aire a varios kilómetros de altura es mucho más frío que al nivel del suelo, y
+\SI{\val{s104-i-T}}{\kelvin} es una temperatura típica de la troposfera superior. La expresión de
+Arrhenius recomendada para $\mathrm{OH}+\mathrm{CH_4}$ da
+$k=\val{s104-i-k}\times10^{\val{s104-i-k-exp}}\ \kcm$ a esa temperatura, un valor menor en un
+factor de \val{s104-i-ratio} que el que tiene a \SI{\val{s104-T298}}{\kelvin}. Para la misma
+concentración de radicales hidroxilo, la eliminación de una molécula de metano en ese aire es, por
+tanto, más lenta en un factor de \val{s104-i-ratio} que la de una cerca de la superficie cálida. La expresión de tres
+parámetros da un factor de \val{s104-i-ratio3}, cercano a la estimación de Arrhenius.
+
+Por eso, los modelos del clima y de la calidad del aire no usan una sola constante de velocidad
+para esta reacción. Trabajan con $k$ como función de la temperatura, tomada de expresiones
+recomendadas como estas, que combinan otros conjuntos de mediciones, y la evalúan a la
+temperatura de cada parcela de aire. Un modelo que usara en todas partes el valor a temperatura
+ambiente eliminaría el metano del aire frío de altura demasiado deprisa, en un factor de
+aproximadamente \val{s104-i-ratio}.
+\end{practice}

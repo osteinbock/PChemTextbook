@@ -1,0 +1,371 @@
+% Capítulo 14, sección 14.2 El significado de la función de onda (traducción al español, 2026-11-24; de book/src/ch14_02.tex, commit 0130b9a0).
+% Cada número llega por \val{s142-...} desde compute/ch14/ch14_02.py.
+% Las expresiones largas se dividen en líneas, como en el inglés, para que se reajusten a 320 px.
+\section{El significado de la función de onda}\label{sec-ch14-born}
+\keyidea{El cuadrado del módulo de la función de onda es una densidad de probabilidad: el área bajo
+ella en una región es la probabilidad de encontrar allí la partícula; para una sola medición, la
+mecánica cuántica predice solo estas probabilidades.}
+La doble rendija con electrones individuales de la sección~\ref{sec-ch13-matterwaves} deja un enigma
+que la imagen ondulatoria por sí sola no puede resolver. Cada electrón llega entero, como un punto en
+un solo lugar de la pantalla, y sin embargo los puntos van formando las franjas de interferencia que
+solo podría producir una onda que pasara por ambas rendijas. Por eso la onda no puede ser el propio
+electrón, extendido sobre la pantalla, y el experimento por sí solo no dice qué otra cosa podría ser.
+
+Max Born propuso la respuesta en \val{s142-born-year}. La onda no fija dónde está el electrón, sino
+la probabilidad de encontrarlo en cada lugar. El cuadrado del módulo de la función de onda es una
+densidad de probabilidad, y cada punto de la pantalla es una muestra extraída de ella. Esta lectura
+convierte la función de onda de la sección~\ref{sec-ch14-schrodinger} en una herramienta de cálculo,
+en la que la probabilidad de encontrar la partícula en una región es un área bajo la densidad y el
+área total es 1. Solo las funciones para las que esto funciona pueden servir como funciones de onda.
+La lectura planteó además una pregunta que sus fundadores discutieron desde el principio: si tales
+probabilidades son todo lo que una teoría puede decir sobre un suceso individual.
+
+\subsection{Dónde se encontrará la partícula}
+
+La lectura de Born se llama hoy \term{interpretación de Born} de la función de onda. Para una
+partícula que se mueve a lo largo de $x$ y tiene la función de onda $\psi(x)$, la probabilidad de
+encontrarla en una franja estrecha entre $x$ y $x+\mathrm{d}x$ es $\lvert\psi(x)\rvert^2\,\mathrm{d}x$.
+Aquí $\lvert\psi\rvert^2=\psi^*\psi$ es el cuadrado del módulo de $\psi$
+(sección~\ref{sec-ch14-schrodinger}), que es real y nunca negativo aun cuando $\psi$ es compleja,
+como exige una probabilidad. La función $\lvert\psi(x)\rvert^2$ es la \term{densidad de probabilidad}
+de la posición de la partícula. Para hallar la probabilidad de que la partícula se encuentre en
+cualquier lugar entre dos puntos $a$ y $b$, sumamos las franjas comprendidas entre ellos,
+\begin{equation}
+  P(a\le x\le b)=\int_a^b\lvert\psi(x)\rvert^2\,\mathrm{d}x,
+  \label{eq-ch14-bor-prob}
+\end{equation}
+donde $P$ denota una probabilidad, un número puro entre 0 y 1. La integral es el área bajo la curva
+de $\lvert\psi\rvert^2$ entre $a$ y $b$, la región sombreada de la figura~\ref{fig-ch14-bor-density}.
+
+\begin{mathnote}
+Las velocidades de la sección~\ref{sec-ch01-speeds} usaban la misma idea, con $f(v)\,\mathrm{d}v$
+como la fracción de moléculas en un intervalo estrecho de velocidades. Aquí la densidad es por unidad
+de longitud en lugar de por unidad de velocidad. Por eso, solo el producto de $\lvert\psi\rvert^2$
+por una anchura $\mathrm{d}x$ es una probabilidad, y la integral de la ecuación~\ref{eq-ch14-bor-prob}
+suma esas franjas de posición igual que la sección~\ref{sec-ch01-speeds} sumaba franjas de velocidad.
+Cuando la integral no tiene fórmula, sumamos numéricamente franjas estrechas.
+\end{mathnote}
+
+Las unidades de $\lvert\psi\rvert^2$ ofrecen la comprobación más útil de esta sección, y fijan
+también las unidades de $\psi$. Como $\lvert\psi\rvert^2\,\mathrm{d}x$ es un número puro,
+$\lvert\psi\rvert^2$ tiene unidades de longitud inversa, $\mathrm{m^{-1}}$ en una dimensión. La propia
+función de onda tiene entonces unidades de $\mathrm{m^{-1/2}}$. Esa unidad de aspecto extraño
+corresponde a toda función de onda unidimensional escalada de modo que la probabilidad total sea 1,
+y si un resultado para una $\psi$ así no tiene esa unidad, contiene un error. En tres dimensiones, la franja
+se convierte en un volumen pequeño $\mathrm{d}V$, y $\lvert\psi\rvert^2$ tiene entonces unidades de
+$\mathrm{m^{-3}}$.
+
+Una densidad de probabilidad no es, en sí, una probabilidad, y puede ser mayor que 1. La densidad de
+la figura~\ref{fig-ch14-bor-density} corresponde a un electrón descrito por la función de onda
+gaussiana de la ecuación~\ref{eq-ch14-bor-gauss}, más abajo, con
+$\sigma=\SI{\val{s142-sig}}{\nano\metre}$. Su valor máximo, $\val{s142-ex-N2}\ \mathrm{nm^{-1}}$
+(ejemplo~\ref{ex-ch14-bor-gauss}), depende de la unidad de longitud, mientras que una probabilidad no
+puede depender de ella. El lugar más probable para encontrar este electrón es el máximo, en $x=0$.
+Sin embargo, la probabilidad de encontrarlo exactamente en $x=0$ es cero, porque una franja de
+anchura cero no tiene área, y solo las regiones de anchura finita tienen una probabilidad asociada.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch14_02_density}{\val{s142-fig1-alt}}{\val{s142-fig1-long}}
+  \caption{La probabilidad de encontrar una partícula en una región es el área bajo su densidad de
+  probabilidad en esa región. La curva calculada es la densidad de probabilidad $\lvert\psi\rvert^2$
+  de la función de onda gaussiana normalizada de la ecuación~\ref{eq-ch14-bor-gauss} con
+  $\sigma=\SI{\val{s142-sig}}{\nano\metre}$. El área sombreada entre $-\sigma$ y $+\sigma$, limitada por
+  las líneas punteadas, es \val{s142-ex-P1}. Las dos colas sin sombrear contienen el resto.}
+  \label{fig-ch14-bor-density}
+\end{figure}
+
+Con esta regla, las franjas de interferencia de la sección~\ref{sec-ch13-matterwaves} pueden leerse
+con exactitud. En la pantalla, $\lvert\psi\rvert^2$ es grande donde se forman las franjas brillantes
+y cero en las oscuras. Cada electrón llega a un único lugar que ningún cálculo puede predecir. La
+distribución de muchos puntos reproduce $\lvert\psi\rvert^2$ cada vez con más fidelidad, igual que
+las velocidades de muchas moléculas reproducen la distribución $f(v)$. El patrón de puntos es, por lo
+tanto, la densidad $\lvert\psi\rvert^2$ muestreada electrón a electrón. La misma densidad da también
+promedios sobre muchas mediciones, como la posición media, del mismo modo que $f(v)$ daba la
+velocidad media en la sección~\ref{sec-ch01-speeds}.
+
+La interpretación de Born es válida en cada instante, para $\lvert\Psi(x,t)\rvert^2$ en ese instante.
+Lo que distingue a los estados estacionarios de la sección~\ref{sec-ch14-schrodinger} es que su
+densidad no cambia en el tiempo, de modo que la probabilidad de encontrar la partícula en cualquier
+región tampoco cambia. Para un estado cuya densidad sí cambia, como la superposición de dos estados
+estacionarios de energías distintas que trata esa misma sección, las probabilidades cambian con ella
+(\ref{chl-ch14-bor-mix}).
+
+Según su propio relato, Born tomó la idea de Einstein, cuyos fotones introdujo la
+sección~\ref{sec-ch13-photons}. En la lectura que Einstein hacía de las ondas luminosas, la
+intensidad de una onda luminosa en un lugar da la probabilidad de encontrar allí un fotón. Como la
+intensidad de una onda crece con el cuadrado de su amplitud, la analogía sugiere también por qué la
+regla para los electrones toma el cuadrado del módulo de $\psi$ y no la propia $\psi$. Born recibió el
+Premio Nobel de Física en \val{s142-born-nobel} “por su investigación fundamental en mecánica
+cuántica, especialmente por su interpretación estadística de la función de onda”.
+
+\begin{misconception}
+\textit{Es tentador interpretar la propia función de onda como la probabilidad, de modo que un valor
+negativo o complejo de $\psi$ no tendría sentido.}
+Solo $\lvert\psi\rvert^2$ es una densidad de probabilidad; la función de onda puede ser negativa o
+compleja, y el signo o la fase relativa de dos contribuciones no es un defecto, sino el origen de la
+interferencia. Cuando dos caminos contribuyen con $\psi_1$ y $\psi_2$ a la función de onda en un
+punto, como lo hacen las dos rendijas en un punto de la pantalla, sus contribuciones se suman antes
+de tomar el cuadrado del módulo. Dos contribuciones iguales y en fase, $\psi_2=\psi_1$, dan
+$\lvert\psi_1+\psi_2\rvert^2=4\lvert\psi_1\rvert^2$, una densidad \val{s142-mc-in} veces la de una
+sola. Dos contribuciones en oposición de fase, $\psi_2=-\psi_1$, se cancelan hasta dar
+$\lvert\psi_1+\psi_2\rvert^2=0$. Si se sumaran las propias probabilidades, las dos rendijas darían
+$\lvert\psi_1\rvert^2+\lvert\psi_2\rvert^2=2\lvert\psi_1\rvert^2$, \val{s142-mc-sum} veces la
+densidad de una sola rendija en todas partes, y no habría franjas oscuras. Las franjas oscuras de la
+sección~\ref{sec-ch13-matterwaves} son cancelaciones de este tipo, y la
+figura~\ref{fig-ch14-bor-packet} muestra una función de onda que oscila entre valores positivos y
+negativos mientras su densidad sigue siendo positiva.
+\end{misconception}
+
+\subsection{Las probabilidades suman uno}
+
+Una partícula descrita por $\psi$ se encontrará con certeza en algún lugar, así que las
+probabilidades de todas las franjas a lo largo de toda la recta deben sumar 1,
+\begin{equation}
+  \int_{-\infty}^{\infty}\lvert\psi(x)\rvert^2\,\mathrm{d}x=1.
+  \label{eq-ch14-bor-norm}
+\end{equation}
+Una función de onda que cumple esta condición está \opchemterm{normalizada}\index{normalizado}. Resolver la ecuación de
+Schrödinger no da por sí solo una función normalizada, porque la ecuación de la
+sección~\ref{sec-ch14-schrodinger} es lineal en $\psi$. Multiplicar una solución por una constante da
+otra solución con la misma energía, y podemos elegir libremente la constante de modo que se cumpla la
+ecuación~\ref{eq-ch14-bor-norm}. Esta elección es la normalización de la función de onda, y la
+constante es la \term{constante de normalización}, que se escribe $N$.
+
+\begin{mathnote}
+Si una solución $\psi$ da un área finita $\int_{-\infty}^{\infty}\lvert\psi\rvert^2\,\mathrm{d}x=I$,
+entonces $N\psi$ con $N=I^{-1/2}$ está normalizada, porque la constante sale de la integral
+como $N^2$, $\int_{-\infty}^{\infty}\lvert N\psi\rvert^2\,\mathrm{d}x=N^2I=1$. Para una gaussiana,
+el área bajo $\exp(-x^2/(2\sigma^2))$ sobre toda la recta es $\sigma(2\pi)^{1/2}$, un resultado del
+cálculo que enunciamos sin demostración.
+\end{mathnote}
+
+Este capítulo usa una función de onda como ejemplo de referencia, la gaussiana
+$\exp(-x^2/(4\sigma^2))$ antes de normalizar. Su cuadrado es
+$\exp(-2x^2/(4\sigma^2))=\exp(-x^2/(2\sigma^2))$, porque elevar al cuadrado una exponencial duplica
+su exponente, $(\mathrm{e}^a)^2=\mathrm{e}^{2a}$ (sección~\ref{sec-ch00-calculus}). Este cuadrado es
+la campana de la sección~\ref{sec-ch12-liquids} con $w=\sigma$, centrada en $x=0$, y $\sigma$ es la
+anchura de la función de onda. Por la “Nota de matemáticas”, el área bajo esta campana es $I=\sigma(2\pi)^{1/2}$.
+Las reglas $(ab)^x=a^xb^x$ y $(a^x)^y=a^{xy}$ de la sección~\ref{sec-ch00-calculus} dan entonces
+\begin{eqchain*}
+  N=I^{-1/2}&=\bigl[\sigma(2\pi)^{1/2}\bigr]^{-1/2}\eqbreak
+  &=(2\pi\sigma^2)^{-1/4},
+\end{eqchain*}
+y la función de onda gaussiana normalizada es
+\begin{eqchain}
+  \psi(x)&=(2\pi\sigma^2)^{-1/4}\eqbreak
+  &\quad\times\exp\left(-\frac{x^2}{4\sigma^2}\right).
+  \label{eq-ch14-bor-gauss}
+\end{eqchain}
+Su densidad es $\lvert\psi\rvert^2=(2\pi\sigma^2)^{-1/2}\exp(-x^2/(2\sigma^2))$, la curva de la
+figura~\ref{fig-ch14-bor-density}. La constante tiene las unidades que debe tener, ya que
+$(\mathrm{m^2})^{-1/4}$ es $\mathrm{m^{-1/2}}$. Una campana más estrecha tiene una constante de
+normalización mayor, porque la misma área total, igual a 1, concentrada en una región más estrecha,
+debe alcanzar más altura.
+
+La normalización fija la escala de la densidad, pero no su forma. El cociente entre las densidades en
+dos lugares es el mismo antes y después, porque el factor $N^2$ se cancela. En $x=\pm2\sigma$, por
+ejemplo, la densidad gaussiana es el \val{s142-e2-pct}\,\% de su máximo, como en la “Nota de
+matemáticas” de la sección~\ref{sec-ch12-liquids}, sea cual sea $N$.
+
+Queda una elección abierta, porque la normalización fija solo el módulo de $N$, no su signo ni, más
+en general, su fase compleja. Multiplicar una $\psi$ normalizada por $-1$, por $\mathrm{i}$ o por
+cualquier otro número complejo de módulo 1 deja sin cambio $\lvert\psi\rvert^2$ y todas las
+probabilidades, por lo que todas estas funciones describen el mismo estado, y tomamos la constante
+$N$ real y positiva. Solo importan los signos relativos. Un cambio de signo de toda la función de
+onda no cambia nada, mientras que una diferencia de signo entre dos contribuciones, como en el
+recuadro “Idea errónea frecuente” anterior, determina si se forma una franja brillante o una oscura.
+
+\begin{example}{Dónde encontrar un electrón localizado}
+\label{ex-ch14-bor-gauss}
+Un electrón que se mueve a lo largo de $x$ está descrito por la función de onda gaussiana de la
+ecuación~\ref{eq-ch14-bor-gauss} con $\sigma=\SI{\val{s142-sig}}{\nano\metre}$, una anchura elegida
+comparable al tamaño de un átomo. Halle su constante de normalización, la probabilidad de encontrarlo
+entre $-\sigma$ y $+\sigma$ y la probabilidad de encontrarlo a más de $2\sigma$ del centro.
+
+\step{Método} La constante de normalización se obtiene directamente de la
+ecuación~\ref{eq-ch14-bor-gauss}, y las probabilidades son áreas bajo $\lvert\psi\rvert^2$, según la
+ecuación~\ref{eq-ch14-bor-prob}. La integral de una gaussiana sobre una parte de la recta no tiene una
+expresión en términos de funciones elementales, así que sumamos franjas como en la primera “Nota de
+matemáticas”.
+
+\step{Resolución} Con $2\pi\sigma^2=\val{s142-ex-2ps2}\ \mathrm{nm^2}$,
+\begin{eqchain*}
+  N&=(\val{s142-ex-2ps2}\ \mathrm{nm^2})^{-1/4}\eqbreak
+  &=\val{s142-ex-N}\ \mathrm{nm^{-1/2}},
+\end{eqchain*}
+o $\val{s142-ex-Nm-m}\times10^{\val{s142-ex-Nm-e}}\ \mathrm{m^{-1/2}}$, y la densidad en el centro,
+donde la exponencial vale 1, es $N^2=\val{s142-ex-N2}\ \mathrm{nm^{-1}}$. Como comprobación de la
+ecuación~\ref{eq-ch14-bor-norm}, el área total es $N^2\sigma(2\pi)^{1/2}$
+${}=\val{s142-ex-N2}\ \mathrm{nm^{-1}}\times\SI{\val{s142-ex-area}}{\nano\metre}$
+${}=\val{s142-ex-check}$. Dividiendo la región de $-\sigma$ a $+\sigma$ en \val{s142-ex-nstrips}
+franjas de \SI{\val{s142-ex-dw-pm}}{\pico\metre} de anchura y sumando sus áreas se obtiene
+$P(-\sigma\le x\le\sigma)=\val{s142-ex-P1}$. La misma suma de $-2\sigma$ a $+2\sigma$ da
+\val{s142-ex-P2}, así que la probabilidad de encontrar el electrón a más de $2\sigma$ del centro, a
+uno u otro lado, es $1-\val{s142-ex-P2}=\val{s142-ex-Pout2}$, es decir, un \val{s142-ex-Pout2-pct}\,\%.
+
+No es seguro encontrar el electrón dentro de la campana, por muy separados que tracemos sus bordes,
+porque $\lvert\psi\rvert^2$ se acerca a cero sin alcanzarlo nunca. Las colas siempre
+contienen algo de probabilidad, igual que la capa que se difunde en la sección~\ref{sec-ch12-liquids}
+nunca tiene un borde nítido.
+
+\vspace{4pt}
+\step{Ahora usted} ¿Cuál es la probabilidad de encontrar el mismo electrón entre $x=0$ y
+$x=\sigma$? [Resultado: \val{s142-ex-P0s}, la mitad del área entre $-\sigma$ y $+\sigma$]
+\end{example}
+
+Las probabilidades del ejemplo~\ref{ex-ch14-bor-gauss} son válidas para una gaussiana de cualquier
+anchura. El área entre $-\sigma$ y $+\sigma$ depende solo de dónde están los límites en unidades de
+$\sigma$, de modo que una función de onda electrónica más ancha o más estrecha da el mismo valor,
+\val{s142-ex-P1}, dentro de una anchura a cada lado del centro (\ref{chl-ch14-bor-scale}).
+
+\subsection{Funciones de onda aceptables}
+
+Cuatro condiciones determinan qué soluciones de la ecuación de Schrödinger pueden describir una
+partícula, cada una por una razón física, y las dos primeras se siguen de la interpretación de Born.
+Primera: $\psi$ debe ser univaluada, porque una partícula tiene una sola densidad de probabilidad en
+cada lugar, no dos. Segunda: $\psi$ debe ser normalizable, porque la probabilidad total debe ser 1. El
+área bajo $\lvert\psi\rvert^2$ sobre toda la recta debe ser entonces finita, y una función con esta
+propiedad se llama \opchemterm{de cuadrado integrable}\index{cuadrado integrable, de}. Una función que crece sin límite para $x$ grande no
+pasa esta prueba, y tampoco una que se hace infinita en un punto con tanta fuerza que el área
+diverge.
+
+Las otras dos condiciones provienen de la propia ecuación de Schrödinger. La tercera es que $\psi$
+debe ser continua. Un salto en $\psi$ dejaría indefinida en ese punto su segunda derivada
+$\mathrm{d}^2\psi/\mathrm{d}x^2$, y con ella el término de energía cinética de la ecuación de la
+sección~\ref{sec-ch14-schrodinger}. La cuarta es que la pendiente $\mathrm{d}\psi/\mathrm{d}x$ debe
+ser continua allí donde la energía potencial $V(x)$ sea finita. Un punto anguloso hace infinita la
+segunda derivada en ese punto, y la ecuación puede equilibrarlo solo con una energía potencial que
+también sea infinita allí. La función $\mathrm{e}^{-\lvert x\rvert/b}$, donde $b$ es una longitud
+fija, es normalizable, pero tiene un punto anguloso así en $x=0$ (\ref{prc-ch14-bor-cusp}).
+
+La gaussiana de la ecuación~\ref{eq-ch14-bor-gauss} pasa las cuatro pruebas, ya que es univaluada y
+suave en todas partes, y el área bajo su cuadrado es finita. Conviene notar que las condiciones se
+refieren a $\psi$, y no solo a $\lvert\psi\rvert^2$, porque una densidad suave puede provenir de una
+función de onda con un salto de signo. Una función igual a la gaussiana para $x$ negativo y a menos la
+gaussiana para $x$ positivo tiene la misma densidad en todas partes, pero salta de $N$ a $-N$ en
+$x=0$ y no es aceptable.
+
+La partícula libre de la sección~\ref{sec-ch14-schrodinger}, la onda plana
+$\psi=\mathrm{e}^{\mathrm{i}kx}$, pasa la primera, la tercera y la cuarta prueba, pero no la segunda.
+Su densidad es
+$\lvert\mathrm{e}^{\mathrm{i}kx}\rvert^2=\mathrm{e}^{-\mathrm{i}kx}\mathrm{e}^{\mathrm{i}kx}=1$ en
+todo $x$, de modo que el área bajo ella sobre toda la recta es infinita, y ninguna constante $N$
+puede hacerla igual a 1. Una onda plana describe una partícula con una sola longitud de onda exacta
+que tiene la misma probabilidad de estar en cualquier lugar de una recta infinita, y ninguna
+partícula real está en ese estado. Lo mejor es considerarla la idealización de un \term{paquete de
+ondas}, una onda de longitud de onda casi única confinada por una envolvente a una región finita.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch14_02_packet}{\val{s142-fig2-alt}}{\val{s142-fig2-long}}
+  \caption{Una función de onda puede oscilar entre valores positivos y negativos, mientras que su
+  densidad de probabilidad sigue siendo positiva. La línea fina es la parte real de $\psi$ y la línea
+  gruesa, $\lvert\psi\rvert^2$, para un paquete de ondas. El paquete es la gaussiana de la
+  ecuación~\ref{eq-ch14-bor-gauss} con $\sigma=\SI{\val{s142-sig}}{\nano\metre}$, multiplicada por
+  $\mathrm{e}^{\mathrm{i}k_0x}$ para una longitud de onda central
+  $2\pi/k_0=\SI{\val{s142-lam}}{\nano\metre}$. Las dos curvas se calcularon y cada una está referida a
+  su valor en $x=0$.}
+  \label{fig-ch14-bor-packet}
+\end{figure}
+
+El paquete de la figura~\ref{fig-ch14-bor-packet} es la gaussiana de la
+ecuación~\ref{eq-ch14-bor-gauss} multiplicada por $\mathrm{e}^{\mathrm{i}k_0x}$, una onda plana cuyo
+número de onda $k_0$ fija la longitud de onda central $2\pi/k_0$. Elegimos una longitud de onda
+central de \SI{\val{s142-lam-pm}}{\pico\metre}, cercana a los \SI{\val{s142-ds-lam-pm}}{\pico\metre}
+de los electrones de \SI{\val{s142-ds-eV}}{\electronvolt} del experimento de la
+sección~\ref{sec-ch13-matterwaves}, y mantenemos $\sigma=\SI{\val{s142-sig}}{\nano\metre}$. El factor
+$\mathrm{e}^{\mathrm{i}k_0x}$ tiene módulo 1 en todo $x$, así que la densidad del paquete es la de la
+gaussiana sola, la misma campana de la figura~\ref{fig-ch14-bor-density}. La parte real de $\psi$, en
+cambio, oscila entre valores positivos y negativos, con \val{s142-p6-nwl} longitudes de onda entre
+$-\sigma$ y $+\sigma$. El paquete está normalizado porque su envolvente lo está.
+
+La gaussiana de la ecuación~\ref{eq-ch14-bor-gauss} y este paquete tienen la misma densidad, pero no
+son el mismo estado. El factor $\mathrm{e}^{\mathrm{i}k_0x}$ da al paquete una longitud de onda
+central y, por la relación de De~Broglie de la sección~\ref{sec-ch13-matterwaves}, un momento cercano
+a $\hbar k_0$, mientras que la gaussiana sola no tiene esa longitud de onda. Por lo tanto, una
+densidad observada en un instante no contiene todo lo que contiene la función de onda, y por eso la
+mecánica cuántica trabaja con $\psi$ y no solo con $\lvert\psi\rvert^2$. La información adicional
+reside en cómo cambia la fase de $\psi$ de un lugar a otro, algo que $\lvert\psi\rvert^2$ no
+conserva.
+
+Un paquete mucho más largo que su longitud de onda parece casi una onda plana en cualquier tramo de
+unas pocas longitudes de onda, y sin embargo sigue siendo normalizable. Un haz de electrones de
+energía casi única probablemente se describe mejor con paquetes largos de este tipo. La onda plana es
+entonces una idealización cómoda, y su extensión infinita no plantea problemas mientras preguntemos
+solo por regiones mucho más pequeñas que el paquete.
+
+\subsection{El significado de una medición}
+
+La interpretación de Born nos dice cómo calcular probabilidades, pero no qué significan. La postura
+que defendieron Bohr, Heisenberg y Born pasó a llamarse \term{interpretación de Copenhague} de la
+mecánica cuántica. Tres de sus afirmaciones afectan a la lectura de la función de onda de esta
+sección, y cada una puede relacionarse con la doble rendija.
+
+La primera afirmación es que las probabilidades son fundamentales, de modo que puede predecirse solo
+la probabilidad de un resultado. Para la interpretación de Copenhague, esta indeterminación no
+encubre una información que falta, sino que es un rasgo de la naturaleza. Las probabilidades de la
+sección~\ref{sec-ch01-speeds} son de otro tipo. Allí cada molécula tiene una velocidad definida en
+cada instante, y la distribución expresa únicamente que no seguimos las moléculas individuales. Un
+electrón en camino hacia la pantalla, según la interpretación de Copenhague, no tiene un punto de
+llegada oculto que una teoría más completa pudiera revelar. La función de onda es, por consiguiente,
+la descripción completa del electrón, no un resumen de nuestra ignorancia.
+
+La segunda afirmación es que una medición da un resultado definido. Un detector registra un punto en
+la pantalla, nunca una fracción de electrón repartida sobre las franjas. Qué punto será no puede
+predecirse, y $\lvert\psi\rvert^2$ fija las probabilidades a través de la
+ecuación~\ref{eq-ch14-bor-prob}. Repetida con muchos electrones preparados del mismo modo, la medición
+da la distribución completa, y solo la distribución puede compararse con la teoría. Un solo punto,
+por tanto, no puede confirmar una función de onda, y ninguna medición individual revela la propia
+$\psi$.
+
+\begin{quick}
+Cuando llegan muchos electrones con la densidad de la figura~\ref{fig-ch14-bor-density}, el número
+esperado entre $-\sigma$ y $+\sigma$ es su número multiplicado por $P=\val{s142-ex-P1}$. Para
+\val{s142-qe-n1} electrones, eso da \val{s142-qe-e1}, y una simulación de llegadas aleatorias dio
+\val{s142-qe-k1}. Para \val{s142-qe-n2}, da \val{s142-qe-e2}, y la simulación dio \val{s142-qe-k2},
+una fracción de \val{s142-qe-f2}, más cercana a $P$ que la de \val{s142-qe-f1} de los primeros
+\val{s142-qe-n1}.
+\end{quick}
+
+La tercera afirmación se refiere a la complementariedad, el término de la
+sección~\ref{sec-ch13-matterwaves} para el hecho de que ningún dispositivo experimental muestra a la
+vez las franjas y la rendija por la que pasó cada electrón. Según la interpretación de Copenhague, esta es
+la razón por la que la teoría no necesita decir por qué rendija pasó un electrón mientras se registran las franjas.
+La pregunta no tiene respuesta en ese dispositivo, así que una teoría completa no está obligada a
+responderla.
+
+Para un químico, la interpretación de Born cambia la manera de leer la imagen de un orbital. Los
+lóbulos sombreados y las superficies límite de la química general son mapas de densidad de
+probabilidad, no imágenes de un electrón extendido en el espacio. Una superficie límite encierra una
+fracción elegida de la probabilidad, a menudo el \val{s142-p1-frac}\,\% (\ref{prc-ch14-bor-areas}),
+y no es un borde, porque la densidad continúa más allá de ella. La expresión “nube electrónica” es
+adecuada solo en este sentido. Una medición de la posición encontraría el electrón entero en un
+punto, y la nube representa dónde caen esos puntos a lo largo de muchas mediciones. Los mapas de
+densidad electrónica que da la difracción de rayos X en cristales muestran el mismo tipo de magnitud,
+una densidad de probabilidad sumada sobre todos los electrones de una molécula.
+
+\begin{lookback}{Bruselas, \val{s142-sol-year}}
+El significado de las probabilidades se discutió casi en cuanto Born las propuso. La
+\val{s142-sol-nth} conferencia Solvay de física se reunió en Bruselas del \val{s142-sol-d1} al
+\val{s142-sol-d2} de octubre de \val{s142-sol-year}, presidida por Hendrik Lorentz, y estuvo dedicada
+a los electrones y los fotones. Sus discusiones, sin embargo, estuvieron dominadas por las disputas
+sobre el significado de la mecánica cuántica. Bohr, Heisenberg y Born defendieron la interpretación
+de Copenhague, y Einstein, que sostenía que la mecánica cuántica aún no era completa, no se dejó
+convencer.
+
+El debate que comenzó en Bruselas se libró con experimentos mentales, imaginados en lugar de
+realizados en un laboratorio. Einstein ideó repetidamente experimentos de este tipo para medir a la
+vez la posición y el momento de una partícula con más precisión de la que permite el principio de
+incertidumbre de la sección~\ref{sec-ch14-uncertainty}. Para rebatirlos, Bohr desarrolló una teoría
+de la medición, un análisis de lo que un dispositivo experimental puede revelar y de lo que no. Born,
+al recordarlo en su conferencia Nobel de \val{s142-born-nobel}, describió el gran esfuerzo que Bohr
+había dedicado a esta teoría para zanjar la cuestión. La fotografía de grupo de los participantes no
+es de uso libre hasta \val{s142-sol-photo}, pero puede encontrarse en internet.
+\end{lookback}
+
+Existen otras interpretaciones de la mecánica cuántica, y cada una está construida para reproducir
+las probabilidades de la interpretación de Born, por lo que los experimentos realizados hasta ahora
+no han permitido elegir entre ellas. Sea cual sea la interpretación, el contenido operativo de la
+teoría es el mismo. La función de onda da probabilidades, y las probabilidades son todo lo que la
+mecánica cuántica afirma sobre el resultado de una medición individual.

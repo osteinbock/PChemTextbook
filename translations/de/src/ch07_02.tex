@@ -1,0 +1,515 @@
+% Kapitel 07, Abschnitt 7.2 Ideale Mischungen und ideale Lösungen (deutsche Übersetzung, 2026-11-22; aus book/src/ch07_02.tex, commit 976908b).
+% Jede Zahl kommt über \val{s72-...} aus compute/ch07/ch07_02.py.
+\section{Ideale Mischungen und ideale Lösungen}\label{sec-ch07-ideal}
+\keyidea{In einer idealen Mischung ist das chemische Potential jeder Komponente gleich dem des reinen
+Stoffs plus $RT$ mal dem Logarithmus ihres Stoffmengenanteils; das Mischen senkt die freie Enthalpie
+daher allein über die Entropie.}
+Stickstoff, Sauerstoff und Argon mischen sich von selbst, und sie trennen sich nie wieder von selbst.
+Ein Mol trockener Luft, bei \SI{\val{s72-T-r}}{\kelvin} und konstantem Druck aus den reinen Gasen
+zusammengesetzt, hat eine um \SI{\val{s72-air-dg}}{\kilo\joule\per\mole} niedrigere freie Enthalpie
+als die getrennten Gase. Dennoch wird keine Wärme frei, und das Volumen ändert sich nicht. Die ganze
+Wirkung kommt aus der Entropie, und sie folgt aus einer einzigen Formel für das chemische Potential
+einer Komponente in einer Mischung: einer Konstanten plus $RT$ mal dem Logarithmus einer
+Zusammensetzung. In einer Flüssigkeit wird daraus das Raoultsche Gesetz für eine nahezu reine
+Komponente und das Henry-Gesetz für eine verdünnte.
+
+\subsection{Mischen idealer Gase}
+
+Die Moleküle eines idealen Gases wechselwirken nicht miteinander, also verhält sich jedes Gas in
+einer idealen Mischung so, als füllte es den Behälter allein. Sein Druck ist dann sein Partialdruck
+$p_\mathrm{B}=x_\mathrm{B}\,p$ (Gl.~\ref{eq-ch01-ide-partial} und~\ref{eq-ch01-ide-dalton}), und sein
+chemisches Potential ist das des reinen Gases bei diesem Partialdruck. Ersetzen wir in
+Gl.~\ref{eq-ch05-fug-muid} den Druck $p$ durch $p_\mathrm{B}$, so erhalten wir
+\begin{equation}
+  \mu_\mathrm{B}=\mu_\mathrm{B}^\circ+RT\ln\frac{p_\mathrm{B}}{p^\circ},
+  \label{eq-ch07-idl-mugas}
+\end{equation}
+wobei $\mu_\mathrm{B}^\circ$ das chemische Standardpotential des reinen Stoffs B bei der Temperatur
+$T$ ist. Das ist das chemische Potential eines Gases in einer idealen Mischung.
+
+Der Logarithmus eines Produkts ist die Summe der Logarithmen, also zerfällt die rechte Seite mit
+$p_\mathrm{B}=x_\mathrm{B}\,p$ in zwei Teile. Der erste, $\mu_\mathrm{B}^\circ+RT\ln(p/p^\circ)$, ist
+das chemische Potential des reinen Gases B bei derselben Temperatur und demselben Gesamtdruck. Der
+zweite ist $RT\ln x_\mathrm{B}$, und er ist negativ, weil ein Stoffmengenanteil unter 1 einen
+negativen Logarithmus hat. Ein Gas in einer Mischung hat demnach ein niedrigeres chemisches Potential
+als das reine Gas daneben beim selben Druck.
+
+Ein Gas geht deshalb aus einer reinen Probe in eine Mischung über, die es enthält, sobald beide bei
+gleicher Temperatur und gleichem Gesamtdruck verbunden werden (Abschnitt~\ref{sec-ch05-fugacity}). In
+Luft bei \SI{\val{s72-T-r}}{\kelvin} liegt das chemische Potential des
+Stickstoffs ($x_\mathrm{N_2}=\val{s72-y-n2}$) um \SI{\val{s72-mu-n2}}{\kilo\joule\per\mole}
+unter dem von reinem Stickstoff beim selben Druck. Das des Argons ($x_\mathrm{Ar}=\val{s72-y-ar}$)
+liegt \SI{\val{s72-mu-ar}}{\kilo\joule\per\mole} unter dem von reinem Argon. Je weniger eine Mischung
+von einem Gas enthält, desto tiefer ist sein chemisches Potential gefallen.
+
+\begin{derivation}{Mischen zweier idealer Gase bei konstanter Temperatur und konstantem Druck}
+\label{der-ch07-idl-gmix}
+Wir nehmen die Stoffmengen $n_\mathrm{A}$ des Gases A und $n_\mathrm{B}$ des Gases B, beide ideal, in
+zwei Kammern bei gleicher Temperatur $T$ und gleichem Druck $p$ und entfernen die Trennwand zwischen
+ihnen. Die Gase mischen sich, während Temperatur und Gesamtdruck unverändert bleiben. Die freie
+Enthalpie jedes Zustands ist die Summe der Produkte aus Stoffmengen und chemischen Potentialen,
+$G=\sum_\mathrm{J} n_\mathrm{J}\mu_\mathrm{J}$ (Gl.~\ref{eq-ch07-pmq-gsum}). Vor dem Mischen ist
+jedes Gas rein und steht unter dem Druck $p$, also ist nach Gl.~\ref{eq-ch05-fug-muid}
+\begin{eqchain*}
+  G_\mathrm{i}&=n_\mathrm{A}\left(\mu_\mathrm{A}^\circ+RT\ln\frac{p}{p^\circ}\right)\eqbreak
+  &\quad+n_\mathrm{B}\left(\mu_\mathrm{B}^\circ+RT\ln\frac{p}{p^\circ}\right).
+\end{eqchain*}
+Nach dem Mischen hat jedes Gas seinen Partialdruck, also ist nach Gl.~\ref{eq-ch07-idl-mugas}
+\begin{eqchain*}
+  G_\mathrm{f}&=n_\mathrm{A}\left(\mu_\mathrm{A}^\circ+RT\ln\frac{p_\mathrm{A}}{p^\circ}\right)\eqbreak
+  &\quad+n_\mathrm{B}\left(\mu_\mathrm{B}^\circ+RT\ln\frac{p_\mathrm{B}}{p^\circ}\right).
+\end{eqchain*}
+In der Differenz $\Delta_\mathrm{mix}G=G_\mathrm{f}-G_\mathrm{i}$ heben sich die chemischen
+Standardpotentiale weg. Jedes Paar von Logarithmen wird nach der Regel
+$\ln a-\ln b=\ln(a/b)$ (Abschnitt~\ref{sec-ch02-work}) zu einem einzigen, also ist
+\begin{eqchain*}
+  \Delta_\mathrm{mix}G&=n_\mathrm{A}RT\ln\frac{p_\mathrm{A}}{p}\eqbreak
+  &\quad+n_\mathrm{B}RT\ln\frac{p_\mathrm{B}}{p}.
+\end{eqchain*}
+Weil $p_\mathrm{A}/p=x_\mathrm{A}$ und $p_\mathrm{B}/p=x_\mathrm{B}$ ist, gilt
+$\Delta_\mathrm{mix}G$ ${}=n_\mathrm{A}RT\ln x_\mathrm{A}+n_\mathrm{B}RT\ln x_\mathrm{B}$. Mit
+$n_\mathrm{A}=x_\mathrm{A}n$ und $n_\mathrm{B}=x_\mathrm{B}n$, wobei $n$ die gesamte Stoffmenge ist,
+wird daraus $\Delta_\mathrm{mix}G$
+${}=nRT\,(x_\mathrm{A}\ln x_\mathrm{A}+x_\mathrm{B}\ln x_\mathrm{B})$. Die Temperatur steht nur im
+Faktor $RT$, und der Druck kommt gar nicht vor. Bei konstantem Druck und konstanter Zusammensetzung
+ist $\Delta_\mathrm{mix}S=-(\partial\Delta_\mathrm{mix}G/\partial T)_p$
+(Gl.~\ref{eq-ch05-gtp-dgdt}) daher gleich $-nR\,(x_\mathrm{A}\ln x_\mathrm{A}+x_\mathrm{B}\ln
+x_\mathrm{B})$. Bei konstanter Temperatur und konstanter Zusammensetzung ist
+$\Delta_\mathrm{mix}V=(\partial\Delta_\mathrm{mix}G/\partial p)_T=0$ (Gl.~\ref{eq-ch05-gtp-dgdp}).
+Aus $G=H-TS$ folgt bei konstanter Temperatur
+$\Delta_\mathrm{mix}H=\Delta_\mathrm{mix}G+T\Delta_\mathrm{mix}S=0$. Die Stoffmengenanteile und ihre
+Logarithmen sind reine Zahlen, also hat $\Delta_\mathrm{mix}G$ die Einheit von $nRT$ (Joule) und
+$\Delta_\mathrm{mix}S$ die von $nR$ (Joule pro Kelvin).
+\end{derivation}
+
+Dieselben Schritte gelten für beliebig viele Gase, mit einem Term je Gas. Die \term{freie
+Mischungsenthalpie} und die \term{Mischungsentropie} idealer Gase sind
+\begin{equation}
+  \Delta_\mathrm{mix}G=nRT\sum_\mathrm{J}x_\mathrm{J}\ln x_\mathrm{J}
+  \label{eq-ch07-idl-gmix}
+\end{equation}
+und
+\begin{equation}
+  \Delta_\mathrm{mix}S=-nR\sum_\mathrm{J}x_\mathrm{J}\ln x_\mathrm{J},
+  \label{eq-ch07-idl-smix}
+\end{equation}
+wobei die Summen über alle Komponenten J laufen. Mischungsenthalpie und Mischungsvolumen sind beide
+null (Herleitung~\ref{der-ch07-idl-gmix}).
+
+\begin{mathnote}
+Ein Stoffmengenanteil $x$ liegt zwischen 0 und 1, und der Logarithmus einer solchen Zahl ist negativ
+(Abschnitt~\ref{sec-ch02-work}). Das Produkt aus einer positiven und einer negativen Zahl ist
+negativ, also ist jeder
+Term $x\ln x$ negativ. An den Enden des Bereichs geht das Produkt gegen null: bei $x=1$, weil
+$\ln1=0$ ist, und für $x\to0$, weil $x$ schneller schrumpft, als der Betrag von $\ln x$ wächst.
+\end{mathnote}
+
+Jeder Term von Gl.~\ref{eq-ch07-idl-gmix} ist negativ, also ist die freie Mischungsenthalpie bei
+jeder Zusammensetzung negativ. Ideale Gase mischen sich deshalb in jedem Verhältnis spontan
+(Abschnitt~\ref{sec-ch05-gibbs}). Weil $\Delta_\mathrm{mix}H=0$ ist, wird keine Energie als Wärme mit
+der Umgebung ausgetauscht, und das Mischen wird allein von der Entropie der Gase angetrieben, so wie
+sich die Tinte aus Abschnitt~\ref{sec-ch04-spontaneous} im Wasser ausbreitet. Die Mischungsentropie
+(Gl.~\ref{eq-ch07-idl-smix}) folgt auch aus Abschnitt~\ref{sec-ch04-entropy}, ganz ohne chemische
+Potentiale. Jedes Gas expandiert bei konstanter Temperatur aus seinem eigenen
+Volumen $x_\mathrm{J}V$ in das ganze Volumen $V$ (bei gleicher Temperatur und gleichem Druck nimmt
+jedes Gas ein Volumen ein, das seiner Stoffmenge proportional ist), und Gl.~\ref{eq-ch04-ent-iso}
+ergibt für jedes von ihnen
+$n_\mathrm{J}R\ln(V/(x_\mathrm{J}V))=-n_\mathrm{J}R\ln x_\mathrm{J}$, nach der Regel
+$\ln(1/x)=-\ln x$ (Abschnitt~\ref{sec-ch02-work}). Obwohl beim Mischen selbst keine Wärme ausgetauscht
+wird, ist die Entropie eine Zustandsfunktion; Gl.~\ref{eq-ch04-ent-iso}, aus der Wärme einer
+reversiblen Expansion gewonnen, liefert daher ihre Änderung zwischen denselben beiden Zuständen.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch07_02_mixing}{\val{s72-fig1-alt}}{\val{s72-fig1-long}}
+  \caption{Das Mischen senkt die freie Enthalpie idealer Gase bei jeder Zusammensetzung, am
+  steilsten an den Enden. Die durchgezogene Kurve ist die freie Mischungsenthalpie einer binären
+  idealen Mischung, geteilt durch $nRT$ und berechnet aus Gl.~\ref{eq-ch07-idl-gmix}. Ihre beiden
+  Terme $x_\mathrm{A}\ln x_\mathrm{A}$ (gestrichelt) und $x_\mathrm{B}\ln x_\mathrm{B}$
+  (strichpunktiert) sind ebenfalls gezeigt. Der Punkt markiert das Minimum bei gleichen Stoffmengen.}
+  \label{fig-ch07-idl-mixing}
+\end{figure}
+
+Für zwei Komponenten zeigt Abbildung~\ref{fig-ch07-idl-mixing} die beiden Terme und ihre Summe. Die
+Summe ist bei gleichen Stoffmengen am kleinsten, wo $\Delta_\mathrm{mix}G/(nRT)=-\ln2=-\val{s72-half-ln2}$
+ist. Um zu sehen, warum sie von beiden Enden aus am steilsten fällt, brauchen wir ihre Steigung. Nach
+der Produktregel ist $\mathrm{d}(uv)=u\,\mathrm{d}v+v\,\mathrm{d}u$, und weil die Ableitung von
+$\ln x$ gleich $1/x$ ist, beträgt die Steigung von $x\ln x$ genau $\ln x+1$. Wegen
+$x_\mathrm{A}=1-x_\mathrm{B}$ ist $\mathrm{d}x_\mathrm{A}/\mathrm{d}x_\mathrm{B}=-1$, also ist die
+Steigung der Summe bezüglich $x_\mathrm{B}$ gleich $(\ln x_\mathrm{B}+1)-(\ln x_\mathrm{A}+1)$
+${}=\ln x_\mathrm{B}-\ln x_\mathrm{A}$, und ihr Betrag wächst für $x_\mathrm{B}\to0$ über alle
+Grenzen. Die erste Spur eines zweiten Stoffs senkt die freie Enthalpie daher am stärksten. Bei
+\SI{\val{s72-T-r}}{\kelvin} beträgt das chemische Potential einer Komponente mit dem Stoffmengenanteil \val{s72-trace-y}, gemessen am
+reinen Stoff, $RT\ln x_\mathrm{B}=-\SI{\val{s72-trace-mu}}{\kilo\joule\per\mole}$;
+bei gleichen Stoffmengen beider Komponenten beträgt es dagegen $-\SI{\val{s72-half-mu}}{\kilo\joule\per\mole}$.
+Pro Mol gerechnet sind die letzten Spuren einer Verunreinigung aus diesem Grund am schwersten zu
+entfernen.
+
+Für trockene Luft ergibt die Summe in Gl.~\ref{eq-ch07-idl-gmix} über Stickstoff, Sauerstoff, Argon
+und Kohlenstoffdioxid den Wert $-\val{s72-air-ylny}$. Ein Mol Luft bei \SI{\val{s72-T-r}}{\kelvin} hat
+demnach $\Delta_\mathrm{mix}G=-\SI{\val{s72-air-dg}}{\kilo\joule\per\mole}$ (die Zahl aus dem ersten
+Absatz) und $\Delta_\mathrm{mix}S=\SI{\val{s72-air-ds}}{\joule\per\kelvin\per\mole}$. Argon macht nur
+\val{s72-air-ar-y-pct}\,\% der Luft aus, liefert aber \val{s72-air-ar-pct}\,\% der Summe, weil sein kleiner
+Stoffmengenanteil mit einem großen Logarithmus multipliziert wird.
+
+Rückwärts gelesen, beziffern dieselben Zahlen den Preis des Trennens. Entmischen ist die Umkehrung
+des Mischens ($\Delta G=-\Delta_\mathrm{mix}G>0$), und bei konstanter Temperatur und konstantem
+Druck ist die nötige Arbeit mindestens $\Delta G$ (Gl.~\ref{eq-ch05-gib-wnonexp}). Ein Mol Luft in
+seine reinen Komponenten zu zerlegen kostet mindestens \SI{\val{s72-air-dg}}{\kilo\joule}, ganz
+gleich, welche Maschine eingesetzt wird.
+
+\begin{practice}{Die Mindestarbeit der Kohlenstoffdioxid-Abscheidung}
+Kohlenstoffdioxid abzuscheiden heißt, es aus einem Gasgemisch herauszuholen und als reinen Stoffstrom zur
+Speicherung oder Nutzung abzugeben. Wird eine kleine Menge aus einer großen Mischung entfernt, so
+steigt das chemische Potential dieser Menge um $-RT\ln x_\mathrm{CO_2}$ pro Mol (Gl.~\ref{eq-ch07-idl-mugas}),
+vom Wert in der Mischung auf den des reinen Gases beim selben Druck. Das ist die Mindestarbeit pro Mol,
+die jedes Abscheideverfahren aufbringen muss.
+
+Für Kohlenstoffdioxid, das direkt aus der Atmosphäre entnommen wird (heutiger
+Stoffmengenanteil \val{s72-ip-yair}), beträgt die Mindestarbeit bei \SI{\val{s72-T-r}}{\kelvin} den Wert
+\SI{\val{s72-ip-w-air}}{\kilo\joule\per\mole} oder \val{s72-ip-w-air-gj}~GJ pro Tonne. Das Rauchgas
+eines Kohlekraftwerks enthält, auf trockenes Gas bezogen,
+\val{s72-ip-fg-lo-pct}--\val{s72-ip-fg-hi-pct}\,\% Kohlenstoffdioxid, sodass die Abscheidung daraus
+mindestens \val{s72-ip-w-fg-lo} bis \SI{\val{s72-ip-w-fg-hi}}{\kilo\joule\per\mole} kostet. Das Abgas
+einer Gasturbine enthält, auf trockenes Gas bezogen, nur
+\val{s72-ip-gt-lo-pct}--\val{s72-ip-gt-hi-pct}\,\%, und die Abscheidung daraus kostet mindestens
+\val{s72-ip-w-gt-lo} bis \SI{\val{s72-ip-w-gt-hi}}{\kilo\joule\per\mole}. Die direkte Abscheidung aus
+der Luft braucht demnach das \val{s72-ip-ratio-lo}- bis \val{s72-ip-ratio-hi}-Fache der Mindestarbeit
+der Abscheidung in einem Kohlekraftwerk; das ist allein eine Folge des Logarithmus.
+
+Eine Abscheideanlage entfernt den größten Teil des Kohlenstoffdioxids, nicht eine kleine Menge, und
+der Stoffmengenanteil im Rauchgas sinkt, während sie arbeitet. Bei einem Rauchgas mit
+\val{s72-ip-ymid-pct}\,\% Kohlenstoffdioxid, auf trockenes Gas bezogen, kosten die ersten Mol
+\SI{\val{s72-ip-w-first}}{\kilo\joule\per\mole}. Sind \val{s72-ip-fcap-pct}\,\% entfernt, so enthält
+das Gas noch \val{s72-ip-ydep-pct}\,\%, und die letzten Mol kosten
+\SI{\val{s72-ip-w-last}}{\kilo\joule\per\mole}. Über die ganze Abscheidung gemittelt, ist das Minimum
+die freie Mischungsenthalpie des abgereicherten Gases minus der des Zulaufs, geteilt durch die
+entfernte Stoffmenge Kohlenstoffdioxid: \SI{\val{s72-ip-w-cap}}{\kilo\joule\per\mole}.
+Reale Anlagen mit ihren Pumpen, Wärmeverlusten und endlichen Geschwindigkeiten brauchen mehr als
+dieses Minimum, aber keine Technik kann es unterschreiten.
+\end{practice}
+
+\subsection{Raoultsches Gesetz und ideale Lösungen}
+
+Eine flüssige Mischung in einem geschlossenen Behälter füllt den Raum über sich mit Dampf, und jede
+Komponente trägt einen Partialdruck zu diesem Dampf bei. Sind die beiden Flüssigkeiten chemisch
+ähnlich, etwa Benzol und Toluol, so ist der Partialdruck jeder Komponente gleich ihrem
+Stoffmengenanteil in der Flüssigkeit mal dem Dampfdruck der reinen Flüssigkeit bei derselben
+Temperatur,
+\begin{equation}
+  p_\mathrm{A}=x_\mathrm{A}\,p_\mathrm{A}^*,
+  \label{eq-ch07-idl-raoult}
+\end{equation}
+wobei $x_\mathrm{A}$ der Stoffmengenanteil von A in der Flüssigkeit und $p_\mathrm{A}^*$ der
+Dampfdruck des reinen Stoffs A ist. Diese Proportionalität ist das \term{Raoultsche Gesetz}. Im
+Gleichgewicht verlassen Moleküle von A die Flüssigkeitsoberfläche so schnell, wie sie aus dem Dampf
+zu ihr zurückkehren, und die Geschwindigkeit der Rückkehr ist proportional zu $p_\mathrm{A}$.
+Entweicht ein Molekül A mit Nachbarn B ebenso leicht wie mit Nachbarn A, so sinkt die Geschwindigkeit
+des Entweichens, und mit ihr $p_\mathrm{A}$, proportional zum Anteil der Moleküle A an der
+Oberfläche.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch07_02_raoult}{\val{s72-fig2-alt}}{\val{s72-fig2-long}}
+  \caption{Die gemessenen Gesamtdampfdrücke von Benzol-Toluol-Lösungen weichen höchstens um
+  \val{s72-bt-maxdev-pct}\,\% vom Raoultschen Gesetz ab. Die Linien sind Dampfdrücke über
+  Benzol-Toluol-Lösungen bei \SI{\val{s72-bt-T}}{\kelvin}, berechnet aus
+  Gl.~\ref{eq-ch07-idl-raoult} mit den Dampfdrücken der reinen Flüssigkeiten. Die gestrichelte Linie
+  gilt für Benzol, die strichpunktierte für Toluol und die durchgezogene für ihre Summe. Kreise sind
+  gemessene Gesamtdrücke.}
+  \label{fig-ch07-idl-raoult}
+\end{figure}
+
+Benzol und Toluol folgen diesem Gesetz bei \SI{\val{s72-bt-T}}{\kelvin} gut
+(Abbildung~\ref{fig-ch07-idl-raoult}). Bei dieser Temperatur hat reines Benzol einen Dampfdruck von
+\SI{\val{s72-bt-pb}}{\bar} und reines Toluol einen von \SI{\val{s72-bt-pt}}{\bar}. Jeder Partialdruck
+ist eine Gerade von null bis zum Dampfdruck der reinen Flüssigkeit. Nach dem Dalton-Gesetz ist auch
+ihre Summe eine Gerade, die zwischen den beiden reinen Flüssigkeiten verläuft, und die gemessenen
+Gesamtdrücke weichen über den ganzen Bereich höchstens um \val{s72-bt-maxdev-pct}\,\% von ihr ab.
+
+Eine äquimolare Lösung hat zum Beispiel einen
+berechneten Gesamtdruck von
+$\SI{\val{s72-bt-half-pbp}}{\bar}+\SI{\val{s72-bt-half-ptp}}{\bar}=\SI{\val{s72-bt-phalf}}{\bar}$,
+in guter Übereinstimmung mit den gemessenen \SI{\val{s72-bt-half-meas}}{\bar}.
+
+Das Raoultsche Gesetz legt das chemische Potential jeder Komponente in der Flüssigkeit fest. Im
+Gleichgewicht haben Flüssigkeit und Dampf für jede Komponente gleiche chemische Potentiale
+(Abschnitt~\ref{sec-ch06-criterion}). Wir behandeln den Dampf in diesem ganzen Abschnitt als ideales
+Gas; bei höheren Drücken träte die Fugazität aus Gl.~\ref{eq-ch05-fug-f} an die Stelle des
+Partialdrucks.
+
+Das chemische Potential von A in der Lösung ist dann das seines Dampfs nach
+Gl.~\ref{eq-ch07-idl-mugas}, und dasselbe gilt für die reine Flüssigkeit A im Gleichgewicht mit ihrem
+eigenen Dampf beim Druck $p_\mathrm{A}^*$. Das sind die ersten beiden Zeilen unten. Ziehen wir die
+zweite von der ersten ab, so fällt $\mu_\mathrm{A}^\circ$ heraus, und die Regel
+$\ln a-\ln b=\ln(a/b)$ (Abschnitt~\ref{sec-ch02-work}) fasst in der dritten Zeile die beiden
+Logarithmen zu einem zusammen,
+\begin{align}
+  \mu_\mathrm{A}(\mathrm{l})&=\mu_\mathrm{A}^\circ+RT\ln\frac{p_\mathrm{A}}{p^\circ},\nonumber\\
+  \mu_\mathrm{A}^*(\mathrm{l})&=\mu_\mathrm{A}^\circ+RT\ln\frac{p_\mathrm{A}^*}{p^\circ},\nonumber\\
+  \mu_\mathrm{A}(\mathrm{l})&=\mu_\mathrm{A}^*(\mathrm{l})+RT\ln\frac{p_\mathrm{A}}{p_\mathrm{A}^*}.
+  \label{eq-ch07-idl-mupa}
+\end{align}
+Dabei ist $\mu_\mathrm{A}^*(\mathrm{l})$ das chemische Potential der reinen Flüssigkeit A bei
+derselben Temperatur, streng genommen beim Druck $p_\mathrm{A}^*$; der kleine Unterschied zum Druck
+über der Lösung ändert das chemische Potential einer Flüssigkeit vernachlässigbar wenig
+(Abschnitt~\ref{sec-ch05-gtp}). Die letzte Zeile gilt für jede flüssige Mischung mit idealem Dampf.
+Gehorcht die Komponente dem Raoultschen Gesetz, so ist $p_\mathrm{A}/p_\mathrm{A}^*=x_\mathrm{A}$, und
+\begin{equation}
+  \mu_\mathrm{A}(\mathrm{l})=\mu_\mathrm{A}^*(\mathrm{l})+RT\ln x_\mathrm{A}.
+  \label{eq-ch07-idl-mu}
+\end{equation}
+
+Eine Lösung, in der jede Komponente bei jeder Zusammensetzung Gl.~\ref{eq-ch07-idl-mu} gehorcht, ist
+eine \term{ideale Lösung}. Wie in Gl.~\ref{eq-ch07-idl-mugas} ist das chemische Potential jeder
+Komponente gleich dem des reinen Stoffs plus $RT\ln x_\mathrm{A}$, mit der reinen Flüssigkeit
+anstelle des reinen Gases und mit $x_\mathrm{A}$ nun als Stoffmengenanteil in der Flüssigkeit. Für
+$x_\mathrm{A}\to1$ nähert es sich dem der reinen Flüssigkeit, und für $x_\mathrm{A}\to0$ fällt es
+unbegrenzt. Die Schritte von Herleitung~\ref{der-ch07-idl-gmix} lassen sich unverändert übertragen,
+also sind die Mischungsgrößen einer idealen Lösung die aus Gl.~\ref{eq-ch07-idl-gmix}
+und~\ref{eq-ch07-idl-smix}, mit $x_\mathrm{J}$ nun als Stoffmengenanteilen in der Flüssigkeit. Ihre
+Mischungsenthalpie und ihr Mischungsvolumen sind null. Eine äquimolare Benzol-Toluol-Lösung bei
+\SI{\val{s72-bt-T}}{\kelvin} hat $\Delta_\mathrm{mix}G=-\SI{\val{s72-mc-dg}}{\kilo\joule\per\mole}$;
+das ist der Wert für jede äquimolare ideale Mischung bei dieser Temperatur.
+
+Die Mischungsentropie einer idealen Lösung erhalten wir auch, indem wir wie in
+Abschnitt~\ref{sec-ch04-spontaneous} molekulare Anordnungen abzählen. Gleichen sich die Moleküle A und
+B in Größe und Anziehung, so hat jede Anordnung von $N_\mathrm{A}$ Molekülen A und $N_\mathrm{B}$
+Molekülen B auf den $N=N_\mathrm{A}+N_\mathrm{B}$ Plätzen in der Flüssigkeit dieselbe Energie. Die
+Zahl solcher Anordnungen ist der Binomialkoeffizient $W=N!/(N_\mathrm{A}!\,N_\mathrm{B}!)$
+aus Gl.~\ref{eq-ch04-spo-binom}, während jede reine Flüssigkeit nur eine einzige hat, weil der
+Tausch zweier gleicher Moleküle nichts ändert.
+
+\begin{mathnote}
+Für große $N$ ersetzt die Stirling-Formel $\ln N!\approx N\ln N-N$ eine Fakultät durch eine einfache
+Funktion. Sie ist plausibel, weil ein weiterer Faktor $\ln N!$ um etwa $\ln N$ erhöht und weil nach der
+Produktregel die Steigung von $N\ln N-N$ ebenfalls $(\ln N+1)-1=\ln N$ beträgt. Sie funktioniert schon
+für $N=\val{s72-st-N}$ gut: Dort ist $\ln N!=\val{s72-st-exact}$ und $N\ln N-N=\val{s72-st-approx}$;
+die beiden liegen \val{s72-st-pct}\,\% auseinander, und der relative Fehler der Näherung schrumpft weiter, wenn $N$ wächst.
+\end{mathnote}
+
+Nach den Regeln für den Logarithmus eines Quotienten und eines Produkts (Mathe-Hinweis in
+Abschnitt~\ref{sec-ch04-spontaneous}) ist $\ln W=\ln N!-\ln N_\mathrm{A}!-\ln N_\mathrm{B}!$. Wenden wir die
+Stirling-Formel auf jede der drei Fakultäten an, so entstehen die Terme $-N$, $+N_\mathrm{A}$ und
+$+N_\mathrm{B}$, die sich wegen $N=N_\mathrm{A}+N_\mathrm{B}$ wegheben; übrig bleibt die erste
+Zeile unten. Schreiben wir $N\ln N$ als $N_\mathrm{A}\ln N+N_\mathrm{B}\ln N$ und fassen jedes Paar
+von Logarithmen mit $\ln a-\ln b=\ln(a/b)$ zusammen, so ergibt sich die zweite Zeile. Die
+Verhältnisse $N_\mathrm{A}/N=x_\mathrm{A}$ und $N_\mathrm{B}/N=x_\mathrm{B}$ (mit
+$N_\mathrm{A}=x_\mathrm{A}N$ und $N_\mathrm{B}=x_\mathrm{B}N$) ergeben die dritte,
+\begin{align*}
+  \ln W&=N\ln N-N_\mathrm{A}\ln N_\mathrm{A}-N_\mathrm{B}\ln N_\mathrm{B}\\
+  &=-N_\mathrm{A}\ln\frac{N_\mathrm{A}}{N}-N_\mathrm{B}\ln\frac{N_\mathrm{B}}{N}\\
+  &=-N\,(x_\mathrm{A}\ln x_\mathrm{A}+x_\mathrm{B}\ln x_\mathrm{B}).
+\end{align*}
+Die Mischungsentropie ist $k_\mathrm{B}\ln W$ (Gl.~\ref{eq-ch04-spo-boltzmann}). Die Zahl der
+Moleküle $N$ ist das Produkt aus der Stoffmenge $n$ und der
+Avogadro-Konstante, und die Avogadro-Konstante mal
+$k_\mathrm{B}$ ist $R$. Also ist $Nk_\mathrm{B}=nR$, und die Mischungsentropie beträgt
+$-nR\,(x_\mathrm{A}\ln x_\mathrm{A}+x_\mathrm{B}\ln x_\mathrm{B})$; das ist
+Gl.~\ref{eq-ch07-idl-smix} für die Flüssigkeit. Die beiden Wege, der eine über den Dampf und das
+chemische Potential, der andere über das Abzählen, stimmen überein. Das Mischen einer idealen Lösung
+vermehrt nichts als die Zahl der Möglichkeiten, ihre Moleküle anzuordnen.
+
+\begin{misconception}
+\textit{Man meint leicht, in einer idealen Lösung wechselwirkten die Moleküle nicht, wie die
+Moleküle eines idealen Gases.} Benzol und Toluol, das Standardbeispiel eines nahezu idealen Paares,
+sind nur deshalb flüssig, weil sich ihre Moleküle gegenseitig anziehen. Ihre Verdampfungsenthalpien
+(\SI{\val{s72-mc-hb}}{\kilo\joule\per\mole} für Benzol und
+\SI{\val{s72-mc-ht}}{\kilo\joule\per\mole} für Toluol) messen diese Anziehung. Die des Benzols ist \val{s72-mc-ratio-b}-mal
+und die des Toluols \val{s72-mc-ratio-t}-mal so groß wie der Betrag der gesamten freien
+Mischungsenthalpie einer äquimolaren Lösung, $RT\ln2=\SI{\val{s72-mc-dg}}{\kilo\joule\per\mole}$ bei
+\SI{\val{s72-bt-T}}{\kelvin}. Eine ideale Lösung entsteht nicht dann, wenn die Anziehung
+verschwindet, sondern dann, wenn ein Nachbarpaar A--B so stark gebunden ist wie im Mittel ein Paar
+A--A und ein Paar B--B und wenn die Moleküle einander in Größe und Gestalt ähneln. Der Tausch eines
+Moleküls gegen das andere kostet dann weder Enthalpie noch Volumen, also ist $\Delta_\mathrm{mix}H=0$
+und $\Delta_\mathrm{mix}V=0$, und allein die Entropie treibt das Mischen an. In einem idealen Gas
+dagegen fehlen die Wechselwirkungen ganz.
+\end{misconception}
+
+\subsection{Henry-Gesetz und ideal verdünnte Lösungen}
+
+Ein gelöster Stoff, der in kleiner Menge vorliegt, ist fast ganz von Lösungsmittelmolekülen umgeben.
+Seine Fluchttendenz (Abschnitt~\ref{sec-ch05-fugacity}) hängt daher von den Wechselwirkungen B--A um
+ihn herum ab und nicht von den Wechselwirkungen B--B seiner eigenen reinen Flüssigkeit. Sein
+Partialdruck ist noch immer seinem Stoffmengenanteil proportional, aber die Konstante ist nicht mehr
+der Dampfdruck des reinen Stoffs B. Für einen verdünnten gelösten Stoff B gilt
+\begin{equation}
+  p_\mathrm{B}=K_\mathrm{H}\,x_\mathrm{B},
+  \label{eq-ch07-idl-henry}
+\end{equation}
+wobei $K_\mathrm{H}$ die Henry-Konstante von B im gegebenen
+Lösungsmittel bei der gegebenen Temperatur ist; sie hat die Einheit eines Drucks.
+
+Diese Proportionalität ist das \term{Henry-Gesetz}, und es gilt für jeden gelösten Stoff, der sich
+ohne Dissoziation oder Reaktion löst, wenn sein Stoffmengenanteil gegen null geht. Eine Lösung, in der
+das Lösungsmittel dem Raoultschen Gesetz und die gelösten Stoffe dem Henry-Gesetz gehorchen, ist eine
+\term{ideal verdünnte Lösung}. Die beiden Gesetze gehören zusammen, weil die Gibbs-Duhem-Gleichung
+(Gl.~\ref{eq-ch07-pmq-gd}) die Änderung des chemischen Potentials des gelösten Stoffs an die des
+Lösungsmittels bindet (\ref{chl-ch07-idl-duhem}).
+
+Das chemische Potential des gelösten Stoffs ergibt sich wie das des Lösungsmittels. Setzen wir es
+dem des Dampfs gleich und setzen in Gl.~\ref{eq-ch07-idl-mugas} den Ausdruck $p_\mathrm{B}=K_\mathrm{H}x_\mathrm{B}$ ein,
+so erhalten wir $\mu_\mathrm{B}=\mu_\mathrm{B}^\circ+RT\ln(K_\mathrm{H}x_\mathrm{B}/p^\circ)$, und das
+zerfällt nach der Regel $\ln(ab)=\ln a+\ln b$ in
+\[
+  \mu_\mathrm{B}=\left[\mu_\mathrm{B}^\circ+RT\ln\frac{K_\mathrm{H}}{p^\circ}\right]+RT\ln x_\mathrm{B}.
+\]
+Der Term in eckigen Klammern ist bei gegebener Temperatur konstant, und er enthält $K_\mathrm{H}$
+anstelle von $p_\mathrm{B}^*$. Das chemische Potential des gelösten Stoffs in einer ideal verdünnten Lösung hängt also ebenso
+logarithmisch von seinem Stoffmengenanteil ab wie das einer Komponente einer idealen Lösung, nur mit
+einer anderen Konstante.
+
+\begin{table}[!tb]
+  \centering
+  \caption{Kohlenstoffdioxid löst sich weit besser in Wasser als Sauerstoff oder Stickstoff. Die
+  Tabelle nennt Henry-Konstanten dreier Gase in Wasser bei \SI{\val{s72-kh-Tdata}}{\kelvin}, in der
+  Form $p_\mathrm{B}=K_\mathrm{H}x_\mathrm{B}$.}
+  \label{tab-ch07-idl-henry}
+  \tablefont
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    Gas & $K_\mathrm{H}$/bar\\
+    \midrule
+    Sauerstoff         & $\val{s72-kh-o2-mant}\times10^{\val{s72-kh-o2-exp}}$\\
+    Stickstoff         & $\val{s72-kh-n2-mant}\times10^{\val{s72-kh-n2-exp}}$\\
+    Kohlenstoffdioxid  & $\val{s72-kh-co2-mant}\times10^{\val{s72-kh-co2-exp}}$\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{Umgerechnet aus tabellierten Löslichkeiten (gelöste Stoffmengenkonzentration pro
+  Partialdruck) mit der Stoffmengenkonzentration von flüssigem Wasser,
+  \SI{\val{s72-cw}}{\mole\per\litre}. Der Wert für Kohlenstoffdioxid berücksichtigt nur die gelösten Moleküle,
+  nicht die Hydrogencarbonationen, die aus einem Teil von ihnen entstehen.}
+\end{table}
+
+Das Henry-Gesetz ist das Gesetz der Gaslöslichkeit, denn ein in einer Flüssigkeit gelöstes Gas ist
+bei gewöhnlichen Drücken fast immer ein verdünnter gelöster Stoff. Die Konstanten für Sauerstoff,
+Stickstoff und Kohlenstoffdioxid in Wasser stehen in Tabelle~\ref{tab-ch07-idl-henry}. Tabellen der
+Gaslöslichkeit geben dieselbe Information in verschiedenen Formen an, oft als Kehrwert, also als gelöste
+Konzentration pro Einheit des Partialdrucks. Wir rechnen jeden solchen Wert in $K_\mathrm{H}$ in
+bar um. Eine große Konstante bedeutet ein schlecht lösliches Gas, weil ein hoher Partialdruck nötig
+ist, um einen gegebenen Stoffmengenanteil in Lösung zu halten. Die Konstante des Kohlenstoffdioxids
+ist um den Faktor \val{s72-kh-ratio} kleiner als die des Sauerstoffs, beim selben Partialdruck löst
+sich Kohlenstoffdioxid also entsprechend viel besser. Das Raoultsche Gesetz könnte gelösten Sauerstoff
+übrigens nicht einmal im Prinzip beschreiben. Oberhalb seiner kritischen Temperatur von
+\SI{\val{s72-o2-tc}}{\kelvin} bildet Sauerstoff keine Flüssigkeit und hat keinen Dampfdruck, und
+so bleibt nur das Henry-Gesetz mit seiner eigenen Konstante.
+
+Die Konstanten steigen mit der Temperatur, also löst warmes Wasser weniger Gas als kaltes. Beim Lösen
+von Sauerstoff in Wasser werden etwa \SI{\val{s72-dsolh-o2}}{\kilo\joule\per\mole} frei, und die
+Fluchttendenz des gelösten Gases wächst mit der Temperatur aus demselben Grund wie ein Dampfdruck
+(Abschnitt~\ref{sec-ch06-boundaries}). Wasser im Gleichgewicht mit Luft von \val{s72-atm}~atm enthält
+\SI{\val{s72-do-10}}{\milli\gram\per\litre} Sauerstoff bei \SI{\val{s72-p3-t10}}{\degreeCelsius},
+bei \SI{\val{s72-p3-t30}}{\degreeCelsius} dagegen nur \SI{\val{s72-do-30}}{\milli\gram\per\litre},
+\val{s72-do-drop-pct}\,\% weniger. Deshalb kann Fischen in einem warmen, stehenden Teich im Sommer
+der Sauerstoff knapp werden.
+
+\begin{example}{Gelöster Sauerstoff in einem See}
+\label{ex-ch07-idl-oxygen}
+Das Oberflächenwasser eines Sees bei \SI{\val{s72-ex-tC}}{\degreeCelsius} (\SI{\val{s72-ex-TK}}{\kelvin})
+steht im Gleichgewicht mit der Luft darüber, bei einem Gesamtdruck von \val{s72-atm}~atm
+(\SI{\val{s72-ex-patm}}{\bar}). Die
+Luft ist mit Wasserdampf gesättigt, dessen Partialdruck gleich dem Dampfdruck
+\SI{\val{s72-ex-pw}}{\bar} des Wassers ist; der Stoffmengenanteil des Sauerstoffs in trockener Luft beträgt
+\val{s72-ex-yo2}. Abzuschätzen sind der Stoffmengenanteil des Sauerstoffs im Wasser und
+seine Konzentration in Milligramm pro Liter (der Einheit für natürliche Gewässer); die Abschätzung ist
+mit der gemessenen Löslichkeit von \SI{\val{s72-ex-meas}}{\milli\gram\per\litre} zu vergleichen.
+
+\step{Vorgehen} Die Bestandteile der trockenen Luft teilen sich den Gesamtdruck abzüglich des
+Partialdrucks des Wasserdampfs, und der Partialdruck des Sauerstoffs ist nach
+Gl.~\ref{eq-ch01-ide-partial} sein Anteil daran. Das Henry-Gesetz (Gl.~\ref{eq-ch07-idl-henry}) liefert mit
+$K_\mathrm{H}$ aus Tabelle~\ref{tab-ch07-idl-henry} den Stoffmengenanteil. Weil der
+Sauerstoff so verdünnt ist, ist die Stoffmenge Sauerstoff pro Liter gleich seinem Stoffmengenanteil
+mal der Stoffmenge Wasser pro Liter.
+
+\step{Lösung} Die trockene Luft hat den Druck
+$\SI{\val{s72-ex-patm}}{\bar}-\SI{\val{s72-ex-pw}}{\bar}=\SI{\val{s72-ex-pdry}}{\bar}$, und der
+Sauerstoff trägt $p_\mathrm{O_2}=\val{s72-ex-yo2}\times\SI{\val{s72-ex-pdry}}{\bar}$
+${}=\SI{\val{s72-ex-po2}}{\bar}$ bei. Sein Stoffmengenanteil im Wasser ist
+\begin{eqchain*}
+  x_\mathrm{O_2}&=\frac{p_\mathrm{O_2}}{K_\mathrm{H}}
+  =\frac{\val{s72-ex-po2}\ \mathrm{bar}}{\val{s72-kh-o2-mant}\times10^{\val{s72-kh-o2-exp}}\ \mathrm{bar}}\eqbreak
+  &=\val{s72-ex-xo2-mant}\times10^{\val{s72-ex-xo2-exp}},
+\end{eqchain*}
+einige Sauerstoffmoleküle auf eine Million Wassermoleküle. Wasser enthält
+\SI{\val{s72-cw}}{\mole\per\litre}, also beträgt die Sauerstoffkonzentration
+$\val{s72-ex-xo2-mant}\times10^{\val{s72-ex-xo2-exp}}\times\SI{\val{s72-cw}}{\mole\per\litre}$
+${}=\val{s72-ex-co2mol-mant}\times10^{\val{s72-ex-co2mol-exp}}\ \mathrm{mol\,L^{-1}}$. Mit der
+molaren Masse \SI{\val{s72-mo2}}{\gram\per\mole} des Sauerstoffs sind das
+\SI{\val{s72-ex-mg}}{\milli\gram\per\litre}. Jedes aus $K_\mathrm{H}$ abgeleitete Ergebnis ist auf
+zwei signifikante Stellen angegeben, weil $K_\mathrm{H}$ zwei hat; die Konzentration als
+Zwischenergebnis trägt eine dritte Stelle. Die Abschätzung liegt \val{s72-ex-diff-pct}\,\% über den
+gemessenen \SI{\val{s72-ex-meas}}{\milli\gram\per\litre}. Das ist eine gute Übereinstimmung, denn
+schon die zweite Stelle von $K_\mathrm{H}$ ist um etwa \val{s72-ex-kh-unc-pct}\,\% unsicher.
+
+\medskip
+\step{Jetzt Sie} Ein See in \SI{\val{s72-yt-z}}{\metre} Höhe, wo der Luftdruck
+\SI{\val{s72-yt-p}}{\bar} beträgt, hat Oberflächenwasser derselben Temperatur. Schätzen Sie seinen
+gelösten Sauerstoff ab.
+[Ergebnis: $p_\mathrm{O_2}=\SI{\val{s72-yt-po2}}{\bar}$,
+$x_\mathrm{O_2}=\val{s72-yt-xo2-mant}\times10^{\val{s72-yt-xo2-exp}}$,
+\SI{\val{s72-yt-mg}}{\milli\gram\per\litre}]
+\end{example}
+
+\subsection{Abweichungen realer Mischungen von beiden Gesetzen}
+
+Die meisten flüssigen Mischungen gehorchen keinem der beiden Gesetze über den ganzen Bereich der
+Zusammensetzung. Ein Beispiel sind Ethanol und Wasser, gemessen bei einem konstanten Druck von
+\val{s72-atm}~atm (Abbildung~\ref{fig-ch07-idl-deviation}). Die Temperatur, bei der die Mischung siedet, ändert sich dabei mit der Zusammensetzung
+zwischen \val{s72-ew-Tmin} und \SI{\val{s72-ew-Tmax}}{\kelvin}. Jeder Partialdruck ist durch
+den Dampfdruck der reinen Flüssigkeit bei derselben Temperatur geteilt, und das entfernt den Teil
+dieser Änderung, der von den reinen Flüssigkeiten herrührt. Auf dieser Skala ist das Raoultsche
+Gesetz für jede Komponente J an jedem Punkt die Diagonale $p_\mathrm{J}/p_\mathrm{J}^*=x_\mathrm{J}$,
+und das Henry-Gesetz lautet, durch $p_\mathrm{J}^*$ geteilt,
+$p_\mathrm{J}/p_\mathrm{J}^*=(K_\mathrm{H}/p_\mathrm{J}^*)\,x_\mathrm{J}$; das ist eine Gerade von null aus mit
+der Steigung $K_\mathrm{H}/p_\mathrm{J}^*$. Allerdings gehören die Punkte noch immer zu verschiedenen
+Temperaturen, die Abbildung ist also keine Isotherme.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch07_02_deviation}{\val{s72-fig3-alt}}{\val{s72-fig3-long}}
+  \caption{Jede Komponente von Ethanol-Wasser-Mischungen nähert sich dem Raoultschen Gesetz, wenn
+  sie nahezu rein ist, und liegt weit darüber, wenn sie verdünnt ist. Aufgetragen sind die
+  Partialdrücke von Ethanol (Kreise, durchgezogen) und Wasser (Quadrate, gestrichelt) über ihren
+  Mischungen, gemessen bei \val{s72-atm}~atm. Jeder ist durch den Dampfdruck der reinen Flüssigkeit
+  beim Siedepunkt der Mischung geteilt. Gepunktete Linien zeigen das Raoultsche Gesetz. Dünne
+  gestrichelte Linien zeigen das Henry-Gesetz. Jede beginnt an dem Ende, an dem der
+  Stoffmengenanteil ihrer Komponente null ist, und läuft durch den verdünntesten Punkt dieser
+  Komponente.}
+  \label{fig-ch07-idl-deviation}
+\end{figure}
+
+Beide Komponenten liegen über ihren Raoult-Geraden; bei einem Stoffmengenanteil des Ethanols von
+\val{s72-ew-mid-x} liegt das Ethanol um \val{s72-ew-mid-e-pct}\,\% darüber und das Wasser um
+\val{s72-ew-mid-w-pct}\,\%. Eine solche Mischung zeigt eine \term{positive Abweichung} vom
+Raoultschen Gesetz, und jede Komponente entweicht aus ihr leichter als aus einer idealen Lösung
+derselben Zusammensetzung. Nahe dem rechten Rand der Abbildung gehen die Punkte des Ethanols in ihre
+Raoult-Gerade über und nahe dem linken Rand die des Wassers, weil eine nahezu reine Flüssigkeit fast
+nur ihresgleichen als Nachbarn hat. An den jeweils anderen Enden liegt jede Komponente weit über ihrer
+Raoult-Geraden. Alle Punkte des Wassers mit Stoffmengenanteilen des Wassers bis
+\val{s72-ew-xw-max} liegen nahe an einer einzigen Henry-Geraden mit einer Steigung von etwa
+\val{s72-ew-kslope-w}; ihre relativen Partialdrücke sind \val{s72-ew-rw-lo}- bis
+\val{s72-ew-rw-hi}-mal so groß wie ihr Stoffmengenanteil. Für Ethanol kann die Abbildung weniger zeigen. Nur
+sein verdünntester Punkt, bei $x_\mathrm{Ethanol}$
+${}=\val{s72-ew-xe-dilute}$, ist verdünnt genug, und schon der nächste Punkt liegt unter der
+Henry-Geraden durch den verdünntesten Punkt. Diese Gerade hat eine Steigung von etwa
+\val{s72-ew-kslope-e}; dieser Wert ist um etwa \val{s72-ew-kslope-e-unc-pct}\,\% unsicher, weil die Zusammensetzung
+des Dampfs an diesem Punkt schwer zu messen ist. Nahe \SI{\val{s72-ew-Tmax}}{\kelvin}, dem Siedepunkt
+an diesem Ende, ist die Henry-Konstante von Ethanol in Wasser also ungefähr \val{s72-ew-kslope-e}-mal
+so groß wie der Dampfdruck von reinem Ethanol. Dazwischen weichen die Kurven von beiden Gesetzen ab,
+und die ideal verdünnte Lösung des vorigen Unterabschnitts gilt nur an den Rändern.
+
+Im einfachsten Bild bedeutet eine positive Abweichung, dass ein Nachbarpaar A--B schwächer gebunden
+ist als im Mittel ein Paar A--A und ein Paar B--B, sodass ein Molekül, das teilweise von der anderen
+Sorte umgeben ist, leichter entweicht. Im umgekehrten Fall, einer \term{negativen Abweichung}, liegen
+die Partialdrücke unter den Raoult-Geraden. Sie tritt auf, wenn sich ungleiche Moleküle stärker
+anziehen als gleiche. Im klassischen Beispiel, Aceton und Chloroform, bildet sich zwischen dem
+Wasserstoffatom des Chloroforms und dem Sauerstoffatom des Acetons eine Wasserstoffbrücke. Keine
+der beiden reinen Flüssigkeiten hat eine solche Bindung.
+
+Dieses Bild der Anziehungen erklärt zwar viele Mischungen, bei Ethanol und Wasser aber nicht alles.
+Beide sind Flüssigkeiten mit Wasserstoffbrücken, und die Anordnung der Moleküle umeinander ändert sich
+beim Mischen, sodass das Vorzeichen der Abweichung allein nicht verrät, welche Anziehungen stärker
+sind. Bei Ethanol und Wasser führt eine hinreichend große positive
+Abweichung zu einer Mischung, die bei tieferer Temperatur siedet als jede
+der beiden reinen Flüssigkeiten, und eine gewöhnliche Destillation kommt über diese Zusammensetzung
+nicht hinaus.

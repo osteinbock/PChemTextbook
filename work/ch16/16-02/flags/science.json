@@ -1,0 +1,98 @@
+{
+  "checker": "science",
+  "section": "16.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch16/16-02/packet.md": "d487983a966cb96fbeb1373215e66b961433e523846bb23afba5179dcb8b4b62",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s162/figures/src/ch16_02_cross.tex (caption in src/ch16_02.tex)",
+      "line": 85,
+      "quote": "The curved arrow marks the angle $\\theta$ and the sense of rotation from $\\boldsymbol{a}$ toward $\\boldsymbol{b}$; with the fingers of the right hand curled in this sense, the thumb points along $\\boldsymbol{a}\\times\\boldsymbol{b}$.",
+      "problem": "Rendered, Figure 16.1 reads as a flat drawing: a, b and the parallelogram lie in the page, and a x b is drawn straight up in the page, visibly at about 50 degrees to b rather than perpendicular to it. A student who follows the caption on the page as drawn curls the fingers counterclockwise in the page and gets a thumb pointing out of the page, not up. The text's own convention two paragraphs earlier (lines 49-52: x to the right, y up the page, z out of the page) gives the same answer. The oblique view (y into the page, z up) is stated only in the long description and in a source comment, so the figure contradicts its own message (perpendicular to both, direction by the right-hand rule).",
+      "rule": "figures_and_accessibility.md §1, §4 (figure must show what the caption says)",
+      "suggested_fix": "Add a perspective cue in the TikZ file, for example short gray x, y and z axes at the common origin with y drawn receding, or small right-angle marks between a x b and each of a and b. Add a clause to the caption such as \"a and b lie in a horizontal plane, seen obliquely from above\". Alternatively, redraw with a and b in the page and a x b drawn as a dot-in-circle symbol pointing out of the page, which matches the text's axis convention.",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s162/src/ch16_02.tex",
+      "line": 303,
+      "quote": "By the rule of Section~\\ref{sec-ch14-uncertainty}, two observables whose operators do not commute cannot both be sharp in the same state. ... The only exception is a state without angular momentum, in which every component is sharp and equal to zero, so that both sides of each commutator give zero.",
+      "problem": "The rule as stated is false in general, and the next sentences give a counterexample. It is also stronger than what Section 14.4 states (its draft says only that commuting operators can share a full set of eigenfunctions, and it shows that x and p share none because their commutator is a nonzero constant). The claim that l = 0 is the only exception is asserted, not shown. The correct argument is short: a state in which L_x and L_y are both sharp is an eigenfunction of both, so [L_x, L_y] acting on it gives zero. Then i hbar L_z psi = 0, and the cyclic commutators give L_x psi = L_y psi = 0 as well. So only the state with no angular momentum has two sharp components.",
+      "rule": "checker_science.md (true as stated); 14.4 is cited for a rule it does not state",
+      "suggested_fix": "Replace the first sentence with 14.4's own reasoning: \"A state in which two components are both sharp would be an eigenfunction of both operators, and the commutator acting on it would give zero, as for position and momentum in Section 14.4.\" Then: \"For L_x and L_y this requires L_z psi = 0, and the other two commutators then force L_x psi and L_y psi to zero as well, so only a state without angular momentum has two sharp components.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s162/src/ch16_02.tex",
+      "line": 205,
+      "quote": "As long as no torque, a twisting force about the origin, acts on the particle, $\\boldsymbol{L}$ keeps both its size and its direction. This is why a spinning top or a freely rotating molecule keeps its axis until something pushes on it.",
+      "problem": "A spinning top on a table is the standard example of a torque changing L: gravity acts on it all the time, and its axis precesses rather than staying fixed. Also, torque is not a force but the cross product r x F, the \"turning effect\" of the wrench paragraph above.",
+      "suggested_fix": "Use a gyroscope in a frictionless mount or a spinning ball in flight instead of a top, and describe torque as \"the turning effect of a force about the origin\", which ties it to the wrench paragraph.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s162/src/ch16_02.tex",
+      "line": 367,
+      "quote": "The half-angle $\\theta$ of the cone, the angle between $\\boldsymbol{L}$ and the $z$ axis, follows from",
+      "problem": "For negative m_l, theta exceeds 90 degrees (114.1 and 144.7 degrees in the Worked example). That is not the half-angle of the cone the reader sees, which opens about -z with a half-angle of 35.3 degrees for m_l = -2. Equating the two is loose exactly where students picture the cones.",
+      "suggested_fix": "Say \"The angle theta between L and the positive z axis, which sets the cone, follows from\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "S5",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s162/src/ch16_02_practice.tex",
+      "line": 47,
+      "quote": "In the $xy$ plane, $x=r\\cos\\varphi$ and $y=r\\sin\\varphi$, and a function $f(x,y,z)$ can be read as a function of $r$, $\\varphi$ and $z$.",
+      "problem": "Once z is an independent variable, r must be the distance from the z axis (a cylindrical coordinate), not the length of the position vector, which is what r means in the text (L = rp sin theta). The phrase \"in the xy plane\" contradicts treating z as a variable. The result itself (partial derivative with respect to phi at constant r and z) is correct for the distance from the axis.",
+      "suggested_fix": "\"With r the distance from the z axis and phi the angle around it, x = r cos phi and y = r sin phi, and a function f(x, y, z) can be read as a function of r, phi and z.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s162/src/ch16_02.tex",
+      "line": 311,
+      "quote": "A simple function of the coordinates, $f=x+\\mathrm{i}y$, shows the rule at work. ... so that in a state described by this function $L_z$ is sharp and equal to $\\hbar$.",
+      "problem": "x + iy grows without bound and is not an acceptable wavefunction (Section 14.2). Only its angular dependence matters, because the operators of Eq. 16.3 do not act on the distance from the origin. A student who has just learned normalization may object.",
+      "suggested_fix": "Add a clause: \"(a real wavefunction would multiply it by a function of the distance from the origin, on which the operators of Eq. 16.3 do not act)\".",
+      "confidence": "low"
+    },
+    {
+      "id": "S7",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s162/src/ch16_02.tex",
+      "line": 178,
+      "quote": "One that moves parallel to the $y$ axis, in the $xy$ plane and with its $x$ coordinate fixed, has $p_x=p_z=0$ and $z=0$, so its only component is $L_z=xp_y$. This value is the same at every point of the straight path",
+      "problem": "L_z is constant along the path only if p_y is constant, that is, for a particle moving at constant speed with no force on it. The sentence does not say so.",
+      "suggested_fix": "\"One that moves at constant speed parallel to the y axis ...\".",
+      "confidence": "medium"
+    }
+  ]
+}

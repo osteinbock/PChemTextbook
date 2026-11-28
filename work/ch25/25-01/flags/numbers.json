@@ -1,0 +1,105 @@
+{
+  "checker": "numbers",
+  "section": "25.1",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "ce643c2e2a1f3d7fb138af2f83e542e657ff2ce9bf6ff0e6479558d3bc666009",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d",
+    "work/prompts/writer_part5_2026-11-15.md": "85cbd8b2bba39e23f0e170ed1904178f6b95d2f621bc16ccd1cf471aa254f639",
+    "work/ch25/25-01/packet.md": "804c016a9ee7df6cd79618ea91c666257fce33dc085d22eecb1b057c7549cf14"
+  },
+  "summary": "Script rerun on a scratch copy (registry.py, data.json and the two book out files it asserts against): 201 values, all asserts pass, compute/out/ch25_01.tex and both figure CSVs byte-identical to the sandbox. Every \\val key used in ch25_01.tex, _practice.tex and _solutions.tex exists. Independent checks: all Worked example, Your turn, P2 and dice enumerations recounted by hand; heaviest configuration of 700 molecules / 400 quanta confirmed by a separate local search (444, 163, 59, 22); narrowing shares 85% (N = 70) and 0.00036% missing (N = 700) recomputed; the mole exponent recomputed with lgamma at 7e5, 7e6 and 7e7 molecules (1.559e20, prints 1.6e20); P1, P3, P4, P5, P6, C1 and C2 chains recomputed from the printed inputs (all close except N1 below); exact C2 maximum confirmed by the ratio test W(n2+1)/W(n2). Registry: no values added; constants and species.C.energy_levels_asd identical to the book registry, carbon levels 16.4167 and 43.4135 cm-1 round to the printed 16.42 and 43.41; history entries support the 1877 and tombstone sentences. Shared values: hc/k_B = 1.4388 cm K (22.2) and carbon's levels (18.4) are asserted against the book; Section 7.2's Stirling example at N = 100 is not (N3). Registry-check flag N1 (\"in Vienna\") handled: no place is named in text, caption, alt text or long description; N2-N10 do not touch the section. Every Answer: line agrees with its solution.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s251/src/ch25_01.tex",
+      "line": 337,
+      "quote": "There $\\mathrm{e}^{-\\beta\\Delta\\varepsilon}=\\val{s251-dist-x}$, and the normalizing sum, added term by term, is \\val{s251-dist-sum}. Eq.~\\ref{eq-ch25-bol-dist} then puts the fractions \\val{s251-dist-f0}, \\val{s251-dist-f1}, \\val{s251-dist-f2} and \\val{s251-dist-f3}",
+      "problem": "The printed fractions do not follow from the printed inputs. With e^(-beta de) = 0.364 and the sum 1.57, Eq. 25.4 gives 1/1.57 = 0.637, 0.364/1.57 = 0.232, 0.364^2/1.57 = 0.0844 and 0.364^3/1.57 = 0.0307, against the printed 0.636, 0.231, 0.0841 and 0.0306 (the script uses the unrounded 4/11). Every one of the four is off in its last figure for a student who checks the step.",
+      "rule": "spec/formatting.md section 7; packet section 2 (printed results follow from printed inputs)",
+      "suggested_fix": "Print e^(-beta de) to four figures (0.3636) and the sum to five (1.5714); then the printed chain gives 0.636, 0.231, 0.0841 and 0.0306 exactly as now (checked). Add an assert in the script that the fractions recomputed from the printed x and sum round to the printed ones.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s251/src/ch25_01.tex",
+      "line": 344,
+      "quote": "differ by at most \\val{s251-big-maxdiff} molecules from the \\val{s251-big-b0}, \\val{s251-big-b1}, \\val{s251-big-b2} and \\val{s251-big-b3} that the Boltzmann distribution predicts",
+      "problem": "The predicted populations 445.5, 162.0, 58.9 and 21.4 are 700 times the unrounded fractions; from the fractions printed just above, 700 x 0.636 = 445.2 and 700 x 0.231 = 161.7, so the first two do not follow from printed values (and the largest difference would read 1.2, not 1.5). The values themselves are right. They are also rounded with an f-string (:.1f) rather than the shared sig().",
+      "rule": "spec/formatting.md section 7 (printed results follow from printed inputs); checker_common_v4.md (shared sig())",
+      "suggested_fix": "Either say in a clause that the predicted populations are 700 times the fractions before rounding, or print the four fractions to four figures (0.6364, 0.2314, 0.08415, 0.03060), from which 445.5, 162.0, 58.9 and 21.4 follow; round with sig().",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s251/src/ch25_01_solutions.tex",
+      "line": 8,
+      "quote": "For $N=\\val{s251-p1-n2}$ the two are \\val{s251-p1-100-ex} and \\val{s251-p1-100-ap}, \\val{s251-p1-100-pct}\\% apart",
+      "problem": "Section 7.2's Stirling Math note prints the same comparison at N = 100 as ln N! = 363.7 and N ln N - N = 360.5, 0.9% apart (s72-st-exact, s72-st-approx, s72-st-pct); P25.1 prints 363.74, 360.52 and 0.89%. A value shared with an earlier chapter prints differently and is not asserted against book/compute/out/ch07_02.tex, and the item repeats 7.2's worked number.",
+      "rule": "writer_part5_2026-11-15.md (values of earlier chapters: same rounding, asserted); packet section 12 (never reuse an earlier worked example)",
+      "suggested_fix": "Replace N = 100 by a value 7.2 does not use (for example 10, 1000 and 10,000, or 20 and 500), or keep N = 100 and print 7.2's rounding with an assert against s72-st-*.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s251/src/ch25_01_solutions.tex",
+      "line": 37,
+      "quote": "Once $k_\\mathrm{B}T$ is several times the gap, the number of states outweighs the energy penalty.",
+      "problem": "Numerically wrong for this item: with three states against one, N(J=1)/N(J=0) = 3 exp(-23.63 K/T) exceeds 1 as soon as T > 23.63 K/ln 3 = 21.5 K, that is once k_BT exceeds about 0.91 of the gap, not several times it (at 20 K, k_BT is 0.85 of the gap and the ratio is already 0.921).",
+      "rule": "checker_numbers.md (each solution answers the item with the same numbers); style_guide.md section 4",
+      "suggested_fix": "Write the condition the numbers support, for example: once exp(-gap/k_BT) exceeds 1/3, which happens when k_BT is about as large as the gap; if a temperature is printed, compute it in the script.",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s251/compute/ch25/ch25_01.py",
+      "line": 289,
+      "quote": "on a vertical axis from 0 to \"\n    f\"{int(we_w[we_best] * 1.3)}",
+      "problem": "The long description of Figure 25.1 says the vertical axis runs from 0 to 136, but the figure sets ylim to 1.32 x 105 = 138.6 and its labeled ticks run from 0 to 120. The printed range matches neither.",
+      "rule": "spec/figures_and_accessibility.md section 5 (long description gives the axes and their ranges)",
+      "suggested_fix": "Describe the axis by its labeled ticks (0 to 120) or compute the range from the same factor used in set_ylim.",
+      "confidence": "high"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s251/compute/ch25/ch25_01.py",
+      "line": 428,
+      "quote": "\"by its largest value, from 0 to 1.1. All three systems hold 4 quanta per 7 molecules. The \"",
+      "problem": "Several numbers in the alt texts and long descriptions are string literals in the script rather than taken from the model constants: '4 quanta per 7 molecules' and 'from 0.4 to 0.9' (fig3-long), 'for 7 molecules, a narrow peak for 700' (fig3-alt), 'five ways ... seven molecules ... four quanta' (fig2-alt, fig2-long). All are correct now but would not follow a change of WE_N, WE_Q or NARROW_N; the fractions in fig3-long are rounded with :.2f/:.3f instead of sig().",
+      "rule": "CLAUDE.md hard rule 1; checker_common_v4.md (shared sig())",
+      "suggested_fix": "Build these strings from WE_N, WE_Q, len(we), NARROW_N and the axis limits, and round with sig().",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s251/src/ch25_01_solutions.tex",
+      "line": 70,
+      "quote": "$\\val{s251-p6-fact3}/2!=3$ when two faces are equal",
+      "problem": "The result 3 (= 3!/2!) is typed by hand while the 6 before it comes from the script.",
+      "rule": "CLAUDE.md hard rule 1",
+      "suggested_fix": "Add a key for 3!/2! in the P6 block of the script and print it with \\val.",
+      "confidence": "high"
+    }
+  ]
+}

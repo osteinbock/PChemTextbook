@@ -1,0 +1,104 @@
+{
+  "checker": "numbers",
+  "section": "7.3",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "c242c0a5c0e9f09982d0f3472698ebb381ab8918e61cfdbc6fc9609693a0289e",
+    "spec/style_guide.md": "5de0824fb225ab24c7a430177c46df3275fe62be668f564905353d7d51457f61",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_numbers.md": "8c4424b43e9d5a13994bd40177ac9f124cceb39339e5df25a81149754eefcc6d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v2.md": "9e6dd51c85e253d51087055b43449a613a51938da3a5b1f75f394c82cfce3ed2",
+    "work/ch07/07-03/packet.md": "d0feb3c81dd1b41c927b29fd1b9e5a0fe0ff5a8bbebb278395fa79fcdf8eb792"
+  },
+  "summary": "Numbers checker, 2026-11-12. Reran compute/ch07/ch07_03.py: exit 0, compute/out/ch07_03.tex and figures/ch07_03_freezing.csv byte-identical to the writer's; every \\val key used in the three source files is defined (8 defined keys unused); script uses the shared sig(). Recomputed by hand every printed result (K_f 1.8604, K_b 0.5130 from registry R, 273.15 K, 373.1243 K, 6007.11 and 40650.9 J/mol, 18.0153 g/mol; benzene 5.113/2.638; cyclohexane 20.44; seawater 1.16076 mol/kg, 2.16 K vs UNESCO -1.9223 degC, 12%; Pi 28.7 vs 25.9 bar from Millero phi 0.90327; blood 7.32 bar; RO 0.719 kWh, 51.8 bar, P7.2 1.39 and 1.00 kWh; E7.2-E7.7 and P7.1 all rows): all follow from the printed inputs. Water's 6.007 kJ/mol, 273.15 K, 40.65 kJ/mol, 373.12 K and 18.0153 g/mol print as Chapters 3, 4 and 6 print them. Writer's registry additions checked against the sources: Prickett et al. 2010 Eq. 1, Table 1 (273.15 K, 1.802e-2 kg/mol, 22.00 J/(mol K), 8.314) and Table 2a (dextrose B 0.044 +-0.001, max 2.379; sucrose 0.125 +-0.002, max 2.115) match the open author PDF; PDBj 2HUB entity 1 (129 residues, 14331.2) matches; Schunke et al. 2020 (3.5-4.5 kWh m-3, 'some plants' 3, single pass 'up to 50%') matches; MedlinePlus 275-295 mOsm/kg (review 7/13/2025) and 37 degC (review 1/1/2025) match; Pfizer label 900 mg per 100 mL and 308 mOsmol/L (calc.) match; Embryo Project pages support both history entries (porcelain cell, copper ferrocyanide, manometer, proportional to concentration, rises with temperature; van 't Hoff 1887 in the reference list; Nobel 1901). Registry finding N4: the script prints cyclohexane's dHfus (2.68) and K_f (20.4) to three figures, consistent with the stored value. Three should-fix and four suggestions below.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s73/src/ch07_03_exercises.tex",
+      "line": 25,
+      "quote": "The salt curve of Figure~\\ref{fig-ch07-col-freezing} gives a depression of \\SI{\\val{s73-e4-fig}}{\\kelvin} at this molality. In one sentence, say why the measured freezing point is higher",
+      "problem": "The NaCl curve uses Hamer-Wu osmotic coefficients at 25 degC as if they held at the freezing point. Archer (1992), the registry's own NaCl source (species.NaCl.invariant_points_archer; open NIST reprint, Table 9), gives phi = 0.9108 at 273 K against 0.9218 at 298 K for 0.5 mol/kg and 0.9157 against 0.9371 for 1.0 mol/kg (0.1 mol/kg: 0.9316 vs 0.9322). The curve is therefore about 2% high at 1 mol/kg and about 3% at 2 mol/kg: E7.4 prints 3.44 K (269.71 K) as the 'measured' depression, while phi(273 K) in the same Prickett conversion gives 3.36 K (269.79 K). The misconception values at 0.300 mol/kg (1.02 K, ratio 1.81) are unaffected at three figures.",
+      "rule": "checker_numbers.md (value supported by its source); style_guide.md §4 (hedge model values, state measured data flat)",
+      "suggested_fix": "Registry agent adds the 273 K row of Archer's Table 9 (0.1, 0.5, 1.0, 3.0, 6.0 mol/kg) or measured NaCl freezing points (Scatchard and Prentiss 1933, or a CRC table), and the script uses them for the salt curve; alternatively keep the 25 degC curve, call it an estimate in E7.4 ('the salt curve ... gives about 3.4 K') and print e4-fig and e4-Tfig to two significant figures of the depression.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s73/src/ch07_03_exercises.tex",
+      "line": 5,
+      "quote": "boils at \\SI{\\val{s73-e1-Tb}}{\\kelvin} under \\val{s73-atm}~atm, with an enthalpy of vaporization of \\SI{\\val{s73-e1-Hv}}{\\kilo\\joule\\per\\mole}",
+      "problem": "E7.1 prints benzene's enthalpy of vaporization as 30.72 kJ/mol (species.C6H6.dHvap, Majer and Svoboda, listed at 353.3 K) next to the boiling point 353.22 K from the WebBook fluid data (saturation_1atm_vs). Sections 3.1 and 4.2 print the same quantity at the same temperature as 30.75 kJ/mol (s31-tab-bz-dvap, s42-tr-bz-dH, from species.C6H6.saturation_enthalpies, 30.7524 at 353.21878 K, which the dHvap entry's own note cites). A student comparing chapters sees two values for one number; the pair 353.22 K / 30.72 also mixes two sources.",
+      "rule": "checker_common_v2.md (values shared with earlier chapters print as those chapters print them)",
+      "suggested_fix": "Take DVAP_BZ from species.C6H6.saturation_enthalpies (h_vapor - h_liquid at the 1.01325 bar row), as ch03_01.py does; e1-Hv becomes 30.75 and e1-HvJ 30750; K_b of benzene stays 2.64 and e1-rKb stays 5.15.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s73/src/ch07_03.tex",
+      "line": 44,
+      "quote": "The slopes of the liquid and solid lines differ by the entropy of fusion, \\SI{\\val{s73-dfusS}}{\\joule\\per\\kelvin\\per\\mole}",
+      "problem": "The text reads the crossings off Section 6.2's mu-T plot and prints water's entropy of fusion as 22.0 and of vaporization as 109 J K-1 mol-1; Section 6.2 prints the same two quantities, from the same enthalpies and temperatures, as 21.99 (s62-dfusS) and 108.9 (s62-dvapS).",
+      "rule": "checker_common_v2.md (values shared with earlier chapters print as those chapters print them)",
+      "suggested_fix": "Round s73-dfusS with sig(..., 4) and s73-dvapS with sig(..., 4); the downstream results follow from the printed inputs: pic-dTf stays 1.04 (22.8/21.99), pic-dTb becomes 0.287 (31.2/108.9 = 0.2865).",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s73/src/ch07_03.tex",
+      "line": 328,
+      "quote": "with the density of water, \\SI{\\val{s73-rho}}{\\kilo\\gram\\per\\litre}, the concentration is $c_\\mathrm{B}=\\SI{\\val{s73-bl-c}}{\\mole\\per\\litre}$",
+      "problem": "Blood plasma at 310 K is converted with water's density at 298.15 K (0.997 kg/L). The writer note says the 0.4% change to 310 K is below the printed precision, but it is not: with about 0.9933 kg/L at 37 degC, c = 0.283 mol/L and Pi = 7.29 bar instead of 0.284 and 7.32, and E7.5's 'about 8%' becomes 9%. The Derivation's Pi = RT x_B/V_m,A* calls for the solvent's density at the temperature of the solution.",
+      "rule": "style_guide.md §4 (computed results rounded to the figures the inputs justify)",
+      "suggested_fix": "Either have the registry agent add a 310.15 K row to species.H2O.liquid_states_1bar (WebBook fluid data) and use it, or print bl-c, bl-cm3 and bl-Pi to two significant figures (the input itself is the middle of a 275-295 range).",
+      "confidence": "medium"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s73/src/ch07_03.tex",
+      "line": 42,
+      "quote": "For one solute particle per hundred solvent molecules, $x_\\mathrm{A}=\\val{s73-mn-xA}$",
+      "problem": "One solute particle per hundred solvent molecules gives x_B = 1/101 = 0.0099, not the 0.01 that the script uses (s73-mn-x, and -ln 0.99 = 0.010050 in the Math note). The printed results (22.8 J/mol, 1.04 K, 0.286 K) belong to one particle in every hundred molecules.",
+      "rule": "checker_numbers.md (printed results follow from the stated inputs)",
+      "suggested_fix": "\"For one solute particle in every hundred molecules, $x_\\mathrm{A}=\\val{s73-mn-xA}$\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s73/src/ch07_03.tex",
+      "line": 252,
+      "quote": "computed from measurements on its solutions at \\SI{\\val{s73-sw-TC}}{\\degreeCelsius}",
+      "problem": "The temperature of the Hamer-Wu data in the figure caption is printed through the seawater key s73-sw-TC, which the script sets from a hand-typed \"25\" (also T_SW = TC0 + 25). The two facts (Millero's seawater fit and Hamer-Wu's NaCl table are both at 25 degC) are coupled only by coincidence and by a typed number; neither registry entry has a numeric temperature field.",
+      "rule": "CLAUDE.md hard rule 1",
+      "suggested_fix": "Give the NaCl data temperature its own key (for example s73-hw-TC) and, if the registry agent adds a numeric 'T' field to species.NaCl.activity_osmotic_hamer_wu and materials.seawater.osmotic_coefficient_millero, read both from there.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s73/compute/ch07/ch07_03.py",
+      "line": 152,
+      "quote": "e2 = {\"Tf\": dec(TF_CY, 1), \"Hf\": sig(DFUS_CY / 1e3, 3), \"Mkg\": sig(M_CY, 4)}",
+      "problem": "Registry finding N4 is handled correctly for the stored value (2.68 kJ/mol, three figures, so K_f = 20.4 to three figures). The precision is hard-coded, however: if the registry agent stores the Ruehrwein-Huffman row (2.6769 kJ/mol at 279.82 K), E7.2 would still print 2.68, 279.8 and 20.4, not the four figures the writer note says would follow.",
+      "rule": "registry check flags_registry.json N4",
+      "suggested_fix": "No change needed while the registry holds 2.68; if the entry changes, raise the sig() and dec() arguments for Hf, Tf and Kf-cy with it.",
+      "confidence": "high"
+    }
+  ]
+}

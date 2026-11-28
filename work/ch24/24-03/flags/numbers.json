@@ -1,0 +1,138 @@
+{
+  "checker": "numbers",
+  "section": "24.3",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06 (first 16 hex of SHA-256)",
+    "spec/voice_textbook.md": "b3ccdfd48e042615",
+    "spec/style_guide.md": "c48f883626382b81",
+    "spec/formatting.md": "ce643c2e2a1f3d7f",
+    "spec/notation.md": "4535883afcbe83ff",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2",
+    "agents/README.md": "fad347ab1f9884be",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3",
+    "agents/flag_schema.json": "68668c2407e70d56",
+    "work/ch24/24-03/packet.md": "7cae15dbaab56c5b"
+  },
+  "summary": "Script rerun on a copy (scratchpad n243_rerun, python -I): compute/out/ch24_03.tex (136 values) and both CSVs byte-identical to the sandbox. Every \\val key used is defined (6 defined keys unused: epr-3T, ex-ln1, ex-ln4, f2-tmax, nu-diff, pw-R1). No hand-typed values in the section, practice items, solutions, captions or alt text (only counts, binomial intensities, exponents, 1 ppm, 90/180 degrees, pi/2). Every printed chain re-derived by hand from the printed inputs; all agree. All 10 'Answer:' lines match their solutions and their items as worded. Shared values with Chapters 0-20: h 6.626, g_e -2.0023 and |g_e| 2.0023 print as in 13.x/17.3; mu_B differs (N7). Registry additions: Diakova (PMC3297724) opened, supports the entry (C = 0.28 s-1 at 25 degC, 0.22 at 37 degC, 'the value for pure water'). Hamilton (PMC3860876) could not be opened (PMC reCAPTCHA; Europe PMC not open access); bibliographic data confirmed through the Europe PMC API (NMR Biomed. 24(7), 784-790, 2011, doi:10.1002/nbm.1622, 3 T STEAM, phantom and 121 subjects); Table 1 not compared (N8). Registry-check findings: N1 correction is in the sandbox registry (value unaffected); N6 untouched, no printed number depends on it; N8 used; N2-N5, N7 not used. Chosen values: B1 0.500 mT (90-degree pulse 11.7 us, typical of a high-resolution probe), MRI B1 12.0 uT, X band 9.50 GHz (339 mT, standard), 94.0 GHz (W band), gadoterate 0.50 mmol/L (the lowest blood concentration of the Szomolanyi series, as the registry conditions state, and in the range of blood levels after a standard dose), gradient 10.0 mT/m, TR 500 ms, TE 100 ms: all plausible and each said to be chosen; only the precision of 0.50 is a problem (N2).",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s243/src/ch24_03.tex",
+      "line": 265,
+      "quote": "Eq.~\\ref{eq-ch24-pul-t2} leaves the fractions \\val{s243-t2w-wm} for white matter, \\val{s243-t2w-gm} for gray matter and \\val{s243-t2w-csf} for the fluid",
+      "problem": "The T2-weighted fractions 0.295 (gray matter) and 0.929 (cerebrospinal fluid) follow from T2 = 82 ms and 1359 ms, but neither T2 is printed anywhere in the section text (only white matter's 68 ms, line 178), so the reader cannot reproduce two of the three printed results. They first appear in P24.2 and P24.5.",
+      "rule": "packet §2: printed results follow from printed inputs",
+      "suggested_fix": "Give the two times where the fractions appear, e.g. '... for gray matter (T2 = \\SI{\\val{s243-gm-T2}}{\\milli\\second}) and \\val{s243-t2w-csf} for the fluid (\\SI{\\val{s243-csf-T2}}{\\milli\\second})', or add them to the white-matter sentence on line 177.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s243/src/ch24_03.tex",
+      "line": 294,
+      "quote": "If it meets the agent at \\SI{\\val{s243-gd-c}}{\\milli\\mole\\per\\litre} (a chosen concentration), its rate rises by \\SI{\\val{s243-gd-add}}{\\per\\second}, to \\SI{\\val{s243-gd-rtot}}{\\per\\second}, and $T_1$ falls to \\SI{\\val{s243-gd-T1}}{\\milli\\second}",
+      "problem": "The concentration is printed with two significant figures (0.50 mmol/L), but the product 2.72 x 0.50 is printed as 1.36 s-1 and carried on to 2.19 s-1 and 457 ms, three figures each. The results are more precise than an input.",
+      "rule": "formatting.md §7 (significant figures follow from the inputs); checker_numbers.md",
+      "suggested_fix": "The concentration is chosen, so choose it at three figures: val.add('s243-gd-c', '0.500') (CGD = 0.500); every printed result stays the same (1.36, 2.19, 457). Otherwise print 1.4 s-1, 2.2 s-1 and 460 ms.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s243/src/ch24_03_solutions.tex",
+      "line": 55,
+      "quote": "$B=h\\nu/(g\\mu_\\mathrm{B})$ ${}=\\SI{\\val{s243-p6-B}}{\\tesla}$ ... \\SI{\\val{s243-p6-nuH}}{\\mega\\hertz}",
+      "problem": "P24.6 gives the frequency as 94.0 GHz (three figures), but the answers print 3.354 T and 142.8 MHz (four figures); compute/ch24/ch24_03.py lines 354 and 357 use n = 4. The 9.50 GHz X-band case in the text correctly prints three figures (339 mT, 14.4 MHz).",
+      "rule": "formatting.md §7 (significant figures follow from the inputs)",
+      "suggested_fix": "Use n = 3 for s243-p6-B and s243-p6-nuH: 3.35 T and 143 MHz (from printed inputs 42.58 x 3.35 = 142.6, which also gives 143; the both() assertion holds). The four-figure intermediates h nu and g mu_B may stay as guard figures.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s243/src/ch24_03_solutions.tex",
+      "line": 20,
+      "quote": "$1/(\\pi\\times\\SI{\\val{s243-wm-T2}}{\\milli\\second})=\\SI{\\val{s243-p2-wwm}}{\\hertz}$",
+      "problem": "White matter's T2 is printed as 68 ms (two figures, from Kang's 68 +/- 5 ms), but the line width is printed as 4.68 Hz, three figures, also in the Answer line.",
+      "rule": "formatting.md §7 (significant figures follow from the inputs)",
+      "suggested_fix": "addv/both with n = 2 for s243-p2-wwm: 4.7 Hz.",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s243/src/ch24_03.tex",
+      "line": 265,
+      "quote": "\\val{s243-t2w-wm} for white matter, \\val{s243-t2w-gm} for gray matter (also s243-p5-gm, s243-p5-wm in P24.5)",
+      "problem": "The fractions e^(-t/T2) for white matter (0.230, 0.171) and gray matter (0.295, 0.231) come from two-figure T2 values (68 and 82 ms) and are printed to three figures. A half-unit in the last digit of T2 moves them by about 1 percent, so the third figure is borderline rather than wrong; three figures do keep the ranking and differences readable.",
+      "rule": "formatting.md §7",
+      "suggested_fix": "Either print these four values to two figures (0.23, 0.30, 0.23, 0.17), or keep three and accept it as an editor's call; no change to the ranking either way.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s243/src/ch24_03.tex",
+      "line": 55,
+      "quote": "$\\nu_\\mathrm{L}=\\val{s243-gam2pi}~\\mathrm{MHz\\,T^{-1}}$ ... and $\\gamma=\\val{s243-gamma}\\times10^{8}\\ \\mathrm{s^{-1}\\,T^{-1}}$ for the proton",
+      "problem": "The same page prints gamma/2pi = 42.58 MHz T-1 (line 35) and gamma = 2.675 x 10^8 s-1 T-1 (line 55); a reader who divides the printed gamma by 2pi gets 42.57. Both are correct four-figure roundings of CODATA values (the writer note says so), but the text does not say that 42.58 is not derived from 2.675.",
+      "rule": "packet §2 (printed results follow from printed inputs); writer_part4 (more digits only inside a chain that needs them, said where it happens)",
+      "suggested_fix": "Print gamma once as 2.6752 x 10^8 s-1 T-1 with a clause saying the fifth figure is kept so that gamma/2pi = 42.58 MHz T-1 follows (t90 stays 11.7 us, P24.1's answers are unchanged), or add a clause at line 35 that 42.58 MHz T-1 is the tabulated value of gamma/2pi.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s243/src/ch24_03.tex",
+      "line": 324,
+      "quote": "$g\\mu_\\mathrm{B}=\\val{s243-g}$ ${}\\times\\val{s243-muB}\\times10^{-24}\\ \\mathrm{J\\,T^{-1}}$",
+      "problem": "The Bohr magneton prints as 9.274 x 10^-24 J T-1 here (and in P24.6), but Section 17.3 prints it as 9.27 x 10^-24 J T-1 in Eq. eq-ch17-spi-bohr (s173-mub-m = 9.27, book/compute/out/ch17_03.tex). A value shared with Chapters 0-20 prints two ways. 24.3 follows the book-wide four-figure rule for constants, so the departure is 17.3's.",
+      "rule": "checker_common_v4.md (values shared with earlier chapters print as those chapters print them); writer_part4 (constants at four figures)",
+      "suggested_fix": "No change in 24.3. Have the editor decide whether 17.3 should print mu_B at four figures (9.274) to match the constants page and Part IV.",
+      "confidence": "high"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s243/registry/data.json",
+      "quote": "materials.liver_fat_1H_spectrum.shifts_hamilton: \"delta\": 4.7 ... \"delta\": 1.3; caption: 'Computed from the measured shifts of water and fat in tissue.'",
+      "problem": "I could not open Hamilton et al. Table 1 (PMC shows a reCAPTCHA page; Europe PMC says the article is not open access), so I could not confirm the values or their printed precision. The citation itself checks out. JSON stores 4.7 and 1.3 with no 'printed' field, while the script formats them as 4.70, 1.30 and 3.40 ppm. If the table prints one decimal, that adds a significant figure. The entry's own conditions say the CH2 peak is held at a fixed 1.3 ppm in the fits, so 'measured' in the caption is stronger than the source supports for that peak.",
+      "rule": "checker_numbers.md (each registry value against its stated source); packet §2 (measured or computed, say which)",
+      "suggested_fix": "Have someone with browser access check Table 1 and add a 'printed' field (for example \"printed\": \"4.70; 1.30\" or \"4.7; 1.3\"). If one decimal, print 4.7, 1.3 and 3.4 ppm (the frequencies 600 and 166 Hz do not change). Consider 'computed from the tabulated shifts of water and fat in tissue' in the caption.",
+      "confidence": "low"
+    },
+    {
+      "id": "N9",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s243/src/ch24_03.tex",
+      "line": 9,
+      "quote": "In a \\SI{\\val{s243-B0}}{\\tesla} scanner the water protons of white matter ...; Gadoterate in human blood at \\SI{\\val{s243-B0}}{\\tesla}",
+      "problem": "3.00 T is the field chosen for the calculations (script: B0 = 3.00), but here it is given as the condition of measured data. Kang (GE MR750w) and Szomolanyi state '3 T', so writing 3.00 T for their data claims a precision the sources do not give.",
+      "rule": "style_guide.md §4 (values with their stated precision)",
+      "suggested_fix": "Write '3 T' where the measured tissue and relaxivity data are described (lines 9, 177, 194 and the In practice box). Keep 3.00 T where it is an input to a calculation (Larmor frequency, Figure 2, gradient).",
+      "confidence": "low"
+    },
+    {
+      "id": "N10",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s243/compute/ch24/ch24_03.py",
+      "line": 79,
+      "quote": "def fixed(key, x, places): ... return float(val.add(key, f\"{x:.{places}f}\"))",
+      "problem": "The shared sig() is used for most values, but fixed decimals (signals, gaps, logarithms, ppm shifts, relaxivity, pi/2, ln 20) are rounded with Python format strings. These round the binary float half-to-even, not half-up like sig(). None of the current values sits on a tie, so no printed number is affected.",
+      "rule": "checker_common_v4.md (the script uses the shared sig())",
+      "suggested_fix": "Optional: round fixed-decimal values with Decimal ROUND_HALF_UP (or a helper in registry.py) so that a later change of input cannot hit a tie differently from sig().",
+      "confidence": "medium"
+    }
+  ]
+}

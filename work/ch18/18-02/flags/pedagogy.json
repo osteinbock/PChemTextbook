@@ -1,0 +1,161 @@
+{
+  "checker": "pedagogy",
+  "section": "18.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/checker_pedagogy.md": "695aa8c44e54e4d991bcc4b785f2895fb8867b1252109384eb818068a5b65ba0",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "flags": [
+    {
+      "id": "P1",
+      "category": "pedagogy",
+      "severity": "error",
+      "file": "sandboxes/s182/src/ch18_02.tex",
+      "line": 158,
+      "quote": "\\val{s182-dev-fo}\\% has a reason. The first-order energy is the average of the full Hamiltonian,",
+      "problem": "The paragraph promises the reason why a 34.0 eV perturbation leaves only a 5.28% error, then gives the upper-bound property. The bound explains only the sign (the estimate lies above), not the size; 18.1's Math note says so in so many words (\"The bound does not say how far above E0 any trial energy lies\"), so the text teaches the student to draw the inference 18.1 warned against. It also repeats 18.1's own statement that first order is a trial energy.",
+      "rule": "checker_pedagogy.md (misconceptions: the text never implies one); voice_textbook.md §6 item 5",
+      "suggested_fix": "Split the two points. Sign: one clause citing 18.1 (first order is the energy of the unperturbed function in the full Hamiltonian, hence a trial energy, hence above experiment). Size: cite 18.1's misconception box, that the error in an energy is of second order in the error of the function, so a fair orbital gives a fair energy even when the term left out is large. For example: \"The estimate lies above experiment because the first-order energy is a trial energy (Section 18.1). That it lies only 5.28% above has a different reason: as Section 18.1 showed, an energy is much less sensitive to errors in the function than the function itself, and the 1s orbitals of charge Z are a fair first guess.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "P2",
+      "category": "math-scaffold",
+      "severity": "should-fix",
+      "file": "sandboxes/s182/src/ch18_02.tex",
+      "line": 191,
+      "quote": "The standard integrals give, for both electrons together, the kinetic energy $Z_\\mathrm{eff}^2E_\\mathrm{h}$, the attraction",
+      "problem": "The prefactors of Eq. 18.4 (1, -2Z, 5/8) arrive on faith from \"standard integrals\", although 17.1 (draft, \"The size of the atom is a compromise between two energies\") already gives the mean kinetic energy hbar^2/(2 m a^2) and mean potential energy -Ze^2/(4 pi eps0 a) of the exponential e^(-r/a). With a = a0/Z_eff and two electrons, the first two terms follow in two lines, which is the step a weak student needs to trust Eq. 18.4. The scaling paragraph before it (lines 184-189) partly re-derives 17.1's compromise in words instead of citing it.",
+      "rule": "checker_pedagogy.md (no elementary step skipped; prerequisites cited); common block (build on earlier sections by citation)",
+      "suggested_fix": "Replace the first clause by a citation: \"Section 17.1 gives the mean kinetic energy hbar^2/(2 m_e a^2) and the mean attraction -Ze^2/(4 pi eps0 a) of an electron in e^(-r/a); with a = a0/Z_eff and E_h = hbar^2/(m_e a0^2) = e^2/(4 pi eps0 a0), each electron has the kinetic energy Z_eff^2 E_h/2 and the attraction -Z Z_eff E_h, so both electrons together have Z_eff^2 E_h and -2 Z Z_eff E_h.\" Keep the box analogy for why the kinetic energy grows as the orbital shrinks; shorten the rest of lines 184-189 to the size scaling.",
+      "confidence": "high"
+    },
+    {
+      "id": "P3",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s182/src/ch18_02.tex",
+      "line": 236,
+      "quote": "the kinetic energy and the attraction balance as",
+      "problem": "This paragraph answers the question the student will ask (why a smaller charge lowers the energy), but \"balance\" is ambiguous: a weak reader takes it to mean equal magnitudes, while the attraction is twice the kinetic energy. The real point is that the one-electron part, Z_eff^2 - 2Z Z_eff, has its minimum at Z_eff = Z, so its slope there is zero while the repulsion has the slope 5/8 E_h. \"Until the cost in kinetic energy and attraction catches up\" (line 238) adds a second trap: on expansion the kinetic energy falls (a saving), and only the attraction is a cost.",
+      "rule": "checker_pedagogy.md (misconceptions; steps a student cannot skip)",
+      "suggested_fix": "\"Near Z_eff = Z, however, the kinetic energy plus the attraction is at its lowest, because the hydrogen-like orbital is the best one for an electron alone with the nucleus (the compromise of Section 17.1; the Your turn of Example 18.x in Section 18.1). A slight expansion therefore hardly changes their sum, while it lowers the repulsion in proportion. The orbitals hence grow until the weakening attraction, net of the falling kinetic energy, outweighs the further saving in repulsion.\" (Cite 18.1's example by section only until its label exists.)",
+      "confidence": "high"
+    },
+    {
+      "id": "P4",
+      "category": "math-scaffold",
+      "severity": "suggestion",
+      "file": "sandboxes/s182/src/ch18_02.tex",
+      "line": 214,
+      "quote": "=\\left(2Z_\\mathrm{eff}-2Z+\\frac{5}{8}\\right)E_\\mathrm{h}=0,",
+      "problem": "Two elementary steps in the main result are skipped: from 2Z_eff - 2Z + 5/8 = 0 to Z_eff = Z - 5/16 (move terms, divide by 2, so 5/8 becomes 5/16), and from Z_eff^2 - 2Z_eff^2 to -Z_eff^2 at line 224-226. A reader who stumbles at 5/16 loses the number the whole section interprets.",
+      "rule": "style_guide.md §5a (never skip obvious algebra)",
+      "suggested_fix": "\"so that 2Z_eff = 2Z - 5/8, and dividing by 2, Z_eff = Z - 5/16.\" Later: \"... combine to -2Z_eff^2, and with the first term the energy is E = (Z_eff^2 - 2Z_eff^2) E_h = -Z_eff^2 E_h.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "P5",
+      "category": "math-scaffold",
+      "severity": "suggestion",
+      "file": "sandboxes/s182/src/ch18_02.tex",
+      "line": 108,
+      "quote": "$100\\times(-\\val{s182-norep-Eh}+\\val{s182-Eexp})/\\val{s182-Eexp}$",
+      "problem": "The first use of the Math note's formula already folds E_calc - E_exp = -4 - (-2.9034) into -4 + 2.9034 and |E_exp| into 2.9034. The packet singles out negative energies as the hard part of this Math note; at the first comparison the student should see both signs handled once.",
+      "rule": "style_guide.md §5a; packet §6 item 2",
+      "suggested_fix": "First instance only: \"100 × [-4 - (-2.9034)]/2.9034 = 100 × (-4 + 2.9034)/2.9034 = -37.77%\" (the later instances can stay compact).",
+      "confidence": "medium"
+    },
+    {
+      "id": "P6",
+      "category": "math-scaffold",
+      "severity": "suggestion",
+      "file": "sandboxes/s182/src/ch18_02.tex",
+      "line": 330,
+      "quote": "Turned around, the energy $E_\\mathrm{b}$ needed to remove an outer electron from its orbital",
+      "problem": "\"Turned around\" hides the algebra from E_b = Z_eff^2 hcR_inf/n^2 to Z_eff = n(E_b/hcR_inf)^(1/2) (multiply by n^2/hcR_inf, take the square root). The hydrogen-like relation is also never written as an equation, only in words.",
+      "rule": "style_guide.md §5a",
+      "suggested_fix": "\"Setting E_b = Z_eff^2 hcR_inf/n^2 and solving for Z_eff (multiply both sides by n^2/hcR_inf and take the square root) gives an effective charge,\" then Eq. 18.6.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P7",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s182/src/ch18_02.tex",
+      "line": 69,
+      "quote": "The exact ground state is a product of two hydrogen-like 1s orbitals of charge $Z$",
+      "problem": "Two paragraphs after \"No solution of the helium problem in closed form is known\", \"The exact ground state\" can be read as helium's exact ground state. It is exact only for the atom without repulsion.",
+      "rule": "checker_pedagogy.md (the text never implies a misconception)",
+      "suggested_fix": "\"The exact ground state of this atom without repulsion is a product ...\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "P8",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s182/src/ch18_02.tex",
+      "line": 157,
+      "quote": "perturbation worth \\SI{\\val{s182-rep-eV}}{\\electronvolt} leaves an error of only",
+      "problem": "The student meets three numbers for \"the repulsion\": it \"costs\" 29.8 eV (lines 10 and 110), is \"worth\" 34.0 eV here, and is 28.7 eV in the variational orbitals (P18.5). Nothing says why the first two differ, although the difference is exactly the first-order error and is the hinge of the next subsection.",
+      "rule": "checker_pedagogy.md (misconceptions; steps a student cannot skip)",
+      "suggested_fix": "One clause after the first-order result: \"The average repulsion in the unchanged orbitals, 34.0 eV, exceeds the 29.8 eV that the repulsion costs in the real atom, because the real electrons spread out to avoid part of it; the difference is the error of first order.\" (Numbers through existing keys.)",
+      "confidence": "medium"
+    },
+    {
+      "id": "P9",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s182/src/ch18_02.tex",
+      "line": 369,
+      "quote": "Surprisingly, the main maximum of the 2s curve lies farther out than that of 2p, at",
+      "problem": "17.2 (draft, \"Where the radial function changes sign\") already states that the outer peak of 2s lies beyond that of 2p; presenting it here as a surprise re-teaches it and spends the section's one \"surprisingly\" on a known fact. The new point, that the energy depends more on the time spent near the nucleus, is worth keeping.",
+      "rule": "common block (do not re-teach an earlier section); voice_textbook.md §1 item 7",
+      "suggested_fix": "\"As Section 17.2 noted, the main maximum of 2s lies farther out than that of 2p, at 5.2 a0 against 4.0 a0 in the model, so the electron that is bound more tightly is the one that is on average farther from the nucleus.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "P10",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s182/src/ch18_02.tex",
+      "line": 389,
+      "quote": "For lithium the rule predicts an effective charge of exactly 1, yet the 2s electron behaves as if",
+      "problem": "Every number in the misconception reply (1.26, 1.02, 1.00, 5/16, 1.6875) is already in the three preceding paragraphs or in the helium subsection, so the box restates the refutation the reader has just read.",
+      "rule": "voice_textbook.md §6 item 5 (saying a thing twice)",
+      "suggested_fix": "Move the box up to follow the paragraph that gives Z_eff for 2s and 2p (line 344), where it is the first refutation and the penetration paragraphs then explain it; drop the 3d sentence from the box (the text gives it later). Alternatively keep the place and cut the box to the italic statement, the \"not X but rather Y\" sentence and helium's 1.6875.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P11",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s182/src/ch18_02_practice.tex",
+      "line": 46,
+      "quote": "show that at the minimum the average kinetic energy equals $-E$ and the average potential energy",
+      "problem": "C18.2 adds little: part (a) is the step Example 18.1 already takes (the last two terms combine to -2Z_eff^2), and part (c) is the result 17.1's misconception box states (mean kinetic energy -E, mean potential energy 2E for the Coulomb potential). A Challenge should combine ideas into something new for the student.",
+      "rule": "checker_pedagogy.md (challenges combine ideas; practice covers the section)",
+      "suggested_fix": "Replace or extend: show that the variation lowers the first-order energy by exactly (5/16)^2 E_h = 25/256 E_h for every Z (the 0.0977 E_h of s182-gain), and use this with the Z^2 growth of the energy to explain why the variational improvement, like the deviation, matters less for Li+ than for He. If the virial item stays, cite 17.1 in (c) and ask what the agreement says about the trial function.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P12",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s182/src/ch18_02.tex",
+      "line": 89,
+      "quote": "(Section~\\ref{sec-ch17-hydrogen}), so the two together have",
+      "problem": "That the energies of the two electrons simply add is the payoff of the separation in lines 38-41, but the text never says so; the earlier paragraph mentions only the product wavefunction.",
+      "rule": "checker_pedagogy.md (steps a student cannot skip)",
+      "suggested_fix": "At line 40: \"... with a wavefunction that is a product of two functions and an energy that is the sum of two energies, as E_x and E_y add for the box of Section 15.2.\"",
+      "confidence": "medium"
+    }
+  ]
+}

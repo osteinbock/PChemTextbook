@@ -1,0 +1,444 @@
+% Capítulo 20, sección 20.2 Método de Hückel y aromaticidad (traducción al español, 2026-11-24; de book/src/ch20_02.tex, commit 0130b9a0).
+% Cada número llega por \val{s202-...} desde compute/ch20/ch20_02.py. El código de Python queda como en el inglés.
+\section{Método de Hückel y aromaticidad}\label{sec-ch20-huckel}
+\keyidea{Extender los electrones $\pi$ de una molécula conjugada sobre todos sus carbonos baja la
+energía, y el modelo de Hückel convierte esto en números que explican la estabilidad del benceno y la
+regla $4n+2$.}
+Añadir hidrógeno al benceno gaseoso libera \SI{\val{s202-bz-h}}{\kilo\joule\per\mole}, mientras que
+tres dobles enlaces ordinarios, contados como tres moléculas de ciclohexeno, liberarían
+\SI{\val{s202-bz-3}}{\kilo\joule\per\mole}. La sección~\ref{sec-ch03-formation} concluyó a partir de
+estos números que el benceno tiene una entalpía inferior en \SI{\val{s202-stab}}{\kilo\joule\per\mole}
+a la de un anillo de enlaces simples y dobles alternos, y la termoquímica solo podía decir que sus seis
+enlaces no son ni simples ni dobles. La explicación está en los seis electrones de los enlaces $\pi$
+(sección~\ref{sec-ch19-pairbond}), que no están confinados en tres pares de carbonos, sino que se
+extienden por todo el anillo. En 1931, Erich Hückel publicó un tratamiento cuántico del benceno, el
+origen del modelo de los electrones $\pi$ que construimos en esta sección y que lleva su nombre.
+
+El modelo usa un orbital p en cada carbono y dos números, la integral de Coulomb $\alpha$ y la
+integral de resonancia $\beta$ de la sección~\ref{sec-ch19-lcao}. Sus energías orbitales son los
+valores propios de una matriz, que aprendemos a hallar a mano para moléculas pequeñas y con un
+programa para las grandes. Con un solo valor de $\beta$, fijado por la estabilidad adicional del
+benceno, el modelo explica por qué los anillos de seis electrones $\pi$ son especiales y por qué uno de
+cuatro no lo es, y ordena los colores de las cadenas conjugadas. Como fija sus parámetros en lugar de
+calcularlos, también muestra dónde debe detenerse un cálculo tan sencillo.
+
+\subsection{Un orbital p por carbono}
+
+El eteno, el butadieno y el benceno son planos, como el modelo de Hückel supone para toda molécula
+que trata. Cada carbono forma
+tres enlaces $\sigma$ en el plano con híbridos sp\textsuperscript{2} y conserva un orbital 2p
+perpendicular a él, que se solapa lateralmente con los orbitales 2p de sus vecinos
+(sección~\ref{sec-ch19-pairbond}). Un orbital construido con estos orbitales 2p cambia de signo por
+reflexión en el plano molecular, mientras que los orbitales $\sigma$ no, de modo que los dos conjuntos
+no se mezclan. Por eso, el \term{método de Hückel} (también teoría de Hückel) trata solo los
+electrones $\pi$, que se mueven en el campo de un esqueleto $\sigma$ fijo. Escribe cada orbital $\pi$
+de una molécula con $N$ átomos de carbono como una combinación lineal de sus orbitales 2p,
+\[
+  \psi=c_1\chi_1+c_2\chi_2+\cdots+c_N\chi_N,
+\]
+donde $\chi_j$ es el orbital 2p del carbono $j$ y $c_j$, su coeficiente. Es la CLOA de la
+sección~\ref{sec-ch19-lcao} con más átomos; esa sección escribía los orbitales atómicos como
+$\varphi$.
+
+A continuación, el método hace cuatro aproximaciones más, cada una de las cuales desaparece en un
+cálculo mejor. Primera: a todo carbono se le asigna la misma integral de Coulomb $\alpha$, la energía
+de un electrón en un orbital 2p dentro de la molécula, esté el carbono en el extremo de una cadena o
+en su centro. Segunda: la integral de resonancia $\beta$ es la misma para todo par de carbonos
+enlazados y nula para todo par que no lo esté, por cerca que se encuentren los dos átomos. Tercera: la
+integral de solapamiento $S$ entre orbitales de átomos distintos se iguala a cero, lo que elimina la
+asimetría de la sección~\ref{sec-ch19-lcao}, donde el orbital antienlazante subía más de lo que bajaba
+el enlazante. Cuarta: la repulsión entre los electrones $\pi$ no se trata explícitamente, sino que se
+incorpora en $\alpha$ y $\beta$. La energía $\pi$ total, $E_\pi$, es entonces la suma de las energías
+de los orbitales ocupados, cada una contada una vez por electrón. Tanto $\alpha$ como $\beta$ son
+negativas y, como las energías que interesan son diferencias, casi siempre necesitaremos el valor
+absoluto de la integral de resonancia, $|\beta|$. Ninguno de los dos números se calcula; ambos son
+parámetros que hay que fijar con el experimento.
+
+\subsection{Energías como valores propios de una matriz}
+
+Para una combinación lineal, el principio variacional conduce a una ecuación secular por cada
+coeficiente (sección~\ref{sec-ch18-approx}). Para el eteno, con sus dos carbonos, las aproximaciones de
+Hückel las convierten en las ecuaciones que la sección~\ref{sec-ch19-lcao} resolvió para el
+$\mathrm{H_2^+}$, con $S$ igual a cero,
+\begin{align*}
+  \alpha c_1+\beta c_2&=Ec_1,\\
+  \beta c_1+\alpha c_2&=Ec_2.
+\end{align*}
+Los miembros de la izquierda contienen los cuatro números $\alpha$, $\beta$, $\beta$ y $\alpha$ en un
+patrón fijo, y conviene escribirlos una sola vez, como una tabla. Una \term{matriz} es una tabla
+rectangular de números como esta.
+Aquí es la matriz de Hückel $\vect{H}$, que actúa sobre la columna $\vect{c}$ de los dos
+coeficientes,
+\[
+  \begin{pmatrix}\alpha&\beta\\ \beta&\alpha\end{pmatrix}
+  \begin{pmatrix}c_1\\ c_2\end{pmatrix}
+  =E\begin{pmatrix}c_1\\ c_2\end{pmatrix}.
+\]
+
+\begin{mathnote}
+Una matriz multiplica una columna fila por fila, y cada fila da un elemento del resultado. El primer
+elemento es la suma de los productos de cada número de la primera fila por el elemento
+correspondiente de la columna, aquí $\alpha c_1+\beta c_2$. El segundo elemento es la segunda fila por
+la columna, $\beta c_1+\alpha c_2$. Del mismo modo, una matriz de $N\times N$ multiplicada por una
+columna de $N$ elementos da una columna de $N$ elementos.
+\end{mathnote}
+
+Para una molécula con $N$ carbonos, la matriz tiene $N$ filas y $N$ columnas. Sus elementos
+diagonales $H_{jj}$ valen todos $\alpha$; un elemento $H_{jk}$ fuera de la diagonal vale $\beta$ si
+los carbonos $j$ y $k$ están enlazados, y todos los demás elementos son cero. Las ecuaciones seculares
+se escriben entonces
+\begin{equation}
+  \vect{H}\vect{c}=E\vect{c}.
+  \label{eq-ch20-huc-eig}
+\end{equation}
+Es una ecuación de valores propios del tipo visto en la sección~\ref{sec-ch14-operators}, con una
+matriz en lugar del operador y una columna de números en lugar de la función. Sus soluciones son los
+valores propios $E$, las energías orbitales, y, para cada uno de ellos, un \term{vector propio}
+(también autovector) $\vect{c}$, la columna de coeficientes de ese orbital molecular.
+
+Para hallar los valores propios, pasamos $E\vect{c}$ al miembro de la izquierda. A una matriz solo se
+le puede restar una matriz, así que escribimos $E\vect{c}$ como $E\mathbf{1}\vect{c}$, donde la matriz
+identidad $\mathbf{1}$ tiene unos en la diagonal y ceros en todos los demás lugares, y obtenemos
+$(\vect{H}-E\mathbf{1})\vect{c}=0$, un sistema de ecuaciones lineales sin término independiente. Un
+sistema así tiene una solución distinta de $\vect{c}=0$ solo si se anula el determinante de sus
+coeficientes, la condición que la sección~\ref{sec-ch19-lcao} enunció para dos ecuaciones,
+\begin{equation}
+  \det(\vect{H}-E\mathbf{1})=0.
+  \label{eq-ch20-huc-det}
+\end{equation}
+Desarrollado, este determinante secular es un polinomio de grado $N$ en $E$, y la ecuación se llama
+\term{ecuación característica} de la matriz. Sus $N$ raíces son las $N$ energías orbitales.
+
+Dividir cada una de las $N$ filas del determinante entre $\beta$ divide el determinante entre
+$\beta^N$, lo que no cambia dónde se anula, y deja elementos que valen 0, 1 o $(\alpha-E)/\beta$. Por
+eso, los cálculos son más sencillos con la energía reducida $x=(E-\alpha)/\beta$, con
+$E=\alpha+x\beta$, de modo que cada elemento diagonal se convierte en $(\alpha-E)/\beta=-x$. Como
+$\beta$ es negativa, un $x$ positivo significa una energía por debajo de $\alpha$, es decir, un
+orbital enlazante. Para el eteno,
+\[
+  \begin{vmatrix}-x&1\\ 1&-x\end{vmatrix}=x^2-1=0,
+\]
+así que $x=\pm1$ y $E=\alpha\pm\beta$. Los dos electrones $\pi$ del eteno llenan el nivel inferior,
+$\alpha+\beta$, y $E_\pi=2\alpha+2\beta$. Al introducir $E=\alpha+\beta$ en la primera ecuación se
+obtiene $-\beta c_1+\beta c_2=0$, de modo que $c_1=c_2$; con $S=0$, los coeficientes se normalizan
+mediante $c_1^2+c_2^2=1$, así que $c_1=c_2=1/\sqrt2=\val{s202-eth-c}$. El nivel superior,
+$\alpha-\beta$, tiene $c_2=-c_1$. Son los orbitales enlazante y antienlazante de la
+sección~\ref{sec-ch19-lcao}, ahora colocados simétricamente, $|\beta|$ por debajo y por encima de
+$\alpha$, porque el solapamiento ha desaparecido.
+
+\subsection{Cuatro carbonos en cadena}
+
+El butadieno, $\mathrm{CH_2{=}CH{-}CH{=}CH_2}$, tiene una cadena de cuatro carbonos con tres enlaces:
+entre los carbonos 1 y 2, 2 y 3, y 3 y 4. Cada par enlazado $j$, $k$ pone un 1 en la fila $j$,
+columna $k$, y en la fila $k$, columna $j$, del determinante reducido, y la condición de Hückel queda
+\begin{align}
+  &\begin{vmatrix}
+    -x&1&0&0\\
+    1&-x&1&0\\
+    0&1&-x&1\\
+    0&0&1&-x
+  \end{vmatrix}\nonumber\\
+  &\quad=x^4-3x^2+1=0.
+  \label{eq-ch20-huc-butadiene}
+\end{align}
+
+\begin{mathnote}
+Un determinante se desarrolla por su primera fila multiplicando cada elemento por el determinante
+menor que queda al tachar la fila y la columna de ese elemento, y sumando los productos con signos
+alternos, $+$, $-$, $+$, \ldots. Cada determinante menor se desarrolla del mismo modo, hasta llegar a
+determinantes de $2\times2$.
+\end{mathnote}
+
+En el butadieno, solo los dos primeros elementos de la primera fila son distintos de cero, así que
+\begin{align*}
+  &(-x)\begin{vmatrix}-x&1&0\\ 1&-x&1\\ 0&1&-x\end{vmatrix}\\
+  &\quad-1\cdot\begin{vmatrix}1&1&0\\ 0&-x&1\\ 0&1&-x\end{vmatrix}\\
+  &\quad=(-x)(-x^3+2x)-(x^2-1)\\
+  &\quad=x^4-3x^2+1.
+\end{align*}
+El primer determinante de $3\times3$ es $-x(x^2-1)-1\cdot(-x)$ ${}=-x^3+2x$, y en el segundo solo el
+primer elemento de la fila superior tiene un determinante menor no nulo, lo que deja $1\cdot(x^2-1)$.
+El polinomio contiene solo potencias pares, así que es cuadrático en $x^2$,
+$(x^2)^2-3x^2+1=0$, y la fórmula general de la ecuación de segundo grado da $x^2=(3\pm\sqrt5)/2$. Con
+$\sqrt5=\val{s202-bd-sqrt5}$, estos valores son
+\val{s202-bd-xsq1} y \val{s202-bd-xsq2}, y sus raíces cuadradas dan
+$x=\pm\val{s202-bd-x1}$ y $x=\pm\val{s202-bd-x2}$. Así, los cuatro orbitales $\pi$ del butadieno
+están en $\alpha\pm\val{s202-bd-x1}\beta$ y $\alpha\pm\val{s202-bd-x2}\beta$. Introduciendo cada raíz
+en las ecuaciones se obtiene su vector propio. La fila $j$ de las ecuaciones reducidas es
+$c_{j-1}-xc_j+c_{j+1}=0$, así que, partiendo de $c_1$, las filas dan $c_2=xc_1$, luego $c_3=xc_2-c_1$
+y $c_4=xc_3-c_2$, y la normalización $c_1^2+c_2^2+c_3^2+c_4^2=1$ fija $c_1$. El orbital más bajo
+tiene los coeficientes \val{s202-bd-c11}, \val{s202-bd-c12}, \val{s202-bd-c13} y \val{s202-bd-c14}
+en los carbonos 1 a 4, todos del mismo signo, de modo que es enlazante entre cada par de vecinos. El
+segundo tiene \val{s202-bd-c21}, \val{s202-bd-c22}, $-\val{s202-bd-c23}$ y $-\val{s202-bd-c24}$, con un
+nodo entre los carbonos 2 y 3. Los dos
+orbitales antienlazantes añaden un segundo y un tercer nodo, igual que los niveles de la partícula en
+una caja ganan un nodo en cada escalón (sección~\ref{sec-ch15-box}).
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch20_02_det}{\val{s202-fig1-alt}}{\val{s202-fig1-long}}
+  \caption{Las cuatro energías orbitales del butadieno están donde su determinante secular pasa por
+  cero. La curva es el determinante $\det(\vect{H}-E\mathbf{1})$ dividido entre $\beta^4$, el
+  determinante reducido de la ecuación~\ref{eq-ch20-huc-butadiene}. Se representa en función de la
+  energía reducida $x=(E-\alpha)/\beta$ y se calculó con el modelo de Hückel. Los círculos vacíos marcan
+  sus ceros. Un $x$ positivo es enlazante porque $\beta$ es negativa.}
+  \label{fig-ch20-huc-det}
+\end{figure}
+
+En una molécula mayor nadie desarrolla el determinante a mano, pero todo método debe hallar lo que
+muestra la figura~\ref{fig-ch20-huc-det}: los valores de $x$ en los que el determinante se anula. Cada
+uno de los ceros del butadieno es un cambio de signo, mientras que en un nivel doblemente degenerado,
+como los pares del benceno que veremos más abajo, el determinante toca el cero sin cambiar de signo.
+En $x=\val{s202-bd-xa}$, el polinomio de la ecuación~\ref{eq-ch20-huc-butadiene} vale
+$+\val{s202-bd-pa}$, y en $x=\val{s202-bd-xb}$ vale $-\val{s202-bd-pb}$, así que entre ellos hay una
+raíz, y la bisección de la sección~\ref{sec-ch01-vdw} la acota con la precisión que se desee. Los
+programas usan un camino más rápido, que transforma la matriz con pasos sencillos, una y otra vez,
+hasta que todos sus elementos fuera de la diagonal se anulan y los valores propios quedan en la
+diagonal. En Python, con la biblioteca NumPy, todo el cálculo del butadieno cabe en unas pocas líneas,
+en las que \texttt{M} es $(\vect{H}-\alpha\mathbf{1})/\beta$, la matriz con un 1 por cada par
+enlazado:\par
+{\small\interlinepenalty=10000
+\begin{verbatim}
+import numpy as np
+N = 4                  # carbonos
+M = np.zeros((N, N))
+for i in range(N - 1): # enlaces
+    M[i, i + 1] = 1
+    M[i + 1, i] = 1
+x = np.linalg.eigvalsh(M)
+# E = alpha + x*beta
+print(x)
+\end{verbatim}
+}
+\noindent La rutina da los mismos cuatro valores de $x$. Con otro \texttt{N}, o con un enlace añadido
+entre el primer carbono y el último, las mismas líneas tratan cualquier cadena o anillo; Python numera
+los carbonos desde 0, de modo que ese enlace da el valor 1 a \texttt{M[0, N - 1]} y a \texttt{M[N - 1, 0]}.
+
+Los cuatro electrones $\pi$ del butadieno llenan los dos orbitales enlazantes, así que
+\begin{eqchain*}
+  E_\pi&=2(\alpha+\val{s202-bd-x1}\beta)\eqbreak
+  &\quad+2(\alpha+\val{s202-bd-x2}\beta)\eqbreak
+  &=4\alpha+\val{s202-bd-epi}\beta.
+\end{eqchain*}
+Dos enlaces $\pi$ de eteno separados tendrían $2(2\alpha+2\beta)=4\alpha+4\beta$. Como $\beta$ es
+negativa, los electrones del butadieno tienen una energía menor en $\val{s202-bd-deloc}|\beta|$, que
+llamamos \term{energía de deslocalización}: la energía que se gana cuando los electrones $\pi$ se
+extienden por todo el sistema conjugado en lugar de quedarse en dobles enlaces aislados. Procede del
+enlace central, entre los carbonos 2 y 3, que dos dobles enlaces separados dejan sin enlace $\pi$. El
+orbital más bajo es enlazante en ese enlace, y el segundo orbital, que allí es antienlazante, anula
+solo parte de esa ganancia.
+
+\subsection{Seis carbonos en anillo}
+
+La matriz de Hückel del benceno tiene el mismo patrón que una cadena de seis, con $\alpha$ en la
+diagonal y $\beta$ para cada vecino. Un par más de elementos $\beta$, en sus esquinas, une el
+carbono~6 con el carbono~1. El determinante de $6\times6$ puede desarrollarse por su primera fila,
+como en el butadieno, pero un anillo tiene un atajo. Como todos los carbonos de un anillo de $N$
+carbonos están en la misma situación, los coeficientes se repiten alrededor del anillo como una onda,
+y las energías son
+\begin{equation}
+  E_m=\alpha+2\beta\cos\frac{2\pi m}{N},
+  \label{eq-ch20-huc-ring}
+\end{equation}
+donde $m$ toma $N$ valores enteros, $0$, $\pm1$, $\pm2$, etc.; para $N$ par, el último es $m=N/2$,
+que es el mismo orbital que $m=-N/2$ (\ref{chl-ch20-huc-ring} deduce la fórmula). Para $m=0$, todos
+los coeficientes son iguales, y cada fila de $\vect{H}\vect{c}$ da $\alpha c+\beta(c+c)$
+${}=(\alpha+2\beta)c$, el nivel más bajo. El entero $m$ desempeña el papel del número cuántico $m_l$
+de la partícula en un anillo (sección~\ref{sec-ch16-ring}). Los niveles con $+m$ y $-m$ tienen la
+misma energía por la misma razón que allí: describen un electrón que recorre el anillo en un sentido o
+en el otro. Para el benceno, con $N=6$, los cosenos dan los niveles $\alpha+2\beta$ ($m=0$),
+$\alpha+\beta$ ($m=\pm1$), $\alpha-\beta$ ($m=\pm2$) y $\alpha-2\beta$ ($m=3$).
+
+\begin{example}{¿Qué integral de resonancia implica la estabilidad adicional del benceno?}
+\label{ex-ch20-huc-benzene}
+La sección~\ref{sec-ch03-formation} halló que la entalpía del benceno es
+\SI{\val{s202-stab}}{\kilo\joule\per\mole} menor que la de tres dobles enlaces aislados. Use los
+niveles de Hückel del benceno para hallar el valor absoluto de la integral de resonancia, $|\beta|$,
+que implica esta estabilización, en $\mathrm{kJ\,mol^{-1}}$ y en electronvoltios.
+
+\step{Método} Llenamos los niveles del benceno con sus seis electrones $\pi$, comparamos $E_\pi$ con
+la de tres enlaces $\pi$ de eteno e igualamos la diferencia a la estabilización medida. Esto supone que
+toda la diferencia de entalpía procede de los electrones $\pi$, sin tener en cuenta los cambios en los
+enlaces $\sigma$ ni en la tensión del anillo.
+
+\step{Resolución} Dos electrones llenan el nivel $\alpha+2\beta$ y cuatro llenan el par
+$\alpha+\beta$, así que $E_\pi=2(\alpha+2\beta)+4(\alpha+\beta)$ ${}=6\alpha+8\beta$. Tres enlaces
+$\pi$ de eteno tienen $3(2\alpha+2\beta)$ ${}=6\alpha+6\beta$. La energía de deslocalización es
+$2|\beta|$, e igualarla a \SI{\val{s202-stab}}{\kilo\joule\per\mole} da
+\begin{eqchain*}
+  |\beta|&=\frac{\SI{\val{s202-stab}}{\kilo\joule\per\mole}}{2}\eqbreak
+  &=\SI{\val{s202-beta}}{\kilo\joule\per\mole}.
+\end{eqchain*}
+Como $1\ \mathrm{eV}$ por molécula corresponde a $eN_\mathrm{A}=\SI{\val{s202-evkj}}{\kilo\joule\per\mole}$,
+resulta $|\beta|=\SI{\val{s202-beta-ev}}{\electronvolt}$.
+
+Esta no es la integral de resonancia del $\mathrm{H_2^+}$ de la sección~\ref{sec-ch19-lcao}, aunque un
+estudiante podría esperar que lo fuera. Aquella integral corresponde a dos orbitales 1s y se calculó;
+esta corresponde a dos orbitales 2p del carbono a la longitud de enlace del benceno y se ajustó a la
+estabilidad del benceno. La sección~\ref{sec-ch19-polar} ajustó un tercer $|\beta|$, muy diferente,
+para los orbitales del hidrógeno y del flúor, al momento dipolar del HF. El valor ajustado aquí
+también incorpora todo lo que el modelo deja fuera, desde la repulsión electrónica hasta el
+solapamiento, así que es un parámetro del modelo, más que una integral que un cálculo reproduciría.
+
+\medskip
+\step{Ahora usted} Use este valor de $|\beta|$ para predecir la energía de deslocalización del
+butadieno en $\mathrm{kJ\,mol^{-1}}$. Es una predicción, sin ningún valor medido con el que
+compararla. [Resultado: \SI{\val{s202-yt-bd}}{\kilo\joule\per\mole}]
+\end{example}
+
+El orbital más bajo del benceno tiene el mismo coeficiente en los seis carbonos, y cada par de
+orbitales ocupados reparte también sus electrones por igual, así que el modelo atribuye a los seis
+enlaces el mismo grado de enlace $\pi$. La longitud de enlace medida concuerda. Cada enlace
+carbono--carbono del benceno mide \SI{\val{s202-r-bz}}{\pico\metre}, un valor intermedio entre el del
+enlace simple del etano, \SI{\val{s202-r-cc}}{\pico\metre}, y el del doble enlace del eteno,
+\SI{\val{s202-r-cdc}}{\pico\metre} (sección~\ref{sec-ch19-pairbond}). Los enlaces que la termoquímica
+solo podía describir como ni simples ni dobles son, en esta imagen, enlaces en los que tres pares de
+electrones $\pi$ se reparten entre seis uniones.
+
+\begin{misconception}
+\textit{Algunos estudiantes imaginan que el benceno oscila entre sus dos estructuras de Kekulé, con
+los enlaces simples y dobles intercambiando sus posiciones.} El benceno tiene una sola estructura, con
+seis enlaces iguales de \SI{\val{s202-r-bz}}{\pico\metre}. Las dos estructuras de Kekulé son la
+contabilidad de la imagen de pares de electrones, que solo puede dibujar pares localizados
+(sección~\ref{sec-ch19-pairbond}). Su combinación, que esa sección llama resonancia, describe un solo
+estado, no dos estados que se alternan en el tiempo, y la estabilidad adicional pertenece a ese único
+estado. Los orbitales de Hückel describen directamente el mismo estado, como orbitales deslocalizados
+(sección~\ref{sec-ch20-hybrids}) extendidos por todo el anillo.
+\end{misconception}
+
+\subsection{Anillos de capa cerrada}
+
+Todo anillo tiene el mismo patrón de niveles de la ecuación~\ref{eq-ch20-huc-ring}. Hay un único nivel
+más bajo, $m=0$, en $\alpha+2\beta$; por encima vienen pares degenerados, $m=\pm1$, $\pm2$, etc., y un
+anillo con un número par de carbonos termina con un único nivel superior, $m=N/2$. Dos electrones
+llenan el nivel más bajo, y cada par admite cuatro más. Por lo tanto, un anillo tiene una capa
+cerrada, con todos los niveles ocupados llenos y todos los espines apareados, cuando contiene 2, 6,
+10, \ldots{} electrones $\pi$, dos más que un múltiplo de cuatro, como ya mostró el modelo del anillo de
+la sección~\ref{sec-ch16-ring} (\ref{chl-ch16-rin-fourn}). Esta es la \term{regla de Hückel} (regla
+$4n+2$). Un anillo plano con una capa cerrada así y una energía $\pi$ inferior a la de la cadena
+abierta de los mismos carbonos se llama \term{aromático}. El benceno, con seis electrones y una energía
+$\pi$ inferior en $\val{s202-bz-ht}|\beta|$ a la del hexatrieno (tabla~\ref{tab-ch20-huc-levels}), es
+el caso típico.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch20_02_rings}{\val{s202-fig2-alt}}{\val{s202-fig2-long}}
+  \caption{Seis electrones $\pi$ cierran una capa, pero cuatro no. A la izquierda están los niveles de
+  Hückel del benceno y a la derecha los del ciclobutadieno como cuadrado plano, calculados con la
+  ecuación~\ref{eq-ch20-huc-ring}. Se dan en unidades de $|\beta|$ respecto de $\alpha$ (línea
+  punteada). Los niveles enlazantes quedan por debajo, de modo que el eje es el $-x$ de la
+  figura~\ref{fig-ch20-huc-det}. Las flechas marcan los electrones. El modelo no fija los espines de los
+  dos electrones no enlazantes del ciclobutadieno, que se dibujan como los colocaría la regla de Hund.}
+  \label{fig-ch20-huc-rings}
+\end{figure}
+
+El modelo trata el ciclobutadieno como un anillo cuadrado plano de cuatro carbonos, y en esa forma
+muestra qué ocurre con cuatro electrones $\pi$ (figura~\ref{fig-ch20-huc-rings}). Sus niveles, según
+la ecuación~\ref{eq-ch20-huc-ring} con $N=4$, son $\alpha+2\beta$, un par no enlazante en $\alpha$ y
+$\alpha-2\beta$. Dos electrones llenan el nivel más bajo, y los otros dos deben ir al par no
+enlazante. El modelo fija esta ocupación, pero no los espines, porque su energía $\pi$ es la misma
+para cualquier disposición de dos electrones en dos orbitales de igual energía.
+La figura~\ref{fig-ch20-huc-rings} los dibuja uno en cada orbital con espines paralelos, como
+sugeriría la regla de Hund (sección~\ref{sec-ch18-terms}). En cualquier caso,
+$E_\pi=2(\alpha+2\beta)+2\alpha$ ${}=4\alpha+4\beta$, exactamente la energía de dos enlaces $\pi$ de
+eteno, y el anillo cuadrado no gana nada con la deslocalización. Su energía $\pi$ es incluso
+$\val{s202-bd-deloc}|\beta|$ mayor que la del butadieno, la cadena abierta de los mismos cuatro
+carbonos (tabla~\ref{tab-ch20-huc-levels}), de modo que cerrar esta cadena en un anillo eleva la
+energía $\pi$, al contrario que en el benceno. Un anillo plano con 4, 8, 12, \ldots{} electrones $\pi$
+y una energía $\pi$ superior a la de su cadena abierta se llama \term{antiaromático}. El modelo sugiere
+que una molécula real en esta situación se deformaría o reaccionaría en lugar de seguir siendo
+cuadrada. En efecto, el ciclobutadieno real es un rectángulo, con enlaces cortos y largos alternos y
+todos sus electrones apareados, y describirlo requiere un cálculo en el que las longitudes de enlace,
+y con ellas los valores de $\beta$, puedan cambiar.
+
+En el modelo, los anillos mayores muestran que la capa cerrada, y no el tamaño de la energía de
+deslocalización, determina qué anillos son aromáticos. Un
+anillo plano de ocho carbonos con ocho electrones $\pi$ llena su nivel más bajo y su primer par, y
+luego coloca sus dos últimos electrones en un par no enlazante en $\alpha$. Su
+energía de deslocalización respecto de cuatro dobles enlaces es $\val{s202-r8-deloc}|\beta|$, no
+cero; sin embargo, comparte la capa abierta del ciclobutadieno y, por eso, no es aromático. Un anillo
+plano de diez carbonos con diez electrones $\pi$ llena por completo dos pares y gana
+$\val{s202-r10-deloc}|\beta|$ con una capa cerrada. Por consiguiente, la regla $4n+2$ clasifica los
+anillos por su número de electrones, no por el tamaño de su energía de deslocalización.
+
+\subsection{Cadenas más largas, brechas menores}
+
+Las cadenas tienen una fórmula propia: para una cadena de $N$ carbonos, los niveles de Hückel son
+\begin{equation}
+  E_n=\alpha+2\beta\cos\frac{n\pi}{N+1},
+  \label{eq-ch20-huc-chain}
+\end{equation}
+con $n=1,2,\ldots,N$. Da $\alpha\pm\beta$ para el eteno y los cuatro niveles del butadieno hallados
+antes. Los coeficientes también siguen un patrón: $c_j$ es proporcional a $\sin(nj\pi/(N+1))$. Son las
+ondas estacionarias de una partícula en una caja, muestreadas en los átomos, si la caja mide $N+1$
+longitudes de enlace y, por tanto, se extiende una longitud de enlace más allá de cada carbono
+terminal: la caja que la sección~\ref{sec-ch15-box} usó para el $\beta$-caroteno.
+
+Una cadena neutra con un número par $N$ de carbonos tiene un electrón $\pi$ por carbono, así que sus
+$N$ electrones llenan sus niveles hasta $n=N/2$, el HOMO, y el
+nivel siguiente, $n=N/2+1$, es el LUMO (sección~\ref{sec-ch15-box}). La energía entre ambos es la
+\term{brecha HOMO-LUMO} (\en{HOMO--LUMO gap}), la menor energía que puede llevar un electrón $\pi$ a
+un orbital vacío. La tabla~\ref{tab-ch20-huc-levels} reúne
+las brechas con los demás resultados de esta sección. La brecha baja de $\val{s202-gap2}|\beta|$ para
+el eteno a $\val{s202-gap4}|\beta|$ para el butadieno y a $\val{s202-gap6}|\beta|$ para el
+hexatrieno, y para cadenas largas se aproxima a $2\pi|\beta|/(N+1)$ (\ref{chl-ch20-huc-gap}). El
+modelo de la caja de la sección~\ref{sec-ch15-box} reduce su brecha con la longitud de la cadena del
+mismo modo, lo que es de esperar, porque ambos tratan la cadena como uniforme. Con esta caja, el
+cociente entre la brecha de la caja y la del eteno es $3/(N+1)$, es decir, \val{s202-box4} para el
+butadieno y \val{s202-box6} para el hexatrieno, frente a los cocientes de Hückel \val{s202-rel4} y
+\val{s202-rel6}.
+
+\begin{table*}[!tb]
+  \centering
+  \caption{Por carbono, la deslocalización baja la energía $\pi$ del benceno más que la de cualquier
+  cadena, y la brecha HOMO-LUMO de una cadena disminuye a medida que la cadena crece. Son resultados de
+  Hückel para moléculas neutras con un electrón $\pi$ por carbono. La energía de deslocalización se mide
+  respecto de dobles enlaces aislados.}
+  \label{tab-ch20-huc-levels}
+  \tablefont
+  \begin{tabular}{@{}lrlrr@{}}
+    \toprule
+    Molécula & Carbonos & Energía $\pi$ total & Energía de deslocalización/$|\beta|$ & Brecha HOMO-LUMO/$|\beta|$\\
+    \midrule
+    Eteno & 2 & $2\alpha+2\beta$ & 0 & \val{s202-gap2}\\
+    Butadieno & 4 & $4\alpha+\val{s202-bd-epi}\beta$ & \val{s202-bd-deloc} & \val{s202-gap4}\\
+    Hexatrieno & 6 & $6\alpha+\val{s202-ht-epi}\beta$ & \val{s202-ht-deloc} & \val{s202-gap6}\\
+    Cadena del $\beta$-caroteno & \val{s202-car-N} & $\val{s202-car-N}\alpha+\val{s202-c22-epi}\beta$ & \val{s202-c22-deloc} & \val{s202-gap22}\\
+    Benceno & 6 & $6\alpha+8\beta$ & 2 & 2\\
+    Ciclobutadieno & 4 & $4\alpha+4\beta$ & 0 & 0\\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+Por consiguiente, las cadenas conjugadas más largas absorben luz de mayor longitud de onda, y este orden es el
+que explica los colores de los carotenoides. El $\beta$-caroteno tiene una cadena de \val{s202-car-N}
+carbonos con \val{s202-car-cc} dobles enlaces conjugados. Absorbe con más intensidad en el azul, a
+\SI{\val{s202-car-lam}}{\nano\metre} en hexano, y por eso se ve anaranjado. La cadena de Hückel de
+\val{s202-car-N} carbonos tiene la brecha más pequeña de las cadenas de la
+tabla~\ref{tab-ch20-huc-levels}, de acuerdo con este orden.
+
+Sin embargo, las propias energías resultan mucho más pequeñas de lo debido. Con el $|\beta|$
+termoquímico del ejemplo~\ref{ex-ch20-huc-benzene}, la brecha de $2|\beta|$ del benceno vale
+\SI{\val{s202-bzgap-ev}}{\electronvolt}, que la ecuación~\ref{eq-ch00-uni-photon} convierte en una
+longitud de onda de \SI{\val{s202-bzgap-nm}}{\nano\metre}, en el infrarrojo cercano. El benceno es
+incoloro, y su banda más débil, a \SI{\val{s202-bz-lam}}{\nano\metre} en ciclohexano, está a
+\SI{\val{s202-bz-ev}}{\electronvolt}, lo que equivale a \val{s202-bz-ratio} veces el valor de la
+brecha de Hückel. La única transición de un modelo sencillo se divide en varias bandas, que la
+sección~\ref{sec-ch16-ring} atribuyó a la repulsión entre los electrones $\pi$ y a la atracción de los
+seis átomos alrededor del anillo. Para la cadena de \val{s202-car-N} carbonos, el mismo $|\beta|$ da
+una brecha de \SI{\val{s202-car-gap-ev}}{\electronvolt}, mientras que el $\beta$-caroteno absorbe a
+\SI{\val{s202-car-ev}}{\electronvolt}, \val{s202-car-ratio} veces ese valor.
+
+De estos factores se desprenden dos lecciones, una sobre el parámetro y otra sobre la cadena. Un solo
+valor de $\beta$ no puede servir a la vez para las energías de estabilización y para los espectros.
+Llevar un electrón a un orbital vacío cambia la repulsión entre los electrones mucho más de lo que la
+cambia la comparación entre dos estados fundamentales, y el modelo ha ocultado esa repulsión en sus
+parámetros. El valor termoquímico también incluye los cambios en los enlaces $\sigma$ que el
+ejemplo~\ref{ex-ch20-huc-benzene} dejó de lado. Además, el factor es mayor para la cadena larga que
+para el benceno, porque la cadena uniforme cierra su brecha demasiado deprisa. La razón, que la
+sección~\ref{sec-ch15-box} dio para la brecha abierta del $\beta$-caroteno, es que los enlaces de un
+polieno largo alternan entre más cortos y más largos; en este modelo, la alternancia significaría dos
+valores alternos de $\beta$. La sección~\ref{sec-ch20-hartreefock} elimina los parámetros fijos
+calculando el campo que siente cada electrón. Lo que el modelo de Hückel da de forma fiable son
+patrones, no energías absolutas: el orden de los niveles, sus degeneraciones y nodos, la regla $4n+2$
+y el sentido de las tendencias con el tamaño.

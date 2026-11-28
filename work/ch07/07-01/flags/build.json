@@ -1,0 +1,67 @@
+{
+  "checker": "build",
+  "section": "7.1",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "c242c0a5c0e9f09982d0f3472698ebb381ab8918e61cfdbc6fc9609693a0289e",
+    "spec/style_guide.md": "f509b7da681d6e27c1fabf72bbe6b6095e60e4c6435c8eeda2dd7735cb86a0ea",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_build.md": "2cf99a0fbd52ef4a26dfc5bc5f3631ad508a1efefb6b6c853db49883a0d13233",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a",
+    "work/prompts/checker_common_v2.md": "9e6dd51c85e253d51087055b43449a613a51938da3a5b1f75f394c82cfce3ed2"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s71/compute/ch07/ch07_01.py",
+      "line": 189,
+      "quote": "axB.text(0.02, 0.95, \"(a)\", transform=axB.transAxes, ha=\"left\", va=\"top\", fontsize=8)",
+      "problem": "The panel label (a) sits on the dotted pure-ethanol reference line. In the SVG the label's box spans x 54-68, y 7-18 and the dotted line runs at y = 16 from x 49 to 291, so the line cuts through the bottom of the parentheses. The overlap is visible in the print figure on page 97.",
+      "rule": "figures_and_accessibility.md §3 (labels must not overlap curves, each other or the axes; look at the rendered image)",
+      "suggested_fix": "Raise the top of panel (a)'s y-range (for example YL_B = (52.5, 60.0)) so that (a) sits above the dotted line, or move (a) to a free spot below the line. Then render the figure again and look at it.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s71/compute/ch07/ch07_01.py",
+      "line": 183,
+      "quote": "\"pure ethanol\", ha=\"right\", va=\"bottom\", fontsize=7.5",
+      "problem": "The four direct labels (pure ethanol, minimum, pure water, maximum) are set at 7.5 pt in a 3.25 in figure. The spec asks for 8-9 pt at final size. Several earlier chapters also use 7.5 pt, so this is a book-wide habit rather than something special to this section.",
+      "rule": "figures_and_accessibility.md §3 (fonts 8-9 pt at final size)",
+      "suggested_fix": "Use fontsize=8 for the four labels, then check that nothing overlaps.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s71/compute/ch07/ch07_01.py",
+      "line": 209,
+      "quote": "Mole fraction of ethanol x_B,Ethanol V_B/(cm3 mol-1),Water V_A/(cm3 mol-1)",
+      "problem": "The CSV header appears unchanged as the header row of the HTML data table (\"Long description and data\"). A screen reader reads the underscore aloud (\"x underscore B\"). Other CSVs in the book write subscripts without an underscore (\"Cp,m\", \"Tr\").",
+      "rule": "figures_and_accessibility.md §5 (literal text for readers)",
+      "suggested_fix": "Write the headers as \"Mole fraction of ethanol, xB\", \"Ethanol, VB/(cm3 mol-1)\" and \"Water, VA/(cm3 mol-1)\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "B4",
+      "category": "style",
+      "severity": "should-fix",
+      "file": "sandboxes/s71/src/ch07_01.tex",
+      "line": 260,
+      "quote": "Equations~\\ref{eq-ch07-pmq-dg} and~\\ref{eq-ch07-pmq-gsum} give two expressions for the change in",
+      "problem": "Outside my categories: this sentence starts with a cross-reference. So does line 239 (\"Equation~\\ref{eq-ch07-pmq-dg} also ties the partial molar volume to the chemical potential.\"), and line 118 opens a paragraph with \"Figure~\\ref{fig-ch07-pmq-vpartial} shows\".",
+      "rule": "formatting.md §6 (never start a sentence with a cross-reference)",
+      "suggested_fix": "Reorder the sentences, for example \"The two expressions for the change in G, Eqs. 7.4 and 7.5, show when compared that ...\" and \"The fundamental equation, Eq. 7.4, also ties ...\".",
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,439 @@
+% Kapitel 18, Abschnitt 18.1 Variationsprinzip und Störungstheorie (deutsche Übersetzung, 2026-11-22; aus book/src/ch18_01.tex, commit 976908b).
+% Jede Zahl kommt über \val{s181-...} aus compute/ch18/ch18_01.py; die deutsche Präambel setzt sie
+% mit Dezimalkomma. psi_trial, E_trial sind nach stil_de.md §4a (D23) als \psi_\mathrm{T}, E_\mathrm{T} geschrieben.
+\section{Variationsprinzip und Störungstheorie}\label{sec-ch18-approx}
+\keyidea{Jede Testfunktion liefert eine Energie, die bei oder über der Grundzustandsenergie liegt.
+Ein kleiner zusätzlicher Term verschiebt jedes nicht entartete Niveau in erster Ordnung um seinen
+Mittelwert über die Wellenfunktion dieses Niveaus.}
+Eine Parabel, die an beiden Wänden verschwindet, ist ungefähr der gröbste Ansatz, den wir für den
+Grundzustand eines Teilchens im Kasten machen können. Sie hat die richtigen Knoten an den Wänden und
+keinen dazwischen, aber ihre Form ist nicht die Sinusfunktion aus Abschnitt~\ref{sec-ch15-box}.
+Dennoch liegt die aus ihr berechnete Energie nur \val{s181-box-pct}\,\% über der exakten
+Grundzustandsenergie $E_1$. Zudem hätte kein Ansatz, gleich welcher Form, unter $E_1$ herauskommen
+können. Diese einseitige Garantie ist das Variationsprinzip. Es ist die erste der beiden Näherungsmethoden,
+die dieser Abschnitt entwickelt.
+
+Näherungen sind nötig, weil die bisher exakt gelösten Probleme Sonderfälle sind. Der Kasten, der
+Oszillator, der starre Rotor und das Wasserstoffatom (Abschnitte~\ref{sec-ch15-box},
+\ref{sec-ch15-oscillator}, \ref{sec-ch16-rotor} und~\ref{sec-ch17-hydrogen}) haben eines gemeinsam:
+Jedes zerfällt in Probleme mit jeweils nur einer Koordinate. Ein zweites Elektron verdirbt das.
+Seine Abstoßung vom ersten hängt vom Abstand der beiden Elektronen ab, in den die Koordinaten beider
+eingehen. Deshalb lässt sich die Schrödinger-Gleichung nicht mehr separieren.
+
+Fast jedes Problem der Chemie ist von dieser Art, und zwei Näherungen leisten fast überall gute
+Dienste. Das Variationsprinzip liefert eine Energie, die nur zu hoch sein kann. Senkt eine Änderung der
+Funktion diese Energie, so ist die Änderung daher eine Verbesserung. Die Störungstheorie geht von einem bereits
+gelösten Problem aus und fügt Niveau für Niveau die Wirkung eines kleinen zusätzlichen Terms im
+Hamilton-Operator hinzu.
+
+\subsection{Eine obere Schranke für die Energie}
+
+Jede Funktion, die stetig ist, die Randbedingungen des Problems erfüllt und sich normieren lässt,
+ist eine zulässige \term{Testfunktion} (engl. \engl{\textit{trial function}}, auch Probefunktion)
+$\psi_\mathrm{T}$, gleichgültig, ob sie die Schrödinger-Gleichung löst oder nicht. Ihre Energie ist
+der Erwartungswert des Hamilton-Operators (Abschnitt~\ref{sec-ch14-operators}), geschrieben als
+Quotient, damit die Funktion nicht vorher normiert werden muss,
+\begin{equation}
+  E_\mathrm{T}=\frac{\int\psi_\mathrm{T}^*\hat{H}\psi_\mathrm{T}\,\mathrm{d}\tau}
+  {\int\psi_\mathrm{T}^*\psi_\mathrm{T}\,\mathrm{d}\tau},
+  \label{eq-ch18-app-trial}
+\end{equation}
+wobei beide Integrale mit dem Volumenelement $\mathrm{d}\tau$ (in einer Dimension
+$\mathrm{d}x$) über alle Orte des Teilchens laufen. Ließe sich ein Teilchen im Zustand
+$\psi_\mathrm{T}$ präparieren, so wäre der Mittelwert vieler Messungen seiner Energie gleich
+$E_\mathrm{T}$. Nach dem \term{Variationsprinzip} gilt für jede zulässige Testfunktion
+\begin{equation}
+  E_\mathrm{T}\ge E_0,
+  \label{eq-ch18-app-bound}
+\end{equation}
+wobei $E_0$ die wahre tiefste Energie des Systems ist. Für den Kasten ist $E_0$ das $E_1$ aus
+Abschnitt~\ref{sec-ch15-box}, weil der Kasten seine Niveaus ab $n=1$ zählt. Die beiden Seiten sind
+nur dann gleich, wenn die Testfunktion die wahre Grundzustandsfunktion selbst ist.
+
+\begin{mathnote}
+Nach einer Ungleichung wie Gl.~\ref{eq-ch18-app-bound} ist jede Testenergie eine \term{obere
+Schranke} für $E_0$; alle Testenergien liegen also auf derselben Seite des unbekannten wahren
+Werts. Von zwei Testfunktionen für dasselbe System liegt deshalb diejenige mit der tieferen Energie
+energetisch näher an der Wahrheit. Die tiefste Energie, die eine Funktionenschar erreicht, ist das
+Beste, was diese Schar leisten kann. Die Schranke sagt nicht, wie weit eine Testenergie über $E_0$
+liegt.
+\end{mathnote}
+
+In Worten: Jede Testfunktion lässt sich als Mischung des wahren Grundzustands mit angeregten
+Zuständen schreiben, und jeder angeregte Zustand, der in die Mischung eingeht, bringt Energie
+oberhalb von $E_0$ mit. Im Mittel kann eine Mischung daher nie unter $E_0$ liegen, und
+Herleitung~\ref{der-ch18-app-bound} macht aus diesem Bild Algebra.
+
+Die Parabel aus dem ersten Absatz zeigt das Prinzip an einem Problem, dessen Lösung wir kennen. Für
+einen Kasten der Länge $L$ mit Wänden bei $x=0$ und $x=L$ verschwindet die Testfunktion
+$\psi_\mathrm{T}=x(L-x)$ an beiden Wänden. Im Kasten ist der Hamilton-Operator
+$\hat{H}=-(\hbar^2/(2m))\,\mathrm{d}^2/\mathrm{d}x^2$, und weil die zweite Ableitung von $Lx-x^2$
+gleich $-2$ ist, erhalten wir als Ergebnis die Konstante $\hat{H}\psi_\mathrm{T}=\hbar^2/m$. Beide Integrale
+von Gl.~\ref{eq-ch18-app-trial} sind dann Integrale von Polynomen. Die Potenzregel der Integration
+(Abschnitt~\ref{sec-ch00-calculus}) wertet sie gliedweise aus, sobald im zweiten Integral das Quadrat
+$x^2(L-x)^2$ ${}=L^2x^2-2Lx^3+x^4$ ausmultipliziert ist:
+\begin{align*}
+  \int_0^L x(L-x)\,\frac{\hbar^2}{m}\,\mathrm{d}x
+    &=\frac{\hbar^2}{m}\left(\frac{L^3}{2}-\frac{L^3}{3}\right)\\
+    &=\frac{\hbar^2L^3}{6m},\\
+  \int_0^L x^2(L-x)^2\,\mathrm{d}x
+    &=\frac{L^5}{3}-\frac{L^5}{2}+\frac{L^5}{5}\\
+    &=\frac{L^5}{30}.
+\end{align*}
+Ihr Quotient ist $E_\mathrm{T}=5\hbar^2/(mL^2)$. Das ist eine Energie, denn $\hbar^2/(mL^2)$ hat die
+Einheit $\mathrm{J^2\,s^2\,kg^{-1}\,m^{-2}}=\mathrm{J}$. Die exakte Energie ist
+$E_1=h^2/(8mL^2)=\pi^2\hbar^2/(2mL^2)$, mit $h=2\pi\hbar$, also ist
+$E_\mathrm{T}/E_1=10/\pi^2=\val{s181-box-ratio}$. Wie es das Prinzip verlangt, liegt die Parabel zu
+hoch, und zwar um \val{s181-box-pct}\,\%.
+
+\begin{derivation}{Die Testenergie als obere Schranke}
+\label{der-ch18-app-bound}
+Für den Hamilton-Operator, einen hermiteschen Operator, setzen wir zwei Ergebnisse aus
+Abschnitt~\ref{sec-ch14-operators} voraus. Seine Eigenfunktionen $\psi_n$, mit $\hat{H}\psi_n=E_n\psi_n$,
+lassen sich orthonormal wählen, sodass $\int\psi_m^*\psi_n\,\mathrm{d}\tau$ für $m=n$ gleich 1 und
+sonst gleich 0 ist. Jede zulässige Funktion lässt sich als Summe dieser Eigenfunktionen schreiben.
+Wir nummerieren die Niveaus so, dass $E_0$ das tiefste ist und jedes andere $E_n$ mindestens
+$E_0$ beträgt. Die Testfunktion ist dann
+\[
+  \psi_\mathrm{T}=\sum_n c_n\psi_n,
+\]
+wobei die $c_n$ Entwicklungskoeffizienten sind; diese Zahlen dürfen komplex sein. (Sie übernehmen die
+Rolle, die $c_1$ und $c_2$ später in diesem Abschnitt spielen.) Die beiden Integrale von
+Gl.~\ref{eq-ch18-app-trial} sind diejenigen, die Abschnitt~\ref{sec-ch14-operators} für einen
+Erwartungswert und für die Normierung ausgewertet hat. Die Schritte dort setzen keine normierte
+Funktion voraus. Mit $\hat{H}$ anstelle von $\hat{A}$ und $E_n$ anstelle von $a_n$ reduziert die
+Orthonormalität den Zähler auf $\sum_n|c_n|^2E_n$ und den Nenner auf $\sum_n|c_n|^2$.
+Der Quotient ist daher ein gewichteter Mittelwert der Energien,
+\[
+  E_\mathrm{T}=\frac{\sum_n|c_n|^2E_n}{\sum_n|c_n|^2},
+\]
+mit Gewichten $|c_n|^2$, die nicht negativ sein können. Schreiben wir $E_0$ als
+$E_0\sum_n|c_n|^2/\sum_n|c_n|^2$ und ziehen es auf beiden Seiten ab, so ergibt sich
+\[
+  E_\mathrm{T}-E_0=\frac{\sum_n|c_n|^2(E_n-E_0)}{\sum_n|c_n|^2}.
+\]
+Jeder Term im Zähler ist ein Produkt zweier Faktoren, die nicht negativ sind, also ist
+$E_\mathrm{T}-E_0\ge0$, und das ist Gl.~\ref{eq-ch18-app-bound}. Die Differenz verschwindet nur,
+wenn jedes $c_n$, das zu einer Energie über $E_0$ gehört, null ist, das heißt, wenn die
+Testfunktion die Grundzustandsfunktion ist. Beide Seiten sind Energien, weil sich die Gewichte
+zwischen Zähler und Nenner herauskürzen.
+\end{derivation}
+
+\subsection{Die beste Funktion einer Schar}
+
+Ein einzelner Ansatz liefert eine einzige Schranke, eine Schar von Ansätzen dagegen eine ganze
+Reihe davon. Eine Schar von Testfunktionen mit einem einstellbaren \term{Variationsparameter} hat
+eine Energie, die vom Parameter abhängt. Nach Gl.~\ref{eq-ch18-app-bound} liegt jeder Wert weiterhin
+bei oder über $E_0$. Der tiefste Wert ist daher die beste Schätzung, die mit dieser Schar möglich ist. Ihn
+zu finden heißt, eine Funktion einer Variablen zu minimieren. In Abschnitt~\ref{sec-ch17-hydrogen}
+fanden wir die Größe des Wasserstoffatoms als Kompromiss, indem wir die Energie von
+$\mathrm{e}^{-r/a}$ bezüglich $a$ minimierten. Das war eine Rechnung dieser Art, mit einer Schar,
+die zufällig den exakten Grundzustand enthält.
+
+\begin{mathnote}
+Um das Minimum einer Funktion $E(\alpha)$ zu finden, setzen wir $\mathrm{d}E/\mathrm{d}\alpha=0$ und
+lösen nach $\alpha$ auf, denn dort verläuft die Tangente waagerecht, wie am Maximum der
+Geschwindigkeitsverteilung in Abschnitt~\ref{sec-ch01-speeds}. Eine positive zweite Ableitung,
+$\mathrm{d}^2E/\mathrm{d}\alpha^2>0$, bestätigt, dass der Punkt ein Minimum und kein Maximum ist
+(Abschnitt~\ref{sec-ch01-vdw}): Die Energie steigt dort nach beiden Seiten an.
+\end{mathnote}
+
+\begin{example}{Eine Gauß-Funktion für das Wasserstoffatom}
+\label{ex-ch18-app-gauss}
+Die Wellenfunktion des Grundzustands des Wasserstoffatoms ist proportional zu $\mathrm{e}^{-r/a_0}$
+(Abschnitt~\ref{sec-ch17-hydrogen}). Stattdessen soll die Testfunktion
+$\psi_\mathrm{T}=\mathrm{e}^{-\alpha r^2}$ dienen, mit $\alpha$ als Variationsparameter. Sie hat die
+Form des Grundzustands des Oszillators (Abschnitt~\ref{sec-ch15-oscillator}) und lässt sich leicht
+integrieren. Gesucht sind das beste $\alpha$ und die Energie, die es liefert, in Hartree und in
+Elektronenvolt. Wie weit liegt diese Energie über der exakten Energie $-E_\mathrm{h}/2$ eines Atoms
+mit festgehaltenem Kern?
+
+\step{Vorgehen} Die kinetische und die potentielle Energie der Gauß-Funktion sind Integrale über
+$\mathrm{e}^{-2\alpha r^2}$ mal Potenzen von $r$; solche Integrale wertet man einmal aus und
+tabelliert sie. Mit ihnen ergibt Gl.~\ref{eq-ch18-app-trial}
+\begin{eqchain*}
+  E(\alpha)&=\frac{3\hbar^2\alpha}{2m_\mathrm{e}}\eqbreak
+  &\quad{}-\frac{e^2}{4\pi\varepsilon_0}\,2\left(\frac{2\alpha}{\pi}\right)^{1/2}.
+\end{eqchain*}
+Die kinetische Energie, der erste Term, wächst mit $\alpha$, weil ein größeres $\alpha$ die Funktion
+zum Kern hin zusammendrückt. Die potentielle Energie, der zweite Term, wird zugleich negativer, weil
+sich das Elektron dann länger nahe am Proton aufhält. Wir schreiben den ersten Term als
+$\tfrac{3}{2}(\alpha a_0^2)\,\hbar^2/(m_\mathrm{e}a_0^2)$ und den zweiten als
+$2(2\alpha a_0^2/\pi)^{1/2}\,e^2/(4\pi\varepsilon_0a_0)$. Mit
+$\hbar^2/(m_\mathrm{e}a_0^2)=e^2/(4\pi\varepsilon_0a_0)=E_\mathrm{h}$
+(Abschnitt~\ref{sec-ch17-hydrogen}) hängt die Energie in Hartree dann nur noch vom dimensionslosen
+Produkt $\alpha a_0^2$ ab,
+\[
+  \frac{E}{E_\mathrm{h}}=\frac{3}{2}\,\alpha a_0^2-2\left(\frac{2\alpha a_0^2}{\pi}\right)^{1/2}.
+\]
+Diese Funktion von $\alpha$ minimieren wir so, wie es der Mathe-Hinweis beschreibt.
+
+\step{Lösung} Nach der Potenzregel ist die Ableitung von $\alpha^{1/2}$ gleich $\alpha^{-1/2}/2$,
+also ist
+\[
+  \frac{\mathrm{d}(E/E_\mathrm{h})}{\mathrm{d}\alpha}
+  =\frac{3}{2}\,a_0^2-\left(\frac{2a_0^2}{\pi}\right)^{1/2}\alpha^{-1/2}.
+\]
+Nullsetzen, Multiplizieren mit $\alpha^{1/2}$ und Dividieren durch $3a_0^2/2$ ergeben
+$\alpha^{1/2}=\tfrac{2}{3}(2/\pi)^{1/2}/a_0$, und Quadrieren ergibt
+$\alpha=8/(9\pi a_0^2)$, also $\alpha a_0^2=\val{s181-g-u}$. Die zweite Ableitung,
+$\tfrac{1}{2}(2a_0^2/\pi)^{1/2}\alpha^{-3/2}$, ist positiv, es handelt sich also um ein Minimum.
+Beim besten $\alpha$ wird der erste Term zu $4/(3\pi)$ und der zweite zu $-8/(3\pi)$, also ist
+\[
+  E=-\frac{4}{3\pi}\,E_\mathrm{h}=\val{s181-g-E}\,E_\mathrm{h}.
+\]
+Mit $E_\mathrm{h}=\SI{\val{s181-ehev}}{\electronvolt}$ sind das
+\SI{\val{s181-g-EeV}}{\electronvolt}, gegenüber dem exakten Wert
+$-E_\mathrm{h}/2=\SI{\val{s181-ex-EeV}}{\electronvolt}$. Die beste Gauß-Funktion liegt um
+$\val{s181-g-diff}\,E_\mathrm{h}$ über der exakten Energie; das ist ein Fehler von \val{s181-g-pct}\,\%. Der
+Fehler ist positiv, wie Gl.~\ref{eq-ch18-app-bound} es verlangt, und viel größer
+als bei der Parabel im Kasten, weil die Gauß-Funktion an zwei Stellen die falsche Form hat. Die
+wahre Funktion hat am Kern eine scharfe Spitze mit einem Knick, wo die Gauß-Funktion flach
+verläuft. Weit vom Kern fällt die Gauß-Funktion wie $\mathrm{e}^{-\alpha r^2}$ ab, viel schneller als
+$\mathrm{e}^{-r/a_0}$. Kein einzelnes $\alpha$ bringt beide Bereiche zugleich in Ordnung.
+
+\step{Jetzt Sie} Für das wasserstoffähnliche Ion $\mathrm{Li^{2+}}$ mit der Kernladungszahl
+$Z=\val{s181-yt-Z}$ ergibt dieselbe Gauß-Funktion
+$E/E_\mathrm{h}=\tfrac{3}{2}\,\alpha a_0^2-2Z(2\alpha a_0^2/\pi)^{1/2}$. Bestimmen Sie das beste
+$\alpha$ und seine Energie, und vergleichen Sie diese mit dem exakten Wert $-Z^2E_\mathrm{h}/2$
+(Abschnitt~\ref{sec-ch17-hydrogen}). [Ergebnis: $\alpha a_0^2=8Z^2/(9\pi)=\val{s181-yt-u}$ und
+$E=-4Z^2E_\mathrm{h}/(3\pi)$ ${}=\val{s181-yt-E}\,E_\mathrm{h}$, gegenüber dem exakten Wert
+$\val{s181-yt-ex}\,E_\mathrm{h}$. Der Fehler, \val{s181-yt-pct}\,\%, ist derselbe wie beim Wasserstoff,
+weil beide Energien mit $Z^2$ wachsen.]
+\end{example}
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch18_01_energy}{\val{s181-fig-alt}}{\val{s181-fig-long}}
+  \caption{Auch die beste Gauß-Funktion liegt über der wahren Energie. Die durchgezogene Linie ist
+  die Energie der Testfunktion $\mathrm{e}^{-\alpha r^2}$ für das Wasserstoffatom, aufgetragen gegen
+  ihren Exponenten und aus der Testfunktion berechnet. Der offene Kreis markiert das Minimum bei
+  $\alpha a_0^2=\val{s181-g-u}$ und $E=\val{s181-g-E}\,E_\mathrm{h}$. Die gestrichelte Linie ist die
+  exakte Grundzustandsenergie $-E_\mathrm{h}/2$ eines Atoms mit festgehaltenem Kern.}
+  \label{fig-ch18-app-energy}
+\end{figure}
+
+Die ganze Schar der Gauß-Funktionen zeigt Abbildung~\ref{fig-ch18-app-energy}: Mit wachsendem
+$\alpha$ fällt die Energie und steigt dann wieder. Ein kleines $\alpha$ verteilt das Elektron weit
+um das Proton, und die Energie nähert sich null von unten. Ein großes $\alpha$ drängt das Elektron
+auf das Proton zusammen, und die kinetische Energie, die proportional zu $\alpha$ wächst, gewinnt
+dann gegenüber der potentiellen Energie, deren Betrag nur wie $\alpha^{1/2}$ wächst. Dazwischen
+liegt das Minimum, und kein Wert des Parameters bringt die Kurve bis zur exakten Energie hinunter.
+Um die Lücke zu schließen, braucht man eine bessere Schar, etwa die Exponentialfunktionen
+$\mathrm{e}^{-r/a}$ aus Abschnitt~\ref{sec-ch17-hydrogen} (unter ihnen ist die exakte Funktion) oder
+eine Summe mehrerer Gauß-Funktionen mit verschiedenen Exponenten.
+
+\begin{misconception}
+\textit{Man meint leicht, dass eine Testfunktion, deren Energie der wahren Energie nahekommt, auch
+überall nahe an der wahren Wellenfunktion liegen muss.} Die Energie ist ein Mittelwert über die
+ganze Funktion, und sie reagiert auf Fehler der Funktion weit weniger empfindlich als die meisten
+anderen Eigenschaften. Man kann zeigen, dass der Fehler der Energie von zweiter Ordnung im Fehler
+der Funktion ist, ungefähr proportional zum Quadrat dieses Fehlers. Eine Eigenschaft wie die Dichte
+an einem Punkt erbt dagegen den Fehler der Funktion unmittelbar.
+
+Die beste Gauß-Funktion verfehlt die Energie um \val{s181-g-pct}\,\%, doch am Kern
+liefert sie nur das \val{s181-g-dens}-Fache der wahren Wahrscheinlichkeitsdichte.
+Überraschenderweise kommt der mittlere Abstand des Elektrons vom Kern genau richtig heraus, nämlich
+$\val{s181-g-rmean}\,a_0$ für beide Funktionen. Selbst die Parabel im Kasten, deren Energie nur
+\val{s181-box-pct}\,\% zu hoch liegt, liefert in der Mitte des Kastens eine um
+\val{s181-box-dens-pct}\,\% zu kleine Wahrscheinlichkeitsdichte. Eine gute Energie garantiert daher
+weder eine gute Dichte noch ein gutes Dipolmoment, und die Energie verrät nicht, welche
+Eigenschaften gut herausgekommen sind.
+\end{misconception}
+
+\subsection{Mischung zweier Funktionen}
+
+Eine zweite Art, eine Schar zu bilden, hält die Formen fest und ändert, wie viel von jeder eingeht.
+Wir nehmen zwei feste, reelle Funktionen $\psi_1$ und $\psi_2$, die orthonormal sind, wie es die
+Kastenfunktionen aus Abschnitt~\ref{sec-ch15-box} sind. Die \term{lineare Testfunktion}
+$c_1\psi_1+c_2\psi_2$ hat dann die Koeffizienten $c_1$ und $c_2$ als Parameter. Für reelle
+Koeffizienten ist der Nenner von Gl.~\ref{eq-ch18-app-trial} wegen der Orthonormalität gleich
+$c_1^2+c_2^2$. Multiplizieren wir die Gleichung mit ihm, so erhalten wir für die Testenergie $E$ der
+Kombination
+\begin{eqchain*}
+  E\,(c_1^2+c_2^2)&=c_1^2H_{11}+2c_1c_2H_{12}\eqbreak
+  &\quad{}+c_2^2H_{22},
+\end{eqchain*}
+wobei die Zahlen $H_{ij}=\int\psi_i\hat{H}\psi_j\,\mathrm{d}\tau$ die Matrixelemente des
+Hamilton-Operators zwischen den beiden Funktionen sind. Sie sind Energien, und es gilt
+$H_{21}=H_{12}$, weil $\hat{H}$ hermitesch ist (Abschnitt~\ref{sec-ch14-operators}).
+
+Die Energie hängt nun von zwei Variablen ab. In ihrem Minimum ist die Steigung nach jeder
+der beiden gleich null, wenn die andere festgehalten wird, also
+$\partial E/\partial c_1=\partial E/\partial c_2=0$ (partielle Ableitungen,
+Abschnitt~\ref{sec-ch00-calculus}). Wir differenzieren beide Seiten der obigen Gleichung nach
+$c_1$ bei konstantem $c_2$, links mit der Produktregel, und erhalten
+$(\partial E/\partial c_1)(c_1^2+c_2^2)+2c_1E$ ${}=2c_1H_{11}+2c_2H_{12}$. Setzen wir
+$\partial E/\partial c_1=0$, teilen durch 2 und verfahren ebenso mit $c_2$, so bleiben zwei lineare
+Gleichungen für die Koeffizienten, die \term{Säkulargleichungen},
+\begin{align}
+  (H_{11}-E)\,c_1+H_{12}\,c_2&=0,\nonumber\\
+  H_{12}\,c_1+(H_{22}-E)\,c_2&=0.
+  \label{eq-ch18-app-secular}
+\end{align}
+Sie haben stets die Lösung $c_1=c_2=0$, die überhaupt keine Funktion ist. Eine Lösung mit
+Koeffizienten ungleich null gibt es nur für bestimmte Werte von $E$. Beide Gleichungen bleiben
+gültig, wenn $c_1$ und $c_2$ mit demselben Faktor multipliziert werden; deshalb legen die Gleichungen nur das
+Verhältnis $c_2/c_1$ fest, und die Normierung bestimmt die Größe. Für $H_{12}\neq0$ ergibt die erste
+Gleichung $c_2/c_1=(E-H_{11})/H_{12}$. Teilen wir die zweite durch $c_1$ und setzen dieses
+Verhältnis ein, so ergibt sich
+\[
+  H_{12}+(H_{22}-E)\,\frac{E-H_{11}}{H_{12}}=0,
+\]
+und wenn wir mit $H_{12}$ multiplizieren und $E-H_{11}=-(H_{11}-E)$ verwenden, bleibt eine
+Bedingung für $E$ allein übrig,
+\begin{equation}
+  (H_{11}-E)(H_{22}-E)=H_{12}^2,
+  \label{eq-ch18-app-quadratic}
+\end{equation}
+eine quadratische Gleichung in $E$, die oft Säkulargleichung genannt wird und auch für $H_{12}=0$
+gilt (der erste der beiden Grenzfälle unten). Ausmultipliziert nimmt sie die Normalform an
+\begin{eqchain*}
+  E^2&-(H_{11}+H_{22})\,E\eqbreak
+  &{}+H_{11}H_{22}-H_{12}^2=0.
+\end{eqchain*}
+Die Lösungsformel für quadratische Gleichungen liefert ihre beiden Nullstellen, und unter der
+Wurzel ist $(H_{11}+H_{22})^2/4-H_{11}H_{22}$ gleich $[(H_{22}-H_{11})/2]^2$, also ist
+\begin{eqchain*}
+  E_\pm&=\frac{H_{11}+H_{22}}{2}\eqbreak
+  &\quad{}\pm\left[\left(\frac{H_{22}-H_{11}}{2}\right)^2+H_{12}^2\right]^{1/2}.
+\end{eqchain*}
+
+Beide Nullstellen erfüllen die Säkulargleichungen, denn diese gelten überall dort, wo beide
+Steigungen verschwinden: bei der tiefsten Energie $E_-$, die mit der Kombination erreichbar ist, und
+auch bei der höchsten, $E_+$. Die untere Nullstelle $E_-$ ist eine Testenergie und deshalb eine
+obere Schranke für $E_0$. Man kann zeigen, dass die obere Nullstelle $E_+$ ebenso eine obere
+Schranke für die Energie des ersten angeregten Zustands ist. Weitere Funktionen in der Kombination
+können die tiefste Nullstelle nur senken, weil die größere Schar die kleinere enthält. Mit genügend
+vielen Funktionen konvergiert die tiefste Nullstelle gegen die wahre Grundzustandsenergie; so
+wurden die unten angegebenen exakten Werte gewonnen.
+
+Zwei Grenzfälle zeigen, was die Nullstellen für die Energien wie für die Mischung bedeuten. Für
+$H_{12}=0$ mischen sich die beiden Funktionen nicht, und die Nullstellen sind $H_{11}$ und $H_{22}$
+selbst. Für $H_{11}=H_{22}$ sind die Nullstellen gleich $H_{11}\pm|H_{12}|$, und jede Lösung enthält
+gleiche Anteile der beiden Funktionen. Sobald $H_{12}\neq0$ ist, übersteigt die Wurzel den Wert
+$|H_{22}-H_{11}|/2$; daher liegt $E_-$ unter $H_{11}$ wie unter $H_{22}$, und $E_+$ liegt über
+beiden. Die Mischung drückt die beiden Niveaus auseinander, und die untere Kombination ist stets
+besser als jede der beiden Funktionen allein.
+
+An einem Kasten mit geneigtem Boden lässt sich die Methode anwenden. Die potentielle Energie steigt
+von der linken Wand zur rechten linear um $\Delta V$, also ist der Hamilton-Operator der des Kastens
+plus $\Delta V\,x/L$. Mit den ersten beiden Kastenfunktionen als $\psi_1$ und $\psi_2$ ist jedes
+Diagonalelement gleich der Kastenenergie plus dem Mittelwert von $\Delta V\,x/L$ über diese
+Funktion. Wir zerlegen $x/L$ in die Konstante $\tfrac{1}{2}$ und den Anteil $x/L-\tfrac{1}{2}$, der
+bezüglich der Kastenmitte ungerade ist. Die Konstante liefert zu jedem Mittelwert den Beitrag
+$\tfrac{1}{2}$, weil die Funktionen normiert sind. Der ungerade Anteil trägt nichts bei, weil jedes
+$|\psi_n|^2$ des Kastens symmetrisch zur Mitte ist (Abschnitt~\ref{sec-ch15-box}); der Integrand ist
+also bezüglich der Mitte ungerade, und nach der Regel für gerade und ungerade Funktionen aus
+Abschnitt~\ref{sec-ch15-oscillator} heben sich seine beiden Hälften auf. Der Mittelwert von $x/L$ ist
+daher gleich $\tfrac{1}{2}$, und das ergibt $H_{11}=E_1+\Delta V/2$ und $H_{22}=4E_1+\Delta V/2$.
+
+Das Nichtdiagonalelement ist ein Integral über $x$ mal zwei Sinusfunktionen, das sich durch
+partielle Integration berechnen lässt und $H_{12}=-16\Delta V/(9\pi^2)=-\val{s181-x12}\,\Delta V$
+ergibt; die Konstante $\tfrac{1}{2}$ trägt dazu nichts bei, weil $\psi_1$ und $\psi_2$ orthogonal
+sind. Die zweite Funktion ist keine beliebige Wahl, denn die Neigung mischt $\psi_1$ nur mit
+Funktionen der entgegengesetzten Symmetrie bezüglich der Mitte. Für $\psi_3$, das wie $\psi_1$
+bezüglich der Mitte gerade ist, fällt die Konstante wieder wegen der Orthogonalität heraus, und der
+ungerade Anteil hinterlässt einen ungeraden Integranden; das Matrixelement zwischen $\psi_1$ und
+$\psi_3$ ist also null.
+
+Für eine gewählte Neigung von $\Delta V=\val{s181-sl-dv}\,E_1$ sind die Matrixelemente
+$H_{11}=\val{s181-sl-h11}\,E_1$, $H_{22}=\val{s181-sl-h22}\,E_1$ und
+$H_{12}=\val{s181-sl-h12}\,E_1$. Die Nullstellen sind dann $E_-=\val{s181-sl-lo}\,E_1$ und
+$E_+=\val{s181-sl-hi}\,E_1$. Das Verhältnis
+$c_2/c_1=(E_--H_{11})/H_{12}=\val{s181-sl-c21}$ ist positiv; der Grundzustand nimmt also ein wenig
+von $\psi_2$ auf. Dadurch gewinnt die linke Hälfte des Kastens, wo der Boden tief liegt, an
+Wahrscheinlichkeitsdichte, und die rechte Hälfte verliert welche. Eine Rechnung mit vielen
+Kastenfunktionen ergibt für den wahren Grundzustand den Wert $\val{s181-sl-exact}\,E_1$, knapp unter
+$E_-$, wie es die Schranke verlangt.
+
+\subsection{Kleine Störungen im Mittel}
+
+Der Kasten mit geneigtem Boden ist auch ein Problem, das sich von einem gelösten um einen kleinen
+zusätzlichen Term unterscheidet. Wir schreiben seinen Hamilton-Operator als
+$\hat{H}=\hat{H}^{(0)}+\hat{H}^{(1)}$, wobei $\hat{H}^{(0)}$ bekannte Energien $E_n^{(0)}$ und
+Funktionen $\psi_n^{(0)}$ hat und $\hat{H}^{(1)}$, die \term{Störung}, klein ist. In der
+\term{Störungstheorie} schreibt man dann jedes Niveau als $E_n^{(0)}$ plus Korrekturen steigender
+Ordnung in $\hat{H}^{(1)}$.
+
+\begin{mathnote}
+Schreiben wir eine Energie als $E_n^{(0)}$ plus eine Korrektur proportional zur Größe der Störung
+plus eine kleinere proportional zu ihrem Quadrat und so fort, so ist das eine Entwicklung nach einer
+kleinen Größe. Behalten wir nur die erste Korrektur, so ist das die lineare Näherung von
+Gl.~\ref{eq-ch00-est-linear} (Abschnitt~\ref{sec-ch00-estimates}), mit der Größe des zusätzlichen
+Terms anstelle von $\Delta x$.
+\end{mathnote}
+
+Ein Niveau ist nicht entartet, wenn kein anderes ungestörtes Niveau dieselbe Energie hat; so ist es
+bei jedem Niveau des Kastens und des Oszillators. Für ein solches Niveau ist die \term{Korrektur erster Ordnung} der
+Mittelwert der Störung über die ungestörte Funktion,
+\begin{equation}
+  E_n^{(1)}=\int\psi_n^{(0)*}\hat{H}^{(1)}\psi_n^{(0)}\,\mathrm{d}\tau.
+  \label{eq-ch18-app-first}
+\end{equation}
+Die Summe $E_n^{(0)}+E_n^{(1)}$ ist die Energie der unveränderten Funktion im veränderten
+Hamilton-Operator. Für ein normiertes $\psi_n^{(0)}$ zerfällt das Integral
+$\int\psi_n^{(0)*}(\hat{H}^{(0)}+\hat{H}^{(1)})\psi_n^{(0)}\,\mathrm{d}\tau$ genau in diese beiden
+Terme. Für den Grundzustand ist diese Summe eine Testenergie nach
+Gl.~\ref{eq-ch18-app-trial}; die erste Ordnung kann die Grundzustandsenergie also nur überschätzen.
+
+Für den geneigten Kasten ist $\hat{H}^{(1)}=\Delta V\,x/L$, und Gl.~\ref{eq-ch18-app-first} ergibt
+den schon für die Diagonalelemente gefundenen Mittelwert, $E_n^{(1)}=\Delta V/2$ für jedes $n$. In
+erster Ordnung steigt jedes Niveau des Kastens um denselben Betrag, nämlich um die potentielle
+Energie in der Mitte. Die Energie eines Übergangs zwischen zwei Niveaus und mit ihr das vom Teilchen
+absorbierte Licht ändern sich folglich nicht.
+
+Die Übergangsenergie ändert sich erst durch die \term{Korrektur zweiter Ordnung}, die von der
+Beimischung anderer Niveaus zu jedem Niveau herrührt, also von der Wirkung, die wir an der linearen
+Testfunktion gesehen haben. Für den Grundzustand ist sie stets negativ, weil jedes andere Niveau
+darüber liegt und die Mischung die Niveaus auseinanderdrückt. Mit $\psi_2$ als einzigem anderen
+Niveau ist sie gleich $-(\val{s181-x12}\,\Delta V)^2/(E_2-E_1)$. Genau das wird aus der unteren
+Nullstelle von Gl.~\ref{eq-ch18-app-quadratic} für kleines $H_{12}$, wenn man die Wurzel linear
+nähert. Für $\Delta V=\val{s181-sl-dv}\,E_1$ und $E_2-E_1=3E_1$ beträgt sie
+$\val{s181-sl-so2}\,E_1$. Das stimmt fast mit dem Betrag $\val{s181-sl-drop}\,E_1$ überein, um den der Wert $E_-$
+unter den Wert erster Ordnung $\val{s181-sl-h11}\,E_1$ gefallen ist.
+
+Wenn die Störung schrumpft, nähert sich das Ergebnis erster Ordnung dem exakten, und der
+verbleibende Fehler fällt mit dem Quadrat der Störung. Gegenüber den exakten Energien liegt die
+erste Ordnung für $\Delta V=E_1$ um $\val{s181-lim-err1}\,E_1$ zu hoch und für
+$\Delta V=\val{s181-sl-dv}\,E_1$ um $\val{s181-lim-err2}\,E_1$. Bei doppelter Neigung ist der Fehler also
+\val{s181-lim-ratio}-mal so groß, nahe am Faktor $\val{s181-sl-dv}^2=\val{s181-lim-sq}$, den ein
+Quadrat erwarten lässt. Klein heißt hier klein gegenüber dem Abstand der von der Störung gemischten
+Niveaus; für $\Delta V=\val{s181-sl-dv}\,E_1$ beträgt $|H_{12}|$ nur das \val{s181-sl-gap}-Fache von
+$E_2-E_1$. Wird $|H_{12}|$ zu einem beträchtlichen Anteil dieses Abstands, so ist die erste Ordnung nicht mehr
+brauchbar. Das ist für $\Delta V=\val{s181-c3b-dv}\,E_1$ in \ref{chl-ch18-app-tilt} der Fall, wo das
+Verhältnis von $|H_{12}|$ zum Abstand \val{s181-c3b-gap} beträgt.
+
+Symmetrie kann eine Korrektur erster Ordnung ganz verschwinden lassen, wie ein Oszillator mit einem
+kleinen kubischen Term zeigt. Neben dem $\tfrac{1}{2}k_\mathrm{f}x^2$ aus
+Abschnitt~\ref{sec-ch15-oscillator} enthält seine potentielle Energie einen kleinen Term
+proportional zu $x^3$. Ein solches Potential ist ein erstes Modell einer realen Bindung, die sich
+leichter dehnen als stauchen lässt.
+
+Jede Wellenfunktion des Oszillators ist gerade oder ungerade (Abschnitt~\ref{sec-ch15-oscillator}),
+also ist ihr Quadrat gerade, während $x^3$ ungerade ist. Der Integrand von
+Gl.~\ref{eq-ch18-app-first} ist dann ungerade, seine Beiträge bei $x$ und $-x$ heben sich auf, und
+die Verschiebung erster Ordnung jedes Niveaus ist null. Dasselbe Argument, mit $x$ anstelle von
+$x^3$, hat in Abschnitt~\ref{sec-ch15-oscillator} gezeigt, dass die mittlere Auslenkung des Oszillators null ist.
+Physikalisch gesprochen hebt der kubische Term die potentielle Energie auf der einen Seite des
+Minimums um so viel an, wie er sie auf der anderen senkt, und eine zum Minimum symmetrische
+Wahrscheinlichkeitsdichte tastet beide Seiten gleich ab. Ein kubischer Term ändert die Niveaus erst
+in zweiter Ordnung, während ein gerader Term, proportional zu $x^4$, sie schon in erster Ordnung
+verschiebt.
+
+\subsection{Die Wahl der Methode}
+
+Die beiden Methoden beantworten verschiedene Fragen, und die Wahl ergibt sich aus dem, was wir über
+das Problem wissen. Das Variationsprinzip braucht kein gelöstes Nachbarproblem und keinen kleinen
+Term, es funktioniert also für eine Wechselwirkung beliebiger Größe. Die Grundzustandsenergie, die
+es liefert, ist garantiert nicht zu tief, und mit linearen Testfunktionen liefert es auch Schranken
+für die tiefsten angeregten Zustände. Einen Fehlerbalken gibt es jedoch nicht, denn die Schranke
+sagt nicht, wie weit eine Schätzung über der Wahrheit liegt.
+
+Die Störungstheorie braucht ein gelöstes Problem und einen kleinen zusätzlichen Term, und außer für
+die Energie erster Ordnung des Grundzustands liefert sie keine Schranke. Dafür erreicht sie jedes
+Niveau und sagt, wie weit sich jedes verschiebt, und genau das misst ein Spektrum. Die Energie des
+Grundzustands eines Moleküls ist demnach eine Aufgabe für das Variationsprinzip, die kleine
+Verschiebung seiner Niveaus in einem angelegten elektrischen Feld eine Aufgabe für die
+Störungstheorie. Am Helium werden in Abschnitt~\ref{sec-ch18-helium} beide Methoden auf die Probe
+gestellt; dort ist der zusätzliche Term die Abstoßung zwischen seinen beiden Elektronen.

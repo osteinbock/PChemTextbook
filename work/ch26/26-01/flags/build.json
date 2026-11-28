@@ -1,0 +1,57 @@
+{
+  "checker": "build",
+  "section": "26.1",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "ce643c2e2a1f3d7fb138af2f83e542e657ff2ce9bf6ff0e6479558d3bc666009",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch26/26-01/packet.md": "9d85669a0683e8aaf771d67594d0bdfb27f7c717dc4305ff169a7598290615e9",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d",
+    "work/prompts/writer_part5_2026-11-15.md": "85cbd8b2bba39e23f0e170ed1904178f6b95d2f621bc16ccd1cf471aa254f639"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s261/compute/ch26/ch26_01.py",
+      "line": 453,
+      "quote": "for x in np.round(np.arange(0.05, 2.0001, 0.05), 3): ... for x in np.round(np.arange(0.97, 1.0301, 0.01), 3):    # finer near the peak for N = 10,000",
+      "problem": "The CSV of Figure 26.1, and so the HTML data table under 'Long description and data', lists E/U from 0.05 to 2.00 and then starts again at 0.97 to 1.03, so the rows are out of order and E/U = 1.00 appears twice (rows 20 and 44 of ch26_01_spread.csv). A screen-reader user walking the table meets a jump from 2.00 back to 0.97 and a duplicate row.",
+      "rule": "figures_and_accessibility.md §5 (table built from file.csv for the reader); formatting.md §8 (tables for screen readers)",
+      "suggested_fix": "Write one sorted grid: x = sorted(set(round(v, 3) for v in [*np.arange(0.05, 2.0001, 0.05), *np.arange(0.97, 1.0301, 0.01)])), then one loop; rerun build_figures.ps1 and the HTML build. Optionally write the header as 'N = 10,000' to match the figure legend.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s261/src/ch26_01.tex",
+      "line": 187,
+      "quote": "k_\\mathrm{B}T^2C_V&=(\\val{s261-kB-m}\\times10^{\\val{s261-kB-e}}\\ \\mathrm{J\\,K^{-1}})\\\\",
+      "problem": "In the print PDF the four-line variance display of Example 26.1 breaks across the page: its first two lines end printed page 5 and the lines '× 12.48 J K−1 = 1.532 × 10−17 J2' open page 6, so the reader turns the page in the middle of one product. Page breaks will move when Chapter 26 merges, but the display can break again anywhere.",
+      "rule": "formatting.md §5 (boxes may break, but not leave fragments that cannot be read alone)",
+      "suggested_fix": "End the first three lines of that align* with \\\\* instead of \\\\ so LaTeX never breaks the page inside the display (the HTML edition is unaffected).",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s261/compute/ch26/ch26_01.py",
+      "line": 482,
+      "quote": "ax.text(330, -40, \"Lennard-Jones,\\nfitted\", color=GARNET, ...) / ax.text(215, -62, \"from isotherm data\", color=BLUE, ...)",
+      "problem": "In Figure 26.2 (PDF and SVG) both labels float in the empty middle of the plot, next to each other and next to neither series; only their colors (garnet, blue) tie them to the curve and the squares. In grayscale the label 'from isotherm data' does not say it names the squares. The caption does name the open squares and the solid curve, so the figure is still decodable.",
+      "rule": "figures_and_accessibility.md §2 (labels next to the lines), §3 (never color alone)",
+      "suggested_fix": "Move each label next to its series: 'Lennard-Jones, fitted' just right of the curve near 200 K, and 'from isotherm data (squares)' or a label beside one square, for example right of the 150 K square.",
+      "confidence": "medium"
+    }
+  ]
+}

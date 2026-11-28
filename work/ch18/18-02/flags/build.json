@@ -1,0 +1,53 @@
+{
+  "checker": "build",
+  "section": "18.2",
+  "flags": [
+    {
+      "id": "B1",
+      "category": "build",
+      "severity": "should-fix",
+      "file": "src/ch18_02_practice.tex",
+      "line": 3,
+      "quote": "\\practicegroup{sec-ch18-helium}",
+      "problem": "In book_print.pdf the chapter-end heading \"Practice and challenges\" and the group heading \"Section 18.2\" sit alone at the foot of the right column of printed page 11 (PDF page 17); P18.1 starts on page 12. The headings are stranded with no item under them. The cause is the shared chapter-end and \\practicegroup layout (no keep-with-next), not the section text, so it may recur in other chapters.",
+      "rule": "formatting.md §5 (a title never left alone at the foot of a column); build brief",
+      "suggested_fix": "Orchestrator: give the \"Practice and challenges\" heading and \\practicegroup a keep-with-next (for example \\needspace of a few lines, or \\nopagebreak after the group heading) in opchem-print.sty; no change to the section files.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "compute/ch18/ch18_02.py",
+      "line": 428,
+      "quote": "a node at 2 Bohr radii and its main maximum at 5.24. The 2p curve rises",
+      "problem": "The long description of Figure 18.2 gives the 2s main maximum as 5.24, without a unit, while the text prints the same quantity as 5.2 a0 (s182-f2-outer2s). A screen-reader user gets a different number from the one a sighted reader reads in the text.",
+      "rule": "figures_and_accessibility.md §5 (long description gives the key values the sighted reader takes from the figure)",
+      "suggested_fix": "Write \"its main maximum at {fix(outer2s, 1)} Bohr radii\", the same value as s182-f2-outer2s.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "compute/out/ch18_02.tex",
+      "quote": "book_print.pdf 2026-11-14 22:18; compute/out/ch18_02.tex and figures/ch18_02_* 22:33",
+      "problem": "The print build is older than the compute output and the two figure files, which were rewritten at 22:33 (a later rerun of the compute script). I checked without rebuilding: every \\val used by the section, practice items and solutions prints in the PDF with the current value, and the printed figures match the current SVGs, so the PDF is current in content. The section sources (22:16, 22:06, 22:07) are older than the PDF.",
+      "rule": "build brief (print build newer than every section source)",
+      "suggested_fix": "Rebuild print after the editor step, as usual; nothing to change now.",
+      "confidence": "high"
+    },
+    {
+      "id": "B4",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "src/ch18_02.tex",
+      "line": 155,
+      "quote": "$100\\times(-\\val{s182-fo-Eh}+\\val{s182-Eexp})/\\val{s182-Eexp}$ ${}={+\\val{s182-dev-fo}}\\%$",
+      "problem": "In print (page 9, right column) the line \"100 × (−2.75 + 2.9034)/2.9034 = +5.28%, so first order overshoots\" is stretched with very wide spaces around the equals sign (log: Underfull \\hbox (badness 10000) in paragraph at lines 154--162). It is cosmetic; the 320 px split itself is right.",
+      "rule": "formatting.md §11 (page design)",
+      "suggested_fix": "Optional: reword the sentence slightly so that the line breaks elsewhere after the next print build, if it still looks loose.",
+      "confidence": "medium"
+    }
+  ]
+}

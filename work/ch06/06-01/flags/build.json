@@ -1,0 +1,122 @@
+{
+  "checker": "build",
+  "section": "6.1",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "work/ch06/06-01/packet.md": "1f4625aa7a94c8665516da912871d4753c1e47f8352a485ee1482ca1cd9ca8c3",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_build.md": "2cf99a0fbd52ef4a26dfc5bc5f3631ad508a1efefb6b6c853db49883a0d13233",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a"
+  },
+  "build_evidence": {
+    "build_figures": "build_figures.ps1 completed (all compute scripts and TikZ figures; ch06_01.py ran without error).",
+    "print": "build_print.ps1 completed; no 'undefined', 'Overfull', 'multiply' or 'Missing' lines in book_print.log. veraPDF 1.30.4: PASS sandboxes\\s61\\book_print.pdf ua2. Figure Alt entries in the PDF hold the alt text plus the long description for all three figures.",
+    "html": "build_html.ps1 completed: 'Conversion complete: No obvious problems'; Ch6.S1.html h1: 1, box titles: 4, leftovers: 0.",
+    "axe": "audit_all.js with FILTER /^(Ch6\\.S1|Ch6|Ch6\\.Sx\\d+|Chx\\d+(\\.Sx\\d+)?|idx)\\.html$/: {\"pages\":12,\"runs\":48,\"viol\":[],\"overflow\":[]} (320 px and 1000 px, details closed and open).",
+    "reflow": "At 320 px with details open, the only element wider than the viewport on Ch6.S1, Ch6.Sx1 and Ch6.Sx2 is the figure-data table inside its focusable .table-scroll container (allowed, figures_and_accessibility.md §5); no math, image or Table 6.1 overflows.",
+    "html_assets": "All three SVGs load (naturalWidth > 0); ch06_01_water.csv, ch06_01_co2.csv, ch06_01_carbon.csv served (HTTP 200) and linked from each 'Long description and data' block; Table 6.1 has a marked header row.",
+    "figures_viewed": "PDF rendered at 300 and 900 dpi with PyMuPDF, SVG viewed in the browser pane. Fonts embedded: ArialMT and Arial-ItalicMT (Type0/TrueType), no STIX. No degree signs in any figure, so no mathtext \\circ glyph problem. Log axes: water 1 Pa to 10^9 Pa, labels 1, 10, 10^2 ... 10^9, minor ticks present; CO2 0.1 to 1000 bar, labels 0.1 ... 1000. No labels overlap curves or each other in the water and CO2 figures."
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s61/compute/ch06/ch06_01.py",
+      "line": 613,
+      "quote": "ax.annotate(\"triple point (approximate)\", xy=(gdl[\"T\"], gdl[\"p\"]), xytext=(2300, 13.1), ... shrinkB=4))",
+      "problem": "In the rendered carbon figure (PDF at 900 dpi, and the SVG) the leader of \"triple point (approximate)\" is a stub only a few points long that ends on the left cap of the horizontal error bar, so the leader touches the error bar and hardly reads as a leader at all.",
+      "rule": "figures_and_accessibility.md §3 (labels must not overlap curves or each other) and §4 (leader lines thin and straight, labels never sit on a line)",
+      "suggested_fix": "Place the label so its leader reaches the point from a clear direction, for example above-left with a longer leader that ends at the marker rather than at the cap, or drop the leader and set the label just above the upper error-bar cap.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s61/compute/ch06/ch06_01.py",
+      "line": 605,
+      "quote": "ax.plot(T_rj, P_rj, color=GARNET, lw=2.2, solid_capstyle=\"butt\")",
+      "problem": "The solid, calculated part of the graphite–diamond line spans 273–475 K on a 0–6000 K axis, about 0.1 in at print size, and the open-diamond marker for Section 5.3 sits on top of most of it; the solid-versus-dashed distinction that the caption, the long description and the \"calculated\" label rely on cannot be seen in print or HTML.",
+      "rule": "figures_and_accessibility.md §2 (one message per panel; the caption's first sentence states it) and §3 (look at the rendered image before accepting)",
+      "suggested_fix": "Either add a small inset (about 0–600 K, 1–2.5 GPa) that shows the calculated segment and the Section 5.3 point, or move the Section 5.3 marker's label and shorten the caption's claim so it describes only what is visible.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s61/compute/ch06/ch06_01.py",
+      "line": 652,
+      "quote": "drawn solid between {273} and {T_rj_end:.0f} K where it is calculated from calorimetric data",
+      "problem": "The long description (HTML details and PDF Alt) says the solid part runs \"between 273 and 475 K\", while the caption says \"(273 to about 470 K)\" and the text gives \"2.0 GPa at 470 K\"; a screen-reader user gets a different end temperature from a sighted reader.",
+      "rule": "figures_and_accessibility.md §5 (numbers in a long description come from the compute script through \\val, like numbers in the text); CLAUDE.md hard rule 1",
+      "suggested_fix": "Use the same value in both places, for example the s61-rj-T2 value (470) in the long description, or print T_rj_end through a \\val in the caption.",
+      "confidence": "high"
+    },
+    {
+      "id": "B4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s61/compute/ch06/ch06_01.py",
+      "line": 647,
+      "quote": "\"Phase diagram of carbon on a linear pressure axis: diamond is stable only above a line \" \"that rises from about 1.3 GPa, graphite below it.\"",
+      "problem": "The carbon alt text types 1.3 GPa as a literal instead of formatting the computed rj_pts[0] value (s61-rj-0), so it would not follow a registry change; likewise the water long description types commas('101325') where the s61-atm-Pa value is computed.",
+      "rule": "CLAUDE.md hard rule 1; figures_and_accessibility.md §5",
+      "suggested_fix": "Build both strings from the computed values: f\"... rises from about {sig(rj_pts[0] * atm_GPa, 2)} GPa ...\" and commas of the atm value already written as s61-atm-Pa.",
+      "confidence": "high"
+    },
+    {
+      "id": "B5",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s61/compute/ch06/ch06_01.py",
+      "line": 309,
+      "quote": "val.add(\"s61-fw-long\", ( ... \"Dotted guides at the critical temperature and pressure mark the supercritical region; they are not phase boundaries.\"",
+      "problem": "The water long description does not mention the three open circles (triple points of liquid water with two forms of ice), the open squares, or the area labels (ice Ih, other ices, liquid, vapor, supercritical fluid), although the text says \"three of which are marked with open circles in the figure\"; the CO2 long description does name its area labels.",
+      "rule": "figures_and_accessibility.md §5 (long description: each curve or data set and the key values a sighted reader would take from it)",
+      "suggested_fix": "Add one sentence: open circles mark three triple points where the liquid meets two forms of ice, between about 209 MPa and 1 GPa (values from tpr); open squares mark the normal melting and boiling points; areas are labeled ice Ih, other ices, liquid, vapor, and supercritical fluid.",
+      "confidence": "high"
+    },
+    {
+      "id": "B6",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s61/compute/ch06/ch06_01.py",
+      "line": 608,
+      "quote": "ax.plot([glv[\"T\"]], [glv[\"p\"] / 1000], \"o\", color=SLATE, ms=3.6, zorder=5, clip_on=False)",
+      "problem": "The graphite–liquid–vapor triple point (10 MPa, effectively 0 GPa) is drawn on the x axis with clip_on=False, so the filled circle covers the axis spine and the 5000 K tick mark (seen in the PDF at 900 dpi).",
+      "rule": "figures_and_accessibility.md §3 (labels and marks must not overlap the axes)",
+      "suggested_fix": "Set the y-axis lower limit slightly below zero (for example -0.3 GPa) so the marker sits inside the frame, or keep it and move the tick out of its way; the caption already explains that the vapor strip is too thin to show.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B7",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s61/compute/ch06/ch06_01.py",
+      "line": 619,
+      "quote": "ax.annotate(\"Section 5.3\", xy=(298.15, P53), xytext=(1000, 0.7), fontsize=7.5, ha=\"left\", va=\"center\", color=BLUE,",
+      "problem": "A section number is typed into the figure as text; it cannot follow a renumbering of Chapter 5 and is not a link in the HTML edition, while the caption already names the open diamond with a live \\ref.",
+      "rule": "formatting.md §9 (cross-references through \\ref)",
+      "suggested_fix": "Label the marker by content (for example \"constant-volume estimate\") and leave the section reference to the caption.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B8",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s61/compute/ch06/ch06_01.py",
+      "line": 269,
+      "quote": "ax.text(205, 3e4, \"ice Ih\", ha=\"center\", va=\"center\", fontsize=8)",
+      "problem": "In Arial the capital I and lowercase l are nearly identical, so the area label in the rendered water figure reads as \"ice lh\" as easily as \"ice Ih\"; the polymorph name is the one label a reader cannot check from context.",
+      "rule": "figures_and_accessibility.md §3 (look at the rendered image)",
+      "suggested_fix": "Label the area simply \"ice\" in the figure and name ice Ih in the caption and long description, or set the h as a subscript so the I stands apart.",
+      "confidence": "low"
+    }
+  ]
+}

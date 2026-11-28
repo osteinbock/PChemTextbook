@@ -1,0 +1,78 @@
+{
+  "checker": "numbers",
+  "section": "5.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "c242c0a5c0e9f09982d0f3472698ebb381ab8918e61cfdbc6fc9609693a0289e",
+    "spec/style_guide.md": "f509b7da681d6e27c1fabf72bbe6b6095e60e4c6435c8eeda2dd7735cb86a0ea",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch05/05-02/packet.md": "0efead913febf6075639fef8f4d76719478a5f6625d1fb183e70bc1de3b8a495",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_numbers.md": "8c4424b43e9d5a13994bd40177ac9f124cceb39339e5df25a81149754eefcc6d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb"
+  },
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "error",
+      "file": "sandboxes/s52/src/ch05_02_solutions.tex",
+      "line": 129,
+      "quote": "${}=\\SI{\\val{s52-p3-co2-vdw}}{\\bar}$ for carbon dioxide, which is \\val{s52-p3-co2-ratio} times\ntoo small.",
+      "problem": "The printed ratio (1.7) is not the ratio of this problem's numbers: 26.60 bar / 14.63 bar = 1.82, which rounds to 1.8. The script computes s52-p3-co2-ratio as pi_co2/vdw_pi_co2 (line 486), the 4.00 mol L-1 values of the main text (100.77/58.50 = 1.72), not the 2.00 mol L-1 values of the problem.",
+      "rule": "agents/checker_numbers.md (each solution answers its exercise with the same numbers); CLAUDE.md hard rule 1",
+      "suggested_fix": "In ch05_02.py compute the ratio inside the P3 loop for CO2 from that loop's pi and vdw (sig(pi/vdw, 2) at rho = 2.00), giving 1.8.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s52/src/ch05_02_solutions.tex",
+      "line": 101,
+      "quote": "against a measured \\SI{\\val{s52-p2-h2-meas}}{\\kelvin}, \\val{s52-p2-h2-pct}\\% too high. Helium: ... against\n\\SI{\\val{s52-p2-he-meas}}{\\kelvin}, \\val{s52-p2-he-pct}\\% too low.",
+      "problem": "The percentages do not follow from the printed temperatures. Hydrogen: 224/201 gives 11.4%, printed 12% (the script uses the unrounded 200.55 K). Helium: 35.1/45 gives 22.0%, printed 23% (unrounded 45.35 K). A student checking the solution gets 11% and 22%.",
+      "rule": "agents/checker_numbers.md (printed results follow from printed inputs)",
+      "suggested_fix": "Compute s52-p2-*-pct from the printed values (sig(Ti,3) and the whole-kelvin measured value), giving 11% and 22%; the measured inversion temperatures stay as Section 2.5 prints them (201 K, 45 K).",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s52/src/ch05_02.tex",
+      "line": 248,
+      "quote": "the measured pressure rises by\n\\SI{\\val{s52-iso-n2-dpdT}}{\\bar} for each kelvin at constant volume. The thermodynamic equation\nof state then gives $\\pi_T=\\SI{\\val{s52-iso-n2-therm}}{\\bar}-\\SI{\\val{s52-iso-n2-p}}{\\bar}$",
+      "problem": "T times the printed slope is 300 K x 1.377 bar K-1 = 413.1 bar, but the text prints 413.2 bar (from the unrounded 1.37717). The final 132.8 bar is right either way.",
+      "rule": "agents/checker_numbers.md (printed results follow from printed inputs)",
+      "suggested_fix": "Print the slope to one more figure (1.3772 bar K-1), so that 300 x 1.3772 = 413.2.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s52/src/ch05_02_solutions.tex",
+      "line": 57,
+      "quote": "${}=\\SI{\\val{s52-T0}}{\\kelvin}\\times(\\SI{\\val{s52-e5-dS}}{\\joule\\per\\kelvin\\per\\mole})$",
+      "problem": "The exercise states the seawater is at 298 K (s52-T0r, exercises line 25), but the solution multiplies by 298.15 K. The answer (-139 J mol-1) is unchanged, but the question and solution use different temperatures. The same water state is also labeled 298 K in the lead and the misconception (ch05_02.tex lines 9, 310) and 298.15 K elsewhere (lines 162, 170, 265).",
+      "rule": "spec/formatting.md §7 (298.15 K only where the exact standard temperature is meant); agents/checker_numbers.md (solution uses the exercise's numbers)",
+      "suggested_fix": "Use one temperature label for the exercise and its solution (s52-T0r in both, or s52-T0 in both).",
+      "confidence": "medium"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s52/src/ch05_02_solutions.tex",
+      "line": 29,
+      "quote": "${}=\\SI{\\val{s52-e3-dS}}{\\joule\\per\\kelvin}$. The ideal gas gives\n$nR\\ln\\val{s52-e3-Vf}=\\SI{\\val{s52-e3-R}}{\\joule\\per\\kelvin}\\times\\val{s52-e3-lnid}$\n${}=\\SI{\\val{s52-e3-dSid}}{\\joule\\per\\kelvin}$",
+      "problem": "The inputs (1.00 mol, 1.00 L, 10.0 L) have three significant figures, but the entropies are printed to four (19.47 and 19.14 J K-1) and ln 10.0 to five (2.3026). The four figures are needed only to show the 0.33 J K-1 difference, which is justified because both results share the same volumes; as printed they look more precise than the inputs.",
+      "rule": "spec/formatting.md §7; agents/checker_numbers.md (results not more precise than inputs)",
+      "suggested_fix": "Either print 19.5 and 19.1 J K-1 and compute the difference from the free-volume ratio directly (nR ln[(Vf-nb)Vi/((Vi-nb)Vf)] = 0.33 J K-1), or say once that the extra figure is kept to show the difference.",
+      "confidence": "medium"
+    }
+  ]
+}

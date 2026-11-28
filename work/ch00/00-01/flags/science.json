@@ -1,0 +1,126 @@
+{
+  "checker": "science",
+  "section": "0.1",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "9b4823455bad91361fc3bab40c412b58abb43dcc8744c58555dee52d883d775b",
+    "spec/style_guide.md": "6c8bcb0a880608112b28147c5a1e78ad3d42060c66567d5a4b66a15dc6a70a27",
+    "spec/formatting.md": "2bb274a1b49b95100d543a16ac8ee086bfd874bef49ded00aa14b669575bb67c",
+    "spec/notation.md": "3a38d1cbad8a2259a85cbc2f08f80b94759bda09c3cd07f0bc1f03677d43461c",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "work/prompts/checker_common_v4.md": "a75fd9395ac28cca76b24aefa0a4ae8e730de72a960cde6ce156f7f285fd94b2"
+  },
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "error",
+      "file": "sandboxes/s01/src/ch00_01.tex",
+      "line": 56,
+      "quote": "Each SI prefix names a power of ten, and between milli and tera the exponents step by \\val{s01-pfx-step}.",
+      "problem": "False as stated. Between milli (10^-3) and kilo (10^3) lie centi, deci, deca and hecto, whose exponents step by 1, and the table itself jumps from kilo (3) to milli (-3), a step of 6. The text uses centi (cm^3) four paragraphs later. The steps of 3 hold from kilo upward and from milli downward.",
+      "suggested_fix": "\"... and from kilo upward and milli downward the exponents step by 3.\" (or: \"apart from centi, deci, deca and hecto, the exponents step by 3\")",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "units",
+      "severity": "error",
+      "file": "sandboxes/s01/src/ch00_01.tex",
+      "line": 261,
+      "quote": "the argument of $\\ln$, $\\log_{10}$, $\\exp$ or a power with a non-integer exponent is a pure number.",
+      "problem": "Wrong for the base of a fractional power: square roots of dimensional quantities are routine and give proper units, for example (3RT/M)^{1/2} in m s^-1, whose units Section 1.2 checks as (m^2 s^-2)^{1/2} (book/src/ch01_02.tex line 135), and rate constants of half-integer order. What must always be a pure number is the exponent itself (and the argument of ln, log10 and exp). A student who learns this rule will think the rms speed is ill-formed. (The wording comes from packet section 6.3, but it is still wrong.)",
+      "suggested_fix": "\"... and the argument of ln, log10 or exp, like any exponent, is a pure number.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S3",
+      "category": "units",
+      "severity": "should-fix",
+      "file": "sandboxes/s01/src/ch00_01.tex",
+      "line": 185,
+      "quote": "A mole of photons is $N_\\mathrm{A}$ photons, so $N_\\mathrm{A}$ per mole is another factor equal to one",
+      "problem": "N_A = 6.022 x 10^23 mol^-1 is not equal to one. Multiplying the per-photon energy in J by it changes the quantity (J to J mol^-1, energy per entity to energy per amount), not just its unit, as the align* that follows and the next sentence (\"differ by the factor N_A\") show; P0.6 also rests on N_A carrying mol^-1. Calling it a factor equal to one contradicts the multiplying-by-one rule the section has just defined.",
+      "suggested_fix": "\"A mole of photons is N_A photons, so multiplying the energy of one photon by N_A gives the energy per mole,\" and drop \"another factor equal to one\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s01/src/ch00_01.tex",
+      "line": 195,
+      "quote": "is exactly $\\val{s01-e-mant}\\times10^{\\val{s01-e-exp}}$~J per particle and \\SI{\\val{s01-ev-kJ}}{\\kilo\\joule\\per\\mole} per mole.",
+      "problem": "\"Exactly\" governs both values, but 96.485 kJ mol^-1 is a rounding of the exact e N_A = 96.485 332 12... kJ mol^-1. Also \"kJ mol^-1 per mole\" doubles the per mole and reads as kJ mol^-2.",
+      "suggested_fix": "\"is exactly 1.602176634 x 10^-19 J, which for a mole of particles is 96.485 kJ mol^-1 to five figures.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S5",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s01/src/ch00_01.tex",
+      "line": 317,
+      "quote": "but it almost never gathers nearly two hundred $RT$ into a single bond. ... A photon of visible light, in contrast, delivers \\val{s01-red-RT} to \\val{s01-vio-RT}~$RT$ in a single event.",
+      "problem": "Mixes the per-mole and per-molecule scales the section has just separated (k_BT per molecule, RT per mole): a single photon or a single bond carries multiples of k_BT, not of RT. In a section that teaches checking units this slip models the error it warns against.",
+      "suggested_fix": "Write k_BT in both places (\"nearly two hundred k_BT into a single bond\"; \"a photon of visible light delivers 69.0 to 127 k_BT in a single event\"), or say \"the same multiples of k_BT\".",
+      "confidence": "high"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s01/src/ch00_01.tex",
+      "line": 371,
+      "quote": "The mean O--H bond enthalpy of water is \\SI{\\val{s01-DOH}}{\\kilo\\joule\\per\\mole}. Find the longest wavelength whose photons carry enough energy per mole to break it.",
+      "problem": "The mean O-H bond enthalpy (463.5 kJ mol^-1) is an average of two different steps, H-OH (about 497 kJ mol^-1 at 298 K) and O-H in the OH radical (about 430 kJ mol^-1); no single bond has the mean value. The answer, 258 nm, implies that 258 nm photons carry enough energy to break an O-H bond of water, but breaking the first one needs about 497 kJ mol^-1, a threshold near 241 nm. A student learns a wrong threshold.",
+      "suggested_fix": "Ask for the wavelength whose photons carry, per mole, an energy equal to the mean O-H bond enthalpy, and add one clause that the first O-H bond of water takes more than the mean; or use E_m/RT for red light, the packet's other option.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S7",
+      "category": "units",
+      "severity": "should-fix",
+      "file": "sandboxes/s01/src/ch00_01.tex",
+      "line": 277,
+      "quote": "Notice that this ratio is a pure number only when both energies carry the same unit.",
+      "problem": "kJ J^-1 equals 1000, so the ratio is a pure number either way (171 kJ / 2479 J = 0.0690 kJ J^-1 = 69.0). The error is dropping the leftover kJ J^-1, not the ratio failing to be a pure number; the sentence teaches that a prefix ratio is not a number, against the section's own rule that a prefix is a power of ten. Same logic in the P0.4(c) solution (ch00_01_solutions.tex line 36): \"the ratio still carries the unit kJ J^-1 and is too small by a factor of 1000\".",
+      "suggested_fix": "\"Notice that the units cancel to a bare number only when both energies carry the same unit.\" In the P0.4 solution: \"the student dropped the leftover kJ J^-1, which equals 1000, so the number is too small by that factor.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S8",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s01/src/ch00_01.tex",
+      "line": 112,
+      "quote": "fixed the numerical values of seven constants of nature in \\val{s01-yr-cgpm}",
+      "problem": "Not all seven are constants of nature. The SI Brochure calls them defining constants; K_cd is a technical constant tied to human vision, and N_A and k_B are scale factors chosen by convention. The lead (line 12, \"seven constants of nature with exactly fixed values\") and line 110 (\"puts constants of nature in their place\") say the same.",
+      "suggested_fix": "\"seven constants\" or \"seven defining constants\" at line 112 and line 12; at line 110 \"puts fixed constants in their place\" (h, c, e and the cesium frequency are the constants of nature among them, if a clause is wanted).",
+      "confidence": "medium"
+    },
+    {
+      "id": "S9",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s01/compute/ch00/ch00_01.py",
+      "line": 432,
+      "quote": "and the enthalpy of combustion of methane, 890.7 kJ per mole (359 RT).",
+      "problem": "The long description (s01-fig-long) gives the enthalpy of combustion as +890.7 kJ per mole; it is -890.7 kJ mol^-1 (the figure plots the magnitude, as the CSV header says). A screen-reader user gets the wrong sign.",
+      "suggested_fix": "\"the energy released by the combustion of methane, 890.7 kJ per mole (359 RT)\" or \"the magnitude of the enthalpy of combustion of methane\".",
+      "confidence": "high"
+    },
+    {
+      "id": "S10",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s01/src/ch00_01.tex",
+      "line": 292,
+      "quote": "The product $RT$ measures the energy of thermal motion for a mole of molecules.",
+      "problem": "RT sets the scale of thermal energy; it is not the thermal energy of a mole (the mean translational kinetic energy alone is (3/2)RT). A student may take RT as the energy content.",
+      "suggested_fix": "\"The product RT sets the scale of the energy of thermal motion for a mole of molecules.\"",
+      "confidence": "medium"
+    }
+  ]
+}

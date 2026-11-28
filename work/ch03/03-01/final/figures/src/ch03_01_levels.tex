@@ -1,0 +1,45 @@
+% Enthalpy levels of ice, liquid water and water vapor at the triple point (Section 3.1).
+% Drawn to scale (1 kJ/mol = 0.09 cm) from compute/ch03/ch03_01.py through ch03_01_values.tex.
+% One message: the sublimation arrow equals the fusion and vaporization arrows end to end.
+\documentclass[border=3pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,
+  ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{unicode-math}
+\setmathfont{FiraMath-Regular.otf}% sans math, letters from the label font (OS 2026-11-11)
+\setmathfont[range=it/{latin,Latin}]{texgyreheros-italic.otf}
+\setmathfont[range=up/{latin,Latin,num}]{texgyreheros-regular.otf}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{garnet}{HTML}{782F40}
+\definecolor{steel}{HTML}{2E6DA4}
+\definecolor{dgold}{HTML}{946A00}
+\definecolor{slate}{HTML}{2C2A29}
+\input{ch03_01_values.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,color=slate,
+  level/.style={line width=1.2pt,slate},
+  arr/.style={line width=1.3pt,-{Stealth[length=5pt,width=4.5pt]}}]
+  \pgfmathsetmacro{\yl}{0.09*\trnFus}% liquid level
+  \pgfmathsetmacro{\yv}{0.09*\trnSub}% vapor level
+  \pgfmathsetmacro{\ym}{0.5*(\yl+\yv)}
+  % levels, with their names above the right end
+  \draw[level] (3.0,0) -- (6.9,0);
+  \draw[level] (3.0,\yl) -- (6.9,\yl);
+  \draw[level] (3.0,\yv) -- (6.9,\yv);
+  \node[anchor=south east,inner sep=1.5pt] at (6.9,\yv) {water vapor};
+  \node[anchor=south east,inner sep=1.5pt] at (6.9,\yl) {liquid water};
+  \node[anchor=north east,inner sep=1.5pt] at (6.9,0) {ice};
+  % fusion and vaporization, end to end (left)
+  \draw[arr,steel] (3.1,0.02) -- (3.1,\yl-0.02);
+  \draw[arr,garnet] (3.1,\yl+0.02) -- (3.1,\yv-0.02);
+  \node[steel,anchor=east,align=right] at (2.95,0.5*\yl+0.12)
+    {$\Delta_\mathrm{fus}H=\trnFus$ kJ mol$^{-1}$};
+  \node[garnet,anchor=east,align=right] at (2.95,\ym)
+    {$\Delta_\mathrm{vap}H=$\\$\trnVap$ kJ mol$^{-1}$};
+  % sublimation in one step (right)
+  \draw[arr,dgold] (4.6,0.02) -- (4.6,\yv-0.02);
+  \node[dgold,anchor=west,align=left] at (4.75,\ym)
+    {$\Delta_\mathrm{sub}H=$\\$\trnSub$ kJ mol$^{-1}$};
+\end{tikzpicture}
+\end{document}

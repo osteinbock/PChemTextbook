@@ -1,0 +1,43 @@
+{
+  "checker": "build",
+  "section": "Chapter 25",
+  "scope": "Build checker (Opus 5.5, claude-opus-5-5), 2026-11-22, about 02:08-02:25 ET, sandbox sandboxes/v2c25 (short book, Chapter 25 only). The lead's builds were reused: the last source change (src 01:34:02, compute/out and figures 01:45:30) precedes both the print build (book_print.pdf 01:58:35, 65 pages) and the HTML build (LaTeXML log 02:05:27, Status:conversion:1). Print: book_print.log has no undefined or multiply defined references, no Overfull boxes and no errors; the Chapter 25 underfull boxes are the v1 ones shifted by the new lines (ch25_02.tex 57-64, ch25_03.tex 131-139, ch25_04.tex 401-407, ch25_04_practice.tex 48, ch25_02_solutions.tex 31 and 65, ch25_03_solutions.tex 77, ch25_04_solutions.tex 24 and 94), none new, and two of v1 are gone (ch25_03.tex 83-90, ch25_03_solutions.tex 23). veraPDF 1.30.4 PDF/UA-2: PASS. tools/column_gaps.py on the whole PDF: 0 columns. Print pages inspected (PDF pp. 15-17): the new Derivation 25.1 box (pp. 15-16, breaks cleanly across columns), Fig. 25.2 at 200 dpi with the N = 7 label moved left of the rising line (no collision with line, points or axis), the cropped grave photograph (p. 17, width 0.61, flowering plants gone, long description matches the image). HTML: LaTeXML math-parser warnings are the same 4 as v1 (ch25_03.tex 328/330 in v1, now 331/333). axe-core 4.14 (tools/axe/headless_axe.mjs with audit_all.js) on all 31 pages at 320 and 1000 px, details closed and open, 124 runs: 0 violations; 1 page with overflow at 320 px (Ch25.S1, flag B1). The port-8770 server was not reachable, so a temporary server on 127.0.0.1:8793 served the project folder and was stopped afterward; axe.min.js was copied into html/ and removed. tools/v2_reflow_check.py on all 31 pages: 1 page-level overflow, FAIL 1, OVERHANG 2, OK-SCROLL 9. The v1 build (book/html, Ch25, Ch25.S1-S4, Sx1, Sx2) gives FAIL 0, OVERHANG 1 (the W(6,0,0,0,1) align on the solutions page, unchanged in v2) and the same OK-SCROLL figure data tables, so the FAIL and one OVERHANG are new, both in the new Derivation 25.1 (flags B1, B2). With the merged book CSS injected (--css 'math mtext {white-space: nowrap} @media (max-width:480px) {.ltx_equation math {font-size:1rem}}') the FAIL remains (334 px). Figures: SVGs match v1 once ids, hrefs and dates are stripped, except ch25_01_narrow.svg (the traced OS [139] label move), ch25_02_two.svg (one text y coordinate 186.6181 -> 186.618246, invisible) and ch25_02_ladder.svg/.csv (flag B3); all other CSVs match v1; the HTML figure data table of Fig. 25.5 matches the new CSV (1.134e-05 ... 2.407e-35). Alt texts of the chapter 119-160 characters, all unchanged from v1 (the 160-character alt of Fig. 25.2 is v1 text, not flagged); the changed long descriptions (fig-ch25-bol-grave; fig-ch25-par-two, fig-ch25-trr-qr, fig-ch25-ene-n2 and fig-ch25-ene-hydrogen through \\val) render. Literal Unicode in alt and long descriptions, no TeX residue. The cropped JPEG is 1200 x 1440 px as the changelog says. No color or palette change in the chapter. Regression: compare.py, 130 differences, 0 untraced.",
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "error",
+      "file": "sandboxes/v2c25/src/ch25_01.tex",
+      "line": 242,
+      "quote": "\\frac{\\partial\\ln W}{\\partial N_i}=(\\ln N+1)-(\\ln N_i+1)=-\\ln\\frac{N_i}{N},",
+      "problem": "The new display in Derivation 25.1 (D8) does not fit a 320 px screen: it is 366 px wide in the derivation box's 263 px column and widens Ch25.S1 to 396 px, so the page scrolls sideways (WCAG 1.4.10). Tool output: 'FAIL [closed+open] equation table.ltx_equation.ltx_eqn_table #Ch25.Ex15: widens the page; element 366 px (scroll 366, client 366, right edge 396), container 263 px (right edge 293), viewport 320 px'. With the merged book CSS it is still 334 px. axe also reports Ch25.S1 as the one page with overflow at 320 px.",
+      "rule": "figures_and_accessibility.md (320 px reflow); checker_build.md (equations reflow at 320 px, split at relation signs)",
+      "suggested_fix": "Break at both relation signs, with the left side alone on the first line (a break at the second sign only would leave a first line of about 290 px): '\\begin{align*} &\\frac{\\partial\\ln W}{\\partial N_i}\\\\ &\\quad=(\\ln N+1)-(\\ln N_i+1)\\\\ &\\quad=-\\ln\\frac{N_i}{N}, \\end{align*}'; rerun tools/v2_reflow_check.py on Ch25.S1.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c25/src/ch25_01.tex",
+      "line": 228,
+      "quote": "F=\\ln W-\\alpha\\sum_iN_i-\\beta\\sum_iN_i\\varepsilon_i.",
+      "problem": "The new display that defines F in Derivation 25.1 is 277 px wide in the box's 263 px column at 320 px; it stays inside the viewport but runs 14 px into the box padding. Tool output: 'OVERHANG [closed+open] equation table.ltx_equation.ltx_eqn_table #Ch25.Ex14: sticks out of div.ltx_para but stays inside the viewport; element 277 px (scroll 277, client 277, right edge 307), container 263 px (right edge 293), viewport 320 px'. Not present in v1 (new box).",
+      "rule": "checker_build.md (equations reflow at 320 px)",
+      "suggested_fix": "Break once before the second multiplier: '\\begin{align*} F&=\\ln W-\\alpha\\sum_iN_i\\\\ &\\quad-\\beta\\sum_iN_i\\varepsilon_i. \\end{align*}'; rerun tools/v2_reflow_check.py on Ch25.S1.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c25/figures/ch25_02_ladder.csv",
+      "line": 4,
+      "quote": "1,1.134e-05,0.2290",
+      "problem": "The figure data of Fig. 25.5 (vibrational populations) changed in the fourth figure of the nitrogen column (v1 1.135e-05 ... 2.433e-35, now 1.134e-05 ... 2.407e-35), with a regenerated SVG; the changelog lists only Fig. 25.2 as a changed figure. It follows from the traced change that P() now returns the unrounded value (compute/ch25/ch25_02.py:68-87, PC-031/D24: Theta_V of N2 is no longer rounded before the populations are computed); the plot looks the same, the v = 1 label (0.000011) is unchanged and the HTML data table matches the new CSV.",
+      "rule": "common.md 2 (no unexplained change)",
+      "suggested_fix": "Add to the PC-031 row for ch25_02.py:68-87: 'Fig. 25.5 CSV (nitrogen column) changes in the fourth figure; plot unchanged'. No source change.",
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "checker": "numbers",
+  "section": "20",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "05672ad60e3a7705ffdcfc4f38324076048aed66c4989a512f2f097447c54ba2",
+    "spec/formatting.md": "cac7f46d71128147999ee9be698ff968e8bcbb2cd57bd2ce297b814ad2c87421",
+    "spec/notation.md": "9dbec84246290b168810166024f03ca155f2a5ee6de2186585ce7f37759c146a",
+    "spec/figures_and_accessibility.md": "f0953a02d23e0c7aa88ec031aa548494f85091e37971942430fe509aeb4982cb",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05ea895c4a9f28b9b6c352079a2ba70cecf7224e4d1c921854",
+    "work/v2/prompts/checkers.md": "4210bccad23f3099e835cfb08e96574dad7c8f3e0da508fe9189f5e94482fc31",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "work/v2/decisions.md": "874794a355cf865b76eceb97b4adb52d38e10b275c2a0e48c22bdde6d037f087",
+    "process_diary_v2.md": "9ff7d27fe122d49d6733b7cf14d3821cdfce23e9fe5243d390e26f36bd62474a"
+  },
+  "summary": "Ran ch20_01-04.py in a scratch copy of sandboxes/v2c20 (compute, registry, src): all four compute/out files byte-identical to the sandbox's, and all six ch20 CSVs identical (only the ch20_03_scf.csv header differs from v1, as traced). Every value that differs from v1 is in the changelog and was recomputed independently: octatetraene and decapentaene gaps 2x2cos(4pi/9)=0.6946 -> 0.695 and 2x2cos(5pi/11)=0.5693 -> 0.569; C20.7 r=0.111/0.361=0.3075 -> 0.307, tail 0.0493 -> 0.049, limit -2.86167; C20.11 r=19.9/60.1=0.33111 -> 0.3311, tail 19.9^2/40.2=9.851 -> 9.9, limit 304.151 -> 304.2 mEh, 798.55 -> 799 kJ/mol; the printed r reproduces each printed tail; B3LYP minus CCSD(T), 76.4598-76.3322=127.6 mEh, still matches s204-b3-below; lead 0.2969/76.4=0.39%, unchanged; s203-w-fall 1.10 Eh and 30.0 eV; C20.8 slope -Ka/(2x)=-7.11e-3/(2x0.889e-3)=-4.0. Checked against the data: PC-284 (3-21G 12.99 eV is the closest HOMO estimate to 12.6 eV; STO-3G 10.68), PC-414 (B3LYP angle error -0.78 -> +0.04 deg, MP2 -0.45 -> -0.97 deg, bond errors 1.1 -> 0.3 and 0.1 pm). No number typed by hand in any changed line (script scan of every changed block after stripping val, ref and labels). The two new conceptual items carry no numbers. No hand-typed P20.n or C20.n anywhere, so the renumbering is safe. Regression: 89 differences, 6 UNTRACED, all bookkeeping (N1, N2); no value, equation, problem-solution pair or reference was lost.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "work/v2/changelog/ch20.md",
+      "line": 65,
+      "quote": "(the unused keys `s204-t1-hf-e`, `-mp2-e`, `-ccsd-e` follow the same format)",
+      "problem": "The regression report lists s204-t1-mp2-e (76.318658 -> 76.3187) and s204-t1-ccsd-e (76.324556 -> 76.3246) as UNTRACED because the changelog shortens their names. The change itself is right: neither key is used in any src file. It still counts against the gate's 0 untraced differences.",
+      "rule": "work/v2/prompts/common.md rule 2 (no unexplained change); lead gate (0 untraced)",
+      "suggested_fix": "Write the keys in full in that row: `s204-t1-hf-e`, `s204-t1-mp2-e`, `s204-t1-ccsd-e`.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "work/v2/changelog/ch20.md",
+      "line": 35,
+      "quote": "| D23 (pass 2) | ch20_02_solutions.tex:8, 22, 23, 26, 50, 77, 87, 90 |",
+      "problem": "The regression tool marks four more differences UNTRACED: the solutions prc-ch20-huc-bisect, chl-ch20-huc-ring and chl-ch20-huc-gap (comma-only changes, checked word by word, covered by this row but not matched to their item IDs), and the alt text of fig-ch20-hyb-walsh (the s201-fig-walsh-alt row names the key but not the figure). No value changed in any of them.",
+      "rule": "work/v2/prompts/common.md rule 2; lead gate (0 untraced)",
+      "suggested_fix": "Name the item IDs (`prc-ch20-huc-bisect`, `chl-ch20-huc-ring`, `chl-ch20-huc-gap`) in the D23 row for ch20_02_solutions.tex and `fig-ch20-hyb-walsh` in the s201-fig-walsh-alt row, then rerun compare.py.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "src/ch20_02_solutions.tex",
+      "line": 52,
+      "quote": "so the gap is twice the HOMO's $x$ ... $x=2\\cos(4\\pi/9)=\\val{s202-oc-x}$ ... gap $\\val{s202-oc-gap}|\\beta|$",
+      "problem": "Rounding the gap once (PC-031) is correct: 0.695 and 0.569. But the solution tells the reader that the gap is twice the printed x (0.347, 0.285), and doubling gives 0.694 and 0.570, so the printed step no longer reproduces the printed answer. C20.7 and C20.11 avoid the same mismatch by printing the ratio with a guard digit.",
+      "rule": "formatting.md §7 (rounded once; solutions keep the full justified precision)",
+      "suggested_fix": "Print s202-oc-x and s202-dp-x with a guard digit (0.3473, 0.2846) in this solution, as was done for s203-c2-rlast and s204-c3-r. Or leave it as is, since the rule is met.",
+      "confidence": "medium"
+    }
+  ]
+}

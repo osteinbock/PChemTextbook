@@ -1,0 +1,85 @@
+% Jablonski diagram, Section 23.2 (Figure 23.1 of the section, fig-ch23-flu-jablonski).
+% Schematic: energies are not to scale and carry no numbers; the order of the levels and the
+% kind of each arrow are the message. Radiative steps are straight garnet arrows, nonradiative
+% steps wavy slate arrows; every arrow carries a label (VR, IC, ISC defined in the caption).
+% One message: emission starts from the lowest level of S1 or T1, whatever level absorption reached.
+% Editor, 2026-11-15: drawn at column width (labels print at about 8.3 pt, state letters about
+% 9.3 pt); IC from S2 and ISC from S1 run horizontally to a level of the same energy, followed by
+% vibrational relaxation, as the text says; the wavy arrows down to S0 stand for a crossing
+% followed by relaxation (caption).
+\documentclass[border=3pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,
+  ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{unicode-math}
+\setmathfont{FiraMath-Regular.otf}% sans math, letters from the label font (OS 2026-11-11)
+\setmathfont[range=it/{latin,Latin}]{texgyreheros-italic.otf}
+\setmathfont[range=up/{latin,Latin,num}]{texgyreheros-regular.otf}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing}
+\definecolor{garnet}{HTML}{782F40}
+\definecolor{slate}{HTML}{2C2A29}
+\definecolor{slateB}{HTML}{565554}
+\newcommand{\labfont}{\fontsize{8.5}{10}\selectfont}
+\newcommand{\statefont}{\fontsize{9.5}{11}\selectfont}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\labfont,color=slate,
+  el/.style={line width=1.2pt,slate},
+  vib/.style={line width=0.45pt,slateB},
+  rad/.style={line width=0.9pt,garnet,-{Stealth[length=4pt,width=3.6pt]}},
+  nonrad/.style={line width=0.7pt,slate,-{Stealth[length=3.6pt,width=3.2pt]},
+    decorate,decoration={snake,amplitude=0.55mm,segment length=1.7mm,post length=1.6mm,
+    pre length=0.4mm}},
+  lab/.style={inner sep=1pt}]
+  % ---- electronic states (thick) with their vibrational levels (thin) ----
+  % S0: long, runs under T1 as well
+  \draw[el] (0,0) -- (7.0,0);
+  \foreach \y in {0.25,0.50,0.75} \draw[vib] (0,\y) -- (7.0,\y);
+  % S1, with one more vibrational level at the energy of S2, drawn to the right of S2
+  \draw[el] (0,4.6) -- (3.4,4.6);
+  \foreach \y in {4.95,5.30,5.65} \draw[vib] (0,\y) -- (3.4,\y);
+  \draw[vib] (1.95,6.0) -- (3.4,6.0);
+  % S2
+  \draw[el] (0,6.0) -- (1.15,6.0);
+  \foreach \y in {6.35,6.70} \draw[vib] (0,\y) -- (1.15,\y);
+  % T1: offset to the right and lower than S1; its top level has the energy of S1
+  \draw[el] (4.4,3.55) -- (7.0,3.55);
+  \foreach \y in {3.90,4.25,4.60} \draw[vib] (4.4,\y) -- (7.0,\y);
+  % ---- state labels ----
+  \node[anchor=east,font=\statefont] at (-0.08,0.0) {S$_0$};
+  \node[anchor=east,font=\statefont] at (-0.08,4.6) {S$_1$};
+  \node[anchor=east,font=\statefont] at (-0.08,6.0) {S$_2$};
+  \node[anchor=west,font=\statefont] at (7.08,3.55) {T$_1$};
+  \node[anchor=south] at (0.575,6.78) {singlets};
+  \node[anchor=south] at (5.7,4.66) {triplet};
+  % ---- energy axis ----
+  \draw[line width=0.6pt,slateB,-{Stealth[length=4pt,width=3.5pt]}] (-0.85,0) -- (-0.85,7.0);
+  \node[rotate=90,anchor=south,inner sep=2pt] at (-0.85,3.5) {Energy (schematic)};
+  % ---- absorption: from the lowest level of S0 to an upper level of S2 and of S1 ----
+  \draw[rad] (0.28,0) -- (0.28,6.35);
+  \draw[rad] (0.82,0) -- (0.82,5.30);
+  \node[rotate=90,lab] at (0.55,2.3) {Absorption};
+  % ---- internal conversion S2 -> S1 at constant energy, then vibrational relaxation in S1 ----
+  \draw[nonrad] (1.15,6.0) -- (1.95,6.0);
+  \node[anchor=south,lab] at (1.55,6.06) {IC};
+  \draw[nonrad] (2.30,6.0) -- (2.30,4.6);
+  \node[anchor=west,lab] at (2.42,5.825) {VR};
+  % ---- fluorescence S1 (lowest level) -> upper level of S0 ----
+  \draw[rad] (2.95,4.6) -- (2.95,0.50);
+  \node[rotate=90,lab] at (2.66,2.6) {Fluorescence};
+  % ---- internal conversion S1 -> S0 (crossing plus relaxation) ----
+  \draw[nonrad] (3.30,4.6) -- (3.30,0.75);
+  \node[anchor=west,lab] at (3.42,2.6) {IC};
+  % ---- intersystem crossing S1 -> T1 at constant energy, then vibrational relaxation in T1 ----
+  \draw[nonrad] (3.4,4.6) -- (4.4,4.6);
+  \node[anchor=south,lab] at (3.9,4.66) {ISC};
+  \draw[nonrad] (4.75,4.6) -- (4.75,3.55);
+  \node[anchor=west,lab] at (4.87,4.075) {VR};
+  % ---- phosphorescence T1 (lowest level) -> upper level of S0 ----
+  \draw[rad] (5.70,3.55) -- (5.70,0.25);
+  \node[rotate=90,lab] at (5.42,2.15) {Phosphorescence};
+  % ---- intersystem crossing T1 -> S0 (crossing plus relaxation) ----
+  \draw[nonrad] (6.45,3.55) -- (6.45,0.75);
+  \node[anchor=west,lab] at (6.57,2.15) {ISC};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,70 @@
+% Smoke test of the simplified-Chinese pilot (ZH-P, 2026-11-26): the book's \DocumentMetadata, babel
+% with the zh-Hans locale (linebreaking = c, LuaTeX), Noto Serif SC / Noto Sans SC as luaotfload
+% fallbacks of the book's TeX Gyre fonts (Latin, digits and math stay as in the English book),
+% \en{} with /Lang en-US, MathML tagging. The paragraph is a test text, not book content.
+% Build: lualatex smoke_zh.tex (twice); check: veraPDF --flavour ua2, check_smoke.py
+\DocumentMetadata{
+  lang        = zh-Hans,
+  pdfversion  = 2.0,
+  pdfstandard = ua-2,
+  tagging     = on,
+  tagging-setup = {math/setup=mathml-SE}
+}
+\documentclass[10pt,twocolumn,letterpaper,openany]{book}
+\usepackage{amsmath}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\directlua{
+  local p = "<tools>/fonts/noto-cjk/"
+  luaotfload.add_fallback("opchemzhrm", {"[" .. p .. "NotoSerifSC-Regular.otf]:mode=node;script=hani;language=ZHS;"})
+  luaotfload.add_fallback("opchemzhbf", {"[" .. p .. "NotoSerifSC-Bold.otf]:mode=node;script=hani;language=ZHS;"})
+  luaotfload.add_fallback("opchemzhsf", {"[" .. p .. "NotoSansSC-Regular.otf]:mode=node;script=hani;language=ZHS;"})
+  luaotfload.add_fallback("opchemzhsfbf", {"[" .. p .. "NotoSansSC-Bold.otf]:mode=node;script=hani;language=ZHS;"})
+}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,
+  BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,
+  UprightFeatures={RawFeature={fallback=opchemzhrm}},ItalicFeatures={RawFeature={fallback=opchemzhrm}},
+  BoldFeatures={RawFeature={fallback=opchemzhbf}},BoldItalicFeatures={RawFeature={fallback=opchemzhbf}}]
+\setsansfont{texgyreheros}[Extension=.otf,Scale=0.92,UprightFont=*-regular,
+  BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,
+  UprightFeatures={RawFeature={fallback=opchemzhsf}},ItalicFeatures={RawFeature={fallback=opchemzhsf}},
+  BoldFeatures={RawFeature={fallback=opchemzhsfbf}},BoldItalicFeatures={RawFeature={fallback=opchemzhsfbf}}]
+\setmathfont{texgyretermes-math.otf}
+\usepackage[american]{babel}
+\babelprovide[import=zh-Hans,main]{chinese}
+\directlua{dofile("../zh_spaces.lua")}
+\directlua{dofile("../zh_punct.lua")}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{pdftitle={物理化学：冒烟测试}}
+\ExplSyntaxOn
+\NewDocumentCommand\en{m}{\mode_leave_vertical:\tag_mc_end_push:
+  \tag_struct_begin:n{tag=Span,lang=en-US}\tag_mc_begin:n{}\foreignlanguage{american}{#1}%
+  \tag_mc_end:\tag_struct_end:\tag_mc_begin_pop:n{}}
+\ExplSyntaxOff
+% line check: a line that starts with a closing mark or ends with an opening mark is counted
+\directlua{dofile("check_lines.lua")}
+\newcommand{\para}{%
+阿伦尼乌斯方程把速率常数 $k$ 与温度 $T$ 联系起来：$k = A\exp(-E_\mathrm{a}/RT)$，其中 $A$ 是指前因子，$E_\mathrm{a}$ 是活化能，$R$ 是摩尔气体常数。以 $\ln k$ 对 $1/T$ 作图（即阿伦尼乌斯图，\en{Arrhenius plot}），得到一条直线，其斜率等于 $-E_\mathrm{a}/R$。如果在 300 K 和 310 K 两个温度下测得速率常数，就可以从两点直接求出活化能。温度升高十度，许多反应的速率大约增加一倍；这一经验规则只在活化能约为 50 kJ mol$^{-1}$ 的反应中才近似成立。“活化能”这个词指的是什么？‘单引号’——破折号……省略号，范特·霍夫；英文引号 \en{“Arrhenius”—a dash…}。它是反应物越过能垒所需的能量，《物理化学》各章都会用到它，例如 \textbf{反应速率}、\textsf{过渡态}、\textsf{\textbf{碰撞理论}} 和 \emph{强调的文字}。}
+\begin{document}
+\chapter{活化能与阿伦尼乌斯图}
+\section{冒烟测试段落}
+\para
+
+源文件中的换行
+出现在两个汉字之间时，不应产生多余的空格。
+
+\begin{equation}
+  \ln k = \ln A - \frac{E_\mathrm{a}}{R}\,\frac{1}{T}
+\end{equation}
+
+\noindent\begin{minipage}{0.83\linewidth}\para\end{minipage}
+
+\noindent\begin{minipage}{0.71\linewidth}\para\end{minipage}
+
+\noindent\begin{minipage}{0.62\linewidth}\para\end{minipage}
+
+\noindent\begin{minipage}{0.53\linewidth}\para\end{minipage}
+
+\noindent\begin{minipage}{0.47\linewidth}\para\end{minipage}
+\end{document}

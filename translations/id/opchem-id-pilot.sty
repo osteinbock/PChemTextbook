@@ -1,0 +1,78 @@
+%=====================================================================
+%  opchem-id-pilot.sty: the PILOT watermark of the Indonesian pilot (shared brief, OS 2026-11-26).
+%  ID-P, 2026-11-26. Loaded by opchem-id.sty (book pages) and by cover/cover_id.tex (the cover).
+%  \opchemidpilotmark, given anywhere on a page, draws the word \opchemidwatermarkword (strings_id.
+%  WATERMARK) large, light and rotated in that page's background: behind every text of the page,
+%  marked as an artifact, so a screen reader does not read it and PDF/UA-2 accepts it (checked
+%  with veraPDF and tools/check_artifact.py). Its color, \opchemidwatermarkhex (strings_id.
+%  WATERMARK_COLOR, the palette's goldB), keeps every text color of the book at 4.5:1 or more
+%  where it sits on the mark (tools/watermark_contrast.py).
+%=====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{opchem-id-pilot}[2026/11/26 Indonesian pilot, PILOT watermark]
+\RequirePackage{xcolor}
+\RequirePackage{graphicx}
+\providecommand\opchemidwatermarkword{PILOT}
+\providecommand\opchemidwatermarkhex{E7DCC4}
+\definecolor{opchemidwatermark}{HTML}{\opchemidwatermarkhex}
+% size and angle: the word spans about 80 percent of the page diagonal on letter paper
+\providecommand\opchemidwatermarksize{150}
+\providecommand\opchemidwatermarkangle{52}
+% font: the book's sans bold (the cover sets its own, Inter Black)
+\providecommand\opchemidwatermarkfont{\sffamily\bfseries}
+\ExplSyntaxOn
+\box_new:N \l__opchemid_box
+\cs_new_protected:Npn \__opchemid_word:
+  {
+    \rotatebox { \opchemidwatermarkangle }
+      {
+        \fontsize { \opchemidwatermarksize } { \opchemidwatermarksize } \selectfont
+        \opchemidwatermarkfont \color { opchemidwatermark } \opchemidwatermarkword
+      }
+  }
+\cs_new_protected:Npn \__opchemid_drawmark:
+  {
+    \tag_mc_end_push:
+    \tag_mc_begin:n { artifact }
+    % the origin of the background picture is the page's top left corner; the word's box is
+    % centered on the page's middle by its own dimensions (\makebox(0,0) of a rotated box placed it
+    % off center on the small-print page, 2026-11-26)
+    \put ( 0 , 0 ) { \__opchemid_centered: }
+    \tag_mc_end:
+    \tag_mc_begin_pop:n { }
+  }
+\cs_new_protected:Npn \__opchemid_centered:
+  {
+    \hbox_set:Nn \l__opchemid_box { \__opchemid_word: }
+    \hbox_to_zero:n
+      {
+        \skip_horizontal:n { 0.5\paperwidth - 0.5\box_wd:N \l__opchemid_box }
+        \box_move_down:nn
+          { 0.5\paperheight + 0.5\box_ht:N \l__opchemid_box - 0.5\box_dp:N \l__opchemid_box }
+          { \box_use_drop:N \l__opchemid_box }
+        \tex_hss:D
+      }
+  }
+\NewDocumentCommand \opchemidpilotmark { }
+  { \AddToHookNext { shipout/background } { \__opchemid_drawmark: } }
+% \opchemidpilotmarkhere: the same mark drawn in the page content at the top of a page whose
+% margins are zero (the cover: after the art, before the title, so the mark lies on the art and
+% under the text). It takes no vertical space.
+\cs_new_protected:Npn \__opchemid_inline:
+  {
+    \tag_mc_end_push:
+    \tag_mc_begin:n { artifact }
+    % centered on the page's middle without the picture environment (the tagging code makes a
+    % picture a Figure, which would end the artifact; tested 2026-11-26)
+    \__opchemid_centered:
+    \tag_mc_end:
+    \tag_mc_begin_pop:n { }
+  }
+\NewDocumentCommand \opchemidpilotmarkhere { }
+  {
+    \par \nointerlineskip
+    \vbox_to_zero:n { \noindent \__opchemid_inline: \par \tex_vss:D }
+    \nointerlineskip
+  }
+\ExplSyntaxOff
+\endinput

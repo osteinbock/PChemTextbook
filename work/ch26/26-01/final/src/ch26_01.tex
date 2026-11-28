@@ -1,0 +1,382 @@
+% Section 26.1 The canonical ensemble (Part V wave, writer draft 2026-11-15).
+% Every number comes from compute/ch26/ch26_01.py through \val{s261-...}.
+\section{The canonical ensemble}\label{sec-ch26-canonical}
+\keyidea{A sample at fixed temperature has a canonical partition function $Q$, from which its
+energy follows as from $q$; for independent identical molecules $Q=q^N/N!$, because swapping two
+molecules makes no new state.}
+The kinetic energy of one argon atom in a gas at room temperature is far from fixed. Every
+collision changes it, and over many collisions it scatters about its mean of
+$\tfrac{3}{2}k_\mathrm{B}T$ (Eq.~\ref{eq-ch01-spd-ke}) with a root-mean-square spread of
+\val{s261-one-pct}\% of that mean. Yet a calorimeter that heats a mole of argon finds one definite
+energy, and from Chapter~2 on we have treated the internal energy $U$ as a property of the sample
+with a single value. Both observations are true. Chapter~25 followed one molecule in contact with a
+bath; a real gas, however, is a crowd whose members trade energy with one another at every
+collision. We reconcile the two observations by treating the whole sample as Chapter~25 treated a
+single molecule.
+
+We imagine the sample, at fixed volume and temperature, as one of many copies in a large bath. Each
+copy is in each of its own states with a probability proportional to the Boltzmann factor of that
+state's energy. The sum of these factors is the partition function of the sample, and its energy
+follows from it by one derivative. The spread of that energy relative to its mean falls with the
+size of the sample and is far below anything measurable for a mole, which is why thermodynamics can
+speak of \emph{the} energy. For molecules that do not
+interact, the partition function of the sample is built from the molecular one, with a factor $1/N!$
+when the molecules are identical. Interactions enter through the potential energy of each pair of
+molecules, and from there comes the second virial coefficient of Section~\ref{sec-ch01-real}.
+
+\subsection{Copies of a sample}
+
+A state of a whole sample is a list of the states of all its molecules, together with the energy
+they share through their interactions. We write $E_i$ for the energy of state $i$ of the sample and
+keep $\varepsilon_i$ for the levels of a single molecule, as in Chapter~25. Even a small sample has
+vastly more states than one molecule. If each of $N$ molecules could be in only two states, the
+sample would already have $2^N$ of them, the count of Section~\ref{sec-ch04-spontaneous}. For a mole,
+$2^N$ written out would have $\val{s261-digits-m}\times10^{\val{s261-digits-e}}$ digits, and a molecule
+of a gas has far more than two states within reach (Section~\ref{sec-ch25-transrot}).
+
+To find how likely each of these states is, we use an imagined collection. An \term{ensemble} is an
+imagined collection of a large number $\mathcal{N}$ of copies of the sample, each with the same $N$, $V$, and $T$,
+and each free to be in any of its states. In the \term{canonical ensemble} every copy is in thermal
+contact with the others. The copies exchange energy but not molecules, and together they act as the
+bath for any one of them. Ensembles of isolated copies, or of copies that also exchange molecules,
+suit other questions; this book needs only the canonical one.
+
+The copies are a device for counting, not a claim about the laboratory. A real sample in a
+thermostat is a single system that passes through its states one after another as its molecules
+collide. Statistical mechanics assumes that, over a long enough time, it spends a fraction of the
+time in each state equal to the fraction of the copies that are in that state at any one instant. The assumption is rarely
+proved for a real system and is justified by the success of what follows from it. It lets us replace
+an average over time, which is hard to compute, by an average over copies, which is a count.
+
+The ratio of the populations of two molecular states came, in Section~\ref{sec-ch25-boltzmann}, from
+the count of microstates of the surroundings. A molecule that takes the energy $\Delta\varepsilon$
+from its surroundings lowers their count by the factor $\exp(-\Delta\varepsilon/k_\mathrm{B}T)$. We now
+apply the same argument to one copy in the bath of all the others. A copy moving from state $j$ to
+state $i$ takes $E_i-E_j$ from the bath, so the numbers of copies $\mathcal{N}_i$ and
+$\mathcal{N}_j$ in the two states stand in the ratio
+\[
+  \frac{\mathcal{N}_i}{\mathcal{N}_j}=\mathrm{e}^{-\beta(E_i-E_j)},
+\]
+with $\beta=1/k_\mathrm{B}T$ (Section~\ref{sec-ch25-boltzmann}). Nothing in the argument needed the
+copy to be small. It needed only the bath to be large, and the other copies make it as large as we
+like.
+
+\subsection{The partition function of a sample}
+
+Because the argument fixes only ratios, the fraction of copies in state $i$ is its Boltzmann factor
+divided by the sum of all of them. That sum,
+\begin{equation}
+  Q=\sum_i\mathrm{e}^{-\beta E_i},
+  \label{eq-ch26-can-Q}
+\end{equation}
+is the \term{canonical partition function}. It is a sum over the states of the whole sample, not over
+the states of one molecule, and it plays the role that the molecular partition function $q$ played
+in Section~\ref{sec-ch25-partition}. The fraction of copies in state $i$ is
+$\mathrm{e}^{-\beta E_i}/Q$, and these fractions add up to 1. Read as $q$ was, $Q$ counts the states
+of the sample that are effectively within reach at the temperature $T$.
+
+The energy of the sample is the average over the copies, each state weighted by the fraction of
+copies in it,
+\[
+  U=\langle E\rangle=\frac{1}{Q}\sum_iE_i\,\mathrm{e}^{-\beta E_i}.
+\]
+The sum is a derivative in disguise. Differentiating $\mathrm{e}^{-\beta E_i}$ with respect to $\beta$
+brings down the factor $-E_i$, so the sum equals $-\partial Q/\partial\beta$. By the chain rule
+(Eq.~\ref{eq-ch00-clc-chain}), $(1/Q)\,\partial Q/\partial\beta=\partial\ln Q/\partial\beta$,
+because the derivative of $\ln Q$ with respect to $Q$ is $1/Q$. The energy is therefore
+\begin{equation}
+  U=\langle E\rangle=-\left(\frac{\partial\ln Q}{\partial\beta}\right)_V.
+  \label{eq-ch26-can-U}
+\end{equation}
+For one molecule, Section~\ref{sec-ch25-energy} found the mean energy as $-\mathrm{d}\ln q/\mathrm{d}\beta$.
+The same rule now acts on the whole sample.
+
+\begin{mathnote}
+A partial derivative is the slope with respect to one variable while all the others are held fixed
+(Section~\ref{sec-ch02-dependence}). Here $Q$ depends on $\beta$ and, through the energies $E_i$, on
+the volume and the number of molecules. The subscript $V$ says that the energies stay as they are
+while $\beta$ changes. The volume matters because the energy levels of a particle in a box move
+when the box changes size (Eq.~\ref{eq-ch15-box-energy}), and with them every $E_i$.
+\end{mathnote}
+
+As the temperature falls toward zero, $\beta$ grows without limit, and the Boltzmann factor of the
+lowest state of the sample outweighs all the others. Every copy then sits in that state, $Q$ shrinks
+to that single term, and $U$ approaches the energy of the lowest state. As the temperature rises, more
+and more states share the copies, $Q$ grows (with energies counted from the lowest state, as in
+Section~\ref{sec-ch25-partition}), and $U$ rises with it.
+
+\subsection{Why the energy is sharp}
+
+The copies do not all have the energy $U$; their energies scatter about it, and the size of the
+scatter decides whether a sample has a definite energy at all. We measure it by the variance, the
+mean of $(E-U)^2$ over the copies, and by its square root, the root-mean-square spread
+$\Delta E_\mathrm{rms}$. Because $U$ is a constant equal to $\langle E\rangle$, the variance is
+$\langle E^2\rangle-2U\langle E\rangle+U^2$ ${}=\langle E^2\rangle-\langle E\rangle^2$. One more
+derivative gives it. We write $U$ as the product of $\sum_iE_i\,\mathrm{e}^{-\beta E_i}$ and $1/Q$ and differentiate it by
+the product rule. The first term is $-\sum_iE_i^2\,\mathrm{e}^{-\beta E_i}/Q=-\langle E^2\rangle$. In
+the second, the derivative of $1/Q$ is $U/Q$, which multiplies a sum equal to $UQ$ and gives $U^2$.
+Together, $(\partial U/\partial\beta)_V=-\langle E^2\rangle+U^2$, and with $U=\langle E\rangle$,
+\begin{align}
+  \langle E^2\rangle-\langle E\rangle^2&=-\left(\frac{\partial U}{\partial\beta}\right)_V\notag\\
+  &=k_\mathrm{B}T^2C_V,
+  \label{eq-ch26-can-fluct}
+\end{align}
+where $C_V=(\partial U/\partial T)_V$ is the heat capacity of the sample at constant volume
+(Eq.~\ref{eq-ch02-cap-cv}).
+
+\begin{mathnote}
+The product rule of Section~\ref{sec-ch00-calculus} differentiates a product as the derivative of the
+first factor times the second plus the first factor times the derivative of the second. The chain
+rule, used above for Eq.~\ref{eq-ch26-can-U}, also differentiates $1/Q$. The derivative of $1/Q$ with
+respect to $Q$ is $-1/Q^2$, so $\partial(1/Q)/\partial\beta=-(1/Q^2)\,\partial Q/\partial\beta$, and with
+$\partial Q/\partial\beta=-UQ$ this is $U/Q$. In the second line of Eq.~\ref{eq-ch26-can-fluct},
+$\beta=1/k_\mathrm{B}T$ gives $\mathrm{d}\beta/\mathrm{d}T=-1/k_\mathrm{B}T^2$, so its reciprocal is
+$\mathrm{d}T/\mathrm{d}\beta=-k_\mathrm{B}T^2$, and
+$\partial U/\partial\beta=(\partial U/\partial T)(\mathrm{d}T/\mathrm{d}\beta)$
+${}=-k_\mathrm{B}T^2(\partial U/\partial T)_V$.
+\end{mathnote}
+
+The scatter of the energy is thus tied to a measured property, the heat capacity. A sample
+whose energy climbs steeply with temperature has many ways to take up energy. Accordingly, its
+energy also wanders widely at a fixed temperature. Both $U$ and $C_V$ grow in proportion to $N$, so
+$\Delta E_\mathrm{rms}$ grows only as $N^{1/2}$, and the relative spread $\Delta E_\mathrm{rms}/U$
+falls as $N^{-1/2}$. For a monatomic ideal gas, $U=\tfrac{3}{2}Nk_\mathrm{B}T$
+(Eq.~\ref{eq-ch01-spd-ke} and Section~\ref{sec-ch25-energy}) and $C_V=\tfrac{3}{2}Nk_\mathrm{B}$, so
+\[
+  \frac{\Delta E_\mathrm{rms}}{U}=\left(\frac{2}{3N}\right)^{1/2}
+\]
+exactly. For a single atom this is the \val{s261-one-pct}\% of the opening paragraph.
+
+For this gas the whole distribution of the energy over the copies is known, not only its width. The
+number of states with energy up to $E$ grows as $E^{3N/2}$, one factor $E^{1/2}$ for each of the $3N$
+components of the atoms' momenta. The number of states between $E$ and $E+\mathrm{d}E$ is the slope
+of this count times $\mathrm{d}E$, proportional to $E^{3N/2-1}\,\mathrm{d}E$, and each of them
+carries the factor $\mathrm{e}^{-\beta E}$. The probability density of the energy is therefore
+proportional to $E^{3N/2-1}\mathrm{e}^{-\beta E}$. Figure~\ref{fig-ch26-can-spread} shows it for four values of
+$N$, chosen to span three powers of ten. The peak sits close to the mean and narrows as $N^{-1/2}$, so a
+thousandfold increase in $N$ makes it about \val{s261-fig-ratio} times narrower. The same narrowing
+appeared in Figure~\ref{fig-ch04-spo-narrow} for the positions of molecules in a box; here it
+governs their energy.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch26_01_spread}{\val{s261-fig1-alt}}{\val{s261-fig1-long}}
+  \caption{The energy of a sample in a bath narrows to a sharp value as the sample grows.
+  Probability density of the energy $E$ of a monatomic ideal gas of $N$ atoms in the canonical
+  ensemble, against $E/U$, for $N=\val{s261-fig-N10}$ (solid), \val{s261-fig-N100} (dashed),
+  \val{s261-fig-N1000} (dash-dot), and \val{s261-fig-N10000} (dotted); computed from the density
+  $E^{3N/2-1}\mathrm{e}^{-\beta E}$ that holds for this gas, each curve scaled to a peak height of
+  1. The relative root-mean-square spreads are \val{s261-fig-rel10}, \val{s261-fig-rel100},
+  \val{s261-fig-rel1000}, and \val{s261-fig-rel10000}.}
+  \label{fig-ch26-can-spread}
+\end{figure}
+
+This is why thermodynamics may speak of the energy of a sample at fixed temperature. A sample in a
+bath and an isolated sample with the same mean energy differ only by a spread far below anything a
+measurement can resolve, so for a macroscopic sample the two descriptions give the same properties. In a gas of \val{s261-fig-N1000} atoms, by contrast, the spread is
+\val{s261-fig-rel1000-pct}\% of $U$, and one such sample watched over time shows it as an energy that
+wanders about its mean.
+
+\begin{example}{How sharp is the energy of a mole of argon?}
+\label{ex-ch26-can-argon}
+A mole of argon is held at \SI{\val{s261-ex-T}}{\kelvin} in a rigid container. Calculate the
+root-mean-square spread of its energy over the canonical ensemble, in joules and as a fraction of
+its energy $U$.
+
+\step{Method} Use Eq.~\ref{eq-ch26-can-fluct} with the heat capacity of one mole, and
+$U=\tfrac{3}{2}nRT$ for a monatomic gas.
+
+\step{Answer} The tabulated molar heat capacity of argon at this temperature and
+\SI{\val{s261-p0}}{\bar} is $C_{V,\mathrm{m}}=\val{s261-ex-cv}\ \mathrm{J\,K^{-1}\,mol^{-1}}$,
+within \val{s261-ex-cvdiff-pct}\% of $\tfrac{3}{2}R=\val{s261-ex-cvid}\
+\mathrm{J\,K^{-1}\,mol^{-1}}$, so one mole has $C_V=\SI{\val{s261-ex-cv}}{\joule\per\kelvin}$. The
+variance is
+\begin{align*}
+  k_\mathrm{B}T^2C_V&=(\val{s261-kB-m}\times10^{\val{s261-kB-e}}\ \mathrm{J\,K^{-1}})\\*
+  &\quad\times(\SI{\val{s261-ex-T}}{\kelvin})^2\\*
+  &\quad\times\SI{\val{s261-ex-cv}}{\joule\per\kelvin}\\*
+  &=\val{s261-ex-var-m}\times10^{\val{s261-ex-var-e}}\ \mathrm{J^2},
+\end{align*}
+and its square root is
+$\Delta E_\mathrm{rms}=\val{s261-ex-rms-m}\times10^{\val{s261-ex-rms-e}}\ \mathrm{J}$. With
+$R=\val{s261-R4}\ \mathrm{J\,K^{-1}\,mol^{-1}}$, the energy is $U=\tfrac{3}{2}nRT$
+${}=\SI{\val{s261-ex-U}}{\joule}$, so
+$\Delta E_\mathrm{rms}/U=\val{s261-ex-rel-m}\times10^{\val{s261-ex-rel-e}}$, in agreement with
+$(2/3N_\mathrm{A})^{1/2}$ ${}=\val{s261-ex-relf-m}\times10^{\val{s261-ex-relf-e}}$. To see the
+spread, a calorimeter would have to read the energy of the mole to \val{s261-ex-digits} significant
+figures. In absolute terms the spread is not small, about
+$\val{s261-ex-rmskT-m}\times10^{\val{s261-ex-rmskT-e}}$ times $k_\mathrm{B}T$, the energy scale of
+one atom; it is small only next to $U$. The sample is sharp because it is large, not because its
+atoms are calm.
+
+\vspace{0.5\baselineskip}
+\step{Your turn} A copper cluster of \val{s261-yt-N} atoms, about \SI{\val{s261-yt-d}}{\nano\metre}
+across, sits in a gas at \SI{\val{s261-ex-T}}{\kelvin}. Take $C_V$ from the molar heat capacity of
+bulk copper, $\val{s261-yt-cp}\ \mathrm{J\,K^{-1}\,mol^{-1}}$. Find $\Delta E_\mathrm{rms}$ in units of
+$k_\mathrm{B}T$ and as a fraction of the thermal energy $3Nk_\mathrm{B}T$ of the Dulong--Petit solid
+(Eq.~\ref{eq-ch13-dis-dulong}). [Answer: $\val{s261-yt-ratio}\,k_\mathrm{B}T$, or
+$\val{s261-yt-rms-m}\times10^{\val{s261-yt-rms-e}}\ \mathrm{J}$; \val{s261-yt-rel-pct}\% of
+$3Nk_\mathrm{B}T$, about $10^{\val{s261-yt-factor}}$ times the relative spread of the mole of argon]
+\end{example}
+
+\subsection{Independent molecules}
+
+The smallest case shows how $Q$ is built from $q$. Two molecules sit on two fixed sites, and each has
+one state of energy 0 and one of energy $\varepsilon$, so that $q=1+\mathrm{e}^{-\beta\varepsilon}$.
+The pair has four states, with energies 0, $\varepsilon$, $\varepsilon$, and $2\varepsilon$, because
+either molecule can be the excited one. The sum of Eq.~\ref{eq-ch26-can-Q} is then
+$Q=1+2\mathrm{e}^{-\beta\varepsilon}+\mathrm{e}^{-2\beta\varepsilon}$, which is
+$(1+\mathrm{e}^{-\beta\varepsilon})^2=q^2$.
+
+When the molecules do not interact, the energy of a state of the sample is the sum of the energies of
+its molecules, $E=\varepsilon_a+\varepsilon_b+\cdots$, with one term for each molecule. The Boltzmann
+factor of a sum is a product, $\mathrm{e}^{-\beta\varepsilon_a}\,\mathrm{e}^{-\beta\varepsilon_b}\cdots$.
+The sum over the states of the sample then splits into one sum per molecule, provided that each
+molecule's state can be chosen independently of the others. This condition holds for molecules that
+can be told apart by where they sit, such as the atoms on the sites of a crystal in the Einstein
+model of Section~\ref{sec-ch13-discrete}. Every list of their molecular states is a
+different state of the sample, and
+\begin{equation}
+  Q=q^N
+  \label{eq-ch26-can-dist}
+\end{equation}
+for $N$ distinguishable, independent molecules. In the Einstein model each atom vibrates as three
+independent oscillators of one frequency, so the crystal has $Q=q_\mathrm{V}^{3N}$, where
+$q_\mathrm{V}$ is the vibrational partition function of Section~\ref{sec-ch25-partition}.
+Applied to this $Q$, Eq.~\ref{eq-ch26-can-U} gives $3N$ times the mean energy of one oscillator, and
+its slope against temperature is Einstein's heat capacity, Eq.~\ref{eq-ch13-dis-einstein}.
+
+Identical molecules that move freely through a gas are another matter. Swapping two of them gives
+the same state of the sample, because identical particles cannot be told apart
+(Section~\ref{sec-ch18-pauli}). A gas has no labels like the molecules A to D of
+Section~\ref{sec-ch04-spontaneous}. When the molecules occupy different molecular states, the product
+$q^N$ counts their state once for each of the $N!$ orders in which they can be assigned, so
+\begin{equation}
+  Q=\frac{q^N}{N!}
+  \label{eq-ch26-can-indist}
+\end{equation}
+for $N$ identical, independent molecules (Derivation~\ref{der-ch26-can-indist}). The condition is
+that two molecules almost never share one molecular state. It holds in an ordinary gas, because the
+number of translational states within reach, $q_\mathrm{T}=V/\Lambda^3$, is enormous compared with
+the number of molecules (Section~\ref{sec-ch25-transrot}; \ref{prc-ch26-can-crowding} shows where it
+fails).
+
+\begin{derivation}{$Q$ for identical molecules that do not interact}
+\label{der-ch26-can-indist}
+We assume that the molecules do not interact, so that the energy of the sample is the sum of the
+molecular energies, and that the molecular states within reach far outnumber the molecules. For two
+molecules, with $a$ and $b$ running over the molecular states,
+\begin{align*}
+  q^2&=\sum_a\mathrm{e}^{-\beta\varepsilon_a}\sum_b\mathrm{e}^{-\beta\varepsilon_b}\\
+  &=\sum_a\sum_b\mathrm{e}^{-\beta(\varepsilon_a+\varepsilon_b)}.
+\end{align*}
+The double sum has one term for every ordered pair $(a,b)$. A pair with $a\neq b$ appears twice, as
+$(a,b)$ and $(b,a)$, but for identical molecules both describe one state of the sample, one molecule
+in $a$ and one in $b$. A pair with $a=b$ appears once, which is right for particles of integer spin;
+for particles of half-odd spin, which Section~\ref{sec-ch18-pauli} keeps out of a shared state, the
+term should not appear at all. Dividing by $2=2!$ corrects the first kind of term and miscounts the
+second.
+
+For $N$ molecules in $N$ different molecular states, $q^N$ contains all $N!$ ways of assigning the
+molecules to these states ($N!$ counts the orders of $N$ objects, Section~\ref{sec-ch04-spontaneous}),
+and every one of them describes the same state of the sample. Dividing by $N!$ counts each such state
+once. The terms with two or more molecules in one molecular state are now miscounted, but under the
+second assumption they make up a negligible part of the sum, and
+$Q=q^N/N!$. Every factor is a sum of exponentials of pure numbers, so $Q$ is a pure number, as a
+count of states must be.
+\end{derivation}
+
+The factor $1/N!$ belongs to the sample, not to any one kind of motion. A molecule of a gas also
+rotates and vibrates, and its partition function factors into translational, rotational, vibrational,
+and electronic parts (Section~\ref{sec-ch25-transrot}). The sample still needs only one $N!$, because
+it is the swapping of whole molecules that makes no new state. For a gas of diatomic molecules,
+$Q=(q_\mathrm{T}q_\mathrm{R}q_\mathrm{V}q_\mathrm{E})^N/N!$, with the $N!$ written once.
+
+\begin{mathnote}
+The logarithm of a power is the exponent times the logarithm, $\ln q^N=N\ln q$ (the Math note of
+Section~\ref{sec-ch04-spontaneous}), so Eq.~\ref{eq-ch26-can-indist} gives $\ln Q=N\ln q-\ln N!$. For
+large $N$, Stirling's approximation $\ln N!\approx N\ln N-N$ (Section~\ref{sec-ch07-ideal}) turns this
+into $N\ln q-N\ln N+N$, and $\ln a-\ln b=\ln(a/b)$ joins the first two terms.
+\end{mathnote}
+
+The result,
+\[
+  \ln Q=N\ln\frac{q}{N}+N,
+\]
+grows in proportion to $N$ when $q$ grows in proportion to $V$, as $q_\mathrm{T}$ does, because $q/N$
+then depends only on the volume per molecule. A sample twice as large at the same density has twice
+the $\ln Q$, just as it has twice the volume and twice the energy. Without the $N!$, $\ln Q=N\ln q$ would grow
+faster than $N$, because $\ln q$ itself grows with the volume.
+
+\begin{misconception}
+\textit{It is tempting to think that the $N!$ in $Q$ is a bookkeeping trick that changes nothing that
+can be measured.} Take two equal samples of one gas, each of $N$ molecules in a volume $V$ at the same
+temperature, and remove the wall between them. Nothing measurable changes. Without the $N!$, however,
+$\ln Q$ of the joined sample is $2N\ln(2q)$, because $q$ doubles with the volume. The two halves had
+$2N\ln q$, so $\ln Q$ would jump by $2N\ln2$. With the $N!$, Stirling's approximation gives
+$2N\ln(2q/2N)+2N$, exactly twice $N\ln(q/N)+N$, and nothing changes. Every property built from
+$\ln Q$ would otherwise depend on whether we imagine the wall. The entropy of
+Section~\ref{sec-ch26-entropy} is built from $k_\mathrm{B}\ln Q$; without the $N!$, joining two
+one-mole samples of the same gas would raise it by the entropy of mixing of
+Eq.~\ref{eq-ch07-idl-smix}, \SI{\val{s261-mc-smix}}{\joule\per\kelvin}, a gain no measurement finds.
+\end{misconception}
+
+\subsection{Molecules that interact}
+
+Real molecules attract and repel one another, and the energy of a state of the sample then includes
+the potential energy of every pair. The sum over states no longer splits into one sum per molecule,
+because the energy that goes with one molecule's position depends on where all the others are. In
+the classical limit, which suits argon, the motions of a monatomic gas still separate from the
+positions. In $q_\mathrm{T}^N/N!=V^N/(N!\,\Lambda^{3N})$, the factor $V^N$ is then replaced by the
+integral of the Boltzmann factor of the total potential energy over the positions of all the
+molecules. Without
+interactions that factor is 1 everywhere, and the integral returns $V^N$.
+
+At low density only pairs of molecules matter, and the integral can be expanded in powers of the
+density. The first correction to the ideal gas is the second virial coefficient of
+Eq.~\ref{eq-ch01-rea-virial}. It depends only on the pair potential $E_\mathrm{p}(r)$, the potential
+energy of two molecules whose centers are a distance $r$ apart (Figure~\ref{fig-ch01-rea-potential}),
+\begin{align}
+  B(T)&=-2\pi N_\mathrm{A}\notag\\
+  &{}\times\int_0^\infty\left(\mathrm{e}^{-\beta E_\mathrm{p}}-1\right)r^2\,\mathrm{d}r.
+  \label{eq-ch26-can-virial}
+\end{align}
+The expansion itself is beyond this section, but the integrand can be read at once. Where the
+repulsive wall makes $E_\mathrm{p}$ large and positive, the Boltzmann factor is nearly 0 and the
+term in parentheses is $-1$. That region adds a positive excluded volume to $B$, nearly the same at
+every temperature. Where the well attracts, the factor exceeds 1, the term in parentheses is
+positive, and $B$ falls. It falls more at
+low temperature, where the factor is largest. The two contributions cancel at the Boyle temperature of
+Figure~\ref{fig-ch01-rea-boyle}, which we can now trace to the shape of the potential. A measurement of
+$B$, made by compressing a gas, accordingly reports on the forces between two of its molecules.
+
+A common model for that shape is the Lennard-Jones potential, a steep repulsion that falls as
+$r^{-12}$ and an attraction that falls as $r^{-6}$, with a well depth and a size as its two parameters
+(\ref{chl-ch00-clc-lj}). Fitting both by least squares to the \val{s261-bt-n} values of $B$ for
+argon behind Figure~\ref{fig-ch01-rea-boyle} gives a size of \SI{\val{s261-lj-sig}}{\pico\metre} and a
+well depth of $k_\mathrm{B}\times\SI{\val{s261-lj-ek}}{\kelvin}$. With these two numbers,
+Eq.~\ref{eq-ch26-can-virial} follows all \val{s261-bt-n} values within
+\SI{\val{s261-lj-max}}{\centi\metre\cubed\per\mole} from \SI{\val{s261-bt-Tmin}}{\kelvin} to
+\SI{\val{s261-bt-Tmax}}{\kelvin} and crosses zero at \SI{\val{s261-lj-tb}}{\kelvin}, where the data
+do at \SI{\val{s261-tb-data}}{\kelvin} (Figure~\ref{fig-ch26-can-virial}). The fit shows that a steep
+wall and an $r^{-6}$ well are enough to carry $B$ through its change of sign. It cannot test the
+potential, because its two parameters were chosen to match these very values. A test needs
+parameters fitted to another property. The set of \ref{chl-ch00-clc-lj}, a single published fit to
+argon's viscosity, has a well depth of only $k_\mathrm{B}\times\SI{\val{s261-v-ek}}{\kelvin}$, and
+\ref{chl-ch26-can-virial} shows that it puts the Boyle temperature far too low. That set serves the
+viscosity but not $B$.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch26_01_virial}{\val{s261-fig2-alt}}{\val{s261-fig2-long}}
+  \caption{A pair potential with two fitted parameters reproduces the second virial coefficient of
+  argon from \SI{\val{s261-bt-Tmin}}{\kelvin} to \SI{\val{s261-bt-Tmax}}{\kelvin}. Second virial
+  coefficient $B$ against temperature: values of
+  Section~\ref{sec-ch01-real} from densities given by a reference equation of state fitted to
+  measured data (open squares), and $B$ computed from Eq.~\ref{eq-ch26-can-virial} with a
+  Lennard-Jones potential whose size, \SI{\val{s261-lj-sig}}{\pico\metre}, and well depth,
+  $k_\mathrm{B}\times\SI{\val{s261-lj-ek}}{\kelvin}$, were fitted to these values (solid curve), so
+  the agreement is a property of the fit, not a test of the potential. The arrow marks the Boyle
+  temperature of the data.}
+  \label{fig-ch26-can-virial}
+\end{figure}

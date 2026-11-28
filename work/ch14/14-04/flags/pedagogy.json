@@ -1,0 +1,148 @@
+{
+  "checker": "pedagogy",
+  "section": "14.4",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/checker_pedagogy.md": "695aa8c44e54e4d991bcc4b785f2895fb8867b1252109384eb818068a5b65ba0",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "flags": [
+    {
+      "id": "P1",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s144/src/ch14_04_practice.tex",
+      "line": 31,
+      "quote": "A particle moving along $x$ is in the state $\\psi\\propto\\val{s144-p6-a}\\,\\mathrm{e}^{\\mathrm{i}kx}+\\val{s144-p6-b}\\,\\mathrm{e}^{-\\mathrm{i}kx}$ ... (a) Find the probabilities of the two outcomes ... (b) Find $\\langle p\\rangle$",
+      "problem": "Section 14.3's Worked example (ex-ch14-ope-two) uses the same state, coefficients 3 and 4 (s143-ex-a, s143-ex-b), and computes the same probabilities (0.36, 0.64) and the same <p> = -0.28 hbar k; prc-ch14-ope-beam repeats that calculation again. Parts (a) and (b) of P14.6 therefore reuse an earlier section's worked example, and only (c), the spread, is new. The item also has no physical context (\"A particle\").",
+      "rule": "work/book_map.md (never reuse an earlier section's worked example); agents/checker_pedagogy.md (practice in chemical questions); packet §2 (cite, do not restate, 14.1-14.3)",
+      "suggested_fix": "Either start from Example 14.x's results (\"For the electron of Example~\\ref{ex-ch14-ope-two}, ... find <p^2> and Delta p\") so the item trains only the spread, or give the script new coefficients and a context (an electron in a beam partly reflected at a barrier, for example). The writer note's assumption that 14.3's coefficients may differ does not hold.",
+      "confidence": "high"
+    },
+    {
+      "id": "P2",
+      "category": "math-scaffold",
+      "severity": "should-fix",
+      "file": "sandboxes/s144/src/ch14_04.tex",
+      "line": 74,
+      "quote": "Their scatter about the mean is the \\term{spread}, the standard deviation \\begin{equation} \\Delta A=\\left(\\langle A^2\\rangle-\\langle A\\rangle^2\\right)^{1/2}",
+      "problem": "The book never defines a standard deviation (only Section 11.2 uses the phrase for error bars), and the step from \"scatter about the mean\" to <A^2> - <A>^2 is skipped. The next paragraph then explains \"squaring the deviations before averaging them\", but no deviation A - <A> appears in Eq. 14.3, so a weak student cannot connect the explanation to the formula. The Worked example's Method and P14.6(c) both rest on this equation.",
+      "rule": "spec/style_guide.md §5a (never skip obvious algebra); agents/checker_pedagogy.md (no elementary step skipped)",
+      "suggested_fix": "Define the spread first as the root-mean-square deviation, (Delta A)^2 = <(A - <A>)^2>, then one line: expanding the square gives <A^2> - 2<A><A> + <A>^2 = <A^2> - <A>^2, because <A> is a constant that moves out of the average. The squaring-before-averaging sentence then attaches to a visible deviation. About 40 words; the section is below target.",
+      "confidence": "high"
+    },
+    {
+      "id": "P3",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s144/src/ch14_04.tex",
+      "line": 354,
+      "quote": "The shorthand pays off in derivations, where it keeps track of which function is conjugated. If $\\psi=\\sum_nc_n\\psi_n$ is written in the eigenfunctions of $\\hat{A}$, then $\\hat{A}\\psi_n=a_n\\psi_n$ turns $\\langle\\psi\\vert\\hat{A}\\vert\\psi\\rangle$ into a double sum",
+      "problem": "Section 14.3 already derives <A> = sum |c_n|^2 a_n with exactly this double sum (eq-ch14-ope-expect and the paragraph after it). Here it reads as a new result (\"the mean that rule 3 implies\") with no citation, so the student cannot tell it is the same derivation in shorthand. The step that makes the double sum, psi* = sum_m c_m* psi_m* with its own index m, is shown in 14.3 but not here, so a reader of this paragraph alone meets an unexplained second index.",
+      "rule": "packet §2 (cite, do not restate, 14.1-14.3); work/book_map.md (never teach again); spec/voice_textbook.md §6 item 5",
+      "suggested_fix": "Present it as a translation: \"The derivation of Eq.~\\ref{eq-ch14-ope-expect} in Section~\\ref{sec-ch14-operators} shows the payoff ...\", with the bra written once as sum_m c_m* <psi_m|, then the two lines. The point of the paragraph (the notation tracks the conjugation) stays.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P4",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s144/src/ch14_04.tex",
+      "line": 283,
+      "quote": "The rules work together even in the simplest case, a measurement of momentum on a free particle. Take a particle in a superposition of the two plane waves ... Rule 4 says that a second measurement made at once returns the same value again",
+      "problem": "Outside the table, this paragraph retells Section 14.3's Worked example and its paragraph on the second measurement (eigenvalues +/- hbar k, probabilities from the squared weights, an immediate repeat returns the same value). The packet allows restating 14.1-14.3 only inside the postulates table. Only the rule-5 sentence (a free plane wave is stationary, so its momentum stays sharp) is new.",
+      "rule": "packet §2 (cite, do not restate, 14.1-14.3, except in the postulates table); work/book_map.md",
+      "suggested_fix": "Keep the idea of reading one case through the five rows, but cite the case: \"For the electron of Example~\\ref{ex-ch14-ope-two}, rules 2 and 3 gave the two outcomes and their odds, and rule 4 the repeat; rule 5 adds that ...\". Two sentences instead of seven.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P5",
+      "category": "math-scaffold",
+      "severity": "should-fix",
+      "file": "sandboxes/s144/src/ch14_04_practice.tex",
+      "line": 37,
+      "quote": "(b) calculate $\\langle p^2\\rangle=\\int_{-\\infty}^{\\infty}\\psi\\,(-\\hbar^2\\,\\mathrm{d}^2\\psi/\\mathrm{d}x^2)\\,\\mathrm{d}x$, using the integrals $\\int_{-\\infty}^{\\infty}\\mathrm{e}^{-u^2}\\,\\mathrm{d}u=\\pi^{1/2}$ and ... (c) show that $\\langle p\\rangle=0$",
+      "problem": "The given integrals are in u, but the item does not say how to get from x to u; the solution uses the substitution x = 2^{1/2} sigma u with dx = 2^{1/2} sigma du, a scaled change of variable that no Math note in Chapters 0-14 teaches (14.2's challenge states its substitution in the question). The solution itself then finds that the two integrals are the normalization (1) and <x^2> = sigma^2, both already known from 14.2 and 14.3 (prc-ch14-ope-gauss). Part (c), <p> = 0, is 14.3's prc-ch14-ope-real again.",
+      "rule": "spec/style_guide.md §5a; agents/checker_pedagogy.md (steps a student cannot skip)",
+      "suggested_fix": "Either state the substitution in the question, as 14.2 does, or (simpler for a weak student) tell the reader to recognize the two integrals as the normalization and <x^2> = sigma^2 (Section 14.3), and drop the u-integrals. In (c), cite prc-ch14-ope-real for <p> = 0 instead of asking for it again.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P6",
+      "category": "math-scaffold",
+      "severity": "suggestion",
+      "file": "sandboxes/s144/src/ch14_04.tex",
+      "line": 45,
+      "quote": "Subtracting the second result from the first, the terms in $x\\,\\mathrm{d}f/\\mathrm{d}x$ cancel and $\\mathrm{i}\\hbar f$ remains, whatever $f$ is.",
+      "problem": "The subtraction involves a minus sign times -i hbar, the step most likely to trip a weak student; it is described in words but not written. The commutator expansion is the section's first Math note topic.",
+      "rule": "spec/style_guide.md §5a (never skip obvious algebra)",
+      "suggested_fix": "Write the line: x p f - p x f = -i hbar x df/dx + i hbar f + i hbar x df/dx = i hbar f (as aligned pieces split at the equals signs for reflow).",
+      "confidence": "medium"
+    },
+    {
+      "id": "P7",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s144/src/ch14_04.tex",
+      "line": 104,
+      "quote": "The same reasoning applies to any two observables, and the general form, which we also state without proof, ties the bound to the commutator,",
+      "problem": "No reasoning leading to Delta x Delta p >= hbar/2 has been shown (the relation is stated), so \"the same reasoning\" sends the student looking for an argument that is not on the page.",
+      "rule": "agents/checker_pedagogy.md (misreadings); spec/style_guide.md §5",
+      "suggested_fix": "\"The principle has a general form for any two observables, which we also state without proof; it ties the bound to the commutator,\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "P8",
+      "category": "math-scaffold",
+      "severity": "suggestion",
+      "file": "sandboxes/s144/src/ch14_04.tex",
+      "line": 117,
+      "quote": "Its mean momentum is zero, because $\\psi$ is real ... $\\langle[\\hat{x},\\hat{p}]\\rangle=\\mathrm{i}\\hbar$ in every normalized state",
+      "problem": "Two small facts are used without the clause that makes them traceable: that a real wavefunction has <p> = 0 is shown in Section 14.3 (prc-ch14-ope-real) but not cited here, and <iħ> = iħ follows because the commutator only multiplies by iħ and the integral of psi* psi is 1, which is not said.",
+      "rule": "agents/checker_pedagogy.md (each step that uses a rule names it)",
+      "suggested_fix": "\"because psi is real (Section~\\ref{sec-ch14-operators})\"; \"... = i hbar times the integral of psi* psi, which is 1 in every normalized state\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "P9",
+      "category": "math-scaffold",
+      "severity": "suggestion",
+      "file": "sandboxes/s144/src/ch14_04.tex",
+      "line": 198,
+      "quote": "gives \\SI{\\val{s144-ex-ke-ev}}{\\electronvolt}, or \\SI{\\val{s144-ex-ke-kjmol}}{\\kilo\\joule\\per\\mole} for a mole of electrons.",
+      "problem": "The molar value, which the comparison with bond energies after the example relies on, appears without its step (multiplying by the Avogadro constant and converting J to kJ), so a student cannot reproduce 328 kJ/mol from the printed numbers.",
+      "rule": "spec/formatting.md §5 (Worked example: all steps); spec/style_guide.md §5a",
+      "suggested_fix": "Add the factor: \"multiplying by N_A = 6.022 x 10^23 mol^-1 gives ... kJ mol^-1\" (values from the script).",
+      "confidence": "medium"
+    },
+    {
+      "id": "P10",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s144/src/ch14_04.tex",
+      "line": 221,
+      "quote": "The rules of the game allow a mass between \\val{s144-bb-g-lo} and \\SI{\\val{s144-bb-g-hi}}{\\gram}, and we take $m=\\SI{\\val{s144-bb-m}}{\\kilo\\gram}$.",
+      "problem": "Section 13.4 already gives this range and takes the same 145 g (its \"Why a baseball goes straight\"); the sentence repeats it rather than citing it.",
+      "rule": "work/book_map.md (never teach again)",
+      "suggested_fix": "\"With the mass of \\SI{0.145}{kg} that Section~\\ref{sec-ch13-matterwaves} took for the ball, ...\" (the value still through \\val).",
+      "confidence": "low"
+    },
+    {
+      "id": "P11",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s144/src/ch14_04_practice.tex",
+      "line": 4,
+      "quote": "\\practiceitem{prc-ch14-unc-x2p}{(Math skill: expanding a commutator) (a) Let the commutator $[\\hat{x}^2,\\hat{p}]$ act on a test function",
+      "problem": "Coverage: no Practice item uses the postulates table (the step the chapter idea says this section delivers) or the misconception, and P14.1, P14.5 and P14.6 have no physical or chemical setting. P14.2(b) repeats 14.3's finding that the traveling wave has sharp momentum and energy. The set otherwise covers commutators, the numbers of the bound, the Gaussian and the Dirac translation well.",
+      "rule": "agents/checker_pedagogy.md (the set covers the section's content; math inside chemical questions)",
+      "suggested_fix": "Consider one short conceptual item that reads a situation through the table (for example, which rows decide what an energy measurement on a given superposition returns, and why the uncertainty principle is not a row), or one that asks the student to answer the clumsy-instrument claim with the Gaussian. Give P14.1 a setting in a clause (an electron along a bond, say) if it reads naturally.",
+      "confidence": "low"
+    }
+  ]
+}

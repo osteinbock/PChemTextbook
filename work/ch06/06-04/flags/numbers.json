@@ -1,0 +1,110 @@
+{
+  "checker": "numbers",
+  "section": "6.4",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "c242c0a5c0e9f09982d0f3472698ebb381ab8918e61cfdbc6fc9609693a0289e",
+    "spec/style_guide.md": "f509b7da681d6e27c1fabf72bbe6b6095e60e4c6435c8eeda2dd7735cb86a0ea",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch06/06-04/packet.md": "23c37af1e2b37bb4a8780f60d6ac9e3a9fb6233f552ff7a0c93b00aae010c4a9",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_numbers.md": "8c4424b43e9d5a13994bd40177ac9f124cceb39339e5df25a81149754eefcc6d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb"
+  },
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s64/src/ch06_04.tex",
+      "line": 277,
+      "quote": "$RT=\\val{s64-RT}\\ \\mathrm{J\\,mol^{-1}}$",
+      "problem": "RT and k_B T are computed at 298.15 K (script lines 147 and 150), but the text prints the temperature as 298 K, so the printed results do not follow from the printed input: 8.314 x 298 = 2478 J mol-1 (printed 2479), and k_B x 298 K = 4.11e-21 J (printed 4.12e-21 in the figure caption, line 322, and in the solution of P1, solutions line 74). The ratios built on k_B T shift with it: the barrier at p/p* = 2 becomes 170 k_B T (printed 169, line 354), at p/p* = 4 42.1 (printed 42.0), and in P1 8.25e5 (printed 8.23e5); LK (1.05 nm) and P1's 31.1 do not change.",
+      "rule": "packet section 5 (printed results follow from printed inputs); formatting.md section 7 (298.15 K only where the exact standard temperature is meant)",
+      "suggested_fix": "In the script compute RT and k_B T with the printed temperature, num(val 's64-T') = 298, and let the dependent values (nuc-kT1, nuc-kT2, p1-kTa, figure scaling) follow; or print 298.15 K at these places.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s64/src/ch06_04_solutions.tex",
+      "line": 26,
+      "quote": "${}=\\SI{\\val{s64-e3-h}}{\\centi\\metre}$, to the two significant figures of the radius.",
+      "problem": "The section treats the significant figures of chosen radii inconsistently. E3 rounds its answer to 2 figures because the radius 0.10 mm has 2, but other results from 2-figure chosen radii print 3: the Laplace pressures for 1.0 mm, 1.0 um and 10 nm (144 Pa, 1.44 bar, 144 bar; text lines 7-8, 142), E1 with 0.50 um (288 kPa, 2.88 bar, 3.89 bar), the Kelvin excesses for 1.0 um, 10 nm and 1.0 nm (0.105%, 11.1%, 2.86), the In practice pressure for 1.0 um (2.105 bar), and P3 for 1.0 and 0.10 um (0.00105, 0.0105, 0.105%, 1.06%). E5 (20 nm) again prints 2 figures (5.4%).",
+      "rule": "formatting.md section 7 (significant figures follow from the inputs); checker_numbers.md",
+      "suggested_fix": "Choose one rule in the script and apply it everywhere: either treat chosen radii as exact (say so in the script header and drop 'to the two significant figures of the radius', printing 14.7 cm and 0.294 mm in E3), or round every result from a 2-figure radius to 2 figures.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s64/src/ch06_04_solutions.tex",
+      "line": 44,
+      "quote": "so $p/p^*=\\mathrm{e}^{\\val{s64-e5-x}}=\\val{s64-e5-ratio}$; the vapor pressure is \\val{s64-e5-pct}\\% higher",
+      "problem": "The solution prints p/p* = 1.05 and then a 5.4% excess; a reader taking the printed ratio gets 5%. The two come from the same e^0.0525 = 1.0539 but are rounded differently.",
+      "suggested_fix": "Print the ratio as 1.054 (sig to 4 figures) or the excess as 5%, so the two agree.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s64/src/ch06_04_solutions.tex",
+      "line": 47,
+      "quote": "An excess of\n\\val{s64-e5-target}\\% means $p/p^*=\\val{s64-p1-Sa}$",
+      "problem": "E5(b) prints p/p* = 1.010 through P1's key s64-p1-Sa rather than a value derived from its own target (s64-e5-target = 1.0%). The numbers agree now, but a change to P1's chosen supersaturation would silently break E5.",
+      "suggested_fix": "Add an E5 key computed from the target, 1 + 1.0/100, printed as 1.010, and use it in E5 (its ln, 0.00995, is already its own key).",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s64/src/ch06_04.tex",
+      "line": 224,
+      "quote": "molar volume, is \\SI{\\val{s64-rhohg}}{\\kilo\\gram\\per\\cubic\\metre}",
+      "problem": "The mercury density prints as 13,530 kg m-3 (sig to 4 figures of 13,533; siunitx groups it). The trailing zero reads as significant, so the value looks like a 5-figure number that is wrong in its last digit. Same key in E4 (exercises line 21) and its solution (line 35).",
+      "suggested_fix": "Print 13,533 kg m-3 (registry 200.59/14.822 supports 5 figures) or 1.353e4 kg m-3; the worked results (33.17 Pa, 22 mm, 66.3 Pa, 11 mm) do not change.",
+      "confidence": "high"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s64/compute/ch06/ch06_04.py",
+      "line": 321,
+      "quote": "ax.text(0.06, -150, \"bulk term,\\n\" + PS + \" = 2\", color=DGOLD, ha=\"left\", va=\"center\")",
+      "problem": "The figure's curve labels ('p/p* = 2', 'p/p* = 4', lines 321-323) and the CSV column headings (lines 338-339) type the supersaturations by hand instead of formatting S_lo and S_hi; if a chosen supersaturation changes, the labels and CSV headings stay wrong while the curves move.",
+      "rule": "CLAUDE.md hard rule 1",
+      "suggested_fix": "Build these strings from S_lo and S_hi (f\"{S_lo:.0f}\"), as the long description already does.",
+      "confidence": "high"
+    },
+    {
+      "id": "N7",
+      "category": "units",
+      "severity": "suggestion",
+      "file": "sandboxes/s64/compute/ch06/ch06_04.py",
+      "line": 338,
+      "quote": "\"Bulk term at p/p* = 2/(kB T)\", \"Sum at p/p* = 2/(kB T)\", \"Sum at p/p* = 4/(kB T)\"",
+      "problem": "The CSV headings, shown as the HTML data table, read as 'p/p* = 2/(kB T)', a supersaturation divided by an energy, rather than an energy in units of k_B T at p/p* = 2.",
+      "rule": "formatting.md section 8 (quantity-calculus column headings)",
+      "suggested_fix": "For example 'Surface term, ΔG/(kB T)', 'Bulk term at p/p* = 2, ΔG/(kB T)', 'Sum at p/p* = 2, ΔG/(kB T)', 'Sum at p/p* = 4, ΔG/(kB T)'.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s64/src/ch06_04.tex",
+      "line": 378,
+      "quote": "which\nmeasured vapor-pressure data place at \\SI{\\val{s64-ip-Ta}}{\\kelvin}",
+      "problem": "The vapor pressures used (species.H2O.vapor_pressure_curve) are WebBook values calculated from the IAPWS-95 equation of state, not measured data, as the registry entry's source states.",
+      "suggested_fix": "Say 'which tabulated vapor-pressure data place at' (or 'the vapor-pressure table').",
+      "confidence": "medium"
+    }
+  ]
+}

@@ -1,0 +1,566 @@
+% Capítulo 04, sección 4.3 Máquinas térmicas y ciclo de Carnot (traducción al español, 2026-11-24; de book/src/ch04_03.tex, commit 0130b9a0).
+% Cada número llega por \val{s43-...} desde compute/ch04/ch04_03.py, con el punto decimal de la
+% fuente inglesa; la construcción con coma decimal lo cambia.
+\section{Máquinas térmicas y ciclo de Carnot}\label{sec-ch04-carnot}
+\keyidea{Una máquina que funciona en ciclos entre dos reservorios convierte en trabajo como máximo
+la fracción $1-T_\mathrm{frío}/T_\mathrm{caliente}$ del calor que absorbe, porque el calor que
+cede debe llevarse toda la entropía que tomó.}
+En 2025, las centrales de carbón de Estados Unidos convirtieron en electricidad el
+\val{s43-fl-coal-pct}\,\% del calor liberado por su combustible; las centrales nucleares, el
+\val{s43-fl-nuc-pct}\,\%, y las de gas, el \val{s43-fl-gas-pct}\,\%. El resto de la energía ---más
+de la mitad del calor liberado por el combustible--- salió de las centrales como calor en agua y
+aire tibios. La primera ley no tiene nada que objetar a una máquina que convierta todo su calor en
+trabajo, así que la pérdida no es una cuestión de contabilidad de la energía, sino de entropía.
+Toda máquina que funciona entre un reservorio caliente y uno frío debe entregar parte de su calor
+al frío, y la mayor fracción que puede convertir no depende de nada más que de las dos
+temperaturas. Aplicado a una máquina que funciona al revés, el mismo razonamiento fija el límite de
+los refrigeradores y de las bombas de calor.
+
+\subsection{Máquinas térmicas y su eficiencia}
+
+Una \term{máquina térmica} es un dispositivo que funciona en ciclos y convierte en trabajo parte
+del calor que absorbe de un cuerpo caliente. Una central de vapor lo es, y también el motor diésel
+de la sección~\ref{sec-ch02-adiabatic} y el motor de gasolina de un automóvil. En cada una, la
+sustancia de trabajo, el vapor o una mezcla de aire y combustible, vuelve a su estado inicial al
+final de cada ciclo, o se sustituye por sustancia nueva en ese estado. El cuerpo caliente se
+idealiza como un \term{reservorio térmico} (también foco térmico), un cuerpo tan grande que su
+temperatura no cambia cuando cede o absorbe calor. Un segundo reservorio, a una temperatura más
+baja, recibe el calor que la máquina no convierte. Escribimos $T_\mathrm{caliente}$ y
+$T_\mathrm{frío}$ para las temperaturas de los dos reservorios, y $q_\mathrm{caliente}$ y
+$q_\mathrm{frío}$ para el calor que la sustancia de trabajo recibe de cada uno en un ciclo. Para
+una máquina, $q_\mathrm{caliente}>0$ y $q_\mathrm{frío}<0$.
+
+En una central de vapor, el ciclo puede seguirse a través de los equipos. El agua se bombea a alta
+presión a una caldera, donde el calor del combustible que arde la convierte en vapor caliente. El
+vapor se expande a través de una turbina, que mueve el generador, y sale de ella a baja presión y
+baja temperatura. En el condensador cede calor al agua de refrigeración procedente de un río, de un
+lago o de una torre de refrigeración y vuelve a convertirse en líquido, que la bomba devuelve a la
+caldera. La caldera es donde entra $q_\mathrm{caliente}$; la turbina, donde sale el trabajo, y el
+condensador, donde sale $q_\mathrm{frío}$, mientras el agua misma recorre el circuito una y otra
+vez.
+
+La razón por la que una máquina necesita el cuerpo frío está en la mitad de retorno de su ciclo.
+Un gas que se expande contra un pistón realiza trabajo, pero para funcionar de nuevo debe
+comprimirse hasta su volumen inicial, y esa compresión requiere trabajo. Si el gas se comprimiera a
+la misma temperatura a la que se expandió, recorrería la misma isoterma en sentido inverso, y la
+compresión costaría exactamente el trabajo que entregó la expansión (sección~\ref{sec-ch02-work}).
+Enfriar el gas antes de comprimirlo disminuye su presión a cada volumen, de modo que la compresión
+cuesta menos de lo que dio la expansión, y la diferencia es el trabajo neto. Pero enfriar el gas
+significa entregar calor a algo más frío, y ese calor es $q_\mathrm{frío}$.
+
+Como la energía interna es una función de estado, vuelve a su valor inicial al final de cada
+ciclo, y $\Delta U=0$. La primera ley exige entonces $q_\mathrm{caliente}+q_\mathrm{frío}+w=0$, así
+que el trabajo que realiza la máquina en un ciclo es
+\begin{equation}
+  -w=q_\mathrm{caliente}+q_\mathrm{frío},
+  \label{eq-ch04-car-firstlaw}
+\end{equation}
+el calor absorbido menos el calor cedido (figura~\ref{fig-ch04-car-flows}a). Lo que pagamos es
+$q_\mathrm{caliente}$, normalmente el calor liberado al quemar combustible, y lo que queremos es el
+trabajo. La \term{eficiencia} (también rendimiento) de una máquina térmica es el cociente entre ambos,
+\begin{equation}
+  \eta=\frac{-w}{q_\mathrm{caliente}}=1+\frac{q_\mathrm{frío}}{q_\mathrm{caliente}},
+  \label{eq-ch04-car-eff}
+\end{equation}
+donde la segunda forma se sigue de la ecuación~\ref{eq-ch04-car-firstlaw}. Conviene notar el signo
+menos de la primera forma. En este libro, $w$ es el trabajo realizado \emph{sobre} el sistema
+(sección~\ref{sec-ch02-systems}), de modo que una máquina que entrega trabajo tiene $w<0$, y $-w$
+es la cantidad positiva que entrega. Un estudiante que omite este signo obtiene una eficiencia
+negativa, que es el aviso habitual de que el signo se ha perdido.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch04_03_flows}{\val{s43-flow-alt}}{\val{s43-flow-long}}
+  \caption{El trabajo de una máquina o de una bomba de calor es la diferencia entre los calores
+  intercambiados con los dos reservorios. (a) Una central de carbón supercrítica convierte en
+  trabajo aproximadamente el \val{s43-fa-w}\,\% del calor liberado por su carbón,
+  $q_\mathrm{caliente}$. Cede el \val{s43-fa-c}\,\% restante a su entorno, la mayor parte al agua
+  de refrigeración y el resto con los gases de combustión. (b) Una bomba de calor aerotérmica tiene
+  el desempeño medio medido en un ensayo de campo. Usa un trabajo igual al \val{s43-fb-w}\,\% del
+  calor que entrega y toma el \val{s43-fb-c}\,\% restante del aire exterior. Las anchuras de las
+  flechas son proporcionales a las energías. Esquema, no está a escala.}
+  \label{fig-ch04-car-flows}
+\end{figure}
+
+La ecuación~\ref{eq-ch04-car-eff} ya muestra adónde van las pérdidas de una central. Una
+eficiencia de 1 requeriría $q_\mathrm{frío}=0$, una máquina que no cede ningún calor. La central de
+carbón supercrítica de la figura~\ref{fig-ch04-car-flows}a, un diseño de referencia del
+Departamento de Energía de Estados Unidos, alcanza $\eta=\val{s43-pl-eta}$ y cede el
+\val{s43-pl-rej-pct}\,\% restante del calor liberado por su carbón. Ninguna máquina puede
+prescindir de esta segunda flecha, y el ciclo de Carnot muestra por qué y cuán estrecha puede
+hacerse.
+
+\subsection{Ciclo de Carnot}
+
+Sadi Carnot abordó esta cuestión en 1824, en su breve libro \emph{Réflexions sur la puissance
+motrice du feu}, que comienza presentando el calor como la causa de los grandes movimientos de la
+Tierra, desde los vientos hasta los ríos (figura~\ref{fig-ch04-car-plate}). Quería saber si el
+trabajo que puede obtenerse del calor tiene un límite superior y si algún agente distinto del vapor
+podría producir más. Razonó con la teoría del calórico, en la que el calor es un fluido sin peso, y
+sin embargo su resultado central sobrevivió a la caída de esa teoría. La eficiencia de su máquina
+ideal depende solo de las temperaturas de los cuerpos caliente y frío, y no de la sustancia que
+realiza el trabajo. La máquina que imaginó es aire en un cilindro con un pistón, puesto en contacto
+alternativamente con un cuerpo caliente y con uno frío. En una máquina de vapor o en el motor de
+gasolina de un automóvil, una biela y un cigüeñal convierten el vaivén de un pistón así en la
+rotación de un eje. El libro llegó a conocerse ampliamente solo después de que Clapeyron
+reformulara su argumento en forma matemática en 1834, y las ideas de Carnot pasaron más tarde a
+formar parte de la termodinámica de Clausius y de William Thomson, que fue nombrado barón Kelvin en
+1892 y es más conocido como lord Kelvin.
+
+\begin{figure}[!tb]
+  \centering
+  \figphoto[0.78]{carnot_reflections_1897_p37_crop.jpg}{Primera página de las Réflexions de Carnot
+  en la traducción inglesa de Thurston, que empieza diciendo que todos saben que el calor puede
+  producir movimiento.}{Una página de libro amarillenta, compuesta en un tipo antiguo con remates.
+  Dice, en inglés: “\en{III. Reflections on the motive-power of heat, and on machines fitted to
+  develop that power.* By S. Carnot. Every one knows that heat can produce motion. That it
+  possesses vast motive-power no one can doubt, in these days when the steam-engine is everywhere
+  so well known. To heat also are due the vast movements which take place on the earth. It causes
+  the agitations of the atmosphere, the ascension of clouds, the fall of rain and of meteors, the
+  currents of water which channel the surface of the globe, and of which}” (la frase continúa en la
+  página siguiente). Debajo de una línea, la nota al pie dice: “\en{* Sadi Carnot's Réflexions sur
+  la puissance motrice du feu (Paris, Bachelier 1824) was long ago completely exhausted. As but a
+  small number of copies were printed, this remarkable work remained long unknown to the earlier
+  writers on Thermodynamics. It was therefore for the benefit of savants unable to study a work out
+  of print, as well as to render honor to the memory of Sadi Carnot, that the new publishers of the
+  Annales Scientifique de l'École Normale supérieure (ii. series, t. 1, 1872) published a new
+  edition, from which this translation is reproduced.}” El número de página es 37.}
+  \caption{Carnot comienza su libro presentando el calor como la causa de los grandes movimientos
+  de la Tierra: los vientos, las nubes, la lluvia y los ríos. La imagen es la primera página de su
+  texto en la traducción inglesa de R.~H. Thurston (1897). Los “meteoros” de Carnot
+  (\emph{météores}) no son estrellas fugaces, sino fenómenos meteorológicos de toda clase (lluvia,
+  nieve, granizo, truenos y relámpagos). Ese sentido perdura en “meteorología”. Su texto francés
+  dice “la chute des pluies et des autres météores” (la caída de la lluvia y de los demás
+  meteoros).}
+  \label{fig-ch04-car-plate}
+\end{figure}
+
+En su forma moderna, el \term{ciclo de Carnot} lleva un gas ideal por cuatro pasos reversibles
+entre dos reservorios (figura~\ref{fig-ch04-car-cycle}). Primero, el gas se expande
+isotérmicamente a $T_\mathrm{caliente}$ desde el estado~1 hasta el estado~2 mientras está en
+contacto con el reservorio caliente, y absorbe el calor $q_\mathrm{caliente}$. Después, aislado de
+ambos reservorios, se expande adiabáticamente desde el estado~2 hasta el estado~3 y se enfría hasta
+$T_\mathrm{frío}$. En tercer lugar, en contacto con el reservorio frío, se comprime
+isotérmicamente a $T_\mathrm{frío}$ hasta el estado~4 y cede calor, de modo que
+$q_\mathrm{frío}<0$. Por último, aislado de nuevo, se comprime adiabáticamente hasta volver al
+estado~1, lo que lo calienta hasta $T_\mathrm{caliente}$. Cada paso es reversible, así que el gas
+intercambia calor con cada reservorio solo mientras su propia temperatura es igual a la del
+reservorio.
+
+Los dos pasos adiabáticos lo hacen posible, porque cambian la temperatura del gas sin ningún flujo
+de calor. Un gas a $T_\mathrm{caliente}$ puesto directamente en contacto con el reservorio frío
+cedería calor a través de la diferencia finita $T_\mathrm{caliente}-T_\mathrm{frío}$, un proceso
+irreversible (sección~\ref{sec-ch04-spontaneous}). La expansión adiabática, en cambio, deja que el
+gas se enfríe realizando trabajo hasta igualar la temperatura del reservorio frío, y la compresión
+adiabática del final lo calienta de nuevo hasta la temperatura del caliente.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch04_03_cycle}{\val{s43-fig-cycle-alt}}{\val{s43-fig-cycle-long}}
+  \caption{Un ciclo de Carnot convierte en trabajo parte del calor absorbido a la temperatura alta
+  y cede el resto a la temperatura baja. La gráfica muestra un ciclo reversible de
+  \SI{\val{s43-cy-n}}{\mole} de un gas ideal monoatómico entre \SI{\val{s43-cy-Th}}{\kelvin} y
+  \SI{\val{s43-cy-Tc}}{\kelvin}, calculado con la ley de los gases ideales y la
+  ecuación~\ref{eq-ch02-adi-tv}. La curva continua es la isoterma a $T_\mathrm{caliente}$, la
+  discontinua, la isoterma a $T_\mathrm{frío}$, y las de trazo y punto, las adiabáticas. Las
+  flechas indican el sentido del ciclo. El área sombreada encerrada por las cuatro curvas es el
+  trabajo neto realizado por el gas.}
+  \label{fig-ch04-car-cycle}
+\end{figure}
+
+El ciclo de la figura~\ref{fig-ch04-car-cycle} funciona entre \SI{\val{s43-cy-Th}}{\kelvin} y
+\SI{\val{s43-cy-Tc}}{\kelvin}, y su primer paso expande el gas en un factor de \val{s43-cy-r},
+desde \SI{\val{s43-cy-V1}}{\litre} hasta \SI{\val{s43-cy-V2}}{\litre}. A lo largo de la isoterma
+caliente, la energía interna del gas ideal se mantiene constante, así que $q=-w$, y la
+ecuación~\ref{eq-ch02-wrev} da $q_\mathrm{caliente}=nRT_\mathrm{caliente}\ln(V_2/V_1)$
+${}=\SI{\val{s43-cy-qh}}{\kilo\joule}$. La expansión adiabática realiza después
+$nC_{V,\mathrm{m}}(T_\mathrm{caliente}-T_\mathrm{frío})$ ${}=\SI{\val{s43-cy-wad}}{\kilo\joule}$
+de trabajo según la ecuación~\ref{eq-ch02-adi-w}, y la compresión adiabática del final consume
+exactamente la misma cantidad, porque abarca las mismas dos temperaturas. A lo largo de la isoterma
+fría, el gas cede $q_\mathrm{frío}=\SI{\val{s43-cy-qc}}{\kilo\joule}$. Por la
+ecuación~\ref{eq-ch04-car-firstlaw}, el gas realiza en un ciclo el trabajo neto
+$-w=\SI{\val{s43-cy-w-mag}}{\kilo\joule}$, y su eficiencia es $\eta=\val{s43-cy-eta}$. El trabajo
+neto es el área encerrada por el ciclo (sección~\ref{sec-ch02-work}). El trabajo que realiza el gas
+durante las expansiones es el área bajo las curvas superiores, y el trabajo realizado sobre él
+durante las compresiones es el área, menor, bajo las inferiores.
+
+\begin{mathnote}
+La sección~\ref{sec-ch02-systems} escribió $\oint\mathrm{d}U=0$ para la suma de los pequeños
+cambios de una función de estado a lo largo de un camino cerrado. Lo mismo vale para toda función
+de estado, incluida la entropía, así que $\oint\mathrm{d}S=0$. El calor y el trabajo no son
+cambios de una función de estado, y sus sumas a lo largo de un ciclo no tienen por qué anularse.
+Para el ciclo de la figura~\ref{fig-ch04-car-cycle}, el trabajo neto es
+$w=\oint\dbar w=\SI{\val{s43-cy-w}}{\kilo\joule}$, no cero. Por tanto, una integral cíclica que
+resulta cero para todo ciclo indica el cambio de una función de estado.
+\end{mathnote}
+
+La misma contabilidad vale para cualesquiera temperaturas y volúmenes, y conduce a una eficiencia
+que depende solo de las dos temperaturas.
+
+\begin{derivation}{Eficiencia del ciclo de Carnot de un gas ideal}
+\label{der-ch04-car-eta}
+Suponemos un sistema cerrado ($n$ constante) de gas ideal cuya capacidad calorífica molar
+$C_{V,\mathrm{m}}$ se mantiene constante entre $T_\mathrm{frío}$ y $T_\mathrm{caliente}$, llevado de
+forma reversible por los cuatro pasos del ciclo de Carnot. En las dos isotermas $\Delta U=0$, así
+que $q=-w$, y la ecuación~\ref{eq-ch02-wrev} da
+\begin{align*}
+  q_\mathrm{caliente} &= nRT_\mathrm{caliente}\ln\frac{V_2}{V_1},\\
+  q_\mathrm{frío} &= nRT_\mathrm{frío}\ln\frac{V_4}{V_3}\\
+                  &= -nRT_\mathrm{frío}\ln\frac{V_3}{V_4},
+\end{align*}
+donde la última línea usa $\ln(a/b)=-\ln(b/a)$, la regla del cociente de la
+sección~\ref{sec-ch04-spontaneous} con $\ln1=0$. Las adiabáticas relacionan los volúmenes. Al
+aplicar la ecuación~\ref{eq-ch02-adi-tv} al paso de 2 a 3, que lleva el gas de
+$T_\mathrm{caliente}$ a $T_\mathrm{frío}$, y al paso de 4 a 1, que lo devuelve, obtenemos
+\begin{align*}
+  \frac{T_\mathrm{frío}}{T_\mathrm{caliente}} &= \left(\frac{V_2}{V_3}\right)^{R/C_{V,\mathrm{m}}},\\
+  \frac{T_\mathrm{caliente}}{T_\mathrm{frío}} &= \left(\frac{V_4}{V_1}\right)^{R/C_{V,\mathrm{m}}}.
+\end{align*}
+Al tomar el inverso de cada lado de la segunda ecuación, con $1/x^a=(1/x)^a$, esta se convierte en
+$T_\mathrm{frío}/T_\mathrm{caliente}=(V_1/V_4)^{R/C_{V,\mathrm{m}}}$. Las dos expresiones de
+$T_\mathrm{frío}/T_\mathrm{caliente}$ son, por tanto, iguales, $(V_2/V_3)^{R/C_{V,\mathrm{m}}}$
+${}=(V_1/V_4)^{R/C_{V,\mathrm{m}}}$, y al elevar ambos lados a la potencia $C_{V,\mathrm{m}}/R$
+según la regla $(x^a)^b=x^{ab}$ queda $V_2/V_3=V_1/V_4$. Al multiplicar ambos lados por $V_3/V_1$
+se obtiene
+\[
+  \frac{V_3}{V_4}=\frac{V_2}{V_1}.
+\]
+Los dos logaritmos que aparecen en las expresiones de los calores son, por tanto, iguales, y al dividir $q_\mathrm{frío}$ entre
+$q_\mathrm{caliente}$ se cancelan junto con $nR$,
+\[
+  \frac{q_\mathrm{frío}}{q_\mathrm{caliente}}=-\frac{T_\mathrm{frío}}{T_\mathrm{caliente}}.
+\]
+Con la ecuación~\ref{eq-ch04-car-eff}, $\eta=1+q_\mathrm{frío}/q_\mathrm{caliente}$
+${}=1-T_\mathrm{frío}/T_\mathrm{caliente}$. Las dimensiones son coherentes, porque la eficiencia es
+un cociente de dos energías y $T_\mathrm{frío}/T_\mathrm{caliente}$ un cociente de dos
+temperaturas, ambos números puros.
+\end{derivation}
+
+La eficiencia de una máquina de Carnot es, en consecuencia,
+\begin{equation}
+  \eta=1-\frac{T_\mathrm{frío}}{T_\mathrm{caliente}}.
+  \label{eq-ch04-car-eta}
+\end{equation}
+Para el ciclo de la figura~\ref{fig-ch04-car-cycle},
+$1-\SI{\val{s43-cy-Tc}}{\kelvin}/\SI{\val{s43-cy-Th}}{\kelvin}$ ${}=\val{s43-cy-eta}$, de acuerdo
+con los calores y trabajos que sumamos paso a paso. Ni la cantidad de gas, ni los volúmenes, ni
+$C_{V,\mathrm{m}}$ aparecen en la ecuación~\ref{eq-ch04-car-eta}. Los dos casos límite muestran lo
+que hacen las temperaturas. Cuando $T_\mathrm{frío}$ se acerca a $T_\mathrm{caliente}$, la
+eficiencia baja a cero, porque el gas vuelve entonces casi por el mismo camino por el que fue y no
+encierra ningún área. Cuando $T_\mathrm{frío}$ tiende a cero, la eficiencia tiende a 1, un límite
+que ningún reservorio frío real alcanza.
+
+El cociente de los calores de la deducción también dice algo sobre la entropía. Reordenado, se
+escribe $q_\mathrm{caliente}/T_\mathrm{caliente}+q_\mathrm{frío}/T_\mathrm{frío}=0$, y ningún
+calor atraviesa la frontera en las adiabáticas. Cada calor se intercambió de forma reversible a una
+sola temperatura, así que cada término es la variación de entropía del gas en su isoterma:
+$+\SI{\val{s43-cy-qhT}}{\joule\per\kelvin}$ en la caliente para nuestro ciclo, y la misma cantidad
+con signo menos en la fría. A lo largo de todo el ciclo, entonces, $\oint\dbar q_\mathrm{rev}/T=0$,
+lo que confirma para este ciclo la afirmación de la sección~\ref{sec-ch04-entropy} de que
+$\mathrm{d}S=\dbar q_\mathrm{rev}/T$ es el cambio de una función de estado.
+
+La comprobación se extiende a todo ciclo reversible del gas, sea cual sea su camino. Adiabáticas
+muy próximas entre sí cortan la región que el camino encierra en un diagrama $p$--$V$ en franjas
+estrechas, y cada franja, cerrada por dos isotermas cortas donde se encuentra con el camino, es un
+pequeño ciclo de Carnot cuyos calores divididos entre sus temperaturas suman cero. No fluye calor
+en las adiabáticas, así que la suma sobre todas las franjas es la suma a lo largo de sus bordes
+exteriores, un zigzag que, en el límite de franjas estrechas, absorbe los mismos calores a las
+mismas temperaturas que el propio camino. En consecuencia, $\oint\dbar q_\mathrm{rev}/T=0$ para
+todo ciclo reversible, la forma general de la comprobación con dos caminos de la
+sección~\ref{sec-ch04-entropy}. El enunciado de Clausius, hacia el final de esta sección, extiende
+el resultado a cualquier sustancia de trabajo.
+
+\subsection{Por qué ninguna máquina puede hacerlo mejor}
+
+El ciclo de Carnot usó pasos reversibles entre dos reservorios, así que podría parecer que un ciclo
+más ingenioso lo haría mejor. La propia conclusión de Carnot, y la segunda ley, dicen que ninguno
+puede. El argumento necesita solo la entropía de los dos reservorios y el hecho de que la máquina
+vuelve a su estado inicial. A lo largo de un ciclo, la entropía de la sustancia de trabajo vuelve a
+su valor inicial, de modo que toda la variación de entropía está en los reservorios. El reservorio
+caliente cede el calor $q_\mathrm{caliente}$ y el frío recibe $-q_\mathrm{frío}$, cada uno a su
+propia temperatura fija, así que, por las ecuaciones~\ref{eq-ch04-spo-sur} y~\ref{eq-ch04-spo-tot},
+\[
+  \Delta S_\mathrm{tot}=-\frac{q_\mathrm{caliente}}{T_\mathrm{caliente}}-\frac{q_\mathrm{frío}}{T_\mathrm{frío}}\geq0.
+\]
+Al multiplicar por $T_\mathrm{frío}/q_\mathrm{caliente}$, que es positivo, y pasar el primer
+término a la derecha se obtiene
+$-q_\mathrm{frío}/q_\mathrm{caliente}\geq T_\mathrm{frío}/T_\mathrm{caliente}$. Por tanto, una
+máquina debe ceder al menos la fracción $T_\mathrm{frío}/T_\mathrm{caliente}$ del calor que
+absorbe y, por la ecuación~\ref{eq-ch04-car-eff},
+\[
+  \eta\leq1-\frac{T_\mathrm{frío}}{T_\mathrm{caliente}}.
+\]
+
+Nada en este argumento se refiere a la sustancia de trabajo, al diseño de la máquina ni al
+mecanismo por el que convierte calor en trabajo. El signo igual vale solo cuando
+$\Delta S_\mathrm{tot}=0$, es decir, para una máquina reversible, y todas las máquinas reversibles
+entre los mismos dos reservorios tienen la misma eficiencia, la eficiencia de Carnot de la
+ecuación~\ref{eq-ch04-car-eta}. Una máquina real queda por debajo por dos razones. El rozamiento
+convierte de nuevo en calor parte del trabajo, y el calor que fluye a través de una diferencia de
+temperatura finita, de una llama a un tubo de la caldera o del vapor al agua de refrigeración, crea
+entropía que también hay que verter en el reservorio frío. Ambas cosas elevan $-q_\mathrm{frío}$
+por encima de su mínimo y disminuyen $\eta$.
+
+Como todas las máquinas reversibles entre dos reservorios tienen la misma eficiencia, el cociente
+de sus calores depende solo de los reservorios y de ninguna propiedad de ninguna sustancia. Thomson
+propuso en 1848 basar una escala absoluta de temperatura en la teoría de Carnot. En la forma
+posterior de esta escala, la temperatura termodinámica de la sección~\ref{sec-ch01-ideal} se
+define de modo que $T_\mathrm{frío}/T_\mathrm{caliente}$ sea igual a
+$-q_\mathrm{frío}/q_\mathrm{caliente}$, el calor que cede una máquina reversible dividido entre el
+calor que absorbe. La deducción mostró que esta escala coincide con la del gas ideal, de modo que
+la $T$ de la ley de los gases ideales y la $T$ de la ecuación~\ref{eq-ch04-car-eta} son la misma
+magnitud.
+
+El ciclo de la figura~\ref{fig-ch04-car-cycle} permite también cuantificar el costo de una diferencia de
+temperatura. Supongamos que su gas absorbe calor a \SI{\val{s43-gp-Tgas}}{\kelvin} en lugar de a
+los \SI{\val{s43-cy-Th}}{\kelvin} del reservorio caliente, para que el calor pueda entrar a una
+velocidad útil. El gas recorre entonces un ciclo de Carnot entre \SI{\val{s43-gp-Tgas}}{\kelvin} y
+\SI{\val{s43-cy-Tc}}{\kelvin}, y su eficiencia baja de \val{s43-cy-eta} a \val{s43-gp-eta}. Cada
+porción de \SI{\val{s43-gp-q}}{\kilo\joule} que atraviesa la diferencia de temperatura disminuye la
+entropía del reservorio menos de lo que aumenta la del gas, y crea
+\SI{\val{s43-gp-dS}}{\joule\per\kelvin} de entropía, que sale con calor adicional por el extremo
+frío. Por tanto, una máquina real sacrifica eficiencia a cambio de rapidez, ya que una reversible
+funcionaría con una lentitud infinita.
+
+\begin{misconception}
+\textit{Algunos estudiantes esperan que un diseño mejor de la máquina, con menos rozamiento, otro
+gas de trabajo o mejores materiales, pueda superar la eficiencia de Carnot.}
+El límite no proviene del gas ni de la maquinaria, sino de la entropía que intercambian los dos
+reservorios, y el argumento anterior vale para cualquier máquina. Un diseño mejor solo puede
+acercar una máquina al límite, reduciendo el rozamiento y las diferencias de temperatura. Las
+únicas palancas sobre el propio límite son las dos temperaturas. Entre reservorios a
+\SI{\val{s43-cy-Th}}{\kelvin} y \SI{\val{s43-cy-Tc}}{\kelvin}, como para el ciclo de la
+figura~\ref{fig-ch04-car-cycle}, ninguna máquina de ningún diseño puede superar el
+\val{s43-cy-eta-pct}\,\%. Un proyectista de centrales que quiera más debe hacer el vapor más
+caliente o el condensador más frío.
+\end{misconception}
+
+Una central eléctrica real es el lugar para comparar una máquina con su límite. En el circuito de
+vapor descrito al comienzo de la sección, el reservorio caliente es, en la práctica, el vapor que
+entra en la turbina, y el reservorio frío es el vapor que se condensa, que se mantiene a la
+temperatura de saturación que fija la presión del condensador.
+
+\begin{example}{Límite de Carnot de una central de carbón}
+\label{ex-ch04-car-plant}
+En una central de carbón supercrítica, diseñada por el Departamento de Energía de Estados Unidos
+como caso de referencia, el vapor entra en la turbina a \SI{\val{s43-pl-steam-C}}{\degreeCelsius}.
+El vapor de escape se condensa a \SI{\val{s43-pl-pcond-kPa}}{\kilo\pascal}, presión a la que el
+agua hierve a \SI{\val{s43-pl-Tc}}{\kelvin}. La central convierte en electricidad el
+\val{s43-pl-eta-pct}\,\% del calor liberado al quemar su carbón. Calcule su límite de Carnot, la
+fracción de ese límite que alcanza y el calor que cede por cada megajoule de electricidad, y compare
+ese calor con el mínimo que debe ceder cualquier máquina entre las mismas temperaturas.
+
+\step{Método} Convierta la temperatura del vapor a kelvin y use la
+ecuación~\ref{eq-ch04-car-eta} para el límite. Por cada unidad de trabajo, el calor absorbido es
+$1/\eta$ y, por la ecuación~\ref{eq-ch04-car-firstlaw}, el calor cedido es
+$1/\eta-1=(1-\eta)/\eta$.
+
+\step{Resolución} La temperatura del vapor es \SI{\val{s43-pl-Th}}{\kelvin}, así que el límite de
+Carnot es
+\begin{eqchain*}
+  1-\frac{T_\mathrm{frío}}{T_\mathrm{caliente}}
+   &= 1-\frac{\SI{\val{s43-pl-Tc}}{\kelvin}}{\SI{\val{s43-pl-Th}}{\kelvin}}\eqbreak
+   &= 1-\val{s43-pl-ratio}\eqbreak
+   &= \val{s43-pl-etaC},
+\end{eqchain*}
+es decir, el \val{s43-pl-etaC-pct}\,\%. La central alcanza
+\val{s43-pl-eta-pct}\,\%/\val{s43-pl-etaC-pct}\,\% ${}=\val{s43-pl-frac}$\,\% de su límite. Por
+cada megajoule de electricidad, absorbe \SI{\val{s43-pl-in}}{\mega\joule} de calor y cede
+\[
+  \frac{1-\eta}{\eta}=\frac{\val{s43-pl-1meta}}{\val{s43-pl-eta}}
+  =\val{s43-pl-rej}
+\]
+megajoules. Una máquina de Carnot entre las mismas temperaturas cedería solo
+$\val{s43-pl-1metaC}/\val{s43-pl-etaC}$ ${}=\val{s43-pl-rejC}$ megajoules, así que la central real
+cede \val{s43-pl-rejx} veces el mínimo. Parte de la diferencia no surge en absoluto en la turbina,
+porque la eficiencia de la central cuenta el calor liberado por el carbón, y parte de ese calor se
+va con los gases de combustión antes de llegar al vapor.
+
+\step{Ahora usted} El agua de refrigeración entra en el condensador a
+\SI{\val{s43-pl-cw-in}}{\degreeCelsius}. Calcule el límite de Carnot si el vapor de escape pudiera
+condensarse a esa temperatura. [Resultado: \val{s43-yt-etaC-pct}\,\%]
+\end{example}
+
+Conviene notar que el vapor de escape se condensa a \SI{\val{s43-pl-Tc-C}}{\degreeCelsius}, muy por
+encima del agua de refrigeración, que solo se calienta de \SI{\val{s43-pl-cw-in}}{\degreeCelsius} a
+\SI{\val{s43-pl-cw-out}}{\degreeCelsius}. El calor fluye a través de los tubos del condensador solo
+gracias a esta diferencia de temperatura, y el precio de esa diferencia, junto con el calentamiento
+del agua de refrigeración, son los \val{s43-yt-gain} puntos porcentuales que separan el límite del
+ejemplo~\ref{ex-ch04-car-plant} del de “Ahora usted”. Lo mismo ocurre en el extremo caliente, donde
+la llama está mucho más caliente que el vapor. La central de carbón media del parque
+estadounidense, con un \val{s43-fl-coal-pct}\,\% del calor liberado por su combustible, queda
+todavía más por debajo del límite de este diseño de referencia.
+
+De las dos palancas sobre el límite, el extremo frío es la más eficaz, kelvin a kelvin. Un
+condensador \SI{\val{s43-lv-d}}{\kelvin} más frío elevaría el límite de Carnot de la central del
+\val{s43-pl-etaC-pct}\,\% al \val{s43-lv-cold-pct}\,\%, mientras que un vapor
+\SI{\val{s43-lv-d}}{\kelvin} más caliente lo elevaría solo al \val{s43-lv-hot-pct}\,\%. La razón
+está en el cociente $T_\mathrm{frío}/T_\mathrm{caliente}$ de la ecuación~\ref{eq-ch04-car-eta}.
+Los mismos \SI{\val{s43-lv-d}}{\kelvin} son una fracción mayor de la temperatura menor, así que
+cambian el numerador en una fracción mayor que aquella en que cambian el denominador. Sin embargo,
+el condensador no puede estar más frío que el río, el lago o el aire que lo refrigera, así que los
+proyectistas actúan, en cambio, sobre el extremo caliente.
+
+\subsection{Refrigeradores y bombas de calor}
+
+Como cada paso del ciclo de Carnot es reversible, el ciclo puede recorrerse en sentido inverso. El
+gas absorbe entonces calor del reservorio frío, recibe trabajo y cede una cantidad mayor de calor
+al reservorio caliente. Un \term{refrigerador} (también máquina frigorífica) usa este ciclo inverso
+para extraer calor de un espacio frío, y una \term{bomba de calor} lo usa para entregar calor a uno
+cálido, como una casa en invierno. Ambos son la misma máquina (figura~\ref{fig-ch04-car-flows}b), y
+difieren solo en qué calor queremos. Cada uno se caracteriza por su \term{coeficiente de
+desempeño}, COP (del inglés \en{coefficient of performance}), el calor que queremos dividido entre el
+trabajo que pagamos. Ahora $w>0$, $q_\mathrm{frío}>0$ y $q_\mathrm{caliente}<0$, así que para un
+refrigerador $\mathrm{COP}=q_\mathrm{frío}/w$ y para una bomba de calor
+$\mathrm{COP}=-q_\mathrm{caliente}/w$.
+
+Un refrigerador doméstico no recorre un ciclo de Carnot, sino un ciclo de compresión de vapor, en
+el que un refrigerante circula por un circuito cerrado; el ciclo de Carnot inverso fija el límite
+de su desempeño. El refrigerante se evapora a baja presión en serpentines dentro del
+compartimento frío y absorbe calor de los alimentos mientras hierve. Un compresor eleva después su
+presión, y con ella su temperatura, y en serpentines fuera del aparato el refrigerante se condensa y
+cede calor a la cocina antes de pasar por una válvula estrecha de vuelta al lado de baja presión.
+El compresor aporta el trabajo, y los serpentines tibios de la parte trasera o inferior del aparato son donde
+sale $-q_\mathrm{caliente}$. Una bomba de calor usa el mismo circuito, con los serpentines fríos en
+el exterior y los tibios dentro de la casa.
+
+Los límites se siguen del mismo balance de entropía que para la máquina. A lo largo de un ciclo, el
+reservorio frío cede $q_\mathrm{frío}$ y el caliente recibe $-q_\mathrm{caliente}$, así que
+\[
+  \Delta S_\mathrm{tot}=-\frac{q_\mathrm{frío}}{T_\mathrm{frío}}-\frac{q_\mathrm{caliente}}{T_\mathrm{caliente}}\geq0.
+\]
+Al multiplicar por $T_\mathrm{caliente}/q_\mathrm{frío}$, que es positivo y por eso conserva el
+sentido de la desigualdad, se obtiene
+$-q_\mathrm{caliente}/q_\mathrm{frío}\geq T_\mathrm{caliente}/T_\mathrm{frío}$, con el signo igual
+para un ciclo de Carnot inverso. La primera ley da el trabajo,
+$w=-q_\mathrm{caliente}-q_\mathrm{frío}$. Como $-q_\mathrm{caliente}$ es como mínimo
+$q_\mathrm{frío}T_\mathrm{caliente}/T_\mathrm{frío}$, y $q_\mathrm{frío}$ es como máximo
+$-q_\mathrm{caliente}T_\mathrm{frío}/T_\mathrm{caliente}$, el trabajo cumple
+\begin{align*}
+  w &\geq q_\mathrm{frío}\left(\frac{T_\mathrm{caliente}}{T_\mathrm{frío}}-1\right)\\
+    &= q_\mathrm{frío}\,\frac{T_\mathrm{caliente}-T_\mathrm{frío}}{T_\mathrm{frío}},\\
+  w &\geq -q_\mathrm{caliente}\left(1-\frac{T_\mathrm{frío}}{T_\mathrm{caliente}}\right)\\
+    &= -q_\mathrm{caliente}\,\frac{T_\mathrm{caliente}-T_\mathrm{frío}}{T_\mathrm{caliente}}.
+\end{align*}
+Dividimos el calor deseado entre el trabajo y, como un divisor mayor da un resultado menor, el
+coeficiente de desempeño de un refrigerador cumple
+\begin{equation}
+  \mathrm{COP}\leq\frac{T_\mathrm{frío}}{T_\mathrm{caliente}-T_\mathrm{frío}},
+  \label{eq-ch04-car-cop-ref}
+\end{equation}
+y el de una bomba de calor
+\begin{equation}
+  \mathrm{COP}\leq\frac{T_\mathrm{caliente}}{T_\mathrm{caliente}-T_\mathrm{frío}}.
+  \label{eq-ch04-car-cop-hp}
+\end{equation}
+Ambos límites crecen sin cota cuando las dos temperaturas se acercan entre sí, porque elevar calor
+a través de un pequeño escalón de temperatura requiere poco trabajo. Un congelador a
+\SI{\val{s43-fz-Tc-C}}{\degreeCelsius} (\SI{\val{s43-fz-Tc}}{\kelvin}) en una cocina a
+\SI{\val{s43-fz-Th-C}}{\degreeCelsius} (\SI{\val{s43-fz-Th}}{\kelvin}) tiene un límite de
+$\SI{\val{s43-fz-Tc}}{\kelvin}/\SI{\val{s43-fz-dT}}{\kelvin}$ ${}=\val{s43-fz-cop}$, así que extraer
+cada joule de su contenido requiere al menos \SI{\val{s43-fz-wmin}}{\joule} de trabajo. En el otro
+caso límite, cuando $T_\mathrm{frío}$ tiende a cero, el coeficiente de desempeño de un refrigerador
+baja a cero, y cada joule extraído requiere cada vez más trabajo.
+
+\begin{practice}{Calefacción de una casa con una bomba de calor}
+Una bomba de calor entrega más calor que el trabajo eléctrico que consume, y un ensayo de campo en
+viviendas unifamiliares nuevas de Alemania lo cuantifica. A lo largo de un año, las bombas de
+calor aerotérmicas entregaron en promedio un calor igual a \val{s43-hp-spf} veces la electricidad
+que consumieron
+(las unidades individuales iban de \val{s43-hp-spf-lo} a \val{s43-hp-spf-hi}), y las bombas de
+calor geotérmicas, \val{s43-hp-spf-gnd} veces. Un calefactor eléctrico de resistencia, en cambio,
+entrega exactamente la energía eléctrica que consume. No se viola ninguna ley de la termodinámica.
+Por cada \SI{\val{s43-hp-w}}{\kilo\joule} de trabajo, la bomba aerotérmica media toma
+\SI{\val{s43-hp-qc}}{\kilo\joule} del aire exterior y entrega la suma,
+\SI{\val{s43-hp-qh}}{\kilo\joule}, a la casa. Si el calor se entrega a una calefacción por suelo
+radiante a \SI{\val{s43-hp-Th-C}}{\degreeCelsius} (\SI{\val{s43-hp-Th}}{\kelvin}) a partir de aire
+exterior a \SI{\val{s43-hp-Tc-C}}{\degreeCelsius} (\SI{\val{s43-hp-Tc}}{\kelvin}), la
+ecuación~\ref{eq-ch04-car-cop-hp} permite un coeficiente de desempeño de hasta
+$\SI{\val{s43-hp-Th}}{\kelvin}/\SI{\val{s43-hp-dT}}{\kelvin}$ ${}=\val{s43-hp-copC}$, así que la
+unidad media alcanza aproximadamente el \val{s43-hp-frac}\,\% del límite de Carnot. Las unidades
+geotérmicas lo hacen mejor porque toman el calor del suelo, que en invierno se mantiene más cálido
+que el aire. Con el suelo a \SI{\val{s43-hp-gnd-C}}{\degreeCelsius} (\SI{\val{s43-hp-gnd}}{\kelvin}),
+el límite sube a \val{s43-hp-copC-gnd}, del que el valor medido, \val{s43-hp-spf-gnd}, es
+aproximadamente el \val{s43-hp-frac-gnd}\,\%.
+\end{practice}
+
+\subsection{Tres formas de la segunda ley}
+
+La segunda ley, que la sección~\ref{sec-ch04-spontaneous} enunció como $\Delta S_\mathrm{tot}\geq0$,
+tiene además dos enunciados clásicos en términos de máquinas y refrigeradores, y cada uno se sigue
+de $\Delta S_\mathrm{tot}\geq0$ en una línea. El \term{enunciado de Kelvin} dice que ningún proceso
+que funcione en ciclos puede tener como único resultado la absorción de calor de un solo reservorio
+y su conversión íntegra en trabajo. Una máquina que lo violara, un “móvil perpetuo de segunda
+especie”, no crearía energía, a diferencia del de primera especie que descartó la
+sección~\ref{sec-ch02-systems}. Una máquina así quitaría la entropía
+$q_\mathrm{caliente}/T_\mathrm{caliente}$ de su único reservorio y no transmitiría ninguna, porque
+el trabajo no lleva entropía. La entropía total disminuiría, lo que la segunda ley prohíbe.
+
+El \term{enunciado de Clausius} dice que ningún proceso puede tener como único resultado la
+transferencia de calor de un cuerpo más frío a uno más caliente. Un calor que pasara por sí solo
+del interior frío de un congelador a la cocina, más cálida, disminuiría la entropía del congelador
+más de lo que aumentaría la de la cocina (ec.~\ref{eq-ch04-spo-hotcold} con el sentido del calor
+invertido), y la entropía total disminuiría.
+
+Los dos enunciados se implican además mutuamente, y cada uno implica el límite de Carnot, que es
+$\Delta S_\mathrm{tot}\geq0$ para los dos reservorios. Supongamos que un dispositivo pudiera llevar
+calor de un cuerpo frío a uno caliente sin ningún otro efecto. Acoplado a una máquina ordinaria
+entre los mismos dos cuerpos, podría devolver directamente al cuerpo caliente el calor que cede la
+máquina, y el conjunto convertiría íntegramente en trabajo calor tomado solo del cuerpo caliente,
+lo que prohíbe el enunciado de Kelvin. Del mismo modo, una máquina que violara el enunciado de
+Kelvin podría accionar un refrigerador y violar así el enunciado de Clausius. Por último, una máquina
+que superara la eficiencia de Carnot podría accionar un ciclo de Carnot inverso que devolviera al
+cuerpo caliente más calor del que la máquina tomó de él, y el conjunto llevaría calor del cuerpo
+frío al caliente sin ningún otro efecto. Los dos enunciados y $\Delta S_\mathrm{tot}\geq0$ son, en
+consecuencia, tres formas de una misma ley.
+
+\subsection{Desigualdad de Clausius}
+
+El balance de entropía que limita las máquinas vale para cualquier paso pequeño de cualquier
+proceso. Un sistema cerrado absorbe el calor $\dbar q$ de un entorno que se mantiene a la
+temperatura $T_\mathrm{ent}$ (la $T$ de la ecuación~\ref{eq-ch04-spo-sur}). El entorno pierde la
+entropía $\dbar q/T_\mathrm{ent}$, mientras que la entropía del sistema cambia en $\mathrm{d}S$. La
+entropía total no puede disminuir, así que $\mathrm{d}S-\dbar q/T_\mathrm{ent}\geq0$, o
+\begin{equation}
+  \mathrm{d}S\geq\frac{\dbar q}{T_\mathrm{ent}}.
+  \label{eq-ch04-car-clausius}
+\end{equation}
+Esta es la \term{desigualdad de Clausius}. El signo igual vale para un proceso reversible, en el
+que $T_\mathrm{ent}$ es igual a la temperatura del sistema y la ecuación~\ref{eq-ch04-car-clausius}
+se convierte en la ecuación $\mathrm{d}S=\dbar q_\mathrm{rev}/T$ de la
+sección~\ref{sec-ch04-entropy}. En un proceso irreversible, $\mathrm{d}S$ supera a
+$\dbar q/T_\mathrm{ent}$, y el exceso es la entropía que crea el propio proceso. Conviene notar que
+la temperatura de la ecuación~\ref{eq-ch04-car-clausius} es la del entorno que aporta el calor, no
+la del sistema. Durante una expansión brusca o una reacción rápida, puede que el sistema ni
+siquiera tenga una temperatura única, mientras que se supone que cada reservorio que aporta calor
+sí la tiene.
+
+La duplicación de un solo paso de un mol de gas ideal de la sección~\ref{sec-ch04-entropy} muestra
+la desigualdad en acción. El baño a \SI{\val{s42-ex-T}}{\kelvin} aportó el calor
+$q=\SI{\val{s42-ex-qone}}{\kilo\joule}$ y perdió la entropía $q/T_\mathrm{ent}$,
+$\Delta S_\mathrm{ent}=\SI{\val{s42-ex-Ssur-one}}{\joule\per\kelvin}$, mientras que la entropía del
+gas aumentó en $nR\ln2=\SI{\val{s42-iso-Rln2}}{\joule\per\kelvin}$ (ec.~\ref{eq-ch04-ent-iso}). Por
+tanto, el gas ganó \SI{\val{s42-ex-Stot-one}}{\joule\per\kelvin} más que el calor que recibió
+dividido entre la temperatura del baño, y este exceso es la entropía creada cuando el gas se
+precipitó fuera del equilibrio.
+
+Para un sistema que no intercambia calor, aislado o dentro de paredes adiabáticas, la desigualdad
+se reduce a $\mathrm{d}S\geq0$, de modo que su entropía solo puede mantenerse o aumentar. A lo
+largo de un ciclo completo, en el que la entropía del sistema vuelve a su valor inicial, la
+desigualdad se convierte en $\oint\dbar q/T_\mathrm{ent}\leq0$, y toda máquina real debe
+cumplirla. Para la central del ejemplo~\ref{ex-ch04-car-plant}, supongamos que cada
+\SI{\val{s43-cl-qh}}{\mega\joule} de calor liberado por su carbón entrara a la temperatura del
+vapor y que los \SI{\val{s43-cl-qc-mag}}{\mega\joule} que no convierte en electricidad salieran a
+la temperatura del condensador, $q_\mathrm{frío}=\SI{\val{s43-cl-qc}}{\mega\joule}$. Entonces
+\begin{align*}
+  \oint\frac{\dbar q}{T_\mathrm{ent}}
+  &=\frac{\SI{\val{s43-cl-qh}}{\mega\joule}}{\SI{\val{s43-pl-Th}}{\kelvin}}
+   +\frac{\SI{\val{s43-cl-qc}}{\mega\joule}}{\SI{\val{s43-pl-Tc}}{\kelvin}}\\
+  &=\SI{\val{s43-cl-t1}}{\joule\per\kelvin}\SI{\val{s43-cl-t2}}{\joule\per\kelvin}\\
+  &=\SI{\val{s43-cl-sum}}{\joule\per\kelvin}.
+\end{align*}
+La suma es negativa, como debe ser. En realidad, el carbón arde a una temperatura mucho más alta
+que la del vapor, y el calor cedido termina en agua de refrigeración y aire más fríos que el
+condensador, así que la suma verdadera es todavía más negativa. Por tanto, la central crea al menos
+\SI{\val{s43-cl-sum-mag}}{\joule\per\kelvin} de entropía por cada megajoule de calor liberado por
+su carbón. Una máquina de Carnot entre las mismas dos temperaturas no crearía ninguna.

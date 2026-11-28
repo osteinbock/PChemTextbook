@@ -1,0 +1,56 @@
+{
+  "checker": "numbers",
+  "section": "21.2",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "ce643c2e2a1f3d7fb138af2f83e542e657ff2ce9bf6ff0e6479558d3bc666009",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d",
+    "work/prompts/writer_part4_2026-11-15.md": "040b27882461ce4ed95f93b27db9a87db369a9d8e99287474ef47876502d2ff1",
+    "work/ch21/21-02/packet.md": "3dd9380bd4054f00bb75e3c2ad3d5c6126eda388faba64d4f4cc92d1934245ad"
+  },
+  "summary": "Script rerun on a scratch copy (registry, registry.py, ch21_02.py): every assertion passes; compute/out/ch21_02.tex (142 keys) and figures/src/ch21_02_values.tex are byte-identical to the sandbox's. registry.py is identical to book/compute/registry.py; sig() is the shared one. Every \\val key used in the three source files exists. Every reduction, orthogonality sum, trace, matrix product and Answer line was recomputed by hand and agrees with its solution and the printed inputs, except C21.1(c) (N1). The only registry data read are species.H2O.bond_angle_HOH_cccbdb and species.NH3.bond_angle_HNH_cccbdb (CCCBDB, sourced, not printed). The writer's reading of the Chapters 21-22 registry check is correct: N1-N7 concern Chapter 22 values only. No value is shared in print with Chapters 0-20; the Psi4 labels of 20.3 (A1, A1, B2, A1, B1) and 20.1's orbital descriptions agree with the text. No computed spectrum or line list in this section. Typed matrix entries 0 and +-1 are declared in the writer note and asserted by the script; not flagged.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "error",
+      "file": "sandboxes/s212/src/ch21_02_practice.tex",
+      "line": 46,
+      "quote": "A student who misreads the effect of $C_2$ on $\\mathrm{d}_{xy}$ and $\\mathrm{d}_{x^2-y^2}$ writes $\\chi(C_2)=\\val{s212-d5bad-c2}$. Show that the reduction formula then gives numbers that cannot be counts.",
+      "problem": "The printed slip does not follow from the stated misreading. C2 keeps both dxy and dx2-y2; misreading both as reversed lowers chi(C2) from 1 by 4, to -3, not -1. With chi = 5, -3, 1, 1 the reduction gives n = 1, 0, 2, 2 (integers), so the item's point fails for the slip as worded. The -1 used in the script and solution (6/4, 2/4, 6/4, 6/4) corresponds to misreading one orbital only. The script hand-types the wrong list (bad = [5, -1, 1, 1]) instead of deriving it from the named orbitals, which is why no assertion caught it.",
+      "rule": "checker_numbers.md (each solution answers its item as worded); CLAUDE.md hard rule 1",
+      "suggested_fix": "Name one orbital (\"misreads the effect of C2 on d_xy\") and keep -1, or derive the slip in chl_ch21_chr_dorbitals() by flipping the diagonal entries of the named orbitals in D['C2'] and assert that the result gives fractions.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s212/src/ch21_02.tex",
+      "line": 392,
+      "quote": "and the dimensions add up as they must, one plus two.",
+      "problem": "A few results the packet routes through \\val (orders, class sizes, dimensions, number of species) are spelled out in prose: \"one plus two\" (dimensions of A1 and E, l. 392), \"A class of three reflections then counts three times\" (l. 318-319), \"a table with four columns\" and \"one of four such rows\" (l. 13, 17), \"the six operations\" and \"the four operations\" in the table captions, and \"the four vectors of the basis\" in the P21.6 solution. All are correct; the same quantities are \\val elsewhere (h, c3v-n-sv, c3v-e-e). The Table 21.1 caption wording comes from the packet itself.",
+      "rule": "packet 21-02 §2 (Numbers: orders, class sizes and coefficients through \\val)",
+      "suggested_fix": "Leave the caption and plain counts of the molecule's parts; for \"one plus two\" either drop the clause or write $\\val{s212-c3v-a1-e}+\\val{s212-c3v-e-e}$.",
+      "confidence": "low"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s212/compute/ch21/ch21_02.py",
+      "line": 349,
+      "quote": "val.add(\"s212-sv2-trace\", ival(tr_sv2))",
+      "problem": "Eight keys are written but never printed: s212-sv2-trace, s212-prd-ang3, s212-c3v-e-dimsq, s212-six-2phi-sv1, s212-n2p-a2-sum, s212-n2p-b1-sum, s212-n2p-b2-sum, s212-nnh-a2-sum. Harmless, but they make the values file harder to audit against the text.",
+      "suggested_fix": "Drop the unused val.add lines, or keep their assertions without writing keys.",
+      "confidence": "medium"
+    }
+  ]
+}

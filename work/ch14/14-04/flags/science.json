@@ -1,0 +1,113 @@
+{
+  "checker": "science",
+  "section": "14.4",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "65d0986ccb1a77c7dd8999b41d99dee633aab5881d597dca7c5fb96fbf9650bf",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "error",
+      "file": "sandboxes/s144/src/ch14_04_solutions.tex",
+      "line": 53,
+      "quote": "The confinement energy is \\val{s144-p4-ratio} times $k_\\mathrm{B}T$, smaller than the thermal energy, unlike the few electronvolts of an electron confined to an atom.",
+      "problem": "The printed conclusion (0.37 k_BT, so confinement to 1 nm does not matter at 298 K) is wrong physics, and the error comes from the item's own setup, \"take Delta x as this length\" (P14.4, practice file line 21). A particle confined to a region of length L has a spread of at most L/2, never L, so Delta x = L understates the momentum bound by a factor of 2 and the energy bound by a factor of 4. The rigorous bound is (hbar/L)^2/2m_e = 38.1 meV = 1.48 k_BT. The real ground-state confinement energy of an electron in a 1 nm box, pi^2 hbar^2/(2 m_e L^2), is 376 meV, or 14.6 k_BT. Chapter 15's particle in a box computes exactly this case, so the book would contradict itself, and a student would learn that nanometer confinement of an electron is thermally irrelevant. The Worked example is consistent (Delta x = a_0 for an atom of radius a_0, so the interval is 2 a_0 and Delta x at most a_0), but the practice item is not.",
+      "rule": "agents/checker_science.md (true as stated; the right equation for the situation)",
+      "suggested_fix": "In P14.4 take Delta x as half the length, matching the Worked example's radius (\"a particle confined to a region of length L cannot have a spread larger than L/2\"), which gives Delta p >= hbar/L, a kinetic energy of at least 38.1 meV, and about 1.5 k_BT. Then rewrite the solution's (c) to say that even this lower bound is comparable with k_BT, so confinement to a nanometer does matter for an electron at room temperature. The values come from the script.",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s144/src/ch14_04_practice.tex",
+      "line": 16,
+      "quote": "a size we choose for illustration; take $\\Delta x$ as the width of the pore",
+      "problem": "This is the same setup flaw as S1, applied to the hydrogen molecule in P14.3. A molecule inside a pore of width L has a position spread of at most L/2 (and about 0.18 L in a box ground state), so Delta x = L is not attainable and the answer, 15.8 m/s, is not \"the smallest spread\". With Delta x <= L/2 the bound is 31.5 m/s (1.8% of the mean speed). The conclusion (\"barely affects the motion\") survives, but the item teaches that the spread equals the size of the region, which is inconsistent with the Worked example's use of a radius.",
+      "rule": "agents/checker_science.md",
+      "suggested_fix": "Use Delta x = L/2 (half the pore width), as in S1, or say in the item that taking the full width gives only a rough lower estimate. The compute script changes by one factor.",
+      "confidence": "high"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s144/src/ch14_04.tex",
+      "line": 60,
+      "quote": "Whether two operators commute decides whether the two observables can have sharp values at the same time.",
+      "problem": "As a general statement this is too strong. Commuting operators have a complete set of shared eigenfunctions, but non-commuting operators can still share some eigenfunctions in which both observables are sharp (for example, the components of angular momentum in a state with l = 0, which Chapter 16 will meet). The x, p argument that follows is correct because their commutator is a nonzero constant, but the opening sentence will sit awkwardly beside Chapter 16.",
+      "rule": "agents/checker_science.md (true as stated)",
+      "suggested_fix": "\"Whether two operators commute decides whether the two observables can have sharp values together in every state of a complete set\" or, more simply, \"... decides whether the two observables can in general have sharp values at the same time.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s144/src/ch14_04.tex",
+      "line": 142,
+      "quote": "Their weights give the probabilities of the momentum outcomes, just as the $|c_n|^2$ do for a sum of eigenfunctions",
+      "problem": "The weights of the plane waves correspond to the c_n, not to |c_n|^2. It is their squared magnitudes that give the probability (here a probability density, because the momenta form a continuum). As written, a student may read the amplitudes themselves as probabilities, which is the misconception that Section 14.2 addresses.",
+      "rule": "agents/checker_science.md",
+      "suggested_fix": "\"The squared magnitudes of their weights give the probability density of the momentum, just as the |c_n|^2 give the probabilities for a sum of eigenfunctions.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S5",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s144/src/ch14_04.tex",
+      "line": 92,
+      "quote": "Squaring the deviations before averaging them, as for the root-mean-square speed of Section~\\ref{sec-ch01-speeds}, keeps deviations to the two sides of the mean from canceling.",
+      "problem": "Section 1.2's root-mean-square speed squares the speeds themselves, which are all positive, not deviations from a mean. v_rms is a typical speed, not a spread, and Section 1.2 gives no cancellation argument. The analogy suggests that v_rms measures scatter.",
+      "rule": "agents/checker_science.md (claims the book can back)",
+      "suggested_fix": "Cite 1.2 only for the squaring (\"as the root-mean-square speed of Section 1.2 squares before averaging\"), or drop the reference and keep the cancellation reason.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s144/src/ch14_04.tex",
+      "line": 159,
+      "quote": "For a particle of mass $m$ the spread of speed is $\\Delta v=\\Delta p/m$",
+      "problem": "Delta p/m is the spread of the velocity along x, which can be positive or negative. It is not the spread of the speed |v|, which is a different and smaller number. P14.3 then compares this one-direction velocity spread with the three-dimensional mean speed of Eq. 1.15. Order-of-magnitude conclusions are unaffected, but the word is wrong at one place where it is defined.",
+      "rule": "agents/checker_science.md",
+      "suggested_fix": "At the definition, say \"the spread of the velocity along x, which we call the spread of speed for short\", or \"speed along x\" as P14.3 already does (\"the smallest spread of its speed along that direction\").",
+      "confidence": "low"
+    },
+    {
+      "id": "S7",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s144/src/ch14_04.tex",
+      "line": 239,
+      "quote": "Einstein's attempts to devise an experiment that beats the limit all failed (Section~\\ref{sec-ch14-born}).",
+      "problem": "The registry entry history.bohr-einstein-debate (Born, Nobel lecture p. 265) supports only that Einstein repeatedly tried to devise such measurements and that Bohr developed a theory of measurement to meet them. \"All failed\" is the standard reading but goes beyond the stored source. Whether 14.2's A look back says that the attempts failed could not be checked, because 14.2 is a placeholder in this sandbox.",
+      "rule": "spec/style_guide.md §10 (history only from a checked source)",
+      "suggested_fix": "\"Einstein's attempts to devise an experiment that beats the limit were each answered by Bohr (Section 14.2)\", or keep \"failed\" once 14.2's text is confirmed to say so.",
+      "confidence": "low"
+    },
+    {
+      "id": "S8",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s144/src/ch14_04_practice.tex",
+      "line": 31,
+      "quote": "A particle moving along $x$ is in the state $\\psi\\propto\\val{s144-p6-a}\\,\\mathrm{e}^{\\mathrm{i}kx}+\\val{s144-p6-b}\\,\\mathrm{e}^{-\\mathrm{i}kx}$ ... (a) Find the probabilities of the two outcomes ... (b) Find $\\langle p\\rangle$",
+      "problem": "Outside my categories. Section 14.3's Worked example (writer note 14.3, item 26 and Figure 14.x \"outcomes\") already uses exactly this state and computes the probabilities 0.36 and 0.64 and <p> = -0.28 hbar k. Parts (a) and (b) repeat it; only (c), Delta p, is new.",
+      "rule": "work/prompts/checker_common_v4.md (no reuse of an earlier section's worked example)",
+      "suggested_fix": "Start from 14.3's Example (\"For the state of Example 14.x, use its probabilities and <p> to find <p^2> and Delta p\"), or use different weights.",
+      "confidence": "medium"
+    }
+  ]
+}

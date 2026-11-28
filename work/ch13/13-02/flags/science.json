@@ -1,0 +1,171 @@
+{
+  "checker": "science",
+  "section": "13.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "65d0986ccb1a77c7dd8999b41d99dee633aab5881d597dca7c5fb96fbf9650bf",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s132/src/ch13_02.tex",
+      "line": 139,
+      "quote": "Planck's law then puts less than $10^{\\val{s132-lead-room-e}}$ of the classical energy into the visible range",
+      "problem": "Printed as \"less than 10^-30\", but the ratio of the Planck to the Rayleigh–Jeans visible energy at 300 K is 1.05 × 10^-30 (independent quadrature, 380–700 nm), so the inequality is false. The script builds the key as floor(log10(ratio)), which is always a lower bound, so \"less than 10^floor\" is wrong by construction.",
+      "rule": "agents/checker_science.md (statements true as stated)",
+      "suggested_fix": "Print the exponent floor(log10(ratio)) + 1 (\"less than 10^-29\") or write \"about 10^-30\" from a rounded value.",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s132/src/ch13_02.tex",
+      "line": 297,
+      "quote": "Near the peak the measured points depart from the curve by about $\\val{s132-firas-devpk-m}\\times10^{\\val{s132-firas-devpk-e}}$ of its maximum, and nowhere by more than $\\val{s132-firas-dev-m}\\times10^{\\val{s132-firas-dev-e}}$",
+      "problem": "The largest departure is 1.13 × 10^-3 of the maximum (the last point, 21.33 cm^-1), so \"nowhere by more than 1 × 10^-3\" is false; a one-figure rounding of a maximum is used as an upper bound. Near the peak (points above 0.9 of the maximum) the departures run from 1 × 10^-5 to 1.0 × 10^-4, typically about 5 × 10^-5, so 1 × 10^-4 is the largest there, not a typical value. The same \"none departs from it by more than 1 × 10⁻³\" is in the long description of Figure 13.3 (s132-fig3-long). The physics is right: every departure is within about 1.5 standard uncertainties.",
+      "rule": "agents/checker_science.md (statements true as stated)",
+      "suggested_fix": "\"Near the peak the measured points depart from the curve by at most 1 × 10^-4 of its maximum, and nowhere by more than about 1 × 10^-3\" (or print the bound to two figures, 1.1 × 10^-3); the same in the long description.",
+      "confidence": "high"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s132/src/ch13_02.tex",
+      "line": 350,
+      "quote": "a square \\SI{\\val{s132-dim-side}}{\\nano\\metre} on a side, roughly the area of one atom",
+      "problem": "A square 0.10 nm on a side (0.010 nm²) is about a tenth of the area one atom occupies: a sodium atom, the case named in the next sentence, is about 0.37 nm across (metallic radius 0.19 nm), about 0.14 nm². With an atom-sized square the wait at 1.0 mW m^-2 is under one hour (0.9 h for a 0.30 nm square), not 8.1 h, so the illustration overstates the classical delay tenfold.",
+      "rule": "agents/checker_science.md (statements true as stated)",
+      "suggested_fix": "Choose a side of about 0.3 nm (and print the wait the script then gives, under an hour), or keep 0.10 nm and drop \"roughly the area of one atom\" (for example \"a square smaller than one atom\").",
+      "confidence": "medium"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s132/src/ch13_02.tex",
+      "line": 436,
+      "quote": "Red light at \\SI{\\val{s132-vis-hi}}{\\nano\\metre}, the end of the visible range, delivers photons of \\SI{\\val{s132-E700}}{\\electronvolt}, less than the \\SI{\\val{s132-E0}}{\\electronvolt} that Millikan's sodium required. It therefore frees no electrons from that surface at any intensity",
+      "problem": "The margin is 0.05 eV, about 2 k_BT at room temperature. Photoemission sets in smoothly over a few k_BT (thermally excited electrons in the metal), so light 2 k_BT below threshold still frees a measurable fraction of electrons; and Millikan's threshold, read as about 6,800 angstrom from a corrected line, is not known to 2.5 percent in wavelength. \"No electrons at any intensity\" is not secure for this pair of numbers.",
+      "rule": "agents/checker_science.md (an approximation must state its condition)",
+      "suggested_fix": "Use a photon clearly below the threshold, for example near-infrared light at a chosen wavelength such as 1000 nm (1.24 eV, from the script), or keep 700 nm and say \"frees essentially none\". No added hedging is needed with a clear margin.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S5",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s132/src/ch13_02.tex",
+      "line": 38,
+      "quote": "they would exchange radiation, and more energy would flow one way than the other. Heat would then pass between two bodies at the same temperature and could be made to run an engine, which the second law forbids.",
+      "problem": "In the form Section 4.1 gives the second law (total entropy cannot fall), heat passing between two bodies at the same temperature changes the entropy by zero and is not itself forbidden. What the law forbids is the consequence: one cavity warms and the other cools, so a temperature difference arises by itself (which could then run an engine). A careful student can stop at the stated reason.",
+      "rule": "agents/checker_science.md (each step follows)",
+      "suggested_fix": "\"... more energy would flow one way than the other. One cavity would warm and the other cool, a temperature difference arising by itself that could run an engine, which the second law forbids.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s132/src/ch13_02.tex",
+      "line": 367,
+      "quote": "the \\term{work function} $\\Phi$, the smallest energy that binds an electron to the surface",
+      "problem": "The work function is the smallest energy needed to remove an electron from the metal into the vacuum just outside it; the electrons are not bound \"to the surface\" but are conduction electrons of the metal. This is the definition students carry forward.",
+      "rule": "agents/checker_science.md",
+      "suggested_fix": "\"the work function Φ, the smallest energy needed to remove an electron from the metal\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S7",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s132/src/ch13_02.tex",
+      "line": 427,
+      "quote": "A threshold depends on how clean the surface is and on the electric fields of the apparatus, and Millikan corrected his line for one such field.",
+      "problem": "The emission threshold of a surface does not depend on the apparatus; what depends on it is the threshold read from the stopping-potential line, which the contact potential between emitter and collector (2.51 V in Millikan's case, flag N5) shifts. As written, a student may think the threshold itself is set by the apparatus.",
+      "suggested_fix": "\"A threshold depends on how clean the surface is, and one read from such a line also on the contact potential between the two electrodes, which Millikan corrected for.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S8",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s132/src/ch13_02.tex",
+      "line": 289,
+      "quote": "The coldest blackbody we know is not a star at all but rather a faint glow that fills the whole sky.",
+      "problem": "Not backed by the registry and not true as stated: laboratory cryogenic blackbody references operate at a few kelvin and below (the FIRAS calibrator itself was matched to the sky at about 2.7 K). The claim the section needs is about the sky.",
+      "suggested_fix": "\"The coldest blackbody in the sky is not a star at all but rather a faint glow that fills it in every direction.\"",
+      "confidence": "low"
+    },
+    {
+      "id": "S9",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s132/src/ch13_02.tex",
+      "line": 357,
+      "quote": "In 1905 Einstein proposed that light itself consists of such packets.",
+      "problem": "The history entry (einstein-light-quanta-1905) says he proposed that light \"behaves as if it consisted of energy quanta\", and the section itself says \"behaves as if it consisted of such packets\" on line 143. The two statements of the same proposal differ.",
+      "rule": "spec/style_guide.md §10 (history only as a checked source confirms it)",
+      "suggested_fix": "\"In 1905 Einstein proposed that light behaves as if it consisted of such packets.\"",
+      "confidence": "low"
+    },
+    {
+      "id": "S10",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s132/src/ch13_02.tex",
+      "line": 84,
+      "quote": "Planck found the law that fits the measured spectra by assuming that the energy of an oscillator of frequency $\\nu$ changes only in whole steps of $h\\nu$.",
+      "problem": "Historically Planck first had the formula as a fit to the data and then justified it with the quantum assumption; the registry entry backs only the 1901 publication and the prize, not how he found it. \"found ... by assuming\" states an unsourced order of events.",
+      "rule": "spec/style_guide.md §10",
+      "suggested_fix": "\"Planck derived the law that fits the measured spectra by assuming ...\"",
+      "confidence": "low"
+    },
+    {
+      "id": "S11",
+      "category": "notation",
+      "severity": "suggestion",
+      "file": "sandboxes/s132/src/ch13_02_solutions.tex",
+      "line": 70,
+      "quote": "The probability of $n$ steps is $q^n/Z$ with $Z=\\sum_{n=0}^\\infty q^n$",
+      "problem": "Outside my categories. Z is the atomic number in Part III (spec/notation.md §5), and the normalizing sum is not a listed symbol (the writer note does not propose it).",
+      "rule": "CLAUDE.md hard rule 2; spec/notation.md §5",
+      "suggested_fix": "Write the sum out (\"divided by the sum 1/(1 − q)\") or name it in words, without a symbol.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S12",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s132/src/ch13_02_solutions.tex",
+      "line": 67,
+      "quote": "${}=\\SI{\\val{s132-p6-lam}}{\\micro\\metre}$, in the far infrared",
+      "problem": "48.0 µm sits on the border of the mid and far infrared; under the ISO 20473 scheme (far infrared 50 µm–1 mm) it is mid-infrared. The book stores no infrared boundaries (registry flag N12).",
+      "suggested_fix": "\"in the infrared\"",
+      "confidence": "low"
+    },
+    {
+      "id": "S13",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s132/compute/ch13/ch13_02.py",
+      "line": 613,
+      "quote": "it rises from about 0.1 at 1 per centimeter",
+      "problem": "Outside my categories. The computed curve is 0.149 of its maximum at 1 cm^-1, which the plot shows as about 0.15; one significant figure makes the long description disagree with what a sighted reader sees.",
+      "rule": "spec/figures_and_accessibility.md §5 (key values a sighted reader would take)",
+      "suggested_fix": "Print sig(B_line[0], 2): \"about 0.15\".",
+      "confidence": "medium"
+    }
+  ]
+}

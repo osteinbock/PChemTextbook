@@ -1,0 +1,444 @@
+% Section 25.4 Mean energy and heat capacity (Part V wave, writer draft 2026-11-15, sandbox s254).
+% Every number comes from compute/ch25/ch25_04.py through \val{s254-...}.
+\section{Mean energy and heat capacity}\label{sec-ch25-energy}
+\keyidea{The mean energy of a molecule is $-\mathrm{d}\ln q/\mathrm{d}\beta$, so each kind of motion adds
+its share to the heat capacity only once $k_\mathrm{B}T$ reaches its level spacing; equipartition is the
+high-temperature limit.}
+Hydrogen gas loses its rotational heat capacity on cooling, long before it liquefies. In the tables, its
+molar heat capacity at constant volume is $\val{s254-h2-tab300}R$ at \SI{\val{s254-h2-T300}}{\kelvin},
+close to that of nitrogen, but only $\val{s254-h2-tab50}R$ at \SI{\val{s254-h2-T50}}{\kelvin}, the value
+of a monatomic gas, because its molecules have stopped taking up energy in rotation. The way it falls
+was a puzzle for the young quantum theory. One early calculation matched the measurements only by giving
+one set of rotational states twice the weight of the other, where the nuclear spins of
+Section~\ref{sec-ch25-transrot} give three times. In 1927 David Dennison gave the treatment of the two
+forms of hydrogen, ortho and para, with which computed and measured heat capacities have agreed ever
+since.
+
+The mean energy of a molecule is one derivative of the logarithm of its partition function, and the
+heat capacity is a second derivative, taken motion by motion. Together they show why rotation and
+vibration take up energy only above their own characteristic temperatures and why a set of levels with
+a top gives a peak rather than a step. The last case is hydrogen, which behaves as two gases rather than
+one.
+
+\subsection{The mean energy from the partition function}
+
+A molecule in thermal equilibrium occupies level $i$, of energy $\varepsilon_i$ and degeneracy $g_i$,
+with the probability $N_i/N=g_i\mathrm{e}^{-\beta\varepsilon_i}/q$ of Section~\ref{sec-ch25-partition}.
+Here $q=\sum_i g_i\mathrm{e}^{-\beta\varepsilon_i}$ is the partition function and
+$\beta=1/k_\mathrm{B}T$ (Section~\ref{sec-ch25-boltzmann}). Weighting each energy by its population and
+adding gives the mean energy,
+\[
+  \langle\varepsilon\rangle=\sum_i\varepsilon_i\,\frac{N_i}{N}
+  =\frac{1}{q}\sum_i g_i\varepsilon_i\,\mathrm{e}^{-\beta\varepsilon_i}.
+\]
+The sum on the right is almost the derivative of $q$ itself. Differentiating one term of $q$ with
+respect to $\beta$ brings down the factor $-\varepsilon_i$, since
+$\mathrm{d}(\mathrm{e}^{-\beta\varepsilon_i})/\mathrm{d}\beta=-\varepsilon_i\mathrm{e}^{-\beta\varepsilon_i}$,
+so the sum equals $-\mathrm{d}q/\mathrm{d}\beta$ and
+\begin{equation}
+  \langle\varepsilon\rangle=-\frac{1}{q}\,\frac{\mathrm{d}q}{\mathrm{d}\beta}
+  =-\frac{\mathrm{d}\ln q}{\mathrm{d}\beta}.
+  \label{eq-ch25-ene-mean}
+\end{equation}
+
+\begin{mathnote}
+The derivative of the logarithm of a function $f(x)$ follows from the chain rule
+(Eq.~\ref{eq-ch00-clc-chain}). With $u=f(x)$ and $\mathrm{d}\ln u/\mathrm{d}u=1/u$,
+\[
+  \frac{\mathrm{d}\ln f}{\mathrm{d}x}=\frac{1}{f}\,\frac{\mathrm{d}f}{\mathrm{d}x},
+\]
+the slope of $f$ divided by $f$ itself. For example,
+$\mathrm{d}\ln(1+\mathrm{e}^{-x})/\mathrm{d}x=-\mathrm{e}^{-x}/(1+\mathrm{e}^{-x})$.
+\end{mathnote}
+
+This result gives the \term{mean energy} of one molecule from its partition function alone, since the
+levels enter only through $q$. Its zero is that of the levels, the ground level of
+Section~\ref{sec-ch25-partition}. Where the levels depend on the volume, as those of translation do, the
+derivative is taken at constant volume, and every derivative of $\ln q$ in this section is meant that
+way.
+
+The derivative has a plain physical reading. Raising $\beta$ a little, that is, cooling a little,
+multiplies each term of $q$ by $\mathrm{e}^{-\varepsilon_i\,\mathrm{d}\beta}$ and so shrinks the terms of
+the high levels most. The relative rate at which $q$ shrinks is therefore the energy of the levels that
+contribute to it, each weighted by its share of the molecules. A partition function made up almost
+entirely of the ground level hardly changes with $\beta$, and its molecules hold almost no energy above
+that level.
+
+The partition function of a molecule is a product, $q=q_\mathrm{T}q_\mathrm{R}q_\mathrm{V}q_\mathrm{E}$
+(Section~\ref{sec-ch25-transrot}), and the logarithm of a product is the sum of the logarithms
+(Section~\ref{sec-ch00-calculus}). The mean energy is accordingly a sum of one term per kind of motion,
+\[
+  \langle\varepsilon\rangle=\langle\varepsilon\rangle_\mathrm{T}+\langle\varepsilon\rangle_\mathrm{R}
+  +\langle\varepsilon\rangle_\mathrm{V}+\langle\varepsilon\rangle_\mathrm{E},
+\]
+in which each term is minus the derivative of its own $\ln q$. Translation, rotation, vibration, and
+electronic excitation can therefore be treated one at a time.
+
+\subsection{Two known results recovered}
+
+The translational partition function of Section~\ref{sec-ch25-transrot}, $q_\mathrm{T}=V/\Lambda^3$,
+contains the temperature only through the thermal wavelength
+$\Lambda=h/(2\pi mk_\mathrm{B}T)^{1/2}$. In terms of $\beta$ it reads $h(\beta/2\pi m)^{1/2}$. The cube $\Lambda^3$ is therefore proportional to $\beta^{3/2}$, and with the
+rule $\ln x^n=n\ln x$ (Section~\ref{sec-ch00-calculus}),
+\[
+  \ln q_\mathrm{T}=\ln V-\tfrac{3}{2}\ln\beta+\text{constant},
+\]
+where the constant collects $m$, $h$, and $2\pi$. At constant volume only the middle term changes with
+$\beta$, and since $\mathrm{d}\ln\beta/\mathrm{d}\beta=1/\beta$,
+\[
+  \langle\varepsilon\rangle_\mathrm{T}=\frac{3}{2\beta}=\tfrac{3}{2}k_\mathrm{B}T.
+\]
+This is the mean kinetic energy of Eq.~\ref{eq-ch01-spd-ke}, which Section~\ref{sec-ch01-speeds}
+obtained from the pressure that molecules exert on a wall. The two routes share no step, so their
+agreement confirms that the $\beta$ of Section~\ref{sec-ch25-boltzmann} is $1/k_\mathrm{B}T$, with $T$ the
+temperature of the ideal gas law.
+
+The vibrational partition function of Section~\ref{sec-ch25-partition},
+$q_\mathrm{V}=1/(1-\mathrm{e}^{-\Theta_\mathrm{V}/T})$, is measured from the lowest level of the
+harmonic oscillator. We write $\Theta_\mathrm{V}/T$ as $\beta h\nu$, where $h\nu=k_\mathrm{B}\Theta_\mathrm{V}$
+is the step between neighboring levels. Then $\ln q_\mathrm{V}=-\ln(1-\mathrm{e}^{-\beta h\nu})$, and the
+derivative of a logarithm gives, after multiplying the numerator and the denominator by
+$\mathrm{e}^{\beta h\nu}$,
+\[
+  \langle\varepsilon\rangle_\mathrm{V}=\frac{h\nu\,\mathrm{e}^{-\beta h\nu}}{1-\mathrm{e}^{-\beta h\nu}}
+  =\frac{h\nu}{\mathrm{e}^{\beta h\nu}-1}.
+\]
+With $\beta=1/k_\mathrm{B}T$ this is Planck's mean energy of an oscillator, Eq.~\ref{eq-ch13-pho-mean},
+which Section~\ref{sec-ch13-photons} found by summing a series. Its $\langle E\rangle$ is the
+$\langle\varepsilon\rangle_\mathrm{V}$ of this section, and both are measured from the lowest level.
+Here the series was summed once, inside $q_\mathrm{V}$, and a single derivative did the rest; the same
+route works for any set of levels whose partition function is known.
+
+\subsection{Equipartition as a limit}
+
+Both results take a simple form once the levels lie close together compared with $k_\mathrm{B}T$.
+Translation gives $\frac{1}{2}k_\mathrm{B}T$ for each of the three directions of motion. Its levels in a
+vessel of laboratory size lie so close together that this holds at every temperature at which the
+substance is a gas (Section~\ref{sec-ch25-transrot}). In general,
+when the spacing of the levels of a motion is far below $k_\mathrm{B}T$, every term in its energy that
+grows as the square of a speed or of a displacement carries the mean energy $\frac{1}{2}k_\mathrm{B}T$.
+This is the \term{equipartition theorem}, which Section~\ref{sec-ch13-photons} stated as a rule of
+classical physics and which here follows as the high-temperature limit of
+Eq.~\ref{eq-ch25-ene-mean}.
+
+Rotation of a linear molecule shows the limit at work. Well above its characteristic rotational
+temperature $\Theta_\mathrm{R}=hc\tilde{B}_\mathrm{e}/k_\mathrm{B}$, the rotational partition function
+of Section~\ref{sec-ch25-transrot} is $q_\mathrm{R}=T/\sigma\Theta_\mathrm{R}$, or
+$1/(\beta\sigma k_\mathrm{B}\Theta_\mathrm{R})$, so that
+$\ln q_\mathrm{R}=-\ln\beta-\ln(\sigma k_\mathrm{B}\Theta_\mathrm{R})$ and
+$\langle\varepsilon\rangle_\mathrm{R}=1/\beta=k_\mathrm{B}T$. That is two square terms, one for each
+axis of rotation perpendicular to the bond; a nonlinear molecule, which rotates about three axes, gets
+$\frac{3}{2}k_\mathrm{B}T$. The symmetry number drops out, because a constant factor in
+$q$ adds a constant to $\ln q$ and nothing to its derivative.
+
+\begin{quick}
+For nitrogen, $\tilde{B}_\mathrm{e}=\SI{\val{s254-n2-Be}}{\per\centi\metre}$ gives
+$\Theta_\mathrm{R}=\SI{\val{s254-n2-thR}}{\kelvin}$, and room temperature,
+\SI{\val{s254-T0}}{\kelvin}, is $T/\Theta_\mathrm{R}=\val{s254-qe-ratio}$ times higher. The
+high-temperature form of $q_\mathrm{R}$ holds, a mole of molecules holds the rotational energy
+$N_\mathrm{A}k_\mathrm{B}T=RT$, and this energy rises by
+$R=\SI{\val{s254-qe-cvrot}}{\joule\per\kelvin\per\mole}$ per kelvin, the rotational share of $C_{V,\mathrm{m}}$
+that Section~\ref{sec-ch02-heatcap} added for a linear molecule.
+\end{quick}
+
+A vibration reaches the limit only when its step $h\nu$ is small. With
+$x=\beta h\nu=\Theta_\mathrm{V}/T\ll1$, $\mathrm{e}^x\approx1+x$ (Eq.~\ref{eq-ch00-est-exp}), and
+$\langle\varepsilon\rangle_\mathrm{V}=h\nu/(\mathrm{e}^x-1)\approx h\nu/x=k_\mathrm{B}T$, again two square
+terms, one for the motion and one for the stretch. For the stiff bond of nitrogen the condition fails
+badly. We take $\Theta_\mathrm{V}=hc\tilde{\nu}_\mathrm{e}/k_\mathrm{B}$ from the harmonic wavenumber
+$\tilde{\nu}_\mathrm{e}$ of Section~\ref{sec-ch22-vibration}. The bond is thus treated as a harmonic
+oscillator, as the molecule is treated as a rigid rotor for $\Theta_\mathrm{R}$. For nitrogen
+$\Theta_\mathrm{V}=\SI{\val{s254-n2-thV}}{\kelvin}$, so $x=\val{s254-eqv-x}$ at
+\SI{\val{s254-T0}}{\kelvin}, and the mean vibrational energy is only
+$x/(\mathrm{e}^x-1)=\val{s254-eqv-frac-m}\times10^{\val{s254-eqv-frac-e}}$ of $k_\mathrm{B}T$.
+
+The quantum oscillator also keeps its zero-point energy $\frac{1}{2}h\nu$
+(Section~\ref{sec-ch15-oscillator}), which $q_\mathrm{V}$ leaves out by counting energy from the lowest
+level. Adding it would shift $\langle\varepsilon\rangle_\mathrm{V}$ by the same amount at every
+temperature, so it adds nothing to the heat capacity.
+
+Counting square terms gives the classical energy of any molecule. A linear molecule of $N$ atoms has
+three for translation, two for rotation, and two for each of its $3N-5$ vibrations
+(Section~\ref{sec-ch22-normalmodes}). A diatomic molecule thus has seven, and classical physics gives it
+$\frac{7}{2}k_\mathrm{B}T$ at every temperature. Nitrogen at room temperature behaves instead as if its
+vibration did not exist. The theorem fails here not because it is wrong but rather because its condition
+fails. When a step is far above $k_\mathrm{B}T$, almost every molecule sits in the lowest level of that
+motion, which then holds no energy that could be shared.
+
+\subsection{Heat capacity, motion by motion}
+
+For a gas of independent molecules the energy of the gas is the sum of the energies of its molecules.
+The molar internal energy is then $U_\mathrm{m}=N_\mathrm{A}\langle\varepsilon\rangle$ above its value at
+absolute zero. Its slope against temperature at constant volume is the molar heat capacity of
+Eq.~\ref{eq-ch02-cap-cv},
+\begin{equation}
+  C_{V,\mathrm{m}}=N_\mathrm{A}\,\frac{\mathrm{d}\langle\varepsilon\rangle}{\mathrm{d}T}.
+  \label{eq-ch25-ene-cv}
+\end{equation}
+Because $\langle\varepsilon\rangle$ is a sum, so is $C_{V,\mathrm{m}}$, and we write its parts as
+$C_{V,\mathrm{m}}(\mathrm{trans})$, $C_{V,\mathrm{m}}(\mathrm{rot})$, $C_{V,\mathrm{m}}(\mathrm{vib})$,
+and $C_{V,\mathrm{m}}(\mathrm{el})$. Translation gives $\frac{3}{2}R$ at every temperature, with
+$R=N_\mathrm{A}k_\mathrm{B}$, and rotation gives $R$ once $T\gg\Theta_\mathrm{R}$.
+
+\begin{mathnote}
+The mean energy comes out as a function of $\beta$, while Eq.~\ref{eq-ch25-ene-cv} needs its slope
+against $T$. The chain rule (Eq.~\ref{eq-ch00-clc-chain}) gives
+$\mathrm{d}\langle\varepsilon\rangle/\mathrm{d}T=(\mathrm{d}\beta/\mathrm{d}T)(\mathrm{d}\langle\varepsilon\rangle/\mathrm{d}\beta)$,
+and the power rule applied to $\beta=T^{-1}/k_\mathrm{B}$ gives
+$\mathrm{d}\beta/\mathrm{d}T=-1/k_\mathrm{B}T^2$. Every derivative with respect to $T$ in this section is
+hence $-1/k_\mathrm{B}T^2$ times the derivative with respect to $\beta$.
+\end{mathnote}
+
+For vibration we write $\langle\varepsilon\rangle_\mathrm{V}=h\nu\,(\mathrm{e}^{\beta h\nu}-1)^{-1}$ and
+differentiate with the chain rule, which brings down $-(\mathrm{e}^{\beta h\nu}-1)^{-2}$ times the
+derivative of $\mathrm{e}^{\beta h\nu}$, that is, $h\nu\,\mathrm{e}^{\beta h\nu}$. Multiplying by
+$-1/k_\mathrm{B}T^2$ gives
+\[
+  \frac{\mathrm{d}\langle\varepsilon\rangle_\mathrm{V}}{\mathrm{d}T}
+  =\frac{(h\nu)^2}{k_\mathrm{B}T^2}\,\frac{\mathrm{e}^{\beta h\nu}}{(\mathrm{e}^{\beta h\nu}-1)^2},
+\]
+and with $x=h\nu/k_\mathrm{B}T=\Theta_\mathrm{V}/T$ the first factor is $k_\mathrm{B}x^2$. One mole of
+oscillators then contributes
+\begin{equation}
+  C_{V,\mathrm{m}}(\mathrm{vib})=R\,\frac{x^2\,\mathrm{e}^x}{(\mathrm{e}^x-1)^2}.
+  \label{eq-ch25-ene-vib}
+\end{equation}
+For $x\ll1$ the expansion $\mathrm{e}^x\approx1+x$ makes the numerator and the denominator both
+approach $x^2$, and the contribution approaches the classical $R$. For $x\gg1$ the 1 in the denominator
+is negligible, and the contribution falls as $Rx^2\mathrm{e}^{-x}$, which vanishes as the temperature
+drops. Electronic excitation adds nothing for nitrogen, whose first excited electronic level is far
+beyond reach, so that $q_\mathrm{E}=1$ (Section~\ref{sec-ch25-partition}).
+
+Adding the three shares gives the heat capacity of a diatomic gas at every temperature
+(Figure~\ref{fig-ch25-ene-n2}). For nitrogen the translational share is there from the start. The
+rotational share rises to $R$ near \SI{\val{s254-n2-thR}}{\kelvin}. The vibrational share appears only
+in the hundreds of kelvin and is still incomplete at \SI{\val{s254-f1-Tmax}}{\kelvin}. Nitrogen is a
+liquid or a solid below its boiling point, \SI{\val{s254-n2-Tb}}{\kelvin}, so the rotational rise of the
+figure is a property of the model, not an observation. Hydrogen, at the end of this section, shows a real one.
+
+Above about \SI{\val{s254-f1-T1000}}{\kelvin} the tabulated points of Figure~\ref{fig-ch25-ene-n2} rise
+above the computed curve. A real vibrational ladder closes up toward the top
+(Section~\ref{sec-ch22-vibration}), so at a given temperature the gas reaches more levels than the
+harmonic ladder allows and takes up more energy. A polyatomic molecule needs no new formula, because its
+$q_\mathrm{V}$ is a product over its normal modes (Section~\ref{sec-ch25-partition}). Each mode then adds
+its own term of the form of Eq.~\ref{eq-ch25-ene-vib}, and a degenerate pair of modes adds two.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch25_04_n2}{\val{s254-fig1-alt}}{\val{s254-fig1-long}}
+  \caption{Each kind of motion adds its share to the heat capacity once the temperature passes its
+  characteristic temperature. Molar heat capacity at constant volume of nitrogen, in units of $R$, on a
+  logarithmic temperature axis, computed for a rigid rotor and a harmonic oscillator: translation
+  (bottom band), rotation (hatched), and vibration (top band) stacked to give the total (solid line).
+  Rotation is summed over all levels without nuclear-spin weights, which matter only below the boiling
+  point.
+  Open circles are tabulated values, $(C_{p,\mathrm{m}}-R)/R$, which the curve follows to within
+  \val{s254-f1-dev1000}\% up to \SI{\val{s254-f1-T1000}}{\kelvin}; at \SI{\val{s254-f1-Tmax}}{\kelvin} it lies \val{s254-f1-dev6000}\%
+  below them, because the tables include anharmonicity and the coupling of rotation and vibration. Left
+  of the dashed line, the boiling point, the gas is hypothetical. Dotted lines mark $\frac{3}{2}R$,
+  $\frac{5}{2}R$, and $\frac{7}{2}R$.}
+  \label{fig-ch25-ene-n2}
+\end{figure}
+
+\begin{misconception}
+\textit{Some students picture each kind of motion switching on at one temperature, as if the heat
+capacity rose in sharp steps.} Each share rises smoothly over a wide range of temperature. The
+vibrational share of nitrogen grows from a tenth of $R$ at \SI{\val{s254-mc-T10}}{\kelvin} to nine
+tenths at \SI{\val{s254-mc-T90}}{\kelvin}, from about \val{s254-mc-f10} to \val{s254-mc-f90} times
+$\Theta_\mathrm{V}$, a range of a factor of \val{s254-mc-ratio} in temperature
+(Figure~\ref{fig-ch25-ene-n2}). The populations of the upper levels grow gradually with $T$, as the
+Boltzmann factor $\mathrm{e}^{-\Theta_\mathrm{V}/T}$ does, and the heat capacity follows them. A step
+would require the molecules to move up together, while the Boltzmann distribution moves them a few at a
+time.
+\end{misconception}
+
+The vibrational term completes the account of Section~\ref{sec-ch02-heatcap}, which found that
+vibrations ``take up energy only once the temperature is high enough'' and showed the slow rise of
+nitrogen's heat capacity in Figure~\ref{fig-ch02-cap-gases}. By Eq.~\ref{eq-ch25-ene-vib} the vibration
+of nitrogen adds almost nothing at room temperature and only $\val{s254-vib1000}R$ even at
+\SI{\val{s254-f1-T1000}}{\kelvin}. Carbon dioxide behaves differently because its bend, a degenerate pair
+of modes (Section~\ref{sec-ch22-normalmodes}), has a low fundamental,
+\SI{\val{s254-yt-nub}}{\per\centi\metre}. Its characteristic temperature, \SI{\val{s254-yt-thb}}{\kelvin},
+is only \val{s254-yt-x3} times room temperature, so the bend already takes up a large part of its
+classical share. That is the reason for the low heat-capacity ratio of carbon dioxide in
+Table~\ref{tab-ch02-adi-gamma}, which the Your turn below puts in numbers.
+
+\begin{example}{The heat capacity of nitrogen, motion by motion}
+\label{ex-ch25-ene-nitrogen}
+What is the molar heat capacity at constant volume of nitrogen at \SI{\val{s254-T0}}{\kelvin} and at
+\SI{\val{s254-Thi}}{\kelvin}, motion by motion, and how does it compare with the tabulated
+$C_{p,\mathrm{m}}$ of \SI{\val{s254-ex-a-cp}}{\joule\per\kelvin\per\mole} and
+\SI{\val{s254-ex-b-cp}}{\joule\per\kelvin\per\mole}? Use $\Theta_\mathrm{V}=\SI{\val{s254-n2-thV}}{\kelvin}$.
+
+\step{Method} Translation gives $\frac{3}{2}R$ and rotation $R$, since both temperatures are far above
+$\Theta_\mathrm{R}$. Vibration follows from Eq.~\ref{eq-ch25-ene-vib} with $x=\Theta_\mathrm{V}/T$. The
+tabulated values become $C_{V,\mathrm{m}}=C_{p,\mathrm{m}}-R$ for an ideal gas
+(Eq.~\ref{eq-ch02-cap-cpcv}), with $R=\SI{\val{s254-R}}{\joule\per\kelvin\per\mole}$.
+
+\step{Answer} At \SI{\val{s254-T0}}{\kelvin}, $x=\val{s254-ex-a-x}$ is so large that the 1 in
+$\mathrm{e}^x-1$ is negligible, and the vibrational share is
+$x^2\mathrm{e}^{-x}=\val{s254-ex-a-x2}\times\val{s254-ex-a-emx-m}\times10^{\val{s254-ex-a-emx-e}}$
+${}=\val{s254-ex-a-vib}$ in units of $R$. The sum is
+\begin{align*}
+  \frac{C_{V,\mathrm{m}}}{R}&=\tfrac{3}{2}+1+\val{s254-ex-a-vib}\\
+  &=\val{s254-ex-a-sum},
+\end{align*}
+or $C_{V,\mathrm{m}}=\SI{\val{s254-ex-a-cv}}{\joule\per\kelvin\per\mole}$. The table gives
+$\SI{\val{s254-ex-a-cp}}{\joule\per\kelvin\per\mole}-\SI{\val{s254-R}}{\joule\per\kelvin\per\mole}$
+${}=\SI{\val{s254-ex-a-tab}}{\joule\per\kelvin\per\mole}$, or $\val{s254-ex-a-tabR}R$, in good agreement
+with the model, to within \val{s254-ex-a-dev}\%. This is the heat capacity of the main component of air, and
+oxygen and argon, the other two, follow the same rules.
+
+At \SI{\val{s254-Thi}}{\kelvin}, $x=\val{s254-ex-b-x}$ and $\mathrm{e}^x=\val{s254-ex-b-ex}$, so
+\begin{align*}
+  \frac{C_{V,\mathrm{m}}(\mathrm{vib})}{R}&=\frac{\val{s254-ex-b-x2}\times\val{s254-ex-b-ex}}{\val{s254-ex-b-em1}^2}\\
+  &=\frac{\val{s254-ex-b-num}}{\val{s254-ex-b-den}}=\val{s254-ex-b-vib}
+\end{align*}
+and $C_{V,\mathrm{m}}/R=\tfrac{3}{2}+1+\val{s254-ex-b-vib}=\val{s254-ex-b-sum}$, or
+\SI{\val{s254-ex-b-cv}}{\joule\per\kelvin\per\mole}. The table gives
+\SI{\val{s254-ex-b-tab}}{\joule\per\kelvin\per\mole}, or $\val{s254-ex-b-tabR}R$, and the model falls
+\val{s254-ex-b-dev}\% short. The tables include the anharmonicity of the vibration and the coupling of
+rotation and vibration, which the model leaves out.
+
+The total at \SI{\val{s254-Thi}}{\kelvin} still lies $\val{s254-ex-b-short}R$ below the classical
+$\frac{7}{2}R$. Because $x$ is still above 1, the oscillator holds only \val{s254-ex-b-pct}\% of the heat
+capacity that equipartition would give it.
+
+\step{Your turn} The bend of carbon dioxide, a degenerate pair with the fundamental
+\SI{\val{s254-yt-nub}}{\per\centi\metre}, has $\Theta=\SI{\val{s254-yt-thb}}{\kelvin}$. Find its
+contribution to $C_{V,\mathrm{m}}/R$ at \SI{\val{s254-T0}}{\kelvin}, add translation, rotation, and the
+two stretches, which together give $\val{s254-yt-str}R$, and calculate the heat-capacity ratio $\gamma$
+of Eq.~\ref{eq-ch02-adi-gamma} for the ideal gas. Compare it with the \val{s254-yt-gtab} of
+Table~\ref{tab-ch02-adi-gamma}.
+[Answer: $\val{s254-yt-bend}R$ for the pair; $C_{V,\mathrm{m}}=\val{s254-yt-cvR}R$ and
+$\gamma=\val{s254-yt-g}$, \val{s254-yt-gdev}\% below the measured ratio]
+\end{example}
+
+The same formula also describes the vibrations of a crystal. In the Einstein model of
+Section~\ref{sec-ch13-discrete} each atom
+vibrates as three independent oscillators of one frequency, so a mole of atoms has three times the
+$C_{V,\mathrm{m}}(\mathrm{vib})$ of Eq.~\ref{eq-ch25-ene-vib}. That is Einstein's heat capacity,
+Eq.~\ref{eq-ch13-dis-einstein}, whose Einstein temperature $\Theta_\mathrm{E}$ plays the part of
+$\Theta_\mathrm{V}$ for one oscillator. The gas of this section and the solid of
+Section~\ref{sec-ch13-discrete} obey one formula, and both reach their classical values, $R$ per
+vibration, only when $T$ exceeds the characteristic temperature. Near absolute zero a real crystal
+departs from the single frequency and follows the Debye $T^3$ law (Eq.~\ref{eq-ch04-thl-debye}),
+because its slowest vibrations still take up energy after the others have frozen out.
+
+\begin{practice}{Heat capacities from spectra}
+The ideal-gas heat capacities in thermochemical tables such as the NIST-JANAF tables are not measured
+with a calorimeter but computed from spectroscopic constants, as in the Worked example. The entry for
+carbon monoxide, for example, starts from the rigid rotor and the harmonic oscillator and adds
+corrections for anharmonicity, for the stretching of the rotating bond, and for the coupling of
+rotation and vibration. For hydrogen, a careful compilation judged its computed heat capacities more
+reliable than the measurements made at high temperature. The reason is practical; a spectrum fixes the
+levels to many digits, while a calorimeter filled with gas holds little substance and must measure its
+small heat capacity against that of the vessel. For nitrogen at room temperature even the uncorrected model of the
+Worked example agrees with the table to \val{s254-ip-dev}\%.
+\end{practice}
+
+\subsection{A peak instead of a step}
+
+A motion whose levels go on without end takes up more energy at every higher temperature. A set of
+levels with a top behaves differently, and the chlorine atom of Section~\ref{sec-ch25-partition} is the
+simplest case. Its ground level has the degeneracy $g_0=4$, and the next level, of degeneracy $g_1=2$,
+lies at $\varepsilon_1=hc\times\SI{\val{s254-cl-nu}}{\per\centi\metre}$, or
+$\varepsilon_1/k_\mathrm{B}=\SI{\val{s254-cl-th}}{\kelvin}$, above it; the next levels lie too high to
+matter. Its electronic partition function is
+$q_\mathrm{E}=g_0+g_1\mathrm{e}^{-\beta\varepsilon_1}$, and Eq.~\ref{eq-ch25-ene-mean} gives
+\[
+  \langle\varepsilon\rangle_\mathrm{E}=\frac{g_1\varepsilon_1\mathrm{e}^{-\beta\varepsilon_1}}{g_0+g_1\mathrm{e}^{-\beta\varepsilon_1}}
+  =\frac{g_1\varepsilon_1}{g_0\mathrm{e}^{\beta\varepsilon_1}+g_1}.
+\]
+At low temperature this is zero. At high temperature $\mathrm{e}^{\beta\varepsilon_1}$ approaches 1, and
+$\langle\varepsilon\rangle_\mathrm{E}$ approaches $g_1\varepsilon_1/(g_0+g_1)$, the energy of the upper
+level times its share of the states. For chlorine that limit is $\varepsilon_1/3$, or
+\SI{\val{s254-cl-elim}}{\kilo\joule\per\mole}, and no temperature raises the energy further.
+
+The heat capacity follows with the chain rule, as for vibration. The derivative of
+$(g_0\mathrm{e}^{\beta\varepsilon_1}+g_1)^{-1}$ with respect to $\beta$ brings down
+$-g_0\varepsilon_1\mathrm{e}^{\beta\varepsilon_1}/(g_0\mathrm{e}^{\beta\varepsilon_1}+g_1)^2$, and
+multiplying by $-N_\mathrm{A}/k_\mathrm{B}T^2$ gives, with $x=\varepsilon_1/k_\mathrm{B}T$,
+\begin{equation}
+  C_{V,\mathrm{m}}(\mathrm{el})=R\,\frac{g_0g_1\,x^2\,\mathrm{e}^x}{(g_0\mathrm{e}^x+g_1)^2}.
+  \label{eq-ch25-ene-two}
+\end{equation}
+At low temperature, where $x$ is large, it rises as $x^2\mathrm{e}^{-x}$, like the vibrational share.
+At high temperature, where $\mathrm{e}^x$ approaches 1, it falls again as $x^2$, because the energy has
+reached its ceiling and has nothing left to gain. In between lies a peak, the \term{Schottky heat
+capacity}, also called the two-level heat capacity. For chlorine atoms it reaches
+$\val{s254-cl-Cpk}R$, or \SI{\val{s254-cl-CpkJ}}{\joule\per\kelvin\per\mole}, near
+\SI{\val{s254-cl-Tpk}}{\kelvin}, at $x=\val{s254-cl-xpk}$. At the peak only \val{s254-cl-pkfrac}\% of
+the atoms occupy the upper level, and the energy has reached only \val{s254-cl-pkE}\% of its ceiling.
+The heat capacity measures how fast the energy grows rather than how much there is. That growth is
+fastest while the upper level is still filling from a small start. Tables for chlorine atoms, computed from the
+same levels, list $C_{p,\mathrm{m}}=\SI{\val{s254-cl-jcp}}{\joule\per\kelvin\per\mole}$ at
+\SI{\val{s254-cl-jT}}{\kelvin}, \SI{\val{s254-cl-jex}}{\joule\per\kelvin\per\mole} above the
+$\frac{5}{2}R$ of translation alone. Even at \SI{\val{s254-T0}}{\kelvin} the doublet adds
+$\val{s254-cl-C298}R$, so a heat capacity computed for chlorine atoms without their electronic levels
+would fall \val{s254-cl-pct298}\% short. Peaks of this kind also appear in solids that contain ions with
+closely spaced low-lying levels, often at a few kelvin, where the heat capacity of the lattice is
+small.
+
+\subsection{The heat capacity of hydrogen}
+
+In hydrogen, rotation freezes out while the gas is still a gas, because its light atoms give it the
+largest rotational constant of any molecule. We use the constant of the lowest vibrational level,
+$\tilde{B}_0=\SI{\val{s254-h2-B0}}{\per\centi\metre}$ (Section~\ref{sec-ch22-rotation}), rather than
+$\tilde{B}_\mathrm{e}=\SI{\val{s254-h2-Be}}{\per\centi\metre}$, because the molecules sit in that
+level. It gives $\Theta_\mathrm{R}=\SI{\val{s254-h2-th}}{\kelvin}$, and hydrogen boils only at
+\SI{\val{s254-c2-Tb}}{\kelvin}, so its rotational heat capacity changes in a range where it can be
+measured.
+
+The levels of hydrogen come in two sets that do not mix (Section~\ref{sec-ch25-transrot}). Para-hydrogen,
+with its nuclear spins in the antisymmetric state, has only the even rotational levels, $J=0,2,4,\ldots$;
+ortho-hydrogen, with its spins in one of the three symmetric states, has only the odd ones, with three
+times the weight. Each set has its own partition function, a sum over its own levels, for example
+\[
+  q_\mathrm{para}=\sum_{J\,\mathrm{even}}(2J+1)\,\mathrm{e}^{-J(J+1)\Theta_\mathrm{R}/T},
+\]
+and with it its own mean energy and heat capacity. Para-hydrogen must reach $J=2$, at
+$6k_\mathrm{B}\Theta_\mathrm{R}$ above its ground level, before it takes up rotational energy, and its
+heat capacity stays near zero up to about \SI{\val{s254-h2-T50}}{\kelvin}. It then overshoots the
+classical value, to $\val{s254-h2-paCpk}R$ near \SI{\val{s254-h2-paTpk}}{\kelvin}
+(Figure~\ref{fig-ch25-ene-hydrogen}). Ortho-hydrogen starts in $J=1$ and must reach $J=3$, a further
+$10k_\mathrm{B}\Theta_\mathrm{R}$ up, so its share stays small even longer, only $\val{s254-h2-o100}R$ at
+\SI{\val{s254-h2-T100}}{\kelvin}.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch25_04_hydrogen}{\val{s254-fig2-alt}}{\val{s254-fig2-long}}
+  \caption{Hydrogen behaves as a mixture frozen at its room-temperature ratio of ortho to para.
+  Rotational part of the molar heat capacity of hydrogen, in units of $R$, computed for a rigid rotor
+  with $\tilde{B}_0$: an equilibrium mixture of ortho- and para-hydrogen (solid), para-hydrogen alone
+  (dashed), and normal hydrogen, a frozen 3\,:\,1 mixture of ortho and para (dash-dot); ortho-hydrogen
+  alone is omitted. Points are tabulated values, $(C_{p,\mathrm{m}}-\frac{5}{2}R)/R$, for normal
+  (circles) and para-hydrogen (squares); they come from an equation of state whose ideal-gas part is
+  computed from the same levels, not from measurement. The dotted line marks the classical value, $R$.}
+  \label{fig-ch25-ene-hydrogen}
+\end{figure}
+
+An equilibrium mixture of the two forms has the partition function
+$q_\mathrm{para}+3q_\mathrm{ortho}$, with every level measured from $J=0$, and a third curve. On
+warming, it takes up energy not only within each set but also by converting para into ortho molecules,
+whose lowest level lies $2k_\mathrm{B}\Theta_\mathrm{R}$ higher. Between \SI{\val{s254-h2-T40}}{\kelvin}
+and \SI{\val{s254-h2-T60}}{\kelvin} the equilibrium share of para molecules falls from
+\val{s254-h2-xp40}\% to \val{s254-h2-xp60}\%, and each molecule converted takes up that energy. The heat
+capacity of the equilibrium mixture accordingly peaks sharply, at $\val{s254-h2-eqCpk}R$ near
+\SI{\val{s254-h2-eqTpk}}{\kelvin}. Ordinary hydrogen is not
+this mixture. Without a catalyst its two forms convert only slowly (Section~\ref{sec-ch25-transrot}),
+so hydrogen cooled from room temperature keeps the high-temperature ratio of three ortho molecules to
+one para molecule, set by the spin weights. This normal hydrogen behaves as two gases that share a
+container, and its heat capacity is the weighted sum
+$\frac{1}{4}C_{V,\mathrm{m}}(\mathrm{para})+\frac{3}{4}C_{V,\mathrm{m}}(\mathrm{ortho})$.
+
+The frozen mixture and the equilibrium mixture differ most where the puzzle lay. At
+\SI{\val{s254-h2-T50}}{\kelvin} the rotational heat capacity of normal hydrogen is only
+$\val{s254-h2-n50}R$, while an equilibrium mixture would have $\val{s254-h2-eq50}R$; at
+\SI{\val{s254-h2-T300}}{\kelvin} the two nearly agree. The measured heat capacities follow the frozen
+mixture, and Dennison's treatment of ortho and para hydrogen as separate forms has agreed with them
+ever since. The tabulated points of Figure~\ref{fig-ch25-ene-hydrogen} are computed in the same way and
+lie on the curves to within $\val{s254-h2-tabdev}R$, so they show what the tables assume rather than
+test it. A rotational constant from a spectrum, the spins of two protons, and two derivatives of $\ln q$ thus
+give a heat capacity that a calorimeter measures, the levels of Parts~III and IV turned into a quantity
+of Part~I.

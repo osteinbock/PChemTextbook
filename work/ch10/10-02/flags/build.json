@@ -1,0 +1,98 @@
+{
+  "checker": "build",
+  "section": "10.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "9b4823455bad91361fc3bab40c412b58abb43dcc8744c58555dee52d883d775b",
+    "spec/style_guide.md": "6c8bcb0a880608112b28147c5a1e78ad3d42060c66567d5a4b66a15dc6a70a27",
+    "spec/formatting.md": "2bb274a1b49b95100d543a16ac8ee086bfd874bef49ded00aa14b669575bb67c",
+    "spec/notation.md": "3a38d1cbad8a2259a85cbc2f08f80b94759bda09c3cd07f0bc1f03677d43461c",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "a75fd9395ac28cca76b24aefa0a4ae8e730de72a960cde6ce156f7f285fd94b2",
+    "work/ch10/10-02/packet.md": "cabc406716676ced85b43492fcf1de119b72abaffb75c8165fdb53faafb75cdd"
+  },
+  "build_summary": {
+    "figures": "build_figures.ps1 rerun 10:50-10:53 ET; CSV identical to the 10:16 build, SVG identical apart from ids and dates",
+    "print": "build_print.ps1 10:53-11:25 ET; no Overfull or undefined warnings in Section 10.2; veraPDF 1.30.4 --flavour ua2: PASS sandboxes/s102/book_print.pdf; Figure 10.1 and 10.2 Alt = alt text + long description, Unicode minus, checked in the PDF",
+    "column_gaps": "python -I tools/column_gaps.py sandboxes/s102/book_print.pdf --pages 175-180: 0 column(s) with a gap over 10% of the text height",
+    "html": "build_html.ps1 copy with --timeout=2400, 11:25-11:48 ET, Conversion complete: 4 warnings (all not_parsed math, B5 and B6)",
+    "axe": "tools/axe/audit_all.js, FILTER /^(Ch10\\.S2|Ch10|Ch10\\.Sx\\d+|Chx\\d+(\\.Sx\\d+)?|idx)\\.html$/: {pages: 17, runs: 68, viol: [], overflow: []}; extra 320 px check with details open: widest math 268 px on Ch10.S2, 262 px on the Chapter 10 solutions page (Chx1.Sx10); only the figure data table scrolls, inside its focusable container"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s102/compute/ch10/ch10_02.py",
+      "line": 405,
+      "quote": "bx.annotate(\"next dose, 8 h\", xy=(8, math.exp(-k_h * 8)), xytext=(6.0, 0.035), fontsize=7.5,",
+      "problem": "In Figure 10.1(b) the label \"next dose, 8 h\" sits on the decay line: centered at t = 6.0 h and fraction 0.035, it spans about t = 4.9 to 7.1 h, and the curve passes 0.034 at t = 5 h, so the line runs through \"next\". Seen in the print PDF (page 174) and the SVG.",
+      "rule": "figures_and_accessibility.md §3 (labels must not overlap curves)",
+      "suggested_fix": "Move the label clear of the line, for example above it at xytext=(6.4, 0.08) or below it at xytext=(5.6, 0.004), keep the leader line, render again and look.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s102/compute/ch10/ch10_02.py",
+      "line": 459,
+      "quote": "a.text(0.04 if tag.startswith(\"(c)\") else 0.97, 0.93, tag, transform=a.transAxes, fontsize=8,",
+      "problem": "The panel labels are in the upper right, not the upper left that the spec asks for and that Chapters 4-8 use: \"(a) tests zero order\" and \"(b) tests first order\" sit upper right, but \"(c) tests second order\" sits upper left, so Figure 10.2's three stacked panels label inconsistently. Figure 10.1 puts \"(a)\" and \"(b)\" upper right too (lines 399, 415).",
+      "rule": "figures_and_accessibility.md §2 (label panels (a), (b) in the upper left)",
+      "suggested_fix": "Put every label at the upper left in both figures. Where the first data point fills that corner (Figure 10.1a, Figure 10.2a and b), give it headroom by raising the top y limit, or set the label just above the axes frame (x = 0.0, y = 1.02, va=\"bottom\").",
+      "confidence": "medium"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s102/compute/ch10/ch10_02.py",
+      "line": 446,
+      "quote": "fig, axs = plt.subplots(3, 1, figsize=(3.25, 4.9), sharex=True, gridspec_kw={\"hspace\": 0.12})",
+      "problem": "Figure 10.2 is 1.5 times as tall as it is wide. The HTML edition shows every figure at 540 px width, so this one is 540 x 696 px. That is taller than a 768 px laptop viewport (measured innerHeight 768), so a reader cannot see the three panels the figure asks them to compare at one glance. In print it takes 4.4 in of the 9.5 in column, which reads fine.",
+      "rule": "figures_and_accessibility.md §2 (multi-panel figures only when the panels are compared directly)",
+      "suggested_fix": "Flatten the panels a little, for example figsize=(3.25, 4.2), so the figure fits a laptop screen in HTML. Check that the two-line y labels still fit.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B4",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s102/compute/ch10/ch10_02.py",
+      "line": 414,
+      "quote": "bx.set_ylabel(\"Fraction remaining\\n(logarithmic axis)\")",
+      "problem": "In Figure 10.1 the y labels of panels (a) and (b) are not aligned: the one-line label of (a) sits next to its tick labels, while the two-line label of (b) sits further left. Figure 10.2 aligns its labels with set_label_coords.",
+      "rule": "figures_and_accessibility.md §3 (look at the rendered image)",
+      "suggested_fix": "Call fig.align_ylabels((ax, bx)) before saving.",
+      "confidence": "high"
+    },
+    {
+      "id": "B5",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s102/src/ch10_02.tex",
+      "line": 50,
+      "quote": "$\\ln[\\mathrm{A}]-\\ln[\\mathrm{A}]_0$",
+      "problem": "LaTeXML could not parse three formulas where \\ln is followed by [\\mathrm{A}]_0 (lines 50, 127 and 137). It writes them as ltx_math_unparsed: the MathML has no function application after ln and no grouping, so a screen reader may read \"l n\" as a product. They look the same on screen, and axe does not flag them. Log: Warning:not_parsed:OPEN.UNKNOWN.CLOSE>POSTSUBSCRIPT MathParser failed to match rule 'Anything' at ch10_02.tex; line 50 col 39 (also line 126-128, the display ln[A] = ln[A]_0 - kt, and line 137 col 4).",
+      "rule": "figures_and_accessibility.md §7 (math with assistive MathML)",
+      "suggested_fix": "Brace the argument, \\ln{[\\mathrm{A}]_0}, or write \\ln([\\mathrm{A}]_0) at the three places. Then confirm in book_html.latexml.log that the not_parsed warnings are gone.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B6",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s102/src/ch10_02_solutions.tex",
+      "line": 103,
+      "quote": "${}=\\SI{\\val{s102-c1-tp}}{\\second}$, and the exact time is $\\val{s102-c1-fac}\\times$\n\\SI{\\val{s102-c1-tp}}{\\second} ${}=\\SI{\\val{s102-c1-t}}{\\second}$",
+      "problem": "The math piece \"$1.03\\times$\" ends on its operator, so LaTeXML cannot parse it (Warning:not_parsed:NUMBER>MULOP at ch10_02_solutions.tex line 106 col 0, \"$1.03\\times$\"), and the product is split across a math piece and plain text.",
+      "rule": "formatting.md (split long inline chains at relation signs, not at operators)",
+      "suggested_fix": "Write the product as one piece: $\\val{s102-c1-fac}\\times\\SI{\\val{s102-c1-tp}}{\\second}$ ${}=\\SI{\\val{s102-c1-t}}{\\second}$.",
+      "confidence": "high"
+    }
+  ]
+}

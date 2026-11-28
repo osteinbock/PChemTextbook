@@ -1,0 +1,103 @@
+{
+  "checker": "numbers",
+  "section": "14.4",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "65d0986ccb1a77c7dd8999b41d99dee633aab5881d597dca7c5fb96fbf9650bf",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch14/14-04/packet.md": "74601146f77e7383384b2b5c419d8e452142028a16541ae981bdab74231fd627",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s144/src/ch14_04.tex",
+      "line": 123,
+      "quote": "$\\sigma=\\SI{\\val{s144-f1-s1}}{\\nano\\metre}$ and \\SI{\\val{s144-f1-s2}}{\\nano\\metre}  (prints 0.1 nm and 0.2 nm; long description: \"peaks at 3.99 per nanometer\")",
+      "problem": "The same shared Gaussian prints its width differently in 14.2 and here. The 14.2 draft prints sigma = 0.10 nm (s142-sig) and gives the peak as 4.0 per nanometer in its long description. 14.4 prints 0.1 nm and 0.2 nm in the text, caption and figure labels, and 3.99 and 1.99 per nanometer in the long description. A one-figure width also sits oddly next to three-figure spreads (0.527 and 0.264 x 10^-24 kg m s^-1).",
+      "rule": "brief: values shared with earlier Part III drafts print the same way; spec/formatting.md §7 (significant figures follow from the inputs)",
+      "suggested_fix": "In ch14_04.py, print the widths as sig(0.1, 2) = 0.10 and 0.20 (keys s144-f1-s1/s2, the plot labels at script lines 292-307 and the long description), and give the peaks as 4.0 and 2.0 per nanometer, as 14.2 does.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s144/src/ch14_04_solutions.tex",
+      "line": 42,
+      "quote": "${}=(\\val{s144-hbar-m}\\times10^{\\val{s144-hbar-e}}\\ \\mathrm{J\\,s})/(2\\times10^{-9}\\ \\mathrm{m})$",
+      "problem": "The P14.4 solution types Delta x in SI as 10^-9 m and drops the \\val. The P14.3 solution does the same (line 31: \"\\times10^{-9}\\ \\mathrm{m}\"). Both stand for \\val{s144-p3-dx} = 1 nm, so if the chosen length changes, the printed step goes stale. The C14.3 solution handles its length correctly (\\val{s144-c3-dx}\\times10^{-15} m). The printed results are correct now.",
+      "rule": "CLAUDE.md hard rule 1; agents/checker_numbers.md (every number from \\val)",
+      "suggested_fix": "Write \\val{s144-p3-dx}\\times10^{-9}\\ \\mathrm{m} in both solutions, or add a key s144-p3-dx-m for the length in meters.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s144/compute/ch14/ch14_04.py",
+      "line": 214,
+      "quote": "dp_e1 = HBAR_P / (2 * 1e-9) ... kt = KB * 298  (printed through val.add(\"s144-p3-dx\", \"1\") and val.add(\"s144-p3-T\", \"298\"))",
+      "problem": "The chosen inputs are typed twice: once as the printed string and once as the literal the calculation uses. This applies to DX_BB = 1e-6 with \"1\", SIG1/SIG2 with \"0.1\"/\"0.2\", DX_N = 5e-15 with \"5\", and P14.4's 1e-9 and 298 against P14.3's keys. P14.4 also reuses P14.3's keys (s144-p3-dx, s144-p3-T) for its own length and temperature. All agree now, but one edit can split the text from the result.",
+      "rule": "spec/formatting.md §10 (question, solution and answer cannot disagree)",
+      "suggested_fix": "Define each chosen value once (for example DX_P4 = 1e-9, T_P = 298) and print it from that constant. Give P14.4 its own keys or a shared key name that is not tied to P14.3.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s144/src/ch14_04.tex",
+      "line": 8,
+      "quote": "the Bohr radius of \\SI{\\val{s144-a0-pm}}{\\pico\\metre}  (prints 52.9 pm)",
+      "problem": "The lead prints a_0 as 52.9 pm. Example 14.1 prints 5.292 x 10^-11 m, and the 13.4 draft prints 52.92 pm (s134-p5-a0). The values are consistent, but the lead and the example give the same constant to different precision, and so do 13.4 and the lead.",
+      "rule": "brief: shared values print the same way",
+      "suggested_fix": "Print s144-a0-pm with sig(A0*1e12, 4) = 52.92, as 13.4 does, or leave as is if three figures are wanted in the lead.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s144/compute/ch14/ch14_04.py",
+      "line": 95,
+      "quote": "HBAR_P = add_sci(\"s144-hbar\", HBAR, 5)                          # 1.0546e-34 J s",
+      "problem": "This section and 14.3 print hbar as 1.0546 x 10^-34 J s. The 13.2 and 14.1 drafts print 1.055 x 10^-34 J s. The extra digit is deliberate (one more figure for an intermediate), so this is for the chapter reader. A student who sees two values of the same constant across four sections of one chapter may still wonder.",
+      "rule": "brief: shared values print the same way",
+      "suggested_fix": "Leave this to the chapter reader: one form for Chapters 13-14, or a sentence in the first use saying that more figures are carried where a calculation needs them.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s144/compute/ch14/ch14_04.py",
+      "line": 146,
+      "quote": "DV_BB_P = add_sci(\"s144-bb-dv\", dv_bb, 2)   vs   DV_H2_P = addv(\"s144-p3-dv\", dv_h2, 3)",
+      "problem": "One-figure chosen lengths are treated differently. The baseball's 1 µm gives a 2-figure result (3.6 x 10^-28 m s^-1). The same 1 nm gives 3 figures for H2 (15.8 m s^-1) and the electron (9.53 meV), the 5 fm gives 381 MeV, and the 0.1 nm gives 0.527. Chosen illustrative values can be read as exact, but the section never says so, and §7 counts figures from the printed input.",
+      "rule": "spec/formatting.md §7",
+      "suggested_fix": "Harmonize: either three figures throughout, treating chosen values as exact, or two throughout. Printing the widths as 0.10/0.20 nm (N1) settles the figure case.",
+      "confidence": "low"
+    },
+    {
+      "id": "N7",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s144/src/ch14_04_practice.tex",
+      "line": 31,
+      "quote": "A particle moving along $x$ is in the state $\\psi\\propto\\val{s144-p6-a}\\,\\mathrm{e}^{\\mathrm{i}kx}+\\val{s144-p6-b}\\,\\mathrm{e}^{-\\mathrm{i}kx}$ ... (a) Find the probabilities ... (b) Find $\\langle p\\rangle$",
+      "problem": "Outside my categories. Parts (a) and (b) of P14.6 repeat Example ex-ch14-ope-two of the 14.3 draft: the same coefficients 3 and 4, probabilities 0.36 and 0.64, and mean momentum 0.28 hbar k in size. Only (c), Delta p = 0.960 hbar k, is new. The numbers agree with 14.3's (s143-ex-Pp, -Pm, -pavg), so there is no numerical conflict.",
+      "rule": "work/prompts/checker_common_v4.md (no reuse of an earlier section's worked example)",
+      "suggested_fix": "Cite 14.3's example for the probabilities and the mean, and ask only for <p^2> and Delta p. Alternatively, choose other coefficients.",
+      "confidence": "medium"
+    }
+  ]
+}

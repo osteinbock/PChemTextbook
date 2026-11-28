@@ -1,0 +1,127 @@
+{
+  "checker": "build",
+  "section": "17.2",
+  "notes": "HTML rebuilt once (build_html.ps1, 3 min 46 s, 'Conversion complete: No obvious problems'; preamble with T1 fontenc). Print build not rebuilt: book_print.pdf (2026-11-14 22:00:26) is newer than every section source (ch17_02*.tex 21:32-21:46, compute/out/ch17_02.tex 21:41, figures 21:41). veraPDF 1.30.4 --flavour ua2 on the existing PDF: PASS. column_gaps.py --pages 7-12: 0 columns with a gap over 10%. si_comma_check.py sandboxes/s172: 0 hits. axe (FILTER /^(Ch17\\.S2|Ch17|Ch17\\.Sx\\d+|Chx\\d+(\\.Sx\\d+)?|idx)\\.html$/, 19 pages, 76 runs): 4 violations, all empty-table-header (5 nodes) on Ch17.S2.html; 320 px overflow on Chx1.html (known, ignored), Ch17.S2.html (scrollWidth 341) and Chx4.Sx1.html (scrollWidth 564). Checked clean: no \\boldsymbol, \\mathbf or Unicode bold math letters in the sources, the values file, the PDF text of pages 7-18 or the HTML (no vectors in this section); no em dash, inverted marks or stray curly quotes from OT1 in the section's HTML text or its three alt texts (the only curly quotes are the intended ``Most probable place'' pair; every | < > is in math); split inline equations keep every factor in HTML (Quick example |psi(0)|^2 x 4/3 pi (1 pm)^3 = 4/3 x 0.0189^3 = 9 x 10^-6 and P(a0) dr = 0.541 x 0.0189 = 0.0102; solutions P17.2, P17.3, P17.5, P17.6, C17.3 match the source); no box title alone at a column foot (Quick example p. 8, Example 17.1 pp. 9-10 broken after eleven lines, In practice p. 10, misconception p. 11); all three images have alt text and a long description in print and HTML, Figures 17.1 and 17.2 have CSV data tables (right-aligned numeric cells), Figure 17.3 states how it was computed; SVGs keep text as text (Arial), hatching and dash patterns render in the browser; PDF figures embed TrueType Arial.",
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "error",
+      "file": "src/ch17_02.tex",
+      "line": 166,
+      "quote": "$n$ & Subshells & $l$ & Orbitals per subshell & Orbitals, $n^2$\\\\  ...  Orbital & $n$ & $l$ & $R_{nl}/(Z/a_0)^{3/2}$ & Radial nodes\\\\",
+      "problem": "axe reports empty-table-header (5 nodes) on Ch17.S2.html at both widths, details open and closed: header cells whose only content is a math element (n and l in Table 17.1; n, l and R_nl/(Z/a0)^{3/2} in Table 17.2) have no accessible text. Evidence: 'Ch17.S2.html@320: empty-table-header (5)', targets #Ch17.T1 th:nth-child(1), (3); #Ch17.T2 th:nth-child(2), (3), (4).",
+      "rule": "figures_and_accessibility.md §7 (marked header rows); HOW_TO_AUDIT.md pass criterion (no violations)",
+      "suggested_fix": "Give each such header a word beside the symbol, for example 'Shell, $n$', '$l$' -> 'Values of $l$' (Table 17.1) and '$n$', '$l$' -> 'Shell, $n$', 'Subshell, $l$', '$R_{nl}/(Z/a_0)^{3/2}$' -> 'Radial function, $R_{nl}/(Z/a_0)^{3/2}$' (Table 17.2); or, as a book-wide fix outside the section, let postprocess_html.py add an aria-label from the math alttext to math-only th cells.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "error",
+      "file": "src/ch17_02.tex",
+      "line": 124,
+      "quote": "\\psi_{nlm_l}(r,\\theta,\\phi)=R_{nl}(r)\\,Y_l^{m_l}(\\theta,\\phi),",
+      "problem": "Ch17.S2.html is wider than the viewport at 320 px (audit overflow list; documentElement.scrollWidth 341 for a 320 px frame). Three displays reach past the right edge: Eq. 17.2 (equation table 331 px wide, right edge 342 px), the align in Example 17.1, lines 275-279 (rows '=(4r^3 - Zr^4/a0) e^{-Zr/a0}' and '=r^3(4 - Zr/a0) e^{-Zr/a0}', right edge 330-337 px inside the box padding), and Eq. 17.6, lines 417-422 (right edge 337 px, the line '=1/(i sqrt2)(psi_{2,1,+1} - psi_{2,1,-1})' with the number).",
+      "rule": "formatting.md 'Equations must reflow at 320 px (WCAG 1.4.10)'; checker_build.md",
+      "suggested_fix": "Set Eq. 17.2 as two align lines (psi_{nlm_l}(r,theta,phi) on the first, '=R_nl(r) Y_l^{m_l}(theta,phi)' on the second); in Example 17.1 move the derivative to its own first line ('d/dr(r^4 e^{-Zr/a0})' then '=(4r^3 - ...)' and '=r^3(...)' below); in Eq. 17.6 put the 1/(i sqrt2) factor and the bracket on separate lines or write the prefactor inline as (1/sqrt2) and -i. Recheck the page at 320 px.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "error",
+      "file": "src/ch17_02_solutions.tex",
+      "line": 68,
+      "quote": "$|\\psi_{2,1,+1}|^2=\\psi_{2,1,+1}^*\\psi_{2,1,+1}=N^2r^2\\mathrm{e}^{-Zr/a_0}\\sin^2\\theta\\,\\mathrm{e}^{-\\mathrm{i}\\phi}\\mathrm{e}^{\\mathrm{i}\\phi}=N^2r^2\\mathrm{e}^{-Zr/a_0}\\sin^2\\theta$",
+      "problem": "The solutions page Chx4.Sx1.html is wider than 320 px (scrollWidth 564), and every inline math piece that overflows is from Section 17.2: C17.2(c) this chain (553 px wide), P17.4 'dF/drho=2e^{-2rho}(1+2rho+2rho^2)-e^{-2rho}(2+4rho)' (line 24, 342 px), 'F(1)=1-5e^{-2}=1-5x0.13534=0.323' (line 29, 317 px), 'F(2)=1-13e^{-4}=1-13x0.018316=0.762' (line 30, 344 px), and C17.1 '<r>=int rP(r)dr=(4Z^3/a0^3) int r^3 e^{-2Zr/a0} dr' (line 48, 343 px).",
+      "rule": "formatting.md 'split long inline chains at relation signs into separate math pieces ($a=b$ ${}=c$)'",
+      "suggested_fix": "Split each chain at its relation signs into separate math pieces, as the writer already did elsewhere: '$|\\psi_{2,1,+1}|^2=\\psi_{2,1,+1}^*\\psi_{2,1,+1}$ ${}=N^2r^2\\mathrm{e}^{-Zr/a_0}\\sin^2\\theta\\,\\mathrm{e}^{-\\mathrm{i}\\phi}\\mathrm{e}^{\\mathrm{i}\\phi}$ ${}=N^2r^2\\mathrm{e}^{-Zr/a_0}\\sin^2\\theta$'; likewise for P17.4 (a) at the minus sign or the first '=', F(1) and F(2) at each '=', and C17.1 at the second '='.",
+      "confidence": "high"
+    },
+    {
+      "id": "B4",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "compute/ch17/ch17_02.py",
+      "line": 509,
+      "quote": "2px and 2pz are pairs of lobes of opposite sign, 3dxy has four lobes and 3dz2 two lobes with a ring.",
+      "problem": "The alt text of Figure 17.3 (and its long description, line 516: 'Upper left, 2px ...', '3dxy', '3dz2') runs the orbital labels together as plain strings. A screen reader reads '2px' as 'two pixels' or 'two p x' and '3dz2' as letters and a digit, so the shape names the alt text exists to give are garbled.",
+      "rule": "figures_and_accessibility.md §5 (alt text literal and readable); packet §9 (alt text that says what the shape is)",
+      "suggested_fix": "Write the labels so they read aloud correctly, for example '2p-x and 2p-z', '3d-xy' and '3d-z-squared' (or '2p x', '3d z squared'), in both s172-f3-alt and s172-f3-long.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B5",
+      "category": "build",
+      "severity": "should-fix",
+      "file": "compute/ch17/ch17_02.py",
+      "line": 394,
+      "quote": "ax2.text(0.03, 0.93, \"(b)\", transform=ax2.transAxes, va=\"top\", fontweight=\"bold\")",
+      "problem": "In Figure 17.1(b) the dotted 4 pi r^2 |psi(0)|^2 curve runs through the panel label: the dotted line crosses the closing parenthesis of '(b)' (seen in the PDF at 450 dpi and in the SVG in the browser).",
+      "rule": "figures_and_accessibility.md §3 (labels must not overlap curves)",
+      "suggested_fix": "Move '(b)' clear of the dotted curve (for example place panel labels at the upper right, or end the dotted curve lower, e.g. at P a0 = 0.75), and render again.",
+      "confidence": "high"
+    },
+    {
+      "id": "B6",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "compute/ch17/ch17_02.py",
+      "line": 402,
+      "quote": "Two graphs for the hydrogen 1s electron: the probability density is largest at the nucleus, while the radial distribution is zero there and peaks at one Bohr radius.",
+      "problem": "The alt text of Figure 17.1 is 165 characters, above the rule's about 150.",
+      "rule": "figures_and_accessibility.md §5",
+      "suggested_fix": "Shorten, for example 'Two graphs for hydrogen 1s: the probability density is largest at the nucleus; the radial distribution is zero there and peaks at one Bohr radius.'",
+      "confidence": "high"
+    },
+    {
+      "id": "B7",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "compute/ch17/ch17_02.py",
+      "line": 516,
+      "quote": "Each panel is a square cut through the nucleus, with axes in Bohr radii, ...",
+      "problem": "The long description of Figure 17.3 is 238 words; the rule asks for 50-150 words. Figures 17.1 (148) and 17.2 (154) are within or at the edge.",
+      "rule": "figures_and_accessibility.md §5",
+      "suggested_fix": "Shorten by describing the line-style key once and the four panels more tersely (for example drop 'the same pair of lobes turned onto the z axis' detail repeated from 2px, and the closing method sentence, which the caption already gives).",
+      "confidence": "medium"
+    },
+    {
+      "id": "B8",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "compute/ch17/ch17_02.py",
+      "line": 399,
+      "quote": "w.writerow([\"r/a0\", \"density |psi|² × π a0³\", \"P × a0\"])",
+      "problem": "The CSV header, which becomes the HTML data-table header of Figure 17.1, spells the wavefunction 'psi' in Latin letters next to Unicode π and ²; the axis label shows ψ. A mixed form reads oddly in the table and to a screen reader.",
+      "rule": "figures_and_accessibility.md §5 (literal Unicode)",
+      "suggested_fix": "Write 'density |ψ|² × π a0³' (or 'density × π a0³').",
+      "confidence": "medium"
+    },
+    {
+      "id": "B9",
+      "category": "notation",
+      "severity": "suggestion",
+      "file": "compute/ch17/ch17_02.py",
+      "line": 432,
+      "quote": "ax.text(0.98, 0.9, f\"n = {n}\", transform=ax.transAxes, ha=\"right\", va=\"top\")",
+      "problem": "The panel labels 'n = 1', 'n = 2', 'n = 3' of Figure 17.2 set the quantum number n upright, while the axis labels and the text set quantity symbols italic.",
+      "rule": "notation.md §1 (quantity symbols italic)",
+      "suggested_fix": "Use f\"$n$ = {n}\" (mathtext italic in Arial, as in the axis labels).",
+      "confidence": "high"
+    },
+    {
+      "id": "B10",
+      "category": "style",
+      "severity": "suggestion",
+      "file": "compute/ch17/ch17_02.py",
+      "line": 442,
+      "quote": "for n = 1, 2 and 3: each step in n moves the electron outward and adds a node.",
+      "problem": "Outside my categories: the alt text of Figure 17.2 and its long description ('1, 4 and 9 Bohr radii of 1s, 2p and 3d') drop the serial comma that the text uses.",
+      "rule": "style_guide.md §7 (serial comma)",
+      "suggested_fix": "'n = 1, 2, and 3'; '1, 4, and 9 Bohr radii of 1s, 2p, and 3d'.",
+      "confidence": "high"
+    }
+  ]
+}

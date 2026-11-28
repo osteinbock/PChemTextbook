@@ -1,0 +1,392 @@
+% Section 16.3 Motion on a sphere and the rigid rotor (Chapter 16 wave, writer draft 2026-11-14).
+% Every number comes from compute/ch16/ch16_03.py through \val{s163-...}.
+% Long displays are set as aligned lines so that they reflow at 320 px.
+\section{Motion on a sphere and the rigid rotor}\label{sec-ch16-rotor}
+\keyidea{A particle moving freely over a sphere has the spherical harmonics as wavefunctions and
+the energies $l(l+1)\hbar^2/(2I)$; with $I=\mu r_\mathrm{e}^2$, the same levels describe a rigidly
+rotating diatomic molecule.}
+Every general-chemistry student has drawn the s, p, and d orbitals as a sphere, a pair of lobes,
+and a cloverleaf. These shapes are not peculiar to the hydrogen atom, or even to electrons. They are the shapes
+of the wavefunctions of any particle that moves freely over the surface of a sphere, and they
+follow from angular momentum alone. Such a particle has the energies $l(l+1)\hbar^2/(2I)$, set by the
+quantum number $l$ of Section~\ref{sec-ch16-angmom}. Each energy is shared by $2l+1$
+wavefunctions, the spherical harmonics.
+
+A rotating diatomic molecule is a particle of this kind in disguise. Seen from its center of mass, the direction of its bond sweeps over a sphere, and the
+same energies, with the moment of inertia of the molecule, give its rotational levels. For carbon
+monoxide the first step up this ladder, computed from the bond length and the masses of the two
+atoms, matches to within \val{s163-ip-pct}\% the laboratory frequency of a line that radio
+telescopes receive from gas clouds across the Galaxy.
+
+\subsection{Where a point on a sphere is}
+
+A point on a ring is fixed by one angle, the angle $\varphi$ of Section~\ref{sec-ch16-ring}. A
+point on a sphere needs two angles, and a point anywhere in space needs a third number, its
+distance from the center. The \term{spherical polar coordinates} of Figure~\ref{fig-ch16-rot-coords}
+supply these three numbers, the distance $r$ from the center and the two angles $\theta$ and
+$\varphi$.
+
+The polar angle $\theta$ is measured from the positive $z$ axis; it runs from 0 at the top of the sphere to $\pi$
+at the bottom. The azimuth $\varphi$ is the angle around the $z$ axis, measured in the $xy$ plane
+from the positive $x$ axis, and it runs from 0 to $2\pi$, as on the ring. Mathematics texts
+sometimes swap the names of the two angles; in this book $\theta$ is always the polar angle and
+$\varphi$ the azimuth.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch16_03_coords}{\val{s163-fig1-alt}}{\val{s163-fig1-long}}
+  \caption{Three numbers locate a point in space: its distance $r$ from the center, the polar
+  angle $\theta$ from the $z$ axis, and the azimuth $\varphi$ around that axis. The azimuth is
+  measured in the $xy$ plane, from the $x$ axis to the dashed projection of the point onto that
+  plane. Schematic, not to scale.}
+  \label{fig-ch16-rot-coords}
+\end{figure}
+
+The Cartesian coordinates follow from Figure~\ref{fig-ch16-rot-coords}, in which the point lies at
+the height $r\cos\theta$ above the $xy$ plane. The foot of the dashed line below it lies at the
+distance $r\sin\theta$ from the origin, in the direction $\varphi$, so that
+\begin{align*}
+  x&=r\sin\theta\cos\varphi,\\
+  y&=r\sin\theta\sin\varphi,\\
+  z&=r\cos\theta.
+\end{align*}
+On a sphere of fixed radius, only $\theta$ and $\varphi$ change. These coordinates hence suit a
+particle confined to a sphere, just as the single angle $\varphi$ suited the ring.
+
+\begin{mathnote}
+When $r$, $\theta$, and $\varphi$ change by $\mathrm{d}r$, $\mathrm{d}\theta$, and
+$\mathrm{d}\varphi$, the point moves along three perpendicular directions: by $\mathrm{d}r$
+outward, by $r\,\mathrm{d}\theta$ along a line of longitude, and by
+$r\sin\theta\,\mathrm{d}\varphi$ along a circle of latitude, whose radius is $r\sin\theta$ (an arc
+is its radius times its angle, Section~\ref{sec-ch16-ring}). The small region swept out by these
+changes has edges of these three lengths, and treating it as a box becomes exact as the changes
+shrink to zero. Its volume,
+\[
+  r^2\sin\theta\,\mathrm{d}r\,\mathrm{d}\theta\,\mathrm{d}\varphi,
+\]
+is the \term{volume element} of spherical polar coordinates, and on a sphere of unit radius a patch
+has the area $\sin\theta\,\mathrm{d}\theta\,\mathrm{d}\varphi$, the area element. Because the derivative of
+$-\cos\theta$ is $\sin\theta$, $\int_0^\pi\sin\theta\,\mathrm{d}\theta=[-\cos\theta]_0^\pi$
+${}=-\cos\pi+\cos0$ ${}=1+1=2$, and with the $2\pi$ of the integral over $\varphi$
+these patches add up to $4\pi$, the area $4\pi v^2$ of the sphere of
+Section~\ref{sec-ch01-speeds} with $v=1$. Directions near the poles, where $\sin\theta$ is small,
+accordingly carry little area.
+\end{mathnote}
+
+The area element also tells us how to normalize a wavefunction that depends on the two angles
+only. Since $|\psi|^2$ is a probability density (Section~\ref{sec-ch14-born}), the probability of
+finding a particle on a sphere within the small patch around $(\theta,\varphi)$ is
+$|\psi|^2\sin\theta\,\mathrm{d}\theta\,\mathrm{d}\varphi$. The probabilities of all patches add up
+to 1, so that
+\[
+  \int_0^{2\pi}\int_0^\pi|\psi|^2\sin\theta\,\mathrm{d}\theta\,\mathrm{d}\varphi=1.
+\]
+The factor $\sin\theta$ belongs to the patch, not to the wavefunction. A wavefunction that is the
+same in every direction therefore has $|\psi|^2=1/(4\pi)$.
+
+\subsection{Energies set by \texorpdfstring{$l$}{l} alone}
+
+Consider a particle of mass $m$ that is held at a fixed distance $r$ from a center but is otherwise
+free to move over the sphere, the \term{particle on a sphere}. Its potential energy is the same
+everywhere on the sphere, and we set it to zero. Its energy is then the kinetic energy of its
+rotation, classically $E=L^2/(2I)$ (Section~\ref{sec-ch16-ring}), where $L$ is the magnitude of the
+angular momentum and $I=mr^2$ the moment of inertia. The formula holds on a sphere too, because the
+momentum is always perpendicular to the radius, so that $L=rp$ at every instant. The quantum Hamiltonian follows by replacing
+$L^2$ with its operator,
+\[
+  \hat{H}=\frac{\hat{L}^2}{2I}.
+\]
+
+Written in the two angles, the operator for the square of the angular momentum is
+\begin{eqchain}
+  \hat{L}^2&=-\frac{\hbar^2}{\sin\theta}\frac{\partial}{\partial\theta}
+    \Bigl(\sin\theta\frac{\partial}{\partial\theta}\Bigr)\eqbreak
+  &\quad-\frac{\hbar^2}{\sin^2\theta}\frac{\partial^2}{\partial\varphi^2}.
+  \label{eq-ch16-rot-l2}
+\end{eqchain}
+We state this form without derivation; it follows from the component operators of
+Section~\ref{sec-ch16-angmom} by a long but direct use of the chain rule. The operator contains second
+partial derivatives with respect to both angles, of the kind taken in the Math note of
+Section~\ref{sec-ch15-tunneling} and in Derivation~\ref{der-ch16-ang-comm}. It contains none
+with respect to $r$, because angular momentum concerns directions only. Its second term is
+$\hat{L}_z^2/\sin^2\theta$, the operator of the ring of Section~\ref{sec-ch16-ring} for a circle of
+latitude, whose radius shrinks toward the poles.
+
+Since $\hat{H}$ is $\hat{L}^2$ divided by a constant, the eigenfunctions of $\hat{L}^2$ are also
+eigenfunctions of the Hamiltonian. Those that have a sharp value of $L_z$ as well are called the
+\term{spherical harmonics}, $Y_l^{m_l}(\theta,\varphi)$, and they are the functions that carry the eigenvalues stated in
+Section~\ref{sec-ch16-angmom}, $L^2=l(l+1)\hbar^2$ and $L_z=m_l\hbar$. Dividing $l(l+1)\hbar^2$ by
+$2I$ gives the energies of the particle on a sphere,
+\begin{equation}
+  E=l(l+1)\,\frac{\hbar^2}{2I},
+  \label{eq-ch16-rot-sphere}
+\end{equation}
+where $l=0,1,2,\ldots$, and each level holds the $2l+1$ spherical harmonics with $m_l=-l,-l+1,\ldots,+l$.
+
+The two quantum numbers come from two conditions on an acceptable wavefunction (Section~\ref{sec-ch14-born}). Going
+once around the $z$ axis must return the wavefunction to its starting value, which makes $m_l$ an
+integer, as on the ring. The wavefunction must also stay finite at the two poles, where
+$\sin\theta$ vanishes. This second condition allows only whole numbers $l$ no smaller than $|m_l|$.
+
+Because the energy depends on $l$ but not on $m_l$, the level with $l=1$ holds three states of
+equal energy and the level with $l=2$ holds five. The reason is that the quantum number $m_l$
+fixes only the $z$ component of the angular momentum, that is, its orientation relative to an axis that we chose ourselves. On a sphere with
+no field acting, no direction is special, so tilting the angular momentum from one cone of the
+vector model of Section~\ref{sec-ch16-angmom} to another of the same length cannot change the
+energy. Since $(l+1)(l+2)-l(l+1)=2(l+1)$, the gaps between neighboring levels,
+$E_{l+1}-E_l=(l+1)\hbar^2/I$, widen up the ladder.
+
+The size of all these steps is set by the moment of inertia alone, through the factor
+$\hbar^2/(2I)$. For an electron held on a sphere of radius \SI{\val{s163-sc-r}}{\pico\metre}, about
+the size of an atom (a radius chosen for illustration), $\hbar^2/(2I)$ is
+\SI{\val{s163-sc-u}}{\electronvolt}, and the first step, $2\hbar^2/(2I)$, is
+\SI{\val{s163-sc-step}}{\electronvolt}. That is the scale of the energies of electrons in atoms. The
+moment of inertia of a hydrogen chloride molecule is about \val{s163-sc-ratio} times larger, and its
+first step is correspondingly smaller, a few millielectronvolts (Example~\ref{ex-ch16-rot-hcl}).
+
+The lowest level, with $l=0$, has zero energy, and its one wavefunction is the same in every
+direction. The particle is then equally likely to be found anywhere on the sphere, and its angular
+momentum is exactly zero, so that, as on the ring of Section~\ref{sec-ch16-ring}, there is no
+zero-point energy.
+
+One eigenvalue can be checked directly with Eq.~\ref{eq-ch16-rot-l2}. The function $\cos\theta$,
+which reappears below as a spherical harmonic, does not depend on $\varphi$, so only the first term
+of the operator acts on it, and
+\begin{align*}
+  \hat{L}^2\cos\theta
+  &=-\frac{\hbar^2}{\sin\theta}\,\frac{\mathrm{d}}{\mathrm{d}\theta}
+    (-\sin^2\theta)\\
+  &=-\frac{\hbar^2}{\sin\theta}\,(-2\sin\theta\cos\theta)\\
+  &=2\hbar^2\cos\theta.
+\end{align*}
+The first line uses the derivative $\mathrm{d}(\cos\theta)/\mathrm{d}\theta$ ${}=-\sin\theta$, so
+that the product $\sin\theta\,\mathrm{d}(\cos\theta)/\mathrm{d}\theta$ equals $-\sin^2\theta$, and the second uses the
+chain rule, $\mathrm{d}(\sin^2\theta)/\mathrm{d}\theta=2\sin\theta\cos\theta$. The eigenvalue
+$2\hbar^2$ is $l(l+1)\hbar^2$ with $l=1$, and Eq.~\ref{eq-ch16-rot-sphere} gives this state the
+energy $\hbar^2/I$. The same check for $l=2$ is \ref{chl-ch16-rot-ltwo}.
+
+\subsection{The shapes behind s, p, and d}
+
+The spherical harmonics with $l$ up to 2 have simple forms. Each is a function of $\theta$ times
+the normalized ring function $\mathrm{e}^{\mathrm{i}m_l\varphi}/(2\pi)^{1/2}$ of
+Section~\ref{sec-ch16-ring}, whose constant $1/(2\pi)^{1/2}$ is combined below with the constant of
+the $\theta$ factor. The ones with $m_l=0$, together with the pair with $l=1$ and $m_l=\pm1$, are
+\begin{align}
+  Y_0^0&=\Bigl(\frac{1}{4\pi}\Bigr)^{1/2},\notag\\
+  Y_1^0&=\Bigl(\frac{3}{4\pi}\Bigr)^{1/2}\cos\theta,\notag\\
+  Y_1^{\pm1}&=\mp\Bigl(\frac{3}{8\pi}\Bigr)^{1/2}\sin\theta\,
+    \mathrm{e}^{\pm\mathrm{i}\varphi},\notag\\
+  Y_2^0&=\Bigl(\frac{5}{16\pi}\Bigr)^{1/2}\notag\\
+  &\quad\times(3\cos^2\theta-1).
+  \label{eq-ch16-rot-ylm}
+\end{align}
+The constants normalize each function over the sphere (\ref{prc-ch16-rot-norm}), and the sign in
+front of $Y_1^{\pm1}$ is a convention that changes no probability density. Because
+$|\mathrm{e}^{\mathrm{i}m_l\varphi}|^2=1$, the density $|Y_l^{m_l}|^2$ depends on $\theta$ alone,
+and every shape is symmetric about the $z$ axis. Figure~\ref{fig-ch16-rot-harmonics} shows each
+density in one plane that contains the axis.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch16_03_harmonics}{\val{s163-fig2-alt}}{\val{s163-fig2-long}}
+  \caption{The number of lobes and nodal directions grows with $l$, and a larger $|m_l|$ moves the
+  density away from the $z$ axis. Squared spherical harmonics $|Y_l^{m_l}|^2$ for $l=0$, 1, and 2,
+  the s, p, and d shapes, drawn in a plane that contains the vertical $z$ axis; the distance from
+  the center is proportional to the density in that direction. Each panel is scaled to its own
+  maximum, and dashed lines mark directions of zero density. Every shape is symmetric about $z$.
+  Computed from the spherical harmonics.}
+  \label{fig-ch16-rot-harmonics}
+\end{figure}
+
+For $l=0$, the density is a sphere, the same in every direction, as for an s orbital. The function
+$Y_1^0$, proportional to $\cos\theta$, has two lobes along $+z$ and $-z$ and vanishes in the whole
+$xy$ plane, where $\theta=\pi/2$. Such a plane through the center, on which the wavefunction is
+zero, is an \term{angular node}, a node in the sense of Section~\ref{sec-ch15-box} that depends on
+direction rather than distance. The densities of $Y_1^{+1}$ and $Y_1^{-1}$, both proportional to
+$\sin^2\theta$, vanish along the $z$ axis and are largest in the $xy$ plane. In three dimensions
+they form a doughnut around $z$.
+
+The two lobes of $Y_1^0$ also differ in sign, positive above the $xy$ plane and negative below it,
+which drawings in general chemistry often show by shading. The density is the same for either
+sign, but the sign decides the result whenever two wavefunctions are added, as they are when
+orbitals combine.
+
+With $l=2$, the shapes gain lobes and nodes, most visibly for $m_l=0$. The function $Y_2^0$ is
+positive near the poles and negative near the equator, so its density has two lobes along
+$z$ and a smaller collar around the middle, separated by two nodal cones where $3\cos^2\theta=1$.
+They open at \SI{\val{s163-cone-deg}}{\degree} and \SI{\val{s163-cone2-deg}}{\degree} from the
+positive $z$ axis. The density for $m_l=\pm1$, proportional to $\sin^2\theta\cos^2\theta$, has
+four lobes at \SI{\val{s163-lobe-deg}}{\degree} to the axis in the plane of
+Figure~\ref{fig-ch16-rot-harmonics}; in three dimensions they are two hollow cones of density
+around $z$, one above and one below the $xy$ plane, not the four separate lobes of a cloverleaf.
+The density for $m_l=\pm2$, proportional to $\sin^4\theta$, is a doughnut flatter than that of
+$l=1$. In general, $Y_l^{m_l}$ has
+$l-|m_l|$ angular nodes, planes or cones through the center, and a function with $m_l\neq0$ also
+vanishes along the $z$ axis.
+
+The trend with $m_l$ agrees with the vector model of Section~\ref{sec-ch16-angmom}. When
+$|m_l|=l$, the angular momentum points as nearly along $z$ as it can, and the particle circulates
+close to the plane perpendicular to it, near the equator of the sphere. Notice that the angle of the
+vector model gives the direction of $\vect{L}$, while $\theta$ here gives the position of the
+particle, so a small cone angle goes with a density near $\theta=\pi/2$. When $m_l=0$, the angular
+momentum has no $z$ component. The motion then carries the particle over the poles, where the
+densities of $Y_1^0$ and $Y_2^0$ peak.
+
+The p$_x$ and p$_y$ orbitals of general chemistry, with their lobes along $x$ and $y$, are not
+spherical harmonics themselves. They are sums and differences of $Y_1^{+1}$ and $Y_1^{-1}$, with
+the same energy but without a sharp $L_z$, and the s, p, and d patterns return in
+Section~\ref{sec-ch17-orbitals}, which builds them. They are also the angular shapes of any electron
+whose potential energy depends only on its distance from a center.
+
+\subsection{Two atoms on a rigid rod}
+
+A diatomic molecule rotates about its center of mass, which lies on the bond, closer to the heavier
+atom. We call the masses of the two atoms $m_1$ and $m_2$ and their distances from the center of
+mass $r_1$ and $r_2$. The center of mass balances the two atoms, $m_1r_1=m_2r_2$, and the two
+distances add up to the equilibrium bond length, $r_1+r_2=r_\mathrm{e}$. Writing
+$r_2=r_\mathrm{e}-r_1$ in the balance gives $m_1r_1=m_2(r_\mathrm{e}-r_1)$, so
+$r_1(m_1+m_2)=m_2r_\mathrm{e}$, or $r_1=m_2r_\mathrm{e}/(m_1+m_2)$; in the same way,
+$r_2=m_1r_\mathrm{e}/(m_1+m_2)$. For two masses the contributions $mr^2$ to the moment of inertia of
+Section~\ref{sec-ch16-ring} add, so that
+\begin{align}
+  I&=m_1r_1^2+m_2r_2^2\notag\\
+  &=\frac{m_1m_2^2r_\mathrm{e}^2}{(m_1+m_2)^2}\notag\\
+  &\quad+\frac{m_2m_1^2r_\mathrm{e}^2}{(m_1+m_2)^2}\notag\\
+  &=\frac{m_1m_2(m_2+m_1)}{(m_1+m_2)^2}\,r_\mathrm{e}^2\notag\\
+  &=\mu r_\mathrm{e}^2,
+  \label{eq-ch16-rot-inertia}
+\end{align}
+where the third line takes out the common factor $m_1m_2$, one factor $m_1+m_2$ then cancels, and
+$\mu=m_1m_2/(m_1+m_2)$ is the reduced mass of Section~\ref{sec-ch15-oscillator}.
+
+The molecule hence turns like a single particle of mass $\mu$ on a sphere of radius
+$r_\mathrm{e}$, the same reduced mass that moved as one particle in the vibration of
+Section~\ref{sec-ch15-oscillator}. The angles $\theta$ and
+$\varphi$ give the direction of the bond, and the center of mass drifts freely through space, a
+translation that we set aside.
+
+A particle on a sphere with $I=\mu r_\mathrm{e}^2$ is the \term{rigid rotor}. For a molecule the quantum number $l$ is written $J$, the
+\term{rotational quantum number}, and $m_l$ is written $m_J$. The rotational levels are
+\begin{equation}
+  E_J=J(J+1)\,\frac{\hbar^2}{2I},
+  \label{eq-ch16-rot-rotor}
+\end{equation}
+where $J=0,1,2,\ldots$, each level $(2J+1)$-fold degenerate. The step from one level to the next is
+$E_{J+1}-E_J=(J+1)\hbar^2/I$, and the first step is $E_1-E_0=\hbar^2/I$. Relative to the energy
+already stored, the step falls as $2/J$, so high on its ladder the rotor approaches the classical
+limit of Section~\ref{sec-ch16-ring}; how high room temperature carries CO and HCl is the subject
+of \ref{chl-ch16-rot-classical}.
+
+The wavefunctions of the rotor are the spherical harmonics $Y_J^{m_J}(\theta,\varphi)$ of the bond
+direction, and their squared moduli give the probability density of that direction, per unit area
+of the sphere. In the lowest level, every direction is equally likely. A molecule with $J=0$ thus has no
+definite orientation, unlike a classical rod at rest, which points somewhere. In the state with $J=1$
+and $m_J=0$, the density is largest along $\pm z$, as in the two lobes of
+Figure~\ref{fig-ch16-rot-harmonics}.
+
+The model assumes a bond that neither stretches as the molecule turns nor vibrates while it does.
+It also places the mass of each atom at a point on the bond, which is nearly true because almost
+all of an atom's mass is in its nucleus. The model treats rotation apart from the vibration
+of Section~\ref{sec-ch15-oscillator}. It is a good first model, and its small failure shows up in
+the In practice box at the end of this section.
+
+\begin{example}{How much energy does HCl need for its first step of rotation?}
+\label{ex-ch16-rot-hcl}
+A molecule of hydrogen chloride, $\mathrm{H^{35}Cl}$, has the equilibrium bond length
+$r_\mathrm{e}=\SI{\val{s163-ex-re}}{\pico\metre}$. Treating the molecule as a rigid rotor,
+calculate the energy needed to raise it from $J=0$ to $J=1$, as a frequency $E/h$, in
+millielectronvolts per molecule and in joules per mole, and compare it with $k_\mathrm{B}T$ at
+\SI{\val{s163-T}}{\kelvin}.
+
+\step{Method} The reduced mass follows from the masses of the two atoms
+(Section~\ref{sec-ch15-oscillator}), the moment of inertia from Eq.~\ref{eq-ch16-rot-inertia}, and
+the step from Eq.~\ref{eq-ch16-rot-rotor}, $E_1-E_0=2\hbar^2/(2I)=\hbar^2/I$.
+
+\step{Answer} With the relative atomic masses \val{s163-ex-mh} for $\isotope{1}{H}$ and
+\val{s163-ex-mcl} for $\isotope{35}{Cl}$, the product of the masses divided by their sum,
+$\val{s163-ex-mh}\times\val{s163-ex-mcl}/\val{s163-ex-msum}$, gives the reduced mass
+$\mu=\val{s163-ex-muu}\ \mathrm{u}$. With
+$1\ \mathrm{u}=\val{s163-mu-m}\times10^{\val{s163-mu-e}}\ \mathrm{kg}$, it is
+$\mu=\val{s163-ex-mukg-m}\times10^{\val{s163-ex-mukg-e}}\ \mathrm{kg}$, and the moment of inertia is
+\begin{align*}
+  I&=\mu r_\mathrm{e}^2\\
+  &=\val{s163-ex-mukg-m}\times10^{\val{s163-ex-mukg-e}}\ \mathrm{kg}\\
+  &\quad\times\val{s163-ex-re2-m}\times10^{\val{s163-ex-re2-e}}\ \mathrm{m^2}\\
+  &=\val{s163-ex-I-m}\times10^{\val{s163-ex-I-e}}\ \mathrm{kg\,m^2}.
+\end{align*}
+The masses and the bond length carry more figures here than in Section~\ref{sec-ch15-oscillator}, so
+that the step can be quoted to four significant figures, and $\hbar$ has five, as in the Quick
+example of Section~\ref{sec-ch16-ring}.
+
+The first step, $E_1-E_0=\hbar^2/I$, is
+\begin{eqchain*}
+  &\frac{(\val{s163-hbar-m}\times10^{\val{s163-hbar-e}}\ \mathrm{J\,s})^2}
+         {\val{s163-ex-I-m}\times10^{\val{s163-ex-I-e}}\ \mathrm{kg\,m^2}}\eqbreak
+  &\quad=\val{s163-ex-dE-m}\times10^{\val{s163-ex-dE-e}}\ \mathrm{J},
+\end{eqchain*}
+since a joule is a $\mathrm{kg\,m^2\,s^{-2}}$. Divided by
+$h=\val{s163-h-m}\times10^{\val{s163-h-e}}\ \mathrm{J\,s}$, this is the frequency
+\SI{\val{s163-ex-ghz}}{\giga\hertz}, and divided by
+$\val{s163-e-m}\times10^{\val{s163-e-e}}\ \mathrm{J}$ per electronvolt, it is
+\SI{\val{s163-ex-mev}}{\milli\electronvolt}. Multiplied by
+$N_\mathrm{A}=\val{s163-na-m}\times10^{\val{s163-na-e}}\ \mathrm{mol^{-1}}$, it is
+\SI{\val{s163-ex-jmol}}{\joule\per\mole}. At \SI{\val{s163-T}}{\kelvin},
+$k_\mathrm{B}T=\val{s163-kT-m}\times10^{\val{s163-kT-e}}\ \mathrm{J}$, so the step is only
+$\val{s163-ex-ratio}\,k_\mathrm{B}T$. Collisions at room temperature therefore lift HCl through
+many rotational levels, unlike the vibrational levels of Section~\ref{sec-ch15-oscillator}. This is
+why rotation already counts in full in the heat capacities of Section~\ref{sec-ch02-heatcap}.
+
+\vspace{4pt}
+\step{Your turn} Deuterium chloride, $\mathrm{D^{35}Cl}$, has the same bond length as
+$\mathrm{H^{35}Cl}$. The electrons that hold the atoms together see the same nuclear charges, so
+the potential-energy curve is the same for both, as Section~\ref{sec-ch15-oscillator} finds for
+$\mathrm{H_2}$ and $\mathrm{D_2}$. With the reduced mass $\mu=\val{s163-yt-muu}\ \mathrm{u}$, the
+value found for its vibration in \ref{prc-ch15-osc-isotope}, find the first rotational step
+of DCl as a frequency. [Answer: \SI{\val{s163-yt-ghz}}{\giga\hertz}, or
+\SI{\val{s163-yt-mev}}{\milli\electronvolt}; the reduced mass grows by a factor of
+\val{s163-yt-muratio}, so the step nearly halves.]
+\end{example}
+
+The rotational step of HCl is about \val{s163-ex-hclco} times that of carbon monoxide, which the In
+practice box below computes. The bond of CO is shorter, which by itself would multiply its moment
+of inertia by \val{s163-ex-reratio}, but its reduced mass is \val{s163-ex-muratio}
+times larger. A reduced mass lies close to the mass of the lighter atom whenever the other atom is
+much heavier (Section~\ref{sec-ch15-oscillator}). The light hydrogen atom hence sets the moment of inertia
+of HCl and makes its rotational ladder wide, while two heavier atoms give closer levels.
+
+\begin{misconception}
+\textit{A common expectation, carried over from the oscillator of
+Section~\ref{sec-ch15-oscillator}, is that the rotational levels of a molecule are evenly spaced as
+well.} They are not, because the energy of the rotor grows as $J(J+1)$, roughly as the square of
+the quantum number, while the energy of the oscillator grows in equal steps.
+Accordingly, the steps of the rotor grow in proportion to $J+1$. For HCl the first three steps
+are \val{s163-mc-step1}, \val{s163-mc-step2}, and \SI{\val{s163-mc-step3}}{\milli\electronvolt},
+in the ratio 1\,:\,2\,:\,3.
+\end{misconception}
+
+\begin{practice}{A molecule's rotation seen across the Galaxy}
+Carbon monoxide, $\isotope{12}{C}\isotope{16}{O}$, has the relative atomic masses
+\val{s163-ip-mc} and \val{s163-ip-mo} and the bond length
+$r_\mathrm{e}=\SI{\val{s163-ip-re}}{\pico\metre}$. Its reduced mass is
+$\val{s163-ip-muu}\ \mathrm{u}$, or
+$\val{s163-ip-mukg-m}\times10^{\val{s163-ip-mukg-e}}\ \mathrm{kg}$, and its moment of inertia is
+$I=\val{s163-ip-I-m}\times10^{\val{s163-ip-I-e}}\ \mathrm{kg\,m^2}$. The rigid rotor places the step
+from $J=0$ to $J=1$ at the frequency
+$(E_1-E_0)/h=\hbar^2/(hI)$ ${}=h/(4\pi^2I)$ ${}=\SI{\val{s163-ip-ghz}}{\giga\hertz}$, a wavelength of
+\SI{\val{s163-ip-lamcalc}}{\milli\metre}. The step is only \SI{\val{s163-ip-mev}}{\milli\electronvolt},
+about $\val{s163-ip-kt}\,k_\mathrm{B}T$ at \SI{\val{s163-T}}{\kelvin}, so collisions can lift CO
+to $J=1$ even in gas far colder than room temperature. A molecule that falls back from $J=1$ to $J=0$ emits a
+photon of this energy (Section~\ref{sec-ch13-photons}).
+
+The line measured in the laboratory lies at \SI{\val{s163-ip-nu}}{\giga\hertz}, a wavelength of
+\SI{\val{s163-ip-lam}}{\milli\metre}. Accordingly, the rigid rotor places the line
+\val{s163-ip-pct}\% too high. The reason is that $r_\mathrm{e}$ is the bond length at the bottom of the
+potential well, found by extrapolating the rotational spectra of several vibrational states to that
+point, while the measured line belongs to the molecule in its lowest
+vibrational state. Because a real well is softer on the stretched side
+(Section~\ref{sec-ch15-oscillator}), that state samples a slightly longer average bond, and a
+longer bond gives a larger moment of inertia and a smaller step. In \val{s163-ip-month}
+\val{s163-ip-year}, Wilson, Jefferts, and Penzias reported carbon monoxide in the Orion Nebula from this line. Cold gas between the
+stars emits hardly any visible light, so a line from molecular rotation is one of the few ways in
+which such gas can be seen at all.
+\end{practice}

@@ -1,0 +1,372 @@
+% Section 20.3 Mean-field orbitals and the choice of basis (Chapters 19-20 wave, writer draft
+% 2026-11-14). Every number comes from compute/ch20/ch20_03.py through \val{s203-...}; the water
+% values come from the stored Psi4 run (compute/ch20/ch20_03_psi4.json).
+\section{Mean-field orbitals and the choice of basis}\label{sec-ch20-hartreefock}
+\keyidea{Hartree--Fock theory lets each electron move in the average field of the others until
+orbitals and field agree; larger basis sets lower its energy toward a limit above the true one.}
+
+The orbitals of a molecule with many electrons cannot be found one electron at a time, because
+every electron is pushed by all the others. To compute the field that one electron feels, we need
+to know where the other electrons are, and that means knowing their orbitals. To compute those
+orbitals, in turn, we need the field. The way out of this circle is to guess the orbitals, compute
+the field they create, and solve for new orbitals in that field. We repeat until the orbitals that
+come out are the ones that went in. That loop, with the instantaneous repulsion between electrons
+replaced by an average, is the Hartree--Fock method, the first step of nearly every
+electronic-structure calculation.
+
+A second choice comes with it, because every orbital is
+assembled from a finite set of functions whose size limits the answer. We follow both choices with
+numbers. For helium, a calculation small enough to write out settles in a handful of rounds. For
+water, seven sets of functions lower the computed energy by \val{s203-w-fall}~$E_\mathrm{h}$. The
+orbital energies of the best set then place water's photoelectron bands in the right order, each
+\val{s203-ex-errmin}--\val{s203-ex-errmax}~eV too high. What no set of functions repairs is the
+part of the physics that the average leaves out.
+
+\subsection{Each electron in the field of the others}
+
+The difficulty lies in a single term of the Hamiltonian. For helium (Section~\ref{sec-ch18-helium})
+the Hamiltonian contains the kinetic energy of each electron and its attraction to the nucleus. It
+also contains the repulsion $e^2/(4\pi\varepsilon_0r_{12})$ between the two electrons, which
+depends on their distance $r_{12}$ and so on both positions at once. Without that term the
+Schr\"odinger equation would separate into one hydrogen-like equation for each electron
+(Section~\ref{sec-ch17-hydrogen}). With it, the motion of one electron depends at every instant on
+where the other one is. No solution in closed form exists, for helium or for water with its ten
+electrons.
+
+The way forward is to replace the repulsion that an electron feels from the others at each instant
+by the repulsion from their average distribution. An electron in orbital $\psi_j$ is found in a
+small volume with a probability proportional to $|\psi_j|^2$ (Section~\ref{sec-ch14-born}). On
+average it hence acts on the others like a smooth cloud of charge with density $-e|\psi_j|^2$.
+Each electron then moves in a fixed potential, the attraction of the nuclei plus the repulsion of
+the clouds of all the other electrons, called the \term{mean field}. The field has a second part
+that comes from antisymmetry. The exchange of Section~\ref{sec-ch18-pauli} keeps electrons of the
+same spin apart and so lowers their repulsion, and the mean field includes that correction.
+
+In this field each orbital obeys an eigenvalue equation of the kind met in
+Section~\ref{sec-ch14-operators},
+\begin{equation}
+  \hat{F}\psi_i=\varepsilon_i\psi_i,
+  \label{eq-ch20-har-hf}
+\end{equation}
+where the Fock operator $\hat{F}$ collects the kinetic energy of one electron, its attraction to the
+nuclei and its repulsion by the mean field. The eigenvalue $\varepsilon_i$ is the
+\term{orbital energy} of orbital $i$, with the orbitals numbered from 1 in order of rising energy.
+Eq.~\ref{eq-ch20-har-hf} differs from every eigenvalue equation so far in one respect. Its operator
+contains the orbitals that the equation is meant to produce, because the mean field is built from
+them. The many-electron wavefunction is the single Slater determinant of
+Section~\ref{sec-ch18-pauli}, made from the occupied orbitals with two electrons of opposite spin in
+each. This scheme is the \term{Hartree--Fock method}, named after the physicists Douglas Hartree and
+Vladimir Fock.
+
+\subsection{A calculation that must agree with itself}
+
+Because $\hat{F}$ contains its own solutions, Eq.~\ref{eq-ch20-har-hf} cannot be solved in one
+pass. We start instead from guessed orbitals and build the mean field from them. Solving
+Eq.~\ref{eq-ch20-har-hf} in that field gives new orbitals, from which we build the field again, and
+so on. When the orbitals stop changing, the field they create reproduces them. Such a solution is a
+\term{self-consistent field} (SCF), and programs often call a Hartree--Fock calculation simply
+``SCF.''
+
+\begin{mathnote}
+A quantity $x$ that satisfies $x=g(x)$ is a fixed point of the function $g$. We may guess $x$,
+compute $g(x)$, use the result as the next guess and repeat, $x_{n+1}=g(x_n)$ with $n$ counting the
+steps, until the change from one step to the next falls below a tolerance we choose. Near the fixed
+point each step multiplies the remaining error by about the slope $g'$ there. The guesses therefore
+close in when $|g'|<1$, from one side if $g'$ is positive and with alternating overshoots if it is
+negative; for $|g'|>1$ they swing ever wider or run away.
+\end{mathnote}
+
+To run this loop, the orbital must be written in a form that a computer can adjust. In helium's
+ground state both electrons occupy one orbital $\psi_1$. We build it as the linear combination
+$\psi_1=c_1\chi_1+c_2\chi_2+\cdots+c_N\chi_N$ of Section~\ref{sec-ch19-lcao}, where the $\chi_j$
+are $N$ fixed functions centered on the nucleus. Such functions are \term{basis functions}, and
+together they form a \term{basis set}. Here they are Gaussian functions of different widths, for
+reasons the next subsection gives. Once they are fixed, Eq.~\ref{eq-ch20-har-hf} becomes a matrix
+eigenvalue problem for the coefficients $c_j$, like the one that Section~\ref{sec-ch20-huckel}
+solves for the Hückel model.
+
+For two electrons in one orbital the mean field is the repulsion of
+the other electron's cloud alone. The exchange part cancels the repulsion of each electron with its
+own share of the total cloud. This section's script runs the loop for helium with \val{s203-it-Nw} Gaussian functions, whose
+widths we chose to give the lowest final energy (a model choice). Energies of such calculations are
+given in hartrees, $E_\mathrm{h}=e^2/(4\pi\varepsilon_0a_0)$ (Section~\ref{sec-ch19-lcao}), where
+$1\ E_\mathrm{h}$ is \val{s203-EheV}~eV, or \SI{\val{s203-EhkJ}}{\kilo\joule\per\mole} for one per
+molecule.
+
+The starting guess is the orbital that one electron would have alone with the nucleus,
+without any repulsion. Its energy, $\val{s203-it-E0}\ E_\mathrm{h}$, lies
+\val{s203-it-dev0}~m$E_\mathrm{h}$ above the converged value, because an orbital that ignores the
+repulsion is too compact. The next rounds give $\val{s203-it-E1}\ E_\mathrm{h}$ and
+$\val{s203-it-E2}\ E_\mathrm{h}$, and the energy settles at $\val{s203-it-Einf}\ E_\mathrm{h}$
+(Figure~\ref{fig-ch20-har-scf}). On a logarithmic axis the distance from the converged energy
+falls on a nearly straight line. Each round multiplies it by about \val{s203-it-fac}, the factor
+$|g'|$ of the Math note, and the change between rounds drops below
+$10^{-\val{s203-it-tol-exp}}\ E_\mathrm{h}$ in round \val{s203-it-nstop}.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch20_03_scf}{\val{s203-fig1-alt}}{\val{s203-fig1-long}}
+  \caption{The field and the orbital agree after a few rounds. Energy of helium above its converged
+  Hartree--Fock value at each round of the iteration, computed in this section's script with
+  \val{s203-it-Nw} Gaussian basis functions, starting from the orbital of a lone electron without
+  repulsion (round 0); logarithmic vertical axis. The dotted line marks the tolerance of
+  $10^{-\val{s203-it-tol-exp}}\ E_\mathrm{h}$.}
+  \label{fig-ch20-har-scf}
+\end{figure}
+
+The converged energy lies below that of the single effective nuclear charge of
+Section~\ref{sec-ch18-helium}. The variation principle of Section~\ref{sec-ch18-approx} requires
+this of a better trial function, and \val{s203-it-Nw} adjustable coefficients shape an orbital
+more freely than one exponent. Notice that the iteration and the variation principle answer
+different questions. The iteration finds the best orbital that a given set of functions can form,
+while the variation principle tells us that a larger set can do no worse.
+
+The script also adds
+Gaussian functions one at a time, with the widths of each set chosen anew. It obtains
+$\val{s203-he-E1}\ E_\mathrm{h}$ with one function, $\val{s203-he-E2}\ E_\mathrm{h}$ with two,
+$\val{s203-he-E3}\ E_\mathrm{h}$ with three and $\val{s203-he-E6}\ E_\mathrm{h}$ with six. With
+\val{s203-he-Nbestw} functions it reaches $\val{s203-he-E8}\ E_\mathrm{h}$, and the last function
+added lowers the energy by only \val{s203-he-d8}~m$E_\mathrm{h}$.
+
+\subsection{Functions to build orbitals from}
+
+The functions closest to real orbitals are the \term{Slater-type orbitals}, whose radial part is
+\begin{equation}
+  \chi(r)=\mathrm{e}^{-\zeta r},
+  \label{eq-ch20-har-sto}
+\end{equation}
+with the exponent $\zeta$ in units of $a_0^{-1}$; for p and d functions it is multiplied by the
+angular factors of Section~\ref{sec-ch17-orbitals}. The 1s orbital of a hydrogen-like atom has
+exactly this form, with $\zeta=Z/a_0$ (Section~\ref{sec-ch17-hydrogen}). A Slater function shares
+two features with every real orbital. It has a sharp point (cusp) at the nucleus, where its slope
+is not zero, and a tail that falls exponentially far from it.
+
+A \term{Gaussian-type orbital} has instead the radial part
+\begin{equation}
+  \chi(r)=\mathrm{e}^{-\zeta r^2},
+  \label{eq-ch20-har-gto}
+\end{equation}
+with $\zeta$ in units of $a_0^{-2}$, the bell shape of the oscillator's ground state
+(Section~\ref{sec-ch15-oscillator}) turned in three dimensions. It is wrong in both places where a
+Slater function is right, flat at the nucleus and falling too fast far from it. Per function a
+Gaussian is accordingly the poorer choice. One Gaussian gives helium only
+$\val{s203-he-E1}\ E_\mathrm{h}$, and even three do worse than the single Slater function of
+Section~\ref{sec-ch18-helium}.
+
+Gaussians are nonetheless what nearly every program uses, because of the integrals. The mean field
+of a molecule requires repulsion integrals over products of four basis functions, which may sit on
+four different atoms. For water in the \mbox{cc-pVTZ} set of Table~\ref{tab-ch20-har-ladder}, with
+\val{s203-w-N-tz} functions, there are about \val{s203-eri-tz-m}~million distinct ones. The product
+of two Gaussians on different centers is again a Gaussian, centered on a point between them, so
+every such integral has a closed form. Products of Slater functions lack this property, and their
+integrals must be evaluated numerically, at a far higher cost.
+
+Several Gaussians added with fixed coefficients can imitate one Slater function, and
+Figure~\ref{fig-ch20-har-sto} shows how well. This section's script fits one, two and three
+Gaussians to a 1s Slater function by least squares. Beyond $\val{s203-fit-rcut}\,a_0$ from the
+nucleus, the three-Gaussian sum stays within \val{s203-fit3-maxdev-out} of the Slater function,
+whose value at the nucleus is 1. At the nucleus itself it reaches only \val{s203-fit3-r0}, because
+no sum of flat-topped functions makes a cusp. The minimal basis set \mbox{STO-3G} of the next
+subsection is such an imitation, and its name reads ``Slater-type orbital from three Gaussians.''
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch20_03_sto}{\val{s203-fig2-alt}}{\val{s203-fig2-long}}
+  \caption{Gaussians can imitate a Slater function except at the nucleus. (a) The 1s Slater
+  function $\mathrm{e}^{-r/a_0}$ (solid) and its least-squares fits by one (dashed), two (dash-dot)
+  and three (dotted) Gaussian functions, computed in this section's script. (b) The region near the
+  nucleus enlarged: only the Slater function has a cusp at $r=0$.}
+  \label{fig-ch20-har-sto}
+\end{figure}
+
+\subsection{From a few functions to hundreds}
+
+A \term{minimal basis set} has one function for each occupied atomic orbital. For water these are
+the 1s, 2s and three 2p orbitals of oxygen and the 1s orbital of each hydrogen,
+\val{s203-w-N-sto} functions in all, and in \mbox{STO-3G} each is a fixed sum of three Gaussians.
+Such a set has no freedom of size. Every atomic orbital keeps the shape it has in the free atom,
+although a bonded atom is squeezed or swollen by its neighbors. A \term{split-valence basis set}
+therefore gives each valence orbital two functions, a compact one and a diffuse one, whose mixture
+lets the orbital shrink or swell; the core keeps one function. In \mbox{3-21G} the core function is
+a sum of three Gaussians, and each valence orbital is split into a sum of two and a single one.
+\mbox{6-31G} uses six, then three and one, and gives water \val{s203-w-N-631} functions.
+
+Two further kinds of function complete the names in Table~\ref{tab-ch20-har-ladder}. The first,
+\term{polarization functions}, have a higher angular momentum than any occupied orbital of the
+atom, d functions on oxygen and p functions on hydrogen. They let an orbital shift its charge off
+center toward a bond, as a hybrid does by mixing s and p (Section~\ref{sec-ch20-hybrids}). The
+asterisk in \mbox{6-31G*} adds one set of d functions to each atom heavier than helium, and two
+asterisks add p functions on hydrogen too.
+
+The correlation-consistent sets \mbox{cc-pVDZ},
+\mbox{cc-pVTZ} and \mbox{cc-pVQZ} (``polarized valence double, triple and quadruple zeta'') give
+each valence orbital two, three or four functions. With each step they also add a shell of
+polarization functions, d, then f, then g on oxygen, so that the series approaches a limit
+systematically. The second kind are \term{diffuse functions}, added by the prefix aug-. These are
+wide functions with small exponents, for electrons held loosely far from the nuclei, as in anions
+or in water's lone pairs.
+
+\begin{table}[!tb]
+  \centering
+  \caption{Water's Hartree--Fock energy falls with every improvement of the basis, by large steps
+  first and then by little. Psi4 runs for this section, each at the structure that gives the lowest
+  energy with its basis; the CCCBDB lists the same energies to within
+  \val{s203-w-dbdiff}~μ$E_\mathrm{h}$. \mbox{STO-3G} is minimal, \mbox{3-21G} split valence,
+  \mbox{6-31G*} split valence with polarization functions, the cc sets correlation consistent, and
+  aug- adds diffuse functions. $N$ is the number of basis functions, $\Delta E$ the fall from the row
+  above, and $-\varepsilon_\mathrm{HOMO}$ the Koopmans estimate of the first ionization energy
+  (measured: \val{s203-w-IEexp}~eV).}
+  \label{tab-ch20-har-ladder}
+  \tablefont
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    Basis set & Functions, $N$ & $E_\mathrm{HF}$/$E_\mathrm{h}$ & $\Delta E$/m$E_\mathrm{h}$ & $-\varepsilon_\mathrm{HOMO}$/eV\\
+    \midrule
+    \mbox{STO-3G} & \val{s203-w-N-sto} & $\val{s203-w-E-sto}$ & & \val{s203-k-sto}\\
+    \mbox{3-21G} & \val{s203-w-N-321} & $\val{s203-w-E-321}$ & \val{s203-w-d-321} & \val{s203-k-321}\\
+    \mbox{6-31G*} & \val{s203-w-N-631s} & $\val{s203-w-E-631s}$ & \val{s203-w-d-631s} & \val{s203-k-631s}\\
+    \mbox{cc-pVDZ} & \val{s203-w-N-dz} & $\val{s203-w-E-dz}$ & \val{s203-w-d-dz} & \val{s203-k-dz}\\
+    \mbox{cc-pVTZ} & \val{s203-w-N-tz} & $\val{s203-w-E-tz}$ & \val{s203-w-d-tz} & \val{s203-k-tz}\\
+    \mbox{cc-pVQZ} & \val{s203-w-N-qz} & $\val{s203-w-E-qz}$ & \val{s203-w-d-qz} & \val{s203-k-qz}\\
+    \mbox{aug-cc-pVQZ} & \val{s203-w-N-aqz} & $\val{s203-w-E-aqz}$ & \val{s203-w-d-aqz} & \val{s203-k-aqz}\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The energies of Table~\ref{tab-ch20-har-ladder} come from runs of the free program Psi4 for this
+section. They agree with the NIST benchmark database CCCBDB to within
+\val{s203-w-dbdiff}~μ$E_\mathrm{h}$. The first improvement, from the minimal to a split-valence
+set, lowers the energy by \val{s203-w-d-321}~m$E_\mathrm{h}$, and polarization functions take off
+\val{s203-w-d-631s}~m$E_\mathrm{h}$ more. The last step, from \mbox{cc-pVQZ} to
+\mbox{aug-cc-pVQZ}, gains only \val{s203-w-d-aqz}~m$E_\mathrm{h}$. In all, the energy falls by
+\val{s203-w-fall}~$E_\mathrm{h}$, or \val{s203-w-fall-eV}~eV.
+
+A set that can do everything the
+previous one could gives an energy at least as low, as the variation principle requires. The
+series accordingly settles toward the \term{Hartree--Fock limit}, the energy that a complete basis
+would give. That limit is not the true energy of water but rather the best that an average field
+can do. The price of the larger sets is computer time, since \val{s203-w-N-aqz} functions replace
+\val{s203-w-N-sto}, and a better basis also shifts the computed bond length and angle.
+
+\begin{practice}{Reading a method line}
+The methods section of a paper names a calculation in the form ``HF/\mbox{cc-pVTZ},'' with the
+method before the slash and the basis set after it. ``B3LYP/\mbox{6-31G*}'' combines a density
+functional with a polarized split-valence set. In Psi4, the free program used for
+Table~\ref{tab-ch20-har-ladder}, the \mbox{cc-pVTZ} row was run with this input, exactly as shown:
+\begin{flushleft}\ttfamily\small
+import psi4\\
+psi4.geometry("""\\
+O\\
+H 1 \val{s203-ls-r}\\
+H 1 \val{s203-ls-r} 2 \val{s203-ls-ang}\\
+""")\\
+psi4.set\_options(\{"basis": "cc-pVTZ",\\
+\hspace*{2em}"scf\_type": "pk"\})\\
+psi4.optimize("scf")
+\end{flushleft}
+The geometry lists the atoms, each hydrogen with its bond partner (atom 1) and the measured
+\mbox{O--H} distance in \AA{}; the second hydrogen also has its angle to atom 2 in degrees. The
+option ``pk'' asks for every repulsion integral to be computed in full, without the shortcut that
+the program takes by default, and ``scf'' is the program's name for the Hartree--Fock method. The
+last line adjusts the structure until the energy is lowest for this method and basis. The program
+then prints $E_\mathrm{HF}=\val{s203-w-E-tz}\ E_\mathrm{h}$.
+\end{practice}
+
+\subsection{Orbital energies and the energy to remove an electron}
+
+The orbital energies are the most directly useful product of the calculation. Suppose one electron
+is removed from orbital $i$ while every other orbital stays as it was. The energy then rises by
+exactly $-\varepsilon_i$, so the ionization energy is
+\begin{equation}
+  I_i\approx-\varepsilon_i.
+  \label{eq-ch20-har-koopmans}
+\end{equation}
+This is \term{Koopmans' theorem}, named after Tjalling Koopmans. Its one assumption is that the
+remaining orbitals do not change when an electron leaves. It is the theorem behind the statement of
+Section~\ref{sec-ch19-diatomics} that ionization energies map orbital energies.
+
+\begin{example}{How well do orbital energies predict water's photoelectron spectrum?}
+\label{ex-ch20-har-koopmans}
+Our Psi4 run of water with the \mbox{cc-pVTZ} set gives the orbital energies
+$-\val{s203-ex-eps-1b1}$ (1b$_1$, the HOMO), $-\val{s203-ex-eps-3a1}$ (3a$_1$),
+$-\val{s203-ex-eps-1b2}$ (1b$_2$) and $-\val{s203-ex-eps-2a1}\ E_\mathrm{h}$ (2a$_1$) for the four
+valence orbitals. The photoelectron spectrum of water vapor has bands at \val{s203-ex-meas-1b1},
+\val{s203-ex-meas-3a1}, \val{s203-ex-meas-1b2} and \val{s203-ex-meas-2a1}~eV
+(Section~\ref{sec-ch20-hybrids}). Predict the four ionization energies and compare.
+
+\step{Method} Apply Eq.~\ref{eq-ch20-har-koopmans} to each orbital and convert from hartrees to
+electronvolts with $1\ E_\mathrm{h}=\val{s203-EheV}\ \mathrm{eV}$.
+
+\step{Answer} For the HOMO,
+\begin{align*}
+  I&\approx-\varepsilon_\mathrm{HOMO}\\
+  &=\val{s203-ex-eps-1b1}\ E_\mathrm{h}\times\frac{\val{s203-EheV}\ \mathrm{eV}}{1\ E_\mathrm{h}}\\
+  &=\val{s203-ex-I-1b1}\ \mathrm{eV},
+\end{align*}
+and the same conversion gives \val{s203-ex-I-3a1}, \val{s203-ex-I-1b2} and \val{s203-ex-I-2a1}~eV
+for the others. The order of the four bands is right, and each prediction is too high, by
+\val{s203-ex-err-1b1}, \val{s203-ex-err-3a1}, \val{s203-ex-err-1b2} and \val{s203-ex-err-2a1}~eV.
+
+Two errors of opposite sign are at work in Koopmans' estimate, and here one of them dominates. After an electron leaves, the others are less repelled and
+their orbitals contract, which lowers the energy of the ion. Koopmans' frozen orbitals miss this
+relaxation and so overestimate $I$. The average field also misses an energy of the electrons that
+is larger in the neutral molecule, with one electron more, than in the ion, and this error pushes
+the other way. For water's valence orbitals the relaxation evidently wins, most clearly for the
+deep 2a$_1$ hole, around which the remaining electrons have the most to adjust.
+
+\medskip
+\step{Your turn} The script's best Hartree--Fock orbital of helium has
+$\varepsilon_1=-\val{s203-yt-eps}\ E_\mathrm{h}$, and helium's measured first ionization energy is
+\val{s203-he-IE1}~eV. How far off is Koopmans' estimate? [Answer: \val{s203-yt-I}~eV,
+\val{s203-yt-err}~eV too high]
+\end{example}
+
+The HOMO column of Table~\ref{tab-ch20-har-ladder}, and the eleven bases that the CCCBDB compares,
+show that this error does not come from the basis. The Koopmans value rises from
+\val{s203-k-sto}~eV with \mbox{STO-3G}, below the measured \val{s203-w-IEexp}~eV, to
+\val{s203-k-321}~eV with \mbox{3-21G}. With every larger set our runs give between
+\val{s203-k-min-rest} and \val{s203-k-max-rest}~eV, agreeing with the database's values to
+\val{s203-k-dbdiff}~eV. The last step, from \mbox{aug-cc-pVTZ} to \mbox{aug-cc-pVQZ}, changes the
+value by only \val{s203-k-last}~meV, and it settles \val{s203-k-gap-aqz}~eV above experiment. The
+minimal basis thus comes closer only by accident, and a larger basis cannot remove an error that
+belongs to the method.
+
+\begin{misconception}
+\textit{A common reading of an orbital energy is that it is the energy of one electron, so that a
+molecule's total energy is the sum of its orbital energies, two per occupied orbital.} For helium the script's best orbital energy is
+$\varepsilon_1=-\val{s203-mc-eps}\ E_\mathrm{h}$, so the sum for two electrons is
+$-\val{s203-mc-2eps}\ E_\mathrm{h}$, while the Hartree--Fock energy is
+$-\val{s203-mc-E-exact}\ E_\mathrm{h}$. Each orbital energy contains the electron's kinetic energy,
+its attraction to the nucleus and its repulsion by the other electron,
+$J=\val{s203-mc-J}\ E_\mathrm{h}$. Adding the two orbital energies counts this repulsion twice,
+once for each electron, although it occurs once, so
+\begin{align*}
+  E_\mathrm{HF}&=2\varepsilon_1-J\\
+  &=-\val{s203-mc-2eps}\ E_\mathrm{h}-\val{s203-mc-J}\ E_\mathrm{h}\\
+  &=-\val{s203-mc-E}\ E_\mathrm{h}.
+\end{align*}
+The $\pi$ energy of the Hückel model (Section~\ref{sec-ch20-huckel}) is such a sum, which is one
+more reason why its $\beta$ is a fitted parameter rather than a computed energy.
+\end{misconception}
+
+\subsection{What an average field cannot see}
+
+Real electrons avoid each other at every instant, and this is the one thing a mean field cannot
+describe. When one of helium's electrons is on one side of the nucleus, the other is more likely to
+be found on the far side. In the mean field, however, each electron sees only the time-averaged
+cloud of the other and moves independently of where the other actually is. The electrons
+accordingly come closer to each other, on average, than they do in the atom. The repulsion is
+overestimated, and the energy of the best average-field calculation lies above the true energy.
+
+The helium calculation of this section's script puts a number on this gap. Its \val{s203-he-Nbestw}-function result,
+$\val{s203-he-E8}\ E_\mathrm{h}$, is within a fraction of a millihartree of the Hartree--Fock
+limit, since the last functions added changed it by only \val{s203-he-d8}~m$E_\mathrm{h}$. The
+measured energy of helium, minus the sum of its two ionization energies
+(Section~\ref{sec-ch18-helium}), is $\val{s203-he-Emeas}\ E_\mathrm{h}$. The average field misses
+\val{s203-gap-Eh}~$E_\mathrm{h}$, which is \val{s203-gap-eV}~eV or
+\SI{\val{s203-gap-kJ}}{\kilo\joule\per\mole}.
+
+This gap is only \val{s203-gap-pct}\% of helium's total energy, yet it is close in size to the enthalpy released when cyclohexene takes up hydrogen,
+\SI{\val{s203-hyd}}{\kilo\joule\per\mole} (Section~\ref{sec-ch03-formation}), so an error of this
+kind matters wherever electrons pair up or separate in a reaction. The energy that the average
+field misses, and the methods that recover it, are the subject of Section~\ref{sec-ch20-correlation}.

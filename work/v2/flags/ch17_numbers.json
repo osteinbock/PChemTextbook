@@ -1,0 +1,51 @@
+{
+  "checker": "numbers",
+  "section": "17 (version 2 edit, sandboxes/v2c17)",
+  "rule_hashes": {
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "work/v2/prompts/checkers.md": "4210bccad23f3099e835cfb08e96574dad7c8f3e0da508fe9189f5e94482fc31",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05ea895c4a9f28b9b6c352079a2ba70cecf7224e4d1c921854",
+    "spec/formatting.md": "cac7f46d71128147999ee9be698ff968e8bcbb2cd57bd2ce297b814ad2c87421",
+    "spec/notation.md": "9dbec84246290b168810166024f03ca155f2a5ee6de2186585ce7f37759c146a",
+    "work/v2/decisions.md": "874794a355cf865b76eceb97b4adb52d38e10b275c2a0e48c22bdde6d037f087"
+  },
+  "summary": "Reran compute/ch17/ch17_01-03.py in a scratch copy of the sandbox: all exit 0, outputs identical to sandboxes/v2c17/compute/out. Against v1.0 only s171-p3-gap (0.001 -> 0.002), s171-c2-pct (0.053 -> 0.052), s173-na-zeta-ratio (3.07 -> 3.08), s172-f4-long (wording) differ, plus the new keys s171-md-mp3 = 2.00 and s173-sg-year-first = 1921, exactly as the changelog says; all six ch17 figure CSVs are byte-identical to v1 and to the rerun. Regression: 37 differences, 0 untraced. All 409 \\val keys used in src/ch17*.tex exist. No hand-typed values in the changed text (0 and 180 degrees in the new 17.3 concept answer are the defined parallel/antiparallel angles). 1921 is supported by the registry (stern-gerlach-cigar: year 1921, note 'early runs (late 1921)'; Schmidt-Bocking et al. November 1921). Checked by hand: 10.2 eV / k_B(298 K) = 397 -> 'about 400'; s173-ang-32/12 = 65.9 and 144.7 degrees (cos = 1/sqrt 6, -2/sqrt 6); s173-h-dirac-pct 0.18 -> 0.2 and s173-h-zeta 0.244 from the unrounded values; He+ remainder 4.5 against hydrogen's 1.1 (now printed earlier, Table 17.1 paragraph) = 4.1, 'roughly four times'; 6.48 and 6.58 GHz from R_inf c times the exact bracket and 2/n^3; s171-p2-kJ 3.40 x 96.485 = 328; s171-p3-pct (122.454 - 122.386)/122.454 = 0.056%; md/mp 1.99901 -> 2.00 at three figures (D24). No comma-grouped four-digit value in the chapter. The three flags are the D24 ripple: a value now computed unrounded sits next to the rounded values it is derived from, and a reader's check from the printed numbers gives the old last digit.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c17/src/ch17_01_solutions.tex",
+      "line": 58,
+      "quote": "${}=\\SI{\\val{s171-p3-inf}}{\\electronvolt}$. This infinite-mass limit comes within \\SI{\\val{s171-p3-gap}}{\\electronvolt} of NIST's value, \\SI{\\val{s171-p3-ie}}{\\electronvolt}",
+      "problem": "P17.5(b) now prints 122.453 eV, 'within 0.002 eV' of 122.454 eV in one sentence; the printed subtraction gives 0.001. The unrounded values are 122.45256 and 122.45436 (gap 0.0018), so both printed values are right but the gap visibly contradicts them. From the item's printed inputs (13.5984 eV, 5.446e-4) a student gets 122.452, so neither route reproduces the page.",
+      "rule": "formatting.md section 7 (small difference of large numbers: more digits where the argument needs them; solutions keep the full justified precision)",
+      "suggested_fix": "In (b) print the limit and NIST's value to four decimals (122.4526 and 122.4544 eV, new keys from p3_inf and p3_ie) and the gap as 0.0018 eV; or keep three decimals and print the gap as their printed difference, 0.001 eV, as v1 did.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c17/src/ch17_03.tex",
+      "line": 400,
+      "quote": "${}=\\SI{\\val{s173-na4p-zeta}}{\\per\\centi\\metre}$, and the constant of 3p is \\val{s173-na-zeta-ratio} times as large",
+      "problem": "Example 17.3 prints zeta(3p) = 11.464 and zeta(4p) = 3.73 cm-1 and then a ratio of 3.08; 11.464/3.73 = 3.07. The 3.08 is right (11.464/3.7267, the 4p constant being 2/3 of the printed 5.59), but a student following the printed steps gets 3.07.",
+      "rule": "formatting.md section 7 (rounded once, for printing)",
+      "suggested_fix": "Print the 4p constant with one more figure (3.727 cm-1; it is two thirds of the exact table difference 5.59), so the printed ratio follows from the printed steps.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c17/src/ch17_01_solutions.tex",
+      "line": 136,
+      "quote": "(b) The accepted value is $\\val{s171-c2-acc-m}\\times10^{\\val{s171-c2-acc-e}}$, and the result lies \\val{s171-c2-pct}\\% below it.",
+      "problem": "C17.3(b) prints the estimate 5.4433e-4 and the accepted 5.4462e-4, then 0.052%; the two printed five-figure values give 0.053%. The 0.052 is right from the data (the six-figure difference 29.8429 gives x = 5.44335e-4, 0.0517%), so this is only a visible last-digit mismatch.",
+      "rule": "formatting.md section 7 (comparison at the fourth digit; solutions keep the full justified precision)",
+      "suggested_fix": "Print x and the accepted value to six figures (5.44334e-4 and 5.44617e-4), which the six-figure data justify, so that 0.052% follows from the page.",
+      "confidence": "medium"
+    }
+  ]
+}

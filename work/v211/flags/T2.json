@@ -1,0 +1,113 @@
+{
+  "checker": "chapter",
+  "section": "English 2.1.1, lead T2 (Chapters 9-16): combined science, numbers, style and accessibility check of work/v211/changelog/T2.md in sandboxes/v211_T2",
+  "rule_hashes": {
+    "work/v2/prompts/checkers.md": "4210bccad23f3099e835cfb08e96574dad7c8f3e0da508fe9189f5e94482fc31",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05ea895c4a9f28b9b6c352079a2ba70cecf7224e4d1c921854",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "46ad937b2c868b5448e373d19a7a97950064d0bec34fcc1c5527e872083045e3",
+    "spec/figures_and_accessibility.md": "bb9a252dd59c3db1e141706ed42ecf26ee9aae0ffb1ccd0ab7e5a82fcda2b5f4",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/v211/plan.md": "ae1191f1bab7f0a56d3ac448b14e8f6eeb0bd86cddbad0c2513dd7c7a1efb61b",
+    "work/v211/changelog/T2.md": "20d9d2363470c6069e1228a1369afab3cb30d5a9d56cf2e836a6a7ea1dd926ec"
+  },
+  "notes": "Diff book/src and book/compute (tag v2.1) against the sandbox: only the 32 changelog rows differ (plus the short-book book_body.tex and solutions.tex); compute/out differs only in ch10_01.tex (s101-fig1-long). ch10_01.py rerun in scratch copies of both trees: the only output change is the long-description wording; tangent and loglog CSVs identical to v2.1 and to the sandbox. All S/N items, the Eyring sentence, the 16.1 split and Fig. 9.4 checked against plan T2 and the review texts: correct and as asked; the Eyring sentence agrees with Section 27.1 as T3 leaves it (K-double-dagger, eq-ch27-rat-Kdag, defined with the motion over the pass taken out); Section~\\ref{sec-ch27-rates} prints 27.1. Print: no new overfull box (same three as the clean base build, none in T2's displays); the seven changed displays rendered on pp. 10, 11, 56-58, 130 and fit the column. HTML: tools/v2_reflow_check.py on a scratch copy of sandboxes/v211_T2/html at 320 px gives 4 FAIL and 4 new OVERHANG, all in the merged displays (flags C1-C6); the untouched OVERHANGs on Ch11.S1 (v_rel) and Ch14.S1 (k^2) are not T2's. Row tests with --css (hiding rows) show which merged rows fit on their own; the fixes below use them.",
+  "flags": [
+    {
+      "id": "C1",
+      "category": "build",
+      "severity": "error",
+      "file": "sandboxes/v211_T2/src/ch09_02.tex",
+      "line": 476,
+      "quote": "&=-\\SI{\\val{s92-F}}{\\coulomb\\per\\mole}\\times[\\val{s92-hc-E}-(\\val{s92-hc-TdEdT})]\\ \\mathrm{V}\\\\",
+      "problem": "HTML Ch9.S2 at 320 px: the Delta_r H display (#Chx7.Sx8.EGx7) is 415 px wide in a 298 px column and widens the page (PAGE OVERFLOW, FAIL). The joined bracket row is the culprit; with it hidden the display fits.",
+      "rule": "work/v211/plan.md, Equation rules (2): keep a merge only if the HTML reflows at 320 px",
+      "suggested_fix": "Nearest smaller merge, 6 -> 5 lines: restore the v2.1 split of the bracket row (\"&=-\\SI{...}\\\\ &\\times[...]\\ \\mathrm{V}\\\\\") and keep only the second join (\"&=-\\SI{\\val{s92-F}}{...}\\times\\SI{\\val{s92-hc-bracket}}{\\volt}\\\\\"), which fits at 320 px. Record in the changelog.",
+      "confidence": "high"
+    },
+    {
+      "id": "C2",
+      "category": "build",
+      "severity": "error",
+      "file": "sandboxes/v211_T2/src/ch09_03.tex",
+      "line": 58,
+      "quote": "&\\mathrm{Pb(s)}+\\mathrm{PbO_2(s)}+2\\,\\mathrm{H^+(aq)}+2\\,\\mathrm{HSO_4^-(aq)}\\\\",
+      "problem": "HTML Ch9.S3 at 320 px: the lead-acid cell reaction (#Chx7.Sx8.EGx9) is 330 px wide in a 298 px column and widens the page (PAGE OVERFLOW, FAIL).",
+      "rule": "work/v211/plan.md, Equation rules (2)",
+      "suggested_fix": "Leave this display as in v2.1 (three lines); there is no smaller merge.",
+      "confidence": "high"
+    },
+    {
+      "id": "C3",
+      "category": "build",
+      "severity": "error",
+      "file": "sandboxes/v211_T2/src/ch09_03.tex",
+      "line": 53,
+      "quote": "&\\mathrm{PbO_2(s)}+3\\,\\mathrm{H^+(aq)}+\\mathrm{HSO_4^-(aq)}+2\\,\\mathrm{e^-}\\\\",
+      "problem": "HTML Ch9.S3 at 320 px: the half-reaction display (#Chx7.Sx8.EGx8) is 307 px in a 298 px column, a new OVERHANG; hiding the joined PbO2 row removes it, so that row causes it. The plan counts a new OVERHANG as a failure.",
+      "rule": "work/v211/plan.md, Equation rules (2): a new OVERHANG on that page counts as a failure",
+      "suggested_fix": "Leave the half-reactions as in v2.1 (PbO2 reactants on two lines).",
+      "confidence": "high"
+    },
+    {
+      "id": "C4",
+      "category": "build",
+      "severity": "error",
+      "file": "sandboxes/v211_T2/src/ch11_03.tex",
+      "line": 268,
+      "quote": "[\\mathrm{X}]_{n+1}&=[\\mathrm{X}]_n+\\Delta t\\,[\\mathrm{A}]-\\Delta t\\,([\\mathrm{B}]+1)[\\mathrm{X}]_n\\nonumber\\\\",
+      "problem": "HTML Ch11.S3 at 320 px: Eq. 11.14 (#Chx7.Sx8.EGx69) is 405 px wide and widens the page (FAIL). The joined X row is the culprit; with the X rows hidden, the joined Y row fits.",
+      "rule": "work/v211/plan.md, Equation rules (2)",
+      "suggested_fix": "Nearest smaller merge, 6 -> 5 lines: restore the v2.1 three-line X update and keep the Y join (\"[\\mathrm{Y}]_{n+1}&=[\\mathrm{Y}]_n+\\Delta t\\,[\\mathrm{B}][\\mathrm{X}]_n\\nonumber\\\\\").",
+      "confidence": "high"
+    },
+    {
+      "id": "C5",
+      "category": "build",
+      "severity": "error",
+      "file": "sandboxes/v211_T2/src/ch11_03.tex",
+      "line": 230,
+      "quote": "\\frac{\\mathrm{d}[\\mathrm{X}]}{\\mathrm{d}t}&=[\\mathrm{A}]-([\\mathrm{B}]+1)[\\mathrm{X}]+[\\mathrm{X}]^2[\\mathrm{Y}],\\nonumber\\\\",
+      "problem": "HTML Ch11.S3 at 320 px: the Brusselator equations, Eq. 11.13 (#Chx7.Sx8.EGx68), are 370 px wide and widen the page (FAIL). The same display (Eq. 11.12, Lotka-Volterra, line 125, #EGx64) is 305 px in the 298 px column, a new OVERHANG caused by its joined first row.",
+      "rule": "work/v211/plan.md, Equation rules (2)",
+      "suggested_fix": "Leave Eq. 11.13 and Eq. 11.12 as in v2.1 (three lines each); neither has a smaller merge.",
+      "confidence": "high"
+    },
+    {
+      "id": "C6",
+      "category": "build",
+      "severity": "error",
+      "file": "sandboxes/v211_T2/src/ch15_03.tex",
+      "line": 278,
+      "quote": "\\psi_2&=\\left(\\frac{\\mu\\omega}{\\pi\\hbar}\\right)^{1/4}\\times2^{-1/2}\\,(2y^2-1)\\,\\mathrm{e}^{-y^2/2}.",
+      "problem": "HTML Ch15.S3 at 320 px: the psi_1, psi_2 display (#Chx7.Sx8.EGx141) is 308 px in a 298 px column, a new OVERHANG; with the psi_2 row hidden the joined psi_1 row fits, so psi_2 causes it.",
+      "rule": "work/v211/plan.md, Equation rules (2): a new OVERHANG counts as a failure",
+      "suggested_fix": "Nearest smaller merge, 4 -> 3 lines: keep psi_1 on one line and restore the v2.1 split of psi_2 (\"...\\right)^{1/4}\\\\ &\\quad\\times2^{-1/2}\\,(2y^2-1)\\,\\mathrm{e}^{-y^2/2}.\").",
+      "confidence": "high"
+    },
+    {
+      "id": "C7",
+      "category": "style",
+      "severity": "suggestion",
+      "file": "sandboxes/v211_T2/src/ch11_02_solutions.tex",
+      "line": 20,
+      "quote": "The ratio $k_\\mathrm{f}/k_\\mathrm{r}$, and with it the equilibrium constant $K$, to which it is proportional at a fixed standard state, changes by a factor of 1, that is, not at all.",
+      "problem": "Two stacked insertions separate the subject from its verb; the sentence is correct but hard to read in one pass.",
+      "rule": "style_guide.md §3 (avoid long insertions between subject and verb)",
+      "suggested_fix": "The ratio $k_\\mathrm{f}/k_\\mathrm{r}$ changes by a factor of 1, that is, not at all, and neither does the equilibrium constant $K$, to which it is proportional at a fixed standard state.",
+      "confidence": "medium"
+    },
+    {
+      "id": "C8",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/v211_T2/src/ch09_03.tex",
+      "line": 255,
+      "quote": "a chain of short grooves along grain boundaries after short heating, continuous trenches after long.",
+      "problem": "The new word repeats \"short\" in the alt text (\"short grooves ... after short heating\") and in the long description (\"short grooves, each much shorter than the scale bar\"). Content is right and as asked.",
+      "rule": "style (wording only)",
+      "suggested_fix": "Alt text: \"... after brief heating, ...\"; long description: \"a chain of separate grooves, each much shorter than the scale bar, ...\". Optional.",
+      "confidence": "medium"
+    }
+  ]
+}

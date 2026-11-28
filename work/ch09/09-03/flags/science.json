@@ -1,0 +1,165 @@
+{
+  "checker": "science",
+  "section": "9.3",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "d2174e417d4fda4ae27a0181d2e28e58897ea70e9a827413be073af691437cef",
+    "spec/style_guide.md": "5de0824fb225ab24c7a430177c46df3275fe62be668f564905353d7d51457f61",
+    "spec/formatting.md": "e1e9905d9a69cc37661e5561c6bf25ce3bdb004b621992a6f6440ad0926a08e0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch09/09-03/packet.md": "1e92419dcfa0acc625703da73e21fb821ce88e63f271d05ce5fa28ca67757578",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v3.md": "1034fe954e71b8889de0aaa4bbbf73929d6bad05ac2751522826b94e85ecf7a3"
+  },
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "error",
+      "file": "sandboxes/s93/src/ch09_03.tex",
+      "line": 171,
+      "quote": "Because the circuit closes through the metal, no work leaves, and all of $-\\Delta_\\mathrm{r}G$ is released as heat.",
+      "problem": "With no non-expansion work at constant T and p, the heat released is -ΔrH, not -ΔrG (q_p = ΔH). The section itself says so for the fuel cell (\"the rest of -ΔrH° leaves the cell as heat\"), and Section 5.1 opens on exactly this flame-versus-cell contrast. The lead paragraph (line 16-17, \"so that no work leaves and the Gibbs energy is lost as heat\") carries the same idea more loosely.",
+      "rule": "agents/checker_science.md (statement true as stated); Section 5.1",
+      "suggested_fix": "Line 171: \"Because the circuit closes through the metal, no work leaves: the Gibbs energy that a cell could have turned into work is wasted, and the whole of $-\\Delta_\\mathrm{r}H$ is released as heat.\" Line 16-17: \"so that no work leaves and the Gibbs energy is wasted as heat\" is acceptable if 171 is fixed; or \"so that no work leaves and all of $-\\Delta_\\mathrm{r}H$ appears as heat\".",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "error",
+      "file": "sandboxes/s93/src/ch09_03_exercises.tex",
+      "line": 51,
+      "quote": "ions out and one mole of potassium ions in, each against both its concentration ratio and the membrane potential.",
+      "problem": "Potassium moved inward goes against its concentration ratio but with the membrane potential (the negative inside attracts it); only sodium moves against both. The solution correctly subtracts F E for potassium (\"the negative inside pulls them in and returns ...\"), so the problem statement asserts wrong physics that the solution contradicts.",
+      "suggested_fix": "\"... and one mole of potassium ions in, each against its concentration ratio, taking into account the work done by or against the membrane potential.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s93/src/ch09_03.tex",
+      "line": 88,
+      "quote": "Water cannot serve as the solvent at such a voltage. Any voltage above \\SI{\\val{s93-fc-E}}{\\volt}, the standard potential of\nthe hydrogen--oxygen cell that we compute for fuel cells below, can split water into hydrogen and\noxygen.",
+      "problem": "Two paragraphs earlier the lead-acid cell runs at about 2 V in water, above 1.229 V. As written, the reason given (any voltage above 1.229 V can split water) would rule out the lead-acid cell too, and a student will notice. The lead-acid cell works because water splits only slowly on its lead electrodes; at 3.6 V that kinetic margin is far exceeded.",
+      "suggested_fix": "Add one clause: \"... can split water into hydrogen and oxygen. The lead--acid cell gets by at about 2 V only because water splits slowly on lead and lead oxide; at 3.6 V it would decompose rapidly, so the electrolyte is instead ...\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s93/src/ch09_03.tex",
+      "line": 196,
+      "quote": "In acid the oxygen couple lies higher still, by the Nernst slope for every unit of pH, and\niron rusts faster",
+      "problem": "A higher driving potential is thermodynamics; \"faster\" is a rate claim. Joined by \"and\", the sentence implies that the larger potential makes iron rust faster, the misconception of style_guide.md §9 (a negative ΔG means a fast reaction). In acid, iron also corrodes faster for kinetic reasons (hydrogen-ion reduction, no protective film), and it dissolves rather than forming rust. E9.4 (rain) only asks for the potential, so nothing depends on \"faster\".",
+      "rule": "style_guide.md §9",
+      "suggested_fix": "\"In acid the oxygen couple lies higher still, by the Nernst slope for every unit of pH, so the driving potential for corrosion grows (\\ref{exr-ch09-app-rain}).\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S5",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s93/src/ch09_03.tex",
+      "line": 230,
+      "quote": "A\nstructure that draws a protection current of \\SI{\\val{s93-pr-I}}{\\ampere} for \\val{s93-pr-days} days\npasses",
+      "problem": "To answer the brief: the Faraday arithmetic is right (3.15e7 C; 10.7 kg Zn, 3.97 kg Mg, 2.94 kg Al), but the 1.00 A is a round number the writer chose (script: \"A, chosen\"), with no registry source, no structure and no area. It is printed to three significant figures as if it described a real structure. In practice boxes need \"a real application with a number attached\", and the box names objects whose protection currents differ by orders of magnitude (a water heater draws milliamperes, a ship hull amperes to tens of amperes). It is not false, but it is not honest about what the number is.",
+      "rule": "formatting.md §5 (In practice: a real application with a number; sources to the registry)",
+      "suggested_fix": "Either state it per unit current, \"Each ampere of protection current, flowing for a year, passes ... C\", or tie it to a sourced design current density for steel in seawater (for example DNV-RP-B401, which DNV publishes free of charge) times a stated area, as the packet asked.",
+      "confidence": "high"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s93/src/ch09_03.tex",
+      "line": 317,
+      "quote": "At rest the membrane potential of a nerve cell lies near the potassium equilibrium\n  potential",
+      "problem": "The figure also plots E_Cl- (-91 mV), which lies closer to the measured resting potential (21 mV away) than E_K+ does (28 mV). Neither the caption nor the text says why chloride is shown, so the figure invites the inference that chloride sets the resting potential and undercuts the caption's first sentence. The figure itself matches the caption otherwise (solid garnet = computed, dashed blue = measured, values match the CSV and long description).",
+      "suggested_fix": "Either drop the chloride bar (it is the Your turn answer anyway), or add one sentence to the caption and text: chloride crosses the resting membrane poorly in many neurons and settles at whatever the potential is, so its nearness to the resting value does not mean it sets it.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S7",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s93/src/ch09_03_exercises.tex",
+      "line": 9,
+      "quote": "The lead--acid cell has $E^\\circ=\\SI{\\val{s93-la-E}}{\\volt}$.",
+      "problem": "To answer the brief: in the section text, 1.925 V is tied to the hydrogen-sulfate form, because the HSO4- reaction is displayed right above it. The 2.042 V of the SO4^2- form appears only in registry notes, not in 9.3. E9.2 and P9.3 (\"ΔrG° = -371.4 kJ/mol of the lead-acid cell reaction\", the \"most electrical energy\" per kilogram) use the value without naming the form. Most other sources quote about 2.04 V for \"the\" lead-acid cell, and the theoretical specific energy in P9.3 would be 613 kJ/kg with the sulfate form instead of 578.",
+      "suggested_fix": "E9.2: \"The lead--acid cell reaction written with hydrogen sulfate ions (Section~\\ref{sec-ch09-applications}) has ...\"; P9.3(a): \"... with every species at unit activity, ...\". Optionally, one clause in the text: written with sulfate ions instead, the same cell has E° = 2.042 V; the two standard states describe one cell.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S8",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s93/src/ch09_03.tex",
+      "line": 234,
+      "quote": "this charge dissolves at least\n\\SI{\\val{s93-pr-zn}}{\\kilo\\gram} of zinc. It takes \\SI{\\val{s93-pr-mg}}{\\kilo\\gram} of magnesium or\n\\SI{\\val{s93-pr-al}}{\\kilo\\gram} of aluminum",
+      "problem": "\"At least\" is attached only to zinc. The magnesium and aluminum masses are equally Faraday minima, and magnesium anodes in practice lose about half their charge to self-corrosion. Separately, aluminum appears here as a sacrificial anode two paragraphs after the text says its oxide film protects it (line 211-213). Practical aluminum anodes are alloys made to keep that film from forming, and a student will see the contradiction.",
+      "suggested_fix": "\"It takes at least ... of magnesium or ... of aluminum\"; and \"a block of zinc, magnesium, or an aluminum alloy that does not form a protective film\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "S9",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s93/src/ch09_03.tex",
+      "line": 136,
+      "quote": "A membrane cell at rated power and\n\\SI{\\val{s93-q-t}}{\\celsius} runs at \\SI{\\val{s93-q-V}}{\\volt}",
+      "problem": "The 0.760 V is not a measured operating voltage. It is the U.S. DOE's definition of the rated-power point (V = 77.6/(22.1 + t/°C), derived from its heat-rejection target; registry footnote h). \"Runs at\" presents a design definition as observed behavior. The next paragraph (\"the rated-power voltage is chosen with that in mind\") is consistent with the definition.",
+      "suggested_fix": "\"A membrane cell for vehicles is rated at 80 °C at a voltage of 0.760 V, only 61.8% of ...\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S10",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s93/src/ch09_03.tex",
+      "line": 206,
+      "quote": "a tenfold difference in $p_\\mathrm{O_2}$ between rim and center shifts its potential by only\n\\SI{\\val{s93-cc-4}}{\\milli\\volt} at \\SI{\\val{s93-T}}{\\kelvin}, and this small difference still decides\nwhich part of the surface dissolves.",
+      "problem": "The 14.8 mV is correct, but saying it \"decides\" overstates the thermodynamic picture. In the drop the metal is one conductor, and the anode settles under the center mainly because oxygen reduction runs only where oxygen is supplied (a rate effect), with the rim further protected by the alkaline film. The concentration-cell potential gives the direction, not the size, of the effect.",
+      "suggested_fix": "\"... by only 14.8 mV at 298.15 K; the potential sets the direction, and the supply of oxygen to the rim keeps the cathode there.\" Or simply end after the number.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S11",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s93/src/ch09_03.tex",
+      "line": 291,
+      "quote": "The equation has the\nform of Eq.~\\ref{eq-ch09-app-conc}, with the outside in the role of the right-hand solution.",
+      "problem": "The equation is formally right, but the mapping can mislead. A cell potential is the right electrode relative to the left, so \"outside in the role of the right\" suggests that E_mem is outside minus inside, the opposite of the definition two paragraphs earlier. The forms agree because E_mem is the solution-to-solution potential that cancels the electrode-to-electrode potential of the matching concentration cell (two sign flips).",
+      "suggested_fix": "\"The equation has the same form as Eq. (conc), with the outside solution in the role of the right-hand one; notice that $E_\\mathrm{mem}$ is the potential of the inside solution, not of an electrode.\" Or drop the role mapping and keep \"has the same form\".",
+      "confidence": "low"
+    },
+    {
+      "id": "S12",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s93/src/ch09_03_solutions.tex",
+      "line": 18,
+      "quote": "with the solids and water near unit activity,",
+      "problem": "In battery acid of several mol/kg the water activity is well below 1 (roughly 0.6-0.8). The conclusion still holds, and is in fact stronger: water is a product, its activity rises on discharge, and Q = a_w^2/(a_H+^2 a_HSO4-^2) grows for both reasons.",
+      "suggested_fix": "\"... with the solids at unit activity; the water formed raises Q further\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "S13",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s93/src/ch09_03.tex",
+      "line": 78,
+      "quote": "$E^\\circ(\\mathrm{Li^+/Li})=\\SI{\\val{s93-E-li}}{\\volt}$, which promises a high voltage",
+      "problem": "To answer the brief: no potential \"vs Li+/Li\" is printed. The 3.6 V is correctly a full-cell rating (NMC against graphite), and registry flag N6's LiCoO2 \"4 V\" is not used. The text then says that \"A working cell holds no lithium metal at all\", which leaves a gap: why does lithium's own potential still matter? The link is that lithium in graphite sits only about 0.1 V above Li+/Li. This is optional; it would need a registry value.",
+      "suggested_fix": "Optional clause after \"holds no lithium metal at all\": \"lithium in graphite lies only slightly above the Li+/Li potential, so the cell keeps most of lithium's advantage\".",
+      "confidence": "low"
+    }
+  ]
+}

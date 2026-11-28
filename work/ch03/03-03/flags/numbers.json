@@ -1,0 +1,139 @@
+{
+  "checker": "numbers",
+  "section": "3.3",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "c242c0a5c0e9f09982d0f3472698ebb381ab8918e61cfdbc6fc9609693a0289e",
+    "spec/style_guide.md": "f509b7da681d6e27c1fabf72bbe6b6095e60e4c6435c8eeda2dd7735cb86a0ea",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_numbers.md": "8c4424b43e9d5a13994bd40177ac9f124cceb39339e5df25a81149754eefcc6d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/ch03/03-03/packet.md": "f10cf8f12eb3deea187abfcdc13e60066b243ee0f4a283cc4a5113d78fa5d01d"
+  },
+  "summary": "Reran compute/ch03/ch03_03.py with python -I: output identical to the sandbox's compute/out/ch03_03.tex. All 200-odd \\val keys used in the section, exercises and solutions exist; no hand-typed values in the three .tex files (only stoichiometric counts, exponents and symbolic constants). Every printed chain was recomputed from the printed numbers (bomb calibration, ethanol, glucose, hydrogen, neutralization, DSC, Kirchhoff pieces and table coefficients, E1-E5, P1-P3); all agree except N3 and N4. The writer added no registry values (sandbox registry has no key absent from book/registry/data.json and no differing value), so there were no new sources to verify. Registry-check findings: N1 (KCl) avoided; N3 handled in the script but reintroduced in wording (flag N7 here); N2, N6 harmless as printed; N7 handled by 'representative' wording, see N9 here.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s33/compute/ch03/ch03_03.py",
+      "line": 44,
+      "quote": "d = max(d, 0)\n    return f\"{round(x, d):.{d}f}\"",
+      "problem": "sig(x, n) does not round to n significant figures when |x| >= 10^n, because negative decimal counts are clamped to 0. As a result s33-dsc-area prints 459 and s33-dsc-dHlow prints 276 (text line 255: '20 K below the midpoint it is only 276 kJ/mol'), three figures from inputs of two (110 kcal/mol and 2.2 kcal/(K mol), which the script itself treats as two-figure values). s33-lys-dH (460) and s33-e3-dH (230) come out right only by coincidence.",
+      "rule": "style_guide.md §4; formatting.md §7 (significant figures follow from the inputs)",
+      "suggested_fix": "Let sig() round with negative d (round(x, d) then format as an integer when d <= 0), which prints 460 for the area and 280 for the enthalpy 20 K below the midpoint; or state the intended precision explicitly for these keys.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s33/compute/ch03/ch03_03.py",
+      "line": 256,
+      "quote": "val.add(\"s33-lys-dH-il-spread\", f\"{100 * (439 - 377) / 405:.0f}\")",
+      "problem": "The interlaboratory mean 405 kJ/mol is typed by hand and not checked against the registry (species.lysozyme.dH_unfold_interlab), so the printed 15% spread would not follow a registry change. The range limits 329.4, 331.9, 377 and 439 (lines 249-252) and the strings 30 (bar), 2.5, 2.4 and six are also hand-typed, though each is guarded by an assert on the registry text.",
+      "rule": "CLAUDE.md hard rule 1",
+      "suggested_fix": "Use species('lysozyme', 'dH_unfold_interlab') for the mean and parse the two ranges from the entries' uncertainty strings (e.g. re.findall on 'range of laboratory means a-b'), then compute the spread from those numbers.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s33/src/ch03_03.tex",
+      "line": 188,
+      "quote": "$C_p=\\SI{\\val{s33-qe-mw}}{\\gram}\\times\\SI{\\val{s33-qe-cs}}{\\joule\\per\\kelvin\\per\\gram}$ ${}=\\SI{\\val{s33-qe-C}}{\\joule\\per\\kelvin}$",
+      "problem": "The printed product does not follow from the printed factors: 200.0 g x 4.181 J K-1 g-1 = 836.2 J/K, but the text prints 836.3 J/K, because the script multiplies the unrounded 4.18131 (line 170). A student checking the Quick example gets a different last digit.",
+      "rule": "checker_numbers.md (value printed must match); formatting.md §7",
+      "suggested_fix": "Compute qe_C from the printed specific heat, float(sig(cs_w, 4)) * qe_mw, which gives 836.2 J/K (q and the final -55.9 kJ/mol are unchanged).",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s33/src/ch03_03.tex",
+      "line": 131,
+      "quote": "$n=\\SI{\\val{s33-ex-meth}}{\\gram}/(\\SI{\\val{s33-ex-Meth}}{\\gram\\per\\mole})$ ${}=\\SI{\\val{s33-ex-neth}}{\\mole}$",
+      "problem": "0.7000 g / 46.07 g mol-1 = 0.015194 mol, but the text prints 0.015195 mol (the script divides by the unrounded 46.0684). The final -1365 kJ/mol is unaffected; only the guard digit disagrees with the printed molar mass.",
+      "rule": "checker_numbers.md (value printed must match)",
+      "suggested_fix": "Divide by the printed molar mass (round(M_eth, 2)), or print the molar mass as 46.068 g/mol.",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s33/src/ch03_03.tex",
+      "line": 355,
+      "quote": "\\val{s33-sens-nh3-pct}\\% of\n\\SI{\\val{s33-k-dH0}}{\\kilo\\joule\\per\\mole}",
+      "problem": "The reaction enthalpy of the ammonia synthesis is printed as +91.88 kJ/mol (the key holds the magnitude and no minus sign is written), while the same sentence prints water's formation enthalpy with its sign (-241.8 kJ/mol) and the worked example gives -91.88 kJ/mol.",
+      "rule": "formatting.md §7 (negative values with a true minus sign)",
+      "suggested_fix": "Write \\SI{-\\val{s33-k-dH0}}{\\kilo\\joule\\per\\mole}.",
+      "confidence": "high"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s33/src/ch03_03_solutions.tex",
+      "line": 10,
+      "quote": "${}=\\SI{\\val{s33-e1-C}}{\\kilo\\joule\\per\\kelvin}$",
+      "problem": "E1's answer is printed as 10.20 kJ/K (four significant figures), but the temperature rise in the exercise is 0.882 K (three), so the result justifies 10.2 kJ/K (9000 J / 0.882 K = 10,204 J/K).",
+      "rule": "formatting.md §7; checker_numbers.md (results not more precise than inputs)",
+      "suggested_fix": "Print sig(..., 3), i.e. 10.2 kJ/K; or choose a longer heating time so that the reading has four figures (for example 600.0 s gives 1.765 K).",
+      "confidence": "high"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s33/src/ch03_03.tex",
+      "line": 116,
+      "quote": "The certified energy of combustion of benzoic acid,\n\\SI{\\val{s33-ba-u-kJ}}{\\kilo\\joule\\per\\gram}",
+      "problem": "A positive 26.434 kJ/g is called an 'energy of combustion', while the section defines the energy of combustion as Delta_c U (line 33), which is negative for every combustion it reports. This is the sign ambiguity of registry flag N3 (SRM 39j certifies the energy evolved), handled correctly in the script but reintroduced in the wording; the lead (line 8) and line 55 say 'releases' and are fine.",
+      "rule": "work/ch03/flags_registry.json N3; formatting.md §7",
+      "suggested_fix": "Write 'The certified energy released by the combustion of benzoic acid, 26.434 kJ per gram, ...'.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s33/src/ch03_03.tex",
+      "line": 356,
+      "quote": "of \\SI{-\\val{s33-sens-w-dH}}{\\kilo\\joule\\per\\mole}",
+      "problem": "The formation enthalpy of water vapor is printed as -241.8 kJ/mol here and as -241.826 kJ/mol in E5 (s33-e5-dH0); the same registry value appears at two precisions in one section.",
+      "rule": "formatting.md §7",
+      "suggested_fix": "Use one precision for the same quantity, for example -241.83 kJ/mol in both places, matching -285.83 for the liquid.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N9",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s33/src/ch03_03.tex",
+      "line": 264,
+      "quote": "their enthalpies of unfolding ranged from \\SI{\\val{s33-lys-dH-il-lo}}{\\kilo\\joule\\per\\mole} to\n\\SI{\\val{s33-lys-dH-il-hi}}{\\kilo\\joule\\per\\mole}",
+      "problem": "The representative enthalpy of unfolding printed two paragraphs earlier, 460 kJ/mol, lies above every one of the six laboratories' values (377-439 kJ/mol), which a reader will notice. Part of the gap is the different midpoint (335 K at pH 2.5 versus 331.2 K at pH 2.4; with the section's own 9.2 kJ/(K mol) that is about 36 kJ/mol), and part is that 110 kcal/mol is a model input rather than a fit (registry flag N7; the paper's fit is 107 kcal/mol, 448 kJ/mol).",
+      "rule": "work/ch03/flags_registry.json N7",
+      "suggested_fix": "Editor's call: either leave as is, or let the interlaboratory sentence note that its midpoints lie about 4 K lower, which by the step in the baseline accounts for most of the difference.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N10",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s33/compute/ch03/ch03_03.py",
+      "line": 6,
+      "quote": "formation enthalpies of NH3(g), H2O(l), H2O(g), CH4(g), CO2(g),\nKCl(s), K+(aq), Cl-(aq)",
+      "problem": "The docstring's list of registry values still names KCl(s), K+(aq) and Cl-(aq), which the script no longer reads (dropped after registry flag N1), and omits H+(aq) and OH-(aq), which it does read; the list is the record of which registry entries the section depends on.",
+      "rule": "CLAUDE.md hard rule 1 (traceability)",
+      "suggested_fix": "Replace KCl(s), K+(aq), Cl-(aq) with H+(aq), OH-(aq) in the docstring.",
+      "confidence": "high"
+    }
+  ]
+}

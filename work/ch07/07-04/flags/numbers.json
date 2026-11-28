@@ -1,0 +1,91 @@
+{
+  "checker": "numbers",
+  "section": "7.4",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "c242c0a5c0e9f09982d0f3472698ebb381ab8918e61cfdbc6fc9609693a0289e",
+    "spec/style_guide.md": "f509b7da681d6e27c1fabf72bbe6b6095e60e4c6435c8eeda2dd7735cb86a0ea",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch07/07-04/packet.md": "3b428026720069fec60f22c77821a555f13c33fab66d2de28103b780a9b57d67",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_numbers.md": "8c4424b43e9d5a13994bd40177ac9f124cceb39339e5df25a81149754eefcc6d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v2.md": "9e6dd51c85e253d51087055b43449a613a51938da3a5b1f75f394c82cfce3ed2"
+  },
+  "summary": "Numbers checker, 2026-11-12. Reran compute/ch07/ch07_04.py on a scratch copy of SB: compute/out/ch07_04.tex (190 values) and all three CSVs are byte-identical to SB. Every number in the section, captions, alt text, long descriptions, exercises and solutions comes through \\val; every printed result recomputes from its printed inputs (Example 7.x, Your turn, E1-E6, P1-P3 checked by hand). Writer's registry additions: (1) materials.ethanol_water.azeotrope_pressure_merriman: all eight rows (p, t, w) match the Simmonds 1919 reproduction at chestofbooks AND a second, independent open reproduction, S. Young, Distillation Principles and Processes (1922), Table 15 (chestofbooks), which also prints the differences from pure ethanol; the primary JCS article was not reachable (RSC paywall). The web table is not garbled; the Simmonds copy has one misprint in a column the writer did not store (pure ethanol at 1451.3 mm printed 96.68, Young 95.58, the registry's WebBook Antoine fit 95.58 degC). (2) materials.fuel_ethanol.astm_d4806_water_max = 1.0 volume percent: confirmed in the DOE/NREL handbook (DOE/GO-102016-4854, February 2016), Appendix D, Table D2, printed p. 31, 'Water content, volume %, maximum 1.0, E203 or E1074', ethanol 92.1 minimum; title as stored. Registry check N2: the script reads only the rows at T >= 350 K, so it never interpolates across the 298-350 K gap; a leave-one-out test on the stored grid gives interpolation errors of at most 1.1e-4 (relative) over a 5 K span, about 3e-5 over the 2.5 K spacing actually used, far below the four-figure printing. All printed vapor-pressure inputs (355, 357.5, 360, 370 K) are registry rows; the one interpolated printed input (p_A* = 1.575 bar at 368.26 K, Your turn) is unaffected. N1 (Lee uncertainties) does not touch this section.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s74/src/ch07_04.tex",
+      "line": 201,
+      "quote": "At \\SI{\\val{s74-ew-p}}{\\kilo\\pascal} the measured curves meet between ethanol mole fractions of \\val{s74-az-x1} and \\val{s74-az-x2}, at \\SI{\\val{s74-az-T}}{\\kelvin}",
+      "problem": "The Kamihama data do not put the crossing there: y - x is +0.004 at x = 0.869 (y 0.873, printed two sentences later), -0.001 at 0.901 (y 0.900) and -0.002 at 0.914 (y 0.912), so the liquid and vapor curves cross between 0.869 and 0.901 (linear interpolation: x = y = 0.895). 0.901 and 0.914 are only the two rows sharing the lowest measured boiling temperature, 351.26 K. The same reading is in the long description of the ethanol-water figure (s74-f2-long, 'meet at the azeotrope, between 0.901 and 0.914') and in the registry derive note, which the registry check accepted. Corrected, the data agree with Merriman's 0.895 at 760 mm (P7.3 solution), so the inconsistency the writer note worries about disappears.",
+      "rule": "checker_numbers.md (value supported by its source); CLAUDE.md hard rule 1",
+      "suggested_fix": "Either compute the crossing in the script (linear interpolation of y - x between the rows at 0.869 and 0.901, which gives 0.895) and print 'the measured curves meet near an ethanol mole fraction of \\val{...}, at 351.26 K', or keep the bracket but say what it is: 'the lowest measured boiling temperature, 351.26 K, is reached at ethanol mole fractions of 0.901 and 0.914'. Change s74-f2-long and the registry derive note of vle_101kPa_kamihama to match.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s74/src/ch07_04_exercises.tex",
+      "line": 55,
+      "quote": "and below about \\SI{\\val{s74-mer-p70}}{\\kilo\\pascal} there is no azeotrope",
+      "problem": "9.33 kPa is Merriman's 70 mm row, a pressure at which no azeotrope was found, not the threshold. Both open reproductions place the threshold higher: 'below about 80 mm' (Simmonds 1919, 10.7 kPa) and 'lower than about 75 mm' (Young 1922, 10.0 kPa). 'Below about 9.33 kPa' gives a three-figure threshold the source does not support; the same wording is in the P7.3 solution (ch07_04_solutions.tex line 83, 'below about ... it disappears'). The misconception box words it correctly ('at 9.33 kPa ... form no azeotrope at all').",
+      "rule": "checker_numbers.md (value supported by its source)",
+      "suggested_fix": "Word it as the misconception does: 'and at \\SI{\\val{s74-mer-p70}}{\\kilo\\pascal} there is no azeotrope' in the problem and 'and at ... it has disappeared' in the solution; or store the source's threshold (about 80 mm) in the registry entry and print it, rounded to two figures.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s74/registry/data.json",
+      "quote": "\"note\": \"... whose column layout is garbled in the web text ... (78.15 deg, 4.4 percent, as in the running text) ...\"; \"derive\": \"... (760 mm: x_ethanol 0.894)\"",
+      "problem": "Three small inaccuracies in the writer's entry materials.ethanol_water.azeotrope_pressure_merriman (the stored values are all correct): (a) the running text gives 4.43 percent water by weight (rendered '443 per cent.' on the web page, a lost middle dot), not 4.4; the table gives 4.4; (b) the web table is not garbled, but its pure-ethanol column has one misprint (96.68 degC at 1451.3 mm; Young 1922 prints 95.58, the WebBook Antoine fit gives 95.58); (c) 4.4 percent water gives x_ethanol = 0.8947, which rounds to 0.895 (the book prints 0.895 through s74-mer-x760), not 0.894, which appears twice (derive and note). A second open reproduction confirms every stored row and could be cited beside Simmonds.",
+      "rule": "checker_numbers.md (source supports the value)",
+      "suggested_fix": "In note: 'the running text says ... 78.15 deg and 4.43 percent water by weight (the table rounds to 4.4)'; drop 'garbled' and add 'the pure-ethanol column misprints 95.58 as 96.68 at 1451.3 mm'; change both 0.894 to 0.895; append to source: 'confirmed against a second reproduction, S. Young, Distillation Principles and Processes (Macmillan, London, 1922), Table 15, open at https://chestofbooks.com/science/chemistry/Distillation-Principles-And-Processes/List-Of-Known-Azeotropic-Mixtures-Part-4.html (all seven azeotrope rows identical; threshold \"lower than about 75 mm\")'.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s74/compute/ch07/ch07_04.py",
+      "line": 479,
+      "quote": "val.add(\"s74-bz-dH\", sig(dH_bz / 1e3, 5))",
+      "problem": "Values shared with earlier chapters print differently: benzene's enthalpy of fusion prints 9.8663 kJ mol-1 here (P7.2) but 9.866 in Sections 4.2 (s42-bz-dfusH) and 6.2 (s62-e5-dH); ethanol's boiling point prints 351.45 K (s74-Tb-eth, Antoine fit) against 351.5 K in Sections 4.2 and 6.3 (dHvap T); toluene's 383.75 K (s74-TbB) against 383.8 K in Section 4.2. The last two differ by source and only in the last digit; 351.45 is needed for the 0.19 K difference, so only the enthalpy of fusion is worth aligning.",
+      "rule": "checker_common_v2.md numbers role (values shared with earlier chapters print as those chapters print them)",
+      "suggested_fix": "sig(dH_bz / 1e3, 4), printing 9.866 as Chapters 4 and 6 do (the ideal eutectic 215.8 K does not change).",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s74/compute/ch07/ch07_04.py",
+      "line": 120,
+      "quote": "val.add(\"s74-p-atm-bar\", \"1.01325\"); val.add(\"s74-p-atm-kpa\", \"101.325\"); val.add(\"s74-ew-p\", \"101.3\"); val.add(f\"s74-mer-p{key}\", sig(pm * TORR_KPA, 3) if pm < 700 else \"101.3\")",
+      "problem": "Four pressures are typed as strings instead of being taken from the registry (all four are correct): the atmosphere in bar and kPa although P_ATM is read from standards.atm two lines up, the Kamihama pressure stored in the entry's conditions ('p = 101.3 kPa'), and Merriman's 760 mm converted by hand to 101.3 instead of f(760 * TORR_KPA, 1). The script asserts the analogous Tsuji pressure ('101 kPa' in conditions) but not these.",
+      "rule": "CLAUDE.md hard rule 1",
+      "suggested_fix": "f(P_ATM, 5), f(P_ATM * 100, 3), an assert on 'p = 101.3 kPa' in the Kamihama conditions, and f(pm * TORR_KPA, 1) for the 760 mm row.",
+      "confidence": "high"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s74/compute/ch07/ch07_04.py",
+      "line": 163,
+      "quote": "val.add(\"s74-ex-num\", f(P_ATM - pBE, 4))",
+      "problem": "In the Worked example the reader sees 1.01325 - 0.6742 = 0.33905 exactly, but the script prints 0.3390 because Python's float formatting rounds 0.33904999999999996 down; a student rounding by hand gets 0.3391. The quotient (0.346) is the same either way.",
+      "rule": "checker_numbers.md (printed results follow from printed inputs)",
+      "suggested_fix": "Print the exact difference, f(P_ATM - pBE, 5) = 0.33905 (the shared sig() would also give 0.3390, because the float's decimal repr already lies below the half).",
+      "confidence": "medium"
+    }
+  ]
+}

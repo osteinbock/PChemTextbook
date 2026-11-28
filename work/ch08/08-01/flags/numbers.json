@@ -1,0 +1,52 @@
+{
+  "checker": "numbers",
+  "section": "8.1",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "d2174e417d4fda4ae27a0181d2e28e58897ea70e9a827413be073af691437cef",
+    "spec/style_guide.md": "5de0824fb225ab24c7a430177c46df3275fe62be668f564905353d7d51457f61",
+    "spec/formatting.md": "e1e9905d9a69cc37661e5561c6bf25ce3bdb004b621992a6f6440ad0926a08e0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_numbers.md": "8c4424b43e9d5a13994bd40177ac9f124cceb39339e5df25a81149754eefcc6d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v3.md": "1034fe954e71b8889de0aaa4bbbf73929d6bad05ac2751522826b94e85ecf7a3"
+  },
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s81/compute/ch08/ch08_01.py",
+      "line": 301,
+      "quote": "put_sci(key, math.exp(-g * 1000 / RT_J))        # exact dG°: the unrounded RT",
+      "problem": "Table 8.1 is the only place where K is not computed with the printed RT (2.479 kJ/mol, printed in the Math note and used for every other K through K_of). For the +30 kJ/mol row the two routes round differently: exp(-30/2.479) = 5.5503e-6 gives 5.6×10^-6, while the unrounded RT gives 5.549e-6 and the table prints 5.5×10^-6 (src/ch08_01.tex line 290). A reader checking the table with the section's RT, or as 1/(1.8×10^5) from the -30 row, gets 5.6×10^-6. K_of's own assert would fail for this row, which is why the table bypasses it.",
+      "rule": "checker_common_v3.md numbers role (printed results follow from printed inputs); packet §2 Chapter 8 rule",
+      "suggested_fix": "Compute the table with the printed RT, put_sci(key, math.exp(-g / RT)); only the +30 row changes, to 5.6×10^-6 (checked: -60 3.2e10, -30 1.8e5, -10 5.6e1, +10 1.8e-2, +60 3.1e-11 are the same either way; the span stays 21 powers of ten).",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s81/compute/ch08/ch08_01.py",
+      "line": 9,
+      "quote": "CO, CO2, H2O (CODATA and JANAF), CaCO3, CaO and Ca (USGS Bulletin 2131), graphite",
+      "problem": "The header's source list is off in two places: CaO dHf and S are CODATA in the registry, not USGS Bulletin 2131 (only CaCO3 is USGS), and it does not say that E8.1 combines JANAF NO (dHf, S) with CODATA N2 and O2 entropies, a mix that the registry note's 'one source per table' rule advises against. The mix changes no printed digit (Delta_r S° 24.76, T Delta_r S° 7.38, Delta_r G° 173.20 hold with JANAF's O2 entropy too, and they agree with the 173.2 that Section 5.1 prints from the same mix), so only the comment needs correcting.",
+      "rule": "work/ch08/registry_values.md 'One source per table'; CLAUDE.md hard rule 1 (traceable data)",
+      "suggested_fix": "In the header, move CaO to the CODATA group and add: 'E8.1 uses JANAF NO with CODATA N2 and O2, as Section 5.1 does; the difference is below the printed digits.'",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s81/compute/out/ch08_01.tex",
+      "quote": "\\opchemsetval{s81-Hf-co}{-110.53}",
+      "problem": "23 keys written by the script appear nowhere in the section, exercises or solutions: s81-R, s81-Hf-co, s81-S-co, s81-Hf-co2, s81-S-co2, s81-Hf-h2og, s81-S-h2og, s81-Hf-caco3, s81-S-caco3, s81-Hf-cao, s81-S-cao, s81-n-2Hf, s81-a-H, s81-a-S, s81-a-TS, s81-a-lnK, s81-a-xS, s81-a-xH, s81-tab-p0-e, s81-tab-mid, s81-e1-2Hf, s81-p1-pct, s81-fig-yb. They print nothing, but the CO, CO2 and H2O(g) entries look like a leftover exercise and invite a later writer to cite numbers no one has checked in context.",
+      "suggested_fix": "Drop the unused val.add calls (keep the registry reads where the computation needs them).",
+      "confidence": "high"
+    }
+  ]
+}

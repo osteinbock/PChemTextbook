@@ -1,0 +1,375 @@
+% Section 14.4 Uncertainty, the postulates and Dirac notation (Chapter 14 wave, writer draft
+% 2026-11-14). Every number comes from compute/ch14/ch14_04.py through \val{s144-...}.
+% Dirac brackets are written out with \langle, \vert and \rangle (no macro in the style files).
+\section{Uncertainty, the postulates and Dirac notation}\label{sec-ch14-uncertainty}
+\keyidea{Because the operators of position and momentum do not commute, no state has both a sharp
+position and a sharp momentum; the product of their spreads is at least $\hbar/2$.}
+If we take the size of an atom to be the Bohr radius, \SI{\val{s144-a0-pm}}{\pico\metre}, an
+electron confined to it has a speed that cannot be pinned down more closely than
+$\val{s144-ex-dv-m}\times10^{\val{s144-ex-dv-e}}\ \mathrm{m\,s^{-1}}$, whatever we do to it. A
+baseball whose position is known to a micrometer has a speed spread of only
+$\val{s144-bb-dv-m}\times10^{\val{s144-bb-dv-e}}\ \mathrm{m\,s^{-1}}$, far too small to detect. Both
+numbers come from one inequality, and the inequality in turn follows from something
+Section~\ref{sec-ch14-operators} observed but left unexplained, namely that the operators of
+position and momentum give different results when they act in the two possible orders. Made
+precise, that difference is a constant, and a constant difference forbids any state to have both a
+sharp position and a sharp momentum. The rules from which this follows, introduced one at a time in
+this chapter, fit in one table, and much of the wider literature writes them in a shorthand of its
+own.
+
+\subsection{When the order of two operations matters}
+
+Two operations performed one after the other do not always give the same result in both orders.
+Turning a book a quarter turn about a vertical axis and then a quarter turn about a horizontal one
+leaves it facing a different way from the same two turns taken in the reverse order. Operators can
+behave in the same way; Section~\ref{sec-ch14-operators} found that $\hat{x}\hat{p}$ and
+$\hat{p}\hat{x}$ act differently on one and the same function. The \term{commutator} of two operators $\hat{A}$ and $\hat{B}$ measures
+this difference,
+\begin{equation}
+  [\hat{A},\hat{B}]=\hat{A}\hat{B}-\hat{B}\hat{A},
+  \label{eq-ch14-unc-comm}
+\end{equation}
+where $\hat{A}\hat{B}$ means that $\hat{B}$ acts first and $\hat{A}$ then acts on the result. Two
+operators \term{commute} when their commutator is zero, so that the order does not matter.
+Multiplication by $x$ and multiplication by $x^2$ commute, for instance, because both are plain
+multiplications. A commutator is itself an operator, known, like any operator, by what it does to
+a function.
+
+\begin{mathnote}
+To evaluate $[\hat{x},\hat{p}]$, we let both products act on an arbitrary function $f(x)$. With
+$\hat{p}=-\mathrm{i}\hbar\,\mathrm{d}/\mathrm{d}x$,
+$\hat{x}\hat{p}f=-\mathrm{i}\hbar x\,\mathrm{d}f/\mathrm{d}x$, while $\hat{p}$ acting on the product
+$xf$ needs the product rule (Section~\ref{sec-ch00-calculus}) and gives
+$\hat{p}\hat{x}f=-\mathrm{i}\hbar\,\mathrm{d}(xf)/\mathrm{d}x$
+${}=-\mathrm{i}\hbar\,(f+x\,\mathrm{d}f/\mathrm{d}x)$. Subtracting the second result from the
+first gives
+$\hat{x}\hat{p}f-\hat{p}\hat{x}f=-\mathrm{i}\hbar x\,\mathrm{d}f/\mathrm{d}x$
+${}+\mathrm{i}\hbar f+\mathrm{i}\hbar x\,\mathrm{d}f/\mathrm{d}x$ ${}=\mathrm{i}\hbar f$, whatever
+$f$ is, because the terms in $x\,\mathrm{d}f/\mathrm{d}x$ cancel. An operator that turns every function $f$ into $\mathrm{i}\hbar f$ is multiplication by the
+constant $\mathrm{i}\hbar$.
+\end{mathnote}
+
+The commutator of position and momentum is accordingly
+\begin{equation}
+  [\hat{x},\hat{p}]=\mathrm{i}\hbar.
+  \label{eq-ch14-unc-xp}
+\end{equation}
+It is not zero but a constant, the same for every function it acts on, and the uncertainty
+principle unfolds from this one line. The units agree, since a position times a momentum, a meter
+times a $\mathrm{kg\,m\,s^{-1}}$, is a $\mathrm{J\,s}$, the unit of $\hbar$.
+
+When two operators commute, the two observables can have sharp values at the same time. Operators
+that commute share a full set of eigenfunctions, which we state without proof, and in a shared
+eigenfunction a measurement of either observable returns its eigenvalue with certainty
+(Section~\ref{sec-ch14-operators}). Position and momentum, in contrast, have no eigenfunction in
+common. If some function $f$ were an eigenfunction of both, with $\hat{x}f=x_0f$ and
+$\hat{p}f=p_0f$, then $\hat{x}\hat{p}f$ and $\hat{p}\hat{x}f$ would both equal $x_0p_0f$, and their
+difference would vanish. By Eq.~\ref{eq-ch14-unc-xp}, however, the difference is
+$\mathrm{i}\hbar f$, which is not zero, so no state has both a sharp position and a sharp momentum.
+
+\subsection{Why position and momentum cannot both be sharp}
+
+To say how far from sharp the two must be, we need a measure of how widely the outcomes of a
+measurement scatter. A measurement of an observable $A$, repeated on many systems prepared in the
+same state $\psi$, returns values whose mean is the expectation value $\langle A\rangle$
+(Section~\ref{sec-ch14-operators}). Their scatter about the mean is measured by the
+\term{spread}, the root-mean-square deviation from the mean, which statistics calls the standard
+deviation,
+\[
+  (\Delta A)^2=\left\langle(A-\langle A\rangle)^2\right\rangle.
+\]
+Squaring the deviations before averaging them keeps deviations to the two sides of the mean from
+canceling, much as the root-mean-square speed of Section~\ref{sec-ch01-speeds} squares the speeds
+before averaging them. Expanding the square and taking the constant $\langle A\rangle$ out of each
+average gives $\langle A^2\rangle-2\langle A\rangle^2+\langle A\rangle^2$, so that
+\begin{equation}
+  \Delta A=\left(\langle A^2\rangle-\langle A\rangle^2\right)^{1/2},
+  \label{eq-ch14-unc-spread}
+\end{equation}
+where $\langle A^2\rangle=\int_{-\infty}^{\infty}\psi^*\hat{A}^2\psi\,\mathrm{d}x$ is the mean of the
+squared outcomes and $\hat{A}^2$ means that $\hat{A}$ acts twice. Note that the $\Delta$ here is a
+spread, not a change as in $\Delta U$ or $\Delta_\mathrm{r}H$.
+
+The spreads describe not a single measurement but many, made on identical copies of a system. To
+find $\Delta x$ and $\Delta p$ for a state, we would prepare many copies in that state and measure
+the position on some of them and the momentum on the others; the two standard deviations then
+follow from the two lists of results. Each single measurement returns a definite value. In an
+eigenstate of $\hat{A}$ every measurement returns the same eigenvalue, so
+$\langle A^2\rangle=\langle A\rangle^2$ and $\Delta A=0$. When $\langle x\rangle=0$, the spread in
+position is the root-mean-square distance from the center, $\Delta x=\langle x^2\rangle^{1/2}$, the
+same measure of width that Section~\ref{sec-ch12-liquids} used for a diffusing layer.
+
+For position and momentum, the spreads obey the \term{Heisenberg uncertainty principle},
+\begin{equation}
+  \Delta x\,\Delta p\ge\frac{\hbar}{2}.
+  \label{eq-ch14-unc-heis}
+\end{equation}
+No state, however it is prepared, has a smaller product. Werner Heisenberg published the
+uncertainty relations in \val{s144-heis-year}; his Nobel Prize in Physics for
+\val{s144-heis-prize}, awarded in \val{s144-heis-award}, honored the creation of quantum mechanics.
+The principle has a general form for any two observables, which we also state without proof; it
+ties the bound to the commutator,
+\begin{equation}
+  \Delta A\,\Delta B\ge\tfrac{1}{2}\left\lvert\langle[\hat{A},\hat{B}]\rangle\right\rvert,
+  \label{eq-ch14-unc-general}
+\end{equation}
+where $\langle[\hat{A},\hat{B}]\rangle$ is the expectation value of the commutator and the vertical
+bars take the absolute value of this complex number. For position and momentum the commutator only
+multiplies by $\mathrm{i}\hbar$, so its expectation value is $\mathrm{i}\hbar$ times
+$\int_{-\infty}^{\infty}\psi^*\psi\,\mathrm{d}x=1$ in every normalized state. Its absolute value is
+$\hbar$, and Eq.~\ref{eq-ch14-unc-general} becomes Eq.~\ref{eq-ch14-unc-heis}. For two observables
+whose operators commute, the bound is zero, and nothing in Eq.~\ref{eq-ch14-unc-general} keeps both
+from being sharp.
+
+The shared Gaussian wavefunction of Sections~\ref{sec-ch14-born} and~\ref{sec-ch14-operators},
+$\psi(x)=(2\pi\sigma^2)^{-1/4}\exp(-x^2/4\sigma^2)$, sits exactly at the bound. Its position spread
+is $\Delta x=\sigma$, since $\langle x\rangle=0$ and $\langle x^2\rangle=\sigma^2$. Its mean
+momentum is zero, because $\psi$ is real (Section~\ref{sec-ch14-operators}), and $\langle p^2\rangle=\hbar^2/4\sigma^2$
+(\ref{chl-ch14-unc-gauss} works out the integral), so $\Delta p=\hbar/2\sigma$. The product
+$\Delta x\,\Delta p=\hbar/2$ is the smallest the principle allows. Squeezing the packet to half its
+width therefore doubles its spread in momentum, as Figure~\ref{fig-ch14-unc-packets} shows for
+$\sigma=\SI{\val{s144-f1-s1}}{\nano\metre}$ and \SI{\val{s144-f1-s2}}{\nano\metre}.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch14_04_packets}{\val{s144-fig1-alt}}{\val{s144-fig1-long}}
+  \caption{Squeezing a Gaussian packet in position spreads it in momentum, while the product of the
+  two spreads stays $\hbar/2$. (a) Probability density $|\psi|^2$ of the Gaussian wavefunction with
+  $\sigma=\SI{\val{s144-f1-s1}}{\nano\metre}$ (solid) and \SI{\val{s144-f1-s2}}{\nano\metre}
+  (dashed). (b) Probability density of the momentum for the same two states, Gaussians with
+  $\Delta p=\hbar/2\sigma$, that is, $\val{s144-f1-dp1}\times10^{-24}$ and
+  $\val{s144-f1-dp2}\times10^{-24}\ \mathrm{kg\,m\,s^{-1}}$. Dots mark one spread on either side of
+  the center. Computed from the wavefunction; the momentum curves agree with a numerical
+  decomposition of each packet into plane waves.}
+  \label{fig-ch14-unc-packets}
+\end{figure}
+
+The momentum curves of Figure~\ref{fig-ch14-unc-packets} have a simple origin. A plane wave
+$\mathrm{e}^{\mathrm{i}kx}$ has the sharp momentum $p=\hbar k$
+(Sections~\ref{sec-ch13-matterwaves} and~\ref{sec-ch14-schrodinger}), and a packet is a
+superposition of many plane waves. The squared magnitudes of their weights give the probability
+density of the momentum, just as the $|c_n|^2$ give the probabilities for a sum of eigenfunctions
+(Section~\ref{sec-ch14-operators}). A single
+wavelength runs on unchanged through all of space, so a packet confined to a short stretch of $x$
+needs many wavelengths that reinforce one another there and cancel elsewhere. The shorter the
+stretch, the wider the range of wavelengths, and hence of momenta, that it needs. This picture is a
+way to see the principle rather than a proof, but it gets the trend right.
+
+The two limits of the bound, a perfectly sharp momentum and a perfectly sharp position, are both
+idealizations. A plane wave has a sharp momentum, $\Delta p=0$, and the
+same amplitude everywhere, so $\Delta x$ is infinite, which is why Section~\ref{sec-ch14-born}
+treated it as a state that cannot be normalized. At the other extreme, a packet squeezed toward a
+point, $\Delta x\rightarrow0$, needs plane waves of every wavelength, and its momentum spread grows
+without limit. Confinement to a region and a nonzero spread of momentum always come together.
+
+\subsection{From atoms to baseballs}
+
+The principle constrains momentum, but its consequences are easiest to judge as speeds. For a
+particle of mass $m$ the spread of its velocity along $x$, which we call the spread of speed for
+short, is $\Delta v=\Delta p/m$, so Eq.~\ref{eq-ch14-unc-heis} gives
+$\Delta v\ge\hbar/(2m\,\Delta x)$. For a particle confined to a region of length $L$, we need the
+largest spread that the region allows, which is $L/2$, reached by a particle found half the time at
+each end; hence $\Delta x\le L/2$ and $\Delta v\ge\hbar/(mL)$. A small mass held in a small region
+must have a wide spread of speeds, and the electron in an atom is the case that matters most for
+chemistry.
+
+\begin{example}{How fast must an electron in an atom be moving?}
+\label{ex-ch14-unc-atom}
+Take the size of an atom to be the Bohr radius,
+$a_0=\val{s144-a0-m}\times10^{\val{s144-a0-e}}\ \mathrm{m}$, and set $\Delta x=a_0$, the largest
+spread in a region $2a_0$ across. (An atom has no sharp edge, so this is a choice.) Find the smallest spread of momentum and of speed that an
+electron confined to this size can have, and compare the speed spread with the speed of light. Then
+find the smallest kinetic energy that goes with this momentum spread, in electronvolts.
+
+\step{Method} The smallest momentum spread follows from Eq.~\ref{eq-ch14-unc-heis} as
+$\Delta p=\hbar/2\Delta x$, and dividing by $m_\mathrm{e}$ gives the spread of speed. For the
+energy, we rearrange Eq.~\ref{eq-ch14-unc-spread} to
+$\langle p^2\rangle=(\Delta p)^2+\langle p\rangle^2$, so $\langle p^2\rangle$ is never smaller than
+$(\Delta p)^2$, and the mean kinetic energy $\langle p^2\rangle/2m_\mathrm{e}$ is at least
+$(\Delta p)^2/2m_\mathrm{e}$.
+
+\step{Answer} With $\hbar=\val{s144-hbar-m}\times10^{\val{s144-hbar-e}}\ \mathrm{J\,s}$,
+\begin{align*}
+  \Delta p&=\frac{\val{s144-hbar-m}\times10^{\val{s144-hbar-e}}\ \mathrm{J\,s}}
+                 {2\times\val{s144-a0-m}\times10^{\val{s144-a0-e}}\ \mathrm{m}}\\
+  &=\val{s144-ex-dp-m}\times10^{\val{s144-ex-dp-e}}\ \mathrm{kg\,m\,s^{-1}},
+\end{align*}
+because a $\mathrm{J\,s\,m^{-1}}$ is a $\mathrm{kg\,m\,s^{-1}}$. With
+$m_\mathrm{e}=\val{s144-me-m}\times10^{\val{s144-me-e}}\ \mathrm{kg}$, the speed spread is
+$\Delta v=\Delta p/m_\mathrm{e}$
+${}=\val{s144-ex-dv-m}\times10^{\val{s144-ex-dv-e}}\ \mathrm{m\,s^{-1}}$, which is
+\val{s144-ex-frac-pct}\% of the speed of light,
+$\val{s144-c-m}\times10^{\val{s144-c-e}}\ \mathrm{m\,s^{-1}}$. With every quantity in SI units,
+the kinetic energy is at least
+\begin{align*}
+  \frac{(\Delta p)^2}{2m_\mathrm{e}}
+  &=\frac{(\val{s144-ex-dp-m}\times10^{\val{s144-ex-dp-e}})^2}
+         {2\times\val{s144-me-m}\times10^{\val{s144-me-e}}}\ \mathrm{J}\\
+  &=\val{s144-ex-ke-m}\times10^{\val{s144-ex-ke-e}}\ \mathrm{J}.
+\end{align*}
+Dividing by $\val{s144-e-m}\times10^{\val{s144-e-e}}\ \mathrm{J}$ per electronvolt gives
+\SI{\val{s144-ex-ke-ev}}{\electronvolt}. For a mole of electrons, multiplying the energy in joules
+by $N_\mathrm{A}=\val{s144-na-m}\times10^{\val{s144-na-e}}\ \mathrm{mol^{-1}}$ gives
+\SI{\val{s144-ex-ke-kjmol}}{\kilo\joule\per\mole}.
+
+\vspace{4pt}
+\step{Your turn} A proton confined to the same distance has the same smallest momentum spread. Find
+its smallest speed spread and the kinetic energy that goes with it, in meV, with
+$m_\mathrm{p}=\val{s144-mp-m}\times10^{\val{s144-mp-e}}\ \mathrm{kg}$. [Answer:
+$\Delta v=\SI{\val{s144-yt-dv}}{\metre\per\second}$ and \SI{\val{s144-yt-ke-mev}}{\milli\electronvolt},
+smaller than for the electron by the mass ratio $m_\mathrm{p}/m_\mathrm{e}$, about
+\val{s144-yt-ratio}.]
+\end{example}
+
+The answer to the title's question is a spread of speeds, not a speed that the electron has. The
+bound does not say
+that the electron circles the nucleus at a million meters per second; quantum mechanics assigns it
+no orbit at all. It says that no state of an electron confined to an atom has a speed sharper than
+this, whatever the electron is doing. The energy is the more telling result. A few electronvolts,
+\SI{\val{s144-ex-ke-kjmol}}{\kilo\joule\per\mole}, is comparable with the covalent bond energies of
+Figure~\ref{fig-ch00-uni-energies}, which suggests that confinement alone sets the scale of the
+energies of chemistry. The estimate gives only an order of magnitude, because it depends on the
+choice of $\Delta x$. Since the energy varies as $1/(\Delta x)^2$, a region twice as large or half as
+large changes it fourfold, which leaves it on the same scale.
+
+For a baseball, with a mass some $10^{\val{s144-bb-me-e}}$ times that of an electron, the same bound gives a number too small to
+observe. With the mass that Section~\ref{sec-ch13-matterwaves} took for the ball,
+$m=\SI{\val{s144-bb-m}}{\kilo\gram}$, and a position known to
+\SI{\val{s144-bb-dx-um}}{\micro\metre}, a precision we choose for illustration, its smallest speed
+spread is $\Delta v=\hbar/(2m\,\Delta x)$
+${}=\val{s144-bb-dv-m}\times10^{\val{s144-bb-dv-e}}\ \mathrm{m\,s^{-1}}$. A speed this small would
+move the ball by $\val{s144-bb-drift-m}\times10^{\val{s144-bb-drift-e}}\ \mathrm{m}$ in a year, smaller
+than the Bohr radius by a factor of about
+$\val{s144-bb-ratio-m}\times10^{\val{s144-bb-ratio-e}}$. Its de Broglie wavelength
+(Section~\ref{sec-ch13-matterwaves}) lies equally far beyond any measurement. The
+principle holds for every object, but only for small masses does it matter.
+
+\begin{misconception}
+\textit{One might suppose that the uncertainty principle reflects clumsy instruments, so that a
+gentle enough measurement could find an electron's position and momentum exactly.}
+The spreads in Eq.~\ref{eq-ch14-unc-heis} come not from the measuring device but rather from the
+state itself. The Gaussian packets of Figure~\ref{fig-ch14-unc-packets} have
+$\Delta x\,\Delta p=\hbar/2$ before anything measures them, and no state has a smaller product, so
+the principle limits what can be prepared, not only what can be measured. A measurement can
+disturb a system, since it leaves the system in an eigenstate (Section~\ref{sec-ch14-operators}),
+but that is a separate matter. The thought experiments that Einstein devised to beat the limit
+were each answered by Bohr (Section~\ref{sec-ch14-born}).
+\end{misconception}
+
+\subsection{The rules on one page}
+
+The first three sections of this chapter introduced the rules of quantum mechanics one at a time,
+each where it was first needed, and Table~\ref{tab-ch14-unc-postulates} collects them. They are
+called the \term{postulates} of quantum mechanics, because they are not
+derived from anything more basic; they are accepted because the predictions made with them have
+agreed with every experiment that has tested them. Five rows suffice for everything this chapter has done, and the
+chapters that follow apply the same rules to particles in boxes, molecules that vibrate and rotate,
+and atoms.
+
+\begin{table*}[!tb]
+  \centering
+  \caption{The rules of quantum mechanics fit in five rows. Each rule is stated in words and in
+  symbols for one particle moving along $x$, with the section that introduced it.}
+  \label{tab-ch14-unc-postulates}
+  \tablefont
+  \begin{tabular}{@{}lp{0.37\textwidth}p{0.3\textwidth}l@{}}
+    \toprule
+    Rule & In words & In symbols & Section\\
+    \midrule
+    1. State & The wavefunction, acceptable and normalized, contains all that can be predicted
+      about the system & $\int_{-\infty}^{\infty}|\Psi(x,t)|^2\,\mathrm{d}x=1$
+      & \ref{sec-ch14-schrodinger}, \ref{sec-ch14-born}\\
+    2. Observables & Each observable corresponds to a Hermitian operator & $\hat{x}=x$,
+      $\hat{p}=-\mathrm{i}\hbar\,\mathrm{d}/\mathrm{d}x$ & \ref{sec-ch14-operators}\\
+    3. Outcomes & A measurement of $A$ returns one of the eigenvalues $a_n$ of $\hat{A}$, with
+      probability $|c_n|^2$; the probability of finding the particle between $x$ and
+      $x+\mathrm{d}x$ is $|\psi|^2\,\mathrm{d}x$ & $\hat{A}\psi_n=a_n\psi_n$,
+      $\psi=\sum_n c_n\psi_n$, $P_n=|c_n|^2$ & \ref{sec-ch14-born}, \ref{sec-ch14-operators}\\
+    4. After a measurement & A measurement that returns $a_n$ leaves the system in the
+      eigenstate $\psi_n$ & $\psi\rightarrow\psi_n$ & \ref{sec-ch14-operators}\\
+    5. Change in time & Between measurements, the wavefunction changes as the time-dependent
+      Schrödinger equation prescribes & $\mathrm{i}\hbar\,\partial\Psi/\partial t=\hat{H}\Psi$
+      & \ref{sec-ch14-schrodinger}\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{$\Psi(x,t)$ is the wavefunction at time $t$; $\psi$ stands for it at the moment of a
+  measurement.}
+\end{table*}
+
+The electron that Section~\ref{sec-ch14-operators} placed in a mixture of the plane waves
+$\mathrm{e}^{\mathrm{i}kx}$ and $\mathrm{e}^{-\mathrm{i}kx}$ shows the rules working together: rules
+2 and 3 gave its two possible momenta and their probabilities, and rule 4 says that a second
+measurement made at once repeats the first result. Rule 5 adds that the plane wave left by the
+measurement is a stationary state of the free particle (Section~\ref{sec-ch14-schrodinger}), so its
+momentum stays sharp until the next measurement.
+
+The uncertainty principle is not among the rules of Table~\ref{tab-ch14-unc-postulates}, although
+it is as much a part of quantum mechanics as any of them. It is a consequence of rules 2 and 3
+together with the commutator of Eq.~\ref{eq-ch14-unc-xp}, which follows from the operators that
+rule 2 assigns to position and momentum. The expectation value
+$\langle A\rangle=\int_{-\infty}^{\infty}\psi^*\hat{A}\psi\,\mathrm{d}x$ is likewise not a separate
+rule, since it is the mean of the outcomes that rule 3 predicts. The table says how to calculate;
+what the wavefunction is beyond a tool for calculating is the question of the interpretations in
+Section~\ref{sec-ch14-born}, on which physicists still disagree.
+
+\subsection{Wavefunctions as vectors}
+
+Many books and research papers write the integrals of this chapter in a compact shorthand,
+\term{Dirac notation}, which rests on a picture of wavefunctions as vectors. We introduce it so that it can be recognized
+in other books and papers; this book does not depend on it and keeps writing the integrals.
+
+\begin{mathnote}
+A vector $\vect{a}$ is a list of components $a_1$, $a_2$, and $a_3$ along perpendicular axes,
+and the dot product $\vect{a}\cdot\vect{b}=a_1b_1+a_2b_2+a_3b_3$ vanishes for perpendicular vectors,
+while $\vect{a}\cdot\vect{a}$ is the squared length of $\vect{a}$. A function $\psi(x)$ can be read in the same way, as a list of values, one for
+each $x$. The integral $\int_{-\infty}^{\infty}\phi^*\psi\,\mathrm{d}x$ is then the same sum of
+products, with the index $x$ running over a continuum instead of over 1, 2, and 3. The complex
+conjugate makes $\int_{-\infty}^{\infty}\psi^*\psi\,\mathrm{d}x$ real and positive, as a squared
+length must be.
+\end{mathnote}
+
+In this picture the acceptable wavefunctions of a system form a space of vectors, its
+\term{Hilbert space}, in which the overlap integral plays the part of the dot product and fixes
+lengths and angles. A normalized wavefunction is a vector of length 1, and two orthogonal
+eigenfunctions (Section~\ref{sec-ch14-operators}) are perpendicular vectors. The normalized
+eigenfunctions $\psi_n$ of a Hermitian operator form a set of perpendicular unit vectors, one axis
+for each $n$, and there are usually infinitely many of them. A superposition
+$\psi=\sum_nc_n\psi_n$ then lists the components $c_n$ of $\psi$ along these axes. The rule that
+the probabilities $|c_n|^2$ add up to 1 becomes the theorem of Pythagoras for a vector of length 1.
+
+Dirac notation writes the wavefunction $\psi$ as a \term{ket}, $\vert\psi\rangle$, and its
+complex-conjugate partner as a \term{bra}, $\langle\psi\vert$. A bra followed by a ket closes into a
+\term{bracket},
+\begin{equation}
+  \langle\phi\vert\psi\rangle=\int_{-\infty}^{\infty}\phi^*\psi\,\mathrm{d}x,
+  \label{eq-ch14-unc-bracket}
+\end{equation}
+where $\phi$ is a second wavefunction. The names come from splitting the word ``bracket'' into two
+halves. The bracket is the overlap integral of the two wavefunctions, written as the dot product of
+two vectors. Normalization reads $\langle\psi\vert\psi\rangle=1$, and orthogonality reads
+$\langle\psi_m\vert\psi_n\rangle=0$ for $m\neq n$. The component of $\psi$ along $\psi_m$ is the
+bracket $c_m=\langle\psi_m\vert\psi\rangle$, because the integral of $\psi_m^*$ times
+$\sum_nc_n\psi_n$ keeps only the term with $n=m$.
+
+An operator stands between the two halves of a bracket, and it acts on the ket to its right. The
+expectation value of Section~\ref{sec-ch14-operators} becomes
+\begin{align*}
+  \langle\psi\vert\hat{A}\vert\psi\rangle
+  &=\int_{-\infty}^{\infty}\psi^*\hat{A}\psi\,\mathrm{d}x\\
+  &=\langle A\rangle,
+\end{align*}
+the overlap of $\psi$ with the function $\hat{A}\psi$. In the vector picture, the operator turns one
+vector into another, and the expectation value measures how much of the new vector still points
+along the old one.
+
+The shorthand pays off in derivations, where it keeps track of which function is conjugated.
+Section~\ref{sec-ch14-operators} found $\langle A\rangle=\sum_n|c_n|^2a_n$ by inserting the
+superposition $\psi=\sum_nc_n\psi_n$ of eigenfunctions of $\hat{A}$ into the integral, and the same
+derivation reads compactly in brackets. The bra is written as $\sum_mc_m^*\langle\psi_m\vert$, with
+its own index $m$ so that each of its terms can meet each term of the ket, and
+$\hat{A}\psi_n=a_n\psi_n$ turns $\langle\psi\vert\hat{A}\vert\psi\rangle$ into a double sum of the
+terms $c_m^*c_na_n\langle\psi_m\vert\psi_n\rangle$. Orthogonality removes every term with
+$m\neq n$, and normalization sets the others to $|c_n|^2a_n$. The commutator, the spread, and the uncertainty
+principle keep their form in this notation; only the integrals are written more briefly. Written
+either way, the five rules of the table and the commutator $[\hat{x},\hat{p}]=\mathrm{i}\hbar$ are
+all that is needed to begin solving for the states of real systems.

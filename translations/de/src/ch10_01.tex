@@ -1,0 +1,457 @@
+% Kapitel 10, Abschnitt 10.1 Messung der Reaktionsgeschwindigkeit (deutsche Übersetzung, 2026-11-22; aus book/src/ch10_01.tex, commit 976908b).
+% Jede Zahl kommt über \val{s101-...} aus compute/ch10/ch10_01.py; die deutsche Präambel setzt sie
+% mit Dezimalkomma. Wissenschaftliche Notation bleibt wie im Englischen in Klammern gruppiert.
+\section{Messung der Reaktionsgeschwindigkeit}\label{sec-ch10-rates}
+\keyidea{Bei konstantem Volumen hat eine Reaktion eine einzige Geschwindigkeit: die
+Änderungsrate einer beliebigen Konzentration, geteilt durch ihren stöchiometrischen
+Koeffizienten. Ihr Geschwindigkeitsgesetz mit Ordnungen und einer Geschwindigkeitskonstante wird
+experimentell bestimmt.}
+Stickstoffmonoxid, aus Kupfer und verdünnter Salpetersäure hergestellt, ist ein farbloses Gas. An
+der Mündung des Reagenzglases, wo es auf Luft trifft, wird es jedoch braun, weil Sauerstoff es in
+Stickstoffdioxid umwandelt ($2\,\mathrm{NO}+\mathrm{O_2}\rightarrow2\,\mathrm{NO_2}$). Wie schnell
+die Farbe entsteht, hängt davon ab, wie viel von jedem Gas vorhanden ist. In einer Mischung aus
+\SI{\val{s101-f-NO}}{\milli\mole\per\litre} Stickstoffmonoxid und
+\SI{\val{s101-f-O2}}{\milli\mole\per\litre} Sauerstoff bei \SI{\val{s101-T}}{\kelvin} ist die
+Hälfte des Sauerstoffs nach etwa \SI{\val{s101-f-thalf}}{\second} verbraucht, und der Rest reagiert
+immer langsamer. Die Thermodynamik legt fest, wo eine Reaktion endet
+(Abschnitt~\ref{sec-ch08-constant}), aber nicht, wie schnell sie dorthin gelangt; das hat schon
+Abschnitt~\ref{sec-ch05-gibbs} betont. Die Geschwindigkeit ist eine eigene Größe mit eigenen
+Gesetzen. Eine Reaktion hat eine einzige Geschwindigkeit, gleich welchen Stoff wir beobachten, und
+wie diese Geschwindigkeit von den Konzentrationen abhängt, muss gemessen werden. Zwei experimentelle
+Strategien, die Anfangsgeschwindigkeiten und die Isolation eines Reaktanten, gewinnen aus solchen
+Messungen die Ordnungen und die Geschwindigkeitskonstante.
+
+\subsection{Eine Geschwindigkeit für die ganze Reaktion}
+
+Die drei Gase unserer Mischung ändern sich verschieden schnell. Jedes Sauerstoffmolekül, das
+reagiert, nimmt zwei Stickstoffmonoxidmoleküle mit und bildet zwei Stickstoffdioxidmoleküle.
+Stickstoffmonoxid verschwindet demnach doppelt so schnell wie Sauerstoff, und Stickstoffdioxid
+entsteht genau so schnell, wie Stickstoffmonoxid verschwindet. Eine Geschwindigkeit, die zur
+Reaktion gehört und nicht zu einem einzelnen Stoff, muss diese Faktoren beseitigen, und die
+Reaktionslaufzahl $\xi$ aus Abschnitt~\ref{sec-ch03-transitions} leistet das. Schreitet die Reaktion
+um $\mathrm{d}\xi$ fort, so ändert sich die Stoffmenge jedes Stoffs J um
+$\mathrm{d}n_\mathrm{J}=\nu_\mathrm{J}\,\mathrm{d}\xi$, wobei $\nu_\mathrm{J}$ sein
+stöchiometrischer Koeffizient ist, negativ für einen Reaktanten. Bei konstantem Volumen ändert sich
+die Konzentration $[\mathrm{J}]=n_\mathrm{J}/V$ um $\nu_\mathrm{J}\,\mathrm{d}\xi/V$, und die Division
+durch $\nu_\mathrm{J}$ ergibt für jeden Stoff dasselbe.
+
+Wir definieren daher die \term{Reaktionsgeschwindigkeit} (engl. \engl{\textit{rate of reaction}}) als
+\begin{eqchain}
+  v&=\frac{1}{V}\frac{\mathrm{d}\xi}{\mathrm{d}t}\eqbreak
+   &=\frac{1}{\nu_\mathrm{J}}\frac{\mathrm{d}[\mathrm{J}]}{\mathrm{d}t},
+  \label{eq-ch10-rat-rate}
+\end{eqchain}
+wobei $[\mathrm{J}]$ die Stoffmengenkonzentration von J in $\mathrm{mol\,L^{-1}}$ und $t$ die Zeit
+ist. Die Geschwindigkeit hat die Einheit $\mathrm{mol\,L^{-1}\,s^{-1}}$. Bei einem Reaktanten ist $\nu_\mathrm{J}$ negativ, und die Konzentration fällt, sodass $v$ positiv ist, gleich
+welchen Stoff wir verwenden. Die zweite Form gilt allerdings nur bei konstantem Volumen. In einem
+Gefäß, dessen Volumen sich ändert, ist die erste Form weiterhin die Geschwindigkeit, aber jede
+Konzentration ändert sich dann auch mit dem Volumen, selbst wenn nichts reagiert.
+
+Für die Oxidation von Stickstoffmonoxid, mit $\nu_{\mathrm{NO}}=-2$, $\nu_{\mathrm{O_2}}=-1$ und
+$\nu_{\mathrm{NO_2}}=+2$, gilt
+\begin{align*}
+  v&=-\frac{1}{2}\frac{\mathrm{d}[\mathrm{NO}]}{\mathrm{d}t}\\
+   &=-\frac{\mathrm{d}[\mathrm{O_2}]}{\mathrm{d}t}\\
+   &=\frac{1}{2}\frac{\mathrm{d}[\mathrm{NO_2}]}{\mathrm{d}t}.
+\end{align*}
+
+Die Ableitung in Gl.~\ref{eq-ch10-rat-rate} wird aus einer Auftragung der Konzentration gegen die
+Zeit abgelesen, etwa aus der für den Sauerstoff unserer Mischung in
+Abbildung~\ref{fig-ch10-rat-tangent}. Ein gemessener Zeitverlauf dieser Mischung liegt nicht vor;
+die Kurve ist deshalb aus dem gemessenen Geschwindigkeitsgesetz der Reaktion berechnet, das der
+nächste Unterabschnitt einführt.
+
+\begin{mathnote}
+Die Geschwindigkeit zu einem Zeitpunkt ist eine Ableitung, die man aus einer Auftragung als Steigung
+einer Tangente abliest. In einem kurzen Zeitintervall $\Delta t$ ändert sich die Konzentration um
+$\Delta[\mathrm{O_2}]$, und der Quotient $\Delta[\mathrm{O_2}]/\Delta t$ ist die Steigung der Geraden
+durch die beiden Punkte der Kurve. Wird das Intervall kleiner, so geht diese Gerade in die Tangente
+über, die die Kurve im gewählten Zeitpunkt berührt, und ihre Steigung wird zu
+$\mathrm{d}[\mathrm{O_2}]/\mathrm{d}t$, mit der Einheit Konzentration durch Zeit
+(Abschnitt~\ref{sec-ch00-calculus} wiederholt die Ableitungen).
+\end{mathnote}
+
+Zu Beginn hat die Tangente die Steigung
+\SI{-\val{s101-f-v0}}{\milli\mole\per\litre\per\second}. Für Sauerstoff ist
+$\nu_{\mathrm{O_2}}=-1$, die Reaktionsgeschwindigkeit ist also diese Steigung mit umgekehrtem Vorzeichen,
+$v=\SI{\val{s101-f-v0}}{\milli\mole\per\litre\per\second}$. Im selben Augenblick verschwindet
+Stickstoffmonoxid und entsteht Stickstoffdioxid mit jeweils
+\SI{\val{s101-f-s0}}{\milli\mole\per\litre\per\second}, und die Division jeder
+Änderungsrate durch ihren stöchiometrischen Koeffizienten ergibt dasselbe $v$. Die
+Geschwindigkeit bei $t=0$, bevor sich die Konzentrationen von ihren Anfangswerten entfernt haben,
+ist die \term{Anfangsgeschwindigkeit} $v_0$. Bei $t=\SI{\val{s101-f-t1}}{\second}$ beträgt die Steigung
+\SI{-\val{s101-f-s1}}{\milli\mole\per\litre\per\second}, dem Betrag nach um etwa den Faktor
+\val{s101-f-ratio} kleiner, weil die Reaktanten teilweise verbraucht sind. Eine Geschwindigkeit ist
+demnach eine Eigenschaft einer Mischung zu einem Zeitpunkt, nicht der Reaktion ein für alle Mal.
+
+Weil $v$ auf den stöchiometrischen Koeffizienten beruht, gehört es zur Reaktionsgleichung, wie sie
+formuliert ist. Für ein Mol Produkt, $\mathrm{NO}+\tfrac{1}{2}\,\mathrm{O_2}\rightarrow\mathrm{NO_2}$,
+hat dieselbe Reaktion halb so große stöchiometrische Koeffizienten und eine doppelt so große
+Geschwindigkeit, und die unten eingeführte Geschwindigkeitskonstante verdoppelt sich mit. Deshalb
+steht in diesem Kapitel jede Geschwindigkeitskonstante zusammen mit ihrer Reaktionsgleichung.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch10_01_tangent}{\val{s101-fig1-alt}}{\val{s101-fig1-long}}
+  \caption{Die Reaktionsgeschwindigkeit ist die Steigung der Tangente an die Sauerstoffkurve, mit
+  umgekehrtem Vorzeichen genommen; sie fällt, während die Reaktanten verbraucht werden. Die
+  durchgezogene Kurve ist die Konzentration von $\mathrm{O_2}$ in
+  $2\,\mathrm{NO}+\mathrm{O_2}\rightarrow2\,\mathrm{NO_2}$ bei \SI{\val{s101-T}}{\kelvin}, ausgehend
+  von \SI{\val{s101-f-NO}}{\milli\mole\per\litre} $\mathrm{NO}$ und
+  \SI{\val{s101-f-O2}}{\milli\mole\per\litre} $\mathrm{O_2}$. Sie ist aus dem gemessenen
+  Geschwindigkeitsgesetz berechnet. Gestrichelt sind die Tangenten bei $t=0$ und
+  $t=\SI{\val{s101-f-t1}}{\second}$, und Punkte markieren die Berührungspunkte.}
+  \label{fig-ch10-rat-tangent}
+\end{figure}
+
+\subsection{Abhängigkeit von den Konzentrationen}
+
+Bei vielen Reaktionen folgen die gemessenen Geschwindigkeiten einem einfachen Muster: Sie sind ein
+Produkt der Konzentrationen, jede mit einem eigenen Exponenten potenziert,
+\begin{equation}
+  v=k[\mathrm{A}]^{\alpha}[\mathrm{B}]^{\beta}\cdots.
+  \label{eq-ch10-rat-law}
+\end{equation}
+Eine Gleichung dieser Art ist das \term{Geschwindigkeitsgesetz} der Reaktion, und der Faktor $k$ ist
+ihre \term{Geschwindigkeitskonstante} (engl. \engl{\textit{rate constant}}). Sie hängt nicht von den
+Konzentrationen ab, wohl aber von der Temperatur, und sie ist zahlenmäßig gleich der Geschwindigkeit
+in einer Mischung, in der jeder Reaktant die Konzentration eins hat.
+Der Exponent $\alpha$ ist die \term{Reaktionsordnung} bezüglich A (die partielle Ordnung), und die
+Summe $\alpha+\beta+\cdots$ ist die Gesamtordnung. Ordnungen sind oft ganze Zahlen, sie können aber
+auch Brüche sein, und manche Geschwindigkeitsgesetze sind überhaupt keine Produkte von Potenzen. Für
+die Oxidation von Stickstoffmonoxid ergibt das Experiment
+\[
+  v=k[\mathrm{NO}]^2[\mathrm{O_2}],
+\]
+ein Gesetz zweiter Ordnung bezüglich Stickstoffmonoxid, erster Ordnung bezüglich Sauerstoff und insgesamt
+dritter Ordnung. Eine Verdopplung der Stickstoffmonoxidkonzentration vervierfacht die
+Geschwindigkeit, eine Verdopplung der Sauerstoffkonzentration verdoppelt sie nur.
+
+\begin{mathnote}
+Die Einheit einer Geschwindigkeitskonstante folgt aus dem Geschwindigkeitsgesetz durch eine
+Einheitenbetrachtung. Die Geschwindigkeit hat immer die Einheit $\mathrm{mol\,L^{-1}\,s^{-1}}$, und
+jede Konzentration trägt $\mathrm{mol\,L^{-1}}$ bei; die Division von $v$ durch das Produkt der
+Konzentrationen ergibt also
+$(\mathrm{mol\,L^{-1}\,s^{-1}})/(\mathrm{mol\,L^{-1}})^{\alpha+\beta}$. Wegen
+$x^a/x^b=x^{a-b}$ bleibt für $k$ die Einheit
+$(\mathrm{mol\,L^{-1}})^{1-(\alpha+\beta)}\,\mathrm{s^{-1}}$. Eine Geschwindigkeitskonstante erster
+Ordnung hat die Einheit $\mathrm{s^{-1}}$, eine zweiter Ordnung $\mathrm{L\,mol^{-1}\,s^{-1}}$ und
+eine dritter Ordnung $\mathrm{L^2\,mol^{-2}\,s^{-1}}$.
+\end{mathnote}
+
+Gasphasenchemiker und die veröffentlichten Datenbewertungen, die für jede atmosphärische Reaktion eine
+Geschwindigkeitskonstante empfehlen, zählen Moleküle statt Mol, mit Konzentrationen in
+$\molekuel\,\mathrm{cm^{-3}}$ und Geschwindigkeiten in $\molekuel\,\mathrm{cm^{-3}\,s^{-1}}$.
+Multiplizieren wir eine Konzentration in diesen Einheiten mit
+$(\SI{\val{s101-cm3L}}{\centi\metre\cubed\per\litre})/N_\mathrm{A}$, so erhalten wir sie in
+$\mathrm{mol\,L^{-1}}$; dabei ist $N_\mathrm{A}$ die Avogadro-Konstante in
+$\molekuel\,\mathrm{mol^{-1}}$. In der Gegenrichtung, von molaren Einheiten zu Moleküleinheiten,
+wird $v$ einmal mit $N_\mathrm{A}/(\SI{\val{s101-cm3L}}{\centi\metre\cubed\per\litre})$
+multipliziert und das Produkt der Konzentrationen mit demselben Faktor einmal für jede Einheit der
+Gesamtordnung. Mit molaren Größen geschrieben, trägt das Geschwindigkeitsgesetz in Moleküleinheiten
+den Faktor daher links einmal und rechts in der Potenz der Gesamtordnung. Teilen wir einmal durch
+ihn, so bleibt der Faktor in der Potenz der Gesamtordnung minus eins übrig: Die
+Geschwindigkeitskonstante in molaren Einheiten ist gleich der in Moleküleinheiten, multipliziert mit
+dieser Potenz des Faktors. Bei einer Reaktion zweiter Ordnung
+erscheint der Faktor einmal, und bei der Oxidation von Stickstoffmonoxid, einer Reaktion dritter
+Ordnung, im Quadrat; bei \SI{\val{s101-T}}{\kelvin} gilt
+\begin{align*}
+  k&=({\val{s101-kmol-m}\times10^{\val{s101-kmol-e}}}\ \kcmsechs)\\
+   &\times({\val{s101-NA-m}\times10^{\val{s101-NA-e}}}\ \molekuel\,\mathrm{mol^{-1}})^2\\
+   &/(\SI{\val{s101-cm3L}}{\centi\metre\cubed\per\litre})^2\\
+   &={\val{s101-k-m}\times10^{\val{s101-k-e}}}\ \mathrm{L^2\,mol^{-2}\,s^{-1}},
+\end{align*}
+wobei sich $\molekuel^2$ und $\mathrm{cm^6}$ wegkürzen. Beide Zahlen beschreiben dieselbe Reaktion.
+Der molare Wert gehört zu Konzentrationen in $\mathrm{mol\,L^{-1}}$, wie im übrigen Abschnitt. Weil
+die Geschwindigkeit mit dem Quadrat der Stickstoffmonoxidkonzentration wächst, macht dieselbe
+Konstante die Oxidation dort zügig, wo Stickstoffmonoxid konzentriert vorliegt, wie an der Mündung
+des Reagenzglases, und langsam im verdünnten Stickstoffmonoxid der Stadtluft.
+
+\begin{misconception}
+\textit{Manche Studierende lesen die Ordnungen eines Geschwindigkeitsgesetzes an den Koeffizienten
+der Reaktionsgleichung ab, sodass $2\,\mathrm{NO}+\mathrm{O_2}$ wegen der 2 vor $\mathrm{NO}$
+bezüglich $\mathrm{NO}$ zweiter Ordnung sein müsse.}
+Bei dieser Reaktion trifft die Vermutung zufällig zu, aber die Gleichung allein hätte es uns nicht
+sagen können. Die Reaktion von Wasserstoff mit Brom,
+$\mathrm{H_2}+\mathrm{Br_2}\rightarrow2\,\mathrm{HBr}$, hat für beide Reaktanten den Koeffizienten 1,
+und doch lautet ihr Geschwindigkeitsgesetz zu Beginn $v=k[\mathrm{H_2}][\mathrm{Br_2}]^{1/2}$,
+insgesamt von der Ordnung $\tfrac{3}{2}$. Eine Verdopplung der Bromkonzentration erhöht die
+Anfangsgeschwindigkeit um den Faktor $2^{1/2}=\val{s101-br-fac}$, nicht um 2. Sobald sich
+Bromwasserstoff angesammelt hat, ist das Geschwindigkeitsgesetz nicht einmal mehr ein Produkt von
+Potenzen, weil $k[\mathrm{H_2}][\mathrm{Br_2}]^{1/2}$ durch einen Faktor geteilt wird, der mit dem
+Verhältnis $[\mathrm{HBr}]/[\mathrm{Br_2}]$ wächst, und das Produkt bremst seine eigene Bildung.
+Ordnungen werden gemessen; aus der Gleichung folgen sie nur, wenn sie ein einzelnes molekulares
+Ereignis beschreibt. Die halbe Ordnung bezüglich Brom stammt aus den Schritten, aus denen sich die
+Reaktion zusammensetzt; Abschnitt~\ref{sec-ch10-mechanisms} leitet sie her.
+\end{misconception}
+
+\subsection{Verfolgung des Reaktionsablaufs}
+
+Jede Eigenschaft, die sich mit der Reaktionslaufzahl ändert, kann die Geschwindigkeit anzeigen, und
+die Wahl hängt von der Reaktion ab. Stickstoffdioxid ist braun, seine Bildung lässt sich also über
+das Licht verfolgen, das die Mischung absorbiert. Die Extinktion bei einer geeigneten Wellenlänge ist
+proportional zur Konzentration des absorbierenden Stoffs (das Lambert-Beersche Gesetz der
+allgemeinen Chemie), und ein Photometer zeichnet sie fortlaufend auf, ohne die Reaktion zu stören.
+
+Bei einer Gasreaktion, die die Gasmenge ändert, eignet sich der Druck. Wir betrachten die Oxidation
+von Stickstoffmonoxid in einem geschlossenen Gefäß bei konstantem Volumen und konstanter Temperatur.
+Pro Mol Formelumsatz werden aus drei Mol Gas zwei, die gesamte Gasmenge ist also $n=n_0-\xi$, wobei
+$n_0$ die Stoffmenge zu Beginn ist. Das ideale Gasgesetz aus Abschnitt~\ref{sec-ch01-ideal},
+$p=nRT/V$, mit dem konstanten Faktor $RT/V$, ergibt dann
+\[
+  \frac{\mathrm{d}p}{\mathrm{d}t}=-\frac{RT}{V}\frac{\mathrm{d}\xi}{\mathrm{d}t}=-RT\,v,
+\]
+nach Gl.~\ref{eq-ch10-rat-rate}. Unsere Mischung aus Abbildung~\ref{fig-ch10-rat-tangent} enthält
+\SI{\val{s101-f-tot}}{\milli\mole\per\litre} Gas, also
+\SI{\val{s101-f-tot}}{\mole\per\metre\cubed}. Mit $RT=\SI{\val{s101-RT}}{\kilo\joule\per\mole}$
+beträgt ihr Anfangsdruck $p_0=\SI{\val{s101-f-p0}}{\kilo\pascal}$, denn ein Pascal ist ein Joule pro
+Kubikmeter. Bei $v_0=\SI{\val{s101-f-v0}}{\mole\per\metre\cubed\per\second}$ fällt der Druck
+anfangs mit der Geschwindigkeit $RT\,v_0$ ${}=\SI{\val{s101-f-dpdt}}{\pascal\per\second}$, also um
+\val{s101-f-dppct}\,\% des Anfangsdrucks pro Sekunde. Das verfolgt ein gewöhnliches Manometer mühelos.
+
+Bei Reaktionen in Lösung, die Ionen bilden oder verbrauchen, leistet die elektrische Leitfähigkeit
+dasselbe. Die Hydrolyse eines Alkylhalogenids wie 2-Chlor-2-methylpropan in Wasser setzt
+Wasserstoffionen und Chloridionen frei, und die Leitfähigkeit der Lösung steigt, während die Reaktion
+abläuft. Langsame Reaktionen lassen auch Zeit für eine chemische Analyse. In Abständen werden Proben
+entnommen, die Reaktion in jeder Probe wird durch Abkühlen oder Verdünnen angehalten, und die
+Zusammensetzung wird in Ruhe gemessen.
+
+Welche Eigenschaft wir auch verfolgen, sie muss noch in Konzentrationen umgerechnet werden.
+Extinktion, Druck und, in verdünnter Lösung, Leitfähigkeit sind linear in den Konzentrationen;
+solange die untersuchte Reaktion der einzige Vorgang ist, der sie ändert, ändert sich jede von ihnen
+also proportional zur Reaktionslaufzahl. Der zurückgelegte Anteil des Wegs von ihrem Anfangs- zu
+ihrem Endwert ist dann der Anteil der abgelaufenen Reaktion.
+
+Unsere Mischung erfüllt diese Bedingung nicht, denn bei diesen Konzentrationen dimerisiert Stickstoffdioxid zu farblosem Distickstofftetroxid
+($2\,\mathrm{NO_2}\rightleftharpoons\mathrm{N_2O_4}$). Dieses Gleichgewicht stellt sich weit schneller
+ein, als die Oxidation abläuft. Mit der Gleichgewichtskonstante aus
+Beispiel~\ref{ex-ch08-rgk-n2o4} sind am Ende etwa \val{s101-f-dimpct}\,\% des Stickstoffdioxids dimerisiert, und der Druck fällt von \SI{\val{s101-f-p0}}{\kilo\pascal} auf \SI{\val{s101-f-pend}}{\kilo\pascal} statt auf die \SI{\val{s101-f-pinf}}{\kilo\pascal} des nicht dimerisierten Gases. Die Anzeige erreicht die Mitte zwischen Anfangs- und Endwert dann bei etwa
+\val{s101-f-midpct}\,\% Umsatz, \SI{\val{s101-f-midt}}{\second} nach dem Mischen, nicht beim halben
+Umsatz, der nach \SI{\val{s101-f-thalf}}{\second} erreicht ist. Die Extinktion des braunen Gases ist hier ebenso wenig zuverlässig; für diese Mischung müssen die Messwerte daher mit der
+Gleichgewichtskonstante korrigiert werden.
+
+Diese Verfahren setzen voraus, dass die Reaktion vor der ersten Messung durch Mischen gestartet wird,
+und das Mischen braucht Zeit. In einer Strömungsapparatur werden zwei Lösungen aus Spritzen durch eine
+Mischkammer in eine Beobachtungszelle getrieben. Bei der \term{Stopped-Flow-Methode} wird die Strömung
+angehalten, sobald die Zelle gefüllt ist, und die Extinktion der frisch gemischten Lösung wird
+aufgezeichnet, während die Reaktion abläuft. Die Lösungen mischen sich innerhalb von etwa
+\SI{\val{s101-flow-ms}}{\milli\second}, und schnellere Reaktionen sind vor der ersten Messung vorbei.
+Die \term{Blitzlichtphotolyse} vermeidet das Mischen ganz, denn ein kurzer, intensiver Lichtblitz
+erzeugt zu einem bekannten Zeitpunkt in der Probe eine reaktive Teilchenart, deren Verschwinden von
+da an über ihre Extinktion oder Fluoreszenz verfolgt wird. Die erste Blitzapparatur löste Zeiten von
+etwa \SI{\val{s101-fp-ms}}{\milli\second} auf, spätere etwa \SI{\val{s101-fp-us}}{\micro\second},
+und bis \val{s101-fp-year} lösten Blitze etwa \SI{\val{s101-fp-ns}}{\nano\second} auf.
+
+\subsection{Reaktionsordnungen aus Anfangsgeschwindigkeiten}
+
+Spät in einem Versuch gemessene Geschwindigkeiten sind schwer zu deuten, weil alle
+Reaktantenkonzentrationen zugleich fallen und sich Produkte ansammeln, die ihrerseits die
+Geschwindigkeit beeinflussen können. Die \term{Methode der Anfangsgeschwindigkeiten} umgeht beides:
+Sie misst nur $v_0$, bei Konzentrationen, die wir einstellen, und zwar in einer Reihe von
+Versuchen, die sich jeweils nur in einer Anfangskonzentration unterscheiden. Für die Oxidation von Stickstoffmonoxid
+steht eine solche Reihe in Tabelle~\ref{tab-ch10-rat-initial}.
+Für diese Reaktion gibt es keinen frei verfügbaren Satz gemessener Anfangsgeschwindigkeiten; die
+Geschwindigkeiten der Tabelle sind deshalb aus ihrem gemessenen Geschwindigkeitsgesetz mit der
+empfohlenen Geschwindigkeitskonstante bei \SI{\val{s101-T}}{\kelvin} berechnet.
+
+Eine Anfangsgeschwindigkeit muss gemessen werden, bevor sich die Konzentrationen verschieben. In
+Versuch 3 haben nur \SI{\val{s101-f-t5}}{\second} nach dem Mischen \val{s101-f-pct5}\,\% des
+Sauerstoffs reagiert, und die Geschwindigkeit ist bereits um \val{s101-f-drop5}\,\% gefallen, weil sie
+von der dritten Potenz der fallenden Konzentrationen abhängt. Anfangsgeschwindigkeiten werden daher
+aus den ersten paar Prozent eines Versuchs abgelesen, als Steigung der Kurve nahe $t=0$. Bei
+Reaktionen, die schneller sind als diese, führt diese Forderung geradewegs zu den oben beschriebenen
+Strömungs- und Blitzverfahren.
+
+\begin{table}[!tb]
+  \centering
+  \caption{Eine Verdopplung der Stickstoffmonoxidkonzentration vervierfacht die
+  Anfangsgeschwindigkeit von $2\,\mathrm{NO}+\mathrm{O_2}\rightarrow2\,\mathrm{NO_2}$, eine
+  Verdopplung der Sauerstoffkonzentration verdoppelt sie nur. Die Anfangsgeschwindigkeiten bei
+  \SI{\val{s101-T}}{\kelvin} sind aus dem gemessenen Geschwindigkeitsgesetz
+  $v=k[\mathrm{NO}]^2[\mathrm{O_2}]$ mit der empfohlenen Geschwindigkeitskonstante berechnet.
+  Versuch 3 ist die Mischung aus Abbildung~\ref{fig-ch10-rat-tangent}.}
+  \label{tab-ch10-rat-initial}
+  \tablefont
+  \begin{tabular}{@{}rrrr@{}}
+    \toprule
+    Nr. & $[\mathrm{NO}]_0$/(\si{\milli\mole\per\litre}) & $[\mathrm{O_2}]_0$/(\si{\milli\mole\per\litre}) & $v_0$/(\si{\micro\mole\per\litre\per\second})\\
+    \midrule
+    1 & $\val{s101-r1-NO}$ & $\val{s101-r1-O2}$ & $\val{s101-r1-v}$\\
+    2 & $\val{s101-r2-NO}$ & $\val{s101-r2-O2}$ & $\val{s101-r2-v}$\\
+    3 & $\val{s101-r3-NO}$ & $\val{s101-r3-O2}$ & $\val{s101-r3-v}$\\
+    4 & $\val{s101-r4-NO}$ & $\val{s101-r4-O2}$ & $\val{s101-r4-v}$\\
+    5 & $\val{s101-r5-NO}$ & $\val{s101-r5-O2}$ & $\val{s101-r5-v}$\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Durch Logarithmieren wird aus dem Geschwindigkeitsgesetz die Gleichung einer Geraden. Für ein
+Geschwindigkeitsgesetz $v_0=k[\mathrm{A}]_0^{\alpha}[\mathrm{B}]_0^{\beta}$ zu Beginn eines Versuchs,
+wobei der Index 0 Anfangswerte kennzeichnet, gilt
+\begin{eqchain}
+  \ln v_0&=\ln k+\alpha\ln([\mathrm{A}]_0)\eqbreak
+  &\quad+\beta\ln([\mathrm{B}]_0).
+  \label{eq-ch10-rat-log}
+\end{eqchain}
+
+\begin{mathnote}
+Diese Form ergibt sich aus zwei Logarithmenregeln: $\ln(xy)=\ln x+\ln y$ für ein Produkt und
+$\ln x^a=a\ln x$ für eine Potenz. Ein Logarithmus braucht eine reine Zahl; jede Geschwindigkeit und
+jede Konzentration wird deshalb zuerst durch ihre Einheit geteilt, wie an den Achsen von
+Abbildung~\ref{fig-ch10-rat-loglog}. Die Einheiten verschieben den Achsenabschnitt, nie aber die
+Steigung. Dekadische Logarithmen sind ebenso geeignet, weil $\log x=\ln x/\ln10$ beide Achsen um
+denselben Faktor streckt und die Steigung unverändert lässt.
+\end{mathnote}
+
+In Versuchen mit demselben $[\mathrm{B}]_0$ ist der letzte Term von Gl.~\ref{eq-ch10-rat-log}
+konstant, und eine Auftragung von $\ln v_0$ gegen $\ln([\mathrm{A}]_0)$ ist eine Gerade, deren
+Steigung die Ordnung $\alpha$ ist. Zwei solche Versuche genügen. Teilen wir das
+Geschwindigkeitsgesetz für Versuch 2 durch das für Versuch 1, so kürzen sich $k$ und
+$[\mathrm{B}]_0^{\beta}$ weg, und die Potenzregel aus dem Mathe-Hinweis macht aus dem Logarithmus des
+Ergebnisses die Ordnung,
+\begin{align*}
+  \frac{v_{0,2}}{v_{0,1}}&=\biggl(\frac{[\mathrm{A}]_{0,2}}{[\mathrm{A}]_{0,1}}\biggr)^{\alpha},\\
+  \alpha&=\frac{\ln(v_{0,2}/v_{0,1})}{\ln([\mathrm{A}]_{0,2}/[\mathrm{A}]_{0,1})},
+\end{align*}
+wobei der zweite Index den Versuch nummeriert. Versuch 3 aus Tabelle~\ref{tab-ch10-rat-initial} und
+Versuch 5 haben dieselbe Anfangsgeschwindigkeit, obwohl Versuch 3 das Stickstoffmonoxid von Versuch 2
+verdoppelt und Versuch 5 dessen Sauerstoff vervierfacht. Schon diese Gleichheit zeigt, dass die
+Geschwindigkeit stärker auf Stickstoffmonoxid reagiert.
+
+\begin{example}{Ordnungen und Geschwindigkeitskonstante der NO-Oxidation}
+\label{ex-ch10-rat-initial}
+Aus den Anfangsgeschwindigkeiten in Tabelle~\ref{tab-ch10-rat-initial} sind die
+Ordnungen von $2\,\mathrm{NO}+\mathrm{O_2}\rightarrow2\,\mathrm{NO_2}$ bezüglich Stickstoffmonoxid und
+bezüglich Sauerstoff sowie die Geschwindigkeitskonstante bei \SI{\val{s101-T}}{\kelvin} zu bestimmen.
+
+\step{Vorgehen} Zwei Versuche vergleichen, die sich nur in einer Konzentration unterscheiden, sodass
+sich $k$ und die andere Konzentration aus dem Verhältnis ihrer Geschwindigkeiten wegkürzen. Der
+Logarithmus des Geschwindigkeitsverhältnisses, geteilt durch den Logarithmus des
+Konzentrationsverhältnisses, ist die Ordnung (Gl.~\ref{eq-ch10-rat-log}). Sind beide Ordnungen
+bekannt, so liefert jeder Versuch $k$. Es kommt darauf an, jeweils nur eine Konzentration zu ändern,
+denn ein Verhältnis zweier Geschwindigkeiten ist eine einzige Zahl, und eine Zahl kann nicht zwei
+unbekannte Ordnungen festlegen.
+
+\step{Lösung} Die Versuche 1 und 2 unterscheiden sich nur in $[\mathrm{NO}]_0$, das um den Faktor
+\val{s101-ex-ca} steigt, während $v_0$ um den Faktor
+\val{s101-r2-v}/\val{s101-r1-v} ${}=\val{s101-ex-ra}$ steigt. Also ist
+$\alpha=\ln\val{s101-ex-ra}/\ln\val{s101-ex-ca}$ ${}=\val{s101-ex-lnra}/\val{s101-ex-lnca}$
+${}=\val{s101-ex-alpha}$. Die Versuche 2 und 4 unterscheiden sich nur in $[\mathrm{O_2}]_0$, das um
+den Faktor \val{s101-ex-cb} steigt, und $v_0$ steigt um
+\val{s101-r4-v}/\val{s101-r2-v} ${}=\val{s101-ex-rb}$, also ist
+$\beta=\ln\val{s101-ex-rb}/\ln\val{s101-ex-cb}$ ${}=\val{s101-ex-beta}$. Das Geschwindigkeitsgesetz
+lautet $v=k[\mathrm{NO}]^2[\mathrm{O_2}]$. Versuch 2 hat
+$v_0={\val{s101-ex-v2-m}\times10^{\val{s101-ex-v2-e}}}\ \mathrm{mol\,L^{-1}\,s^{-1}}$ und
+$[\mathrm{NO}]_0=[\mathrm{O_2}]_0$ ${}={\val{s101-ex-c-m}\times10^{\val{s101-ex-c-e}}}\ \mathrm{mol\,L^{-1}}$,
+und im Produkt addieren sich die Zehnerexponenten,
+$(10^{\val{s101-ex-c-e}})^2\times10^{\val{s101-ex-c-e}}$ ${}=10^{\val{s101-ex-den-e}}$, also ist
+\begin{align*}
+  k&=\frac{v_0}{[\mathrm{NO}]_0^2[\mathrm{O_2}]_0}\\
+   &=\frac{{\val{s101-ex-v2-m}\times10^{\val{s101-ex-v2-e}}}\ \mathrm{mol\,L^{-1}\,s^{-1}}}
+     {{\val{s101-ex-den-m}\times10^{\val{s101-ex-den-e}}}\ \mathrm{mol^3\,L^{-3}}}\\*
+   &={\val{s101-ex-k-m}\times10^{\val{s101-ex-k-e}}}\ \mathrm{L^2\,mol^{-2}\,s^{-1}}.
+\end{align*}
+Das ist die Geschwindigkeitskonstante, aus der die Tabelle berechnet wurde (auf zwei signifikante
+Stellen ${\val{s101-k-m}\times10^{\val{s101-k-e}}}\ \mathrm{L^2\,mol^{-2}\,s^{-1}}$). Jeder andere
+Versuch liefert sie ebenfalls, weil die Geschwindigkeiten aus diesem Geschwindigkeitsgesetz berechnet
+wurden. Mit gemessenen Geschwindigkeiten ergäben die Versuche etwas verschiedene Werte von $k$, und
+wie gut sie übereinstimmten, wäre ein Test des Geschwindigkeitsgesetzes.
+
+\medskip
+\step{Jetzt Sie} Sagen Sie die Anfangsgeschwindigkeit bei \SI{\val{s101-T}}{\kelvin} für eine
+Mischung aus \SI{\val{s101-yt-NO}}{\milli\mole\per\litre} Stickstoffmonoxid und
+\SI{\val{s101-yt-O2}}{\milli\mole\per\litre} Sauerstoff voraus.
+[Ergebnis: \SI{\val{s101-yt-v}}{\micro\mole\per\litre\per\second}]
+\end{example}
+
+Dieselbe Auswertung lässt sich aus einem Diagramm ablesen, wie in
+Abbildung~\ref{fig-ch10-rat-loglog}, wo jede Reihe der Tabelle auf einer eigenen Geraden liegt, mit
+der Steigung \val{s101-g-sa} für Stickstoffmonoxid und \val{s101-g-sb} für Sauerstoff. Mit gemessenen
+Geschwindigkeiten streuen die Punkte um solche Geraden, und die Ordnung ergibt sich aus einer
+Anpassung an mehrere Versuche statt aus zweien. Hier liegen sie genau auf den Geraden, weil sie aus
+dem Geschwindigkeitsgesetz berechnet wurden.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch10_01_loglog}{\val{s101-fig2-alt}}{\val{s101-fig2-long}}
+  \caption{Auf logarithmischen Achsen steigt die Anfangsgeschwindigkeit entlang einer Geraden, deren
+  Steigung die Ordnung ist. Aufgetragen sind die Anfangsgeschwindigkeiten von
+  $2\,\mathrm{NO}+\mathrm{O_2}\rightarrow2\,\mathrm{NO_2}$ bei \SI{\val{s101-T}}{\kelvin} aus
+  Tabelle~\ref{tab-ch10-rat-initial}, berechnet aus dem gemessenen Geschwindigkeitsgesetz. Bei den
+  Kreisen und der durchgezogenen Linie variiert $[\mathrm{NO}]_0$ bei
+  $[\mathrm{O_2}]_0=\SI{\val{s101-r1-O2}}{\milli\mole\per\litre}$ (Versuche 1--3). Bei den Quadraten
+  und der gestrichelten Linie variiert $[\mathrm{O_2}]_0$ bei
+  $[\mathrm{NO}]_0=\SI{\val{s101-r2-NO}}{\milli\mole\per\litre}$ (Versuche 2, 4 und 5). Versuch 2
+  gehört zu beiden Reihen.}
+  \label{fig-ch10-rat-loglog}
+\end{figure}
+
+\subsection{Isolation eines Reaktanten}
+
+Die Anfangskonzentrationen von Versuch zu Versuch einzustellen gelingt, wenn sich die Reaktanten
+abwiegen und mischen lassen; bei einem reaktiven Radikal, das erst in der Apparatur entsteht, können
+wir die Konzentration aber nicht wählen. Die \term{Isolationsmethode} funktioniert auch dann, weil sie
+nur die Konzentrationen der Reaktanten im Überschuss kennen muss. Alle Reaktanten bis auf einen werden
+in so großem Überschuss zugegeben, dass sich ihre Konzentrationen während der Reaktion kaum ändern,
+und die Geschwindigkeit hängt dann nur noch von der einen verbleibenden Konzentration ab. Für
+$\mathrm{A}+\mathrm{B}\rightarrow$ Produkte mit $v=k[\mathrm{A}][\mathrm{B}]$ und B in großem
+Überschuss bleibt $[\mathrm{B}]$ nahe bei $[\mathrm{B}]_0$, und das Geschwindigkeitsgesetz verhält
+sich so, als wäre es erster Ordnung bezüglich A,
+\begin{equation}
+  v=k_\mathrm{eff}[\mathrm{A}],\quad k_\mathrm{eff}=k[\mathrm{B}]_0.
+  \label{eq-ch10-rat-pseudo}
+\end{equation}
+Die Reaktion ist dann \term{pseudo-erster Ordnung} bezüglich A: Sie verhält sich wie eine Reaktion
+erster Ordnung, obwohl ihr Geschwindigkeitsgesetz zweiter Ordnung ist. Die Größe $k_\mathrm{eff}$ ist die effektive
+Geschwindigkeitskonstante, die das Experiment beobachtet. Wie groß ein ausreichender Überschuss ist,
+folgt aus der Stöchiometrie. Wird B in der \val{s101-iso-fac}-fachen Konzentration von A zugegeben
+und reagiert eins zu eins mit ihm, so fällt $[\mathrm{B}]$ höchstens um \val{s101-iso-pct}\,\%, selbst
+wenn A vollständig verbraucht wird, und $k_\mathrm{eff}$ bleibt innerhalb dieser Spanne konstant.
+
+Unter Isolationsbedingungen hängt die Geschwindigkeit während eines einzelnen Versuchs nur von
+$[\mathrm{A}]$ ab. Lesen wir Tangentensteigungen zu mehreren Zeitpunkten eines Versuchs ab und tragen
+sie nach dem Muster von Gl.~\ref{eq-ch10-rat-log} als $\ln v$ gegen $\ln([\mathrm{A}])$ auf, so
+erhalten wir daher die Ordnung bezüglich A; eine Steigung von 1 bestätigt die Form erster Ordnung von
+Gl.~\ref{eq-ch10-rat-pseudo}. Die Konzentration von A muss dafür nicht in absoluten Einheiten
+bekannt sein. Ein Signal, das mit einem unbekannten Faktor proportional zu $[\mathrm{A}]$ ist,
+verschiebt eine solche Auftragung, ohne ihre Steigung zu ändern. Im Anteil von A, der pro
+Zeiteinheit verloren geht ($-(1/[\mathrm{A}])\,\mathrm{d}[\mathrm{A}]/\mathrm{d}t=k_\mathrm{eff}$),
+kürzt sich der Faktor ganz weg. Wiederholen wir den Versuch bei mehreren Überschusskonzentrationen,
+so ergibt sich $k$ als Steigung von $k_\mathrm{eff}$ gegen $[\mathrm{B}]_0$. Ist die Ordnung
+bezüglich B unbekannt, so gilt $k_\mathrm{eff}=k[\mathrm{B}]_0^{\beta}$, und ein doppelt-logarithmisches Diagramm von $k_\mathrm{eff}$ gegen $[\mathrm{B}]_0$ liefert $\beta$ als
+Steigung, genau wie in Abbildung~\ref{fig-ch10-rat-loglog}. Indem wir jeden Reaktanten der Reihe
+nach isolieren, finden wir die Ordnungen einer Reaktion mit mehreren Reaktanten einzeln.
+
+\begin{practice}{Methan und das Hydroxylradikal}
+Das Hydroxylradikal OH ist die wichtigste Senke für Methan in der Atmosphäre; die
+Geschwindigkeitskonstante von $\mathrm{OH}+\mathrm{CH_4}\rightarrow\mathrm{H_2O}+\mathrm{CH_3}$ geht
+daher in jede Abschätzung ein, wie lange Methan in der Luft verbleibt. In einer neueren Laborstudie
+wurde OH durch einen Laserblitz in einem Strömungsrohr mit synthetischer Luft bei
+\SI{\val{s101-ip-pbar}}{\bar} und \SI{\val{s101-ip-T}}{\kelvin} erzeugt. Methan lag mit einem
+Volumenmischungsverhältnis von \val{s101-ip-x}~ppm vor, weit im Überschuss gegenüber OH, und das OH
+wurde über seine Fluoreszenz verfolgt. Das Fluoreszenzsignal ist mit einem unbekannten Faktor
+proportional zur OH-Konzentration. Dieser Faktor kürzt sich in der gemessenen Größe
+$-(1/[\mathrm{OH}])\,\mathrm{d}[\mathrm{OH}]/\mathrm{d}t$ weg, dem Anteil des OH, der pro Zeiteinheit
+verloren geht. Dieser Anteil ist $k_\mathrm{eff}$ aus Gl.~\ref{eq-ch10-rat-pseudo} zuzüglich aller
+Verluste, an denen Methan nicht beteiligt ist.
+
+Mit $k_\mathrm{B}T=({\val{s101-kB-m}\times10^{\val{s101-kB-e}}}\ \mathrm{J\,K^{-1}})(\SI{\val{s101-ip-T}}{\kelvin})$
+${}={\val{s101-ip-kBT-m}\times10^{\val{s101-ip-kBT-e}}}\ \mathrm{J}$ beträgt die Methankonzentration
+\begin{align*}
+  &[\mathrm{CH_4}]=\frac{x_{\mathrm{CH_4}}p}{k_\mathrm{B}T}\\
+  &\quad=(\val{s101-ip-x}\times10^{-6})({\val{s101-ip-pPa-m}\times10^{\val{s101-ip-pPa-e}}}\ \mathrm{Pa})\\
+  &\qquad/({\val{s101-ip-kBT-m}\times10^{\val{s101-ip-kBT-e}}}\ \mathrm{J})\\
+  &\quad={\val{s101-ip-cm3-m}\times10^{\val{s101-ip-cm3-e}}}\ \mathrm{m^{-3}}\\
+  &\quad={\val{s101-ip-c-m}\times10^{\val{s101-ip-c-e}}}\ \molekuel\,\mathrm{cm^{-3}},
+\end{align*}
+wobei $x_{\mathrm{CH_4}}$ sein Stoffmengenanteil ist. Bei dieser Temperatur beträgt die
+Geschwindigkeitskonstante
+$k$ ${}={\val{s101-ip-k-m}\times10^{\val{s101-ip-k-e}}}\ \kcm$ oder
+${\val{s101-ip-kL-m}\times10^{\val{s101-ip-kL-e}}}\ \mathrm{L\,mol^{-1}\,s^{-1}}$, und
+Gl.~\ref{eq-ch10-rat-pseudo} ergibt $k_\mathrm{eff}=k[\mathrm{CH_4}]$
+${}=\SI{\val{s101-ip-kobs}}{\per\second}$. Im selben Rohr ohne Methan geht OH mit
+\SI{\val{s101-ip-loss}}{\per\second} verloren, sein Signal klingt also mit einer
+Geschwindigkeitskonstante von \SI{\val{s101-ip-tot}}{\per\second} ab. Das Experiment führt diese
+Überlegung rückwärts: Es misst das Abklingen, zieht den Verlust ohne Methan ab und teilt durch
+$[\mathrm{CH_4}]$, um $k$ zu erhalten.
+\end{practice}

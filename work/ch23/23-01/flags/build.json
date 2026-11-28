@@ -1,0 +1,130 @@
+{
+  "checker": "build",
+  "section": "23.1",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "ce643c2e2a1f3d7fb138af2f83e542e657ff2ce9bf6ff0e6479558d3bc666009",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch23/23-01/packet.md": "8f9a2e197e189575d30ab19df7059996b69ae267277daf5630f48e04a6395cd5",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d",
+    "work/prompts/writer_part4_2026-11-15.md": "040b27882461ce4ed95f93b27db9a87db369a9d8e99287474ef47876502d2ff1",
+    "work/prompts/part4_checks/23.1_build.md": "e84d05eec647b7265ee095b6d270c4ef4ec4ce2e5e8e7d54026b05bb6c058630"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "build",
+      "severity": "should-fix",
+      "file": "sandboxes/s231/src/ch23_01.tex",
+      "line": 280,
+      "quote": "\\begin{table*}[!t]",
+      "problem": "Table 23.1 prints at the top of page 9 (PDF page 15), after the section has ended, after the chapter summary and between P23.5 and P23.6. Its first reference is on page 7 and the text that discusses it runs on page 8. The full-width float is read in the source after the paragraph that opens page 8, so LaTeX can place it no earlier than the top of page 9. column_gaps.py reports no gap (it only measures holes), so the tool cannot catch this.",
+      "rule": "formatting.md §5 (figures and tables float near their first reference)",
+      "suggested_fix": "Move the table* block earlier in the source so that it is read while page 7 is being set, for example directly before \\subsection{Where color comes from} or before the Worked example. It then floats to the top of page 8, beside the text that uses it. Rebuild and check the page.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s231/src/ch23_01.tex",
+      "line": 311,
+      "quote": "$\\varepsilon_\\mathrm{max}=\\val{s231-tab-car-eps}\\ \\mathrm{L\\,mol^{-1}\\,cm^{-1}}$ (also line 345 $\\val{s231-ruby-y-cm}\\ \\mathrm{cm^{-1}}$ and line 346 $\\val{s231-ruby-u-cm}\\ \\mathrm{cm^{-1}}$)",
+      "problem": "These three values carry a thousands comma (139,500; 25,000; 18,000) and sit inside math mode. Math mode treats the comma as punctuation. The print shows \"139, 500 L mol⁻¹ cm⁻¹\", \"25, 000 cm⁻¹\" and \"18, 000 cm⁻¹\" with a space after the comma (page 8), and the MathML splits each number: <mn>139</mn><mo>,</mo><mn>500</mn>. A screen reader then reads \"139 comma 500\". si_comma_check.py looks only inside \\SI and \\num, so it reports 0 hits.",
+      "rule": "writer_part4_2026-11-15.md (never a \\val key with a thousands comma inside \\SI; write \\val{key}~\\si{unit}); packet §2 Units",
+      "suggested_fix": "Take the number out of math: $\\varepsilon_\\mathrm{max}={}$\\val{s231-tab-car-eps}~\\si{\\litre\\per\\mole\\per\\centi\\metre}, and \\val{s231-ruby-y-cm}~\\si{\\per\\centi\\metre}, \\val{s231-ruby-u-cm}~\\si{\\per\\centi\\metre}.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s231/compute/ch23/ch23_01.py",
+      "line": 349,
+      "quote": "axa.text(re_x - 10, 1.3, \"vertical\\ntransition\", color=SLATE, ha=\"right\", va=\"center\")",
+      "problem": "In Figure 23.2a the label \"vertical transition\" runs over the y-axis. In both ch23_01_fc.pdf (rendered at 600 dpi) and ch23_01_fc.svg (headless Chrome), \"vertical\" covers the 1.5 tick and its tick label, and \"transition\" crosses the axis spine. A reader cannot read the 1.5 tick.",
+      "rule": "figures_and_accessibility.md §3 (labels must not overlap curves, each other or the axes)",
+      "suggested_fix": "Put the label to the right of the arrow, in the empty area between the arrow and the X curve, for example axa.text(re_x + 4, 1.3, ..., ha=\"left\"). Re-render the figure and look at it.",
+      "confidence": "high"
+    },
+    {
+      "id": "B4",
+      "category": "build",
+      "severity": "should-fix",
+      "file": "sandboxes/s231/src/ch23_01.tex",
+      "line": 308,
+      "quote": "A \\term{$\\pi\\rightarrow\\pi^{*}$ transition} ... An \\term{$\\mathrm{n}\\rightarrow\\pi^{*}$ transition}",
+      "problem": "\\term passes the math as the index sort key, so makeindex files \"n → π* transition\" and \"π → π* transition\" under symbols at the top of the index, before \"charge-transfer transition\" (book_print.idx; index page 14). They do not appear under N and P.",
+      "rule": "formatting.md §1 (index entries generated by \\term); precedent book/src/ch19_01.tex:292",
+      "suggested_fix": "Follow 19.1's form: \\opchemterm{$\\pi\\rightarrow\\pi^{*}$ transition}\\index{pi to pi* transition@$\\pi\\rightarrow\\pi^{*}$ transition} and \\opchemterm{$\\mathrm{n}\\rightarrow\\pi^{*}$ transition}\\index{n to pi* transition@$\\mathrm{n}\\rightarrow\\pi^{*}$ transition}.",
+      "confidence": "high"
+    },
+    {
+      "id": "B5",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s231/src/ch23_01.tex",
+      "line": 20,
+      "quote": "\\begin{figure}[!tb]",
+      "problem": "In print, Figure 23.1 (β-carotene) floats to the top of the left column on page 5. It lands between the chapter opener and the heading \"23.1 Electronic transitions in molecules\", so the reader meets the figure before the section heading and its Key idea. The HTML edition places it after the first paragraph.",
+      "rule": "formatting.md §5 (figures float near their first reference)",
+      "suggested_fix": "Try [!b] so that the figure goes to the foot of the column below the heading, or move the figure block after the second paragraph. Rebuild and check page 5.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B6",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s231/compute/ch23/ch23_01.py",
+      "line": 179,
+      "quote": "Beyond 520 nm the curve is baseline noise around zero. The orange and red light above 520 nm passes.",
+      "problem": "The long description of Figure 23.1 calls the light above 520 nm orange and red. The band from 520 to about 590 nm is green and yellow. The section text (line 358) says that \"the yellow, orange, and red light\" passes, so a reader of the long description gets a different, narrower statement than a reader of the text.",
+      "rule": "figures_and_accessibility.md §5 (the long description gives what a sighted reader takes from the figure)",
+      "suggested_fix": "\"The green, yellow, orange, and red light above 520 nm passes.\" Alternatively, state it as the text does.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B7",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s231/compute/ch23/ch23_01.py",
+      "line": 374,
+      "quote": "wtr.writerow([\"v′ (panel b)\", \"Franck–Condon factor from v″ = 0\", \"line wavenumber/cm⁻¹\", \"R/pm (panel a)\", \"X state E/eV\", \"B state E/eV\"])",
+      "problem": "The CSV behind Figure 23.2 puts two independent data sets in the same rows: v′ with its factor, and an R grid with the two curve energies. In the HTML data table the first column is the row header, so a screen reader announces each curve point, for example R = 240 pm, under the unrelated row header \"v′ 0\". The table passes axe, but the pairing invites a misreading.",
+      "rule": "figures_and_accessibility.md §5 (data table built from the CSV)",
+      "suggested_fix": "If the pipeline allows, write two CSVs, one per panel. If it does not, add a sentence to the long description saying that the table lists the two panels' data side by side and that the rows do not pair a v′ with an R.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B8",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s231/compute/ch23/ch23_01.py",
+      "line": 165,
+      "quote": "for x_, y_ in spec[::4]:                                  # every fourth row, 1 nm apart",
+      "problem": "Figure 23.1 plots all 840 stored points at 0.25 nm spacing. Its CSV and HTML table hold only every fourth point (210 rows, 1 nm apart), yet the HTML heads them \"Data plotted in the figure\".",
+      "rule": "figures_and_accessibility.md §1 (CSV of the plotted data)",
+      "suggested_fix": "Either write all 840 rows (the scroll container keeps the page at 320 px), or say \"every fourth measured point\" in the CSV column header.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B9",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s231/compute/ch23/ch23_01.py",
+      "line": 175,
+      "quote": "\"... through a shoulder near 430 nm ...\", \"falls steeply to near zero by 520 nm\", \"they are negligible below v′ = 10\"",
+      "problem": "Outside my categories. These readings of the data are typed into the long-description strings instead of being computed from the spectrum and the factors. The script computes all the other numbers in those strings.",
+      "rule": "CLAUDE.md hard rule 1",
+      "suggested_fix": "Compute these values (the shoulder position, the wavelength where ε drops below a small threshold, the first v′ with a factor above a threshold), or drop them from the long description.",
+      "confidence": "low"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "checker": "science",
+  "section": "13.4 (In practice box: Bragg's law and X-ray crystallography, Figure 13.12; commit 08266f5)",
+  "rule_hashes": {
+    "work/v2/prompts/checkers.md": "4210bccad23f3099e835cfb08e96574dad7c8f3e0da508fe9189f5e94482fc31",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05ea895c4a9f28b9b6c352079a2ba70cecf7224e4d1c921854",
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb"
+  },
+  "checked": [
+    "Figure geometry (figures/src/ch13_04_bragg.tex): P = B - d sin(theta) u_in and Q = B + d sin(theta) u_out are the feet of the perpendiculars from A; both incident rays start on one wavefront and both diffracted rays end on one; triangles A-P-B and A-Q-B have hypotenuse d and angle theta_B at A opposite the thick legs; the inner theta_B arc (270 to 270 - theta) lies between A-B and A-P; the direct beam and the diffracted beam enclose 2 theta_B; right-angle marks point toward A. The rendered figure (sandbox PDF p. 28) matches the caption and the long description.",
+    "Derivation in the box: path difference d sin(theta_B) in + d sin(theta_B) out = 2d sin(theta_B); n lambda = 2d sin(theta_B), n = 1, 2, ...; 2 theta_B is the angle to the direct beam.",
+    "Numbers re-derived: theta_B = arcsin(1.5405/(2 x 2.821)) = 15.845 deg, 2 theta_B = 31.69 -> 31.7 deg; half of the printed 31.7 is 15.85 deg; sin 15.85 deg = 0.27312 -> 0.2731; 0.15406 nm/(2 x 0.2731) = 0.28206 -> 0.282 nm; a/2 = 5.6402/2 = 2.8201 A = 0.282 nm. The 200 planes of rock salt, a/2 apart, are also the Na+-Cl- nearest-neighbor distance; the 200 line is the strongest (I = 100) in the registry entry.",
+    "Script ch13_04.py rerun in a scratch copy: runs, asserts pass, values s134-br-2th/th/sin/d unchanged.",
+    "History sentences against history.xray-crystallography-bragg-dna-myoglobin: 1913 reflection picture, 1915 Physics prize and its motivation, Franklin's photograph giving Watson and Crick crucial clues (January 1953), Kendrew and co-workers' 1958 three-dimensional model of myoglobin by X-ray analysis; all supported, and the box does not claim a first protein structure.",
+    "Changed sentence 'The condition of Eq. 13.23 also tells us ...': eq-ch13-mat-grating resolves to Eq. 13.23 in the sandbox aux; the following n lambda <= d holds for Eq. 13.23 (not for Bragg's law, where it would be n lambda <= 2d), so the edit removes a real ambiguity.",
+    "Regression: compare.py over ch13 with the eight changelogs, 176 differences, 0 untraced."
+  ],
+  "flags": [
+    {
+      "id": "S1",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "book/compute/out/ch13_04.tex",
+      "line": 107,
+      "quote": "They close two shaded right triangles whose hypotenuse is the spacing d, with the angle θB marked at the top atom.",
+      "problem": "The committed output (and the sandbox copy the build used) is stale: rerunning book/compute/ch13/ch13_04.py (line 357 on) gives 'They close two shaded right triangles whose hypotenuse is the spacing d; inside the left triangle, the angle θB is marked again at the top atom.' Script and output disagree, and the stale wording is ambiguous, since three θB arcs sit at the top atom. All numeric values are unaffected.",
+      "rule": "CLAUDE.md hard rule 1 (values come from the section's script); common.md rule 4",
+      "suggested_fix": "Rerun ch13_04.py to regenerate compute/out/ch13_04.tex in book/ and in the sandbox, then rebuild.",
+      "confidence": "high"
+    }
+  ]
+}

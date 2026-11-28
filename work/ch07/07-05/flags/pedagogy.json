@@ -1,0 +1,148 @@
+{
+  "checker": "pedagogy",
+  "section": "7.5",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "c242c0a5c0e9f09982d0f3472698ebb381ab8918e61cfdbc6fc9609693a0289e",
+    "spec/style_guide.md": "f509b7da681d6e27c1fabf72bbe6b6095e60e4c6435c8eeda2dd7735cb86a0ea",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/checker_pedagogy.md": "2871d506c3a429b4b9163113ddbc6ba42c6b6e51bd9198a2568a3344499c72d1",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v2.md": "9e6dd51c85e253d51087055b43449a613a51938da3a5b1f75f394c82cfce3ed2"
+  },
+  "flags": [
+    {
+      "id": "P1",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s75/src/ch07_05.tex",
+      "line": 362,
+      "quote": "\\step{Your turn} Estimate $\\gamma_\\pm$ of NaCl at \\SI{\\val{s75-yt-b}}{\\mole\\per\\kilo\\gram} from the limiting law, and compare it with the measured \\val{s75-yt-gm}.",
+      "problem": "The Your turn answer is already printed in the text: lines 314-316 give the limiting-law 0.889 against the measured 0.903 for NaCl at 0.0100 mol kg-1, and line 330 gives the 1.6% shortfall. A student who reads the section in order has the answer before the exercise.",
+      "rule": "formatting.md §5 (Worked example: Your turn); checker_pedagogy.md (exercises unambiguous, practice not lookup)",
+      "suggested_fix": "Set the Your turn at a molality the text does not quote (for example 0.00500 or 0.00200 mol kg-1, from the registry rows), or drop the 0.0100 comparison from lines 315-316 and keep only 0.00100 and 0.100 there.",
+      "confidence": "high"
+    },
+    {
+      "id": "P2",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s75/src/ch07_05_exercises.tex",
+      "line": 20,
+      "quote": "Use the Debye--Hückel limiting law to estimate $\\gamma_\\pm$ of NaCl in water at \\SI{\\val{s75-T}}{\\kelvin} at \\SI{\\val{s75-e4-ba}}{\\mole\\per\\kilo\\gram}",
+      "problem": "Part one of E4 (NaCl at 0.100 mol kg-1: law 0.690, measured 0.779, 11% short) is worked in the text at lines 316-317, so the exercise repeats a printed result. P3(a)-(b) at 0.100 mol kg-1 likewise reproduces the text's 2.0 nm and 0.35 kBT (lines 246-249).",
+      "rule": "checker_pedagogy.md (exercises: one idea each, practice the section's math)",
+      "suggested_fix": "Move E4's first molality to one the text does not quote (for example 0.0500 or 0.200 mol kg-1; keep it distinct from P1's 0.0200 and 0.0500), and in P3 use a second molality other than 0.100 mol kg-1 or say that (b) checks the value quoted in the section.",
+      "confidence": "high"
+    },
+    {
+      "id": "P3",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s75/src/ch07_05_exercises.tex",
+      "quote": "\\subsection{The activity of a solute}",
+      "problem": "No exercise or problem practices the subsection on the solute's activity: neither a_B = gamma_B b_B/b° for a neutral solute, nor x_B ≈ b_B M_A, nor the standard state, nor the Gibbs-Duhem link the text claims (lines 158-162). The packet proposed a Gibbs-Duhem problem citing Section 7.1; P3 (ion spacing) took that slot, and the solvent and ions get eight of the nine items.",
+      "rule": "checker_pedagogy.md (the set covers the section's content); packet §10",
+      "suggested_fix": "Add one exercise on the solute's activity on the molality scale (for example, the activity of a dilute neutral solute from a given gamma_B and b_B, and the mole fraction it corresponds to via x_B ≈ b_B M_A), or replace one of the two ion-spacing duplicates with the packet's Gibbs-Duhem problem.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P4",
+      "category": "math-scaffold",
+      "severity": "should-fix",
+      "file": "sandboxes/s75/src/ch07_05.tex",
+      "line": 185,
+      "quote": "Each ion follows Eq.~\\ref{eq-ch07-act-solute} with its own molality, $b_+=\\nu_+b_\\mathrm{B}$ or $b_-=\\nu_-b_\\mathrm{B}$, and its own activity coefficient. Adding the terms collects the two activity coefficients into a single one",
+      "problem": "The step from mu_B = nu+ mu+ + nu- mu- to Eq. 7.(act-salt) is skipped: the student never sees the intermediate line nu+[mu+° + RT ln(gamma+ b+/b°)] + nu-[mu-° + RT ln(gamma- b-/b°)], and the regrouping of the b terms into one logarithm (power rule and product rule in reverse) is not shown; the Math note shows only the gamma part.",
+      "rule": "style_guide.md §5 and §5a (show every step, never skip obvious algebra)",
+      "suggested_fix": "Write the sum of the two ion terms as one display line before 'Adding the terms', then let the Math note carry the regrouping as it does now.",
+      "confidence": "high"
+    },
+    {
+      "id": "P5",
+      "category": "math-scaffold",
+      "severity": "should-fix",
+      "file": "sandboxes/s75/src/ch07_05.tex",
+      "line": 125,
+      "quote": "In a dilute solution the mole fraction is nearly proportional to the molality, $x_\\mathrm{B}\\approx b_\\mathrm{B}M_\\mathrm{A}$",
+      "problem": "The approximation is asserted without its two-step origin (x_B = n_B/(n_A+n_B) ≈ n_B/n_A when n_B ≪ n_A, and n_A = m_A/M_A per mass m_A of solvent), and the next paragraph's split of ln x_B into ln(b° M_A) + ln(b_B/b°) relies on the unstated move of multiplying and dividing by b°. A student who cannot apply log rules loses the thread at both points.",
+      "rule": "style_guide.md §5 (derivations show every step); §5a",
+      "suggested_fix": "Add one clause: 'because x_B = n_B/(n_A+n_B) ≈ n_B/n_A and a kilogram of solvent holds 1/M_A moles of A'; and write x_B = (b°M_A)(b_B/b°) before splitting the logarithm.",
+      "confidence": "high"
+    },
+    {
+      "id": "P6",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s75/src/ch07_05.tex",
+      "line": 248,
+      "quote": "the Coulomb energy of two singly charged ions in water, $e^2/(4\\pi\\varepsilon_0\\varepsilon_\\mathrm{r}r)$",
+      "problem": "e and epsilon_0 are used here for the first time in the book (no earlier chapter in SB has varepsilon_0) and are never defined in words; epsilon_r is defined only in the next paragraph. The exercises (P3) use them again.",
+      "rule": "style_guide.md §5 (every symbol defined right after the equation)",
+      "suggested_fix": "Add 'where e is the elementary charge and epsilon_0 the vacuum permittivity' after the expression.",
+      "confidence": "high"
+    },
+    {
+      "id": "P7",
+      "category": "math-scaffold",
+      "severity": "suggestion",
+      "file": "sandboxes/s75/src/ch07_05.tex",
+      "line": 256,
+      "quote": "This thickness shrinks as the inverse square root of the ionic strength, to \\SI{\\val{s75-dl-2}}{\\nano\\metre} at \\SI{\\val{s75-dl-I2}}{\\mole\\per\\kilo\\gram}. The atmosphere lowers the energy of its ion by roughly the energy of an opposite charge at that distance, which therefore grows as the square root of the ionic strength.",
+      "problem": "Square roots are first used here, before the square-root Math note at line 292, and the 'therefore' hides the reciprocal step (energy ∝ 1/thickness ∝ 1/I^(-1/2) = I^(1/2)). This is also the physical origin of the square root in the limiting law, but the law's subsection never says so, so the student may not connect the two.",
+      "rule": "formatting.md §5a (Math note at the first use of a technique); style_guide.md §5",
+      "suggested_fix": "Show the reciprocal in one clause, and when the law is stated add a clause such as 'the square root is the one found above for the energy of the atmosphere'. Alternatively move the square-root Math note here; the packet placed it at the law, so the clause is the smaller change.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P8",
+      "category": "math-scaffold",
+      "severity": "should-fix",
+      "file": "sandboxes/s75/src/ch07_05.tex",
+      "line": 374,
+      "quote": "neutral molecules dies away roughly as the sixth power of their distance",
+      "problem": "The attraction falls off as the inverse sixth power, not 'as the sixth power'; two sentences later the Coulomb energy is correctly said to fall off 'as the inverse of their distance', so the contrast the box rests on is stated inconsistently for a student unsure of power laws.",
+      "rule": "style_guide.md §5a",
+      "suggested_fix": "'dies away roughly as the inverse sixth power of their distance'.",
+      "confidence": "high"
+    },
+    {
+      "id": "P9",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s75/src/ch07_05.tex",
+      "line": 371,
+      "quote": "At \\SI{\\val{s75-na-b2}}{\\mole\\per\\kilo\\gram} the measured $\\gamma_\\pm$ of NaCl is \\val{s75-na-g2}, about one tenth below 1, and that of $\\mathrm{CaCl_2}$ is \\val{s75-ca-g2}.",
+      "problem": "The two measured values at 0.0100 mol kg-1 (NaCl 0.903, CaCl2 0.729) appear four times each (lines 214-215, 315-316 or 340/357, the Your turn, and here), and the misconception box follows directly on the Worked example that just made the same point with the same numbers ('would pass for dilute in most laboratories').",
+      "rule": "voice_textbook.md §6.5 (saying a thing twice)",
+      "suggested_fix": "In the box, refer back to the Worked example for the ion numbers ('as the Worked example showed') and spend the box on what is new, the range of the force and the neutral solute; or drop the closing sentence of the Worked example.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P10",
+      "category": "math-scaffold",
+      "severity": "suggestion",
+      "file": "sandboxes/s75/src/ch07_05.tex",
+      "line": 53,
+      "quote": "Writing $a_\\mathrm{A}=\\gamma_\\mathrm{A}x_\\mathrm{A}$ in Eq.~\\ref{eq-ch07-act-solvent} and splitting the logarithm gives",
+      "problem": "This is the chapter's first use of ln(xy) = ln x + ln y in this section, but the rule is named only later (line 131). The next paragraph's sign argument (gamma_A > 1 means a higher chemical potential) also rests on ln gamma_A > 0 for gamma_A > 1, which is not said.",
+      "rule": "style_guide.md §5 (name the rule an elementary step uses)",
+      "suggested_fix": "'splitting the logarithm with ln(xy) = ln x + ln y gives'; and in the next paragraph 'When gamma_A > 1, RT ln gamma_A is positive and the solvent has ...'.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P11",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s75/src/ch07_05_solutions.tex",
+      "line": 51,
+      "quote": "lies below the yeast limit and at or below the mold limit, so a real jam keeps most yeasts and molds from growing. Only the molds and yeasts adapted to dry or sugary foods, which grow down to \\val{s75-ip-xlo}--\\val{s75-ip-xhi}, remain a risk.",
+      "problem": "E5(b) tells the student to use the limits in the In practice box, but the solution's conclusion depends on the xerophilic and osmophilic limits (0.60-0.62), which the box does not give; and the upper jam value 0.80 equals the mold limit, so 'could molds grow' has no unambiguous answer from the stated data.",
+      "rule": "style_guide.md §12 (exercises have one unambiguous answer)",
+      "suggested_fix": "Either give the 0.60-0.62 limit in the exercise statement or drop that sentence from the solution, and ask about yeasts (clear-cut) or phrase the mold part as 'at the limit'.",
+      "confidence": "medium"
+    }
+  ]
+}

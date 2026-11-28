@@ -1,0 +1,530 @@
+% Section 15.3 Quantized vibration (Chapter 15 wave, writer draft 2026-11-14, sandbox s153).
+% Every number comes from compute/ch15/ch15_03.py through \val{s153-...}.
+% Long displays are set as aligned lines so that they reflow at 320 px.
+\section{The harmonic oscillator}\label{sec-ch15-oscillator}
+\keyidea{A chemical bond vibrates like a quantum spring, whose energies $(v+\frac{1}{2})h\nu$ rise
+in equal steps from half a step above the bottom of the well, so no molecule ever stops
+vibrating.}
+Hydrogen and deuterium molecules hold their atoms with the same two electrons, and their measured
+vibrations show that their bonds are equally stiff, to within \val{s153-hd-kfpct}\%. Yet
+$\mathrm{D_2}$ vibrates more slowly. Its harmonic frequency, the one that describes the bottom of
+its potential-energy well, is lower than that of $\mathrm{H_2}$ by a factor of
+\val{s153-hd-wnratio3}, close to $2^{1/2}$. Even at absolute zero, where classical physics would let
+both molecules come to rest, a mole of $\mathrm{D_2}$ keeps, in the same harmonic description, about
+$\val{s153-hd-dzpe2}\ \mathrm{kJ}$ less vibrational energy than a mole of $\mathrm{H_2}$. The
+slower vibration is what we expect of a heavier mass on the same spring. The energy that remains at
+absolute zero has no classical counterpart at all, and neither does the difference between the two
+molecules.
+
+Both facts follow from one model, the quantum version of a mass on a spring. We first recall the
+classical spring, show why the bottom of every bond's potential-energy curve looks like one, and
+reduce the two atoms of a bond to a single vibrating mass. The Schrödinger equation of
+Section~\ref{sec-ch14-schrodinger} then allows this spring only a ladder of energies with equal
+steps, starting half a step above the bottom of the well. Its wavefunctions are bells that reach
+past the points where a classical spring turns around. Back with real molecules, the ladder
+reveals the stiffness of every bond, an energy that no cooling removes, and a spread of bond lengths
+that never vanishes, and it resolves the puzzle of the two hydrogen molecules.
+
+\subsection{A spring recalled}
+
+When a block on a spring is pulled a small distance from its position of rest and let go, it feels
+a force back toward that position, and the force grows in proportion to the distance. This is
+\term{Hooke's law},
+\[
+  F=-k_\mathrm{f}x,
+\]
+where $x$ is the displacement from the position of rest and the \term{force constant}
+$k_\mathrm{f}$ measures the stiffness of the spring, in newtons per meter
+($\mathrm{N\,m^{-1}}$). The minus sign says that the force always points back toward $x=0$. The
+work needed to stretch the spring from rest to $x$ is the integral of the opposing force
+$k_\mathrm{f}x$ over the displacement, from $0$ to $x$. Because the derivative of $\frac{1}{2}x^2$
+is $x$ (the power rule run in reverse), this integral is $\frac{1}{2}k_\mathrm{f}x^2$, and the work
+is stored as the potential energy
+\begin{equation}
+  V(x)=\tfrac{1}{2}k_\mathrm{f}x^2,
+  \label{eq-ch15-osc-potential}
+\end{equation}
+a parabola with its minimum at $x=0$. The force is minus the slope of this curve,
+$F=-\mathrm{d}V/\mathrm{d}x$, so a steeper wall pushes back harder.
+
+Newton's second law, mass times acceleration equals force, turns Hooke's law into an equation of
+motion for a block of mass $m$,
+\[
+  m\frac{\mathrm{d}^2x}{\mathrm{d}t^2}=-k_\mathrm{f}x.
+\]
+The block oscillates back and forth as $x=x_\mathrm{tp}\cos\omega t$, where $x_\mathrm{tp}$ is the
+largest displacement and
+\[
+  \omega=\left(\frac{k_\mathrm{f}}{m}\right)^{1/2}.
+\]
+To check this, we differentiate the cosine twice. The first derivative is
+$-\omega x_\mathrm{tp}\sin\omega t$, the second is $-\omega^2x_\mathrm{tp}\cos\omega t=-\omega^2x$,
+and this equals $-(k_\mathrm{f}/m)x$ precisely when $\omega^2=k_\mathrm{f}/m$. A stiffer spring
+oscillates faster, and a heavier block more slowly.
+
+\begin{mathnote}
+In $\cos\omega t$, the angular frequency $\omega$ counts radians per second, while the frequency
+$\nu$ counts complete cycles per second. One cycle is $2\pi$ radians, so $\omega=2\pi\nu$, and one
+period lasts $1/\nu$ (Section~\ref{sec-ch13-waves}). With $\hbar=h/(2\pi)$, the same factor gives
+$\hbar\omega=h\nu$, which is why an energy can be written with either pair.
+\end{mathnote}
+
+The energy of the oscillating block is the sum of its kinetic energy,
+$\frac{1}{2}m(\mathrm{d}x/\mathrm{d}t)^2$, and its potential energy. With the velocity
+$\mathrm{d}x/\mathrm{d}t=-\omega x_\mathrm{tp}\sin\omega t$ from above, the sum is
+\[
+  \tfrac{1}{2}m\omega^2x_\mathrm{tp}^2\sin^2\omega t+\tfrac{1}{2}k_\mathrm{f}x_\mathrm{tp}^2\cos^2\omega t.
+\]
+Replacing $m\omega^2$ by $k_\mathrm{f}$ turns it into
+$\frac{1}{2}k_\mathrm{f}x_\mathrm{tp}^2(\sin^2\omega t+\cos^2\omega t)$
+${}=\frac{1}{2}k_\mathrm{f}x_\mathrm{tp}^2$, the same at every instant, because
+$\sin^2+\cos^2=1$. A classical spring can be set oscillating with any amplitude, so its energy can
+take any value from zero upward.
+
+At $x=\pm x_\mathrm{tp}$, the block stops and reverses, and all its
+energy is potential. These are the \term{turning points}, and for an energy $E$ they lie at
+$x_\mathrm{tp}=(2E/k_\mathrm{f})^{1/2}$. The angular frequency does not depend on the amplitude,
+the property that Section~\ref{sec-ch00-estimates} found for a pendulum with a small swing.
+
+A chemical bond is not a spring, but near the bottom of its potential-energy curve it behaves like
+one. The energy of two bonded atoms falls as they approach from far apart and passes through a
+minimum at the equilibrium bond length $r_\mathrm{e}$. It rises steeply when the atoms are pushed
+closer, a well of the shape that Figure~\ref{fig-ch01-rea-potential} showed for two molecules.
+
+Near its lowest point, every smooth curve looks like a parabola. To see why, we expand the potential
+energy $V(r)$ about the minimum with the Taylor series of
+Eq.~\ref{eq-ch00-est-taylor}, writing $x=r-r_\mathrm{e}$ for the stretch of the bond,
+\begin{eqchain*}
+  V(r)&=V(r_\mathrm{e})+V'(r_\mathrm{e})\,x\eqbreak
+  &\quad+\tfrac{1}{2}V''(r_\mathrm{e})\,x^2+\cdots.
+\end{eqchain*}
+At the minimum the slope $V'(r_\mathrm{e})$ is zero, so the linear term drops out, and for a small
+stretch the quadratic term outweighs all higher ones. Measured from the bottom of the well, the
+potential energy is then $\frac{1}{2}k_\mathrm{f}x^2$ with $k_\mathrm{f}=V''(r_\mathrm{e})$. The force
+constant of a bond is accordingly the curvature of its potential-energy curve at the minimum, and a
+particle that moves in such a parabolic potential is a \term{harmonic oscillator}. The approximation
+holds while the stretch stays small compared with the distance over which the real curve bends away
+from the parabola. In the lowest level, the classical turning point lies \val{s153-ex-frac}\% of the
+bond length from the minimum in HCl and \val{s153-hd-frac-h2}\% in $\mathrm{H_2}$, yet even for HCl the parabola gives the
+zero-point energy to within \val{s153-ex-anh}\% (Example~\ref{ex-ch15-osc-hcl}).
+
+\subsection{Two atoms move as one mass}
+
+In a vibrating molecule both atoms move, not one mass against a fixed wall. We place two atoms of
+masses $m_1$ and $m_2$ on the bond axis, at positions $x_1$ and $x_2$, so that the stretch of the bond
+is $x=x_2-x_1-r_\mathrm{e}$. A stretched bond pulls the atoms toward each other with equal and
+opposite forces, so Newton's law gives
+\[
+  m_1\frac{\mathrm{d}^2x_1}{\mathrm{d}t^2}=k_\mathrm{f}x,\qquad
+  m_2\frac{\mathrm{d}^2x_2}{\mathrm{d}t^2}=-k_\mathrm{f}x.
+\]
+The two forces cancel when added, so the center of mass does not accelerate, and it carries none of
+the vibration. Because $r_\mathrm{e}$ is constant, the acceleration of the stretch is
+$\mathrm{d}^2x_2/\mathrm{d}t^2-\mathrm{d}^2x_1/\mathrm{d}t^2$. Dividing each equation by its mass and
+subtracting the first from the second gives
+\[
+  \frac{\mathrm{d}^2x}{\mathrm{d}t^2}
+  =-k_\mathrm{f}\left(\frac{1}{m_1}+\frac{1}{m_2}\right)x.
+\]
+This is the equation of a single mass on a spring, with a mass $\mu$ defined by
+$1/\mu=1/m_1+1/m_2$. Over a common denominator, $1/m_1+1/m_2=(m_1+m_2)/(m_1m_2)$, and inverting gives
+\begin{equation}
+  \mu=\frac{m_1m_2}{m_1+m_2}.
+  \label{eq-ch15-osc-mu}
+\end{equation}
+This combination is the \term{reduced mass} of the pair, the quantity that set the relative speed of
+two colliding molecules in Eq.~\ref{eq-ch11-cls-vrel}. Here it has a second meaning, the mass with
+which the bond length vibrates. With this mass, a diatomic molecule vibrates with the angular
+frequency
+\begin{equation}
+  \omega=\left(\frac{k_\mathrm{f}}{\mu}\right)^{1/2}.
+  \label{eq-ch15-osc-omega}
+\end{equation}
+
+The two limits that Section~\ref{sec-ch11-collisions} found for a colliding pair now show which of
+the two atoms does most of the moving. We give the masses of atoms in the unified atomic mass unit,
+u, one twelfth of the mass of a carbon-12 atom,
+$m_\mathrm{u}=\val{s153-ex-mu-mu}\times10^{-27}\ \mathrm{kg}$. For two equal masses, $\mu=m/2$; in $\mathrm{H_2}$ it is
+$\val{s153-tab-h2-mu}\ \mathrm{u}$, half the mass of a hydrogen atom. When a light atom is bound to
+a heavy one, $\mu$ approaches the lighter mass. In $\mathrm{H^{35}Cl}$, with masses of
+$\val{s153-rm-mh}\ \mathrm{u}$ and $\val{s153-rm-mcl}\ \mathrm{u}$,
+$\mu=\val{s153-rm-hcl}\ \mathrm{u}$, only \val{s153-rm-pct}\% below the mass of the hydrogen
+atom.
+
+Because the center of mass stays put, each atom moves in inverse proportion to its mass, and
+the hydrogen atom of HCl carries \val{s153-rm-hshare}\% of every stretch while the chlorine atom
+barely stirs. A vibration of HCl is hence nearly the motion of a hydrogen atom against a fixed wall.
+In carbon monoxide neither atom is light, both atoms move, and
+$\mu=\val{s153-rm-co}\ \mathrm{u}$.
+
+\subsection{A ladder of equal steps}
+
+The quantum oscillator is a particle of mass $\mu$ in the potential energy of
+Eq.~\ref{eq-ch15-osc-potential}. Its Hamiltonian (Section~\ref{sec-ch14-operators}) is the kinetic
+energy operator plus this potential energy, so the Schrödinger equation reads
+\[
+  -\frac{\hbar^2}{2\mu}\frac{\mathrm{d}^2\psi}{\mathrm{d}x^2}+\tfrac{1}{2}k_\mathrm{f}x^2\psi=E\psi.
+\]
+An acceptable wavefunction stays finite as $x$ grows in either direction
+(Section~\ref{sec-ch14-born}), and the equation has such solutions only for the energies
+\begin{eqchain}
+  E_v&=\left(v+\tfrac{1}{2}\right)\hbar\omega\eqbreak
+  &=\left(v+\tfrac{1}{2}\right)h\nu,
+  \label{eq-ch15-osc-energy}
+\end{eqchain}
+where $v=0,1,2,\ldots$ is the vibrational quantum number and $\nu=\omega/(2\pi)$ is the classical frequency of the
+same spring. The quantum number counts the whole steps $h\nu$ above the lowest level, and it also
+counts the nodes of the wavefunction. The full solution is long, and we state the result;
+Derivation~\ref{der-ch15-osc-ground} checks the lowest level.
+
+The levels form a ladder with rungs equally spaced by $h\nu$. In the box of
+Section~\ref{sec-ch15-box}, the walls stay put, the levels rise as $n^2$, and the gaps between
+neighbors widen as $2n+1$. The walls of a parabola move apart as the energy rises, giving the
+higher levels more room, and the spacing stays the same. The oscillator takes up and gives off energy only in whole steps $h\nu$, the steps that Einstein gave
+the oscillators of a solid (Section~\ref{sec-ch13-discrete}). The quantum oscillator has exactly
+these steps and adds one feature, a lowest level half a step above the bottom of the well. That
+offset shifts every level alike, so it leaves every step unchanged, and with the steps Einstein's
+account of how a solid takes up heat.
+
+The lowest level, $E_0=\frac{1}{2}h\nu$, is the zero-point energy of the
+oscillator\index{zero-point energy!harmonic oscillator}, and for the
+reason Section~\ref{sec-ch15-box} gave for the box, a particle confined by the well cannot be at
+rest; here the least energy it can keep is exactly $\frac{1}{2}h\nu$. For $\mathrm{H_2}$, one step is
+$h\nu=\val{s153-lad-hnu-m}\times10^{\val{s153-lad-hnu-e}}\ \mathrm{J}$, and the zero-point energy of
+$\val{s153-lad-e0-m}\times10^{\val{s153-lad-e0-e}}\ \mathrm{J}$ per molecule amounts to
+$\val{s153-lad-e0m3}\ \mathrm{kJ\,mol^{-1}}$. In this harmonic description, a mole of hydrogen keeps
+that much vibrational energy at absolute zero.
+
+Like the nitrogen molecule in a flask of Section~\ref{sec-ch15-box}, an everyday spring has steps
+far too small to notice. For a block of \SI{\val{s153-lab-g}}{\gram} on a spring with
+$k_\mathrm{f}=\val{s153-lab-k}\ \mathrm{N\,m^{-1}}$, one step is
+$h\nu=\val{s153-lab-hnu-m}\times10^{\val{s153-lab-hnu-e}}\ \mathrm{J}$. Only the light atoms and
+stiff bonds of a molecule make the steps matter.
+
+\begin{derivation}{Checking the lowest state}\label{der-ch15-osc-ground}We assume the parabolic
+potential $V=\frac{1}{2}k_\mathrm{f}x^2$ and a particle of mass $\mu$, and we
+test the trial function $\psi=\mathrm{e}^{-ax^2}$, a bell centered at $x=0$. The positive constant
+$a$ sets its width. The trial function is finite everywhere and dies away
+on both sides; a negative $a$ would make it grow without limit and is excluded.
+
+By the chain rule, with the inner function $-ax^2$ and its derivative $-2ax$,
+\[
+  \frac{\mathrm{d}\psi}{\mathrm{d}x}=-2ax\,\mathrm{e}^{-ax^2}.
+\]
+Differentiating again by the product rule, with the derivative $-2a$ of the factor $-2ax$ and the
+derivative $-2ax\,\mathrm{e}^{-ax^2}$ of the exponential,
+\begin{eqchain*}
+  \frac{\mathrm{d}^2\psi}{\mathrm{d}x^2}
+  &=-2a\,\mathrm{e}^{-ax^2}\eqbreak
+  &\quad+(-2ax)(-2ax)\,\mathrm{e}^{-ax^2}\eqbreak
+  &=(4a^2x^2-2a)\,\psi.
+\end{eqchain*}
+Inserting this into the Schrödinger equation gives
+\begin{eqchain*}
+  -\frac{\hbar^2}{2\mu}(4a^2x^2-2a)\,\psi
+  &+\tfrac{1}{2}k_\mathrm{f}x^2\psi\eqbreak
+  &=E\psi.
+\end{eqchain*}
+The exponential is never zero, so we may divide by $\psi$ and collect the terms in $x^2$,
+\[
+  \left(\tfrac{1}{2}k_\mathrm{f}-\frac{2\hbar^2a^2}{\mu}\right)x^2+\frac{\hbar^2a}{\mu}=E.
+\]
+The right side is a constant, while the left side changes with $x$ unless the bracket vanishes. The
+trial function therefore solves the equation only if $2\hbar^2a^2/\mu=\frac{1}{2}k_\mathrm{f}$, that
+is, $a^2=\mu k_\mathrm{f}/(4\hbar^2)$. With $k_\mathrm{f}=\mu\omega^2$ from
+Eq.~\ref{eq-ch15-osc-omega}, $a^2=\mu^2\omega^2/(4\hbar^2)$, and the positive root is
+\[
+  a=\frac{\mu\omega}{2\hbar}.
+\]
+The mass and the stiffness fix the width of the bell. What remains of the equation is the
+energy,
+\[
+  E=\frac{\hbar^2a}{\mu}=\frac{\hbar^2}{\mu}\,\frac{\mu\omega}{2\hbar}=\tfrac{1}{2}\hbar\omega,
+\]
+which is $E_0$ of Eq.~\ref{eq-ch15-osc-energy}. The units agree. The constant $a$ has units of
+$\mathrm{kg\,s^{-1}\,J^{-1}\,s^{-1}}$ ${}=\mathrm{kg\,s^{-2}\,J^{-1}}$ ${}=\mathrm{m^{-2}}$, because
+$\mathrm{J}=\mathrm{kg\,m^2\,s^{-2}}$, so $ax^2$ is a pure number, as an exponent must be, and
+$\hbar\omega$ has units of $\mathrm{J\,s}\times\mathrm{s^{-1}}=\mathrm{J}$.
+\end{derivation}
+
+\subsection{A bell that reaches past the turning points}
+
+The wavefunctions are best written with the scaled displacement $y=x(\mu\omega/\hbar)^{1/2}$, which
+measures the displacement in units of the ground state's turning point. That turning point lies
+where $\frac{1}{2}k_\mathrm{f}x_\mathrm{tp}^2=\frac{1}{2}\hbar\omega$, that is, at
+$x_\mathrm{tp}^2=\hbar\omega/k_\mathrm{f}=\hbar/(\mu\omega)$. The turning points of level $v$ lie at $y=\pm(2v+1)^{1/2}$. With
+the constant $a$ of Derivation~\ref{der-ch15-osc-ground}, $ax^2=y^2/2$, and the normalized ground
+state is
+\begin{equation}
+  \psi_0=\left(\frac{\mu\omega}{\pi\hbar}\right)^{1/4}\mathrm{e}^{-y^2/2}.
+  \label{eq-ch15-osc-psi0}
+\end{equation}
+
+\begin{mathnote}
+The ground state is a Gaussian, the bell of Section~\ref{sec-ch12-liquids}, and in fact the Gaussian
+wavefunction $(2\pi\sigma^2)^{-1/4}\exp(-x^2/(4\sigma^2))$ of Eq.~\ref{eq-ch14-bor-gauss} with
+$\sigma^2=\hbar/(2\mu\omega)$, because then $x^2/(4\sigma^2)=x^2\mu\omega/(2\hbar)$ ${}=y^2/2$ and
+$(2\pi\sigma^2)^{-1/4}=(\mu\omega/(\pi\hbar))^{1/4}$. Section~\ref{sec-ch14-born} has hence already
+normalized it.
+\end{mathnote}
+
+Since $x=(\hbar/(\mu\omega))^{1/2}y$, a step $\mathrm{d}x$ equals
+$(\hbar/(\mu\omega))^{1/2}\,\mathrm{d}y$, and the probability density of the ground state per unit of
+$y$ is $(\mu\omega/(\pi\hbar))^{1/2}(\hbar/(\mu\omega))^{1/2}\mathrm{e}^{-y^2}$
+${}=\pi^{-1/2}\mathrm{e}^{-y^2}$.
+The next two wavefunctions are
+\begin{align*}
+  \psi_1&=\left(\frac{\mu\omega}{\pi\hbar}\right)^{1/4}\times2^{1/2}\,y\,\mathrm{e}^{-y^2/2},\\
+  \psi_2&=\left(\frac{\mu\omega}{\pi\hbar}\right)^{1/4}\\
+  &\quad\times2^{-1/2}\,(2y^2-1)\,\mathrm{e}^{-y^2/2}.
+\end{align*}
+
+Each wavefunction is a polynomial in $y$ of degree $v$ times the same Gaussian. Up to constant
+factors the polynomials are the \term{Hermite polynomials}, which the solution of the Schrödinger
+equation produces one by one. Each of these polynomials crosses zero $v$ times, so $\psi_v$ has
+$v$ nodes (Section~\ref{sec-ch15-box}). The node of $\psi_1$ lies at the center, and those of $\psi_2$
+at $y=\pm2^{-1/2}$.
+
+The polynomial and the Gaussian divide the work of shaping each wavefunction between them. The polynomial sets the nodes and the
+oscillations between the turning points, while the Gaussian, which falls faster than any polynomial
+rises, makes every wavefunction die away beyond them. The ground state, with no node at all, is the
+smoothest bell that the well allows.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch15_03_levels}{\val{s153-fig1-alt}}{\val{s153-fig1-long}}
+  \caption{The levels of a harmonic oscillator are equally spaced, each adds a node, and every
+  wavefunction reaches past the classical turning points. Potential energy $V=\frac{1}{2}k_\mathrm{f}x^2$
+  (dashed parabola) in units of $\hbar\omega$ against the scaled displacement $y$; each level from
+  $v=0$ to \val{s153-fig-vmax} is a horizontal line ending at the turning points (dots), and each solid curve is the
+  wavefunction $\psi_v$ drawn on its own level as a baseline, its height to an arbitrary scale.
+  Computed for a harmonic oscillator.}
+  \label{fig-ch15-osc-levels}
+\end{figure}
+
+\begin{mathnote}
+A function with $f(-y)=f(y)$ is even, like $y^2$; a function with $f(-y)=-f(y)$ is odd, like $y$.
+The product of an even and an odd function is odd, while the product of two even or of two odd
+functions is even ($y\times y=y^2$). Over a range symmetric about zero, the integral of an odd
+function vanishes, because its two halves are equal in size and opposite in sign.
+\end{mathnote}
+
+The wavefunctions of Figure~\ref{fig-ch15-osc-levels} alternate between even and odd. The Gaussian
+is even, and the Hermite polynomials of even $v$ contain only even powers of $y$, while those of odd
+$v$ contain only odd powers, so $\psi_0$ and $\psi_2$ are even and $\psi_1$ is odd. This parity
+gives two results about the oscillator without any calculation. The probability density $|\psi_v|^2$, a product of two even or of two odd functions, is even in every
+level, so $x|\psi_v|^2$ is odd, and the mean displacement
+$\langle x\rangle=\int_{-\infty}^{\infty}x|\psi_v|^2\,\mathrm{d}x$
+(Section~\ref{sec-ch14-operators}) is zero. In a parabolic well, the average bond length is hence the same in
+every level; in a real well, which is softer on the stretched side, it grows with $v$. The product
+$\psi_0\psi_1$ is odd as well, so its integral vanishes and the two wavefunctions are orthogonal.
+
+Each wavefunction in Figure~\ref{fig-ch15-osc-levels} continues past the parabola, where a
+classical spring of the same energy cannot go, into the classically forbidden region of
+Section~\ref{sec-ch15-tunneling}. The reason is the one given there for a wall. Inside the well
+the wavefunction bends back toward the axis and oscillates, and beyond a turning point it bends
+away from it, so that only a decaying tail keeps it finite. Because $\psi$ and its slope must
+continue smoothly through the turning point, where $\psi$ is not zero, the wavefunction leaks past
+it and dies away in the forbidden region instead of ending there.
+
+In the ground state, the probability of finding the oscillator beyond its turning points, at
+$|y|>1$, follows from the density $\pi^{-1/2}\mathrm{e}^{-y^2}$ per unit of $y$ found above. The two
+tails are equal, so the probability is
+\[
+  \frac{2}{\pi^{1/2}}\int_1^\infty\mathrm{e}^{-y^2}\,\mathrm{d}y,
+\]
+an integral that has no formula in elementary functions. Evaluated numerically, it is
+\val{s153-pb0}\%. In the level $v=1$, the share falls to \val{s153-pb1}\%, and at $v=\val{s153-vbig}$
+to about \val{s153-pb15}\%.
+
+A classical spring has a probability density too, set by how long it lingers in each stretch of its
+path. It moves slowly near the turning points and fast through the center, and its density,
+$1/[\pi(x_\mathrm{tp}^2-x^2)^{1/2}]$, rises without limit toward the ends
+(\ref{chl-ch15-osc-classical}). The quantum ground state does the opposite
+(Figure~\ref{fig-ch15-osc-classical}a). Its density is largest at the center, where the classical
+spring is least likely to be found, \val{s153-q0} against \val{s153-c0} per unit of $y$. A vibrating
+molecule in its lowest level is accordingly not a small classical spring, but rather a bell of
+probability centered at the bottom of the well.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch15_03_classical}{\val{s153-fig2-alt}}{\val{s153-fig2-long}}
+  \caption{The quantum ground state is most likely found at the center, a classical spring near its
+  turning points, and at large $v$ the two agree on average. Probability density per unit of the
+  scaled displacement $y$, against $y$: (a) the ground state (solid) and the classical density of an oscillator with
+  the same energy (dashed); (b) the same for $v=\val{s153-vbig}$. Dotted lines mark the classical
+  turning points, and the shaded regions beyond them are classically forbidden. Computed for a
+  harmonic oscillator.}
+  \label{fig-ch15-osc-classical}
+\end{figure}
+
+At high levels the quantum density oscillates about the classical one, as
+Figure~\ref{fig-ch15-osc-classical}b shows for $v=\val{s153-vbig}$. It has
+\val{s153-pb15-peaks} peaks between the turning points at $y=\pm\val{s153-vbig-tp}$. The peaks are
+lowest at the center and highest near the turning points, and the classical curve runs through
+their middle. Averaged over a few peaks, the quantum density follows the classical one, as the
+correspondence principle of Section~\ref{sec-ch15-box} requires for large quantum numbers.
+
+\subsection{Molecules that never stop vibrating}
+
+Real molecules supply the numbers through the vibrational constants measured from their spectra.
+Among these constants is the harmonic wavenumber $\tilde\nu$ of each diatomic molecule, in
+reciprocal centimeters (Section~\ref{sec-ch13-waves}), the value that describes the parabola at the
+bottom of its well. The frequency follows
+as $\nu=c\tilde\nu$, and with the reduced mass, Eq.~\ref{eq-ch15-osc-omega} turns it into a force
+constant.
+
+\begin{example}{How stiff is the bond in HCl, and how far does it stretch at absolute zero?}\label{ex-ch15-osc-hcl}The harmonic wavenumber of $\mathrm{H^{35}Cl}$, deduced from its vibrational spectrum, is
+$\tilde\nu=\val{s153-wn-hcl}\ \mathrm{cm^{-1}}$, and its equilibrium bond length is
+$r_\mathrm{e}=\SI{\val{s153-ex-re}}{\pico\metre}$. The atoms have masses of
+$\val{s153-ex-mh}\ \mathrm{u}$ ($\isotope{1}{H}$) and
+$\val{s153-ex-mcl}\ \mathrm{u}$ ($\isotope{35}{Cl}$). Calculate the force constant of the
+bond, the zero-point energy per molecule and per mole, and the classical turning point of the
+ground state as a fraction of the bond length.
+
+\step{Method} The reduced mass of the pair follows from Eq.~\ref{eq-ch15-osc-mu} with the two
+atomic masses. The frequency is
+$\nu=c\tilde\nu$, with $c$ in centimeters per second because $\tilde\nu$ is in reciprocal
+centimeters; then $\omega=2\pi\nu$, and squaring Eq.~\ref{eq-ch15-osc-omega} gives
+$k_\mathrm{f}=\mu\omega^2$. The zero-point energy is $\frac{1}{2}h\nu$, and the ground-state turning
+point lies where $\frac{1}{2}k_\mathrm{f}x_\mathrm{tp}^2=\frac{1}{2}\hbar\omega$, so
+$x_\mathrm{tp}^2=\hbar/(\mu\omega)$.
+
+\step{Answer} The reduced mass is
+\begin{eqchain*}
+  \mu&=\frac{\val{s153-ex-mh}\times\val{s153-ex-mcl}}{\val{s153-ex-mu-den}}\ \mathrm{u}\eqbreak
+  &=\val{s153-ex-mu-u}\ \mathrm{u}\eqbreak
+  &=\val{s153-ex-mu-kg-m}\times10^{\val{s153-ex-mu-kg-e}}\ \mathrm{kg}.
+\end{eqchain*}
+The frequency and the angular frequency are
+\begin{align*}
+  \nu&=(\val{s153-ex-c-m}\times10^{\val{s153-ex-c-e}}\ \mathrm{cm\,s^{-1}})\\
+  &\quad\times(\val{s153-wn-hcl}\ \mathrm{cm^{-1}})\\
+  &=\val{s153-ex-nu-m}\times10^{\val{s153-ex-nu-e}}\ \mathrm{s^{-1}},\\
+  \omega&=2\pi\nu=\val{s153-ex-om-m}\times10^{\val{s153-ex-om-e}}\ \mathrm{s^{-1}}.
+\end{align*}
+Since $\mathrm{kg\,s^{-2}}=\mathrm{N\,m^{-1}}$, the force constant is
+\begin{eqchain*}
+  k_\mathrm{f}&=(\val{s153-ex-mu-kg-m}\times10^{\val{s153-ex-mu-kg-e}}\ \mathrm{kg})\eqbreak
+  &\quad\times(\val{s153-ex-om2-m}\times10^{\val{s153-ex-om2-e}}\ \mathrm{s^{-2}})\eqbreak
+  &=\val{s153-ex-kf}\ \mathrm{N\,m^{-1}}.
+\end{eqchain*}
+
+One step of the ladder is
+$h\nu=(\val{s153-h-m}\times10^{\val{s153-h-e}}\ \mathrm{J\,s})$
+${}\times(\val{s153-ex-nu-m}\times10^{\val{s153-ex-nu-e}}\ \mathrm{s^{-1}})$
+${}=\val{s153-ex-hnu-m}\times10^{\val{s153-ex-hnu-e}}\ \mathrm{J}$, so the zero-point energy is
+$E_0=\val{s153-ex-e0-m}\times10^{\val{s153-ex-e0-e}}\ \mathrm{J}$ per molecule. Multiplied by
+$N_\mathrm{A}$, it is $\val{s153-ex-e0m}\ \mathrm{kJ\,mol^{-1}}$. With
+$\mu\omega=\val{s153-ex-muom-m}\times10^{\val{s153-ex-muom-e}}\ \mathrm{kg\,s^{-1}}$,
+\begin{eqchain*}
+  x_\mathrm{tp}^2&=\frac{\val{s153-hbar-m}\times10^{\val{s153-hbar-e}}\ \mathrm{J\,s}}
+  {\val{s153-ex-muom-m}\times10^{\val{s153-ex-muom-e}}\ \mathrm{kg\,s^{-1}}}\eqbreak
+  &=\val{s153-ex-x2-m}\times10^{\val{s153-ex-x2-e}}\ \mathrm{m^2},
+\end{eqchain*}
+and $x_\mathrm{tp}=\SI{\val{s153-ex-xtp}}{\pico\metre}$, which is \val{s153-ex-frac}\% of the bond
+length. Even at absolute zero, the bond length of HCl is not sharp but spread about $r_\mathrm{e}$
+over a range of this size, and a measurement finds the bond beyond the turning points with a
+probability of \val{s153-pb0}\%. One period, $1/\nu$, lasts about \SI{\val{s153-ex-period}}{\femto\second}, inside the
+range of \val{s153-vib-lo}--\SI{\val{s153-vib-hi}}{\femto\second} for a molecular vibration given in
+Section~\ref{sec-ch00-units}.
+
+We used the harmonic wavenumber rather than the position of the measured line, because the parabola
+is what our model describes. The real well is slightly lopsided, and its zero-point energy is \val{s153-ex-anh}\% lower than the harmonic value.
+
+\vspace{4pt}
+\step{Your turn} Carbon monoxide, $\isotope{12}{C}\isotope{16}{O}$, has the harmonic wavenumber
+$\val{s153-wn-co}\ \mathrm{cm^{-1}}$, with atomic masses of $\val{s153-rm-mc}\ \mathrm{u}$
+and $\val{s153-yt-mo}\ \mathrm{u}$. Calculate the force constant of its bond. [Answer:
+$k_\mathrm{f}=\val{s153-yt-kf}\ \mathrm{N\,m^{-1}}$]
+\end{example}
+
+The same steps for eight diatomic molecules give Table~\ref{tab-ch15-osc-molecules}. Stiff bonds and
+light atoms give high frequencies and large zero-point energies. Hydrogen has the largest harmonic
+zero-point energy of all, $\val{s153-lad-e0m3}\ \mathrm{kJ\,mol^{-1}}$, because its reduced mass is
+the smallest. Iodine has the smallest, $\val{s153-i2-e0p}\ \mathrm{kJ\,mol^{-1}}$, because its
+atoms are heavy and its bond is soft. Carbon monoxide shows that the two effects compete. Its bond
+is \val{s153-yt-ratio} times stiffer than that of HCl, yet its frequency is lower, because its
+reduced mass is \val{s153-co-muratio} times larger.
+
+\begin{table*}[!t]
+  \centering
+  \caption{Light atoms and stiff bonds give the highest vibrational frequencies and the largest
+  zero-point energies, and in every molecule but iodine one vibrational step is many times
+  $k_\mathrm{B}T$ at room temperature. Reduced mass, frequency, force constant, zero-point energy per
+  mole, and the ratio of the step $h\nu$ to $k_\mathrm{B}T$ at \SI{\val{s153-T}}{\kelvin}, for the most
+  common isotopic form of each molecule and for $\mathrm{D_2}$.}
+  \label{tab-ch15-osc-molecules}
+  \tablefont
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    Molecule & $\mu$/u & $\nu$/($10^{\val{s153-tab-pow}}$ Hz) & $k_\mathrm{f}$/($\mathrm{N\,m^{-1}}$)
+      & $N_\mathrm{A}E_0$/($\mathrm{kJ\,mol^{-1}}$) & Ratio $h\nu/(k_\mathrm{B}T)$\\
+    \midrule
+    H$_2$ & \val{s153-tab-h2-mu} & \val{s153-tab-h2-nu} & \val{s153-tab-h2-kf} & \val{s153-tab-h2-e0} & \val{s153-tab-h2-r}\\
+    D$_2$ & \val{s153-tab-d2-mu} & \val{s153-tab-d2-nu} & \val{s153-tab-d2-kf} & \val{s153-tab-d2-e0} & \val{s153-tab-d2-r}\\
+    HF & \val{s153-tab-hf-mu} & \val{s153-tab-hf-nu} & \val{s153-tab-hf-kf} & \val{s153-tab-hf-e0} & \val{s153-tab-hf-r}\\
+    HCl & \val{s153-tab-hcl-mu} & \val{s153-tab-hcl-nu} & \val{s153-tab-hcl-kf} & \val{s153-tab-hcl-e0} & \val{s153-tab-hcl-r}\\
+    CO & \val{s153-tab-co-mu} & \val{s153-tab-co-nu} & \val{s153-tab-co-kf} & \val{s153-tab-co-e0} & \val{s153-tab-co-r}\\
+    N$_2$ & \val{s153-tab-n2-mu} & \val{s153-tab-n2-nu} & \val{s153-tab-n2-kf} & \val{s153-tab-n2-e0} & \val{s153-tab-n2-r}\\
+    O$_2$ & \val{s153-tab-o2-mu} & \val{s153-tab-o2-nu} & \val{s153-tab-o2-kf} & \val{s153-tab-o2-e0} & \val{s153-tab-o2-r}\\
+    I$_2$ & \val{s153-tab-i2-mu} & \val{s153-tab-i2-nu} & \val{s153-tab-i2-kf} & \val{s153-tab-i2-e0} & \val{s153-tab-i2-r}\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{Computed for harmonic oscillators from nuclide masses and the
+  measured harmonic wavenumbers $\tilde\nu$, with $\nu=c\tilde\nu$, $k_\mathrm{f}=\mu(2\pi\nu)^2$ and
+  $E_0=\frac{1}{2}h\nu$.}
+\end{table*}
+
+The last column compares one vibrational step with the thermal energy $k_\mathrm{B}T$, which at
+\SI{\val{s153-T}}{\kelvin} (\SI{\val{s153-theta}}{\degreeCelsius}) is
+$\val{s153-kT-m}\times10^{\val{s153-kT-e}}\ \mathrm{J}$. For every molecule but iodine, the step is
+\val{s153-tab-rmin} to \val{s153-tab-rmax} times larger. Collisions at room temperature then rarely
+supply such a step, because the share of molecules with that much energy to spare falls off
+exponentially once $h\nu\gg k_\mathrm{B}T$ (Section~\ref{sec-ch13-discrete}). Nearly all these
+molecules therefore sit in $v=0$ and keep their zero-point energy, the same at room temperature as at
+absolute zero.
+
+Nitrogen, with a ratio of \val{s153-tab-n2-r}, explains what Section~\ref{sec-ch02-heatcap} found,
+that its stiff bond hardly takes up energy near room temperature. Iodine,
+with a ratio near 1, is the exception; its soft bond and heavy atoms let collisions excite its
+vibration at room temperature (\ref{prc-ch15-osc-iodine}). The atoms of a crystal keep vibrating
+about their places at absolute zero, as Section~\ref{sec-ch04-thirdlaw} noted, for the same reason
+as these bonds.
+
+\subsection{Same spring, different masses}
+
+With the reduced mass and the ladder of levels in hand, we can resolve the puzzle of the two
+hydrogen molecules. The potential energy of a molecule is set by its electrons and by the charges of
+its nuclei. In the standard approximation, in which the electrons adjust at once to every position
+of the much heavier nuclei, the masses of the nuclei do not enter it. $\mathrm{H_2}$ and
+$\mathrm{D_2}$, with the same charges and the same two electrons, therefore share one
+potential-energy curve and one force constant. The force constants of
+Table~\ref{tab-ch15-osc-molecules} confirm this. They are $\val{s153-tab-h2-kf}$ and
+$\val{s153-tab-d2-kf}\ \mathrm{N\,m^{-1}}$, a difference of \val{s153-hd-kfpct}\%, and the two
+measured equilibrium bond lengths, \val{s153-hd-re-h2} and \SI{\val{s153-hd-re-d2}}{\pico\metre},
+agree as closely.
+
+The reduced masses, by contrast, differ by a factor of \val{s153-hd-muratio}. With the same
+$k_\mathrm{f}$,
+Eq.~\ref{eq-ch15-osc-omega} gives a frequency ratio of
+$(\mu_{\mathrm{D_2}}/\mu_{\mathrm{H_2}})^{1/2}=\val{s153-hd-muratio}^{1/2}=\val{s153-hd-sqrtmu}$,
+in good agreement with the ratio of the measured harmonic wavenumbers, \val{s153-hd-wnratio}. The
+heavier molecule sits lower in the same well, and its zero-point energy,
+$\val{s153-tab-d2-e0}\ \mathrm{kJ\,mol^{-1}}$, lies $\val{s153-hd-dzpe}\ \mathrm{kJ\,mol^{-1}}$
+below that of $\mathrm{H_2}$. Its turning points lie closer together as well, because the bell of
+Eq.~\ref{eq-ch15-osc-psi0} narrows as $\mu\omega$ grows. In the ground state, the classical turning
+point of $\mathrm{H_2}$ lies \SI{\val{s153-hd-xtp-h2}}{\pico\metre} from the minimum,
+\val{s153-hd-frac-h2}\% of its equilibrium bond length, and that of $\mathrm{D_2}$ \SI{\val{s153-hd-xtp-d2}}{\pico\metre},
+or \val{s153-hd-frac-d2}\%. Deuterium accordingly vibrates more slowly, with a narrower spread of
+bond lengths, in a bond that is just as stiff.
+
+\begin{misconception}
+\textit{A common reading of the lower vibrational frequency of $\mathrm{D_2}$ is that its bond is
+less stiff than that of $\mathrm{H_2}$.}
+The force constants are equal, and the frequency is lower only because the mass that vibrates is
+larger. A frequency alone says nothing about the stiffness of a bond until it is combined with the
+reduced mass, as in Example~\ref{ex-ch15-osc-hcl}, because the frequency is inversely proportional
+to the square root of that mass. Replacing hydrogen by deuterium changes how the molecule moves in
+its well, not the well itself.
+\end{misconception}

@@ -1,0 +1,110 @@
+{
+  "checker": "numbers",
+  "section": "Chapter 26 (version 2, sandbox sandboxes/v2c26)",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05ea895c4a9f28b9b6c352079a2ba70cecf7224e4d1c921854",
+    "work/v2/prompts/checkers.md": "4210bccad23f3099e835cfb08e96574dad7c8f3e0da508fe9189f5e94482fc31",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "spec/formatting.md": "cac7f46d71128147999ee9be698ff968e8bcbb2cd57bd2ce297b814ad2c87421",
+    "work/v2/decisions.md": "874794a355cf865b76eceb97b4adb52d38e10b275c2a0e48c22bdde6d037f087"
+  },
+  "notes": "Scripts ch26_01-03.py rerun in a scratch copy of the sandbox (with a copy of book/compute/out): compute/out/ch26_0*.tex byte-identical to the sandbox's; all five figure CSVs identical to the sandbox's and to v1. All 536 \\val keys used in src/ch26*.tex are defined. Regression (compare.py against v1): 76 differences, 0 untraced. Every changed value checked against its full-precision source; the arithmetic of every changed printed step redone by hand. Registry entry history.sackur-tetrode-lives: ages 34 (1880-09-28 to 1914-12-17) and 17 (first paper 1912, born 1895) follow from the stated sources. The flags below are all consequences of the D24 rounding: the results are right at full precision, but several printed steps no longer reproduce from the numbers printed beside them, and one chained site was missed.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c26/src/ch26_01_solutions.tex",
+      "line": 12,
+      "quote": "$\\ln q=[70.88]$ ... $\\ln N=[54.75]$ ... $\\ln Q=N(\\ln q-\\ln N+1)=N\\times[17.12]$",
+      "problem": "The printed step does not add up: 70.88 - 54.75 + 1 = 17.13, but the solution prints 17.12 (the full-precision 70.878 - 54.755 + 1 = 17.123). v1 printed 17.13, which matched its own step; the D24 change makes the shown arithmetic look wrong to a student.",
+      "rule": "formatting.md section 7 (D24) and section 10 (the steps with every number from the script)",
+      "suggested_fix": "Print ln q and ln N with three decimals (70.878, 54.755) so the step gives 17.123, printed 17.12; or print the bracket as 17.123.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c26/src/ch26_02_solutions.tex",
+      "line": 26,
+      "quote": "$S_\\mathrm{m}=\\SI{[154.846]}{...}-\\SI{[19.14]}{...}=\\SI{[135.70]}{...}$",
+      "problem": "A subtraction printed with a result that its operands do not give: 154.846 - 19.14 = 135.706, i.e. 135.71, but the solution prints 135.70 (full precision 154.846 - 19.1437 = 135.702). The answer line repeats 135.70.",
+      "rule": "formatting.md section 7 (D24) and section 10",
+      "suggested_fix": "Print the subtracted change in part (c) with a guard figure (19.144, from 8.314 x 2.3026 = 19.144), so 154.846 - 19.144 = 135.702, printed 135.70.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c26/src/ch26_03.tex",
+      "line": 252,
+      "quote": "$q_\\mathrm{T}(\\mathrm{I})=[1.17]\\times10^{[9]}$ ... the translational factor is $q_\\mathrm{T}(\\mathrm{I})/2^{3/2}=[4.15]\\times10^{[8]}$",
+      "problem": "Example 26.3: 1.17 x 10^9 / 2^{3/2} = 4.14 x 10^8, not the printed 4.15 x 10^8 (full precision 1.1730 x 10^9 / 2.8284 = 4.147 x 10^8). The change s263-we-qtr 4.14 -> 4.15 makes this step disagree with the number printed just before it.",
+      "rule": "formatting.md section 7 (D24); changelog row PC-031/D24 for ex-ch26-equ-iodine",
+      "suggested_fix": "Print q_T(I) with a guard figure, 1.173 x 10^9, as the Example already does for Theta_R (0.05377).",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c26/src/ch26_03_solutions.tex",
+      "line": 37,
+      "quote": "$q_\\mathrm{T}(\\mathrm{Cl})=[1.08]\\times10^{[9]}$, and the ratio ... is $[3.83]\\times10^{[8]}$ ... $[3.83]\\times10^{[8]}\\times[5.093]^2/([2990]\\times[3.14])={}[1.0588]\\times10^{[6]}$",
+      "problem": "Solution of P26 chlorine (prc-ch26-equ-chlorine): 1.08 x 10^9 / 2^{3/2} = 3.82 x 10^8, not the printed 3.83 x 10^8 (full 1.0843 x 10^9 / 2.8284 = 3.834 x 10^8); and the printed counting step gives 1.0581 x 10^6, not the printed guard-figure 1.0588 x 10^6. Both follow from the change s263-p3-qtr 3.82 -> 3.83 and s263-p3-count 1.06 -> 1.0588.",
+      "rule": "formatting.md section 7 (D24) and section 10",
+      "suggested_fix": "Print q_T(Cl) as 1.084 x 10^9; for the count, either print its inputs with the guard figures that reproduce 1.0588 (q_R 2991.1, q_V 3.1396) or accept the fourth-figure difference and say the guard figures are carried from the script.",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c26/src/ch26_03_solutions.tex",
+      "line": 60,
+      "quote": "$K=[3.19]\\times10^{[-3]}/[16.00]{}=[1.99]\\times10^{[-4]}$ ... Answer: $K$ smaller by a factor of [16.00], $[1.99]\\times10^{[-4]}$",
+      "problem": "D24 not applied at a site the changed Example K feeds: s263-p4-K is still computed from the printed K (K_we_print / 16.00, ch26_03.py:727). At full precision K/q_E^2 = 3.1928 x 10^-3 / 16.000 = 1.9955 x 10^-4, which rounds to 2.00 x 10^-4, not 1.99 x 10^-4. The changelog's nine PC-031 sites do not include it.",
+      "rule": "formatting.md section 7 (D24: a printed value is never fed back into a later calculation)",
+      "suggested_fix": "Compute s263-p4-K from K_we and print 2.00 x 10^-4; to keep the shown division consistent, print the Example's K here with a guard figure (3.193 x 10^-3 / 16.00 = 1.996 x 10^-4).",
+      "confidence": "medium"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c26/src/ch26_03.tex",
+      "line": 267,
+      "quote": "$=[1.895]\\times10^{[5]}$ ... $RT=[8.314]$, $\\Delta E_0/RT=[17.899]$ ... The tabulated value is $[3.08]\\times10^{[-3]}$, [4]\\% lower",
+      "problem": "Three smaller mismatches between printed operands and printed results in Example 26.3: 4.15 x 10^8 x 4.000^2 / (9300 x 3.77) = 1.894 x 10^5 (printed 1.895); 148.82 / 8.314 = 17.900 (printed 17.899, from the full R); 1 - 3.08/3.19 = 3.4%, which reads as 3% (printed 4%, from 1 - 3.0761/3.1928 = 3.7%). Also q_R printed as 9300, which by the trailing-zeros convention of section 7 reads as four figures, while the value is 9299.",
+      "rule": "formatting.md section 7 (D24; trailing zeros count as significant)",
+      "suggested_fix": "Leave the full-precision results; if the editor wants every shown step to check by hand, print q_R as 9299 and RT as 8.3145, and the gap as 3.7% or 'about 4%'.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c26/compute/ch26/ch26_01.py",
+      "line": 42,
+      "quote": "Where a worked step prints its inputs, the printed result is computed from the printed (rounded) inputs.",
+      "problem": "The docstring states the v1 chaining rule that the v2 edit (D24) reverses at s261-p1 and s261-p2. Likewise stale value comments in ch26_03.py: lines 230 (# 9290; prints 9300), 232 (# 308.7; prints 308.6), 654 (# 1.005; prints 1.006), 655 (# 16.123; prints 16.124), 665 (# 46.153; prints 46.154), 695 (# 0.3511 K; prints 0.3510). No printed value is affected.",
+      "rule": "formatting.md section 7 (D24)",
+      "suggested_fix": "Update the docstring sentence to the D24 rule and the six comments to the printed values.",
+      "confidence": "high"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "work/v2/changelog/ch26.md",
+      "quote": "ch26_03.tex:464–469; compute/ch26/ch26_03.py:469 (`s263-h-RT`) | `s263-h-RT` 8.315 → 8.314, the same RT as the Example (asserted equal)",
+      "problem": "s263-h-RT is not printed anywhere in the chapter, in v1 or v2; it only feeds s263-h-tr (12.47, unchanged). The row reads as a text change at ch26_03.tex:464–469 that did not happen.",
+      "suggested_fix": "Say in the row that the key is internal (not printed) and that no printed value changes.",
+      "confidence": "high"
+    }
+  ]
+}

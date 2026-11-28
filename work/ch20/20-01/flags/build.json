@@ -1,0 +1,96 @@
+{
+  "checker": "build",
+  "section": "20.1",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "build",
+      "severity": "should-fix",
+      "file": "sandboxes/s201/src/ch20_opener.tex",
+      "line": 5,
+      "quote": "20  Larger molecules and electronic-structure calculatio",
+      "problem": "Outside my section (the orchestrator's opener stub): in print the chapter title runs past the right edge of the garnet band and is cut off after \"calculatio\" (printed page 10 of the short book, first page of Chapter 20). The log reports it: \"Overfull \\hbox (26.74208pt too wide) in paragraph at lines 5--5\" in src/ch20_opener.tex. Chapter 19's opener has the same fault (95.2 pt).",
+      "rule": "formatting.md §11 (chapter band); figures_and_accessibility.md §7",
+      "suggested_fix": "Let the band title wrap to a second line, or shorten the chapter title; this belongs to the chapter opener, not to Section 20.1.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s201/postprocess_html.py",
+      "quote": "<mrow><mn>1</mn><mo>⁢</mo><msub><mi mathvariant=\"normal\">b</mi><mn>1</mn></msub></mrow>",
+      "problem": "As the writer noted, in the HTML MathML every orbital label written $1\\mathrm{b}_1$ has an invisible times (U+2062) between the numeral and the letter (29 labels on Ch20.S1.html, for example Ch20.T1.m3). That marks the label as the product 1 × b₁. Most speech engines say nothing for U+2062 and read it as \"1 b sub 1\", but braille and semantic tools get a product. The print MathML (book_print-luamml-mathml.html, \\mml 8) has no invisible times: just mn 1, msub(b, 1). I did not test with a screen reader.",
+      "rule": "figures_and_accessibility.md §7 (MathML for assistive technology); packet §9 (labels read sensibly)",
+      "suggested_fix": "Keep the chapter-wide source form. In postprocess_html.py, remove the operator between a numeral and an upright a/b with a subscript: replace <mn>(\\d)</mn><mo>⁢</mo>(<msub><mi mathvariant=\"normal\">[ab]</mi>) with <mn>\\1</mn>\\2. Better still, wrap the label as one token, for example <mi mathvariant=\"normal\">1b</mi> with the subscript.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B3",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s201/html/Ch20.S1.html",
+      "quote": "<mn>104.5</mn><mtext>&nbsp;</mtext><mi class=\"ltx_unit\" mathvariant=\"normal\">°</mi>",
+      "problem": "In the HTML edition, LaTeXML's siunitx puts a full no-break space between an angle and its degree sign: it renders as \"104.5 °\" and \"92.1 °\" in the Figure 20.2 caption and as \"cos(104.48 °)\" in Example 20.1. Print sets 104.5° with no space. This page has 7 of them and the merged book HTML 171, so the cause is the build, not this section.",
+      "rule": "formatting.md §7 (numbers and units; the two editions should agree)",
+      "suggested_fix": "In postprocess_html.py, drop the <mtext> space before <mi class=\"ltx_unit\" ...>°</mi>, or map \\degree to no space in the LaTeXML siunitx setup.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B4",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s201/compute/ch20/ch20_01.py",
+      "quote": "s201-fig-walsh-long: \"Schematic with qualitative energies in arbitrary units. ... at both, the curves keep the order 1b1, 3a1, 1b2, 2a1 from the top.\"",
+      "problem": "The long description of Figure 20.2 has 165 words, above the 50–150 the rule gives. Its content is right: I checked every curve, line style and marker against the rendered PDF and SVG.",
+      "rule": "figures_and_accessibility.md §5",
+      "suggested_fix": "Cut about 15 words. For example, drop the repeat \"which at the linear end is the A p orbital along the axis bonded to both hydrogen atoms\", since the linear-end labels are already described.",
+      "confidence": "low"
+    },
+    {
+      "id": "B5",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s201/figures/src/ch20_01_walsh.tex",
+      "quote": "H–A–H angle, θ",
+      "problem": "The x-axis label of Figure 20.2 has no unit in quantity-calculus form; the degree sign sits on each tick label (90° ... 180°). The y-axis is correctly unitless (arbitrary units).",
+      "rule": "figures_and_accessibility.md §3 (axes in quantity-calculus form)",
+      "suggested_fix": "\"H–A–H angle, θ/°\" with plain tick numbers 90, 120, 150, 180.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B6",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s201/compute/ch20/ch20_01.py",
+      "line": 238,
+      "quote": "if k == \"1b1\":                                      # above its level, clear of 3a1 below",
+      "problem": "In Figure 20.1 the description of 1b1 (\"O 2p lone pair, out of plane\") sits above its level, while the other three descriptions sit below theirs. A reader who learns the below-the-level pattern from the lower levels may read the line under 1b1 as belonging to 1b1. The labels do not overlap, and the long description and data table give the right pairing.",
+      "rule": "figures_and_accessibility.md §3 (labels unambiguous)",
+      "suggested_fix": "Put the description on the same line as the label, after the value (for example \"1b₁  12.6 eV  O 2p lone pair, out of plane\"), or place every description above its level.",
+      "confidence": "low"
+    },
+    {
+      "id": "B7",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s201/src/ch20_01_solutions.tex",
+      "line": 4,
+      "quote": "$f_\\mathrm{s}=-\\cos\\theta/(1-\\cos\\theta)$",
+      "problem": "In print (P20.1 solution, first lines of Solutions, page 15 of the short book) TeX breaks this inline formula inside the parentheses, after \"(1 −\", and \"cos θ)\" starts the next line.",
+      "rule": "formatting.md §6 (equations, typography)",
+      "suggested_fix": "Protect the parenthesis from a break, for example $f_\\mathrm{s}=-\\cos\\theta/\\mbox{$(1-\\cos\\theta)$}$, or let the editor reflow the sentence after the final print build.",
+      "confidence": "medium"
+    }
+  ]
+}

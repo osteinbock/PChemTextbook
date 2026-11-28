@@ -1,0 +1,47 @@
+% Energy profile of a single reversible step (Section 10.4). Schematic, not to scale: no numbers.
+% One message: the forward and reverse activation energies are the heights of one barrier seen
+% from the two sides, and their difference is the energy of reaction.
+\documentclass[border=3pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,
+  ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{unicode-math}
+\setmathfont{FiraMath-Regular.otf}% sans math, letters from the label font (OS 2026-11-11)
+\setmathfont[range=it/{latin,Latin}]{texgyreheros-italic.otf}
+\setmathfont[range=up/{latin,Latin,num}]{texgyreheros-regular.otf}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{garnet}{HTML}{782F40}
+\definecolor{steel}{HTML}{2E6DA4}
+\definecolor{dgold}{HTML}{946A00}
+\definecolor{slate}{HTML}{2C2A29}
+\definecolor{slateB}{HTML}{565554}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,color=slate,
+  arr/.style={line width=1.1pt,{Stealth[length=4.5pt,width=4pt]}-{Stealth[length=4.5pt,width=4pt]}},
+  ref/.style={line width=0.6pt,slateB,dash pattern=on 1.2pt off 1.6pt}]
+  % axes
+  \draw[line width=0.7pt,-{Stealth[length=5pt,width=4pt]}] (0,-0.35) -- (0,3.75);
+  \draw[line width=0.7pt,-{Stealth[length=5pt,width=4pt]}] (0,-0.35) -- (6.6,-0.35);
+  \node[rotate=90,anchor=south] at (-0.05,1.7) {Energy};
+  \node[anchor=north] at (3.3,-0.4) {Progress of the reaction};
+  % reference levels (dotted): reactants extended right, top of the barrier, products extended right
+  \draw[ref] (1.65,0) -- (6.35,0);
+  \draw[ref] (1.2,3.0) -- (5.75,3.0);
+  \draw[ref] (5.2,1.6) -- (6.35,1.6);
+  % the profile
+  \draw[line width=1.4pt,garnet] (0.2,0) -- (1.65,0)
+    .. controls (2.3,0) and (2.4,3.0) .. (2.95,3.0)
+    .. controls (3.5,3.0) and (3.8,1.6) .. (4.6,1.6) -- (5.2,1.6);
+  \node[anchor=south] at (0.62,0.03) {reactants};
+  \node[anchor=north] at (4.8,1.55) {products};
+  \node[anchor=south] at (2.95,3.05) {top of the barrier};
+  % the two activation energies and their difference
+  \draw[arr,garnet] (1.45,0.03) -- (1.45,2.97);
+  \node[garnet,anchor=east] at (1.38,1.5) {$E_\mathrm{a,f}$};
+  \draw[arr,steel] (5.55,1.63) -- (5.55,2.97);
+  \node[steel,anchor=west] at (5.62,2.3) {$E_\mathrm{a,r}$};
+  \draw[arr,dgold] (6.15,0.03) -- (6.15,1.57);
+  \node[dgold,anchor=west,align=left] at (6.22,0.8) {$E_\mathrm{a,f}-E_\mathrm{a,r}$};
+\end{tikzpicture}
+\end{document}

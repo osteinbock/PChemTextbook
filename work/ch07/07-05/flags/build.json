@@ -1,0 +1,72 @@
+{
+  "checker": "build",
+  "section": "7.5",
+  "rule_hashes": {
+    "agents/checker_build.md": "2CF99A0FBD52EF4A26DFC5BC5F3631AD508A1EFEFB6B6C853DB49883A0D13233",
+    "spec/figures_and_accessibility.md": "4BB1E6F654D03FB2D1864D9CDAC101280EDAEBC4A5BBA06533EEC51B60EF408A",
+    "spec/formatting.md": "13178699CB3DCD9C3DC3067257A3D3B86CF72D667F9FACABCF855FC84EBE5BD0",
+    "work/prompts/checker_common_v2.md": "9E6DD51C85E253D51087055B43449A613A51938DA3A5B1F75F394C82CFCE3ED2"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s75/compute/ch07/ch07_05.py",
+      "line": 317,
+      "quote": "ax.text(0.598, -0.192, \"limiting law, $|z_+z_-|=1$\", color=GARNET, ha=\"right\", va=\"center\",",
+      "problem": "In Figure 7.2 (ch07_05_dh.pdf and .svg) the solid NaCl limiting-law line runs straight through the first letters of its own label \"limiting law, |z+z-| = 1\" (the line at x = 0.37 sits at y = -0.189, inside the label's box centered at -0.192). Seen in the 300 and 900 dpi renders of the figure PDF and on print page 99. The blue label \"limiting law,\" also ends with its comma touching the dashed line.",
+      "rule": "figures_and_accessibility.md §3 (labels must not overlap curves)",
+      "suggested_fix": "Move the |z+z-| = 1 label clear of its line, for example slightly higher and further right so that it sits fully above the line between the NaCl dots at 0.32 and 0.45 (the area below the line is taken by the CaCl2 squares), or rotate it along the line; nudge the |z+z-| = 2 label left by about 0.01 so the comma clears the dashed line. Render and look again.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s75/src/ch07_05.tex",
+      "line": 236,
+      "quote": "contributes $\\tfrac12(\\val{s75-qe-mg}\\times2^2$ ${}+\\val{s75-qe-mg}\\times2^2)\\ \\mathrm{mol\\,kg^{-1}}$",
+      "problem": "The reflow split falls inside a pair of parentheses, so each piece has an unmatched bracket and LaTeXML cannot parse it: build_html.ps1 reports 'Warning:not_parsed ... MathParser failed to match rule Anything at ch07_05.tex; line 236 col 19' and 'col 50'. The HTML math is then marked ltx_math_unparsed (flat token list, no structure for screen readers). The same happens in Example 7.1 at line 348 ('$I=\\tfrac12(\\val{s75-ex-ba}\\times2^2$ ${}+\\val{s75-ex-bCla}\\times1^2)\\ \\mathrm{mol\\,kg^{-1}}$', warnings at line 348 col 5 and col 43). These are the build's only 4 LaTeXML warnings.",
+      "rule": "formatting.md (split long inline chains at relation signs); figures_and_accessibility.md §7",
+      "suggested_fix": "Split only at relation signs and keep each bracket pair in one piece: '$\\tfrac12(\\val{s75-qe-mg}\\times2^2+\\val{s75-qe-mg}\\times2^2)\\ \\mathrm{mol\\,kg^{-1}}$ ${}=\\SI{...}$' and the same for line 348; rebuild and rerun the 320 px reflow check (both pieces are short enough to fit).",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "notation",
+      "severity": "should-fix",
+      "file": "sandboxes/s75/src/ch07_05_solutions.tex",
+      "line": 15,
+      "quote": "By Eq.~\\ref{eq-ch07-act-ionic} with $b=\\SI{\\val{s75-e2-b}}{\\mole\\per\\kilo\\gram}$:",
+      "problem": "Outside my categories: the solutions write molality as a bare b (E7.2 lines 15-22, E7.4 line 35 'I=b', P7.1 lines 66 and 74, P7.3 line 94 '2b moles'), while notation.md reserves bare b for the van der Waals constant and writes molality b_B; the section text itself uses b_B. In print the clash is visible on the same solutions page (p. 117), where P5.10 uses b as the van der Waals constant just above E7.1-E7.4.",
+      "rule": "notation.md §3 (b_B molality; a, b van der Waals constants)",
+      "suggested_fix": "Write b_B (or b_\\mathrm{NaCl} etc.) in these solutions, as the section text does.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B4",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s75/compute/ch07/ch07_05.py",
+      "line": 330,
+      "quote": "w.writerow([\"Salt\", \"Molality/(mol kg-1)\", \"Square root of I/b°\", \"Measured gamma_pm\", \"log10 gamma_pm, measured\", \"log10 gamma_pm, limiting law\"])",
+      "problem": "The CSV headers become the header row of the HTML data table, where a screen reader announces 'gamma underscore p m' and 'kg-1'. Chapter 5's CSV uses a plain word ('phi'), which reads better.",
+      "rule": "figures_and_accessibility.md §5",
+      "suggested_fix": "Use words or Unicode in the headers, for example \"Molality/(mol kg⁻¹)\", \"Mean activity coefficient\", \"log10 of mean activity coefficient, measured\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "B5",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s75/compute/ch07/ch07_05.py",
+      "line": 324,
+      "quote": "ax.set_ylabel(\"$\\\\log_{10}\\\\,\\\\gamma_\\\\pm$\")",
+      "problem": "The y-axis label of Figure 7.2 is a bare symbol, while the rule asks for the name spelled out with the symbol (the x-axis does this). The limiting-law lines are drawn at lw=1.0, below the 1.2-1.6 pt range for data series (lines 311-312). The alt text is 179 characters, over the guide's ~150.",
+      "rule": "figures_and_accessibility.md §3 (axes, line widths), §5 (alt text length)",
+      "suggested_fix": "Label the axis \"Log of mean activity coefficient, log10 γ±\" (or similar); draw the two lines at 1.2 pt; shorten the alt text, for example by dropping \"Graph of the logarithm of\" to \"Graph of log10 of\".",
+      "confidence": "medium"
+    }
+  ]
+}

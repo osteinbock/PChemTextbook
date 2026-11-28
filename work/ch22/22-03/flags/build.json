@@ -1,0 +1,108 @@
+{
+  "checker": "build",
+  "section": "22.3",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06",
+    "spec/voice_textbook.md": "b3ccdfd48e042615",
+    "spec/style_guide.md": "c48f883626382b81",
+    "spec/formatting.md": "ce643c2e2a1f3d7f",
+    "spec/notation.md": "4535883afcbe83ff",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2",
+    "agents/checker_build.md": "366e13353647409f",
+    "agents/flag_schema.json": "68668c2407e70d56",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc33"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "build",
+      "severity": "should-fix",
+      "file": "sandboxes/s223/src/ch22_03.tex",
+      "line": 377,
+      "quote": "${}=\\val{s223-cl-area}\\ \\mathrm{cm^{-1}}$",
+      "problem": "The key s223-cl-area holds \"19,470\" and is set in plain math mode, where the comma is punctuation: the print edition reads \"= 19, 470 cm−1\" (book_print.pdf, page 7, pymupdf text: '66.03 = 19, 470 cm−1') and the MathML splits it into <mn>19</mn><mo>,</mo><mn>470</mn> (html/Ch22.S3.html). si_comma_check.py misses this because the key is not inside \\SI.",
+      "rule": "formatting.md §7 (commas for thousands, 12,400); packet §2 comma rule",
+      "suggested_fix": "Close the math before the number: \"${}={}$\\val{s223-cl-area}~$\\mathrm{cm^{-1}}$\" (or \"\\val{s223-cl-area}~\\si{\\per\\centi\\metre}\"), so that the number is set as text.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "build",
+      "severity": "should-fix",
+      "file": "sandboxes/s223/src/ch22_03_solutions.tex",
+      "line": 60,
+      "quote": "$\\tilde{\\nu}_\\mathrm{e}^2/4x_\\mathrm{e}\\tilde{\\nu}_\\mathrm{e}=\\val{s223-p5-Dm-cm}\\ \\mathrm{cm^{-1}}$",
+      "problem": "Same as B1 in the solution of P22.5: s223-p5-Dm-cm holds \"38,796\" inside plain math mode and prints \"= 38, 796 cm−1\" (book_print.pdf, page 11) and splits in MathML (html/Chx4.Sx1.html).",
+      "rule": "formatting.md §7; packet §2 comma rule",
+      "suggested_fix": "End the math before \\val{s223-p5-Dm-cm} and set the unit with ~\\si{\\per\\centi\\metre} or a separate $\\mathrm{cm^{-1}}$.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "build",
+      "severity": "should-fix",
+      "file": "sandboxes/s223/src/ch22_03_solutions.tex",
+      "line": 85,
+      "quote": "${}=\\val{s223-c1-area}\\ \\mathrm{cm^{-1}}$",
+      "problem": "Same as B1 in the solution of C22.1: s223-c1-area holds \"28,330\" inside plain math mode and prints \"= 28, 330 cm−1\" (book_print.pdf, page 11) and splits in MathML (html/Chx4.Sx1.html).",
+      "rule": "formatting.md §7; packet §2 comma rule",
+      "suggested_fix": "\"${}={}$\\val{s223-c1-area}~\\si{\\per\\centi\\metre}\".",
+      "confidence": "high"
+    },
+    {
+      "id": "B4",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s223/compute/ch22/ch22_03.py",
+      "quote": "zero at 66.0",
+      "problem": "In Figure 22.2 the label \"zero at 66.0\" runs past the right edge of the axes, and the right spine crosses through \"66.0\" (seen in figures/ch22_03_birge.pdf at 10x zoom and in the SVG rendered by Chrome).",
+      "rule": "figures_and_accessibility.md §3 (labels must not overlap curves, each other or the axes)",
+      "suggested_fix": "Move the label left (for example right-aligned so it ends near v + ½ = 80) or lower it inside the axes, then render again.",
+      "confidence": "high"
+    },
+    {
+      "id": "B5",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s223/src/ch22_03.tex",
+      "line": 42,
+      "quote": "The harmonic wavenumber of $\\mathrm{H^{35}Cl}$ is\n$\\tilde{\\nu}_\\mathrm{e}=\\SI{\\val{s223-hcl-we}}{\\per\\centi\\metre}$",
+      "problem": "The print line \"The harmonic wavenumber of H35Cl is ν̃e =\" is stretched with wide gaps (log: Underfull \\hbox (badness 10000) in paragraph at lines 42--52 of ch22_03.tex; page 4, left column, bottom), because the long unbreakable math piece goes to the next line.",
+      "suggested_fix": "Let the equation break at the relation sign (\"$\\tilde{\\nu}_\\mathrm{e}$ ${}=\\SI{…}{…}$\") or reword so the value starts the line.",
+      "confidence": "high"
+    },
+    {
+      "id": "B6",
+      "category": "notation",
+      "severity": "suggestion",
+      "file": "sandboxes/s223/compute/ch22/ch22_03.py",
+      "quote": "v = 0 (Figure 22.1); v + ½ and ΔG̃(v + ½) (Figure 22.2 axis labels)",
+      "problem": "Outside my categories: the vibrational quantum number v is upright in both figures, while the text, the captions and the D0/hc label in Figure 22.2 set quantity symbols italic. The packet's plain-Unicode rule concerns the tilde letters; v itself can be italic.",
+      "rule": "figures_and_accessibility.md §3 (axis labels in quantity-calculus form, italic quantity symbols); formatting.md §6",
+      "suggested_fix": "Set v italic (mathtext $v$ or fontstyle='italic' on the v) in the level label and the axis labels, keeping G̃ and ν̃ as plain Unicode.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B7",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s223/compute/ch22/ch22_03.py",
+      "quote": "v + 1/2,\"Spacing from the fit to measured levels, Delta G/cm-1\",Fitted straight line/cm-1",
+      "problem": "The Birge CSV headers, shown as the HTML data-table headers, use ASCII stand-ins (Delta G, cm-1, 1/2) that a screen reader reads as \"cm minus 1\" or \"cm dash 1\"; the book's other CSVs write Unicode (for example ch10_04_plot.csv: cm³ molecule⁻¹ s⁻¹).",
+      "rule": "figures_and_accessibility.md §5 (literal Unicode, no shortcuts)",
+      "suggested_fix": "\"v + ½\", \"Spacing from the fit to measured levels, ΔG̃/cm⁻¹\", \"Fitted straight line/cm⁻¹\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "B8",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s223/compute/ch22/ch22_03.py",
+      "quote": "s223-fig1-long (164 words); s223-fig2-alt (166 characters)",
+      "problem": "Figure 22.1's long description is 164 words, above the 50–150 range, and Figure 22.2's alt text is 166 characters, above the about-150 guide. Both are accurate against the rendered figures and CSVs.",
+      "rule": "figures_and_accessibility.md §5",
+      "suggested_fix": "Trim a clause from each, for example \"which, extended, encloses an area close to the dissociation energy\" → \"whose extension encloses about the dissociation energy\".",
+      "confidence": "high"
+    }
+  ]
+}

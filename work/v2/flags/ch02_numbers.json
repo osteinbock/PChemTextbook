@@ -1,0 +1,48 @@
+{
+  "checker": "numbers",
+  "section": "2 (whole chapter, version 2 edit, sandbox sandboxes/v2c02)",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "05672ad60e3a7705ffdcfc4f38324076048aed66c4989a512f2f097447c54ba2",
+    "spec/formatting.md": "cac7f46d71128147999ee9be698ff968e8bcbb2cd57bd2ce297b814ad2c87421",
+    "spec/notation.md": "9dbec84246290b168810166024f03ca155f2a5ee6de2186585ce7f37759c146a",
+    "spec/figures_and_accessibility.md": "f0953a02d23e0c7aa88ec031aa548494f85091e37971942430fe509aeb4982cb",
+    "process_diary_v2.md": "a284682945e0243277ec89a71656e4c006cad7921edaf6bc7298a126b3f2dbd3",
+    "work/v2/decisions.md": "874794a355cf865b76eceb97b4adb52d38e10b275c2a0e48c22bdde6d037f087",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05ea895c4a9f28b9b6c352079a2ba70cecf7224e4d1c921854",
+    "work/v2/prompts/checkers.md": "4210bccad23f3099e835cfb08e96574dad7c8f3e0da508fe9189f5e94482fc31",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/v2/changelog/ch02_s1.md": "d7d2cd9e4efa0a385e23dbec49f696638481fb14562ec4d6bc5d86147015c441",
+    "work/v2/changelog/ch02.md": "e70e4d38ceb71ff3c3037e0fa0187064758f68ad3581e7bab214e3036c1d84bf",
+    "work/v2/triage/ch02.md": "c4a62eac696a227d427c4fe65686f59d31782c75157b7ca9fefa49a13bdcf38c",
+    "work/v2/letter/ch02.md": "9a63a938728fe882661592c919c11f9cc4c5c360fb5be82f22d5b50737433d44"
+  },
+  "checks_done": [
+    "All five ch02 compute scripts rerun in a scratch copy of the sandbox (compute, registry, figures): exit 0, all asserts pass, compute/out/ch02_0[1-5].tex byte-identical to the sandbox's.",
+    "compute/out against v1.0: only s23-ex-dU 55.1 -> 55.0, s24-qe-Tf 278.4 -> 278.44, s24-qe-dT 9.8 -> 9.71 changed; s23-ex-q4 66.67, s23-ex-wmag4 11.64, s24-qe-dT2 9.7 added. All as the changelog (PC-031, D24) states.",
+    "Hand checks: 66.67 - 11.64 = 55.03 -> 55.0 kJ (n = 2.00 mol justifies three figures); 0.887^0.2857 = 0.9663; 288.15 K x 0.9663 = 278.44 K; 288.15 - 278.44 = 9.71 K; independent USSA 1976 recomputation gives T_f = 278.445 K.",
+    "No other file in the sandbox book uses s23-ex-*, s24-qe-* or quotes 55.1 kJ, 278.4 K or 9.8 K.",
+    "Registry: sandbox registry/data.json identical to v1.0.",
+    "No hand-typed number in any added or changed text (word diff of all 16 ch02 source files); new text uses only existing \\val keys.",
+    "Problem-solution pairs: v1 28 practice + 10 challenges, v2 30 + 10; every item has its solution, in the same order. Renumbering matches the changelog (cap-slope P2.16 -> P2.18, adi-n2 P2.21 -> P2.23, idealcoef P2.24 -> P2.26, ocean P2.26 -> P2.28); no hand-typed P2./C2. references in the book source; the letter cites v1 numbers as it says.",
+    "Table 2.2 note (PC-708): (Cp - Cv)/R from the table values is He 1.000, Ar 1.005, N2 1.004, CO2 1.023, so 'equals R or slightly exceeds it' holds for every row.",
+    "Letter numbers: exact constant-kappa ocean result -4.51 mL vs estimate -4.52 mL confirmed; dry-ice pellet about 0.1% of the 0.496 L volume change confirmed (0.0200 mol CO2, solid density about 1.56 g/mL).",
+    "Regression: compare.py, Chapter 2, concatenated changelogs ch02_s1.md + ch02.md: 43 differences, 0 untraced."
+  ],
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c02/src/ch02_04.tex",
+      "line": 364,
+      "quote": "Air that rises further cools by about \\SI{\\val{s24-qe-dT2}}{\\kelvin} for every additional kilometer",
+      "problem": "The key reuses the first-kilometer drop (9.71 K) for 'every additional kilometer'. In the same model (USSA 1976 pressures, R/Cp,m = 2/7) the parcel cools by 9.59 K from 1 to 2 km and 9.48 K from 2 to 3 km, so the next kilometer rounds to 9.6 K. The rounded 9.7 is still fair as 'about'. v1 linked this sentence to the same first-kilometer drop, so the change follows D24 correctly; this is a precision note, not a regression.",
+      "rule": "formatting.md §7 (computed values carried at full precision; the text states what the number is)",
+      "suggested_fix": "None needed. If the editor wants the sentence to match its claim exactly, the script could compute the 1-to-2 km drop for this key.",
+      "confidence": "low"
+    }
+  ]
+}

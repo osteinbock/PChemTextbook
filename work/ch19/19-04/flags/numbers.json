@@ -1,0 +1,104 @@
+{
+  "checker": "numbers",
+  "section": "19.4",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch19/19-04/packet.md": "cdb9b897ee2b257c8841f2190819d5f86ff35c067d52a24ee6159870d6d013d2",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "summary": "Script rerun with python -I on a scratch copy of compute/registry.py, compute/ch19/ch19_04.py and registry/data.json: exit 0, compute/out/ch19_04.tex and ch19_04_ionic.csv byte-identical to the sandbox, SVG identical apart from random clip-path ids. Every \\val key used exists (21 computed keys are unused, harmless). No hand-typed data value in the .tex files (only exponents, counts, 1/2, the year 1934). Every printed chain was recomputed from the printed inputs (Mulliken table and differences, Pauling HF and HCl, debye and eR, all eight percentages, Example 19.1 and Your turn, the beta fit and HCl prediction, NaCl and LiF energy balances, crossing distances, P19.1-P19.6, C19.1-C19.3): all agree except N2. No writer registry additions. Registry-check findings: N5 handled in the Figure 19.1 caption (mu_0 or mu_e as the database lists them), adequate; N7 not used, Pauling taught from stored D_0 differences, adequate; chi_M(Cl) = 8.291 from the printed 12.968 and 3.613 (exact mean 8.2905, half-up) against the registry agent's 8.290 from the unrounded I(Cl): consistent with the printed-inputs rule and stated in the table note, all downstream values (Delta chi 1.115 and 5.447, beta test) follow from it and the HCl prediction (0.155, 0.949 D, 13%) is unchanged by the last digit; acceptable. Shared values: D_0(HF) 566.6 kJ/mol and 5.872 eV, D_0(H2) 432.1, D_0(N2) 941.6 as 19.1 and 19.3; D_0(F2) 154.5 as 19.3; 96.485 kJ/mol per eV and e = 1.602e-19 C as Chapters 13-20; E_ea(H) 0.754 eV as 18.2; dipoles printed nowhere else; HCl bond length 127.5 pm (CCCBDB 1.275 A) against 127.46 pm in 15.3 and 127.4552 pm in 16.3 (Huber-Herzberg r_e), and HF 91.7 pm against 91.68 pm in 15.3 and 91.7 pm in 18.3: the same values at different precision, no conflict. Ionization energies differ in precision from 18.3 (N4). si_comma_check: 0 hits. Split display and inline lines in the PDF (Eqs. 19.1, 19.3, Pauling excess, Delta chain, Example 19.1 conversions, Coulomb energy, solutions P19.1-C19.3): every factor present.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s194/compute/ch19/ch19_04.py",
+      "line": 88,
+      "quote": "val.add(\"s194-e-man\", \"1.602\")  ...  eR_cm = num(sig(1.602 * R_m / 10, 4))  ...  eR_kcl_cm = num(sig(1.602 * R_kcl_m, 4))",
+      "problem": "The mantissa of e is typed by hand in three places (lines 88, 232, 313) and only guarded by an assert. The printed e (Example 19.1, P19.5 solution) and the products 1.469e-29 and 4.273e-29 C m therefore come from a typed constant, not from constants.e. The values are correct.",
+      "rule": "CLAUDE.md hard rule 1; checker_numbers.md (no hand-typed numbers)",
+      "suggested_fix": "E_MAN = val.add(\"s194-e-man\", fx(E * 1e19, 3)) and use num(E_MAN) in lines 232 and 313, as ch13_02.py and ch14_03.py do.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s194/src/ch19_04.tex",
+      "line": 351,
+      "quote": "$D_0(\\mathrm{CO})=\\SI{\\val{s194-D0-CO}}{\\kilo\\joule\\per\\mole}$ (\\SI{\\val{s194-D0ev-CO}}{\\electronvolt})",
+      "problem": "Prints 1071.8 kJ/mol (11.109 eV). The eV value is computed from the unrounded 1071.84 kJ/mol (script line 156), but the printed 1071.8 divided by the printed 96.485 kJ/mol per eV gives 11.108 eV. The section's own rule (writer note; script docstring) is that printed inputs give printed results, and every other kJ-to-eV conversion in the section (2.833, 0.955, 4.22, 5.97 eV) follows it.",
+      "rule": "formatting.md §7; checker_numbers.md (printed results follow from printed inputs)",
+      "suggested_fix": "Compute s194-D0ev-CO as fx(P[\"CO\"] / EVK, 3) (11.108 eV), or print it to 0.01 eV (11.11 eV), which both routes give.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s194/src/ch19_04.tex",
+      "line": 209,
+      "quote": "Both scales put fluorine far above hydrogen and chlorine between the two.",
+      "problem": "The Pauling numbers the section computes are magnitudes only, |chi_F - chi_H| = 1.683 and |chi_Cl - chi_H| = 0.977. They fix neither sign, so they cannot show that chlorine lies above hydrogen (0.977 below H would fit them equally). The same unsupported ranking is the answer to P19.3(b): the solution says \"Both scales rank the atoms F, then Cl, then H\" (ch19_04_solutions.tex line 32), and the item asks the student to decide this from the two differences (ch19_04_practice.tex line 18).",
+      "rule": "checker_numbers.md (printed results follow from printed inputs); style_guide.md §4",
+      "suggested_fix": "Say that Pauling's differences give magnitudes, and that the order of Cl and H comes from elsewhere (HCl's dipole, with its negative end on chlorine, or Mulliken's values). In P19.3(b), ask whether the Pauling differences are consistent with Mulliken's ranking, and have the solution say why a sign is needed.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s194/src/ch19_04.tex",
+      "line": 147,
+      "quote": "H & \\num{\\val{s194-I-H}} & ... (Table 19.1: I/eV 13.598, 5.392, 8.298, 11.260, 13.618, 17.423, 5.139, 12.968; text 17.423, 12.968, 13.598, 5.139 eV; C19.3 I(K) = 4.341 eV)",
+      "problem": "Section 18.3, which this section cites for the ionization-energy trends, prints the same NIST ASD values to 0.01 eV: H 13.60, Li 5.39, B 8.30, C 11.26, O 13.62, F 17.42, Na 5.14, Cl 12.97, K 4.34. Section 19.4 prints them to 0.001 eV. Sections 18.2 (Li 5.392, Na 5.139), 19.2 (H 13.598) and 19.3 (O 13.618) also use three decimals, so the book mixes the two precisions. Here the three decimals match the electron affinities and the chi_M column.",
+      "rule": "checker brief (shared values print the same way in Chapters 0-18 and 19-20)",
+      "suggested_fix": "Chapter-level decision for the chapter reader. Either 18.3 moves to three decimals, or the sections that print atomic ionization energies agree on one precision. If 19.4 moved to 0.01 eV, chi_M and every Mulliken difference would drop to 0.01 eV and the chi_M(Cl) last-digit question would disappear (8.29), but the beta test would need recomputing.",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s194/src/ch19_04.tex",
+      "line": 10,
+      "quote": "for hydrogen fluoride \\val{s194-pcti-hf}\\%",
+      "problem": "The lead prints 41% for HF, rounded from the unrounded ratio 41.48%. The text (line 238), Figure 19.1 and the long description print 41.5% for the same quantity. A reader who rounds the printed 41.5% gets 42%, so the two look inconsistent. The other lead values (2, 6, 84%) match their three-figure forms.",
+      "rule": "formatting.md §7 (the text never re-rounds; printed results follow from printed inputs)",
+      "suggested_fix": "Print \\val{s194-pct-hf}\\% (41.5%) in the lead, or print all four lead values to three figures.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s194/compute/ch19/ch19_04.py",
+      "line": 231,
+      "quote": "f\"{round(100 * (R['hcl'] / R['hf'] - 1)):d}\"",
+      "problem": "Six whole-percent keys use Python's round(), which rounds half to even, instead of the shared sig(): lines 231, 265, 287, 358, 377 and 380 (s194-R-longer, -mod-low, -na-over, -p-lif-over, -c-high2, -c-betaratio). Lines 218-219 take min() and max() of strings. All current outputs are correct, because no ratio is near x.5 and all the strings have two digits.",
+      "rule": "checker_common_v4.md (the script uses the shared sig())",
+      "suggested_fix": "Use fx(value, 0) for the whole percentages. Take min and max of the numbers before formatting.",
+      "confidence": "high"
+    },
+    {
+      "id": "N7",
+      "category": "build",
+      "severity": "should-fix",
+      "file": "sandboxes/s194/src/ch19_04.tex",
+      "line": 264,
+      "quote": "\\begin{example}{The charge that the H--F bond moves onto fluorine}",
+      "problem": "Outside my categories. In book_print.pdf (printed page 11), the title band of Example 19.1 stands alone at the foot of the left column, and the whole box body starts in the right column below Figure 19.1. The rule is that a broken box never leaves its title alone. The layout may change once 19.1-19.3 replace their placeholders.",
+      "rule": "formatting.md §5 (a broken box never leaves its title alone)",
+      "suggested_fix": "Recheck in the full Chapter 19 build. If it persists, keep the title with the first lines of the box (for example with the figure placed at the top of the column, or a needspace before the box).",
+      "confidence": "high"
+    }
+  ]
+}

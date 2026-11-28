@@ -1,0 +1,79 @@
+% Jablonski diagram, Section 23.2 (Figure 23.1 of the section, fig-ch23-flu-jablonski).
+% Schematic: energies are not to scale and carry no numbers; the order of the levels and the
+% kind of each arrow are the message. Radiative steps are straight garnet arrows, nonradiative
+% steps wavy slate arrows; every arrow carries a label (VR, IC, ISC defined in the caption).
+% One message: emission starts from the lowest level of S1 or T1, whatever level absorption reached.
+\documentclass[border=3pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,
+  ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{unicode-math}
+\setmathfont{FiraMath-Regular.otf}% sans math, letters from the label font (OS 2026-11-11)
+\setmathfont[range=it/{latin,Latin}]{texgyreheros-italic.otf}
+\setmathfont[range=up/{latin,Latin,num}]{texgyreheros-regular.otf}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing}
+\definecolor{garnet}{HTML}{782F40}
+\definecolor{slate}{HTML}{2C2A29}
+\definecolor{slateB}{HTML}{565554}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize,color=slate,
+  el/.style={line width=1.2pt,slate},
+  vib/.style={line width=0.45pt,slateB},
+  rad/.style={line width=0.9pt,garnet,-{Stealth[length=4pt,width=3.6pt]}},
+  nonrad/.style={line width=0.7pt,slate,-{Stealth[length=3.6pt,width=3.2pt]},
+    decorate,decoration={snake,amplitude=0.55mm,segment length=1.7mm,post length=1.6mm,
+    pre length=0.4mm}},
+  lab/.style={inner sep=1pt}]
+  % ---- electronic states (thick) with three or two vibrational levels (thin) ----
+  % S0: long, runs under T1 as well
+  \draw[el] (0,0) -- (7.4,0);
+  \foreach \y in {0.35,0.70,1.05} \draw[vib] (0,\y) -- (7.4,\y);
+  % S1
+  \draw[el] (0,4.0) -- (3.7,4.0);
+  \foreach \y in {4.35,4.70,5.05} \draw[vib] (0,\y) -- (3.7,\y);
+  % S2
+  \draw[el] (0,6.0) -- (2.3,6.0);
+  \foreach \y in {6.35,6.70} \draw[vib] (0,\y) -- (2.3,\y);
+  % T1: offset to the right and lower than S1
+  \draw[el] (4.7,3.0) -- (7.4,3.0);
+  \foreach \y in {3.35,3.70,4.05} \draw[vib] (4.7,\y) -- (7.4,\y);
+  % ---- state labels ----
+  \node[anchor=east,font=\footnotesize] at (-0.08,0.0) {S$_0$};
+  \node[anchor=east,font=\footnotesize] at (-0.08,4.0) {S$_1$};
+  \node[anchor=east,font=\footnotesize] at (-0.08,6.0) {S$_2$};
+  \node[anchor=west,font=\footnotesize] at (7.48,3.0) {T$_1$};
+  \node[anchor=south,font=\scriptsize] at (1.85,6.8) {singlets};
+  \node[anchor=south,font=\scriptsize] at (6.05,4.1) {triplet};
+  % ---- energy axis ----
+  \draw[line width=0.6pt,slateB,-{Stealth[length=4pt,width=3.5pt]}] (-0.75,0) -- (-0.75,7.0);
+  \node[rotate=90,anchor=south,inner sep=2pt] at (-0.75,3.5) {Energy (schematic)};
+  % ---- absorption: from the lowest level of S0 to S2 and to an upper level of S1 ----
+  \draw[rad] (0.30,0) -- (0.30,6.35);
+  \draw[rad] (0.90,0) -- (0.90,5.05);
+  \node[rotate=90,lab] at (0.60,2.3) {Absorption};
+  % ---- internal conversion S2 -> S1 and vibrational relaxation in S1 ----
+  \draw[nonrad] (1.45,6.0) -- (1.45,5.05);
+  \node[anchor=west,lab] at (1.58,5.55) {IC};
+  \draw[nonrad] (2.05,5.05) -- (2.05,4.0);
+  \node[anchor=west,lab] at (2.18,4.55) {VR};
+  % ---- fluorescence S1 (lowest level) -> upper level of S0 ----
+  \draw[rad] (2.75,4.0) -- (2.75,0.70);
+  \node[rotate=90,lab] at (2.47,2.3) {Fluorescence};
+  % ---- internal conversion S1 -> S0 ----
+  \draw[nonrad] (3.40,4.0) -- (3.40,1.05);
+  \node[anchor=west,lab] at (3.52,2.6) {IC};
+  % ---- intersystem crossing S1 -> T1 ----
+  \draw[nonrad] (3.70,4.0) -- (4.85,3.70);
+  \node[anchor=south,lab] at (4.30,4.02) {ISC};
+  % ---- vibrational relaxation in T1 ----
+  \draw[nonrad] (5.15,3.70) -- (5.15,3.0);
+  \node[anchor=west,lab] at (5.28,3.45) {VR};
+  % ---- phosphorescence T1 (lowest level) -> upper level of S0 ----
+  \draw[rad] (6.20,3.0) -- (6.20,0.35);
+  \node[rotate=90,lab] at (5.92,2.05) {Phosphorescence};
+  % ---- intersystem crossing T1 -> S0 ----
+  \draw[nonrad] (6.90,3.0) -- (6.90,1.05);
+  \node[anchor=west,lab] at (7.00,2.0) {ISC};
+\end{tikzpicture}
+\end{document}

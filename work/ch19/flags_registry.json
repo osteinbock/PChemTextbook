@@ -1,0 +1,136 @@
+{
+  "checker": "numbers",
+  "section": "registry 19-20",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "outline/part3_quantum.md": "c6c84049cfaf9a15f60bc98324d1205a4354722d4ddaf85abe7061d0eb6eff16"
+  },
+  "status": "complete (numbers checker, 2026-11-14)",
+  "verified": "Every new value was compared with its source page, fetched 2026-11-14, and all agree. CCCBDB experimental pages: 0 K enthalpies of formation with uncertainties and references for H, B, C, N, O, F, Cl, Li, Na, B2, C2, HF, HCl, CO, NaCl and LiF; IEs of H2, N2, O2, CO, HF and HCl; 8 electron affinities; Irikura ZPEs of H2, N2 and HF; 8 diatomic bond lengths; 10 dipole moments with their printed comments, from the diplistx list and the species pages; H2O vibrational fundamentals, harmonics and references; geometries of CH4, NH3, C2H4, C2H2, H2S and H2O. CCCBDB calculated pages, read with a session and the page heading checked: all 35 H2O energies (5 methods x 7 bases), 10 geometries, 7 frequency sets with scale factors, both orbital-energy sets, 11 Koopmans IEs plus the experimental 12.600, 6 H2+ energies and 6 H2+ distances, and 30 methanol timings plus the basis-function counts. Also confirmed: the WebBook Huber-Herzberg rows for B2, C2 (with the a state), F2, H2+, N2+ (X, A, B), O2+ (a, A, b) and O2 (X, a, b); the WebBook IE(H2) of 15.42593 eV; the CCCBDB debye page; Crossref metadata for all 9 history DOIs; the Pohl et al. quote with its labels and CC BY 3.0; and the Kim et al. CO-sign quotes with CC BY 4.0. The derivations were re-run in a python -I script and reproduce, except the two flagged below (N1, N2) and the rounding notes in N3 and N4.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "book/registry/data.json",
+      "line": 8201,
+      "quote": "{\"state\": \"X 2Pi_g\", \"T_e_printed\": \"197.3 [26]\", \"omega_e\": 1904.77, \"omega_e_x_e\": 16.259, \"B_e\": 1.6913, \"r_e\": 1.1164}",
+      "problem": "On the WebBook page the O2+ X 2Pi_g state is printed as two rows: the spin-orbit components at T_e = 197.3 cm-1 (upper, 2Pi_3/2) and T_e = 0 (lower, 2Pi_1/2), with identical vibrational constants. Footnote 26 gives the spin-orbit constant: 'A_v decreases from A_0 = +200.33 (Colbourn and Douglas, 1977) to A_10 = +192.05'. As stored, the X row has no numeric T_e. A script that reads T_e will fail on this row, or will mistake 197.3 cm-1 for the ground-state term.",
+      "rule": "CLAUDE.md hard rule 1; checker_numbers.md (value must match its source)",
+      "suggested_fix": "Store T_e = 0 for X 2Pi_1/2,g. Add the 2Pi_3/2,g component at T_e = 197.3 cm-1, citing footnote 26 (A_0 = +200.33 cm-1). Note that the a, A and b T_e values and IE(O2) = 12.070 eV are all measured from the lower component.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "book/registry/data.json",
+      "line": 8192,
+      "quote": "adiabatic ionization energies of N2 to the X, A, B ion states = IE(N2) + T_e hc (species.N2.ionization_energy_cccbdb): 15.581, 16.718, 18.738 eV",
+      "problem": "T_e runs from potential minimum to potential minimum. An adiabatic IE runs from v = 0 to v = 0, so the formula needs T_0 = T_e + G'(0) - G''(0), or nu_00, which the same WebBook pages print. With nu_00 the N2+ values are 16.699 eV for A-X (nu_00 = 9015.57 cm-1) and 18.751 eV for B-X (nu_00 = 25566.04 cm-1), not 16.718 and 18.738. The same applies to O2+ (line 8217, 'adiabatic IE to an excited ion state = IE(O2) + T_e hc'; work/ch19/registry_values.md line 96). There the stored values are 16.157, 17.112 and 18.214 eV. The corrected values are about 16.10 (a, from G(0)), 17.038 (A-X nu_00 = 40068.1 cm-1) and about 18.17 eV (b, from G(0)). The errors run from 0.013 to 0.074 eV, larger than the third decimal quoted.",
+      "rule": "checker_numbers.md (derivation must reproduce what it claims)",
+      "suggested_fix": "Compute the adiabatic IEs from nu_00, or from T_e + G(0)' - G(0)'' using the stored omega_e and omega_e x_e, in the 19.3 compute script. Otherwise relabel the values 'minimum to minimum' and quote them to 0.1 eV. The orbital order (3sigma_g above 1pi_u in N2) is unaffected.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "work/ch19/registry_values.md",
+      "line": 183,
+      "quote": "Scaled frequencies (scale factor × harmonic): B3LYP/cc-pVTZ 3673, 1585, 3771; MP2/cc-pVTZ 3661, 1569, 3776;",
+      "problem": "The CCCBDB pages print scaled values from the unrounded harmonics: B3LYP/cc-pVTZ 3674, 1585, 3770; MP2/cc-pVTZ 3662, 1569, 3776; CCSD(T)/cc-pVTZ 3744, 1626, 3846. The product of the stored scale factor and the rounded harmonic differs from these by 1 cm-1 in four places. The notes acknowledge this only for CCSD(T).",
+      "rule": "formatting.md §7 (the compute script rounds; the text never re-rounds by hand)",
+      "suggested_fix": "Either have the 20.4 script recompute the scaled values and never cite the CCCBDB's printed scaled numbers, or store the printed scaled values in vibrational_frequencies_calc_cccbdb. Do not mix the two.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "work/ch19/registry_values.md",
+      "line": 52,
+      "quote": "Morse curve for H2 from D_e, ω_e and μ (CIAAW H = 1.008): a = 1.944 Å⁻¹; harmonic k_f = μ(2πcω_e)² = 575.2 N/m.",
+      "problem": "The Huber-Herzberg constants are for the isotopologue 1H2, so the reduced mass should come from the nuclide mass (nuclides.H-1, 1.00782503223), not from the standard atomic weight 1.008, which includes deuterium. With the nuclide mass k_f = 575.1 N/m. a is unchanged at four figures.",
+      "rule": "checker_numbers.md",
+      "suggested_fix": "Use nuclides.H-1.relative_atomic_mass for mu in the 19.1 script.",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "line": 7875,
+      "quote": "comment as printed: 'MB mu0' (mu0: v = 0 state; mue: equilibrium; MB molecular beam, MW microwave)",
+      "problem": "The dipole table comes from one source but mixes two conventions. HF, HBr, HI and NH3 are mu_0 (v = 0). HCl, LiF, NaCl and H2O are mu_e (equilibrium). KCl and CO have no state printed. For H2O the same CCCBDB row also prints mu_0 = 1.85498 D, and the stored 1.857 D is the mu_e value. The differences are a few hundredths of a debye. They do not change the percent-ionic-character values at the precision quoted, but a table of 'measured dipole moments' should say which it lists.",
+      "rule": "checker_numbers.md (conditions and conventions)",
+      "suggested_fix": "Keep the values. Have the 19.4 table note say that the values are mu_0 or mu_e as listed by the CCCBDB. For H2O, consider using the printed mu_0 = 1.85498 D (1.855 D) for consistency with HF and NH3.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N6",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "book/registry/data.json",
+      "line": 10996,
+      "quote": "Walter Heitler and Fritz London gave the first quantum-mechanical treatment of the bond in H2 in 1927 ('Wechselwirkung neutraler Atome und homoopolare Bindung nach der Quantenmechanik'), the origin of valence-bond theory.",
+      "problem": "Five history entries make content claims that go beyond what their locator supports. The locator is Crossref bibliographic metadata, and each entry says 'paper not read'. The metadata confirms authors, title, journal, volume, pages and year for all nine entries (checked). The claims it does not support are: Heitler-London 'first ... origin of valence-bond theory' (line 10996); Born-Oppenheimer 'separating the motion of the electrons from that of the nuclei' (line 10989); Hartree 'introduced the self-consistent field method' (line 11024); Fock 'extended Hartree's method' (line 11031, which already says 'standard account'); and Koopmans 'related orbital energies to ionization energies' (line 11038). The Pauling, Mulliken, Hückel and Kohn-Sham statements are supported by their titles. For Pauling, the arithmetic-mean method is also stated in the open Tantardini and Oganov paper (Nat. Commun. 12, 2087 (2021), CC BY 4.0, Introduction, citing Pauling 1932).",
+      "rule": "task brief (history locator must support the claim); checker_numbers.md (source that does not support the value)",
+      "suggested_fix": "For each of the five entries, either read the paper's abstract or first page and give a page locator, or add an open secondary locator that states the claim, or trim the statement to what the title supports. The claims are the standard history and need no change in substance.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "work/ch19/registry_values.md",
+      "line": 192,
+      "quote": "the open Tantardini–Oganov paper (Nat. Commun. 2021) prints only alkali values",
+      "problem": "That is true of the main text but not of the Supplementary Information. The SI's Supplementary Table 3 ('Electronegativities of the elements from different scales'; C. Tantardini and A. R. Oganov, Nat. Commun. 12, 2087 (2021), doi:10.1038/s41467-021-22429-0, CC BY 4.0) lists Pauling, Mulliken, Allen and Martynov-Batsanov values for about 100 elements. Examples as printed: Pauling H 2.20, Li 0.98, Na 0.93, B 2.04, C 2.55, N 3.04, O 3.44, F 3.98, Cl 3.16, Br 2.96, I 2.66. Its Mulliken column matches the agent's own chi_M to 0.01 eV (H 7.18, Li 3.00, B 4.29, C 6.26, O 7.54, F 10.41, Na 2.84, Cl 8.29), an independent check. Caveats: it is a secondary table that does not name the source of its Pauling column (the main text cites Allred 1961), and its header misprints the unit as 'eV^-1/2' (Pauling's scale is in eV^1/2).",
+      "rule": "task brief (open source for missing items)",
+      "suggested_fix": "If 19.4 needs a Pauling table, use Supplementary Table 3 of Tantardini and Oganov 2021 as the open source. Record it as secondary, with the unit misprint noted.",
+      "confidence": "high"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "line": 3396,
+      "quote": "{\"orbital\": \"1b1\", \"ion_state\": \"X 2A1 (as printed; see printed)\", \"E_vertical\": 12.6}",
+      "problem": "Confirmed in the article: Pohl et al. print 'X~2A1, (1b1)-1'. A hole in 1b1 gives a 2B1 ion state (the ground state of H2O+ is X 2B1), so this is a misprint in the source. The values 12.6, 14.8, 18.6 and 32.6 eV and the CC BY 3.0 license are confirmed. The values are secondary statements to 0.1 eV (the paper cites its refs. 25-29).",
+      "rule": "checker_numbers.md (conditions and conventions)",
+      "suggested_fix": "Label the bands by orbital, as the entry already recommends. If an ion-state label is printed, use X 2B1 and do not copy the source's 2A1.",
+      "confidence": "high"
+    },
+    {
+      "id": "N9",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "line": 8150,
+      "quote": "The page's note 9 gives a 'latest theoretical value' of 2.65073 eV without saying of what (presumably D_0); not stored",
+      "problem": "The page says what it is. Note 9 reads 'Experimental value derived from D_0^0(H_2) and I.P.(H_2) ... The latest theoretical value ... is 2.65073 eV', so it is D_0 of H2+, and the derived 2.6507 eV matches it. The same page's note 7 gives the theoretical r_e of H2+ as 1.0569 angstrom (Schaad and Hicks 1970). That agrees with the CCCBDB Born-Oppenheimer minimum of 1.057 angstrom, so the 0.005 angstrom gap is explained on the page itself. Note 4 says that omega_e and r_e of H2+ come from Rydberg-series limits of H2.",
+      "rule": "checker_numbers.md",
+      "suggested_fix": "Replace the 'presumably' wording with the note-9 statement. Cite note 7 for the 1.0569 angstrom theoretical r_e.",
+      "confidence": "high"
+    },
+    {
+      "id": "N10",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "work/ch19/registry_values.md",
+      "line": 196,
+      "quote": "**Absorption maxima of the linear polyenes** (butadiene, hexatriene, octatetraene) for the Hückel HOMO–LUMO comparison in 20.2: no open primary source found.",
+      "problem": "On the missing items: I found no complete open source for the parent polyenes with solvent stated either. The PhotochemCAD collection at omlc.org, which the book already uses for beta-carotene and the cyanines, lists 1,4-diphenylbutadiene (hexane) and 1,6-diphenylhexatriene (cyclohexane; spectrum page omlc.org/spectra/PhotochemCAD/html/024.html). These are a diphenylpolyene series, not the parent polyenes, and their solvents differ. I did not open the spectrum pages to read the maxima. On the formal cost exponents (HF N^4, MP2 N^5, CCSD N^6, CCSD(T) N^7): these are standard statements found in open reviews, but I did not confirm a page locator. One candidate is the 2024 Chem. Sci. review of local correlation methods (doi:10.1039/d4sc04755a), which is CC BY-NC 3.0. That is acceptable for citing a fact but not for reusing figures.",
+      "rule": "task brief (open source for missing items)",
+      "suggested_fix": "For 20.2, either use the diphenylpolyene pair plus beta-carotene with solvents stated, or keep the comparison to the cyanine series already in the registry. For 20.4, give the formal exponents a source with a page locator before printing them.",
+      "confidence": "medium"
+    }
+  ]
+}

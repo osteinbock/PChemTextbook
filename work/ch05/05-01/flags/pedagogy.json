@@ -1,0 +1,150 @@
+{
+  "checker": "pedagogy",
+  "section": "5.1",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "c242c0a5c0e9f09982d0f3472698ebb381ab8918e61cfdbc6fc9609693a0289e",
+    "spec/style_guide.md": "f509b7da681d6e27c1fabf72bbe6b6095e60e4c6435c8eeda2dd7735cb86a0ea",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch05/05-01/packet.md": "03737820f2f0754259d55d50488c8781ff4bb1a337eb7e6eccc388e46e61ae43",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_pedagogy.md": "2871d506c3a429b4b9163113ddbc6ba42c6b6e51bd9198a2568a3344499c72d1",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb"
+  },
+  "flags": [
+    {
+      "id": "P1",
+      "category": "pedagogy",
+      "severity": "error",
+      "file": "sandboxes/s51/src/ch05_01_solutions.tex",
+      "line": 86,
+      "quote": "more than the \\val{s51-fc-eff}\\% of the hydrogen cell, because three moles of gas become one mole of gas and two of liquid, while the hydrogen cell turns all its gas into liquid.",
+      "problem": "The reason given is wrong. Per mole of reaction methane combustion loses 2 mol of gas, more than the 1.5 mol of the hydrogen cell, and its reaction entropy (about −243 J K⁻¹ mol⁻¹ from the registry entropies) is larger in magnitude than the hydrogen cell's −163.3. The limit is higher only because the entropy term is a smaller fraction of a much larger heat of combustion; the solution teaches the student to compare the wrong quantity.",
+      "rule": "checker_pedagogy.md (exercises unambiguous, text never implies a misconception); formatting.md §10",
+      "suggested_fix": "Compare the entropy term with the heat: −TΔcS° is a smaller fraction of ΔcH° for methane (less gas lost per kilojoule released) than for hydrogen. Print TΔcS° for methane through a new \\val key if a number is wanted.",
+      "confidence": "high"
+    },
+    {
+      "id": "P2",
+      "category": "math-scaffold",
+      "severity": "should-fix",
+      "file": "sandboxes/s51/src/ch05_01.tex",
+      "line": 75,
+      "quote": "Adding or subtracting the product of two paired quantities, here $T$ and $S$, changes the variables a function is suited to, and mathematicians call such a step a \\term{Legendre transform}. The internal energy suits fixed entropy and volume, and entropy is hard to hold fixed in a laboratory, while $A=U-TS$ suits fixed temperature and volume",
+      "problem": "The note gives the outcome (U: S, V; A: T, V; G: T, p) but not the move a student can follow: it never says that the transform trades one member of a pair for its partner (pV traded V for p; TS trades S for T), never says what makes T and S or p and V a pair, and asserts without support that U suits fixed entropy, which clashes with what the student learned in Section 2.3 (U is the constant-volume function because ΔU = q_V). The first sentence also mixes the heat sense of suited (H) with the criterion sense (A, G).",
+      "rule": "packet §6.1 (Legendre transform in words, changing the natural variables); style_guide.md §5a",
+      "suggested_fix": "Within four sentences: pairs are temperature with entropy and pressure with volume, each product an energy; adding pV to U traded volume for pressure (ΔU is the heat at constant volume, ΔH at constant pressure); subtracting TS trades entropy for temperature. U itself suits fixed S and V because, with V fixed and no work, ΔU = q ≤ TΔS (this section's own inequality), so at fixed S U can only fall; A = U − TS makes the trade to T, and G = U + pV − TS makes both.",
+      "confidence": "high"
+    },
+    {
+      "id": "P3",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s51/src/ch05_01.tex",
+      "line": 199,
+      "quote": "with $\\Delta_\\mathrm{r}G^\\circ=+\\SI{\\val{s51-oz-G-m}}{\\kilo\\joule\\per\\mole}$ at",
+      "problem": "Δ_rG° and its values are used from here on (ozone generator, the In practice box, the sign-case subsection, Table 5.1, Figure 5.1) but the standard reaction Gibbs energy is defined, and its sum given, only at line 401. A student meets a number with no stated meaning or source for about two pages.",
+      "rule": "checker_pedagogy.md (nothing used before it is introduced); style_guide.md §6",
+      "suggested_fix": "At this first use add one clause: the standard reaction Gibbs energy Δ_rG°, defined like Δ_rH° of Section 3.1 with all species in their standard states and found from the table later in this section (Eq. eq-ch05-gib-rg). Keep the \\term where the equation is.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P4",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s51/src/ch05_01.tex",
+      "line": 293,
+      "quote": "Values at \\SI{\\val{s51-T}}{\\kelvin}, from Table~\\ref{tab-ch05-gib-table} and standard molar entropies",
+      "problem": "Ozone, the always/never pair of Table 5.1 and the ozone-generator example, is not in Table 5.2, and neither its Δ_fH°, Δ_fG° nor S_m° is printed anywhere in the section. The caption sends the student to a table that cannot reproduce the first two rows or the 326.4 kJ/mol of the text.",
+      "rule": "checker_pedagogy.md (prerequisites traceable); style_guide.md §4",
+      "suggested_fix": "Add ozone, O3(g), to Table 5.2 (s51-tab-o3-H and s51-tab-o3-G already exist in the compute output), or give Δ_fG°(O3) in the ozone-generator sentence.",
+      "confidence": "high"
+    },
+    {
+      "id": "P5",
+      "category": "math-scaffold",
+      "severity": "should-fix",
+      "file": "sandboxes/s51/src/ch05_01.tex",
+      "line": 350,
+      "quote": "$\\Delta_\\mathrm{f}G^\\circ$ follows from the standard enthalpy of formation and the entropy of formation, the standard molar entropy of the compound minus those of its elements.",
+      "problem": "The definition omits the weighting by the amounts in the formation reaction, and the only worked case (CO2) has all coefficients equal to 1, so it cannot show it. A student following the words for methane or ammonia (½N2 + 3/2 H2) subtracts each element once. The symbol Δ_fS° is then used two sentences later without being attached to the words.",
+      "rule": "style_guide.md §5a (never skip obvious algebra); checker_pedagogy.md",
+      "suggested_fix": "\"…the entropy of formation Δ_fS°, the standard molar entropy of the compound minus those of its elements, each multiplied by its amount in the formation reaction.\" The ammonia paragraph below can then serve as the weighted example.",
+      "confidence": "high"
+    },
+    {
+      "id": "P6",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s51/src/ch05_01.tex",
+      "line": 506,
+      "quote": "One and a half moles of oxygen give one mole of carbon dioxide, so the reaction entropy, $\\SI{\\val{s51-mo-S}}{\\joule\\per\\kelvin\\per\\mole}$, is half that of the hydrogen cell. A methanol fuel cell can accordingly turn up to",
+      "problem": "The gas count does not give \"half\": methanol loses 0.5 mol of gas per mole of reaction against 1.5 mol for the hydrogen cell, which would suggest a third, so the \"so\" is a non sequitur. And \"accordingly\" skips the other half of the reason, that the efficiency limit depends on TΔS relative to the much larger ΔcH° of methanol, not on ΔS alone.",
+      "rule": "checker_pedagogy.md; voice_textbook.md §1.2 (accordingly draws a consequence from what was shown)",
+      "suggested_fix": "Drop the causal \"so … half\" or state the gas count as \"loses only half a mole of gas\"; then say that the entropy term, −TΔcS°, is a small fraction of the large heat of combustion, which is why the limit is higher.",
+      "confidence": "high"
+    },
+    {
+      "id": "P7",
+      "category": "math-scaffold",
+      "severity": "should-fix",
+      "file": "sandboxes/s51/src/ch05_01.tex",
+      "line": 38,
+      "quote": "In these two cases Eq.~\\ref{eq-ch05-gib-tq} turns into\n\\[\n  \\Delta U-T\\Delta S\\le0\n\\]",
+      "problem": "Going from TΔS − q ≥ 0 to ΔU − TΔS ≤ 0 changes the sign of both sides, which reverses the inequality. The paragraph before names the rule for multiplying by T > 0 but passes over this reversal, the step weak students most often get wrong.",
+      "rule": "style_guide.md §5 (elementary steps name their rule), §5a",
+      "suggested_fix": "\"…turns, after we change the sign of both sides, which reverses the inequality, into\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "P8",
+      "category": "math-scaffold",
+      "severity": "suggestion",
+      "file": "sandboxes/s51/src/ch05_01.tex",
+      "line": 210,
+      "quote": "Because $T$ is\nconstant, it can be taken outside the sum of all the small heats $\\dbar q$, which add up to $q$,\nso the inequality for the whole change is $\\Delta S\\ge q/T$.",
+      "problem": "The step adds the inequality over all small steps; the student is told what happens to the right side but not that the dS on the left add up to ΔS, nor that adding inequalities that point the same way keeps the direction.",
+      "rule": "style_guide.md §5 (name the rule)",
+      "suggested_fix": "\"Adding the inequality over all the small steps keeps its direction; the dS add up to ΔS, and because T is constant…\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "P9",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s51/src/ch05_01.tex",
+      "line": 466,
+      "quote": "Because the heat capacities of products and reactants differ, the\nreaction enthalpy and entropy drift between \\SI{\\val{s51-T}}{\\kelvin} and the kiln, so the\ncrossover is an estimate, which Section~\\ref{sec-ch05-gtp} refines.",
+      "problem": "The same pointer to Section 5.3 for the same approximation already appears at line 281; with the 5.2 pointer in the Math note that makes three, against the packet's \"one or two\", and it says the same thing twice.",
+      "rule": "packet §2 (pointers to 5.2–5.4, one or two); voice_textbook.md §6.5",
+      "suggested_fix": "Keep the reason (heat capacities differ) and drop \", which Section~\\ref{sec-ch05-gtp} refines\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "P10",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s51/src/ch05_01_exercises.tex",
+      "line": 4,
+      "quote": "\\exgroup{sec-ch05-gibbs}",
+      "problem": "No exercise practices the section's central conceptual result, ΔG = −TΔS_tot (Eq. eq-ch05-gib-gtot): every item computes ΔG°, a crossover or a work limit. A student is never asked to split a Δ_rG° into the entropy change of the system and of the surroundings.",
+      "rule": "checker_pedagogy.md (the set covers the section's content)",
+      "suggested_fix": "Add a part to an existing exercise (for example E2 or E3): find ΔS_sur = −Δ_rH°/T and ΔS_tot at 298.15 K and confirm that −TΔS_tot equals Δ_rG°.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P11",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s51/src/ch05_01_solutions.tex",
+      "line": 126,
+      "quote": "(c) At constant volume no expansion work is done, and the most work is\n$-\\Delta_\\mathrm{c}A^\\circ=\\SI{\\val{s51-p2-A-m}}{\\kilo\\joule\\per\\mole}$.",
+      "problem": "Outside my categories. Δ_cA° = Δ_cG° − Δν_g RT refers to pure species each at 1 bar, and reactants and products in those states do not occupy the same volume, so it is not exactly the ΔA of a constant-volume combustion; the pressure terms that differ are of the same order as the 4.96 kJ/mol the part explains. P2(c) asks about the constant-volume process literally.",
+      "rule": "checker_pedagogy.md (exercises unambiguous)",
+      "suggested_fix": "Ask in (c) which is larger, −Δ_cA° or −Δ_cG°, and why; the solution's explanation (the atmosphere's work on the shrinking gas) then stands as written.",
+      "confidence": "medium"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "checker": "build",
+  "section": "4.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_build.md": "2cf99a0fbd52ef4a26dfc5bc5f3631ad508a1efefb6b6c853db49883a0d13233",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a",
+    "work/ch04/04-02/packet.md": "ed35fd84bf318e5e369d1ed8bdd44bbb18ad4a4510ff9c1a4bb4b2629bdf85f2"
+  },
+  "build_summary": "build_figures.ps1 ran clean (ch04_02_trouton and ch04_02_water PDF+SVG+CSV regenerated; only MiKTeX 'not checked for updates' noise on stderr). build_print.ps1: no undefined references or overfull boxes in book_print.log; veraPDF 1.30.4: 'PASS ...\\sandboxes\\s42\\book_print.pdf ua2'. build_html.ps1: 'Conversion complete: No obvious problems'; postprocess 'Ch4.S2.html h1: 1 box titles: 4 leftovers: 0'. axe-core 4.14 via tools/axe/audit_all.js with FILTER /^(Ch4\\.S2|Ch4|Ch4\\.Sx\\d+|Chx\\d+(\\.Sx\\d+)?|idx)\\.html$/: {\"pages\":10,\"runs\":40,\"viol\":[],\"overflow\":[]} (320 px and 1000 px, details closed and open). Both figure PDFs embed only ArialMT and Arial-ItalicMT (TrueType); SVG text is real text. Both CSV data tables have th header rows in a focusable scroll container.",
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s42/src/ch04_02_exercises.tex",
+      "line": 38,
+      "quote": "\\val{s42-e7-Hkcal}~kcal~mol$^{-1}$",
+      "problem": "Only the exponent is in math mode, so LaTeXML emits it as an HTML <sup> holding an italic ASCII hyphen-minus, not a math minus: Ch4.Sx2.html has 'unfolding of 110 kcal mol<sup class=\"ltx_sup\"><span class=\"ltx_text ltx_font_italic\">-1</span></sup>'. Screen readers read a hyphen, and the HTML shows an italic hyphen where print shows a minus.",
+      "rule": "formatting.md §7 (units with exponents in math mode so screen readers read them correctly; negative values use a true minus sign)",
+      "suggested_fix": "\\val{s42-e7-Hkcal}~$\\mathrm{kcal\\,mol^{-1}}$",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s42/compute/ch04/ch04_02.py",
+      "line": 625,
+      "quote": "ax.text(387, S_b_vap + 4, \"vapor\", ha=\"center\", va=\"bottom\", fontsize=7.5)",
+      "problem": "In the rendered ch04_02_water figure (PDF rasterized at 300 dpi and SVG in the browser) the label 'vapor' sits against the top axis frame: its baseline is at about 162 on a 0–170 axis, so the 7.5 pt letters reach the frame.",
+      "rule": "figures_and_accessibility.md §3 (labels must not overlap curves, each other or the axes)",
+      "suggested_fix": "Place 'vapor' below the vapor curve (for example va=\"top\" at S_b_vap - 4, right of the boiling step) or raise YMAX to about 180.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s42/compute/ch04/ch04_02.py",
+      "line": 537,
+      "quote": "\"n2\": (\"N$_2$\", -6, -1.5, \"right\"), \"ar\": (\"Ar\", 0, 6.5, \"center\"),\n    \"ch4\": (\"CH$_4$\", 7, -3.5, \"left\")",
+      "problem": "In the rendered ch04_02_trouton figure the subscript of 'N2' touches the nitrogen diamond, the 'C' of 'CH4' touches the methane diamond, and the nitrogen and argon diamonds (77.4 K and 87.3 K) overlap each other, so the two points read as one shape.",
+      "rule": "figures_and_accessibility.md §3 (look at the rendered image; labels must not overlap)",
+      "suggested_fix": "Move the N2 label further left (dx about -9) and the CH4 label further right (dx about 10); slightly smaller diamond markers (ms about 3.6) would separate the N2 and Ar points.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B4",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s42/compute/ch04/ch04_02.py",
+      "line": 571,
+      "quote": "Graph of entropy of vaporization against boiling point: nonpolar liquids cluster near one value, hydrogen-bonded liquids lie above it, acids and light liquids below.",
+      "problem": "The alt texts are 165 characters (s42-fig-tr-alt) and 161 characters (s42-fig-w-alt, line 657), above the limit of about 150.",
+      "rule": "figures_and_accessibility.md §5 (alt text one sentence of at most about 150 characters)",
+      "suggested_fix": "For example 'Graph of entropy of vaporization against boiling point: nonpolar liquids cluster at one value, hydrogen-bonded ones above, acids and light ones below.' and 'Graph of the entropy of water against temperature: gentle rises within each phase, a small step at melting and a large one at boiling.'",
+      "confidence": "high"
+    },
+    {
+      "id": "B5",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s42/src/ch04_02_solutions.tex",
+      "line": 132,
+      "quote": "$\\Delta S_\\mathrm{m}=\\SI{\\val{s42-p3-cp300}}{\\joule\\per\\kelvin\\per\\mole}\\times\\ln(\\val{s42-p3-Tf}/\\val{s42-p3-Ti})$",
+      "problem": "At 320 px three unbroken inline math pieces on the solutions page (Chx1.Sx3.html) are 308, 293 and 281 px wide and end at 318, 304 and 292 px, just inside the 320 px viewport (page scrollWidth 319). No overflow now, but no margin left: the others are line 84 ('C_{p,\\mathrm{m}}(\\text{liquid})\\Delta T-\\Delta_\\mathrm{fus}H-C_{p,\\mathrm{m}}(\\text{ice})\\Delta T') and line 6 ('${}=-\\SI{\\val{s42-gasR}}…\\times\\ln(…)$').",
+      "rule": "formatting.md (equations must reflow at 320 px: split long inline chains at relation signs)",
+      "suggested_fix": "Line 132: split after the first relation, '$\\Delta S_\\mathrm{m}$ ${}=\\SI{…}{…}\\times\\ln(…)$'; line 84: split at the minus signs or write the enthalpy change as a short align* display.",
+      "confidence": "medium"
+    }
+  ]
+}

@@ -1,0 +1,420 @@
+% Kapitel 02, Abschnitt 2.5 Innere Energie und Enthalpie realer Stoffe (deutsche Übersetzung, 2026-11-22; aus book/src/ch02_05.tex, commit 976908b).
+% Jede Zahl kommt über \val{s25-...} aus compute/ch02/ch02_05.py.
+% Index JT: erste Verwendung im Buch, einmal erklärt (stil_de.md §4a).
+\section{Innere Energie und Enthalpie realer Stoffe}\label{sec-ch02-dependence}
+\keyidea{In einem realen Stoff hängen $U$ und $H$ nicht nur von der Temperatur ab, sondern auch von
+Volumen und Druck, und ein gedrosseltes reales Gas ändert seine Temperatur, weil seine Enthalpie
+vom Druck abhängt.}
+Ein verschlossener Stahlbehälter, randvoll mit Wasser gefüllt, ist an einem warmen Tag eine Gefahr.
+Wird das Wasser um nur ein Kelvin wärmer, so steigt der Druck im Inneren um etwa
+\SI{\val{s25-lead-dpdT}}{\bar}, weil sich das Wasser ausdehnen würde, wenn die Wände es zuließen.
+Auch ein Gas, das durch ein Ventil entweicht, reagiert auf geänderte Bedingungen: Stickstoff bei
+Raumtemperatur kühlt sich pro bar Druckabfall um \SI{\val{s25-n2-mu}}{\kelvin}
+ab, während Helium sich leicht erwärmt. Jede dieser Zahlen misst, wie eine Eigenschaft reagiert,
+wenn sich eine Bedingung ändert und eine andere festgehalten wird. Solche Abhängigkeiten zeigen, dass
+die innere Energie und die Enthalpie eines realen Stoffes nicht nur von seiner Temperatur abhängen,
+sondern auch von seinem Volumen und seinem Druck. Insbesondere verrät die Temperaturänderung eines
+Gases, das durch ein Ventil gepresst wird, wie seine Enthalpie vom Druck abhängt.
+
+\subsection{Innere Energie als Funktion zweier Variablen}
+
+Der Zustand einer festen Stoffmenge eines reinen Stoffes in einer Phase ist durch zwei beliebige
+der Größen Druck, Volumen und Temperatur festgelegt, weil die Zustandsgleichung die dritte
+bestimmt. Die innere Energie ist demnach eine Funktion zweier Variablen, und für ein Gas sind
+Temperatur und Volumen ein bequemes Paar. Steigt die Temperatur bei konstantem Volumen, so steigt
+$U$ mit der Steigung $C_V=(\partial U/\partial T)_V$ von Gl.~\ref{eq-ch02-cap-cv}. Wächst das Volumen
+bei konstanter Temperatur, so ändert sich $U$ mit einer zweiten Steigung,
+$(\partial U/\partial V)_T$. Abschnitt~\ref{sec-ch02-systems} hat diese Steigung in Worten
+beschrieben; sie ist für ein ideales Gas null und für ein reales im Allgemeinen von null
+verschieden.
+
+\begin{mathnote}
+Eine partielle Ableitung ist die Steigung einer Funktion mehrerer Variablen bezüglich einer von ihnen,
+während alle anderen festgehalten werden. Für $f(x,y)=x^2y$ ergibt das Festhalten von $y$ die
+Ableitung $(\partial f/\partial x)_y=2xy$, und das Festhalten von $x$ ergibt
+$(\partial f/\partial y)_x=x^2$. Der Index nennt die festgehaltene Variable. Er darf nicht
+wegfallen, weil sich die Steigung einer Funktion gegen $x$ im Allgemeinen ändert, wenn eine andere
+Variable festgehalten wird.
+\end{mathnote}
+
+Eine kleine Zustandsänderung ändert meist beide Variablen zugleich, und die Änderungen, die sie in
+einer Funktion dieser Variablen bewirkt, addieren sich.
+\begin{mathnote}
+Auf dem Berg von Abschnitt~\ref{sec-ch02-systems} hängt die Höhe von den beiden Kartenkoordinaten
+Ost und Nord ab. Ein kleiner Schritt nach Osten ändert die Höhe um die Steigung in Ostrichtung mal die
+Schrittlänge, und ein kleiner Schritt nach Norden tut dasselbe mit der Steigung in Nordrichtung.
+Ein Schritt ein wenig nach Osten und ein wenig nach Norden ändert sie um die Summe der beiden. Für
+eine beliebige Funktion $f(x,y)$ lautet diese Summe
+$\mathrm{d}f=(\partial f/\partial x)_y\,\mathrm{d}x$ ${}+(\partial f/\partial y)_x\,\mathrm{d}y$;
+sie gilt für Schritte, die so klein sind, dass sich die Steigungen entlang der Schritte nicht ändern.
+\end{mathnote}
+Für $U$ sind die Schritte $\mathrm{d}T$ und $\mathrm{d}V$, also
+\begin{eqchain}
+  \mathrm{d}U &= \left(\frac{\partial U}{\partial T}\right)_V\mathrm{d}T\eqbreak
+              &\quad+\left(\frac{\partial U}{\partial V}\right)_T\mathrm{d}V\eqbreak
+              &= C_V\,\mathrm{d}T+\pi_T\,\mathrm{d}V,
+  \label{eq-ch02-dep-du}
+\end{eqchain}
+wobei $\pi_T=(\partial U/\partial V)_T$ der \term{Binnendruck} (engl. \engl{\textit{internal pressure}})
+ist. Er ist eine Energie pro Volumen, und ein Joule pro Kubikmeter ist ein Pascal; daher der Name.
+Ein Ausdruck wie Gl.~\ref{eq-ch02-dep-du}, der die Änderungen einer Funktion durch kleine Schritte
+in jeder ihrer Variablen zusammenfasst, ist ihr \term{totales Differential}.
+
+Der Binnendruck misst, wie sich die potentielle Energie der zwischenmolekularen Kräfte ändert,
+wenn die Moleküle sich voneinander entfernen. In einem idealen Gas gibt es keine solchen Kräfte, also ist
+$\pi_T=0$, und Gl.~\ref{eq-ch02-dep-du} vereinfacht sich zu dem in Herleitung~\ref{der-ch02-cap-cpcv}
+verwendeten $\mathrm{d}U=C_V\,\mathrm{d}T$. In Stickstoff, Kohlenstoffdioxid und den meisten anderen
+realen Gasen bei gewöhnlichen Drücken erhöht ein Auseinanderrücken der Moleküle bei konstanter
+Temperatur die potentielle Energie ihrer Anziehung; also wächst $U$ mit $V$, und $\pi_T>0$.
+
+Weil $U$ eine Zustandsfunktion ist, ist $\mathrm{d}U$ ein \term{exaktes Differential}, und die
+Summe seiner kleinen Änderungen entlang eines beliebigen Wegs zwischen zwei Zuständen ergibt
+stets dasselbe $\Delta U$ (Abschnitt~\ref{sec-ch02-systems}). Für einen kleinen Schritt lautet der
+erste Hauptsatz $\mathrm{d}U=\dbar q+\dbar w$, wobei $\dbar q$ und $\dbar w$ die kleinen Wärme- und Arbeitsmengen sind, die in diesem Schritt übertragen werden. Wärme und Arbeit sind keine
+Funktionen des Zustands, also sind $\dbar q$ und $\dbar w$ \term{inexakte Differentiale}, und der
+Querstrich durch das d erinnert daran, dass ihre Summen vom Weg abhängen.
+
+\begin{mathnote}
+Eine Summe kleiner Schritte $\mathrm{d}x$ und $\mathrm{d}y$, jeder mit einem Koeffizienten
+multipliziert, ist exakt, wenn sie das totale Differential einer Funktion $f(x,y)$ ist, sodass die
+beiden Koeffizienten gleich $(\partial f/\partial x)_y$ und $(\partial f/\partial y)_x$ sind. Ein
+Ausdruck, der das totale Differential keiner Funktion ist, ist inexakt.
+\end{mathnote}
+
+\subsection{Ausdehnung und Kompressibilität}
+
+Auch das Volumen hängt von Temperatur und Druck ab, und zwei Koeffizienten beschreiben diese
+Abhängigkeit. Der \term{Ausdehnungskoeffizient} ist die relative Volumenzunahme pro Kelvin bei
+konstantem Druck,
+\begin{equation}
+  \alpha=\frac{1}{V}\left(\frac{\partial V}{\partial T}\right)_p,
+  \label{eq-ch02-dep-alpha}
+\end{equation}
+und die \term{isotherme Kompressibilität} ist die relative Volumenabnahme pro Druckeinheit bei konstanter Temperatur,
+\begin{equation}
+  \kappa_T=-\frac{1}{V}\left(\frac{\partial V}{\partial p}\right)_T.
+  \label{eq-ch02-dep-kappa}
+\end{equation}
+Das Minuszeichen macht $\kappa_T$ positiv, weil ein Stoff schrumpft, wenn er zusammengedrückt wird.
+Das Teilen durch $V$ macht beide Koeffizienten intensiv; ein Liter Wasser und ein See haben also
+dasselbe $\alpha$. Die Einheiten sind $\mathrm{K^{-1}}$ für $\alpha$ und $\mathrm{bar^{-1}}$ oder
+$\mathrm{Pa^{-1}}$ für $\kappa_T$.
+
+Für ein ideales Gas folgen beide Koeffizienten aus dem idealen Gasgesetz in der Form $V=nRT/p$.
+Ableiten nach $T$ bei konstantem $p$ ergibt $(\partial V/\partial T)_p=nR/p$ ${}=V/T$, und Ableiten
+nach $p$ bei konstantem $T$ ergibt mit der Potenzregel $\mathrm{d}(1/p)/\mathrm{d}p=-1/p^2$ die
+Ableitung $(\partial V/\partial p)_T=-nRT/p^2$ ${}=-V/p$, also
+\[
+  \alpha=\frac{1}{T},\qquad \kappa_T=\frac{1}{p}.
+\]
+Bei \SI{\val{s25-T0}}{\kelvin} und \SI{\val{s25-p0}}{\bar} betragen sie
+\SI{\val{s25-id-alpha}}{\per\kelvin} und \SI{\val{s25-id-kappa-plain}}{\per\bar}. Flüssigkeiten lassen sich weit schwerer zusammendrücken: Ein ideales Gas bei gleicher Temperatur und gleichem Druck ist
+\val{s25-k-ratio}-mal so kompressibel wie Wasser mit
+$\kappa_T=\SI{\val{s25-w-kappa}}{\per\bar}$ (Tabelle~\ref{tab-ch02-dep-liquids}).
+
+Wird eine Flüssigkeit, die sich beim Erwärmen ausdehnt, in einem verschlossenen, starren Gefäß
+erwärmt, so kann sich ihr Volumen nicht ändern, und stattdessen steigt ihr Druck. Wie stark er pro Kelvin steigt, können wir aus $\alpha$ und $\kappa_T$ bestimmen. Das totale Differential von $V$ als
+Funktion von $T$ und $p$ lautet
+\begin{eqchain*}
+  \mathrm{d}V &= \left(\frac{\partial V}{\partial T}\right)_p\mathrm{d}T\eqbreak
+              &\quad+\left(\frac{\partial V}{\partial p}\right)_T\mathrm{d}p\eqbreak
+              &= \alpha V\,\mathrm{d}T-\kappa_T V\,\mathrm{d}p,
+\end{eqchain*}
+und im starren Gefäß ist $\mathrm{d}V=0$. Die beiden Terme ergeben dann zusammen null; Teilen durch
+$V$ ergibt $\alpha\,\mathrm{d}T=\kappa_T\,\mathrm{d}p$, und das Verhältnis
+$\mathrm{d}p/\mathrm{d}T$ entlang dieses Wegs konstanten Volumens ist
+\begin{equation}
+  \left(\frac{\partial p}{\partial T}\right)_V=\frac{\alpha}{\kappa_T}.
+  \label{eq-ch02-dep-dpdt}
+\end{equation}
+Für ein ideales Gas ist $\alpha/\kappa_T=p/T$, und dasselbe ergibt sich unmittelbar, wenn wir $p=nRT/V$ bei konstantem $V$ ableiten.
+
+\begin{mathnote}
+Das Argument gilt für beliebige drei Variablen $x$, $y$ und $z$, die durch eine Gleichung verknüpft
+sind. Setzen wir im totalen Differential von $z(x,y)$ den Wert $\mathrm{d}z=0$, so erhalten wir die
+\term{zyklische Relation}
+$(\partial x/\partial y)_z=-(\partial z/\partial y)_x/(\partial z/\partial x)_y$; mit $x=p$,
+$y=T$ und $z=V$ ist sie Gl.~\ref{eq-ch02-dep-dpdt}. Das Minuszeichen geht leicht verloren, und ohne dieses würde eine erwärmte Flüssigkeit in einem starren Gefäß an Druck verlieren.
+\end{mathnote}
+
+\begin{table}[!tb]
+  \centering
+  \caption{Eine Flüssigkeit lässt sich weit weniger komprimieren als ein Gas und dehnt sich weniger
+  aus, aber ihr Druck steigt steil an, wenn sie bei konstantem Volumen erwärmt wird.}
+  \label{tab-ch02-dep-liquids}
+  \tablefont
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    Stoff & $\alpha$/\si{\per\kelvin} & $\kappa_T$/\si{\per\bar}
+      & $(\alpha/\kappa_T)$/(\si{\bar\per\kelvin})\\
+    \midrule
+    Ideales Gas & \num{\val{s25-id-alpha}} & \num{\val{s25-id-kappa}} & \num{\val{s25-id-ratio}}\\
+    Wasser & \num{\val{s25-w-alpha}} & \num{\val{s25-w-kappa}} & \num{\val{s25-w-ratio}}\\
+    Benzol & \num{\val{s25-b-alpha}} & \num{\val{s25-b-kappa}} & \num{\val{s25-b-ratio}}\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{Alle Werte gelten bei \SI{\val{s25-T0}}{\kelvin} und \SI{\val{s25-p0}}{\bar}; die
+  Werte der Flüssigkeiten sind aus gemessenen Dichten bei benachbarten Temperaturen und Drücken
+  berechnet. Die letzte Spalte gibt den Druckanstieg pro Kelvin bei konstantem Volumen an,
+  $(\partial p/\partial T)_V=\alpha/\kappa_T$ (Gl.~\ref{eq-ch02-dep-dpdt}).}
+\end{table}
+
+\begin{example}{Erwärmen eines randvoll gefüllten, verschlossenen Gefäßes}
+\label{ex-ch02-dep-water}
+Ein starrer Stahlbehälter wird bei \SI{\val{s25-T0r}}{\kelvin} und \SI{\val{s25-p0}}{\bar}
+vollständig mit flüssigem Wasser gefüllt und verschlossen. Schätzen Sie den Druck im Inneren ab,
+nachdem sich das Wasser um \SI{\val{s25-ex-dT}}{\kelvin} erwärmt hat. Nehmen Sie $\alpha$ und
+$\kappa_T$ mit ihren Werten aus Tabelle~\ref{tab-ch02-dep-liquids} als konstant an, und
+vernachlässigen Sie die Dehnung des Behälters.
+
+\step{Vorgehen} Das Volumen des Wassers bleibt fest, also steigt sein Druck pro Kelvin um $(\partial p/\partial T)_V=\alpha/\kappa_T$ nach Gl.~\ref{eq-ch02-dep-dpdt}. Mit konstanten
+Koeffizienten beträgt der Anstieg $\Delta p=(\alpha/\kappa_T)\Delta T$.
+
+\step{Lösung} Aus den Daten, auf denen Tabelle~\ref{tab-ch02-dep-liquids} beruht, folgt
+$\alpha/\kappa_T=\SI{\val{s25-ex-ratio}}{\bar\per\kelvin}$, also
+\begin{eqchain*}
+  \Delta p &= \SI{\val{s25-ex-ratio}}{\bar\per\kelvin}\times\SI{\val{s25-ex-dT}}{\kelvin}\eqbreak
+           &= \SI{\val{s25-ex-dp}}{\bar},
+\end{eqchain*}
+und der Druck erreicht \SI{\val{s25-ex-pf}}{\bar}. Könnte sich das Wasser frei ausdehnen, so nähme sein Volumen relativ um $\alpha\Delta T$ zu, also um \val{s25-ex-frac-pct}\,\%. Dieser Druck ist nötig,
+um es um diesen Anteil wieder zusammenzudrücken. Ein realer Behälter dehnt sich ein wenig, sodass
+der wirkliche Anstieg etwas kleiner ist, aber die Abschätzung zeigt, warum man einen Behälter mit
+Flüssigkeit nie ganz füllt.
+
+\step{Jetzt Sie} Wiederholen Sie die Abschätzung für Benzol, das sich um
+\SI{\val{s25-yt-dT}}{\kelvin} erwärmt, mit
+$\alpha/\kappa_T=\SI{\val{s25-yt-ratio}}{\bar\per\kelvin}$.
+[Ergebnis: \SI{\val{s25-yt-pf}}{\bar}, ein Anstieg um \SI{\val{s25-yt-dp}}{\bar}]
+\end{example}
+
+\subsection{Wärmekapazitäten eines realen Gases}
+
+Mit dem totalen Differential von $U$ sehen wir auch, warum es auf den Index einer partiellen
+Ableitung ankommt. Bei konstantem Druck dehnt sich ein Gas beim Erwärmen aus; ein Schritt
+$\mathrm{d}T$ geht also mit einem Schritt
+$\mathrm{d}V=(\partial V/\partial T)_p\,\mathrm{d}T=\alpha V\,\mathrm{d}T$ einher. Setzen wir diesen
+Schritt in Gl.~\ref{eq-ch02-dep-du} ein und teilen durch $\mathrm{d}T$, so erhalten wir
+\[
+  \left(\frac{\partial U}{\partial T}\right)_p=C_V+\pi_T\alpha V.
+\]
+
+\begin{mathnote}
+Hängt $f$ von $x$ und $y$ ab und ändert sich $y$ selbst entlang des gewählten Wegs mit $x$, so
+ergibt das Teilen des totalen Differentials durch $\mathrm{d}x$ die Beziehung
+$\mathrm{d}f/\mathrm{d}x=(\partial f/\partial x)_y$ ${}+(\partial f/\partial y)_x\,\mathrm{d}y/\mathrm{d}x$.
+Der zweite Term ist die Kettenregel der Analysis einer Variablen, angewandt auf den Umweg, auf dem
+$x$ über $y$ die Funktion $f$ ändert. Hält der Weg eine dritte Variable fest, etwa $p$, so ist
+dieses Verhältnis die partielle Ableitung mit dieser Variablen als Index, hier
+$(\partial U/\partial T)_p$.
+\end{mathnote}
+
+Für ein ideales Gas ist $\pi_T=0$, und die beiden Steigungen von $U$ gegen $T$ stimmen überein. Für
+ein Gas wie Stickstoff, in dem die Anziehung überwiegt, ist die Steigung bei konstantem Druck
+größer, weil ein Teil der zugeführten Energie dazu dient, die Moleküle bei der Ausdehnung des Gases
+gegen ihre Anziehung auseinanderzurücken. Bei konstantem Druck ändert sich die Enthalpie $H=U+pV$ um
+$\mathrm{d}U+p\,\mathrm{d}V$, also ist $C_p=(\partial U/\partial T)_p+p\alpha V$, und Abziehen von
+$C_V$ ergibt
+\begin{equation}
+  C_p-C_V=\alpha V(p+\pi_T).
+  \label{eq-ch02-dep-cpcv}
+\end{equation}
+Die beiden Terme in der Klammer benennen die beiden Aufgaben der zusätzlichen Wärme bei
+konstantem Druck: die Umgebung zurückzuschieben und die Moleküle auseinanderzuziehen. Für ein
+ideales Gas ist $\pi_T=0$ und $\alpha V=(1/T)(nRT/p)$ ${}=nR/p$; Gl.~\ref{eq-ch02-dep-cpcv} liefert
+dann wieder $C_p-C_V=nR$, also Gl.~\ref{eq-ch02-cap-cpcv}.
+
+Gemessene Wärmekapazitäten zeigen, dass $C_{p,\mathrm{m}}-C_{V,\mathrm{m}}$ eines solchen Gases
+größer als $R$ ist. Für Stickstoff bei \SI{\val{s25-T0}}{\kelvin} und \SI{\val{s25-p0}}{\bar} betragen
+die molaren Wärmekapazitäten $C_{p,\mathrm{m}}=\SI{\val{s25-n2-cp}}{\joule\per\kelvin\per\mole}$ und
+$C_{V,\mathrm{m}}=\SI{\val{s25-n2-cv}}{\joule\per\kelvin\per\mole}$. Ihre Differenz,
+\SI{\val{s25-n2-cpcv}}{\joule\per\kelvin\per\mole}, liegt \val{s25-n2-excess-pct}\,\% über $R$. Für
+Kohlenstoffdioxid beträgt die Differenz \SI{\val{s25-co2-cpcv}}{\joule\per\kelvin\per\mole}
+und liegt \val{s25-co2-excess-pct}\,\% über $R$. Die Kräfte zwischen den Molekülen gehen sowohl über $\pi_T$
+als auch über $\alpha V$ ein, und sie sind im Kohlenstoffdioxid stärker, wie seine größere
+Van-der-Waals-Konstante $a$ zeigt (Abschnitt~\ref{sec-ch01-vdw}).
+
+\subsection{Drosselung eines Gases}
+
+Die Enthalpie behandeln wir am bequemsten als Funktion von Temperatur und Druck, so wie $U$ als
+Funktion von Temperatur und Volumen. Ihr totales Differential lautet
+\begin{align}
+  \mathrm{d}H &= \left(\frac{\partial H}{\partial T}\right)_p\mathrm{d}T\notag\\
+              &\quad+\left(\frac{\partial H}{\partial p}\right)_T\mathrm{d}p\notag\\
+              &= C_p\,\mathrm{d}T+\left(\frac{\partial H}{\partial p}\right)_T\mathrm{d}p,
+  \label{eq-ch02-dep-dh}
+\end{align}
+mit $C_p$ aus Gl.~\ref{eq-ch02-cap-cp}. Für ein ideales Gas hängt $H=U+nRT$ nur von der Temperatur
+ab, und $(\partial H/\partial p)_T=0$. Für ein reales Gas messen wir diese Steigung nicht bei
+konstanter Temperatur, sondern bestimmen sie aus einer Temperaturänderung in einem Experiment, das
+die Enthalpie konstant hält.
+
+Bei einer \term{Drosselung} strömt ein Gas stationär von hohem zu niedrigem Druck durch einen porösen
+Pfropfen, ein teilweise geöffnetes Ventil oder eine enge Kapillare, und zwar in einem Rohr mit
+wärmeisolierten Wänden (Abbildung~\ref{fig-ch02-dep-throttle}). Der Pfropfen hält den
+Druckunterschied zwischen seinen beiden Seiten aufrecht, und die Isolierung sorgt für $q=0$. Die
+Änderung der inneren Energie des Gases ist gleich der Arbeit, die an ihm verrichtet wird, wenn es in den Pfropfen
+hineingeschoben wird, minus der Arbeit, die es beim Austreten verrichtet; seine
+Enthalpie ist also hinter dem Pfropfen dieselbe wie davor (Herleitung~\ref{der-ch02-dep-throttle}).
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch02_05_throttle}{Schema eines wärmeisolierten Rohrs in zwei Teilbildern: vorher füllt
+    ein Gas ein Volumen links eines porösen Pfropfens, nachher haben Kolben es in ein größeres
+    Volumen rechts davon geschoben.}%
+    {Schema, nicht maßstabsgetreu. Zwei Teilbilder zeigen dasselbe waagerechte Rohr, oben und unten
+    mit Isolierung ausgekleidet, mit einem grauen porösen Pfropfen in der Mitte und einem Kolben
+    nahe jedem Ende. In Teilbild (a), vorher, füllt das Gas den Raum zwischen dem linken Kolben und
+    dem Pfropfen, dunkler schattiert und beschriftet mit seinem Anfangsvolumen, -druck und seiner
+    Anfangstemperatur sowie mit „hoher Druck“, während der rechte Kolben am Pfropfen anliegt; Pfeile
+    über beiden Kolbenstangen zeigen nach rechts. In Teilbild (b), nachher, liegt der linke Kolben am
+    Pfropfen an, und dasselbe Gas füllt einen größeren Raum zwischen dem Pfropfen und dem rechten
+    Kolben, heller schattiert und beschriftet mit seinem Endvolumen, -druck und seiner
+    Endtemperatur sowie mit „niedriger Druck“.}
+  \caption{Ein Gas, das in einem wärmeisolierten Rohr durch einen porösen Pfropfen gepresst wird,
+  behält seine Enthalpie. (a) Vorher füllt eine feste Gasmenge vor dem Pfropfen das Volumen
+  $V_\mathrm{i}$ beim Druck $p_\mathrm{i}$. (b) Nachher hat der linke Kolben sie durch den Pfropfen
+  geschoben, und sie füllt $V_\mathrm{f}$ beim niedrigeren Druck $p_\mathrm{f}$. Der rechte Kolben
+  ist dabei zurückgewichen, und wegen der Isolierung ist $q=0$. Schema, nicht maßstabsgetreu.}
+  \label{fig-ch02-dep-throttle}
+\end{figure}
+
+\begin{derivation}{Enthalpie eines gedrosselten Gases}
+\label{der-ch02-dep-throttle}
+Wir verfolgen eine feste Gasmenge durch den Pfropfen von Abbildung~\ref{fig-ch02-dep-throttle}.
+Vorher nimmt sie das Volumen $V_\mathrm{i}$ bei $p_\mathrm{i}$ und $T_\mathrm{i}$ ein, nachher das
+Volumen $V_\mathrm{f}$ bei $p_\mathrm{f}$ und $T_\mathrm{f}$. Wir nehmen an: eine stationäre Strömung, sodass die beiden Drücke konstant bleiben; adiabatische Wände und Kolben, sodass $q=0$ ist; und eine
+so langsame Strömung, dass ihre kinetische Energie vernachlässigbar ist. Auf der Zuströmseite
+schrumpft das Gasvolumen gegen den konstanten Druck $p_\mathrm{i}$ von $V_\mathrm{i}$ auf null; nach
+Gl.~\ref{eq-ch02-wconst} beträgt die am Gas verrichtete Arbeit also
+\[
+  w_\mathrm{i}=-p_\mathrm{i}(0-V_\mathrm{i})=p_\mathrm{i}V_\mathrm{i}.
+\]
+Auf der Abströmseite wächst das Gasvolumen gegen $p_\mathrm{f}$ von null auf $V_\mathrm{f}$, und
+\[
+  w_\mathrm{f}=-p_\mathrm{f}(V_\mathrm{f}-0)=-p_\mathrm{f}V_\mathrm{f}.
+\]
+Mit $q=0$ ergibt der erste Hauptsatz, Gl.~\ref{eq-ch02-sys-firstlaw},
+\[
+  U_\mathrm{f}-U_\mathrm{i}=w_\mathrm{i}+w_\mathrm{f}
+  =p_\mathrm{i}V_\mathrm{i}-p_\mathrm{f}V_\mathrm{f}.
+\]
+Bringen wir die Terme, die zu jedem Zustand gehören, jeweils auf eine Seite, so erhalten wir
+\[
+  U_\mathrm{f}+p_\mathrm{f}V_\mathrm{f}=U_\mathrm{i}+p_\mathrm{i}V_\mathrm{i},
+\]
+und das ist nach der Definition der Enthalpie, Gl.~\ref{eq-ch02-cap-h}, die Aussage
+$H_\mathrm{f}=H_\mathrm{i}$. Jedes Produkt $pV$ ist ein Druck mal ein Volumen, also eine Energie;
+jeder Term hat daher die Einheit von $U$.
+\end{derivation}
+
+Die Temperaturänderung bei konstanter Enthalpie definiert den Koeffizienten, der
+\term{Joule-Thomson-Koeffizient} heißt (Index JT nach Joule und Thomson),
+\begin{equation}
+  \mu_\mathrm{JT}=\left(\frac{\partial T}{\partial p}\right)_H.
+  \label{eq-ch02-dep-mujt}
+\end{equation}
+In der Praxis wird der Druckabfall am Pfropfen klein gehalten und $\mu_\mathrm{JT}$ gleich $\Delta T/\Delta p$ gesetzt. Bei einer Drosselung ist $\Delta p$ negativ; ein positives
+$\mu_\mathrm{JT}$ bedeutet also, dass sich das Gas abkühlt, ein negatives, dass es sich erwärmt. Die
+Temperaturänderung selbst ist der \term{Joule-Thomson-Effekt}.
+
+Die zyklische Relation macht aus $\mu_\mathrm{JT}$ die Steigung, die wir suchen. Mit $x=H$, $y=p$
+und $z=T$ ergibt sie
+$(\partial H/\partial p)_T=-(\partial T/\partial p)_H/(\partial T/\partial H)_p$. Der Nenner ist der
+Kehrwert von $C_p=(\partial H/\partial T)_p$, also
+\begin{equation}
+  \left(\frac{\partial H}{\partial p}\right)_T=-C_p\,\mu_\mathrm{JT}.
+  \label{eq-ch02-dep-dhdp}
+\end{equation}
+
+\begin{mathnote}
+Zwei partielle Ableitungen bei derselben festgehaltenen Variablen sind Kehrwerte voneinander,
+$(\partial x/\partial y)_z=1/(\partial y/\partial x)_z$. Bei festem $z$ hängen $x$ und $y$ wie in
+einer Funktion einer Variablen zusammen, und die Steigung der Umkehrfunktion ist der Kehrwert der
+Steigung. Multiplizieren wir die Quotientenform der zyklischen Relation mit
+$(\partial z/\partial x)_y(\partial y/\partial z)_x$ und verwenden diese Umkehrregel,
+$(\partial z/\partial y)_x(\partial y/\partial z)_x=1$, so erhalten wir ihre symmetrische Form,
+$(\partial x/\partial y)_z(\partial y/\partial z)_x(\partial z/\partial x)_y=-1$.
+\end{mathnote}
+
+Für Stickstoff bei \SI{\val{s25-T0}}{\kelvin} und \SI{\val{s25-p0}}{\bar}, mit
+$\mu_\mathrm{JT}=\SI{\val{s25-n2-mu}}{\kelvin\per\bar}$ und
+$C_{p,\mathrm{m}}=\SI{\val{s25-p2-n2-cp}}{\joule\per\kelvin\per\mole}$, ergibt
+Gl.~\ref{eq-ch02-dep-dhdp} den Wert
+$(\partial H_\mathrm{m}/\partial p)_T=\SI{\val{s25-n2-dHdp}}{\joule\per\mole\per\bar}$.
+Komprimieren wir Stickstoff bei konstanter Temperatur um ein bar, so sinkt seine molare Enthalpie
+also um \SI{\val{s25-n2-dHdp-mag}}{\joule\per\mole}. Für ein ideales Gas ist die linke Seite von
+Gl.~\ref{eq-ch02-dep-dhdp} null, also ist $\mu_\mathrm{JT}=0$, und das Gas verlässt den Pfropfen mit
+der Temperatur, mit der es eingetreten ist. Jede Temperaturänderung eines gedrosselten Gases ist
+demnach ein Zeichen dafür, dass es vom idealen Verhalten abweicht. Kohlenstoffdioxid mit seiner
+stärkeren Anziehung kühlt sich pro bar Druckabfall um \SI{\val{s25-co2-mu}}{\kelvin} ab,
+\val{s25-co2-n2-times} Mal so stark wie Stickstoff.
+
+\begin{table}[!tb]
+  \centering
+  \caption{Stickstoff kühlt sich bei Raumtemperatur durch Drosselung ab, Wasserstoff und Helium aber
+  erwärmen sich, weil Raumtemperatur über ihren Inversionstemperaturen liegt.}
+  \label{tab-ch02-dep-jt}
+  \tablefont
+  \begin{tabular}{@{}lcr@{}}
+    \toprule
+    Gas & $\mu_\mathrm{JT}$/(\si{\kelvin\per\bar}) & Inversionstemperatur/K\\
+    \midrule
+    Stickstoff & \num{\val{s25-n2-mu}} & \num{\val{s25-n2-Tinv}}\\
+    Wasserstoff & \num{\val{s25-h2-mu}} & \num{\val{s25-h2-Tinv}}\\
+    Helium & \num{\val{s25-he-mu}} & \num{\val{s25-he-Tinv}}\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{Die Joule-Thomson-Koeffizienten gelten bei \SI{\val{s25-T0}}{\kelvin} und
+  \SI{\val{s25-p0}}{\bar}; die Inversionstemperaturen gelten bei \SI{\val{s25-p0}}{\bar} und sind
+  zwischen tabellierten Werten von $\mu_\mathrm{JT}$ beiderseits des Vorzeichenwechsels
+  interpoliert.}
+\end{table}
+
+\begin{misconception}
+\textit{Man nimmt leicht an, dass sich jedes Gas abkühlt, wenn es durch ein Ventil expandiert.}
+Das Vorzeichen von $\mu_\mathrm{JT}$ hängt vom Gas und von seiner Temperatur ab. Bei Raumtemperatur
+kühlt sich Stickstoff ab, Wasserstoff und Helium aber erwärmen sich (Tabelle~\ref{tab-ch02-dep-jt}),
+und ein ideales Gas würde seine Temperatur überhaupt nicht ändern. Die Abkühlung eines realen Gases
+kommt nicht von der Expansion selbst, sondern von den Kräften zwischen seinen Molekülen. Auch ist
+die Drosselung nicht dasselbe wie eine Expansion ins Vakuum innerhalb wärmeisolierter Wände, bei
+der $q=0$ und $w=0$ sind und daher die innere Energie konstant bleibt, nicht die Enthalpie.
+\end{misconception}
+
+\subsection{Inversion und Gasverflüssigung}
+
+Ob sich ein gedrosseltes Gas abkühlt oder erwärmt, hängt davon ab, ob die Anziehung oder die Abstoßung zwischen seinen Molekülen überwiegt. Im molekularen Bild klettern Moleküle, die sich beim niedrigeren Druck
+voneinander entfernen, aus den Potentialmulden ihrer gegenseitigen Anziehung heraus, und die Energie
+für diesen Aufstieg stammt aus ihrer kinetischen Energie; das Gas kühlt sich also ab. Bei hohen
+Temperaturen stoßen die Moleküle so heftig zusammen, dass die Abstoßung überwiegt, und das Gas
+erwärmt sich stattdessen. Die Temperatur, bei der $\mu_\mathrm{JT}$ das Vorzeichen wechselt, ist die
+\term{Inversionstemperatur}. Bei \SI{\val{s25-p0}}{\bar} beträgt sie für Stickstoff
+\SI{\val{s25-n2-Tinv}}{\kelvin}, weit über Raumtemperatur. Wegen der schwachen Anziehung in Wasserstoff und Helium liegen deren Inversionstemperaturen mit \SI{\val{s25-h2-Tinv}}{\kelvin}
+und \SI{\val{s25-he-Tinv}}{\kelvin} unter Raumtemperatur; diese beiden Gase kühlen sich bei der Drosselung also erst ab,
+wenn sie vorgekühlt worden sind.
+
+\begin{quick}
+Stickstoff bei \SI{\val{s25-T0r}}{\kelvin} strömt durch ein Ventil von \SI{\val{s25-qe-pi}}{\bar}
+auf \SI{\val{s25-qe-pf}}{\bar}. Nehmen wir $\mu_\mathrm{JT}$ mit seinem Wert aus
+Tabelle~\ref{tab-ch02-dep-jt} als konstant an, so ist
+$\Delta T=\mu_\mathrm{JT}\Delta p$
+${}=\SI{\val{s25-n2-mu}}{\kelvin\per\bar}\times(\SI{\val{s25-qe-dp}}{\bar})$
+${}=\SI{\val{s25-qe-dT-n2}}{\kelvin}$; das Gas tritt also mit etwa \SI{\val{s25-qe-Tf-n2}}{\kelvin}
+aus. Helium erwärmt sich unter denselben Bedingungen um \SI{\val{s25-qe-dT-he}}{\kelvin}.
+\end{quick}
+
+Ein einziger Durchgang bei Raumtemperatur reicht bei Weitem nicht aus, um ein Gas zu verflüssigen. Stickstoff
+muss unter seine kritische Temperatur von \SI{\val{s25-n2-Tc}}{\kelvin} gekühlt werden, bevor ihn
+überhaupt ein Druck verflüssigen kann (Abschnitt~\ref{sec-ch01-vdw}). Das sind
+\SI{\val{s25-n2-cool-needed}}{\kelvin} unter Raumtemperatur, während der Durchgang des Kurzbeispiels das Gas nur um \SI{\val{s25-qe-dT-n2-mag}}{\kelvin} abkühlt. Eine Verflüssigungsanlage verwendet
+die Kälte deshalb wieder. Das komprimierte Gas wird zuerst wieder auf Raumtemperatur gekühlt und
+strömt dann durch einen Gegenstromwärmeübertrager zum Drosselventil. Das kalte Gas, das das Ventil
+verlässt, strömt durch denselben Wärmeübertrager um den zulaufenden Strom herum zurück und kühlt
+ihn. Jede Gasportion erreicht das Ventil daher etwas kälter als die vorige. Weil $\mu_\mathrm{JT}$
+mit sinkender Temperatur wächst (für Stickstoff bei \SI{\val{s25-p0}}{\bar} beträgt es
+\SI{\val{s25-n2-mu-hot}}{\kelvin\per\bar} bei \SI{\val{s25-n2-Thot}}{\kelvin} und
+\SI{\val{s25-n2-mu}}{\kelvin\per\bar} bei \SI{\val{s25-T0}}{\kelvin}), beschleunigt sich die
+Abkühlung von Durchgang zu Durchgang, bis ein Teil des Gases, das das Ventil verlässt, flüssig ist.
+Wasserstoff und Helium lassen sich auf dieselbe Weise verflüssigen, sobald sie unter ihre
+Inversionstemperaturen vorgekühlt sind, Wasserstoff zum Beispiel mit flüssigem Stickstoff. In vielen
+Verflüssigungsanlagen erzeugt auch heute noch ein Drosselventil die Flüssigkeit in der letzten
+Stufe. Die Kühlung stammt von der schwachen Anziehung, durch die die Enthalpie des Gases vom Druck abhängt.

@@ -1,0 +1,90 @@
+{
+  "checker": "numbers",
+  "section": "8.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "c242c0a5c0e9f09982d0f3472698ebb381ab8918e61cfdbc6fc9609693a0289e",
+    "spec/style_guide.md": "5de0824fb225ab24c7a430177c46df3275fe62be668f564905353d7d51457f61",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_numbers.md": "8c4424b43e9d5a13994bd40177ac9f124cceb39339e5df25a81149754eefcc6d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v2.md": "9e6dd51c85e253d51087055b43449a613a51938da3a5b1f75f394c82cfce3ed2"
+  },
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s82/src/ch08_02.tex",
+      "line": 318,
+      "quote": "it has $\\Delta_\\mathrm{r}H^\\circ=\\SI{\\val{s82-a-H}}{\\kilo\\joule\\per\\mole}$ ... for the tabulated reaction enthalpy at \\SI{\\val{s82-T0}}{\\kelvin}, \\SI{\\val{s82-a-HJ}}{\\kilo\\joule\\per\\mole}",
+      "problem": "One paragraph prints the same quantity, the ammonia reaction enthalpy at 298.15 K, twice: -91.88 kJ/mol (CODATA, line 318) and, five lines later, \"the tabulated\" -91.8 kJ/mol (JANAF, line 324). The second is not the rounding of the first (-91.88 rounds to -91.9), and \"tabulated\" does not tell the reader that a different table is meant (CODATA is tabulated too), so it reads as a rounding slip. Sections 3.3 and 5.3 print this enthalpy as -91.8, and no printed result here needs -91.88: K = 5.6 x 10^5 follows from the printed Delta_r G = -32.81, and the 12% per kelvin (line 223) comes out the same from -91.8.",
+      "rule": "brief: values shared with earlier chapters print as those chapters print them unless a printed result needs the digit; checker_numbers.md (each value traceable to its source)",
+      "suggested_fix": "Drop Delta_r H from the K sentence (\"At 298.15 K it has Delta_r G = -32.81 kJ/mol, so K = 5.6 x 10^5\"), so that the only reaction enthalpy at 298.15 K in the section is the -91.8 (s82-a-HJ) that goes with the slope and the figure line, matching Sections 3.3 and 5.3. Compute s82-t-a298 from s82-a-HJ as well (it stays 12). s82-a-H and s82-a-S can stay in the script for Delta_r G.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s82/compute/ch08/ch08_02.py",
+      "line": 368,
+      "quote": "ln K passes through zero near {sig(T_zero, 2)} kelvin",
+      "problem": "The long description says that ln K crosses zero \"near 460 kelvin\" (two significant figures), while the text (line 326, s82-a-Tzero) says \"near 455 K\" for the same crossing. A screen-reader user and a sighted reader get different numbers.",
+      "rule": "figures_and_accessibility.md §5 (numbers in a long description come from the script, like numbers in the text); one value per quantity",
+      "suggested_fix": "Use the printed key in the long description: sig(T_zero, 3), the same string as s82-a-Tzero (455).",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s82/src/ch08_02.tex",
+      "line": 302,
+      "quote": "Between ice water and boiling water the constant grows about \\val{s82-w-ratio}-fold",
+      "problem": "The ratio \"about 800-fold\" is computed from the two-figure K values (15/0.018 = 833). The example also prints ln K at both temperatures to three decimals (-4.031 and 2.716), and those give exp(6.747) = 851, which is about 900 at one figure or 850 at two. Two printed routes to the same ratio give different answers, and 800 understates the estimate by about 6%.",
+      "rule": "packet §5 and formatting.md §7: printed results follow from printed inputs, rounded to what the inputs justify",
+      "suggested_fix": "Compute the ratio from the printed ln K values, sig(exp(F(s82-w1-lnK) - F(s82-w0-lnK)), 2) = 850, and print \"about 850-fold\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s82/src/ch08_02.tex",
+      "line": 323,
+      "quote": "$-\\Delta_\\mathrm{r}H^\\circ/R=\\val{s82-a-slope}\\ \\mathrm{K}$ for the tabulated reaction enthalpy at \\SI{\\val{s82-T0}}{\\kelvin}, \\SI{\\val{s82-a-HJ}}{\\kilo\\joule\\per\\mole}",
+      "problem": "The slope 11,040 K has four significant figures but is computed from the printed -91.8 kJ/mol, which has three.",
+      "rule": "checker_numbers.md (results not more precise than their inputs); formatting.md §7",
+      "suggested_fix": "Print the slope to three figures in scientific notation (1.10 x 10^4 K, mantissa and exponent as two keys), or print the JANAF enthalpy as -91.80 kJ/mol (the table gives -91.796) if four figures are wanted.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s82/compute/ch08/ch08_02.py",
+      "line": 326,
+      "quote": "ax.text(xr + 0.05, 11.5, \"converter,\\n700 K\", ...) / f\"... gives the temperature itself, 300, 400, 500, 700 and 1000 kelvin ... Nine tabulated points rise ...\"",
+      "problem": "Three values in the figure and its long description are typed in the code instead of derived: the 700 K in the figure label (TR is defined), the tick temperatures repeated by hand in the long description (the list TT exists), and the count \"Nine\" (len(TA)). All three are correct now, but they would go stale silently if TR, TT or the JANAF rows changed.",
+      "rule": "CLAUDE.md hard rule 1 (figure data computed by the section's script)",
+      "suggested_fix": "Build the label from fx(TR, 0), the tick list in the long description from TT, and the count from len(TA) (spelled out).",
+      "confidence": "high"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s82/src/ch08_02_exercises.tex",
+      "line": 34,
+      "quote": "$\\Delta_\\mathrm{r}S^\\circ=\\SI{\\val{s82-e5-S}}{\\joule\\per\\kelvin\\per\\mole}$",
+      "problem": "E8.x prints the entropy of vaporization of water at 298.15 K as 118.89 J K-1 mol-1 (CODATA 188.835 - 69.95). Sections 4.4 and 5.1 (E5.x) print the same quantity as 118.8, from entropies rounded to 0.1 first, and 118.89 does not round to 118.8. Here the extra digit is needed: with 118.8 the exercise would give Delta_r G = 8.58 kJ/mol and p* = 0.0314 bar instead of 8.55 and 0.0318 against the measured 0.0317. The mismatch is therefore in how Chapters 4 and 5 rounded, not an error here; recorded so the chapter reader knows why the two values differ.",
+      "rule": "brief: values shared with earlier chapters print as those chapters print them unless a printed result needs the digit",
+      "suggested_fix": "No change needed in 8.2; optionally note for the chapter reader or part editor that 4.4 and 5.1 print 118.8.",
+      "confidence": "medium"
+    }
+  ]
+}

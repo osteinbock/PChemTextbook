@@ -1,0 +1,539 @@
+% Kapitel 12, Abschnitt 12.2 Diffusion in Flüssigkeiten und Diffusionskontrolle (deutsche Übersetzung, 2026-11-22; aus book/src/ch12_02.tex, commit 976908b).
+% Jede Zahl kommt über \val{s122-...} aus compute/ch12/ch12_02.py; die deutsche Präambel setzt sie
+% mit Dezimalkomma. Lange abgesetzte Formeln sind wie im Englischen als ausgerichtete Zeilen gesetzt.
+\section{Diffusion in Flüssigkeiten und Diffusionskontrolle}\label{sec-ch12-liquids}
+\keyidea{Diffusion verteilt Moleküle über eine Strecke, die nur mit der Quadratwurzel der Zeit
+wächst; in einer Flüssigkeit bremst die innere Reibung die Ausbreitung und begrenzt, wie schnell sich
+zwei gelöste Stoffe treffen können.}
+Eine dünne Schicht Sauerstoff, in ruhendem Wasser gelöst, breitet sich in einer Sekunde um etwa
+\SI{\val{s122-lead-rms}}{\micro\metre} aus; gemeint ist die quadratisch gemittelte Strecke, die ihre
+Moleküle entlang einer Richtung zurückgelegt haben. Um sich über einen Zentimeter auszubreiten,
+braucht dieselbe Schicht etwa \val{s122-lead-1cm-h} Stunden. Die Zeit wächst mit dem Quadrat der
+Strecke, und diese Regel entscheidet darüber, was Diffusion in einer Zelle, in einem Teich und in
+einem Reagenzglas leisten kann und was nicht. Sie folgt aus dem ersten Fickschen Gesetz aus
+Abschnitt~\ref{sec-ch12-gases}, sobald wir fragen, wie sich ein Konzentrationsprofil mit der Zeit
+ändert. Zudem lässt sie sich einfach als Irrfahrt einzelner Moleküle deuten. In einer Flüssigkeit bestimmt
+die Viskosität den Diffusionskoeffizienten eines gelösten Stoffs und mit ihm die größte
+Geschwindigkeit, mit der zwei neutrale gelöste Stoffe ähnlicher Größe miteinander reagieren können.
+
+\subsection{Krümmung und zeitliche Änderung}
+
+In einer Lösung, deren Zusammensetzung sich entlang einer Richtung $x$ ändert, gibt das erste
+Ficksche Gesetz (Abschnitt~\ref{sec-ch12-gases}) die Stoffmengenstromdichte eines gelösten Stoffs B
+entlang seines Konzentrationsgefälles an,
+\[
+  J_\mathrm{B}=-D\,\frac{\partial c_\mathrm{B}}{\partial x},
+\]
+hier mit einer partiellen Ableitung geschrieben, weil die Konzentration nun auch von der Zeit
+abhängt.
+
+\begin{mathnote}
+Eine partielle Ableitung (Abschnitt~\ref{sec-ch02-dependence}) ist die Steigung bezüglich einer
+Variablen, während die übrigen festgehalten werden. Hier ist $\partial c_\mathrm{B}/\partial t$ die
+Änderungsrate an einem festen Ort und $\partial c_\mathrm{B}/\partial x$ die Steigung des
+Profils zu einem festen Zeitpunkt. In der Thermodynamik kommt es auf den Index an, weil mehrere
+Variablen festgehalten werden könnten; hier hängt $c_\mathrm{B}$ nur von $x$ und $t$ ab. Die
+festgehaltene Variable ist also jeweils die andere, und wir lassen den Index weg. Eine Gleichung,
+die solche Ableitungen miteinander verknüpft, ist eine partielle Differentialgleichung. Ihre Lösung
+ist keine Zahl, sondern ein ganzes Profil, das sich mit der Zeit ändert; festgelegt wird es durch
+das Profil zu Beginn und durch das, was an den Enden der Säule oder des Rohrs geschieht, in dem sich
+die Flüssigkeit befindet.
+\end{mathnote}
+
+Eine Stromdichte allein sagt uns nicht, wie sich die Konzentration an einem gegebenen Ort ändert. Wo
+in eine dünne Flüssigkeitsschicht ebenso viel B hineinströmt, wie aus ihr herausströmt, bleibt die
+Konzentration in der Schicht gleich, wie steil der Gradient auch sein mag. Die Konzentration steigt
+nur dort, wo durch die eine Seitenfläche mehr B ankommt, als durch die andere abfließt, das heißt,
+wo sich die Stromdichte selbst entlang $x$ ändert. Verbinden wir diese Bilanz mit dem ersten
+Fickschen Gesetz (Herleitung~\ref{der-ch12-dif-fick2}), so erhalten wir
+\begin{equation}
+  \frac{\partial c_\mathrm{B}}{\partial t}=D\,\frac{\partial^2 c_\mathrm{B}}{\partial x^2},
+  \label{eq-ch12-dif-fick2}
+\end{equation}
+wobei $c_\mathrm{B}(x,t)$ die Konzentration von B am Ort $x$ zur Zeit $t$ ist. Das ist das
+\term{zweite Ficksche Gesetz}, auch Diffusionsgleichung genannt. Es gilt für Diffusion allein
+entlang $x$, mit einem Diffusionskoeffizienten, der weder von der Konzentration noch vom Ort abhängt,
+und ohne Reaktion, die B bildet oder verbraucht.
+
+\begin{mathnote}
+Die zweite Ableitung $\partial^2c_\mathrm{B}/\partial x^2$ ist die Steigung der Steigung. Sie misst,
+wie sich die Steigung des Profils entlang $x$ ändert, und damit die Krümmung, also wie sich die
+Kurve biegt. Wo das Profil nach oben gekrümmt ist, wie am Boden einer Senke, ist die zweite Ableitung
+positiv; wo es nach unten gekrümmt ist, wie auf der Kuppe eines Buckels, ist sie negativ; auf einem
+geraden Stück ist sie null. Diese Vorzeichen an einem Minimum und einem Maximum hat
+Abschnitt~\ref{sec-ch01-vdw} für die Van-der-Waals-Isotherme verwendet.
+\end{mathnote}
+
+So gelesen sagt Gl.~\ref{eq-ch12-dif-fick2}, dass sich die Konzentration mit der Zeit proportional
+zur Krümmung des Profils im Raum ändert. Ein Buckel flacht ab, weil seine Konzentration dort fällt,
+wo die Krümmung negativ ist; eine Senke dagegen füllt sich. Entlang eines geraden Profils ergibt das erste
+Ficksche Gesetz überall dieselbe Stromdichte. Ein solches Profil transportiert B gleichmäßig vom hohen zum niedrigen
+Ende, ohne sich irgendwo zu ändern, denn jede Schicht gibt genau das weiter, was sie empfängt. Es ist
+der einzige Fall, den das erste Ficksche Gesetz vollständig beschreibt. Gleicht sich
+ein Konzentrationsunterschied mit der Zeit aus, wie im Rohr mit markiertem Gas aus
+Abschnitt~\ref{sec-ch12-gases}, so braucht man Gl.~\ref{eq-ch12-dif-fick2}.
+
+Die Gleichung sagt uns auch, noch bevor wir sie lösen, wie die Diffusionszeit von der Strecke
+abhängt. Der Diffusionskoeffizient hat die Einheit $\mathrm{m^2\,s^{-1}}$, und eine Zeit lässt sich
+aus ihm und einer Strecke nur bilden, indem man das Quadrat der Strecke durch $D$ teilt. Eine doppelt
+so breite Struktur im Profil braucht daher viermal so lange, um sich auszugleichen; das ist das
+Quadratgesetz aus dem einleitenden Beispiel.
+
+\begin{derivation}{Von der Stromdichte zur zeitlichen Änderung}
+\label{der-ch12-dif-fick2}
+Wir nehmen an, dass B allein entlang $x$ diffundiert, dass der Diffusionskoeffizient $D$ nicht von
+Konzentration oder Ort abhängt und dass keine Reaktion B bildet oder verbraucht.
+
+Betrachten wir eine dünne Flüssigkeitsschicht zwischen $x$ und $x+\Delta x$ mit der Fläche $A$
+senkrecht zu $x$. Sie enthält die Stoffmenge $c_\mathrm{B}A\,\Delta x$ an B. Weil eine Stromdichte
+eine Stoffmenge pro Flächen- und Zeiteinheit ist, tritt durch die Fläche bei $x$ pro
+Zeiteinheit die Stoffmenge $AJ_\mathrm{B}(x)$ an B ein und durch die Fläche bei $x+\Delta x$ die
+Stoffmenge $AJ_\mathrm{B}(x+\Delta x)$ aus. Es wird kein B gebildet oder vernichtet, also ändert sich
+die Stoffmenge in der Schicht pro Zeiteinheit um die Differenz der beiden Ströme,
+\begin{eqchain*}
+  \frac{\partial(c_\mathrm{B}A\,\Delta x)}{\partial t}
+  &=AJ_\mathrm{B}(x)\eqbreak
+  &\quad-AJ_\mathrm{B}(x+\Delta x).
+\end{eqchain*}
+Teilen beider Seiten durch die Konstante $A\,\Delta x$ ergibt
+\[
+  \frac{\partial c_\mathrm{B}}{\partial t}
+  =-\frac{J_\mathrm{B}(x+\Delta x)-J_\mathrm{B}(x)}{\Delta x}.
+\]
+Lassen wir $\Delta x$ gegen null gehen, so wird der Quotient rechts nach der Definition der Ableitung als
+Grenzwert eines Differenzenquotienten zur Ableitung $\partial J_\mathrm{B}/\partial x$, und die Konzentration in der Schicht wird zur Konzentration bei $x$. Das
+Ergebnis,
+\[
+  \frac{\partial c_\mathrm{B}}{\partial t}=-\frac{\partial J_\mathrm{B}}{\partial x},
+\]
+drückt die Erhaltung der Materie in einer Dimension aus und gilt für jede Stromdichte. Setzen wir
+das erste Ficksche Gesetz $J_\mathrm{B}=-D\,\partial c_\mathrm{B}/\partial x$ ein und ziehen die
+Konstante $D$ vor die Ableitung, so folgt
+\begin{eqchain*}
+  \frac{\partial c_\mathrm{B}}{\partial t}
+  &=-\frac{\partial}{\partial x}\left(-D\,\frac{\partial c_\mathrm{B}}{\partial x}\right)\eqbreak
+  &=D\,\frac{\partial^2 c_\mathrm{B}}{\partial x^2},
+\end{eqchain*}
+also Gl.~\ref{eq-ch12-dif-fick2}. Die Einheiten stimmen überein. Links steht eine Konzentration pro
+Zeit in $\mathrm{mol\,m^{-3}\,s^{-1}}$; rechts ergibt
+$\mathrm{m^2\,s^{-1}}\times\mathrm{mol\,m^{-3}}/\mathrm{m^2}$ dasselbe.
+\end{derivation}
+
+\subsection{Ein glockenförmiges Profil}
+
+Zur Zeit $t=0$ werde in der Ebene $x=0$ einer Säule ruhender Flüssigkeit eine dünne Schicht B
+aufgebracht, zum Beispiel etwas gelöster Sauerstoff, der über den ganzen Querschnitt eines Rohrs mit
+Wasser freigesetzt wird. Die Säule sei so lang, dass ihre Enden keine Rolle spielen. Die Moleküle breiten sich nach
+beiden Seiten aus. Bezieht man die Konzentration auf ihren eigenen Wert in der Mitte, so lautet die
+Lösung des zweiten Fickschen Gesetzes für diese Anfangsbedingung
+\begin{equation}
+  \frac{c_\mathrm{B}(x,t)}{c_\mathrm{B}(0,t)}=\exp\left(-\frac{x^2}{4Dt}\right).
+  \label{eq-ch12-dif-gauss}
+\end{equation}
+Der Wert in der Mitte selbst fällt wie $1/t^{1/2}$, weil die Stoffmenge an B gleich bleibt, während
+das Profil breiter wird. Setzt man das vollständige Profil in Gl.~\ref{eq-ch12-dif-fick2} ein, so
+bestätigt sich, dass es eine Lösung ist (\ref{chl-ch12-dif-gauss}).
+
+\begin{mathnote}
+Die Funktion $\exp(-x^2/(2w^2))$ ist eine Gauß-Funktion, eine Glocke mit der Mitte bei $x=0$, deren
+Breite durch $w$ festgelegt ist. Bei $x=\pm w$ ist sie auf $\mathrm{e}^{-1/2}$ gefallen, etwa
+\val{s122-g1-pct}\,\% ihres Maximums, und bei $\pm2w$ auf $\mathrm{e}^{-2}$, etwa
+\val{s122-g2-pct}\,\%. Der Mittelwert von $x^2$ über die Glocke ist $w^2$, also ist $w$ auch der
+quadratisch gemittelte Abstand von der Mitte. Ein Vergleich der Exponenten zeigt, dass
+Gl.~\ref{eq-ch12-dif-gauss} eine Gauß-Funktion mit $w^2=2Dt$ ist.
+\end{mathnote}
+
+Die Breite des sich ausbreitenden Profils, die quadratisch gemittelte Verschiebung der Moleküle
+entlang $x$, ist demnach
+\[
+  x_\mathrm{rms}=(2Dt)^{1/2},
+\]
+und sie wächst mit der Quadratwurzel der Zeit. Zehnmal so viel Zeit verbreitert das Profil nur um den Faktor $10^{1/2}$,
+etwa \val{s122-f1-wratio}, wie Abbildung~\ref{fig-ch12-dif-gauss} für Sauerstoff in Wasser zeigt.
+Zwischen \SI{\val{s122-f1-t1}}{\second} und \SI{\val{s122-f1-t3}}{\second} wächst die Breite von
+\SI{\val{s122-f1-w1}}{\micro\metre} auf \SI{\val{s122-f1-w3}}{\micro\metre}, während das Maximum auf
+das \val{s122-f1-p3}-Fache seiner ersten Höhe fällt.
+
+Die Punkte in Abbildung~\ref{fig-ch12-dif-gauss} markieren auch, wo die Krümmung jeder Glocke das
+Vorzeichen wechselt, denn die zweite Ableitung des Profils verschwindet bei $x=\pm x_\mathrm{rms}$
+(\ref{chl-ch12-dif-gauss}). Zwischen den beiden Punkten ist das Profil nach unten gekrümmt, und nach
+Gl.~\ref{eq-ch12-dif-fick2} fällt die Konzentration dort. Außerhalb von ihnen ist das Profil
+nach oben gekrümmt, und die Konzentration steigt, weil Moleküle aus der Mitte ankommen. Die Glocke verliert
+daher in ihrer Mitte an Höhe und gewinnt an ihren Flanken; so wird sie breiter.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch12_02_gauss}{\val{s122-fig1-alt}}{\val{s122-fig1-long}}
+  \caption{Zehnmal so viel Zeit verbreitert eine diffundierende Schicht nur etwa um den Faktor
+  \val{s122-f1-wratio}, während ihr Maximum fällt. Aufgetragen ist die Konzentration von Sauerstoff,
+  der als dünne Schicht bei $x=0$ in ruhendem Wasser freigesetzt wurde, relativ zum Maximum der
+  ersten Kurve. Die Kurven gelten für \SI{\val{s122-f1-t1}}{\second} (durchgezogen),
+  \SI{\val{s122-f1-t2}}{\second} (gestrichelt) und \SI{\val{s122-f1-t3}}{\second} (strichpunktiert).
+  Sie sind aus Gl.~\ref{eq-ch12-dif-gauss} für einen Diffusionskoeffizienten von
+  $\val{s122-DO2}\times10^{-9}\ \mathrm{m^2\,s^{-1}}$ berechnet. Der Wert in der Mitte fällt wie
+  $1/t^{1/2}$. Die Punkte markieren $x=\pm x_\mathrm{rms}$ auf jeder Kurve.}
+  \label{fig-ch12-dif-gauss}
+\end{figure}
+
+Man stellt sich eine diffundierende Schicht manchmal als Front vor, die wie eine Welle vorrückt und
+jenseits derer nichts ist. Das Profil hat aber keinen solchen Rand, denn die Gauß-Funktion nähert
+sich null, ohne sie je zu erreichen. Beim Dreifachen der Breite, $x=3x_\mathrm{rms}$, hat es noch
+\val{s122-g3-pct}\,\% seines Maximalwerts; einige wenige Moleküle sind also stets weit vor der
+Hauptmenge anzutreffen.
+
+\subsection{Die Irrfahrt einzelner Moleküle}
+
+Die Quadratwurzel der Zeit hat einen einfachen Ursprung in der Bewegung einzelner Moleküle. Ein
+Molekül in einer Flüssigkeit ist nie lange frei, denn es wird von seinen Nachbarn von allen Seiten
+angestoßen, und sein Weg ändert fast bei jedem Schritt die Richtung. Wir modellieren diese Bewegung
+als \term{Irrfahrt} (engl. \engl{\textit{random walk}}) in einer Dimension. In jedem Zeitintervall
+$\Delta t$ macht das Molekül einen Schritt der Länge $l$ entlang $x$, vorwärts oder rückwärts, mit
+gleicher Wahrscheinlichkeit und unabhängig von allen früheren Schritten. Nach $N$ Schritten (hier
+zählt $N$ Schritte, nicht Moleküle) ist seine Verschiebung die Summe
+\[
+  x=s_1+s_2+\dots+s_N,
+\]
+wobei jedes $s_i$ entweder $+l$ oder $-l$ ist.
+
+Die mittlere Verschiebung vieler Moleküle ist null, weil Schritte vorwärts und rückwärts gleich
+wahrscheinlich sind. Für das Quadrat der Verschiebung gilt das nicht. Bei zwei Schritten ist
+\[
+  x^2=(s_1+s_2)^2=s_1^2+s_2^2+2s_1s_2,
+\]
+und ebenso liefert das Quadrat einer Summe von $N$ Schritten die $N$ Quadrate $s_i^2$, jedes gleich
+$l^2$, plus die gemischten Terme $s_is_j$ mit $i\neq j$. Ein gemischter Term ist mit gleicher
+Wahrscheinlichkeit $+l^2$ oder $-l^2$, also mitteln sich die gemischten Terme zu null. Schreiben wir
+den Mittelwert über viele Moleküle mit spitzen Klammern, so ist die
+\term{mittlere quadratische Verschiebung} (engl. \engl{\textit{mean square displacement}})
+\[
+  \langle x^2\rangle=Nl^2.
+\]
+
+Der typische Abstand vom Ausgangspunkt, $\langle x^2\rangle^{1/2}=N^{1/2}l$, wächst nur mit der
+Quadratwurzel der Zahl der Schritte. Mit $N=t/\Delta t$ Schritten in der Zeit $t$ ist
+\begin{equation}
+  \langle x^2\rangle=\frac{l^2}{\Delta t}\,t=2Dt,
+  \label{eq-ch12-dif-msd}
+\end{equation}
+wobei $D=l^2/(2\Delta t)$ ist. Der Faktor 2 ist so gewählt, dass dieses $D$ der
+Diffusionskoeffizient der Fickschen Gesetze ist, denn dann stimmt Gl.~\ref{eq-ch12-dif-msd} mit der
+Breite der Gauß-Funktion ($x_\mathrm{rms}^2=2Dt$) überein. Die Übereinstimmung ist kein Zufall, denn
+die Glocke aus Gl.~\ref{eq-ch12-dif-gauss} ist die Verteilung der Verschiebungen vieler unabhängig
+diffundierender Moleküle, die gemeinsam bei $x=0$ gestartet sind. Der Diffusionskoeffizient fasst Schrittlänge und
+Schrittdauer in einer einzigen Messgröße zusammen. In drei Dimensionen addieren sich unabhängige
+Irrfahrten entlang $x$, $y$ und $z$, und das mittlere Abstandsquadrat vom Ausgangspunkt ist
+$\langle r^2\rangle=\langle x^2\rangle+\langle y^2\rangle+\langle z^2\rangle$ ${}=6Dt$.
+
+Die Moleküle des Wassers selbst zeigen, wie langsam der Nettofortschritt ist. Ihr
+Selbstdiffusionskoeffizient bei \SI{\val{s122-c25}}{\degreeCelsius} beträgt
+$\val{s122-Dw25}\times10^{-9}\ \mathrm{m^2\,s^{-1}}$, also wandert ein Wassermolekül in einer
+Sekunde entlang einer gegebenen Richtung um
+$x_\mathrm{rms}=(2Dt)^{1/2}=\SI{\val{s122-w-rms}}{\micro\metre}$. Der
+Selbstdiffusionskoeffizient von gasförmigem Stickstoff bei \SI{\val{s122-gas-T}}{\kelvin} und
+\SI{\val{s122-gas-p}}{\bar} ist etwa \val{s122-gas-liq}-mal so groß
+(Abschnitt~\ref{sec-ch12-gases}). In einer Flüssigkeit haben die Moleküle dieselbe
+Geschwindigkeitsverteilung wie in einem Gas (Abschnitt~\ref{sec-ch01-speeds}), denn die
+Geschwindigkeitsverteilung klassischer Moleküle hängt nur von ihrer Masse und der Temperatur ab,
+nicht von den Kräften zwischen ihnen. Demnach ergibt Gl.~\ref{eq-ch01-spd-vmean} für Wasser bei
+\SI{\val{s122-T25r}}{\kelvin} eine mittlere Geschwindigkeit von
+\SI{\val{s122-w-vmean}}{\metre\per\second}. Wir ordnen Wasser keine Schrittlänge zu. In einem Gas
+wäre der Schritt die mittlere freie Weglänge aus Abschnitt~\ref{sec-ch01-speeds}, aber das Gedränge
+in einer Flüssigkeit kennt keinen klar abgegrenzten Schritt; das Modell braucht nur das Verhältnis
+$l^2/\Delta t$, und das gemessene $D$ liefert es.
+
+\begin{misconception}
+\textit{Man meint leicht, dass ein Molekül, das sich mit Hunderten von Metern pro Sekunde bewegt,
+einen Zentimeter Wasser fast augenblicklich durchqueren muss.}
+Die Geschwindigkeit ist tatsächlich so hoch, aber die Richtung ändert sich fast bei jedem Schritt, sodass das
+Molekül vor allem hin und her wandert. Sein Abstand vom Ausgangspunkt wächst nicht proportional zur Zeit,
+sondern mit der Quadratwurzel der Zeit (Gl.~\ref{eq-ch12-dif-msd}). Für Sauerstoff in Wasser, mit
+$D=\val{s122-DO2}\times10^{-9}\ \mathrm{m^2\,s^{-1}}$, beträgt die Zeit $t=x^2/(2D)$ etwa
+\SI{\val{s122-o2-10um-ms}}{\milli\second} für eine zellgroße Strecke von
+\SI{\val{s122-cell-um}}{\micro\metre}, etwa \val{s122-o2-1cm-h} Stunden für einen Zentimeter und
+etwa \val{s122-o2-1m-yr} Jahre für einen Meter. In der ersten dieser Zeiten legt ein
+Sauerstoffmolekül mit einer mittleren Geschwindigkeit von
+\SI{\val{s122-o2-vmean}}{\metre\per\second} einen Weg von etwa \SI{\val{s122-o2-path}}{\metre}
+zurück. Das ist rund das $10^{\val{s122-o2-path-e}}$-Fache der Strecke, um die es tatsächlich vorankommt. Diffusion ist
+daher über kurze Strecken schnell und über lange aussichtslos.
+\end{misconception}
+
+\begin{example}{Diffusion durch den synaptischen Spalt}
+\label{ex-ch12-dif-synapse}
+An einer chemischen Synapse schüttet eine Nervenzelle den Neurotransmitter Glutamat in einen engen
+Zwischenraum, den synaptischen Spalt, aus. Die Moleküle diffundieren zu Rezeptoren in der Membran
+der nächsten Zelle. Elektronenmikroskopische Aufnahmen ergeben Spaltbreiten zwischen
+\val{s122-ex-hlo} und \SI{\val{s122-ex-hhi}}{\nano\metre}, und im Spalt diffundiert Glutamat mit
+$D=\SI{\val{s122-ex-Dc-um}}{\micro\metre\squared\per\milli\second}$. Gesucht ist eine Abschätzung der
+Zeit, die ein Glutamatmolekül braucht, um einen \SI{\val{s122-ex-h}}{\nano\metre} breiten Spalt (die
+Mitte des gemessenen Bereichs) zu durchqueren. Abzuschätzen sind auch die Zeiten für die beiden Enden des Bereichs.
+
+\step{Vorgehen} Wir schätzen die Zeit ab, zu der die quadratisch gemittelte Verschiebung entlang der
+Achse quer zum Spalt gleich der Spaltbreite ist. Nach Gl.~\ref{eq-ch12-dif-msd}, mit $x$ gleich der
+Spaltbreite, ist diese Zeit $t=x^2/(2D)$; eine genaue Ankunftszeit hinge auch davon ab, ob die
+Membranen die Moleküle aufnehmen oder zurückwerfen.
+
+\step{Lösung} Zuerst muss der Diffusionskoeffizient in SI-Einheiten umgerechnet werden. Weil
+$\SI{1}{\micro\metre\squared}=10^{-12}\ \mathrm{m^2}$ und
+$\SI{1}{\milli\second}=10^{-3}\ \mathrm{s}$ ist, beträgt er
+$D=\val{s122-ex-Dc-m}\times10^{\val{s122-ex-Dc-e}}\ \mathrm{m^2\,s^{-1}}$. Mit
+$x=\SI{\val{s122-ex-h}}{\nano\metre}$ ist
+$x^2=\val{s122-ex-x2-m}\times10^{\val{s122-ex-x2-e}}\ \mathrm{m^2}$, und
+\begin{eqchain*}
+  t=\frac{x^2}{2D}
+  &=\frac{\val{s122-ex-x2-m}\times10^{\val{s122-ex-x2-e}}\ \mathrm{m^2}}
+         {\val{s122-ex-2D-m}\times10^{\val{s122-ex-2D-e}}\ \mathrm{m^2\,s^{-1}}}\eqbreak
+  &=\val{s122-ex-t-m}\times10^{\val{s122-ex-t-e}}\ \mathrm{s},
+\end{eqchain*}
+also \SI{\val{s122-ex-t-us}}{\micro\second}. Dieselben Schritte ergeben
+\SI{\val{s122-ex-tlo-us}}{\micro\second} für \SI{\val{s122-ex-hlo}}{\nano\metre} und
+\SI{\val{s122-ex-thi-us}}{\micro\second} für \SI{\val{s122-ex-hhi}}{\nano\metre}. Weil die Zeit mit
+dem Quadrat der Spaltbreite wächst, ist die längste Zeit \val{s122-ex-tratio}-mal so lang wie die
+kürzeste, während sich die Spaltbreiten nur um den Faktor \val{s122-ex-hratio} unterscheiden.
+
+\vspace{4pt}
+\step{Jetzt Sie} In freier Lösung bei \SI{\val{s122-c37g}}{\degreeCelsius} diffundiert Glutamat mit
+$D\approx\SI{\val{s122-ex-Df-um}}{\micro\metre\squared\per\milli\second}$, etwa
+\val{s122-ex-ratio}-mal so schnell wie im Spalt. Wie lange bräuchte es, um
+\SI{\val{s122-ex-h}}{\nano\metre} zu durchqueren? [Ergebnis:
+$t=\SI{\val{s122-ex-tf-us}}{\micro\second}$]
+\end{example}
+
+Diffusion trägt einen Neurotransmitter also in weniger als einer Mikrosekunde über den Spalt.
+
+\subsection{Die Stokes-Einstein-Beziehung}
+
+Ein Molekül, das durch eine Flüssigkeit diffundiert, wird von der Wärmebewegung ungeordnet angestoßen
+und von der Reibung der umgebenden Flüssigkeit gebremst. Eine Kugel mit dem Radius $r_\mathrm{A}$,
+die sich mit der Geschwindigkeit $v$ durch eine Flüssigkeit der Viskosität $\eta$ bewegt, erfährt
+eine Reibungskraft vom Betrag $6\pi\eta r_\mathrm{A}$ mal $v$, vorausgesetzt, die Flüssigkeit haftet
+an ihrer Oberfläche. Halten sich der ungeordnete Antrieb der Wärmebewegung, dessen Stärke
+durch $k_\mathrm{B}T$ festgelegt ist, und diese Reibung die Waage, so ergibt sich die
+\term{Stokes-Einstein-Beziehung},
+\begin{equation}
+  D=\frac{k_\mathrm{B}T}{6\pi\eta r_\mathrm{A}},
+  \label{eq-ch12-dif-se}
+\end{equation}
+die wir ohne Herleitung angeben. Die Beziehung verknüpft Diffusion mit Reibung. Eine konstante Kraft
+zieht die Kugel durch die Flüssigkeit, und zwar mit einer Driftgeschwindigkeit, die gleich der Kraft geteilt
+durch $6\pi\eta r_\mathrm{A}$ ist; $1/(6\pi\eta r_\mathrm{A})$ misst also, wie leicht sich die Kugel
+bewegt. Dieselbe Flüssigkeit, die einem gleichmäßigen Zug Widerstand leistet, teilt auch die ungeordneten
+Stöße der Wärmebewegung aus. Der Diffusionskoeffizient ist diese Beweglichkeit, multipliziert
+mit der thermischen Energie $k_\mathrm{B}T$.
+
+Der Radius, den man mit dieser Beziehung aus einem gemessenen Diffusionskoeffizienten erhält, ist der
+\term{hydrodynamische Radius} des Moleküls. Die Beziehung behandelt die Flüssigkeit um die Kugel als
+kontinuierliches Medium und setzt daher eine Kugel voraus, die viel größer ist als die
+Lösungsmittelmoleküle. Sie besagt, dass ein Molekül schneller diffundiert, wenn die Flüssigkeit wärmer oder weniger
+viskos ist, und langsamer, wenn es größer ist. Die Abhängigkeit von der Größe
+ist schwach, weil $D$ nur wie $1/r_\mathrm{A}$ fällt; ein Molekül mit dem achtfachen Volumen eines
+anderen diffundiert halb so schnell.
+
+Wasser selbst prüft die Beziehung an ihrer Grenze, denn seine Moleküle sind nicht größer als ihre
+Nachbarn. Mit dem Selbstdiffusionskoeffizienten bei \SI{\val{s122-c25}}{\degreeCelsius} und der
+Viskosität bei \SI{\val{s122-T25r}}{\kelvin}, $\eta=\SI{\val{s122-eta25}}{\milli\pascal\second}$,
+ergibt Gl.~\ref{eq-ch12-dif-se} den Radius
+$r_\mathrm{A}=k_\mathrm{B}T/(6\pi\eta D)=\SI{\val{s122-se-rw}}{\nano\metre}$, wobei A jetzt ein
+Wassermolekül ist. Ein Liter flüssiges Wasser enthält \SI{\val{s122-se-rho}}{\mole}, also
+$\val{s122-se-rho}\,N_\mathrm{A}$ Moleküle; auf jedes Molekül entfällt daher ein Volumen $V$
+von \SI{\val{s122-se-vmol}}{\nano\metre\cubed}. Das ist das Volumen einer Kugel mit dem Radius
+$(3V/(4\pi))^{1/3}=\SI{\val{s122-se-rvol}}{\nano\metre}$. Dieses Volumen schließt die Lücken zwischen
+den Molekülen ein; ein Wassermolekül selbst ist also etwas kleiner als
+\SI{\val{s122-se-rvol}}{\nano\metre}, aber nicht so klein wie der Stokes-Einstein-Radius.
+
+Gleitet die Flüssigkeit an der Oberfläche entlang, statt an ihr zu haften, so wird aus dem Faktor
+$6\pi$ der Faktor $4\pi$, und der Radius wird \SI{\val{s122-se-rw-slip}}{\nano\metre}, etwa die
+Größe des Moleküls. Zu Wasser passt also die Form mit Gleitbedingung besser; die Form mit Haftbedingung setzt
+eine Kugel voraus, die viel größer ist als ihre Nachbarn. Für Proteine, die viel größer sind
+als Wassermoleküle, ist die Form mit Haftbedingung der übliche Weg, einem gemessenen
+Diffusionskoeffizienten eine Größe zuzuordnen (\ref{prc-ch12-dif-gfp}).
+
+Beim Erwärmen ändert sich die Viskosität einer Flüssigkeit entgegengesetzt zu der eines Gases. Ein Gas wird beim Erwärmen zäher (Abschnitt~\ref{sec-ch12-gases}), während die Viskosität
+von flüssigem Wasser von \SI{\val{s122-v-etalo}}{\milli\pascal\second} bei
+\SI{\val{s122-v-Tlo}}{\kelvin} auf \SI{\val{s122-v-etahi}}{\milli\pascal\second} bei
+\SI{\val{s122-v-Thi}}{\kelvin} fällt, um den Faktor \val{s122-v-ratio}. In einem Gas tragen die
+Moleküle Impuls über eine freie Weglänge, und schnellere Moleküle tragen ihn wirksamer. In einer
+Flüssigkeit gibt es keine freie Weglänge; ein Molekül kommt nur weiter, wenn es sich an seinen
+Nachbarn vorbeizwängt, und solche Bewegungen werden mit steigender Temperatur wahrscheinlich häufiger.
+Der Diffusionskoeffizient eines gelösten Stoffs steigt demnach steil mit der Temperatur, über das
+$T$ und über das $\eta$ in Gl.~\ref{eq-ch12-dif-se}.
+
+Die gemessene Selbstdiffusion des Wassers zeigt, wie gut diese Temperaturabhängigkeit zutrifft,
+obwohl der Radius zu klein herauskam. Zwischen \SI{\val{s122-c25}}{\degreeCelsius} und
+\SI{\val{s122-c30}}{\degreeCelsius} steigt $D$ von $\val{s122-Dw25}\times10^{-9}$ auf
+$\val{s122-Dw30}\times10^{-9}\ \mathrm{m^2\,s^{-1}}$, um den Faktor \val{s122-se-meas}. Bei
+konstantem Radius sagt Gl.~\ref{eq-ch12-dif-se} die Proportionalität $D\propto T/\eta$ voraus. Das
+Verhältnis der absoluten Temperaturen liefert den Faktor \val{s122-se-Tr}. Das Verhältnis der
+Viskositäten, linear in $\ln\eta$ aus den tabellierten Werten interpoliert, liefert den Faktor
+\val{s122-se-er}. Zusammen ergeben beide den vorhergesagten Faktor \val{s122-se-pred}, in guter
+Übereinstimmung mit dem gemessenen Faktor \val{s122-se-meas}. Fast der gesamte Anstieg kommt von
+der Viskosität.
+
+\subsection{Diffusionskontrollierte Geschwindigkeitskonstanten}
+
+Eine Reaktion, die bei fast jedem Zusammentreffen gelingt, ist dadurch begrenzt, wie schnell ihre
+Partner zueinander diffundieren (Abschnitt~\ref{sec-ch11-collisions}). Mit den Fickschen
+Gesetzen lässt sich diese Grenze berechnen. Stellen wir uns ein Molekül B vor, das mit jedem Molekül
+A reagiert, sobald sich die beiden berühren. Die A-Moleküle diffundieren aus einer Lösung der Konzentration
+$[\mathrm{A}]$ auf B zu, und diejenigen, die den Kontaktabstand
+$d_\mathrm{AB}=r_\mathrm{A}+r_\mathrm{B}$ erreichen, werden verbraucht. Die Konzentration von A in
+der Nähe von B sinkt daher, und es stellt sich ein stationärer Strom von A auf B zu ein. Das erste
+Ficksche Gesetz, angewandt auf die Umgebung einer Kugel in drei Dimensionen, ergibt für diesen gesamten Strom in
+die Kontaktkugel den Ausdruck $4\pi d_\mathrm{AB}D_\mathrm{AB}[\mathrm{A}]$. Dieser Strom ist eine Stoffmenge
+an A pro Zeiteinheit, nicht pro Flächeneinheit wie eine Stromdichte.
+
+Wir skizzieren dieses Ergebnis, statt es herzuleiten. Im stationären Zustand muss in jeder Sekunde
+dieselbe Stoffmenge an A jede Kugelschale um B durchqueren. Die Fläche einer Schale wächst mit dem
+Quadrat ihres Radius, also muss der Gradient umgekehrt proportional zum Quadrat des Abstands von B
+abnehmen. Schon eine grobe Abschätzung liefert die Form des Ergebnisses. Nahe bei B steigt die
+Konzentration über eine Strecke, die mit $d_\mathrm{AB}$ vergleichbar ist, von null auf etwa
+$[\mathrm{A}]$; der Strom ist also etwa gleich dem Produkt aus der Fläche $4\pi d_\mathrm{AB}^2$, dem
+Diffusionskoeffizienten $D_\mathrm{AB}$ und dem Gradienten $[\mathrm{A}]/d_\mathrm{AB}$, das heißt
+$4\pi d_\mathrm{AB}D_\mathrm{AB}[\mathrm{A}]$. Summiert man die Konzentrationsänderung vom Kontakt
+bis in große Entfernung auf, so zeigt sich, dass diese Abschätzung exakt ist. Der Strom zu einem größeren
+Ziel wächst daher proportional zu seinem Radius, nicht zu seiner Fläche.
+
+Der Kontaktabstand ist der Stoßdurchmesser des Paares aus Abschnitt~\ref{sec-ch11-collisions},
+mit Radien geschrieben. Weil auch B diffundiert, kommt es auf die Relativbewegung der beiden an, und
+ihr Diffusionskoeffizient ist $D_\mathrm{AB}=D_\mathrm{A}+D_\mathrm{B}$. Die beiden Koeffizienten
+addieren sich, weil für den Abstand zweier unabhängig diffundierender Moleküle
+$\langle(x_\mathrm{A}-x_\mathrm{B})^2\rangle$
+${}=\langle x_\mathrm{A}^2\rangle+\langle x_\mathrm{B}^2\rangle$
+${}=2(D_\mathrm{A}+D_\mathrm{B})t$ gilt; der gemischte Term mittelt sich wie bei der Irrfahrt zu
+null.
+
+Multiplizieren wir den gesamten Strom zu einem einzelnen B mit der Zahl der B-Moleküle pro Volumeneinheit,
+$N_\mathrm{A}[\mathrm{B}]$, so ist die Geschwindigkeit der Zusammentreffen, eine Stoffmenge pro Volumen-
+und Zeiteinheit, gleich $4\pi d_\mathrm{AB}D_\mathrm{AB}N_\mathrm{A}[\mathrm{A}][\mathrm{B}]$. Die Geschwindigkeitskonstante der Zusammentreffen ist demnach
+\begin{equation}
+  k_\mathrm{d}=4\pi d_\mathrm{AB}D_\mathrm{AB}N_\mathrm{A},
+  \label{eq-ch12-dif-smol}
+\end{equation}
+in $\mathrm{m^3\,mol^{-1}\,s^{-1}}$, wenn $d_\mathrm{AB}$ in Metern und $D_\mathrm{AB}$ in
+$\mathrm{m^2\,s^{-1}}$ angegeben ist. Sie ist die \term{diffusionskontrollierte Geschwindigkeitskonstante},
+und eine Reaktion, deren Geschwindigkeit
+$k_\mathrm{d}[\mathrm{A}][\mathrm{B}]$ durch sie festgelegt ist, heißt
+\term{diffusionskontrollierte Reaktion}; das ist der Fall, der in Abschnitt~\ref{sec-ch11-collisions}
+Diffusionskontrolle hieß.
+
+Für zwei Moleküle mit demselben Radius, $r_\mathrm{B}=r_\mathrm{A}$, gibt die
+Stokes-Einstein-Beziehung jedem den Diffusionskoeffizienten $k_\mathrm{B}T/(6\pi\eta r_\mathrm{A})$,
+sodass $D_\mathrm{AB}=2k_\mathrm{B}T/(6\pi\eta r_\mathrm{A})$
+${}=k_\mathrm{B}T/(3\pi\eta r_\mathrm{A})$ ist. Der Kontaktabstand ist
+$d_\mathrm{AB}=2r_\mathrm{A}$. Eingesetzt in Gl.~\ref{eq-ch12-dif-smol} ergibt sich
+\begin{align}
+  k_\mathrm{d}&=4\pi\times2r_\mathrm{A}\times\frac{k_\mathrm{B}N_\mathrm{A}T}{3\pi\eta r_\mathrm{A}}\notag\\
+  &=\frac{8k_\mathrm{B}N_\mathrm{A}T}{3\eta}\notag\\
+  &=\frac{8RT}{3\eta},
+  \label{eq-ch12-dif-kd}
+\end{align}
+weil sich $\pi$ und $r_\mathrm{A}$ wegkürzen und $k_\mathrm{B}N_\mathrm{A}=R$ ist. Der Radius ist
+herausgefallen. Ein größeres Molekül diffundiert langsamer, bietet aber ein größeres Ziel. Die
+beiden Effekte heben sich genau auf, sodass nur die Temperatur und die Viskosität des Lösungsmittels
+bleiben.
+
+In Wasser bei \SI{\val{s122-c25}}{\degreeCelsius}, mit $RT=\SI{\val{s122-kd-RT}}{\joule\per\mole}$
+und $\eta=\val{s122-eta25-4}\times10^{-4}\ \mathrm{Pa\,s}$, ist
+\begin{eqchain*}
+  k_\mathrm{d}&=\frac{8\times\SI{\val{s122-kd-RT}}{\joule\per\mole}}
+                 {3\times\val{s122-eta25-4}\times10^{-4}\ \mathrm{Pa\,s}}\eqbreak
+  &=\val{s122-kd-m3-m}\times10^{\val{s122-kd-m3-e}}\ \mathrm{m^3\,mol^{-1}\,s^{-1}},
+\end{eqchain*}
+denn eine Pascalsekunde ist ein $\mathrm{J\,m^{-3}\,s}$. Mit $10^3\ \mathrm{L\,m^{-3}}$
+multipliziert, ergibt das
+$k_\mathrm{d}=\val{s122-kd25-m}\times10^{\val{s122-kd25-e}}\ \mathrm{L\,mol^{-1}\,s^{-1}}$. Das ist die in
+Abschnitt~\ref{sec-ch11-collisions} genannte Obergrenze. Hat eine Reaktion zwischen neutralen Molekülen
+ähnlicher Größe überhaupt keine Barriere, so ist sie nicht durch ihre Chemie begrenzt,
+sondern dadurch, wie schnell ihre Partner zueinanderfinden. Bei \SI{\val{s122-c37}}{\degreeCelsius}
+(\SI{\val{s122-T37}}{\kelvin}) ist Wasser weniger viskos, und $k_\mathrm{d}$ ist größer
+(\ref{prc-ch12-dif-body}).
+
+Anschaulicher wird die Obergrenze, wenn man sie in die Wartezeit zwischen zwei Zusammentreffen
+umrechnet. In einer Lösung mit $[\mathrm{A}]=\SI{\val{s122-kd-A}}{\milli\mole\per\litre}$ trifft ein
+B-Molekül auf A-Moleküle, und zwar mit der Geschwindigkeitskonstante
+$k_\mathrm{d}[\mathrm{A}]=\val{s122-kd-kA-m}\times10^{\val{s122-kd-kA-e}}\ \mathrm{s^{-1}}$; das ist die Geschwindigkeitskonstante pseudo-erster Ordnung aus
+Abschnitt~\ref{sec-ch10-rates} mit A im Überschuss. Wenn jedes Zusammentreffen zur Reaktion führt,
+überlebt ein B-Molekül im Mittel $1/(k_\mathrm{d}[\mathrm{A}])$, etwa
+\SI{\val{s122-kd-tau-us}}{\micro\second}, bevor es sein erstes A trifft.
+
+Zwei gemessene Geschwindigkeitskonstanten, eine über der Obergrenze und eine darunter, zeigen, was
+sie bedeutet. Die Rekombination
+$\mathrm{H^+}+\mathrm{OH^-}\rightarrow\mathrm{H_2O}$ hat bei
+\SI{\val{s122-c25}}{\degreeCelsius} die Geschwindigkeitskonstante
+$k=\val{s122-hoh-m}\times10^{\val{s122-hoh-e}}\ \mathrm{L\,mol^{-1}\,s^{-1}}$
+(Abschnitt~\ref{sec-ch10-sequence}) und verläuft damit
+\val{s122-hoh-ratio}-mal so schnell, wie es $k_\mathrm{d}$ entspricht. Die anerkannte Erklärung hat zwei
+Teile. Erstens ziehen sich die entgegengesetzten Ladungen schon über den Kontaktabstand hinaus an.
+Zweitens bewegen sich die beiden Ionen schneller durch Wasser, als gewöhnliche Diffusion erlaubt, weil Protonen
+entlang von Ketten über Wasserstoffbrücken verbundener Wassermoleküle weitergereicht werden. Das
+Enzym Carboanhydrase~II dagegen hat ein Verhältnis
+$k_\mathrm{cat}/K_\mathrm{M}=\val{s122-ca-m}\times10^{\val{s122-ca-e}}\ \mathrm{L\,mol^{-1}\,s^{-1}}$
+(Abschnitt~\ref{sec-ch11-catalysis}), das etwa um den Faktor \val{s122-ca-ratio} unter $k_\mathrm{d}$
+liegt. Nur ein kleiner Teil der Enzymoberfläche, das aktive Zentrum, führt zur Reaktion, und das macht
+wahrscheinlich die meisten Zusammentreffen vergeblich.
+
+Das einfache Ergebnis $8RT/(3\eta)$ beruht auf der Form der Stokes-Einstein-Beziehung mit Haftbedingung und
+hat eigene Grenzen; die Form mit Gleitbedingung, die besser zu Wasser passt, würde es um den Faktor
+\val{s122-kd-slip} erhöhen. Partner ungleicher Größe treffen sich schneller
+(\ref{chl-ch12-dif-unequal}). Ladungen erhöhen die Geschwindigkeit der Zusammentreffen, wenn sie
+sich anziehen, wie bei $\mathrm{H^+}$ und $\mathrm{OH^-}$, und verringern sie, wenn sie sich
+abstoßen.
+
+\subsection{Diffusion in der Zelle}
+
+Das Quadratgesetz bestimmt das Tempo des Lebens in einer Zelle. Das grün fluoreszierende Protein
+(GFP) ist ein Protein von etwa \val{s122-gfp-kda}~kDa, das grün leuchtet; mit ihm markiert man andere
+Proteine in lebenden Zellen. In Kochsalzlösung diffundiert es mit
+$D=\val{s122-DGFP}\times10^{-11}\ \mathrm{m^2\,s^{-1}}$
+(\SI{\val{s122-DGFP-um}}{\micro\metre\squared\per\second}). Der Wert wurde bestimmt, indem man die
+Fluoreszenz in einem kleinen Fleck mit einem Laser ausbleichte und maß, wie schnell ungebleichte
+Moleküle zurückdiffundierten; das ist eine direkte Anwendung der Ausbreitung, die das zweite
+Ficksche Gesetz beschreibt. Um eine Zelle von
+\SI{\val{s122-cell-um}}{\micro\metre} Breite zu durchqueren (eine
+Größe, die wir als typisch wählen), braucht GFP $t=x^2/(2D)$, etwa \SI{\val{s122-gfp-tw}}{\second}.
+
+Im Cytoplasma kultivierter Zellen ergab dieselbe Messung eine um den Faktor \val{s122-cyto}
+langsamere Diffusion, sodass $D\approx\val{s122-gfp-Dcyt}\times10^{-11}\ \mathrm{m^2\,s^{-1}}$ ist
+und das Durchqueren etwa \SI{\val{s122-gfp-tc}}{\second} dauert. Dieser Faktor wurde in einem
+Zelltyp mit GFP als Sonde gemessen; andere Zellen und andere Proteine können abweichen. Sauerstoff,
+ein weit kleineres Molekül, diffundiert in Wasser \val{s122-o2-gfp}-mal so schnell wie GFP und
+durchquert, wie der Kasten „Häufiger Irrtum“ gezeigt hat, dieselbe Strecke in einigen zehn
+Millisekunden.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch12_02_times}{\val{s122-fig2-alt}}{\val{s122-fig2-long}}
+  \caption{Die Diffusionszeit wächst mit dem Quadrat der Strecke; das Durchqueren einer Synapse
+  dauert daher weniger als eine Mikrosekunde, das Durchqueren einer Zelle Millisekunden bis Sekunden
+  und das eines Zentimeters Stunden. Aufgetragen ist die Zeit $t=x^2/(2D)$, berechnet aus den
+  gemessenen Diffusionskoeffizienten dreier Stoffe. Die durchgezogene Linie gilt für Glutamat im
+  synaptischen Spalt, mit einem Kreis bei der Spaltbreite von \SI{\val{s122-ex-h}}{\nano\metre}. Die
+  gestrichelte gilt für Sauerstoff in Wasser bei \SI{\val{s122-c25}}{\degreeCelsius}, mit Quadraten
+  bei \SI{\val{s122-cell-um}}{\micro\metre} und \SI{\val{s122-cm}}{\centi\metre}. Die
+  strichpunktierte gilt für GFP im Cytoplasma, mit einem Dreieck bei
+  \SI{\val{s122-cell-um}}{\micro\metre}. Für GFP ist der Wert in Kochsalzlösung durch
+  \val{s122-cyto} geteilt. Gepunktete Linien markieren \SI{\val{s122-f2-guide}}{\micro\second},
+  \SI{\val{s122-f2-guide}}{\second}, \SI{\val{s122-f2-guide}}{\hour} und ein Jahr.}
+  \label{fig-ch12-dif-times}
+\end{figure}
+
+Abbildung~\ref{fig-ch12-dif-times} zeigt diese Zeiten zusammen mit dem Durchqueren des synaptischen
+Spalts auf einer gemeinsamen Skala. Weil jede Linie auf logarithmischen Achsen die Steigung 2
+hat, kostet ein Faktor zehn in der Strecke einen Faktor hundert in der Zeit, ganz gleich, um welches
+Molekül es sich handelt. Eine Zelle kann sich darauf verlassen, dass Diffusion Moleküle in ihrem
+Inneren über Mikrometer in Millisekunden bis Sekunden bewegt. Über Millimeter geht das nicht,
+und größere Organismen bewegen ihre Moleküle stattdessen durch Strömung.
+
+\begin{practice}{Sauerstoff und Blutkreislauf}
+Die meisten Zellen eines Tieres verbrauchen Sauerstoff, und Diffusion allein liefert ihn nur über
+kurze Strecken schnell. Wir verwenden den Diffusionskoeffizienten von Sauerstoff in Wasser,
+$\val{s122-DO2}\times10^{-9}\ \mathrm{m^2\,s^{-1}}$; Werte im Gewebe weichen ab und werden hier
+nicht verwendet. Für zwei Strecken, die zur Veranschaulichung gewählt sind, ergibt $t=x^2/(2D)$ etwa
+\SI{\val{s122-ip-100um-s}}{\second} für \SI{\val{s122-ip-x1-um}}{\micro\metre} und etwa
+\val{s122-ip-1mm-min} Minuten für \SI{\val{s122-ip-x2-mm}}{\milli\metre}. Die Zellen auf dem Weg
+verbrauchen außerdem einen Teil des Sauerstoffs, sodass weniger davon eine entfernte Zelle erreicht.
+Ein kleiner Organismus, nur wenige Zellschichten dick, kann von der Diffusion durch seine Oberfläche
+leben. In einem großen Tier müssen die meisten Zellen dagegen nahe an einer Kapillare liegen, und
+Diffusion überbrückt nur dieses letzte Stück. Über die langen Strecken von der Lunge zu den
+Kapillaren trägt das Blut den Sauerstoff durch Strömung. Die Dauer dieses Transports wächst nur proportional
+zur Strecke und nicht mit ihrem Quadrat.
+\end{practice}

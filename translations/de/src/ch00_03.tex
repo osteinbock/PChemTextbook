@@ -1,0 +1,317 @@
+% Kapitel 00, Abschnitt 0.3 Abschätzungen und Näherungen (deutsche Übersetzung, 2026-11-22; aus book/src/ch00_03.tex, commit 976908b).
+% Jede Zahl kommt über \val{s03-...} aus compute/ch00/ch00_03.py. Franklins englische Zitate sind ins
+% Deutsche übertragen; Index s in A_s (surface) einmal erklärt (checks/ch00/notes.md).
+\section{Abschätzungen und Näherungen}\label{sec-ch00-estimates}
+\keyidea{Eine Näherung mit angegebener Gültigkeitsbedingung ist ein Ergebnis, und einige begründbare
+runde Zahlen legen die Größenordnung einer Antwort oft schon vor jeder genauen Rechnung fest.}
+Die physikalische Chemie rechnet selten etwas exakt. Sie behandelt reale Gase als ideal, reale
+Lösungen als verdünnt und gekrümmte Kurven als Geraden, und sie schätzt eine Antwort aus einer
+Handvoll runder Zahlen ab, bevor sie diese berechnet. Keiner dieser Schritte ist Nachlässigkeit. Jeder
+gilt unter einer Bedingung, die sich angeben lässt, und liegt um einen Betrag daneben, der sich
+abschätzen lässt. Die physikalische Chemie stützt sich durchgehend auf einige Gewohnheiten: diese Bedingung anzugeben,
+jede Annahme einer Abschätzung im Blick zu behalten und
+zu wissen, wie weit man einer Tangente trauen kann.
+
+\subsection{Bewusste Näherungen}
+
+Das ideale Gasgesetz behandelt Moleküle als Punkte, die weder Raum einnehmen noch einander anziehen.
+Kein reales Gas ist so beschaffen. Dennoch weicht der berechnete Druck für Stickstoff bei
+\SI{\val{s03-ig-p}}{\bar} und \SI{\val{s03-ig-T}}{\kelvin} nur um \val{s03-ig-err}\,\% vom
+tatsächlichen Wert ab. Bei niedrigem Druck sind die Abstände zwischen den Molekülen groß gegenüber
+der Molekülgröße und der Reichweite der Anziehungskräfte.
+
+Die Gesetze verdünnter Lösungen funktionieren ebenso. Sie verwenden Konzentrationen anstelle der
+effektiven Konzentrationen, die das Verhalten eines gelösten Stoffs bestimmen. Diese Gesetze gelten, wenn
+es so wenige Teilchen des gelösten Stoffs gibt, dass sie sich selten begegnen. Eine Reaktion, die
+über ein kurzlebiges Zwischenprodukt verläuft, liefert einen dritten Fall. Reagiert das
+Zwischenprodukt viel leichter weiter, als es entsteht, so wird es etwa so schnell verbraucht,
+wie es gebildet wird, und bleibt bei einer kleinen, fast konstanten Konzentration.
+
+Diese Modelle werden bewusst gewählt, weil die exakten Behandlungen, an deren Stelle sie treten, Informationen
+verlangen, die selten zur Hand sind. Für ein reales Gas braucht die exakte Behandlung die Kräfte
+zwischen seinen Molekülen, für eine reale Lösung Messungen an jeder Mischung und für eine Reaktion
+die Konzentration jeder Spezies zu jedem Zeitpunkt, das Zwischenprodukt eingeschlossen. Die
+Näherungen brauchen nichts davon. Jede zeigt, welche Größe zählt: der Druck, die Menge
+des gelösten Stoffs oder wie leicht das Zwischenprodukt weiterreagiert.
+
+Ein so gewonnenes Ergebnis ist demnach ohne seine Bedingung unvollständig. Ein molares Volumen aus dem
+idealen Gasgesetz lässt sich ohne den Druck, bei dem es gilt, nicht prüfen. Mit dem Druck
+angegeben, wird die Zahl zu einem Ergebnis, dessen Verlässlichkeit jeder beurteilen kann.
+
+\begin{misconception}
+\textit{Eine verbreitete Lesart hält eine Näherung für einen Fehler, den eine
+hinreichend sorgfältige Rechnung beseitigen würde.} Eine Näherung mit angegebener Bedingung ist kein
+Fehler, der auf seine Korrektur wartet, sondern ein Ergebnis mit bekanntem Gültigkeitsbereich. Die
+\val{s03-ig-err}\,\%, um die das ideale Gasgesetz den Druck von Stickstoff bei
+\SI{\val{s03-ig-p}}{\bar} verfehlt, entsprechen dem Abfall des Luftdrucks zwischen dem Fußboden eines
+Labors und einem Punkt etwa \SI{\val{s03-ig-h}}{\metre} darüber, denn nahe am Boden fällt der Druck
+um etwa \val{s03-per100}\,\% je \SI{\val{s03-step}}{\metre} Höhe (später in diesem Abschnitt
+hergeleitet). Eine exakte Zustandsgleichung würde das Ergebnis um nicht mehr als diesen Betrag
+verbessern, und sie bräuchte Messdaten für jedes Gas; das ideale Gasgesetz braucht keine.
+\end{misconception}
+
+\subsection{Ölfilm und Moleküllänge}
+
+Eine \term{Größenordnungsabschätzung} bestimmt aus dem Wenigen, das bekannt ist, die Zehnerpotenz
+einer Antwort. Wir ersetzen jede unbekannte Größe durch einen runden Wert, den wir begründen können,
+nennen jede Annahme dort, wo wir sie treffen, führen die Einheiten mit und behalten eine oder zwei
+signifikante Stellen. Eine solche Antwort beurteilen wir nach ihrer Zehnerpotenz, denn ein Faktor zwei
+nach oben oder unten ändert selten, was sie uns sagt. Für das nächste Beispiel genügen
+Umrechnungen von Einheiten und Zehnerpotenzen (Abschnitt~\ref{sec-ch00-units}). Ein
+klassischer Fall liefert die Größe eines Moleküls aus einem Löffel Öl, der auf einem Teich verteilt
+wird.
+
+\begin{example}{Dicke eines Ölfilms auf einem Teich}
+\label{ex-ch00-est-pond}
+In einem Brief vom \val{s03-fr-date}, gedruckt \val{s03-fr-year}, beschrieb Benjamin Franklin, wie
+er auf einem Teich in Clapham Common Öl ausgoss. Das Öl, „nicht mehr als ein Teelöffel voll“,
+glättete „vielleicht einen halben Acre“ des Wassers. Gesucht ist die Dicke des Films, unter der
+Annahme, dass sich das Öl ausbreitete, bis es eine Molekülschicht dick war.
+
+\step{Vorgehen} Öl breitet sich auf Wasser so weit aus, wie es kann, und ein Film kann nicht dünner
+sein als ein Molekül; ein Film, der sich nicht mehr ausbreitet, ist also vermutlich eine einzige Schicht
+von Molekülen. Beide Zahlen Franklins sind seine eigenen groben Schätzungen, keine Messungen. Wir
+setzen den Teelöffel mit den \SI{\val{s03-fr-V}}{\milli\litre} einer heutigen Nährwertangabe an und
+rechnen Volumen und Fläche in SI-Einheiten um. Ein Film der einheitlichen Dicke $d$, über eine Fläche
+$A_\mathrm{s}$ verteilt (Index s von engl. \engl{\textit{surface}}), hat das Volumen $V=A_\mathrm{s}d$; wir
+teilen also das Volumen durch die Fläche.
+
+\step{Lösung} Ein Milliliter ist gleich \SI{1e-6}{\metre\cubed}; das Volumen ist also
+$V=\SI{\val{s03-fr-V}}{\milli\litre}\times\SI{1e-6}{\metre\cubed\per\milli\litre}$
+${}=\SI{\val{s03-fr-Vm3}}{\metre\cubed}$. Ein Acre ist gleich \SI{\val{s03-fr-acre}}{\metre\squared};
+ein halber Acre ist also etwa $A_\mathrm{s}=\SI{\val{s03-fr-A}}{\metre\squared}$, gerundet, weil die
+Fläche geschätzt ist. Die Dicke ist
+\begin{eqchain*}
+  d=\frac{V}{A_\mathrm{s}}&=\frac{\SI{\val{s03-fr-Vm3}}{\metre\cubed}}
+     {\SI{\val{s03-fr-A}}{\metre\squared}}\eqbreak
+   &=\SI{\val{s03-fr-d}}{\metre},
+\end{eqchain*}
+oder \SI{\val{s03-fr-dnm}}{\nano\metre}. Die Einheiten stimmen, denn Kubikmeter, geteilt durch
+Quadratmeter, ergeben Meter. Ein Löffel Öl und eine Schätzung der Teichgröße ergeben also eine Länge
+von einigen Nanometern. Ist der Film ein Molekül dick, so ist dies die Länge eines Ölmoleküls. Ein
+quadratischer Teich dieser Fläche wäre \SI{\val{s03-fr-side}}{\metre} breit, also um den Faktor
+\num{\val{s03-fr-ratio}} breiter, als der Film dick ist. Was das Öl betrifft, ist die Abschätzung eine
+obere Schranke für die Länge eines Moleküls, weil Franklin höchstens einen Teelöffel verwendete und
+ein mehrere Moleküle dicker Film jedes Molekül noch kleiner machen würde. Nur die Fläche, selbst eine
+Schätzung, könnte in beide Richtungen danebenliegen.
+
+Rayleighs spätere Messung ergab \SI{\val{s03-ra-dnm}}{\nano\metre}; für eine
+Abschätzung, die auf zwei Schätzungen beruht, ist das eine gute Übereinstimmung.
+Franklin selbst zog keinen Schluss auf Moleküle, denn ihn interessierte das Beruhigen von Wellen.
+
+\step{Jetzt Sie} Schätzen Sie die Zahl der Wassermoleküle in einem Glas Wasser ab. Nehmen Sie für das Glas
+\SI{\val{s03-yt-V}}{\milli\litre} an, als Dichte des Wassers
+etwa \SI{\val{s03-yt-dens}}{\gram\per\milli\litre} und als seine molare Masse
+\SI{\val{s03-yt-M}}{\gram\per\mole}. [Ergebnis: \num{\val{s03-yt-N}}]
+\end{example}
+
+\begin{lookback}{Vom Teich zum Trog}
+Franklins Löffel kehrte mehr als ein Jahrhundert später als Messung zurück. Im Jahr \val{s03-ra-year}
+wog Lord Rayleigh winzige Mengen Olivenöl ab, verteilte jede auf einer Wasseroberfläche von
+\SI{\val{s03-ra-D}}{\centi\metre} Durchmesser und beobachtete Kampferkrümel, die auf sauberem Wasser
+umherschießen. Der Film, der ihre Bewegung gerade zum Stillstand brachte, war nach seiner Rechnung
+etwa \SI{\val{s03-ra-dnm}}{\nano\metre} dick, wenn er dieselbe Dichte hatte wie das Öl selbst.
+Zum Vergleich nannte er die schwarzen Stellen von Seifenfilmen, deren Dicke andere zu
+\SI{\val{s03-ra-soap}}{\nano\metre} gemessen hatten; diese Stellen sind also \val{s03-ra-soapratio}-mal so dick wie sein Ölfilm. Eine Waage
+hatte den Teelöffel ersetzt und eine Schale bekannter Größe die Schätzung eines Teichs.
+
+Bald darauf erhielt Rayleigh einen Brief von Agnes Pockels aus Braunschweig, datiert vom
+\val{s03-po-date}. Sie beschrieb eine Methode, mit der sie seit mehreren Jahren die Wasseroberfläche nach
+Belieben vergrößerte oder verkleinerte. Ihr Blechtrog, \SI{\val{s03-po-L}}{\centi\metre} lang und bis
+zum Rand gefüllt, trug einen quer aufgelegten Blechstreifen, der sich der Länge nach verschieben ließ.
+Bewegte sich der Streifen, so schrumpfte oder wuchs die Wasseroberfläche auf einer Seite. Mit einer
+Scheibe von \SI{\val{s03-po-disk}}{\milli\metre} Durchmesser, die an einer Waage hing, maß sie die
+Oberflächenspannung und verfolgte, wie sich diese änderte, während der Streifen eine verunreinigte
+Oberfläche zusammenschob. Rayleigh ließ ihren Brief übersetzen und am \val{s03-po-nature} in
+\engl{\textit{Nature}} drucken.
+\end{lookback}
+
+\subsection{Werkzeuge für Abschätzungen}
+
+Eine Abschätzung lässt sich leichter verteidigen, wenn wir sie zuerst eingrenzen: mit einem Wert, der
+sicher zu niedrig ist, und einem, der sicher zu hoch ist. In Abschnitt~\ref{sec-ch00-calculus} haben wir
+die Arbeit eines sich ausdehnenden Gases zwischen zwei Rechtecken eingegrenzt, bevor wir das Integral
+berechneten, und die exakte Fläche lag zwischen ihnen. Unterscheiden sich
+zwei Schranken um einen großen Faktor, so ist die bessere Einzelschätzung nicht ihr arithmetisches
+Mittel, $(a+b)/2$, sondern ihr \term{geometrisches Mittel}, $\sqrt{ab}$. Eine Molekülschwingung
+dauert \val{s03-gm-lo}--\SI{\val{s03-gm-hi}}{\femto\second} (Abschnitt~\ref{sec-ch00-units}).
+Das geometrische Mittel, \SI{\val{s03-gm-gm}}{\femto\second}, unterscheidet sich von jeder Schranke
+um den Faktor \val{s03-gm-fac}, während das arithmetische Mittel, \SI{\val{s03-gm-am}}{\femto\second},
+zwar bis auf einen Faktor zwei an der oberen Schranke liegt, aber \val{s03-gm-amlo}-mal so groß ist
+wie die untere. Liegen die Schranken so weit auseinander, so ist die Antwort um einen Faktor unsicher
+und nicht um einen Betrag, und das geometrische Mittel ist die Mitte der Schranken auf einer
+logarithmischen Skala.
+
+Eine Frage, die aus wenigen Beobachtungen und runden Zahlen beantwortet wird, heißt
+\term{Fermi-Problem} (Fermi-Frage). Beim ersten Kernwaffentest, Trinity, im Jahr \val{s03-fe-year}
+stand Enrico Fermi etwa \SI{\val{s03-fe-dist}}{\kilo\metre} (\val{s03-fe-miles} Meilen) von der
+Explosion entfernt. Er beobachtete, wie weit die Druckwelle fallende Papierschnipsel versetzte, und
+schätzte daraus die Sprengkraft auf \val{s03-fe-tons} Tonnen TNT; das sind \val{s03-fe-pct}\,\% der offiziellen
+\val{s03-fe-off}~Kilotonnen. Ein solches Problem wird meist in Teile zerlegt, die sich jeweils bis auf
+einen kleinen Faktor schätzen lassen. Einige Schätzungen fallen dann zu hoch aus, andere zu niedrig;
+ihre Fehler heben sich also teilweise auf, und das Ergebnis liegt meist weit näher an der Wahrheit,
+als wenn jede Schätzung in dieselbe Richtung danebenläge.
+
+Eine Summe wird oft von einem oder zwei ihrer Terme beherrscht. Eine Abschätzung behält diese Terme;
+die übrigen lässt sie weg, sobald geprüft ist, dass sie klein sind. Die molare Masse trockener Luft,
+\SI{\val{s03-Mair}}{\gram\per\mole}, ist die Summe der molaren Massen ihrer Bestandteile, jede mit
+ihrem Stoffmengenanteil gewichtet. Stickstoff und Sauerstoff allein ergeben
+\SI{\val{s03-dt-two}}{\gram\per\mole} und damit \val{s03-dt-twopct}\,\% weniger als die volle Summe.
+Mit Argon, dem dritten Term, liegt die Teilsumme nur noch \val{s03-dt-threepct}\,\% darunter. Das
+kurzlebige Zwischenprodukt des ersten Unterabschnitts ist ein Fall derselben Art, denn die
+Geschwindigkeit, mit der es sich anreichert, ist klein neben den Geschwindigkeiten, mit denen es
+entsteht und weiterreagiert. Diese beiden großen Terme halten sich fast die Waage.
+
+Skalierungsgesetze vergleichen Objekte verschiedener Größe ohne vollständige Rechnung für eines von
+ihnen. Bei Körpern derselben Gestalt wächst die Oberfläche mit dem Quadrat einer Länge $L$ und das
+Volumen mit ihrer dritten Potenz; das Verhältnis von Oberfläche zu Volumen fällt also proportional zu
+$1/L$. Eine Kugel vom Radius $r$ hat die Oberfläche $4\pi r^2$ und das Volumen $\tfrac43\pi r^3$,
+also das Verhältnis $3/r$. Teilen wir einen Wassertropfen von \SI{\val{s03-dr-R}}{\milli\metre}
+Radius in Tröpfchen von \SI{\val{s03-dr-r}}{\micro\metre} Radius, so entstehen
+$10^{\val{s03-dr-nexp}}$ Tröpfchen, und die Oberfläche wächst um denselben Faktor \val{s03-dr-fac}, um
+den der Radius schrumpft. Eine Flüssigkeit verdunstet von ihrer Oberfläche aus; der feine
+Sprühnebel trocknet daher weit schneller als der einzelne Tropfen.
+
+\subsection{Tangenten als Näherung}
+
+Der Luftdruck fällt, wenn wir aufsteigen. Wäre die Temperatur in jeder Höhe gleich, so ergäben das
+Gewicht der Luft über jeder Schicht und das ideale Gasgesetz zusammen einen exponentiellen Abfall,
+\begin{equation}
+  p=p_0\,\mathrm{e}^{-Mgh/(RT)},
+  \label{eq-ch00-est-baro}
+\end{equation}
+wobei $p_0$ der Druck am Boden ist, $h$ die Höhe darüber, $M$ die molare Masse der Luft und $g$ die
+Fallbeschleunigung. Die Kombination $RT/(Mg)$ ist eine Länge, die den Maßstab der Atmosphäre
+festlegt. Für Luft bei \SI{\val{s03-T0}}{\kelvin} mit $M=\SI{\val{s03-Mair}}{\gram\per\mole}$
+beträgt sie \SI{\val{s03-H}}{\kilo\metre}. Einige hundert Meter über dem Boden ist $h$ ein kleiner
+Bruchteil dieser Länge, und die Exponentialfunktion ist nahezu eine Gerade
+(Abbildung~\ref{fig-ch00-est-pressure}).
+
+Diese Gerade ist kein Zufall der Atmosphäre, denn in der Nähe jedes Punkts $x_0$ bleibt eine glatte
+Funktion nahe an ihrer Tangente. Die Tangente geht durch $f(x_0)$, mit der Steigung $f'(x_0)$ aus
+Abschnitt~\ref{sec-ch00-calculus}; für einen kurzen Schritt $\Delta x$ von diesem Punkt aus gilt also
+\begin{equation}
+  f(x_0+\Delta x)\approx f(x_0)+f'(x_0)\,\Delta x,
+  \label{eq-ch00-est-linear}
+\end{equation}
+und das ist die \term{lineare Näherung} in der Nähe von $x_0$. Für die Exponentialfunktion in der
+Nähe von $x_0=0$ sind sowohl der Wert $\mathrm{e}^0$ als auch die Steigung, die wieder $\mathrm{e}^x$
+ist, gleich 1, also gilt
+\begin{equation}
+  \mathrm{e}^x\approx1+x\qquad(|x|\ll1).
+  \label{eq-ch00-est-exp}
+\end{equation}
+Mit $x=-Mgh/(RT)$ wird der Luftdruck nahe am Boden zu
+\begin{eqchain*}
+  p&=p_0\,\mathrm{e}^{-Mgh/(RT)}\eqbreak
+   &\approx p_0\left(1-\frac{Mgh}{RT}\right),
+\end{eqchain*}
+einer Geraden, die je \SI{\val{s03-step}}{\metre} Höhe um \val{s03-per100}\,\% von $p_0$ fällt. Die
+Gerade zeigt auch auf einen Blick, was den Abfall bestimmt, denn ihre Steigung ist $-p_0Mg/(RT)$. In
+einem Gas aus schwereren Molekülen oder in einer kälteren Atmosphäre (größeres $M/T$) fällt der Druck
+mit der Höhe schneller.
+
+Dieselbe Überlegung läuft rückwärts, wenn wir eine Höhe an einem Barometer ablesen. Teilen wir
+Gl.~\ref{eq-ch00-est-baro} durch $p_0$ und logarithmieren beide Seiten mit
+$\ln\mathrm{e}^y=y$, so ergibt sich $\ln(p/p_0)=-Mgh/(RT)$. Auflösen nach der Höhe mit
+$-\ln a=\ln(1/a)$ (beide Regeln aus Abschnitt~\ref{sec-ch00-calculus}) ergibt
+$h=[RT/(Mg)]\ln(p_0/p)$. Für einen kleinen Druckabfall schreiben wir $p=p_0(1+x)$ mit negativem $x$.
+Dann ist $p_0/p=1/(1+x)$, und dieselbe Regel ergibt $h=-[RT/(Mg)]\ln(1+x)$. Die Funktion $\ln(1+x)$
+ist bei $x=0$ gleich 0, und ihre Steigung $1/(1+x)$ ist dort gleich 1, also gilt
+\begin{equation}
+  \ln(1+x)\approx x\qquad(|x|\ll1),
+  \label{eq-ch00-est-ln}
+\end{equation}
+und $h\approx-[RT/(Mg)]\,x$. Jedem Prozent Druckabfall entsprechen dann etwa
+\SI{\val{s03-per1pct}}{\metre} Höhengewinn.
+
+Ein Pendel liefert einen dritten Fall, in dem die kleine Größe ein Winkel ist. Ein Pendelkörper an einem Faden, um einen Winkel $\theta$ aus der Senkrechten ausgelenkt,
+wird von einer Kraft proportional zu $\sin\theta$ zurückgezogen. Der Sinus ist bei $\theta=0$ gleich
+0, und seine Steigung ist dort gleich 1, weil die Ableitung von $\sin\theta$ für einen Winkel im
+Bogenmaß gleich $\cos\theta$ ist und $\cos0=1$. Daher ist $\sin\theta\approx\theta$ für einen kleinen
+Winkel im Bogenmaß. Wohlgemerkt muss der Winkel im Bogenmaß stehen; in Grad ist die Steigung bei null
+nicht 1. Die Rückstellkraft ist dann der Auslenkung proportional, wie bei einer Masse an einer Feder,
+und die Schwingungsdauer hängt nicht davon ab, wie weit das Pendel ausschlägt, solange der Ausschlag
+klein bleibt.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch00_03_pressure}{\val{s03-fig-alt}}{\val{s03-fig-long}}
+  \caption{Nahe am Boden ist der exponentielle Abfall des Luftdrucks mit der Höhe fast eine Gerade;
+  die Gerade liegt bei \SI{\val{s03-h1}}{\kilo\metre} um \val{s03-onepct}\,\% unter der
+  Exponentialfunktion. Die Kurven zeigen den Druck einer Atmosphäre mit der konstanten Temperatur
+  \SI{\val{s03-T0}}{\kelvin}. Die durchgezogene Linie ist mit Gl.~\ref{eq-ch00-est-baro} berechnet,
+  die gestrichelte mit ihrer linearen Näherung. Der offene Kreis markiert, wo die Gerade um
+  \val{s03-onepct}\,\% zu niedrig liegt. Das Quadrat markiert die US-Standardatmosphäre bei
+  \SI{\val{s03-h16}}{\metre}, einen tabellierten Modellwert, der die Abkühlung der Luft mit der Höhe
+  berücksichtigt.}
+  \label{fig-ch00-est-pressure}
+\end{figure}
+
+Die Tangente ist der erste Schritt einer längeren Reihe. Fügen wir einen Term für die Krümmung der
+Funktion hinzu und dann weitere Terme, so erhalten wir die \term{Taylor-Reihe},
+\begin{align}
+  f(x_0+\Delta x)&=f(x_0)+f'(x_0)\,\Delta x\nonumber\\
+  &\quad{}+\tfrac{1}{2}f''(x_0)\,(\Delta x)^2\nonumber\\
+  &\quad{}+\tfrac{1}{6}f'''(x_0)\,(\Delta x)^3\nonumber\\
+  &\quad{}+\cdots,
+  \label{eq-ch00-est-taylor}
+\end{align}
+wobei $f''$ die zweite Ableitung (die Steigung der Steigung) und $f'''$ die dritte ist und die Auslassungspunkte
+für Terme mit höheren Potenzen von $\Delta x$ stehen. Jeder Term ist so gewählt, dass die Reihe bei
+$x_0$ in einer weiteren Eigenschaft mit der Funktion übereinstimmt, zuerst im Wert, dann in der
+Steigung, dann in der Krümmung und so fort. Dafür sorgen die Faktoren $\tfrac{1}{2}$ und
+$\tfrac{1}{6}$, denn die zweite Ableitung von $(\Delta x)^2$ ist $2=1\times2$ und die dritte
+Ableitung von $(\Delta x)^3$ ist $6=1\times2\times3$.
+
+Die zweite Ableitung von $\mathrm{e}^x$ ist wieder $\mathrm{e}^x$ und bei $x=0$ gleich 1; die von
+$\ln(1+x)$ ist $-1/(1+x)^2$ und dort gleich $-1$ (Abschnitt~\ref{sec-ch00-calculus}). Mit $x_0=0$
+und $\Delta x=x$ lautet die Reihe
+\begin{align*}
+  \mathrm{e}^x&=1+x+\frac{x^2}{2}+\cdots,\\
+  \ln(1+x)&=x-\frac{x^2}{2}+\cdots.
+\end{align*}
+Der Sinus hat keinen quadratischen Term, weil seine zweite Ableitung, $-\sin\theta$, bei $\theta=0$
+verschwindet. Seine dritte Ableitung, $-\cos\theta$, ist dort gleich $-1$; seine Reihe setzt sich also
+mit $-\theta^3/6$ fort.
+
+Für kleine $x$ ist jeder Term viel kleiner als der vorige; der erste weggelassene Term bestimmt also
+den Fehler einer linearen Näherung. Beim Luftdruck wächst dieser Term mit dem Quadrat des Schritts,
+und die Gerade liegt bei \SI{\val{s03-sq-h300}}{\metre} um \val{s03-sq-e300}\,\% zu niedrig, bei
+\SI{\val{s03-sq-h600}}{\metre} aber um \val{s03-sq-e600}\,\%, bei doppelter Höhe also etwa
+\val{s03-sq-ratio} Mal so viel. Wo der exakte Wert nicht zur Hand ist, schätzt der erste weggelassene
+Term selbst den Fehler ab. Nehmen wir diesen Term hinzu, so verbessert sich die Näherung.
+
+\begin{quick}
+Bei \SI{\val{s03-h16}}{\metre}, wo $x=-Mgh/(RT)=-\val{s03-qe-x}$ ist, ergibt die Gerade
+$p/p_0=1+x=\val{s03-qe-lin}$, die Exponentialfunktion dagegen $\mathrm{e}^{x}=\val{s03-qe-exp}$;
+die Gerade liegt also um \val{s03-qe-lin-pct}\,\% zu niedrig. Der weggelassene Term,
+$x^2/2=\val{s03-qe-term}$, entspricht fast genau der Lücke von \val{s03-qe-gap}. Behalten wir
+ihn, so ist $p/p_0\approx1+x+x^2/2=\val{s03-qe-quad}$, und der Fehler sinkt auf \val{s03-qe-quad-pct}\,\%.
+\end{quick}
+
+Wie groß $x$ sein darf, hängt davon ab, womit dieser Fehler verglichen wird. Die drei Näherungen
+unterscheiden sich stärker, als ihr ähnliches Aussehen vermuten lässt. Wir vergleichen den Fehler mit
+dem exakten Wert; ein Fehler in Prozent ist hier also eine relative Abweichung. Für
+$\mathrm{e}^x\approx1+x$ beträgt der Fehler etwa $x^2/2$ bei einem Wert nahe 1. Er erreicht
+\val{s03-onepct}\,\%, wenn $x^2/2=\val{s03-onehund}$ ist, also bei $|x|\approx\val{s03-lim-exp-rough}$;
+die exakten Grenzen sind \val{s03-lim-exp-pos} für positive und \val{s03-lim-exp-neg} für negative
+$x$. Für $\ln(1+x)\approx x$ beträgt der Fehler wieder etwa $x^2/2$, er bezieht sich aber auf einen
+Wert nahe $x$. Die relative Abweichung ist dann etwa $|x|/2$, und sie erreicht \val{s03-onepct}\,\%
+schon bei $|x|\approx\val{s03-lim-ln}$. Für $\sin\theta\approx\theta$ bezieht sich der Fehler, etwa
+$\theta^3/6$, auf einen Wert nahe $\theta$; die relative Abweichung ist also etwa $\theta^2/6$ und
+erreicht \val{s03-onepct}\,\% bei \SI{\val{s03-lim-sin}}{\radian} oder
+\SI{\val{s03-lim-sin-deg}}{\degree}.
+
+Bei der Luft ist $|x|$ die Höhe, geteilt durch \SI{\val{s03-H}}{\kilo\metre}. Die Gerade für den
+Druck weicht daher bis etwa \SI{\val{s03-h1}}{\kilo\metre} um höchstens \val{s03-onepct}\,\% von der
+Exponentialfunktion ab (Abbildung~\ref{fig-ch00-est-pressure}), und bei \SI{\val{s03-h16}}{\metre}
+liegt sie um \val{s03-lin16-pct}\,\% zu niedrig. Die Exponentialfunktion ist selbst eine Näherung,
+weil sich die reale Atmosphäre mit der Höhe abkühlt. Die US-Standardatmosphäre berücksichtigt diese
+Abkühlung und ergibt bei \SI{\val{s03-h16}}{\metre} einen Druck, der um \val{s03-ussa16-pct}\,\%
+unter dem der Exponentialfunktion liegt. Lesen wir dieselbe Gerade rückwärts, um eine Höhe aus einem Barometerstand zu bestimmen, so taugt sie weit
+weniger: Ihr Fehler bezieht sich dann auf die Höhe, die bei null beginnt, und nicht auf einen
+Druck nahe $p_0$. Auf \val{s03-onepct}\,\% genau ist die Höhe, die sie liefert, nur für Druckabfälle
+bis etwa \val{s03-twopct}\,\%. Ein und dieselbe Gerade taugt also bis $|x|\approx\val{s03-lim-exp-neg}$
+oder nur bis $|x|\approx\val{s03-lim-ln}$, je nachdem, nach welcher Größe wir sie fragen. Ohne
+ihren Gültigkeitsbereich ist sie nicht vollständig.

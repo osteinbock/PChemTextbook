@@ -1,0 +1,516 @@
+% Section 14.1 The Schrödinger equation (Chapter 14 wave, writer draft 2026-11-14).
+% Every number comes from compute/ch14/ch14_01.py through \val{s141-...}.
+% Long displays are set as aligned lines so that they reflow at 320 px.
+\section{The Schrödinger equation}\label{sec-ch14-schrodinger}
+\keyidea{The Schrödinger equation ties the curvature of a wavefunction to the kinetic energy; a
+wavefunction that changes in time is complex, and in a stationary state it turns while $\lvert\Psi\rvert^2$
+stays fixed.}
+The matter waves of Section~\ref{sec-ch13-matterwaves} obey one equation, and most of the rest of
+Part~III solves it for a few cases that each teach something new. For a particle of mass $m$ that moves along $x$ with
+\term{potential energy} $V(x)$, it reads
+\begin{equation}
+  -\frac{\hbar^2}{2m}\,\frac{\mathrm{d}^2\psi}{\mathrm{d}x^2}+V(x)\,\psi=E\psi,
+  \label{eq-ch14-sch-tise}
+\end{equation}
+where $\psi(x)$ is the \term{wavefunction} of the particle, $E$ is its total energy, and
+$\hbar=h/(2\pi)$ (Section~\ref{sec-ch13-photons}).
+
+The first term, with the second derivative of $\psi$, stands for the kinetic energy, which depends
+on how sharply the wavefunction bends; the second, $V(x)\,\psi$, adds the potential energy. This is
+the \term{time-independent Schrödinger equation}\index{Schrödinger equation}. We make it plausible from a
+standing wave and the de~Broglie relation, find its simplest solutions, and then turn to a second
+equation that carries a wavefunction forward in time. Traveling quantum waves, and every
+wavefunction that changes in time, are written with complex numbers, which this section introduces.
+
+\subsection{From a standing wave to an equation}
+
+We start from the simplest matter wave, a standing wave $\psi=\sin kx$, where $k=2\pi/\lambda$ is
+the angular wavenumber of a wave of wavelength $\lambda$ (Section~\ref{sec-ch13-waves}). A standing
+wave is the sum of two waves that run in opposite directions, and for a particle the de~Broglie
+relation $p=\hbar k$ (Section~\ref{sec-ch13-matterwaves}) gives the size of the momentum that
+belongs to each of them. To build an equation, we need a way to read $k$ off the function itself,
+without measuring a wavelength, and two derivatives provide it.
+
+\begin{mathnote}
+By the chain rule (Eq.~\ref{eq-ch00-clc-chain}), the derivative of $\sin kx$ is $k\cos kx$, because
+the derivative of the sine is the cosine (Section~\ref{sec-ch00-estimates}) and the inner function
+$kx$ has the derivative $k$. Differentiating once more gives $-k^2\sin kx$, since the derivative of
+the cosine is minus the sine. The second derivative returns the function itself, multiplied by
+$-k^2$. In the language of Section~\ref{sec-ch12-liquids}, a sine curves back toward the axis
+everywhere, and the larger $k$ is, the more sharply it curves.
+\end{mathnote}
+
+The rule $\mathrm{d}^2\psi/\mathrm{d}x^2=-k^2\psi$ links the shape of the wave to the momentum,
+because the de~Broglie relation turns $k^2$ into $p^2/\hbar^2$. A particle of mass $m$ and momentum
+$p$ that moves much more slowly than light has the kinetic energy $E_\mathrm{k}=\tfrac{1}{2}mv^2$
+${}=p^2/(2m)$, with $v=p/m$ (Section~\ref{sec-ch13-matterwaves}), so the equation we build holds for such particles only.
+Multiplying both sides of the rule by $-\hbar^2/(2m)$ gives
+\begin{eqchain*}
+  -\frac{\hbar^2}{2m}\,\frac{\mathrm{d}^2\psi}{\mathrm{d}x^2}
+  &=\frac{\hbar^2k^2}{2m}\,\psi\eqbreak
+  &=\frac{p^2}{2m}\,\psi=E_\mathrm{k}\psi.
+\end{eqchain*}
+The left-hand side is a recipe that, applied to the wave, returns the kinetic energy times the
+wave. It never mentions the wavelength; the curvature of $\psi$ carries that information.
+
+The second derivative is also the right choice for a reason of symmetry. A first derivative would
+turn the sine into a cosine and so could not return the sine times a constant. Two derivatives give
+the same factor $-k^2$ for $\sin kx$ and for $\cos kx$, as they must, because the two curves differ
+only by a shift along $x$ and describe the same kinetic energy. The sign works out as well, since
+$-\hbar^2/(2m)$ times $-k^2$ is positive, as a kinetic energy must be.
+
+A particle that feels a force also has a potential energy $V(x)$, and its total energy is
+$E=E_\mathrm{k}+V$. Adding $V\psi$ to both sides of the last equation and writing $E\psi$ for the
+sum on the right gives Eq.~\ref{eq-ch14-sch-tise}. Where $V$ is constant and smaller than $E$, the
+equation is still solved by a sine, whose $k$ is now fixed by the kinetic energy $E-V$. Where a
+constant $V$ is larger than $E$, a real exponential takes the place of the sine
+(\ref{prc-ch14-sch-solutions}).
+
+Where $V$ changes with position, the kinetic energy $E-V(x)$ changes with it, and so does the
+curvature that the equation demands of $\psi$. The wave is then shorter where the kinetic energy is
+larger and longer where it is smaller. An electron that approaches a positive ion, for example,
+gains kinetic energy as its potential energy falls, and its wave shortens as it nears the ion. The
+equation therefore describes waves whose wavelength varies from place to place, which no single
+sine can do, and this is what lets it describe electrons in atoms and molecules.
+
+This argument makes the equation plausible, but it does not prove it. A sine of one wavelength is a
+special case, and the step to an arbitrary $V(x)$ is a guess. The equation follows instead from the
+time-dependent Schrödinger equation later in this section (Derivation~\ref{der-ch14-sch-separate}).
+That equation is the postulate, a starting point accepted because what follows from it agrees with
+experiment; the energy levels that Eq.~\ref{eq-ch14-sch-tise} gives for the hydrogen atom, for
+example, reproduce the Balmer lines of Section~\ref{sec-ch13-discrete}. Erwin Schrödinger
+published his wave equation in \val{s141-year} in a series of papers, and he shared the \val{s141-nobel} Nobel Prize in Physics with Paul Dirac.
+
+The recipe that acts on $\psi$ in Eq.~\ref{eq-ch14-sch-tise} appears so often that it has a name.
+The \term{Hamiltonian} $\hat{H}$ is this recipe on its own, without the function it acts on:
+applied to a function, it takes $-\hbar^2/(2m)$ times its second derivative and adds $V$
+times the function. With it the Schrödinger equation reads
+\begin{align}
+  \hat{H}\psi&=E\psi,\label{eq-ch14-sch-ham}\\
+  \hat{H}&=-\frac{\hbar^2}{2m}\,\frac{\mathrm{d}^2}{\mathrm{d}x^2}+V(x).\notag
+\end{align}
+The hat marks a quantity that acts on a function and returns another function, and $\hat{H}\psi$ is the
+result of that action. When nothing confines the particle, the equation has solutions for a
+continuous range of energies. When the particle is confined, acceptable solutions exist only
+for certain values of $E$, and finding those values is how quantum mechanics predicts energy
+levels.
+
+\subsection{Numbers with two parts}
+
+The solutions of the Schrödinger equation that travel in one direction contain the number
+$\mathrm{i}$, defined by $\mathrm{i}^2=-1$. No
+real number has a negative square, so $\mathrm{i}$ is a new kind of number, the
+\term{imaginary unit}. A \term{complex number} combines two real numbers $a$ and $b$ as
+\[
+  z=a+\mathrm{i}b,
+\]
+where $a=\operatorname{Re}z$ is its \term{real part} and $b=\operatorname{Im}z$ its
+\term{imaginary part}. Note that the imaginary part is the real number $b$, not $\mathrm{i}b$. A
+real number is the special case $b=0$.
+
+Because a complex number is a pair of real numbers, it can be drawn as a point in a plane, with the
+real part along the horizontal axis and the imaginary part along the vertical one
+(Figure~\ref{fig-ch14-sch-plane}). This \term{complex plane} turns arithmetic into geometry. Two
+complex numbers add like the arrows from the origin to their points, real part to real part and
+imaginary part to imaginary part. They multiply by the ordinary rule for expanding a product, with
+$\mathrm{i}^2=-1$ wherever it appears, as the Quick example below shows.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch14_01_plane}{\val{s141-fig1-alt}}{\val{s141-fig1-long}}
+  \caption{A complex number is a point in a plane, and $\mathrm{e}^{\mathrm{i}\theta}$ always lies on
+  the unit circle. The point $z=a+\mathrm{i}b$ (filled) has the real part $a$ and the imaginary part
+  $b$; its complex conjugate $z^*$ (open) is its mirror image in the real axis. The solid line from
+  the origin has the length $\lvert z\rvert$ and makes the angle $\theta$ with the real axis; where it crosses
+  the dashed unit circle lies $\mathrm{e}^{\mathrm{i}\theta}$, with the projections $\cos\theta$ and
+  $\sin\theta$ (dotted). Drawn for $z=\val{s141-f1-a}+\val{s141-f1-b}\mathrm{i}$. Schematic.}
+  \label{fig-ch14-sch-plane}
+\end{figure}
+
+Reflecting the point in the real axis gives the \term{complex conjugate}, $z^*=a-\mathrm{i}b$,
+which has the same real part and the opposite imaginary part. Multiplying a number by its conjugate
+removes the $\mathrm{i}$,
+\[
+  z^*z=(a-\mathrm{i}b)(a+\mathrm{i}b)=a^2+b^2,
+\]
+because the cross terms $\mathrm{i}ab$ and $-\mathrm{i}ab$ cancel and $-\mathrm{i}^2b^2=b^2$. The
+product $z^*z$ is hence real and never negative, whatever $z$ is. Its square root is the
+\term{modulus}, also called the absolute value,
+\[
+  \lvert z\rvert=(z^*z)^{1/2}=(a^2+b^2)^{1/2},
+\]
+which by the Pythagorean theorem is the distance of the point from the origin. For a real number, the
+modulus is the familiar absolute value.
+
+\begin{quick}
+For the chosen numbers $z_1=\val{s141-q-a1}+\val{s141-q-b1}\mathrm{i}$ and
+$z_2=\val{s141-q-a2}-\val{s141-q-b2}\mathrm{i}$, the sum is
+$z_1+z_2=\val{s141-q-sa}+\val{s141-q-sb}\mathrm{i}$. Multiplied out term by term, the product is
+$z_1z_2=\val{s141-q-t1}-\val{s141-q-t2}\mathrm{i}+\val{s141-q-t3}\mathrm{i}-\val{s141-q-t4}\mathrm{i}^2$
+${}=\val{s141-q-pa}-\val{s141-q-pb}\mathrm{i}$. The conjugates are
+$z_1^*=\val{s141-q-a1}-\val{s141-q-b1}\mathrm{i}$ and $z_2^*=\val{s141-q-a2}+\val{s141-q-b2}\mathrm{i}$,
+with $z_1^*z_1=\val{s141-q-n1}$ and $z_2^*z_2=\val{s141-q-n2}$, so $\lvert z_1\rvert=\val{s141-q-m1}$ and
+$\lvert z_2\rvert=\val{s141-q-m2}$. The product has $\lvert z_1z_2\rvert=\val{s141-q-np}^{1/2}=\val{s141-q-mp}$, equal to
+$\lvert z_1\rvert\times\lvert z_2\rvert=\val{s141-q-m1}\times\val{s141-q-m2}$.
+\end{quick}
+
+One kind of complex number matters more than any other in quantum mechanics, the exponential of an
+imaginary number. \term{Euler's formula} states that for any real $\theta$, in radians,
+\begin{equation}
+  \mathrm{e}^{\mathrm{i}\theta}=\cos\theta+\mathrm{i}\sin\theta.
+  \label{eq-ch14-sch-euler}
+\end{equation}
+A short argument shows why. We take the function $f(\theta)=\cos\theta+\mathrm{i}\sin\theta$ and
+differentiate it. The derivative of the cosine is minus the sine, and that of the sine is the
+cosine, so
+\begin{eqchain*}
+  \frac{\mathrm{d}f}{\mathrm{d}\theta}&=-\sin\theta+\mathrm{i}\cos\theta\eqbreak
+  &=\mathrm{i}(\cos\theta+\mathrm{i}\sin\theta)=\mathrm{i}f,
+\end{eqchain*}
+because $\mathrm{i}\times\mathrm{i}\sin\theta=-\sin\theta$. The function obeys
+$\mathrm{d}f/\mathrm{d}\theta=\mathrm{i}f$, with $f(0)=\cos0+\mathrm{i}\sin0=1$. This is the
+equation of exponential decay in Section~\ref{sec-ch00-calculus}, with $\mathrm{i}$ in place of
+$-k$ (Eq.~\ref{eq-ch00-clc-exp}), and its solution that starts at 1 is
+$\mathrm{e}^{\mathrm{i}\theta}$, whose derivative is $\mathrm{i}\,\mathrm{e}^{\mathrm{i}\theta}$ by
+the chain rule (Eq.~\ref{eq-ch00-clc-chain}). Hence $f(\theta)=\mathrm{e}^{\mathrm{i}\theta}$, which
+is Eq.~\ref{eq-ch14-sch-euler}.
+
+In the complex plane, the point $\mathrm{e}^{\mathrm{i}\theta}$ has the real part $\cos\theta$ and
+the imaginary part $\sin\theta$. It therefore lies on the unit circle, the circle of radius 1 around
+the origin, at the angle $\theta$ from the real axis (Figure~\ref{fig-ch14-sch-plane}). Its modulus
+is $\lvert\mathrm{e}^{\mathrm{i}\theta}\rvert=(\cos^2\theta+\sin^2\theta)^{1/2}=1$ for every $\theta$. Any
+complex number can be written as its modulus times such a factor,
+$z=\lvert z\rvert\,\mathrm{e}^{\mathrm{i}\theta}$, where $\theta$ is the angle of its point. Because
+$\cos\theta=a/\lvert z\rvert$ and $\sin\theta=b/\lvert z\rvert$, the angle follows from $\tan\theta=b/a$. The number drawn
+in Figure~\ref{fig-ch14-sch-plane}, $z=\val{s141-f1-a}+\val{s141-f1-b}\mathrm{i}$, has
+$\lvert z\rvert=\val{s141-f1-r}$ and $\theta=\arctan(\val{s141-f1-b}/\val{s141-f1-a})$
+${}=\SI{\val{s141-f1-th}}{\radian}$, so that
+$z=\val{s141-f1-r}\,\mathrm{e}^{\val{s141-f1-th}\mathrm{i}}$. A calculator's arctangent gives the
+angle directly for any point to the right of the imaginary axis, and the angle comes out negative
+for a point below the real axis. For a point to the left of the imaginary axis, the arctangent is
+off by half a turn, and adding $\pi$ (above the real axis) or subtracting $\pi$ (below it) corrects
+it.
+
+Exponentials of imaginary numbers obey the same rule for exponents as real ones
+(Section~\ref{sec-ch00-calculus}),
+$\mathrm{e}^{\mathrm{i}\theta_1}\mathrm{e}^{\mathrm{i}\theta_2}=\mathrm{e}^{\mathrm{i}(\theta_1+\theta_2)}$.
+As a result, multiplying two complex numbers multiplies their moduli, as the Quick example showed,
+and adds their angles; dividing divides the moduli and subtracts the angles. In particular, multiplying any number by
+$\mathrm{e}^{\mathrm{i}\theta}$ turns its point about the origin through the angle $\theta$ and
+leaves its modulus unchanged. Since $\mathrm{i}=\mathrm{e}^{\mathrm{i}\pi/2}$, multiplying by
+$\mathrm{i}$ is a quarter turn counterclockwise.
+
+The modulus and the angle are also the natural way to describe a wave. At one point, a wave has an
+amplitude, the size of its swing, and a phase\index{phase (of a wave)}, the point it has reached in its cycle. A complex
+number carries both, the amplitude as its modulus and the phase as its angle.
+
+\subsection{A particle with no forces on it}
+
+The simplest case of Eq.~\ref{eq-ch14-sch-tise} is a \term{free particle}, one on which no force
+acts. A force is the negative slope of the potential energy, so for a free particle $V$ is the same
+everywhere, and we set it to zero, since only differences of potential energy matter. The
+Schrödinger equation becomes
+\[
+  -\frac{\hbar^2}{2m}\,\frac{\mathrm{d}^2\psi}{\mathrm{d}x^2}=E\psi.
+\]
+We already know that $\sin kx$ solves it, and so does $\cos kx$. Two further solutions are the
+complex exponentials $\mathrm{e}^{\mathrm{i}kx}$ and $\mathrm{e}^{-\mathrm{i}kx}$.
+
+\begin{mathnote}
+The chain rule treats $\mathrm{i}k$ in $\mathrm{e}^{\mathrm{i}kx}$ as a constant like any other, so
+the derivative is $\mathrm{i}k\,\mathrm{e}^{\mathrm{i}kx}$, just as for a real constant in the
+exponent (Section~\ref{sec-ch00-calculus}). Differentiating again brings down a second factor,
+$(\mathrm{i}k)^2\mathrm{e}^{\mathrm{i}kx}=-k^2\mathrm{e}^{\mathrm{i}kx}$, the same factor $-k^2$ as
+for the sine.
+\end{mathnote}
+
+Each of the four solutions gives the same energy,
+\begin{equation}
+  E=\frac{\hbar^2k^2}{2m},
+  \label{eq-ch14-sch-free}
+\end{equation}
+which is the kinetic energy $p^2/(2m)$ with $p=\hbar k$. Nothing in the free-particle equation
+restricts $k$, so a free particle can have any energy from zero upward. Any sum of solutions with
+the same $k$, each multiplied by a constant, is a solution too, by the superposition of
+Section~\ref{sec-ch13-waves}. The equation allows this because it is linear in $\psi$; the second
+derivative of a sum is the sum of the second derivatives, and a constant factor passes through both
+derivatives unchanged. Because the equation contains a second derivative, its general solution for
+one value of $k$ holds two free constants, which may be complex, $A\sin kx+B\cos kx$, just as two
+integrations bring two constants of integration.
+
+The complex solutions differ from the sine and the cosine in having a direction. By Euler's formula,
+$\mathrm{e}^{\mathrm{i}kx}=\cos kx+\mathrm{i}\sin kx$, so its real part is a cosine, its imaginary
+part a sine, and its modulus 1 at every $x$. It describes a particle that moves toward $+x$ with the
+momentum $\hbar k$ of Section~\ref{sec-ch13-matterwaves}, and $\mathrm{e}^{-\mathrm{i}kx}$ one that
+moves toward $-x$. Euler's formula with $-kx$ in place of $\theta$ gives
+$\mathrm{e}^{-\mathrm{i}kx}=\cos kx-\mathrm{i}\sin kx$, because the cosine keeps its value and the
+sine changes its sign when the angle changes sign. The difference of the two waves is therefore
+\[
+  \mathrm{e}^{\mathrm{i}kx}-\mathrm{e}^{-\mathrm{i}kx}=2\mathrm{i}\sin kx,
+\]
+the sine times the constant $2\mathrm{i}$. It is a standing wave, two waves running in opposite
+directions, as in Section~\ref{sec-ch13-waves}.
+
+The sine we started from hence describes a particle whose momentum has the size $\hbar k$ but no
+single direction. A beam of electrons sent toward $+x$ through empty space is described by
+$\mathrm{e}^{\mathrm{i}kx}$ alone. Where the beam meets an obstacle that reflects part of it, the
+wavefunction in front of the obstacle becomes a sum of $\mathrm{e}^{\mathrm{i}kx}$ and
+$\mathrm{e}^{-\mathrm{i}kx}$, and a standing wave if the whole beam is reflected. The free-particle
+equation accepts all of these combinations, so the choice among them is made not by the equation
+but rather by the physical situation at the edges of the region.
+
+\begin{example}{An electron wave in a region of higher potential energy}
+\label{ex-ch14-sch-free}
+A free electron with a kinetic energy of \SI{\val{s141-ex-E}}{\electronvolt} moves toward $+x$ and
+enters a region in which its potential energy has the constant value
+$V_0=\SI{\val{s141-ex-V0}}{\electronvolt}$, both values chosen for this example. Find the angular
+wavenumber $k$ and the wavelength of its
+wavefunction $\mathrm{e}^{\mathrm{i}kx}$ outside the region, where $V=0$, and of the wave that
+continues inside it, and check that $\mathrm{e}^{\mathrm{i}kx}$ solves Eq.~\ref{eq-ch14-sch-tise}
+inside.
+
+\step{Method} Inside the region, where the potential energy is the same everywhere,
+Eq.~\ref{eq-ch14-sch-tise} reads
+$-(\hbar^2/(2m_\mathrm{e}))\,\mathrm{d}^2\psi/\mathrm{d}x^2+V_0\psi=E\psi$. The two derivatives of
+$\mathrm{e}^{\mathrm{i}kx}$ bring down $(\mathrm{i}k)^2=-k^2$, so $\mathrm{e}^{\mathrm{i}kx}$ is a
+solution when $\hbar^2k^2/(2m_\mathrm{e})=E-V_0$, the kinetic energy there. Outside, the same relation
+with $V_0=0$ is Eq.~\ref{eq-ch14-sch-free}. Energies in electronvolts and lengths in nanometers suit
+the problem, so we first express $\hbar^2/(2m_\mathrm{e})$ in those units.
+
+\step{Answer} With $\hbar=\val{s141-hbar-m}\times10^{\val{s141-hbar-e}}\ \mathrm{J\,s}$ and
+$m_\mathrm{e}=\val{s141-me-m}\times10^{\val{s141-me-e}}\ \mathrm{kg}$,
+\begin{eqchain*}
+  \frac{\hbar^2}{2m_\mathrm{e}}
+  &=\frac{(\val{s141-hbar-m}\times10^{\val{s141-hbar-e}}\ \mathrm{J\,s})^2}
+         {2\times\val{s141-me-m}\times10^{\val{s141-me-e}}\ \mathrm{kg}}\eqbreak
+  &=\val{s141-c-jm2-m}\times10^{\val{s141-c-jm2-e}}\ \mathrm{J\,m^2},
+\end{eqchain*}
+since $(\mathrm{J\,s})^2/\mathrm{kg}=\mathrm{J}\times\mathrm{J\,s^2\,kg^{-1}}=\mathrm{J\,m^2}$,
+because $\mathrm{J}=\mathrm{kg\,m^2\,s^{-2}}$. The electronvolt is exactly
+$\val{s141-e-exact}\times10^{\val{s141-e-e}}\ \mathrm{J}$ (Section~\ref{sec-ch00-units}); dividing by
+$\val{s141-e-m}\times10^{\val{s141-e-e}}\ \mathrm{J}$ per electronvolt, four figures being enough
+here, and multiplying by $10^{18}\ \mathrm{nm^2}$ per $\mathrm{m^2}$ gives
+$\hbar^2/(2m_\mathrm{e})=\SI{\val{s141-c-evnm2}}{\electronvolt\nano\metre\squared}$. Outside the
+region,
+\[
+  k^2=\frac{\SI{\val{s141-ex-E}}{\electronvolt}}{\SI{\val{s141-c-evnm2}}{\electronvolt\nano\metre\squared}}
+  =\SI{\val{s141-ex-k2}}{\per\nano\metre\squared},
+\]
+so $k=\SI{\val{s141-ex-k}}{\per\nano\metre}$ and $\lambda=2\pi/k=\SI{\val{s141-ex-lam}}{\nano\metre}$.
+Inside, the kinetic energy is
+$E-V_0=\SI{\val{s141-ex-E}}{\electronvolt}-\SI{\val{s141-ex-V0}}{\electronvolt}$
+${}=\SI{\val{s141-ex-Ek}}{\electronvolt}$, which gives
+$k^2=\SI{\val{s141-ex-k2r}}{\per\nano\metre\squared}$, $k=\SI{\val{s141-ex-kr}}{\per\nano\metre}$
+and $\lambda=\SI{\val{s141-ex-lamr}}{\nano\metre}$. A quarter of the kinetic energy halves $k$, and
+the wave in the region is twice as long.
+
+To check, we substitute $\mathrm{e}^{\mathrm{i}kx}$ with $k=\SI{\val{s141-ex-kr}}{\per\nano\metre}$
+into the left side of Eq.~\ref{eq-ch14-sch-tise}. It returns
+$(\hbar^2k^2/(2m_\mathrm{e})+V_0)\,\mathrm{e}^{\mathrm{i}kx}$, with
+\begin{align*}
+  \frac{\hbar^2k^2}{2m_\mathrm{e}}+V_0
+  &=\val{s141-c-evnm2}\ \mathrm{eV\,nm^2}\\
+  &\quad\times(\val{s141-ex-kr}\ \mathrm{nm^{-1}})^2\\
+  &\quad+\val{s141-ex-V0}\ \mathrm{eV}\\
+  &=\val{s141-ex-Tchk}\ \mathrm{eV}+\val{s141-ex-V0}\ \mathrm{eV}\\
+  &=\val{s141-ex-E}\ \mathrm{eV},
+\end{align*}
+the total energy we started from. Both wavelengths come out near a nanometer because
+$\hbar^2/(2m_\mathrm{e})$ is a few hundredths of an electronvolt times a square nanometer, so an
+energy near one electronvolt needs $k^2$ of a few tens per square nanometer. Part of the wave is
+also reflected at the edge of the region; Section~\ref{sec-ch15-tunneling} shows how waves are
+matched at such an edge.
+
+\vspace{4pt}
+\step{Your turn} What constant potential energy $V_0$ in the region would make the wavelength there
+three times as long as outside? [Answer: \SI{\val{s141-yt-V0}}{\electronvolt}]
+\end{example}
+
+\subsection{How a wavefunction changes in time}
+
+The time-independent equation says nothing about time, yet the motion of an electron happens in time.
+A second equation supplies the time dependence. For a wavefunction $\Psi(x,t)$ that depends on both
+position and time, the \term{time-dependent Schrödinger equation} reads
+\begin{equation}
+  \mathrm{i}\hbar\,\frac{\partial\Psi}{\partial t}=\hat{H}\Psi,
+  \label{eq-ch14-sch-tdse}
+\end{equation}
+where $\hat{H}$ is the Hamiltonian of Eq.~\ref{eq-ch14-sch-ham}, acting on $\Psi$ at a fixed time,
+and $\partial\Psi/\partial t$ is the rate of change of $\Psi$ at a fixed place, a partial derivative
+(Section~\ref{sec-ch02-dependence}) read as in Section~\ref{sec-ch12-liquids}. Written out,
+\begin{eqchain*}
+  \mathrm{i}\hbar\,\frac{\partial\Psi}{\partial t}
+  &=-\frac{\hbar^2}{2m}\,\frac{\partial^2\Psi}{\partial x^2}\eqbreak
+  &\quad+V(x)\,\Psi.
+\end{eqchain*}
+This equation, not Eq.~\ref{eq-ch14-sch-tise}, is the postulate. Because it contains only the first derivative in time, $\Psi$ at
+one instant is enough to fix $\Psi$ at every later instant, whereas Newton's laws need both the
+position and the velocity of a ball to fix its path. The energy does not appear in
+Eq.~\ref{eq-ch14-sch-tdse} at all; it enters only through solutions of a special kind.
+
+The factor $\mathrm{i}$ on the left means that $\Psi$ cannot be a real function. If it were, the
+left side of Eq.~\ref{eq-ch14-sch-tdse} would be imaginary and the right side real, and the two
+could agree only where both vanish (\ref{prc-ch14-sch-realpart}). The wavefunction of a particle
+that evolves in time is accordingly complex. For a sound wave or a wave on a string, complex
+numbers are an optional shorthand; for a wavefunction they are not a convenience but rather a
+necessity.
+
+In form, Eq.~\ref{eq-ch14-sch-tdse} resembles Fick's second law of Section~\ref{sec-ch12-liquids},
+a first derivative in time set against a second derivative in space. The resemblance should not be
+pushed far. Under Fick's law a concentration profile shaped like a sine keeps its shape and decays,
+because its curvature is the profile itself times $-k^2$. In the Schrödinger equation, the factor
+$\mathrm{i}$ turns the same curvature into a change at right angles in the complex plane, a quarter
+turn, so that a wavefunction shaped like a sine turns instead of decaying.
+
+A particularly useful kind of solution has its dependence on position and its dependence on time
+in separate factors, $\Psi(x,t)=\psi(x)\,f(t)$, where $f(t)$ is a function of time alone. As
+Derivation~\ref{der-ch14-sch-separate} shows, such a solution exists whenever $V$ does not depend
+on time; $\psi$ then obeys the time-independent equation, Eq.~\ref{eq-ch14-sch-tise}, and the time
+factor is
+\[
+  f(t)=\mathrm{e}^{-\mathrm{i}Et/\hbar}.
+\]
+The time-independent equation is in this sense what remains of the full equation once the time
+factor has been split off. The step that splits it off rests on one observation about functions of
+two variables.
+
+\begin{mathnote}
+If a function of $t$ alone equals a function of $x$ alone for every $x$ and every $t$, both must
+equal one and the same constant. Changing $t$ at fixed $x$ cannot change the side that depends on
+$x$, so it cannot change the side that depends on $t$ either; in the same way, changing $x$ leaves
+both sides fixed. This is a different step from separating the variables in
+Sections~\ref{sec-ch02-adiabatic} and~\ref{sec-ch10-time}, which moves $\mathrm{d}y$ and
+$\mathrm{d}x$ to opposite sides of one equation before integrating.
+\end{mathnote}
+
+\begin{derivation}{From the time-dependent to the time-independent equation}
+\label{der-ch14-sch-separate}
+We assume that the potential energy depends on position only, $V=V(x)$, and look for solutions of
+the form $\Psi(x,t)=\psi(x)\,f(t)$.
+
+Because $\psi$ does not depend on $t$ and $f$ does not depend on $x$, each partial derivative acts
+on one factor only, and the other factor is a constant for it,
+\[
+  \frac{\partial\Psi}{\partial t}=\psi\,\frac{\mathrm{d}f}{\mathrm{d}t},\qquad
+  \frac{\partial^2\Psi}{\partial x^2}=f\,\frac{\mathrm{d}^2\psi}{\mathrm{d}x^2}.
+\]
+Substituting both into the written-out form of Eq.~\ref{eq-ch14-sch-tdse} gives
+\begin{eqchain*}
+  \mathrm{i}\hbar\,\psi\,\frac{\mathrm{d}f}{\mathrm{d}t}
+  &=-\frac{\hbar^2}{2m}\,f\,\frac{\mathrm{d}^2\psi}{\mathrm{d}x^2}\eqbreak
+  &\quad+V\psi f.
+\end{eqchain*}
+Dividing both sides by $\psi f$, wherever it is not zero, leaves
+\begin{eqchain*}
+  \frac{\mathrm{i}\hbar}{f}\,\frac{\mathrm{d}f}{\mathrm{d}t}
+  &=-\frac{\hbar^2}{2m\psi}\,\frac{\mathrm{d}^2\psi}{\mathrm{d}x^2}\eqbreak
+  &\quad+V(x).
+\end{eqchain*}
+The left side depends on $t$ alone and the right side on $x$ alone, so by the Math note before
+this box both equal one constant. We call it $E$. Setting the right side equal to $E$ and multiplying by $\psi$ gives
+\[
+  -\frac{\hbar^2}{2m}\,\frac{\mathrm{d}^2\psi}{\mathrm{d}x^2}+V\psi=E\psi,
+\]
+which is Eq.~\ref{eq-ch14-sch-tise}, so the constant is the energy that appears there. Setting the
+left side equal to $E$ and multiplying by $f$ gives
+\[
+  \mathrm{i}\hbar\,\frac{\mathrm{d}f}{\mathrm{d}t}=Ef.
+\]
+Dividing by $\mathrm{i}\hbar$ and using $1/\mathrm{i}=-\mathrm{i}$, which holds because
+$\mathrm{i}\times(-\mathrm{i})=-\mathrm{i}^2=1$, gives
+$\mathrm{d}f/\mathrm{d}t=-(\mathrm{i}E/\hbar)\,f$. This is the equation of exponential decay in
+Section~\ref{sec-ch00-calculus}, with the constant $\mathrm{i}E/\hbar$ in place of the rate
+constant, so we try $f=\mathrm{e}^{-\mathrm{i}Et/\hbar}$. By the chain rule,
+$\mathrm{d}f/\mathrm{d}t=(-\mathrm{i}E/\hbar)\,f$, so that
+$\mathrm{i}\hbar\,\mathrm{d}f/\mathrm{d}t=-\mathrm{i}^2Ef=Ef$, as required. A constant factor in
+$f$ would also be allowed, but it can be absorbed into $\psi$. The units agree, since $Et/\hbar$ is
+in $\mathrm{J\,s}/(\mathrm{J\,s})$, a pure number, as an exponent must be.
+\end{derivation}
+
+\subsection{States whose density stands still}
+
+Putting the two factors together, every solution of the time-independent equation becomes a
+solution of the time-dependent one,
+\begin{eqchain}
+  \Psi(x,t)&=\psi(x)\,\mathrm{e}^{-\mathrm{i}Et/\hbar}\eqbreak
+  &=\psi(x)\,\mathrm{e}^{-\mathrm{i}\omega t},
+  \label{eq-ch14-sch-stationary}
+\end{eqchain}
+with $\omega=E/\hbar$. This is the relation $E=\hbar\omega$ of the photon in
+Section~\ref{sec-ch13-photons}, now for the wavefunction of any particle of energy $E$. At each
+position the factor $\mathrm{e}^{-\mathrm{i}\omega t}$ turns $\Psi$ clockwise in the complex plane
+when $E$ is positive (counterclockwise when it is negative) and completes one turn in the time
+$2\pi/\lvert\omega\rvert=h/\lvert E\rvert$. For the electron of
+Example~\ref{ex-ch14-sch-free}, inside the region and outside it, that time is
+\SI{\val{s141-ex-per}}{\femto\second}. Note that the rate of turning depends on where we put the
+zero of potential energy, which is ours to choose, so only the difference of two such rates shows
+up in a measurement.
+
+The turning changes the real and imaginary parts of $\Psi$ at every point, but not its modulus.
+The conjugate of $\mathrm{e}^{-\mathrm{i}\omega t}$ is $\mathrm{e}^{\mathrm{i}\omega t}$, because
+conjugation changes the sign of every $\mathrm{i}$, and so
+\begin{eqchain*}
+  \lvert\Psi\rvert^2=\Psi^*\Psi
+  &=\psi^*\mathrm{e}^{\mathrm{i}\omega t}\,\psi\,\mathrm{e}^{-\mathrm{i}\omega t}\eqbreak
+  &=\psi^*\psi=\lvert\psi\rvert^2,
+\end{eqchain*}
+the same at every time, since the two exponentials multiply to $\mathrm{e}^0=1$. A solution of this
+form is a \term{stationary state}. Its $\lvert\Psi\rvert^2$ is what Section~\ref{sec-ch14-born} reads as the
+probability density of finding the particle at $x$, so in a stationary state that density does not
+change, although $\Psi$ itself never stops turning.
+
+Followed at a single point, the turning traces a circle in the complex plane. Where $\psi=1$, the
+value of $\Psi$ runs from 1 through $-\mathrm{i}$, $-1$, and $\mathrm{i}$ back to 1 in each period,
+around the unit circle of Figure~\ref{fig-ch14-sch-plane}. Every other point turns at the same
+rate, because the whole wavefunction is multiplied by one and the same factor $\mathrm{e}^{-\mathrm{i}\omega t}$. The angles
+between the values of $\Psi$ at different points therefore stay fixed as well, and the wavefunction
+keeps its shape while it turns as a whole.
+
+A standing wave shows both at once, a wavefunction that turns and a density that stands still
+(Figure~\ref{fig-ch14-sch-stationary}). For a free electron with the energy of
+Example~\ref{ex-ch14-sch-free}, in the state $\psi=\sin kx$, the real part of $\Psi$ is $\sin kx\,\cos\omega t$. It shrinks, vanishes at $\omega t=\pi/2$ and grows back
+inverted, while its nodes stay in place, much like a plucked string. Over the same quarter turn, the
+imaginary part, $-\sin kx\,\sin\omega t$, grows from zero to its full size, and
+$\lvert\Psi\rvert^2=\sin^2kx$ keeps one shape throughout.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch14_01_stationary}{\val{s141-fig2-alt}}{\val{s141-fig2-long}}
+  \caption{The real part of a stationary state oscillates in time, while its density does not
+  change. (a) Real part of $\Psi=\sin kx\,\mathrm{e}^{-\mathrm{i}\omega t}$ for a free electron with
+  the energy of Example~\ref{ex-ch14-sch-free}, \SI{\val{s141-ex-E}}{\electronvolt}, whose
+  wavelength is \SI{\val{s141-ex-lam}}{\nano\metre}, at $\omega t=0$ (solid), $\pi/4$ (dashed), $\pi/2$
+  (dash-dot), and $3\pi/4$ (dotted); one full turn takes \SI{\val{s141-ex-per}}{\femto\second}.
+  (b) $\lvert\Psi\rvert^2=\sin^2kx$, the same at every time. Computed from
+  Eq.~\ref{eq-ch14-sch-stationary}.}
+  \label{fig-ch14-sch-stationary}
+\end{figure}
+
+For a traveling solution of the free particle, the turning has a result we can picture. The
+stationary state $\mathrm{e}^{\mathrm{i}kx}\,\mathrm{e}^{-\mathrm{i}\omega t}=\mathrm{e}^{\mathrm{i}(kx-\omega t)}$
+has the real part $\cos(kx-\omega t)$, the traveling wave of Section~\ref{sec-ch13-waves}, whose
+crests move toward $+x$ at the speed $\omega/k$. That speed, like the rate of turning, depends on
+the zero of energy, and it is not the particle's speed $\hbar k/m$ of the misconception box below.
+Its density, however, is $\lvert\mathrm{e}^{\mathrm{i}(kx-\omega t)}\rvert^2=1$
+everywhere and at all times. The particle moves, yet nothing about where it is likely to be found
+changes.
+
+\begin{misconception}
+\textit{Some students expect a particle in a stationary state to be at rest, since nothing about
+the state changes in time.}
+The word ``stationary'' refers to $\lvert\Psi\rvert^2$, not to the motion of the particle. A free electron
+with the energy of Example~\ref{ex-ch14-sch-free}, in the state $\mathrm{e}^{\mathrm{i}kx}$, is in a
+stationary state, yet its momentum $\hbar k$ is $\val{s141-ex-p-m}\times10^{\val{s141-ex-p-e}}\ \mathrm{kg\,m\,s^{-1}}$ and its speed
+$\hbar k/m_\mathrm{e}$ about \SI{\val{s141-ex-v-km}}{\kilo\metre\per\second}. What stands still is
+only the distribution of where the particle may be found, much as the water in a steady flow through a pipe
+keeps moving while the pattern of the flow stays the same. The stationary states of the electron in
+a hydrogen atom are not states of rest either; many, like the standing wave of
+Figure~\ref{fig-ch14-sch-stationary}, have no flow at all, yet their kinetic energy is not zero.
+\end{misconception}
+
+A sum of two stationary states with different energies $E_1$ and $E_2$ also solves the
+time-dependent equation, by superposition, but it is not itself stationary, because its two parts
+turn at different rates. Their interference makes $\lvert\Psi\rvert^2$ change in time with the frequency
+$(E_2-E_1)/h$ (\ref{chl-ch14-sch-beat}), the frequency of the light emitted or absorbed in a jump
+between the two levels (Section~\ref{sec-ch13-discrete}). Stationary states are accordingly the
+solutions with a single energy, and a density that changes in time needs at least two.

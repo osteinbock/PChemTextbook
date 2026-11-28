@@ -1,0 +1,140 @@
+{
+  "checker": "build",
+  "section": "11.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "2148fd21c49a01c9e2199ece8b7fb8e4c4fc341a6f73912ac8f5ee51d8f5a0a1",
+    "spec/style_guide.md": "4c262089ffeca8561ea4b69a81978f702e658eebd32a4b212d777693ea5190ce",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "65d0986ccb1a77c7dd8999b41d99dee633aab5881d597dca7c5fb96fbf9650bf",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a",
+    "work/prompts/checker_common_v4.md": "a75fd9395ac28cca76b24aefa0a4ae8e730de72a960cde6ce156f7f285fd94b2",
+    "work/ch11/11-02/packet.md": "449f5cb4464225352f56769415ababe197cd20f970ce201e3305f2d1d0203094"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s112/src/ch11_02.tex",
+      "line": 241,
+      "quote": "\\xrightarrow{k_\\mathrm{cat}}\\mathrm{E}+\\mathrm{P}.",
+      "problem": "In the print MathML, \\xrightarrow{k_cat} in the reaction scheme puts a whole <math> element inside an <mo> (the arrow is built from a minus sign and a right arrow); it is the only nested math in the whole book's luamml output and causes the book's only two tagpdf warnings, on book page 175, which is also the likely source of the veraPDF warning on a mismatched P key. veraPDF still passes, but assistive technology gets a malformed arrow. Evidence: book_print.log: \"Package tagpdf Warning: Parent-Child 'mathml:mo' --> 'mathml:math'. Relation is not allowed! ... struct 116990, mo --> struct 116991, math\" and \"structure with label 116947 has already been used [175]\" (one occurrence each in the whole log, inside src/ch11_02.tex); book_print-luamml-mathml.html: <mover><mo ...><math ...><mstyle>...<mi>−</mi>...<mo>→</mo></mstyle></math></mo><mrow><msub><mi>𝑘</mi><mi>cat</mi></msub>...; veraPDF: \"WARNING: The value of P key of struct element 125099 0 obj is different from the actual parent struct element 125109 0 obj\", then PASS.",
+      "rule": "figures_and_accessibility.md §7 (math as MathML); formatting.md (tagging constraints)",
+      "suggested_fix": "Write the product step as \\overset{k_\\mathrm{cat}}{\\longrightarrow} (as the reversible step already uses \\overset), rebuild and confirm the two tagpdf warnings are gone.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s112/src/ch11_02.tex",
+      "line": 240,
+      "quote": "\\mathrm{E}+\\mathrm{S}\\underset{k_{-1}}{\\overset{k_1}{\\rightleftharpoons}}\\mathrm{ES}",
+      "problem": "In the HTML edition the rate constant under the equilibrium arrow is rendered larger than the body text (k at 28.1 px and its \"−1\" at 20.6 px, against 19.8 px for the text and k1 above the arrow), so the scheme looks broken; LaTeXML also parses it as S times the arrow times ES (invisible times on both sides of ⇌), which a screen reader reads as a product. Evidence: Ch11.S2.html MathML: <mi>S</mi><mo>⁢</mo><munderover><mo>⇌</mo><msub><mi mathsize=\"142%\">k</mi><mrow><mo mathsize=\"140%\">−</mo><mn mathsize=\"140%\">1</mn></mrow></msub><msub><mi>k</mi><mn>1</mn></msub></munderover><mo>⁢</mo><mi>ES</mi>; computed font sizes in the browser: k 28.116px, −1 20.6027px, k1 19.8px/14.7px.",
+      "rule": "figures_and_accessibility.md §7; packet §9 (check that MathML reads k−1 and ⇌ sensibly)",
+      "suggested_fix": "Try \\mathrel{\\overset{k_1}{\\underset{k_{-1}}{\\rightleftharpoons}}} (or another form that LaTeXML maps to an munderover relation at script size) and check the HTML; if none renders well, write the scheme with plain arrows and name k1, k−1 and kcat in the sentence that follows.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s112/compute/ch11/ch11_02.py",
+      "line": 188,
+      "quote": "ax.text(-0.1, -6, \"reactants\", ha=\"center\", va=\"top\", fontsize=7.5)",
+      "problem": "In Figure 11.1 (PDF and SVG) the label \"reactants\" starts left of the y-axis line, so its first letter sits on the axis spine. Evidence: ch11_02_profile.pdf text span 'reactants' bbox x 31.8–62.7 pt; axes frame in ch11_02_profile.svg starts at x = 33.73 pt (rect x=\"33.72625\"); visible in the rendered PDF at 250 dpi.",
+      "rule": "figures_and_accessibility.md §3 (labels must not overlap curves, each other or the axes)",
+      "suggested_fix": "Anchor the label inside the plot (for example ha=\"left\" at the start of the reactant plateau) and render again.",
+      "confidence": "high"
+    },
+    {
+      "id": "B4",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s112/compute/ch11/ch11_02.py",
+      "line": 464,
+      "quote": "ax2.text(0.32, (sl * 0.32 + ic) - 0.12, \"straight-line fit\", color=BLUE, ha=\"left\", va=\"top\",",
+      "problem": "In Figure 11.3(b) the label \"straight-line fit\" runs past the right edge of the axes, so the word \"fit\" crosses the frame line. Evidence: ch11_02_fit.pdf text span 'straight-line fit' bbox x 174.7–221.4 pt; the panel's right spine is at about 218 pt (figure width 222.8 pt); visible in the 250 dpi render and in print on book page 177.",
+      "rule": "figures_and_accessibility.md §3 (labels must not overlap the axes)",
+      "suggested_fix": "Move the label left (or set ha=\"right\" at a smaller x) so it ends inside the axes; render again.",
+      "confidence": "high"
+    },
+    {
+      "id": "B5",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s112/compute/ch11/ch11_02.py",
+      "line": 476,
+      "quote": "\"v/(umol L-1 s-1), simulated\", \"standard deviation of v\", ... \"1/v/(L s umol-1)\"; line 293: \"theta(CO2)\", \"theta(N2)\"",
+      "problem": "The CSV headers become the column headers of the HTML data tables, which screen readers read: \"umol\" stands in for µmol, \"theta(CO2)\" for θ of CO₂, and the standard-deviation column has no unit. Other sections (ch10_01_loglog.csv, ch12_01_temp.csv) write µ and the minus sign in their headers. Evidence: Ch11.S2.html data-table headers: \"[S]/(mmol L-1)|col\", \"v/(umol L-1 s-1), simulated|col\", \"standard deviation of v|col\", \"1/v/(L s umol-1)|col\", \"theta(CO2)|col\", \"theta(N2)|col\".",
+      "rule": "figures_and_accessibility.md §5 (literal Unicode, no stand-ins); formatting.md §8 (quantity-calculus headings)",
+      "suggested_fix": "Write the headers in Unicode: \"v/(µmol L⁻¹ s⁻¹), simulated\", \"Standard deviation of v/(µmol L⁻¹ s⁻¹)\", \"(1/v)/(L s µmol⁻¹)\", \"Coverage θ, CO₂\", \"Coverage θ, N₂\" (or the forms the other sections use).",
+      "confidence": "medium"
+    },
+    {
+      "id": "B6",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s112/compute/out/ch11_02.tex",
+      "line": 133,
+      "quote": "Panel (b) plots the reciprocal rate against the reciprocal concentration.",
+      "problem": "The long description of Figure 11.3 gives the axis ranges of panel (a) but not of panel (b) (1/v from 0 to 1.25 L s µmol⁻¹, 1/[S] from 0 to about 0.42 L mmol⁻¹), which the rule asks for every data figure.",
+      "rule": "figures_and_accessibility.md §5 (long description: the axes and their ranges)",
+      "suggested_fix": "Add the two ranges of panel (b) in one clause, through \\val keys from the script.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B7",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s112/compute/ch11/ch11_02.py",
+      "line": 195,
+      "quote": "ax.set_ylabel(\"Gibbs energy, $G$/(kJ mol$^{-1}$)\")",
+      "problem": "The axis of Figure 11.1 is zero at the reactants, as the long description (\"Gibbs energy above the reactants\") and the CSV header say, but the axis label reads as the absolute Gibbs energy G.",
+      "rule": "figures_and_accessibility.md §3 (axis labels in quantity-calculus form with the name spelled out)",
+      "suggested_fix": "Label the axis \"Gibbs energy above the reactants/(kJ mol⁻¹)\" or similar.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B8",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s112/compute/ch11/ch11_02.py",
+      "line": 468,
+      "quote": "ax2.set_xlabel(\"1/[S]/(L mmol$^{-1}$)\") / ax2.set_ylabel(\"1/$v$/(L s µmol$^{-1}$)\")",
+      "problem": "The two axis labels of Figure 11.3(b) contain two solidi in a row, which reads ambiguously (1/[S]/(L mmol⁻¹)).",
+      "rule": "figures_and_accessibility.md §3 (quantity-calculus axis labels)",
+      "suggested_fix": "Write \"(1/[S])/(L mmol⁻¹)\" and \"(1/v)/(L s µmol⁻¹)\", or name them (\"Reciprocal rate, 1/v ...\").",
+      "confidence": "medium"
+    },
+    {
+      "id": "B9",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s112/compute/out/ch11_02.tex",
+      "line": 68,
+      "quote": "Graph of fractional coverage against pressure on zeolite H–Y: carbon dioxide fills the surface toward full coverage, nitrogen stays near zero on a straight line.",
+      "problem": "This alt text is 161 characters (the rule says at most about 150; Figures 11.1 and 11.3 are at 153 and 150). Separately, Figure 11.1's alt text and long description write units as \"kJ/mol\", while Figure 11.3's spells them out (\"micromoles per liter per second\").",
+      "rule": "figures_and_accessibility.md §5",
+      "suggested_fix": "Trim a few words (for example \"Graph of coverage against pressure on zeolite H–Y: ...\"), and use one unit style in the three descriptions.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B10",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s112/src/ch11_02.tex",
+      "line": 326,
+      "quote": "Compared at low substrate concentration, through $(k_\\mathrm{cat}/K_\\mathrm{M})/k_\\mathrm{non}$,",
+      "problem": "In print this line is set with very wide word spaces (underfull box, badness 10000) because the unbreakable inline ratio cannot fit at the line end; book page 176, left column. Evidence: book_print.log: \"Underfull \\hbox (badness 10000) in paragraph at lines 326--335 ... Com-pared at low sub-strate con-cen-tra-tion, thro ugh\".",
+      "rule": "formatting.md §11 (page design)",
+      "suggested_fix": "Reorder the sentence so that the inline ratio does not fall at the end of the first line, or let the editor accept it.",
+      "confidence": "high"
+    }
+  ]
+}

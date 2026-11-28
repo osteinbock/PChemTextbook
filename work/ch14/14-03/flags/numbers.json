@@ -1,0 +1,91 @@
+{
+  "checker": "numbers",
+  "section": "14.3",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "65d0986ccb1a77c7dd8999b41d99dee633aab5881d597dca7c5fb96fbf9650bf",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch14/14-03/packet.md": "c6a2c6e8f9f3bb44fbe6b27f327dc71b340872972dc61cde05b886ecd9a8d46e",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s143/src/ch14_03_solutions.tex",
+      "line": 135,
+      "quote": "\\langle E\\rangle=\\tfrac{1}{2}E_1+\\tfrac{1}{2}\\times4E_1=\\tfrac{5}{2}E_1 = 9.53 eV ... \\langle p\\rangle^2/2m_e = \\tfrac{9}{4}E_1 = 8.57 eV, less than \\langle E\\rangle by E_1/4",
+      "problem": "The C14.3 results sit on rounding edges and are rounded twice. E1 is 3.80998 eV with full constants, so 5/2 E1 = 9.52496 (prints 9.52) and 9/4 E1 = 8.5725; the script multiplies the rounded 3.81 and prints 9.53. A reader who subtracts the printed values gets 9.53 − 8.57 = 0.96 eV, while the text says the gap is E1/4 = 0.95 eV. Also, ħk is printed as 1.055e-24 although 1.0546e-34 J s × 10.0e9 m-1 = 1.0546e-24, and squaring the rounded value gives E1 = 6.109e-19 J where 6.104e-19 J is right (key s143-c3-EJ). The writer note says every result is asserted against the unrounded value at the printed precision, but s143-c3-EJ and s143-c3-Eavg have no such assert.",
+      "rule": "agents/checker_numbers.md (printed results follow from printed inputs); spec/formatting.md §7",
+      "suggested_fix": "Choose another k for C14.3 so that no printed result lands on a rounding edge, and let the script assert each printed value (E1 in J and eV, E2, <E>, <p>^2/2m_e, <p>) against the full-precision result. Print ħk to five figures, as ħ is printed (1.0546e-24 kg m s-1), so that E1 in J follows from it.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s143/src/ch14_03.tex",
+      "line": 346,
+      "quote": "&=-\\val{s143-ex-pavgSI-m}\\times10^{\\val{s143-ex-pavgSI-e}}\\ \\mathrm{kg\\,m\\,s^{-1}}  (prints −5.85 × 10^-25 kg m s-1)",
+      "problem": "The full-precision value is 0.28 × 2.0925e-24 = 5.859e-25, so −5.86 × 10^-25 kg m s-1. The script multiplies the printed 2.09e-24 and gets 5.85, without the assert against the unrounded value that the writer note describes. The printed value follows from the printed ħk, so this is a last-digit matter.",
+      "rule": "spec/formatting.md §7 (significant figures follow from the inputs)",
+      "suggested_fix": "Print ħk with one guard digit (2.092 × 10^-24 kg m s-1). Then 0.28 × 2.092 = 0.586 agrees with the exact result, and k = 19.8 nm-1 is unchanged. Add the assert.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s143/compute/ch14/ch14_03.py",
+      "line": 84,
+      "quote": "HBAR_P = float(val.add(\"s143-hbar\", sig(HBAR * 1e34, 5)))  # 1.0546 (x 10^-34 J s)",
+      "problem": "The solutions print ħ as 1.0546 × 10^-34 J s, while 13.2 (s132-hbar-m) and 14.1 (s141-hbar-m) print it as 1.055 × 10^-34 J s. The electron mass (9.109) and e (1.602) print as in 13.2, 13.4 and 14.1. The writer chose five figures for a reason (a rounding edge in P14.2), but the same constant then prints two ways in one chapter.",
+      "rule": "checker brief (values shared with earlier sections print the same way)",
+      "suggested_fix": "The chapter reader decides on one printed form of ħ for Chapter 14. If 14.3 keeps five figures, P14.2 and C14.3 should use them throughout (see N1).",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s143/src/ch14_03_solutions.tex",
+      "line": 69,
+      "quote": "\\langle x^2\\rangle=(\\SI{\\val{s143-p6-s}}{\\nano\\metre})^2=\\SI{\\val{s143-p6-s2}}{\\nano\\metre\\squared}  (20 nm, 400 nm^2)",
+      "problem": "Under the book's trailing-zero rule, 20 nm has two significant figures and 400 nm^2 reads as three, so the result looks more precise than the input. The width is a chosen value, so the precision is a matter of how it reads.",
+      "rule": "spec/formatting.md §7 (an input written with trailing zeros counts its zeros as significant)",
+      "suggested_fix": "Choose sigma = 20.0 nm (then 400 nm^2 has three figures and the rms distance is 20.0 nm), or print the result as 4.0 × 10^2 nm^2.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N5",
+      "category": "units",
+      "severity": "suggestion",
+      "file": "sandboxes/s143/src/ch14_03.tex",
+      "line": 332,
+      "quote": "$E=\\val{s143-ex-E}\\times\\val{s143-e}\\times10^{-19}\\ \\mathrm{J}$",
+      "problem": "The conversion drops the units of both factors (15.0 eV and 1.602e-19 J per eV). The solution of P14.2 writes the same factor as J eV^-1, so the two places differ.",
+      "rule": "agents/checker_numbers.md (units in every numerical result)",
+      "suggested_fix": "Write $E=\\SI{15.0}{\\electronvolt}\\times1.602\\times10^{-19}\\ \\mathrm{J\\,eV^{-1}}$ with the same \\val keys.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s143/compute/ch14/ch14_03.py",
+      "line": 362,
+      "quote": "\"The horizontal axis shows the momentum found in a measurement, in units of ħk, from −1.8 to 1.8, and the vertical axis the probability of that result, from 0 to 0.82.\"",
+      "problem": "The axis ranges in the long description are typed as literals in the string, separate from ax.set_xlim(-1.8, 1.8) and ax.set_ylim(0, 0.82). They match now but can drift if the plot limits change.",
+      "rule": "spec/figures_and_accessibility.md §5 (numbers in a long description come from the compute script)",
+      "suggested_fix": "Define XLIM and YLIM once and use them in both set_xlim/set_ylim and the f-string.",
+      "confidence": "high"
+    }
+  ]
+}

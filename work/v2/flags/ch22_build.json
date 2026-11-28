@@ -1,0 +1,37 @@
+{
+  "checker": "build",
+  "section": "22",
+  "rule_hashes": {
+    "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519",
+    "work/v2/prompts/checkers.md": "4210bccad23f3099e835cfb08e96574dad7c8f3e0da508fe9189f5e94482fc31",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05ea895c4a9f28b9b6c352079a2ba70cecf7224e4d1c921854",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a"
+  },
+  "summary": "2026-11-22, sandboxes/v2c22 rebuilt (print 14 min, HTML 11 min). Print: no lualatex warnings, 0 overfull boxes, no undefined references; veraPDF PDF/UA-2 PASS. Column gaps, pages 3-40: 0 columns over 10%. HTML: LaTeXML 'Conversion complete: No obvious problems'; axe-core 4.14 over all 32 pages at 320 and 1000 px, details closed and open: 128 runs, 0 violations, 0 pages overflowing at 320 px. Per-element 320 px check (tools/v2_reflow_check.py, 32 pages): 0 page-level overflow, FAIL 2 (one display, Eq. 22.3, unchanged since v1, flag B1), OVERHANG 2 (inside the viewport), OK-SCROLL 10. The seven displays of pass 15 are back to their v1 breaks and none fails. Changed figures: Fig. 22.2 alt (148 characters) and long description, Fig. 22.4 long description and Fig. 22.9 long description appear updated in the HTML; ch22_05_earth.csv runs to 3000 cm-1; the rendered Fig. 22.9 has no overlapping labels. Regression script: 84 differences, 1 untraced (flag B2).",
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c22/src/ch22_01.tex",
+      "line": 315,
+      "quote": "&=\\frac{\\text{number of states in the upper level}}{\\text{number of states in the lower level}}",
+      "problem": "At 320 px, Chrome wraps both \\text pieces of Eq. 22.3 (eq-ch22-lig-pop) and hides their later lines (reflow check: FAIL mtext #~Ch22.Ex8.m2 (22.3), has 179 px, needs 274 px, closed and open). Not a version 2 regression: the display is identical to v1, and book/html/Ch22.S1.html fails the same way.",
+      "rule": "spec/figures_and_accessibility.md (320 px reflow); WCAG 1.4.10",
+      "suggested_fix": "Shorten the two words-in-math labels (for example 'states in upper level' over 'states in lower level') or move the word definition into the sentence after the display, so each \\text fits in about 179 px.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "work/v2/changelog/ch22.md",
+      "quote": "| D23 (pass 2) | ch22_01_solutions.tex:65, 67, 105, 123, 133, 147 |",
+      "problem": "The regression script reports '[UNTRACED] solution changed: chl-ch22-lig-net (v1 src/ch22_01_solutions.tex:104; now ...:110)'. The two changes are the D23 commas 'By Eq. 22.4, each upper state' and 'For the rotational line, it falls', which the changelog lists, but at v1 lines 106 and 122, not 105 and 123, so the script cannot match them. The text change itself is traced.",
+      "rule": "work/v2/prompts/common.md rule 2 (no unexplained change)",
+      "suggested_fix": "Correct the line numbers to 106 and 122, or add the item ID chl-ch22-lig-net to that row.",
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "checker": "build",
+  "section": "7.3",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8",
+    "spec/voice_textbook.md": "c242c0a5c0e9f099",
+    "spec/style_guide.md": "5de0824fb225ab24",
+    "spec/formatting.md": "13178699cb3dcd9c",
+    "spec/notation.md": "7ce46e3172372278",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2",
+    "agents/checker_build.md": "2cf99a0fbd52ef4a",
+    "agents/flag_schema.json": "68668c2407e70d56",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3",
+    "work/ch07/07-03/packet.md": "d0feb3c81dd1b41c",
+    "_note": "first 16 hex digits of SHA-256"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s73/src/ch07_03.tex",
+      "line": 131,
+      "quote": "\\begin{mathnote}\nThe integral of $1/(1-x)$ is $-\\ln(1-x)$, so integrating the geometric series of",
+      "problem": "Print page 97 (PDF page 98): the left column ends about 82 pt (about 7 lines) above the bottom of the text block, because the Math note (7 lines) did not fit in the space left after \"replace it by -x_B.\" and jumped to the top of the right column. Tool evidence: PyMuPDF column bottoms on p. 97 are left 659.4 pt, right 740.8 pt; full columns on neighboring pages end at 736-742 pt. The pagination will change when 7.1 and 7.2 replace their placeholders, so this particular gap is sandbox-specific.",
+      "rule": "formatting.md §5 (an unbreakable element jumps ahead and strands the text around it)",
+      "suggested_fix": "Recheck after the chapter merge; if a gap remains, let the Math note break across columns or move the sentence that introduces it so the note starts higher in the column.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s73/src/ch07_03.tex",
+      "line": 259,
+      "quote": "\\begin{misconception}\n\\textit{Many students expect a solute with larger or more strongly interacting molecules to lower",
+      "problem": "Print page 98 (PDF page 99): the left column ends about 89 pt (about 7 lines) above the bottom of the text block after \"at every molality shown.\", because the Common misconception box (about 240 pt tall, unbreakable) did not fit and jumped to the right column, below Figure 7.1. Tool evidence: column bottoms on p. 98 are left 651.9 pt, right 736.1 pt. Pagination will change after the merge of 7.1 and 7.2.",
+      "rule": "formatting.md §5 (short boxes never split; an unbreakable box jumps ahead)",
+      "suggested_fix": "Recheck after the chapter merge; if the gap remains, placing the misconception box one paragraph earlier or later in the source usually closes it.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s73/src/ch07_03_exercises.tex",
+      "line": 32,
+      "quote": "\\exercise{exr-ch07-col-saline}{Intravenous saline contains \\SI{\\val{s73-e5-rho}}{\\gram} of NaCl\n(\\SI{\\val{s73-M-nacl}}{\\gram\\per\\mole}) per liter.",
+      "problem": "Print page 100, E7.5: the first line \"Intravenous saline contains 9.0 g of NaCl\" is stretched to badness 10000 (book_print.log: \"Underfull \\hbox (badness 10000) in paragraph at lines 32--32\"), with gaps of several ems between words, because the unbreakable molar mass in parentheses cannot start that line. Line breaking depends only on the column width, so this survives the merge.",
+      "rule": "formatting.md §11 (print design)",
+      "suggested_fix": "Move the molar mass after \"per liter\", for example \"... 9.0 g of NaCl per liter (58.443 g mol^-1)\", or drop it, as E7.3 already gives it.",
+      "confidence": "medium"
+    }
+  ]
+}

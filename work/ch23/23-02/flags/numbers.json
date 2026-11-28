@@ -1,0 +1,159 @@
+{
+  "checker": "numbers",
+  "section": "23.2",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "ce643c2e2a1f3d7fb138af2f83e542e657ff2ce9bf6ff0e6479558d3bc666009",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/ch23/23-02/packet.md": "c60c87ea5df59a8a9b9110c4f6b1bd8ded2124c40d143694fb7f1675eaa0f62b",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d",
+    "work/prompts/writer_part4_2026-11-15.md": "040b27882461ce4ed95f93b27db9a87db369a9d8e99287474ef47876502d2ff1",
+    "work/prompts/part4_checks/23.2_numbers.md": "9566663062c0dbcca99bbc0fe4ebaac43d18e38911f15e58056787f25f96ed74"
+  },
+  "summary": "Script rerun on a copy (scratchpad n232_rerun, python -I): compute/out/ch23_02.tex and both CSVs byte-identical to SB; sandbox script, text and draft copies identical. All 246 \\val uses resolve to keys (9 keys unused, harmless). No hand-typed values in text, captions, practice or solutions (only formula integers, unit prefixes 10^-9, 10^-4, 1 nm = 10^-7 cm, dye names). Every printed result reproduced by hand from its printed inputs; every Answer: line matches its solution. Shared values match Chapter 12.2 (RT 2479 J/mol, eta 8.90e-4 Pa s, k_d 7.43e9 L/mol/s) and Chapters 13-20 (hc 1239.8 eV nm); eN_A does not (F2). Registry entries used checked against their stored source fields; the two writer additions checked against FPbase and the PMC copy of Hellenkamp et al. (F5, F6). Registry check: N5 handled (R_0 in nm); N1-N4, N6-N8 do not touch 23.2; registry notes (two-source anthracene and GFP pairs, nearest-nm emission maxima, computed Stern-Volmer lines) all followed.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s232/src/ch23_02.tex",
+      "line": 122,
+      "quote": "Its absorption 0--0 band lies at \\SI{\\val{s232-an-a0}}{\\nano\\metre} and its emission 0--0 band at \\SI{\\val{s232-an-e0}}{\\nano\\metre}",
+      "problem": "Prints 376 nm for the absorption 0-0 band and 375 nm for the emission 0-0 band, so the emission 0-0 line appears at shorter wavelength (higher energy) than the absorption one, two paragraphs after the text says emission lies at longer wavelength. The 1 nm difference is below the stated +/-1 nm reading of the emission data file (registry conditions) and the 4.25 nm emission bandwidth; the two values coincide within their uncertainty.",
+      "rule": "checker_numbers.md (precision of results); registry_values.md 'quote to the nearest nm'",
+      "suggested_fix": "Say that the two 0-0 bands coincide within the 1 nm reading of the spectra, near 375-376 nm, rather than printing them as two distinct values.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s232/compute/ch23/ch23_02.py",
+      "line": 187,
+      "quote": "e0, e1 = sig(em_pk[0], 3), sig(em_pk[1], 3)  # 375, 397 ... assert sig(sp_abs, 2) == sig(sp_em, 2) == \"1500\"",
+      "problem": "The 'about 1500 cm-1 on either side' of the mirror image depends on rounding the stored emission peak 396.5 nm half up to 397 nm. From the stored peaks the emission spacing is 1e7/375.0 - 1e7/396.5 = 1446 cm-1, which rounds to 1400 at two figures (absorption 1492 -> 1500); with 396 nm it would be 1414. The printed agreement is an artifact of the rounding choice; a +/-1 nm reading at 400 nm is about +/-60 cm-1 per peak.",
+      "rule": "style_guide.md §4 (values with their stated precision); checker_numbers.md",
+      "suggested_fix": "Compute both spacings from the stored peaks and print them as they come (about 1490 and 1450 cm-1), or as 'about 1.4 x 10^3 to 1.5 x 10^3 cm-1 on either side'; drop the assert that forces equality.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s232/src/ch23_02.tex",
+      "line": 354,
+      "quote": "In it, \\val{s232-ip-labs} laboratories measured the transfer efficiency of the same DNA double helices, labeled with Atto~550 as donor and Atto~647N as acceptor",
+      "problem": "The source (Hellenkamp et al. 2018, PMC6121742) does not support 20 labs on the Atto 550/Atto 647N helices: 20 labs took part in the study, the main samples were 'measured by most labs', nine labs used confocal and seven TIRF methods for samples 1 and 2, and sample 2 carries Alexa Fluor 647, not Atto 647N. The s.d. range 0.02-0.05 also spans both dye pairs. The registry entry itself is correct; the sentence attaches the count to the wrong set.",
+      "rule": "checker_numbers.md: a value must be supported by its source",
+      "suggested_fix": "\"In a blind study by 20 laboratories, most of them measured the transfer efficiency of the same DNA double helices, labeled with Atto 550 as donor and Atto 647N or Alexa Fluor 647 as acceptor, and their efficiencies agreed within standard deviations of 0.02 to 0.05.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "units",
+      "severity": "should-fix",
+      "file": "sandboxes/s232/src/ch23_02.tex",
+      "line": 269,
+      "quote": "k_\\mathrm{d}&=\\frac{8RT}{3\\eta} =\\frac{8\\times\\SI{\\val{s232-kd-rt}}{\\joule\\per\\mole}}{3\\times\\val{s232-kd-eta}\\times10^{-4}\\ \\mathrm{Pa\\,s}}\\\\ &=\\val{s232-kd-m}\\times10^{\\val{s232-kd-e}}\\ \\mathrm{L\\,mol^{-1}\\,s^{-1}}",
+      "problem": "J mol-1 divided by Pa s gives m3 mol-1 s-1, so the printed inputs give 7.43 x 10^6 m3 mol-1 s-1; the display jumps to 7.43 x 10^9 L mol-1 s-1 without the factor 10^3 L m-3. A student repeating the step gets 10^6. Section 12.2 printed the m3 step (s122-kd-m3 = 7.43e6).",
+      "rule": "checker_numbers.md: units and dimensions in every numerical result; style_guide.md §5 (never skip algebra)",
+      "suggested_fix": "Add the intermediate line '= 7.43 x 10^6 m^3 mol^-1 s^-1' (a new key from the script) before the L mol-1 s-1 value, or say '(1 m^3 = 10^3 L)' after the display.",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s232/src/ch23_02.tex",
+      "line": 106,
+      "quote": "with $hc=\\SI{\\val{s232-hc-evnm}}{\\electronvolt\\nano\\metre}$ ... after multiplying by $eN_\\mathrm{A}=\\SI{\\val{s232-evkj}}{\\kilo\\joule\\per\\mole}$",
+      "problem": "One paragraph prints hc at five figures (1239.8 eV nm, as Chapters 13, 15, 16, 19 and 20 print it) and eN_A at four (96.49 kJ mol-1), while Chapters 0, 13, 17, 18, 19 and 20 all print 96.485. It thus matches neither the earlier chapters (shared values print the same way) nor the Part IV rule of constants at four figures; neither chain needs the fifth digit (1240 eV nm gives the same 2.520 and 2.436 eV).",
+      "rule": "brief: values shared with Chapters 0-20 print the same way; writer_part4_2026-11-15.md (constants at four figures)",
+      "suggested_fix": "Editor's choice, applied to both constants: either the Part III forms (1239.8 eV nm, 96.485 kJ mol-1) or the four-figure rule for both (1240 eV nm, 96.49 kJ mol-1). The printed results do not change either way.",
+      "confidence": "high"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s232/src/ch23_02_solutions.tex",
+      "line": 8,
+      "quote": "The Stokes shift is the difference, \\SI{\\val{s232-p1-s}}{\\per\\centi\\metre} ... ${}=\\SI{\\val{s232-p1-ev}}{\\electronvolt}$",
+      "problem": "Fluorescein's shift prints at three figures (1480 cm-1, 0.184 eV), but its emission maximum (540 nm) is read from a data file to about +/-1 nm, which alone is +/-34 cm-1 (and rounding 500.2 to 500 nm moves the shift by a further 8 cm-1; the registry derives 1473). The writer applied the two-figure rule to quinine for the same reason (writer note) but not here.",
+      "rule": "checker_numbers.md: results not more precise than their inputs",
+      "suggested_fix": "Print the shift as about 1.5 x 10^3 cm-1 and 0.18 eV (two figures), as for quinine; the ratio 2.2 to GFP's shift stands.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s232/src/ch23_02_practice.tex",
+      "line": 37,
+      "quote": "the two dyes move from \\SI{\\val{s232-p7-ra}}{\\nano\\metre} to \\SI{\\val{s232-p7-rb}}{\\nano\\metre} apart",
+      "problem": "The distances are given to two figures (5.0 and 6.0 nm), but r/R_0 (0.799, 0.958), its sixth power and the efficiencies (0.794, 0.564) are printed to three. A change of 0.05 nm in r moves the efficiency by about 0.01, so only two figures are justified.",
+      "rule": "formatting.md §7 (significant figures follow from the inputs)",
+      "suggested_fix": "Since the distances are a stated choice, print them as 5.00 and 6.00 nm (script: f\"{r7a:.2f}\"); the three-figure results then follow. Alternatively round the results to two figures.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s232/src/ch23_02.tex",
+      "line": 364,
+      "quote": "would have put the dyes \\SI{\\val{s232-ip-ru}}{\\nano\\metre} apart rather than \\SI{\\val{s232-ip-rc}}{\\nano\\metre}, almost \\SI{\\val{s232-ip-shift}}{\\nano\\metre} too close",
+      "problem": "0.9 nm is the difference of the rounded distances (8.4 - 7.5); the unrounded distances 7.52 and 8.36 nm differ by 0.84 nm, and 'almost 0.9' covers the gap. Consistent with the printed inputs, so not an error; with peak efficiencies printed only as 'about 0.25' and 'about 0.15', one figure is all the shift carries.",
+      "suggested_fix": "Either keep as is, or write 'nearly 1 nm too close' (computed as sig(rc_unrounded - ru_unrounded, 1) = 0.8, i.e. 'about 0.8 nm').",
+      "confidence": "medium"
+    },
+    {
+      "id": "N9",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s232/registry/data.json",
+      "quote": "species.GFP_S65T.quantum_yield_fpbase \"conditions\": \"GFP mutant S65T, purified protein in aqueous buffer as compiled by FPbase ...\"",
+      "problem": "Checked on https://www.fpbase.org/protein/gfp-s65t/ (2026-11-15): QY 0.64, Ex 490 nm, Em 510 nm, EC 55,000, single state, primary reference Heim, Cubitt and Tsien 1995, site CC BY-SA 4.0: all as stored. The page does not say 'purified protein in aqueous buffer'; that phrase is an assumption. The primary paper was not read (paywalled) by the writer or by me.",
+      "suggested_fix": "\"conditions\": \"GFP mutant S65T as compiled by FPbase (excitation maximum 490 nm, emission maximum 510 nm on the same page); medium, buffer and temperature not stated on the page\".",
+      "confidence": "high"
+    },
+    {
+      "id": "N10",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s232/registry/data.json",
+      "quote": "materials.fret_dna_benchmark.benchmark_results_hellenkamp \"conditions\": \"... the text does not name the sample of the low peak explicitly\"",
+      "problem": "Checked in PMC6121742: 20 labs, s.d. +/-0.02 to +/-0.05 (abstract), the low-peak shift E ~0.25 to ~0.15 and the 7% R_0 error (Results) are all as stored. The shift is stated in the paragraph on the stepwise correction whose figure (Fig. 2, 'Stepwise data correction for 1-lo and 1-mid samples') shows only sample 1 (Atto 550/Atto 647N), so the attribution to R_0 = 62.6 angstrom is better supported than the entry says.",
+      "suggested_fix": "Replace the hedge with: 'the shift is reported with Fig. 2 (samples 1-lo and 1-mid, Atto 550/Atto 647N)'. Also note in the entry that not all 20 labs measured every sample (see N3).",
+      "confidence": "high"
+    },
+    {
+      "id": "N11",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s232/src/ch23_02.tex",
+      "line": 249,
+      "quote": "$k_\\mathrm{q}=\\val{s232-sv-kq-m}\\times10^{\\val{s232-sv-kq-e}}\\ \\mathrm{L\\,mol^{-1}\\,s^{-1}}$",
+      "problem": "The text prints 5.83 x 10^9 (17.5/3.00 ns, from the printed inputs), while the source table prints 5.84 x 10^9 (from 17.52). Correct by the book's rule, but with a slope of 17.5 +/- 0.3 the rate constant carries only two figures (+/-0.1 x 10^9), and two figures would remove the visible mismatch with the source.",
+      "suggested_fix": "Optional: print k_q as 5.8 x 10^9 L mol-1 s-1 (and carry 5.83 only inside the ratio k_q/k_d).",
+      "confidence": "low"
+    },
+    {
+      "id": "N12",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s232/src/ch23_02_practice.tex",
+      "line": 45,
+      "quote": "(b) What concentration of acrylamide halves the fluorescence of NATA, with $k_\\mathrm{q}\\tau_0=\\val{s232-sv-ksv}\\ \\mathrm{L\\,mol^{-1}}$?",
+      "problem": "Outside my categories. The answer, 57.1 mmol/L, is already printed in the text (line 250, 'of acrylamide halves the light') and again at line 276, so part (b) repeats a worked number.",
+      "suggested_fix": "Drop part (b) or ask for another quencher concentration (for example the one that leaves a quarter of the light).",
+      "confidence": "medium"
+    }
+  ]
+}

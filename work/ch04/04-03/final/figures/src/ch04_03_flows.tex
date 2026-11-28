@@ -1,0 +1,76 @@
+% Energy flows through a heat engine and a heat pump (Section 4.3). Schematic, not to scale; the
+% arrow widths are proportional to the energies, from compute/ch04/ch04_03.py
+% (ch04_03_values.tex): (a) the NETL supercritical coal plant per unit of heat released by its
+% coal (the basis of its net efficiency; the rejected heat is condenser and flue gas together),
+% (b) an air-source heat pump with the measured seasonal performance factor, per unit of heat
+% delivered. Heat at the hot reservoir garnet, heat at the cold reservoir steel blue, work dark
+% gold; every arrow also carries its own label, so color is never the only cue.
+\documentclass[border=3pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,
+  ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{unicode-math}
+\setmathfont{FiraMath-Regular.otf}% sans math, letters from the label font (OS 2026-11-11)
+\setmathfont[range=it/{latin,Latin}]{texgyreheros-italic.otf}
+\setmathfont[range=up/{latin,Latin,num}]{texgyreheros-regular.otf}
+\usepackage{tikz}
+\definecolor{garnet}{HTML}{782F40}
+\definecolor{steel}{HTML}{2E6DA4}
+\definecolor{darkgold}{HTML}{946A00}
+\definecolor{slate}{HTML}{2C2A29}
+\definecolor{goldB}{HTML}{E7DCC4}
+\input{ch04_03_values.tex}
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize,color=slate]
+  \def\W{0.9}% width of the 100 percent arrow, cm
+  \def\H{0.16}% overhang of an arrowhead on each side, cm
+  % ---------------- (a) heat engine: heat flows down, work leaves to the right ----------------
+  \begin{scope}
+    \node[anchor=north west,font=\footnotesize\bfseries] at (-0.15,5.75) {(a)};
+    \draw[garnet,line width=0.9pt,fill=white] (0,4.3) rectangle (3.5,5.1);
+    \node[align=center] at (1.75,4.7) {hot reservoir\\burning coal};
+    \draw[steel,line width=0.9pt,fill=white] (0,0) rectangle (3.5,0.8);
+    \node[align=center] at (1.75,0.4) {cold reservoir\\cooling water, air};
+    % heat in: 100 percent, from the hot reservoir down to the engine
+    \fill[garnet] (1.0-\W/2,4.3) rectangle (1.0+\W/2,3.25);
+    \fill[garnet] (1.0-\W/2-\H,3.25) -- (1.0+\W/2+\H,3.25) -- (1.0,3.0) -- cycle;
+    % heat out: from the engine down to the cold reservoir
+    \fill[steel] (1.0-\W*\fac/2,2.0) rectangle (1.0+\W*\fac/2,1.05);
+    \fill[steel] (1.0-\W*\fac/2-\H,1.05) -- (1.0+\W*\fac/2+\H,1.05) -- (1.0,0.8) -- cycle;
+    % work out, to the right
+    \fill[darkgold] (1.55,2.5-\W*\faw/2) rectangle (2.95,2.5+\W*\faw/2);
+    \fill[darkgold] (2.95,2.5-\W*\faw/2-\H) -- (2.95,2.5+\W*\faw/2+\H) -- (3.2,2.5) -- cycle;
+    % engine
+    \draw[line width=0.9pt,fill=goldB] (1.0,2.5) circle (0.55);
+    \node at (1.0,2.5) {engine};
+    % labels, each beside its own arrow
+    \node[garnet,anchor=west,align=left] at (1.6,3.7) {$q_\mathrm{hot}$, 100\%};
+    \node[darkgold,anchor=south,align=center] at (2.4,2.72) {$-w$, \fawpct\%};
+    \node[steel,anchor=west,align=left] at (1.6,1.45) {$-q_\mathrm{cold}$, \facpct\%};
+  \end{scope}
+  % ---------------- (b) heat pump: heat flows up, work enters from the right ----------------
+  \begin{scope}[xshift=4.1cm]
+    \node[anchor=north west,font=\footnotesize\bfseries] at (-0.15,5.75) {(b)};
+    \draw[garnet,line width=0.9pt,fill=white] (0,4.3) rectangle (3.5,5.1);
+    \node[align=center] at (1.75,4.7) {hot reservoir\\house};
+    \draw[steel,line width=0.9pt,fill=white] (0,0) rectangle (3.5,0.8);
+    \node[align=center] at (1.75,0.4) {cold reservoir\\outdoor air};
+    % heat delivered: 100 percent, from the pump up into the house
+    \fill[garnet] (1.0-\W/2,3.05) rectangle (1.0+\W/2,4.05);
+    \fill[garnet] (1.0-\W/2-\H,4.05) -- (1.0+\W/2+\H,4.05) -- (1.0,4.3) -- cycle;
+    % heat drawn from outdoors, up into the pump
+    \fill[steel] (1.0-\W*\fbc/2,0.8) rectangle (1.0+\W*\fbc/2,1.7);
+    \fill[steel] (1.0-\W*\fbc/2-\H,1.7) -- (1.0+\W*\fbc/2+\H,1.7) -- (1.0,1.95) -- cycle;
+    % work in, from the right
+    \fill[darkgold] (3.2,2.5-\W*\fbw/2) rectangle (1.85,2.5+\W*\fbw/2);
+    \fill[darkgold] (1.85,2.5-\W*\fbw/2-\H) -- (1.85,2.5+\W*\fbw/2+\H) -- (1.6,2.5) -- cycle;
+    % heat pump
+    \draw[line width=0.9pt,fill=goldB] (1.0,2.5) circle (0.55);
+    \node[align=center] at (1.0,2.5) {heat\\pump};
+    % labels
+    \node[garnet,anchor=west,align=left] at (1.6,3.7) {$-q_\mathrm{hot}$, 100\%};
+    \node[darkgold,anchor=south,align=center] at (2.5,2.72) {$w$, \fbwpct\%};
+    \node[steel,anchor=west,align=left] at (1.6,1.3) {$q_\mathrm{cold}$, \fbcpct\%};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

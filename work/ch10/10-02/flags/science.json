@@ -1,0 +1,88 @@
+{
+  "checker": "science",
+  "section": "10.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "9b4823455bad91361fc3bab40c412b58abb43dcc8744c58555dee52d883d775b",
+    "spec/style_guide.md": "6c8bcb0a880608112b28147c5a1e78ad3d42060c66567d5a4b66a15dc6a70a27",
+    "spec/formatting.md": "2bb274a1b49b95100d543a16ac8ee086bfd874bef49ded00aa14b669575bb67c",
+    "spec/notation.md": "3a38d1cbad8a2259a85cbc2f08f80b94759bda09c3cd07f0bc1f03677d43461c",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch10/10-02/packet.md": "cabc406716676ced85b43492fcf1de119b72abaffb75c8165fdb53faafb75cdd",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "a75fd9395ac28cca76b24aefa0a4ae8e730de72a960cde6ce156f7f285fd94b2"
+  },
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "error",
+      "file": "sandboxes/s102/src/ch10_02.tex",
+      "line": 452,
+      "quote": "(circles, every \\SI{\\val{s102-f2-dt}}{\\second} for\n  \\val{s102-f2-n} half-lives)",
+      "problem": "For a second-order decay the half-life is not a fixed time, which is the point of the misconception box two pages earlier. The 300 s of Figure 10.2 are 5.2 times the first half-life (57 s), but the ozone falls only from 1.61 to 0.26 nmol/L, a factor of 6.25 = 2^2.64, so the data cover about two and a half successive half-lives, not 5.2. A student who has just learned that each second-order half-life is twice the one before will read the caption as contradicting that, or will learn that second order has a fixed half-life after all. s102-f2-n is computed as 300 k[O3]0, which is t/t_1/2(first), not a number of half-lives.",
+      "rule": "agents/checker_science.md (figure against caption; a statement true as stated)",
+      "suggested_fix": "Say \"for \\val{s102-f2-n} times the first half-life\" or compute the number of halvings, log2(1 + k[O3]0 t) = 2.6, and say \"over about two and a half successive half-lives\".",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s102/src/ch10_02.tex",
+      "line": 178,
+      "quote": "Between two doses\nof amoxicillin, \\SI{\\val{s102-yt-h}}{\\hour} apart, the level falls by a factor of about\n\\val{s102-yt-fold}.",
+      "problem": "The factor 230 (exp(k x 8 h)) assumes the whole dose is in the blood at the moment it is taken. The FDA label the registry cites says oral doses give \"average peak blood levels 1 to 2 hours after administration\", so the real fall from the peak to the next dose is exp(k x 6-7 h), a factor of about 60 to 115, not 230. Stated flat, the sentence presents a property of the idealized model as a fact about the drug. The Your turn states the idealization (\"each dose is absorbed quickly\"); this sentence does not.",
+      "rule": "agents/checker_science.md (approximations state their condition); style_guide.md §4",
+      "suggested_fix": "State the idealization in the sentence (\"If each dose were absorbed at once, the level would fall by a factor of about 230 before the next one\"), or measure the fall from the peak and print that number from the script.",
+      "confidence": "high"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s102/src/ch10_02.tex",
+      "line": 148,
+      "quote": "Fraction of an amoxicillin dose remaining in the body after absorption, computed from the\n  elimination half-life in adults, \\SI{\\val{s102-amx-th}}{\\minute}.",
+      "problem": "The figure starts at fraction 1 at t = 0 and puts the \"next dose\" at 8 h, so t = 0 is the moment the dose is taken and absorption is treated as instantaneous. The caption (\"after absorption\") and the text (\"The early rise ... is left out of Figure 10.1\") instead suggest that the time axis starts when absorption ends, in which case the next dose would fall at about 6 to 7 h on this axis (FDA label: peak 1 to 2 h after the dose). The caption must make sense without the text and should state the model it plots.",
+      "rule": "figures_and_accessibility.md §1 (plots computed from a model say so); style_guide.md §11",
+      "suggested_fix": "Add to the caption: \"treating the dose as absorbed at once, at t = 0\" (and the same in the long description).",
+      "confidence": "high"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s102/src/ch10_02.tex",
+      "line": 343,
+      "quote": "The half-life printed\non a drug label means something not because every reaction has one but rather because drug\nelimination is first order",
+      "problem": "Stated as a general law, \"drug elimination is first order\" contradicts the section's own ethanol box (zero order) and is false for drugs with saturable elimination. The claim the argument needs is narrower: the labeled drug's elimination is first order.",
+      "suggested_fix": "\"... but rather because that drug's elimination is first order, ...\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S5",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s102/src/ch10_02.tex",
+      "line": 211,
+      "quote": "We assume that the wood began with the carbon-14 content of living wood\ntoday;",
+      "problem": "Living wood today is not the reference radiocarbon dating uses: fossil-fuel carbon has diluted atmospheric carbon-14 since the 1800s and bomb tests raised it after 1950, which is why the reference is fixed at pre-industrial levels. Dropping \"today\" (the carbon-14 content of living wood) keeps the assumption correct without adding a hedge. The same wording appears in P10.1 by reference to the Example.",
+      "suggested_fix": "\"We assume that the wood began with the carbon-14 content of living wood;\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s102/src/ch10_02.tex",
+      "line": 98,
+      "quote": "the\nconcentration falls along a nearly straight line of slope $-k[\\mathrm{A}]_0$, the initial rate of\nSection~\\ref{sec-ch10-rates}.",
+      "problem": "The slope is −k[A]0; the initial rate v0 = k[A]0 is positive (the rate is defined with the stoichiometric number). As written the apposition equates the rate with a negative slope.",
+      "suggested_fix": "\"... of slope $-k[\\mathrm{A}]_0$, minus the initial rate of Section 10.1.\" or \"whose magnitude is the initial rate\".",
+      "confidence": "medium"
+    }
+  ]
+}

@@ -1,0 +1,494 @@
+% Kapitel 04, Abschnitt 4.2 Entropieänderungen bei physikalischen Vorgängen (deutsche Übersetzung,
+% 2026-11-22; aus book/src/ch04_02.tex, commit 976908b). Jede Zahl kommt über \val{s42-...} aus
+% compute/ch04/ch04_02.py.
+\section{Entropieänderungen bei physikalischen Vorgängen}\label{sec-ch04-entropy}
+\keyidea{Die Entropieänderung eines Systems ist die Summe der Wärmeportionen, die es auf einem
+reversiblen Weg aufnimmt, jede geteilt durch die Temperatur des Systems. Jeder solche Weg zwischen
+zwei Zuständen ergibt dieselbe Summe.}
+Erwärmen wir ein Mol flüssiges Wasser von seinem Schmelzpunkt bis zu seinem Normalsiedepunkt, so
+steigt seine Entropie um \SI{\val{s42-ld-heat}}{\joule\per\kelvin\per\mole}. Das Sieden dieses Mols
+bei \SI{\val{s42-w-Tb}}{\kelvin} erhöht sie dann um weitere
+\SI{\val{s42-w-dvapS}}{\joule\per\kelvin\per\mole}, \val{s42-ld-ratio}-mal so viel, obwohl sich die
+Temperatur überhaupt nicht ändert. Zahlen wie diese folgen aus einer einzigen Regel, die das Abzählen
+von Mikrozuständen aus Abschnitt~\ref{sec-ch04-spontaneous} in etwas verwandelt, das wir mit einem
+Thermometer und einem Kalorimeter messen können. Die Entropie eines Systems ändert sich um die Wärme,
+die es aufnimmt, geteilt durch seine Temperatur, sofern die Wärme reversibel übertragen wird. Mit
+dieser Regel und der Tatsache, dass die Entropie eine Zustandsfunktion ist, können wir die
+Entropieänderung eines expandierenden Gases, einer sich erwärmenden Flüssigkeit oder eines
+schmelzenden Festkörpers berechnen. Nehmen wir den Anteil der Umgebung hinzu, so zeigt sich, welche dieser
+Zustandsänderungen von selbst ablaufen.
+
+\subsection{Entropie aus reversibler Wärme}
+
+Abschnitt~\ref{sec-ch04-spontaneous} hat die Mikrozustände eines Systems gezählt und gefunden, dass
+seine Entropie wächst, wenn sich seine Energie über mehr von ihnen verteilt, und dass dieselbe Wärme
+einem kalten Körper mehr Entropie zufügt als einem heißen. Die thermodynamische Definition einer
+Entropieänderung präzisiert das,
+\begin{equation}
+  \mathrm{d}S=\frac{\dbar q_\mathrm{rev}}{T},
+  \label{eq-ch04-ent-def}
+\end{equation}
+wobei $\dbar q_\mathrm{rev}$ die kleine Wärmemenge ist, die das System in einem Schritt einer
+reversiblen Zustandsänderung aufnimmt, und $T$ seine Temperatur während dieses Schritts. Die Entropie
+hat die Einheit $\mathrm{J\,K^{-1}}$, eine molare Entropie die Einheit $\mathrm{J\,K^{-1}\,mol^{-1}}$.
+Führen wir einem System, das groß genug ist, um bei \SI{\val{s42-df-T1}}{\kelvin} zu bleiben, reversibel \SI{\val{s42-df-q}}{\kilo\joule} Wärme zu, so steigt seine Entropie um
+\SI{\val{s42-df-S1}}{\joule\per\kelvin}; bei \SI{\val{s42-df-T2}}{\kelvin} zugeführt, erhöht dieselbe
+Wärme sie nur um \SI{\val{s42-df-S2}}{\joule\per\kelvin}.
+
+Die Wärme in Gl.~\ref{eq-ch04-ent-def} ist dabei die Wärme eines reversiblen Wegs, nicht irgendeine
+Wärme, die der tatsächliche Vorgang gerade aufgenommen hat. Wärme hängt vom Weg ab
+(Abschnitt~\ref{sec-ch02-systems}); die einstufige und die reversible isotherme Expansion aus
+Abschnitt~\ref{sec-ch02-work} verbinden dieselben beiden Zustände, und doch nimmt das Gas auf der
+ersten weniger Wärme auf. Die Entropie dagegen ist eine Zustandsfunktion, weil die Zahl der
+Mikrozustände eines Systems im Gleichgewicht durch seinen Zustand festgelegt ist. Auf einem
+reversiblen Weg durchläuft das System Gleichgewichtszustände, jeden mit einer bestimmten Temperatur,
+und Wärme tritt nur bei einem infinitesimalen Temperaturunterschied über die Systemgrenze
+(Abschnitt~\ref{sec-ch02-work}). Diese Wärme und keine andere misst die Änderung der
+Zustandsfunktion.
+
+Summieren wir die Schritte eines reversiblen Wegs vom Anfangszustand i zum Endzustand f, so erhalten
+wir
+\[
+  \Delta S=\int_\mathrm{i}^\mathrm{f}\frac{\dbar q_\mathrm{rev}}{T}.
+\]
+Bleibt die Temperatur entlang des Wegs konstant, so lässt sich $1/T$ vor das Integral ziehen, und es
+ist $\Delta S=q_\mathrm{rev}/T$. Weil $S$ eine Zustandsfunktion ist, sagt uns der Mathe-Hinweis über
+Zustandsfunktionen in Abschnitt~\ref{sec-ch02-systems}, dass $\Delta S$ auf jedem Weg zwischen
+denselben beiden Zuständen gleich ist. Ein realer Vorgang kann schnell, turbulent und weit von der
+Reversibilität entfernt sein; wir berechnen sein $\Delta S$ entlang eines beliebigen bequemen
+reversiblen Wegs, der denselben Anfangs- und Endzustand verbindet, und das Ergebnis gilt auch für den
+realen Vorgang. Dieser eine Gedanke trägt den Rest des Abschnitts.
+
+Die reversible Wärme $\dbar q_\mathrm{rev}$ hängt wie jede Wärme vom Weg ab und ist ein inexaktes
+Differential (Abschnitt~\ref{sec-ch02-dependence}); die Division durch $T$ macht daraus
+$\mathrm{d}S$, das exakte Differential einer Zustandsfunktion. Wir prüfen das unten für ein ideales
+Gas, indem wir zwei Wegen zwischen denselben Zuständen folgen. Auf ihnen wird verschieden viel Wärme
+aufgenommen, sie ergeben aber dieselbe Entropieänderung.
+
+\subsection{Isotherme Expansion}
+
+Ein ideales Gas, das reversibel und isotherm vom Volumen $V_\mathrm{i}$ auf $V_\mathrm{f}$ expandiert,
+behält seine innere Energie, weil die innere Energie eines idealen Gases nur von seiner Temperatur
+abhängt (Abschnitt~\ref{sec-ch02-systems}). Der erste Hauptsatz ergibt dann
+$q_\mathrm{rev}=-w_\mathrm{rev}$, und mit der reversiblen Arbeit aus Gl.~\ref{eq-ch02-wrev} ergibt
+sich für die aufgenommene Wärme $q_\mathrm{rev}=nRT\ln(V_\mathrm{f}/V_\mathrm{i})$. Die Temperatur
+ist konstant, also ist $\Delta S=q_\mathrm{rev}/T$, und die Temperatur kürzt sich weg,
+\begin{equation}
+  \Delta S=nR\ln\frac{V_\mathrm{f}}{V_\mathrm{i}}.
+  \label{eq-ch04-ent-iso}
+\end{equation}
+Für eine gegebene Gasmenge hängt die Entropieänderung nur vom Verhältnis der Volumina ab, nicht von der
+Temperatur, bei der die Expansion stattfindet. Weil $pV$ an beiden Enden einer Isotherme gleich ist,
+gilt $V_\mathrm{f}/V_\mathrm{i}=p_\mathrm{i}/p_\mathrm{f}$, und mit den Drücken ist
+$\Delta S=nR\ln(p_\mathrm{i}/p_\mathrm{f})$, genau wie die Arbeit in
+Gl.~\ref{eq-ch02-wrev-p}.
+
+Eine Expansion ($V_\mathrm{f}>V_\mathrm{i}$) erhöht die Entropie des Gases, weil der Logarithmus eines
+Verhältnisses über 1 positiv ist; eine Kompression senkt sie. Die Verdopplung des Volumens eines
+Mols ergibt $R\ln 2=\SI{\val{s42-iso-Rln2}}{\joule\per\kelvin\per\mole}$. Denselben Wert hat
+Abschnitt~\ref{sec-ch04-spontaneous} durch Abzählen der Orte gefunden, die jedem Molekül
+offenstehen (Gl.~\ref{eq-ch04-spo-double}). Die beiden
+Wege zur Entropie, einer über Mikrozustände und einer über Wärme und Temperatur, ergeben dieselbe
+Zahl. Komprimieren wir ein Mol Stickstoff, als ideales Gas behandelt, bei konstanter Temperatur von
+\SI{\val{s42-iso-pi}}{\bar} auf \SI{\val{s42-iso-pf}}{\bar}, so ändert sich seine Entropie um
+$R\ln(\val{s42-iso-pi}/\val{s42-iso-pf})=\SI{\val{s42-iso-dS}}{\joule\per\kelvin\per\mole}$. Beim
+Zusammendrücken gibt das Gas Wärme an seine Umgebung ab, und seine Moleküle sind am Ende auf ein
+Zehntel des Volumens beschränkt.
+
+Dieselbe Verdopplung des Volumens kann auf andere Weise geschehen. Zwei Glaskolben gleichen Volumens, einer
+mit dem Gas, der andere evakuiert, stehen in einer Wärmeisolierung, und ein Hahn zwischen ihnen wird
+geöffnet. Das Gas strömt ins Vakuum, trifft also auf keinen Gegendruck und verrichtet keine Arbeit, und
+die Isolierung sorgt für $q=0$ (Abschnitt~\ref{sec-ch02-dependence}). Seine innere Energie ändert sich
+nicht, also endet ein ideales Gas bei seiner Anfangstemperatur mit dem doppelten Volumen. Das ist der
+Endzustand der reversiblen isothermen Verdopplung. Weil die Entropie eine Zustandsfunktion ist,
+ist die Entropieänderung dieselbe, \SI{\val{s42-iso-Rln2}}{\joule\per\kelvin} pro Mol, obwohl kein
+einziges Joule Wärme über die Systemgrenze getreten ist. Hier ist $\Delta S$ nicht gleich $q/T$, denn
+Gl.~\ref{eq-ch04-ent-def} verlangt die Wärme eines reversiblen Wegs, und eine Expansion ins Vakuum ist
+so weit von der Reversibilität entfernt, wie eine Expansion nur sein kann.
+
+Die Umgebung unterscheidet diese beiden Vorgänge, weil sie beim reversiblen Vorgang Wärme liefert und bei der
+Expansion ins Vakuum keine. Bei der reversiblen Verdopplung eines Mols bei
+\SI{\val{s42-ex-T}}{\kelvin} liefert ein Wasserbad
+$q_\mathrm{rev}=\SI{\val{s42-ex-qrev}}{\kilo\joule}$ und verliert damit
+\SI{\val{s42-iso-Rln2}}{\joule\per\kelvin} an Entropie (Gl.~\ref{eq-ch04-spo-sur}). Die
+Gesamtänderung $\Delta S_\mathrm{ges}=\Delta S+\Delta S_\mathrm{Umg}$ ist null. Bei der Expansion ins
+Vakuum geschieht mit der Umgebung überhaupt nichts, $\Delta S_\mathrm{Umg}=0$, und die Gesamtänderung
+ist der Entropiegewinn des Gases selbst, wie Abschnitt~\ref{sec-ch04-spontaneous} für die freie
+Expansion gefunden hat. Die einstufige Expansion aus Abschnitt~\ref{sec-ch02-work}, gegen
+einen konstanten Außendruck gleich dem Enddruck, liegt dazwischen. Das Bad liefert nur
+$q=-w=p_\mathrm{f}(V_\mathrm{f}-V_\mathrm{i})$ ${}=nRT/2$
+${}=\SI{\val{s42-ex-qone}}{\kilo\joule}$, weil $p_\mathrm{f}V_\mathrm{f}=nRT$ und
+$V_\mathrm{i}=V_\mathrm{f}/2$ ist; also ist $\Delta S_\mathrm{Umg}=\SI{\val{s42-ex-Ssur-one}}{\joule\per\kelvin}$
+und $\Delta S_\mathrm{ges}=+\SI{\val{s42-ex-Stot-one}}{\joule\per\kelvin}$. Die Entropie des Gases
+ändert sich auf allen drei Wegen um denselben Betrag; nur der Anteil der Umgebung, und mit ihm die
+Gesamtänderung, hängt davon ab, wie weit der Weg von der Reversibilität entfernt ist.
+
+\subsection{Erwärmen bei konstantem Druck oder Volumen}
+
+Wird ein System bei konstantem Druck erwärmt und verrichtet es keine andere Arbeit als die Expansion
+gegen diesen Druck, so ist die Wärme gleich der Enthalpieänderung (Abschnitt~\ref{sec-ch02-heatcap}).
+Für einen reversiblen Schritt, bei dem die Wärmequelle nur infinitesimal wärmer ist als das System,
+ergibt Gl.~\ref{eq-ch02-cap-cp} die Beziehung $\dbar q_\mathrm{rev}=C_p\,\mathrm{d}T$, also ist
+$\mathrm{d}S=C_p\,\mathrm{d}T/T$. Ein Wasserkessel auf dem Herd wird nicht reversibel erwärmt, denn die
+Flamme ist weit heißer als das Wasser, aber die Entropie des Wassers hängt nur von seinem Anfangs- und
+Endzustand ab und ist dieselbe wie entlang des reversiblen Wegs. Summieren der Schritte ergibt
+$\Delta S=\int C_p\,\mathrm{d}T/T$, und bleibt $C_p$ über den Bereich konstant, so lässt es sich vor
+das Integral ziehen.
+
+\begin{mathnote}
+Das Integral $\int_{T_\mathrm{i}}^{T_\mathrm{f}}\mathrm{d}T/T$ ist die Fläche unter der Kurve $1/T$.
+Weil die Ableitung von $\ln T$ gleich $1/T$ ist, beträgt die Fläche $\ln T_\mathrm{f}-\ln T_\mathrm{i}$,
+was die Regel für den Logarithmus eines Quotienten aus dem Mathe-Hinweis in Abschnitt~\ref{sec-ch04-spontaneous} in
+$\ln(T_\mathrm{f}/T_\mathrm{i})$ verwandelt. Beim Erwärmen ist $T_\mathrm{f}/T_\mathrm{i}>1$ und der
+Logarithmus positiv; beim Abkühlen ist das Verhältnis kleiner als 1 und der Logarithmus negativ.
+Dieselben Schritte ergeben $\int\mathrm{d}V/V=\ln(V_\mathrm{f}/V_\mathrm{i})$.
+\end{mathnote}
+
+Die Entropieänderung beim Erwärmen bei konstantem Druck mit konstanter Wärmekapazität ist daher
+\begin{equation}
+  \Delta S=C_p\ln\frac{T_\mathrm{f}}{T_\mathrm{i}}.
+  \label{eq-ch04-ent-heat}
+\end{equation}
+Bei konstantem Volumen und ohne andere Arbeit als Volumenarbeit ist
+$\dbar q_\mathrm{rev}=\mathrm{d}U=C_V\,\mathrm{d}T$ (Gl.~\ref{eq-ch02-cap-cv}), und $C_V$ tritt an die
+Stelle von $C_p$. Weil der Logarithmus nur vom Verhältnis der Temperaturen abhängt, fügt jede
+Verdopplung der absoluten Temperatur dieselbe Entropie $C_p\ln 2$ hinzu. Ein Kelvin Erwärmung bei
+etwa \SI{\val{s42-df-T1}}{\kelvin} fügt demnach doppelt so viel Entropie hinzu wie ein Kelvin bei
+etwa \SI{\val{s42-df-T2}}{\kelvin}, wie Gl.~\ref{eq-ch04-ent-def} es verlangt, weil dieselbe Wärme bei
+der halben Temperatur ankommt. Im Grenzfall $T_\mathrm{f}=T_\mathrm{i}$ sind der Logarithmus und
+$\Delta S$ null.
+
+Für flüssiges Wasser bei \val{s42-atm}~atm, von \SI{\val{s42-ht-Ti}}{\kelvin} auf
+\SI{\val{s42-ht-Tf}}{\kelvin} erwärmt, ergibt Gl.~\ref{eq-ch04-ent-heat} mit
+$C_{p,\mathrm{m}}=\SI{\val{s42-w-cpl}}{\joule\per\kelvin\per\mole}$ den Wert
+$\Delta S_\mathrm{m}=\SI{\val{s42-ht-const}}{\joule\per\kelvin\per\mole}$. Die gemessene
+Wärmekapazität des Wassers schwankt in diesem Bereich nur zwischen
+\SI{\val{s42-ht-cpmin}}{\joule\per\kelvin\per\mole} und
+\SI{\val{s42-ht-cpmax}}{\joule\per\kelvin\per\mole}, und die tabellierten Entropien der Flüssigkeit
+ergeben \SI{\val{s42-ht-table}}{\joule\per\kelvin\per\mole}, in guter Übereinstimmung mit der
+Abschätzung bei konstantem $C_p$ (ein Unterschied von \val{s42-ht-pct}\,\%). Über Hunderte von Kelvin
+steigt die Wärmekapazität eines Gases merklich (Abschnitt~\ref{sec-ch02-heatcap}) und muss im Integral
+bleiben. Wird Stickstoff bei konstantem Druck von \SI{\val{s42-n2-Ti}}{\kelvin} auf
+\SI{\val{s42-n2-Tf}}{\kelvin} erwärmt, so ergibt das Polynom aus Gl.~\ref{eq-ch02-cap-poly} mit den
+beiden Koeffizientensätzen aus Tabelle~\ref{tab-ch02-cap-coeffs} den Wert
+\SI{\val{s42-n2-var}}{\joule\per\kelvin\per\mole}. Halten wir dagegen die Wärmekapazität bei der
+Anfangstemperatur konstant, so erhalten wir \val{s42-n2-pct}\,\% zu wenig.
+
+\subsection{Gleichzeitige Änderung von Temperatur und Volumen}
+
+Ein Gas im Zylinder eines Motors wird erwärmt und ändert zugleich sein Volumen. Seine
+Entropieänderung folgt aus Gl.~\ref{eq-ch04-ent-iso} und \ref{eq-ch04-ent-heat} zusammen, denn es
+steht uns frei, den tatsächlichen Weg durch zwei reversible Schritte zwischen denselben Endzuständen zu
+ersetzen.
+
+\begin{derivation}{Entropieänderung bei Erwärmung und Expansion}
+\label{der-ch04-ent-tv}
+Wir nehmen ein geschlossenes System ($n$ konstant) aus idealem Gas an, das von $T_\mathrm{i}$ und
+$V_\mathrm{i}$ nach $T_\mathrm{f}$ und $V_\mathrm{f}$ übergeht. Seine molare Wärmekapazität
+$C_{V,\mathrm{m}}$ bleibe zwischen $T_\mathrm{i}$ und $T_\mathrm{f}$ konstant. Weil die Entropie
+eine Zustandsfunktion ist, dürfen wir jedem beliebigen Weg zwischen den beiden Zuständen folgen, und
+wir wählen zwei reversible Schritte.
+
+Im ersten Schritt wird das Gas beim konstanten Volumen $V_\mathrm{i}$ reversibel von $T_\mathrm{i}$
+auf $T_\mathrm{f}$ erwärmt. Dabei wird keine Arbeit verrichtet, also ist
+$\dbar q_\mathrm{rev}=\mathrm{d}U$ ${}=nC_{V,\mathrm{m}}\,\mathrm{d}T$, und Division durch $T$ und
+Integration wie in Gl.~\ref{eq-ch04-ent-heat} ergeben
+\[
+  \Delta S_1=nC_{V,\mathrm{m}}\ln\frac{T_\mathrm{f}}{T_\mathrm{i}}.
+\]
+Im zweiten Schritt expandiert das Gas bei der konstanten Temperatur $T_\mathrm{f}$ reversibel von
+$V_\mathrm{i}$ auf $V_\mathrm{f}$, und Gl.~\ref{eq-ch04-ent-iso} ergibt
+\[
+  \Delta S_2=nR\ln\frac{V_\mathrm{f}}{V_\mathrm{i}}.
+\]
+Die Entropieänderung zwischen den beiden Zuständen ist die Summe $\Delta S=\Delta S_1+\Delta S_2$. Die
+Einheiten stimmen, denn $nC_{V,\mathrm{m}}$ und $nR$ haben beide die Einheit
+$\mathrm{mol}\times\mathrm{J\,K^{-1}\,mol^{-1}}=\mathrm{J\,K^{-1}}$, und die Logarithmen von
+Verhältnissen sind reine Zahlen.
+\end{derivation}
+
+Das Ergebnis von Herleitung~\ref{der-ch04-ent-tv},
+\begin{eqchain}
+  \Delta S &= nC_{V,\mathrm{m}}\ln\frac{T_\mathrm{f}}{T_\mathrm{i}}\eqbreak
+           &\quad+nR\ln\frac{V_\mathrm{f}}{V_\mathrm{i}},
+  \label{eq-ch04-ent-tv}
+\end{eqchain}
+erlaubt es uns, die Behauptung zu prüfen, dass $1/T$ die wegabhängige Wärme in die Änderung einer
+Zustandsfunktion verwandelt. Wir bringen ein Mol Argon, ein einatomiges ideales Gas mit
+$C_{V,\mathrm{m}}=\frac{3}{2}R=\SI{\val{s42-cvm-mono}}{\joule\per\kelvin\per\mole}$, auf zwei Wegen von
+\SI{\val{s42-tp-T1}}{\kelvin} und \SI{\val{s42-tp-V1}}{\litre} auf \SI{\val{s42-tp-T2}}{\kelvin}
+und \SI{\val{s42-tp-V2}}{\litre}. Auf Weg A wird das Gas zuerst bei konstantem Volumen erwärmt und
+expandiert dann bei \SI{\val{s42-tp-T2}}{\kelvin}; auf Weg B expandiert es zuerst bei
+\SI{\val{s42-tp-T1}}{\kelvin} und wird dann erwärmt. Beim Erwärmen bei konstantem Volumen nimmt das Gas auf beiden Wegen \SI{\val{s42-tp-qheat}}{\kilo\joule} auf. Bei der isothermen Expansion nimmt es dagegen
+\SI{\val{s42-tp-qexpA}}{\kilo\joule} auf, wenn sie bei \SI{\val{s42-tp-T2}}{\kelvin} stattfindet, aber
+nur \SI{\val{s42-tp-qexpB}}{\kilo\joule} bei \SI{\val{s42-tp-T1}}{\kelvin}, sodass das Gas auf Weg A insgesamt
+\SI{\val{s42-tp-qA}}{\kilo\joule} und auf Weg B insgesamt \SI{\val{s42-tp-qB}}{\kilo\joule} aufnimmt. Die
+Wärme jeder der beiden Expansionen, geteilt durch die Temperatur, bei der sie aufgenommen wird, ergibt
+dieselben \SI{\val{s42-tp-Sexp}}{\joule\per\kelvin}, und auf beiden Wegen ist
+$\Delta S=\SI{\val{s42-tp-Sheat}}{\joule\per\kelvin}+\SI{\val{s42-tp-Sexp}}{\joule\per\kelvin}$
+${}=\SI{\val{s42-tp-S}}{\joule\per\kelvin}$. Die Wärme einer isothermen Expansion wächst proportional
+zur Temperatur, und die Division durch die Temperatur beseitigt genau diese Abhängigkeit.
+
+Zwei Grenzfälle prüfen Gl.~\ref{eq-ch04-ent-tv}: eine reversible adiabatische Zustandsänderung und
+das Erwärmen bei konstantem Druck. Bei einer reversiblen adiabatischen Zustandsänderung tritt in
+keinem Schritt Wärme über die Systemgrenze, also ist durchweg $\dbar q_\mathrm{rev}=0$ und $\Delta S=0$.
+Setzen wir Gl.~\ref{eq-ch04-ent-tv} gleich null und teilen durch $n$, so erhalten wir
+$C_{V,\mathrm{m}}\ln(T_\mathrm{f}/T_\mathrm{i})=-R\ln(V_\mathrm{f}/V_\mathrm{i})$. Das ist die Gleichung aus
+Herleitung~\ref{der-ch02-adi-rev}, aus der Gl.~\ref{eq-ch02-adi-tv} folgte, diesmal ohne jedes
+Arbeitsintegral erreicht. Bei konstantem Druck dagegen ergibt das ideale Gasgesetz
+$V_\mathrm{f}/V_\mathrm{i}=T_\mathrm{f}/T_\mathrm{i}$, und die beiden Terme vereinigen sich zu
+$n(C_{V,\mathrm{m}}+R)\ln(T_\mathrm{f}/T_\mathrm{i})$ ${}=nC_{p,\mathrm{m}}\ln(T_\mathrm{f}/T_\mathrm{i})$
+nach Gl.~\ref{eq-ch02-cap-cpcv}. Das ist Gl.~\ref{eq-ch04-ent-heat}. Der zusätzliche Term,
+$nR\ln(T_\mathrm{f}/T_\mathrm{i})$, ist die Entropie, die das Gas dadurch gewinnt, dass es sich beim
+Erwärmen ausdehnt.
+
+\subsection{Phasenübergänge}
+
+Am Schmelzpunkt des Wassers und bei einem Druck von \val{s42-atm}~atm stehen Eis und flüssiges Wasser
+miteinander im Gleichgewicht. Wärme, die einer infinitesimal wärmeren Umgebung entzogen wird, schmilzt
+etwas Eis, und Wärme, die an eine infinitesimal kältere Umgebung abgegeben wird, lässt etwas Wasser
+gefrieren, während die Temperatur des Gemischs fest bleibt. Ein Phasenübergang bei der Temperatur, bei
+der die beiden Phasen koexistieren, lässt sich demnach reversibel durchführen. Bei konstantem Druck ist
+die Wärme, die er aufnimmt, gleich der Umwandlungsenthalpie, $q_\mathrm{rev}=\Delta_\mathrm{trs}H$
+(Abschnitt~\ref{sec-ch03-transitions}), und bei konstanter Temperatur ist die
+\term{Umwandlungsentropie}
+\begin{equation}
+  \Delta_\mathrm{trs}S=\frac{\Delta_\mathrm{trs}H}{T_\mathrm{trs}},
+  \label{eq-ch04-ent-trs}
+\end{equation}
+wobei $T_\mathrm{trs}$ die Temperatur ist, bei der die beiden Phasen beim gegebenen Druck im
+Gleichgewicht sind, zum Beispiel der Normalsiedepunkt für die Verdampfung bei \val{s42-atm}~atm.
+Beim Schmelzen ist sie die \term{Schmelzentropie} $\Delta_\mathrm{fus}S$, beim Sieden die
+\term{Verdampfungsentropie} $\Delta_\mathrm{vap}S$. Schmelzen, Sieden und Sublimieren nehmen Wärme
+auf, ihre Umwandlungsentropien sind also positiv; Gefrieren und Kondensieren haben
+Umwandlungsentropien gleichen Betrags und entgegengesetzten Vorzeichens.
+
+Für Wasser ergibt $\Delta_\mathrm{fus}H=\SI{\val{s42-w-dfusH}}{\kilo\joule\per\mole}$ am
+Schmelzpunkt den Wert $\Delta_\mathrm{fus}S=\SI{\val{s42-w-dfusS}}{\joule\per\kelvin\per\mole}$,
+und $\Delta_\mathrm{vap}H=\SI{\val{s42-w-dvapH}}{\kilo\joule\per\mole}$ am Normalsiedepunkt ergibt
+$\Delta_\mathrm{vap}S=\SI{\val{s42-w-dvapS}}{\joule\per\kelvin\per\mole}$, \val{s42-w-vapfus}-mal so
+viel. Trockeneis, das bei \SI{\val{s42-sub-T}}{\kelvin} unter
+\val{s42-atm}~atm mit $\Delta_\mathrm{sub}H=\SI{\val{s42-sub-H}}{\kilo\joule\per\mole}$ sublimiert,
+gewinnt $\Delta_\mathrm{sub}S=\SI{\val{s42-sub-S}}{\joule\per\kelvin\per\mole}$. Das ist mehr, als irgendeine
+Flüssigkeit dieses Abschnitts beim Sieden gewinnt, weil die Sublimation die Moleküle aus dem Kristall
+befreit und sie in einem Schritt im Dampf verteilt. Der Unterschied zwischen Schmelzen und Sieden
+spiegelt wider, was jeder der beiden Übergänge mit den Molekülen macht. Beim Schmelzen bleiben die
+Moleküle in Kontakt mit ihren Nachbarn und werden nur von festen Plätzen im Kristall befreit. Beim
+Sieden verteilen sie sich aus einer Flüssigkeit, die bei etwa Raumtemperatur ein Volumen von \SI{\val{s42-w-Vliq}}{\milli\litre} pro Mol einnimmt, in einen Dampf, der bei \val{s42-atm}~atm etwa
+\SI{\val{s42-w-Vvap}}{\litre} pro Mol füllt, sodass jedem Molekül weit mehr Orte offenstehen.
+Diese Entropien gelten wohlgemerkt bei \val{s42-atm}~atm, dem Druck, der den Normalschmelzpunkt und den
+Normalsiedepunkt definiert, nicht beim Standarddruck $p^\circ$; sie tragen daher kein hochgestelltes
+$^\circ$. Bringen wir den Dampf einer Verdampfung von \val{s42-atm}~atm auf $p^\circ$, so ändert sich seine
+Entropie nach der Druckform von Gl.~\ref{eq-ch04-ent-iso} nur um
+$R\ln(\val{s42-atm-bar})=\SI{\val{s42-atm-dS}}{\joule\per\kelvin\per\mole}$.
+
+Die Umwandlungsentropie aus Gl.~\ref{eq-ch04-ent-trs} gilt nur bei der Temperatur, bei der die beiden
+Phasen koexistieren. Wasser
+lässt sich unter seinen Gefrierpunkt abkühlen, ohne zu gefrieren. Wird solches unterkühltes Wasser
+bei \SI{\val{s42-p1-T}}{\kelvin} plötzlich zu Eis, so ist die Flüssigkeit nicht im Gleichgewicht mit
+dem Eis, das sich bildet. Das Gefrieren ist dann irreversibel, und die freigesetzte Wärme geteilt
+durch \SI{\val{s42-p1-T}}{\kelvin} ist nicht die Entropieänderung des Wassers. Ein reversibler Weg
+zwischen denselben Zuständen braucht drei Schritte: die Flüssigkeit auf den Schmelzpunkt erwärmen, sie
+dort gefrieren lassen und das Eis wieder auf \SI{\val{s42-p1-T}}{\kelvin} abkühlen; die drei
+Entropieänderungen addieren sich, genau wie in Beispiel~\ref{ex-ch04-ent-ice} unten.
+
+Abbildung~\ref{fig-ch04-ent-water} verfolgt die Entropie eines Mols Wasser von Eis bei
+\SI{\val{s42-fw-Tlo}}{\kelvin} bis zu Dampf bei \SI{\val{s42-fw-Thi}}{\kelvin}. Innerhalb jeder Phase
+steigt die Entropie sanft entlang des Logarithmus aus Gl.~\ref{eq-ch04-ent-heat}, und bei jedem
+Übergang springt sie bei konstanter Temperatur um $\Delta_\mathrm{trs}S$. Von den
+\SI{\val{s42-fw-Send}}{\joule\per\kelvin\per\mole}, die über den ganzen Bereich hinzukommen, liefert das
+Sieden \val{s42-fw-pct-vap}\,\% und das Schmelzen \val{s42-fw-pct-fus}\,\%, während das Erwärmen von
+Eis, Flüssigkeit und Dampf zusammen nur \SI{\val{s42-fw-warm}}{\joule\per\kelvin\per\mole} beiträgt,
+obwohl es sich über \SI{\val{s42-fw-span}}{\kelvin} erstreckt. Abschnitt~\ref{sec-ch04-thirdlaw} setzt eine
+solche Kurve bis gegen den absoluten Nullpunkt fort, um die Entropie selbst statt ihrer Änderung zu
+erhalten.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch04_02_water}{\val{s42-fig-w-alt}}{\val{s42-fig-w-long}}
+  \caption{Das Sieden erhöht die Entropie des Wassers weit stärker als das Schmelzen oder das
+  Erwärmen. Die Kurve zeigt die molare Entropie von Wasser bei \val{s42-atm}~atm, bezogen auf Eis
+  bei \SI{\val{s42-fw-ref}}{\kelvin}. Sie ist aus gemessenen Wärmekapazitäten und
+  Umwandlungsenthalpien berechnet (Gl.~\ref{eq-ch04-ent-heat} und \ref{eq-ch04-ent-trs}). Die
+  Wärmekapazität von Eis ist als konstant mit ihrem Wert am Schmelzpunkt angenommen, und der Dampf
+  wird als ideales Gas behandelt.}
+  \label{fig-ch04-ent-water}
+\end{figure}
+
+\begin{example}{Schmelzen eines Eiswürfels aus dem Gefrierschrank}
+\label{ex-ch04-ent-ice}
+Berechnen Sie die Entropieänderung, wenn \SI{\val{s42-we-n}}{\mole} Eis aus einem Gefrierschrank bei
+\SI{\val{s42-we-Tic}}{\degreeCelsius} (\SI{\val{s42-we-Ti}}{\kelvin}) bei \val{s42-atm}~atm erwärmt,
+geschmolzen und auf \SI{\val{s42-we-Tfc}}{\degreeCelsius} (\SI{\val{s42-we-Tf}}{\kelvin}) gebracht
+wird, und bestimmen Sie, welcher Schritt am meisten beiträgt. Nehmen Sie
+$C_{p,\mathrm{m}}=\SI{\val{s42-w-cps}}{\joule\per\kelvin\per\mole}$ für Eis und
+\SI{\val{s42-w-cpl}}{\joule\per\kelvin\per\mole} für flüssiges Wasser an, beide konstant.
+
+\step{Vorgehen} Die Entropie ist eine Zustandsfunktion, also folgen wir drei reversiblen Schritten
+zwischen denselben Zuständen: das Eis mit Gl.~\ref{eq-ch04-ent-heat} auf den Schmelzpunkt erwärmen, es
+bei \SI{\val{s42-w-Tm}}{\kelvin} mit Gl.~\ref{eq-ch04-ent-trs} schmelzen und die Flüssigkeit wieder
+mit Gl.~\ref{eq-ch04-ent-heat} erwärmen. Die drei Änderungen addieren sich. Für
+$n=\SI{\val{s42-we-n}}{\mole}$ sind die Wärmekapazitäten der Probe $C_p=nC_{p,\mathrm{m}}$, also
+\SI{\val{s42-w-cps}}{\joule\per\kelvin} für das Eis und \SI{\val{s42-w-cpl}}{\joule\per\kelvin}
+für die Flüssigkeit.
+
+\step{Lösung} Erwärmen des Eises:
+\begin{align*}
+  \Delta S_1 &= \SI{\val{s42-w-cps}}{\joule\per\kelvin}\times\ln\frac{\val{s42-w-Tm}}{\val{s42-we-Ti}}\\
+             &= \SI{\val{s42-w-cps}}{\joule\per\kelvin}\times\val{s42-we-ln1}\\
+             &= \SI{\val{s42-we-S1}}{\joule\per\kelvin}.
+\end{align*}
+Schmelzen, mit der oben gefundenen Schmelzenthalpie:
+$\Delta S_2=n\Delta_\mathrm{fus}H/T_\mathrm{trs}=\SI{\val{s42-we-S2}}{\joule\per\kelvin}$. Erwärmen
+der Flüssigkeit:
+\begin{align*}
+  \Delta S_3 &= \SI{\val{s42-w-cpl}}{\joule\per\kelvin}\times\ln\frac{\val{s42-we-Tf}}{\val{s42-w-Tm}}\\
+             &= \SI{\val{s42-w-cpl}}{\joule\per\kelvin}\times\val{s42-we-ln3}\\
+             &= \SI{\val{s42-we-S3}}{\joule\per\kelvin}.
+\end{align*}
+Die Summe ist $\Delta S=\SI{\val{s42-we-S}}{\joule\per\kelvin}$, und das Schmelzen liefert
+\val{s42-we-pct}\,\% davon, obwohl es bei einer einzigen Temperatur stattfindet. Bei den beiden Erwärmungsschritten gewinnt die Flüssigkeit pro Kelvin mehr Entropie als das Eis, weil ihre
+Wärmekapazität etwa doppelt so groß ist.
+
+\step{Jetzt Sie} Wiederholen Sie die Rechnung für Wasser, das stattdessen auf Körpertemperatur,
+\SI{\val{s42-yt-Tfc}}{\degreeCelsius} (\SI{\val{s42-yt-Tf}}{\kelvin}), gebracht wird.
+[Ergebnis: \SI{\val{s42-yt-S}}{\joule\per\kelvin}]
+\end{example}
+
+Schmelzentropien unterscheiden sich von Stoff zu Stoff stark. Wasser gewinnt beim Schmelzen
+\SI{\val{s42-w-dfusS}}{\joule\per\kelvin\per\mole}, $n$-Heptan, eine Kette aus sieben
+Kohlenstoffatomen, dagegen \SI{\val{s42-hp-dfusS}}{\joule\per\kelvin\per\mole}. Im
+Kristall wird jedes Heptanmolekül in einer einzigen gestreckten Konformation festgehalten. In der Flüssigkeit
+kann es sich auch um seine Kohlenstoff-Kohlenstoff-Bindungen in viele Konformationen verdrehen, und jede Konformation trägt zu den Mikrozuständen bei, die das Schmelzen eröffnet. Ganz anders die
+Verdampfungsentropien: Für viele Flüssigkeiten sind sie auffallend ähnlich.
+
+\subsection{Die Troutonsche Regel und ihre Ausnahmen}
+
+Abbildung~\ref{fig-ch04-ent-trouton} trägt die Verdampfungsentropie am Normalsiedepunkt für
+\val{s42-tr-n-all} Flüssigkeiten gegen den Siedepunkt auf. Von diesen bilden die \val{s42-tr-n}
+Flüssigkeiten von Diethylether bis Toluol keine Wasserstoffbrücken und sieden zwischen
+\SI{\val{s42-tr-Tblo}}{\kelvin} und \SI{\val{s42-tr-Tbhi}}{\kelvin}. Ihre
+Verdampfungsentropien liegen zwischen \SI{\val{s42-tr-min}}{\joule\per\kelvin\per\mole} und
+\SI{\val{s42-tr-max}}{\joule\per\kelvin\per\mole}, im Mittel bei
+\SI{\val{s42-tr-mean}}{\joule\per\kelvin\per\mole}. Dass viele Flüssigkeiten beim Sieden etwa dieselbe
+Entropie gewinnen, ist die \term{Troutonsche Regel}. Nach Gl.~\ref{eq-ch04-ent-trs} macht sie aus einem
+Siedepunkt eine Abschätzung der Verdampfungsenthalpie,
+$\Delta_\mathrm{vap}H\approx(\SI{\val{s42-tr-mean}}{\joule\per\kelvin\per\mole})\times T_\mathrm{trs}$.
+Einen Siedepunkt misst man mit einem Thermometer und einigen Millilitern Flüssigkeit, eine
+Verdampfungsenthalpie braucht ein Kalorimeter; die Regel liefert also eine schnelle Abschätzung für ein
+neu hergestelltes Lösungsmittel oder eine Flüssigkeit, die nie untersucht wurde. Ein plausibles Bild für diese Regelmäßigkeit: Bei Flüssigkeiten, die bei ähnlichen Temperaturen sieden, verwandelt das Sieden bei \val{s42-atm}~atm eine Flüssigkeit aus dicht gepackten Molekülen in einen Dampf mit etwa demselben Volumen pro Molekül. Jedes Molekül gewinnt dann eine ähnliche Zahl von Orten.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch04_02_trouton}{\val{s42-fig-tr-alt}}{\val{s42-fig-tr-long}}
+  \caption{Flüssigkeiten ohne Wasserstoffbrücken, die nahe oder oberhalb der Raumtemperatur sieden,
+  gewinnen beim Sieden nahezu dieselbe Entropie, während Flüssigkeiten mit Wasserstoffbrücken mehr
+  gewinnen und Carbonsäuren sowie Flüssigkeiten, die weit unterhalb der Raumtemperatur sieden,
+  weniger. Aufgetragen ist die Verdampfungsentropie am Normalsiedepunkt (\val{s42-atm}~atm),
+  berechnet als $\Delta_\mathrm{vap}H/T_\mathrm{trs}$ aus gemessenen Verdampfungsenthalpien. Kreise
+  stehen für Flüssigkeiten ohne Wasserstoffbrücken mit Siedepunkten zwischen
+  \SI{\val{s42-tr-Tblo}}{\kelvin} und \SI{\val{s42-tr-Tbhi}}{\kelvin}, Quadrate für Flüssigkeiten
+  mit Wasserstoffbrücken. Dreiecke stehen für Essig- und Ameisensäure, Rauten für Flüssigkeiten, die
+  unterhalb von \SI{\val{s42-tr-coldmax}}{\kelvin} sieden. Die gepunktete Linie markiert den
+  Mittelwert der Kreise.}
+  \label{fig-ch04-ent-trouton}
+\end{figure}
+
+\begin{quick}
+Octan, das nicht zu den Flüssigkeiten von Abbildung~\ref{fig-ch04-ent-trouton} gehört, siedet bei
+\SI{\val{s42-qe-Tb}}{\kelvin}. Nach der Troutonschen Regel ist
+$\Delta_\mathrm{vap}H\approx\SI{\val{s42-tr-mean}}{\joule\per\kelvin\per\mole}\times\SI{\val{s42-qe-Tb}}{\kelvin}$
+${}=\SI{\val{s42-qe-est}}{\kilo\joule\per\mole}$. Gemessen wurden
+\SI{\val{s42-qe-meas}}{\kilo\joule\per\mole}, ein Unterschied von \val{s42-qe-pct}\,\%.
+\end{quick}
+
+Die Flüssigkeiten mit Wasserstoffbrücken liegen deutlich über der Regel
+(Abbildung~\ref{fig-ch04-ent-trouton}): Wasser bei \SI{\val{s42-tr-w-dS}}{\joule\per\kelvin\per\mole}
+und Ethanol bei \SI{\val{s42-tr-etoh-dS}}{\joule\per\kelvin\per\mole}. In diesen Flüssigkeiten halten
+Wasserstoffbrücken benachbarte Moleküle in bestimmten Orientierungen fest, sodass die Flüssigkeit
+weniger zugängliche Anordnungen hat als eine Flüssigkeit ohne Wasserstoffbrücken mit derselben Dichte.
+Der Dampf ist in beiden Fällen weitgehend gleich, und das Sieden eröffnet daher der Flüssigkeit mit
+Wasserstoffbrücken mehr Mikrozustände. Ammoniak, dessen Wasserstoffbrücken schwächer sind als die des
+Wassers und dessen Moleküle weniger davon bilden, liegt zwischen Wasser und den Flüssigkeiten, die der
+Regel folgen. Das ist keine Aussage, die Flüssigkeit sei in irgendeinem vagen Sinn „geordneter“,
+sondern eine Zählung der Anordnungen, die durch die Wasserstoffbrücken ausgeschlossen sind.
+
+Essig- und Ameisensäure liegen mit \SI{\val{s42-tr-ace-dS}}{\joule\per\kelvin\per\mole} und
+\SI{\val{s42-tr-form-dS}}{\joule\per\kelvin\per\mole} weit unter der Regel. Ihre Moleküle bilden Paare,
+die von zwei Wasserstoffbrücken zusammengehalten werden, und am Siedepunkt besteht der Dampf noch
+größtenteils aus solchen Paaren. Ein Mol der Flüssigkeit ergibt daher weit weniger als ein Mol
+unabhängiger Teilchen im Dampf, und weniger Teilchen gewinnen weniger Orte. Weil die Paare das Sieden
+überstehen, braucht die Flüssigkeit auch weniger Enthalpie zum Sieden.
+
+Auch die Flüssigkeiten, die weit unterhalb der Raumtemperatur sieden, bleiben hinter der Regel zurück.
+Stickstoff gewinnt nur \SI{\val{s42-tr-n2-dS}}{\joule\per\kelvin\per\mole}, Argon und Methan kaum mehr.
+Der größte Teil der Abweichung stammt vom Dampf.
+Bei \val{s42-atm}~atm ist das Volumen eines Mols Dampf proportional zu seiner Temperatur, sodass
+Stickstoffdampf bei \SI{\val{s42-tr-n2-Tb}}{\kelvin} nur das \val{s42-tr-vratio}-Fache des Volumens pro
+Mol einnimmt, das Benzoldampf bei \SI{\val{s42-tr-bz-Tb}}{\kelvin} füllt. Ließe man den Stickstoffdampf bei
+konstanter Temperatur auf dieses größere Volumen expandieren, so käme nach Gl.~\ref{eq-ch04-ent-iso}
+der Betrag
+$R\ln(\val{s42-tr-bz-Tb}/\val{s42-tr-n2-Tb})=\SI{\val{s42-tr-n2-corr}}{\joule\per\kelvin\per\mole}$
+hinzu, was Stickstoff auf \SI{\val{s42-tr-n2-adj}}{\joule\per\kelvin\per\mole} bringt.
+Dieselbe Korrektur bringt auch Argon und Methan nahe an die Flüssigkeiten, die der Regel folgen.
+Wasserstoff und Helium bleiben mit \SI{\val{s42-tr-h2-dS}}{\joule\per\kelvin\per\mole} und
+\SI{\val{s42-tr-he-dS}}{\joule\per\kelvin\per\mole} viel weiter zurück; leichte Moleküle, die bei
+wenigen Kelvin sieden, sind ein Sonderfall, den die statistische Behandlung in Kapitel~25 erklärt.
+
+\subsection{Gesamtentropieänderung irreversibler Vorgänge}
+
+Um zu entscheiden, ob eine physikalische Zustandsänderung von selbst abläuft, addieren wir die
+Entropieänderung der Umgebung zu der des Systems. Der Anteil des Systems ergibt sich aus einem
+reversiblen Weg zwischen seinem Anfangs- und Endzustand, wie in jedem bisherigen Beispiel. Ist die
+Umgebung groß genug, um ihre Temperatur zu behalten, so ändert sie ihre Entropie um
+$\Delta S_\mathrm{Umg}=q_\mathrm{Umg}/T$, wobei $q_\mathrm{Umg}=-q$ die Wärme ist, die sie vom System
+erhält (Gl.~\ref{eq-ch04-spo-sur}).
+Ein Vorgang läuft von selbst ab, wenn $\Delta S_\mathrm{ges}=\Delta S+\Delta S_\mathrm{Umg}>0$ ist.
+
+\begin{misconception}
+\textit{Man meint leicht, dass die Entropie eines Systems bei jedem spontanen Vorgang zunehmen muss.}
+Die Tasse aus Beispiel~\ref{ex-ch04-spo-coffee}, \SI{\val{s42-cf-m}}{\gram} Kaffee bei
+\SI{\val{s42-cf-Thc}}{\degreeCelsius} (\SI{\val{s42-cf-Th}}{\kelvin}), kühlt sich von selbst auf die
+\SI{\val{s42-cf-Tcc}}{\degreeCelsius} (\SI{\val{s42-cf-Tc}}{\kelvin}) des Raums ab. Behandeln wir den
+Kaffee als Wasser mit einer Wärmekapazität von
+$\SI{\val{s42-cf-m}}{\gram}\times\SI{\val{s42-cpw-g}}{\joule\per\kelvin\per\gram}$
+${}=\SI{\val{s42-cf-C}}{\kilo\joule\per\kelvin}$, so ergibt Gl.~\ref{eq-ch04-ent-heat} den Wert
+$\Delta S=\SI{\val{s42-cf-C}}{\kilo\joule\per\kelvin}\times\ln(\val{s42-cf-Tc}/\val{s42-cf-Th})$
+${}=\SI{\val{s42-cf-dS}}{\joule\per\kelvin}$, eine Abnahme. Der Kaffee gibt
+\SI{\val{s42-cf-q}}{\kilo\joule} Wärme an den Raum ab, und der Raum, der bei
+\SI{\val{s42-cf-Tc}}{\kelvin} bleibt, gewinnt
+$\Delta S_\mathrm{Umg}=\SI{\val{s42-cf-Ssur}}{\joule\per\kelvin}$. Die Summe,
+$\Delta S_\mathrm{ges}=+\SI{\val{s42-cf-Stot}}{\joule\per\kelvin}$, ist positiv, weil der Raum die
+Wärme bei einer niedrigeren Temperatur erhält als bei jeder, bei der der Kaffee sie abgegeben hat. Der
+zweite Hauptsatz verlangt eine Zunahme der Gesamtentropie, nicht der Entropie jedes Teils.
+\end{misconception}
+
+Die Gesamtentropie kann selbst dann steigen, wenn überhaupt keine Wärme das System verlässt. Gießen wir
+in einem wärmeisolierten Becher \SI{\val{s42-mx-m}}{\gram} Wasser bei \SI{\val{s42-cf-Th}}{\kelvin}
+auf \SI{\val{s42-mx-m}}{\gram} bei \SI{\val{s42-cf-Tc}}{\kelvin}, so stellt sich bei den beiden gleichen
+Portionen die mittlere Temperatur \SI{\val{s42-mx-Tf}}{\kelvin}
+(\SI{\val{s42-mx-Tfc}}{\degreeCelsius}) ein, und \SI{\val{s42-mx-q}}{\kilo\joule} Wärme gehen von der
+heißen Portion auf die kalte über. Nach Gl.~\ref{eq-ch04-ent-heat} ändert das heiße Wasser seine
+Entropie um \SI{\val{s42-mx-hot}}{\joule\per\kelvin} und das kalte um
+\SI{\val{s42-mx-cold}}{\joule\per\kelvin}, also ist
+$\Delta S_\mathrm{ges}=+\SI{\val{s42-mx-tot}}{\joule\per\kelvin}$.
+Dieselbe Wärme verlässt das heiße Wasser bei einer höheren Temperatur als der, bei der sie in das kalte
+Wasser eintritt, und nach Gl.~\ref{eq-ch04-ent-def} entzieht daher jedes Joule der heißen Portion
+weniger Entropie, als es der kalten zufügt.
+
+Das Erwärmen mit einer einzigen heißen Quelle erzeugt auf dieselbe Weise Entropie. Wird ein Mol
+flüssiges Wasser durch Kontakt mit einem Bad, das auf \SI{\val{s42-ht-Tf}}{\kelvin} gehalten wird, von
+\SI{\val{s42-ht-Ti}}{\kelvin} auf \SI{\val{s42-ht-Tf}}{\kelvin} erwärmt, so gewinnt das Wasser
+\SI{\val{s42-ht-const}}{\joule\per\kelvin}, wie oben für jede Art des Erwärmens gefunden. Das Bad gibt
+$q=C_p\Delta T=\SI{\val{s42-hb-q}}{\kilo\joule}$ bei \SI{\val{s42-ht-Tf}}{\kelvin} ab und ändert daher
+seine Entropie um \SI{\val{s42-hb-Ssur}}{\joule\per\kelvin}. Die Gesamtentropie steigt um
+\SI{\val{s42-hb-tot}}{\joule\per\kelvin}. Das Wasser reversibel zu erwärmen, würde eine lange Reihe von Bädern verlangen, jedes nur infinitesimal wärmer als das Wasser im jeweiligen Stadium. Jede Wärmeportion
+verließe dann ein Bad bei der Temperatur, bei der sie in das Wasser eintritt, und die Summe wäre null.
+Ein Wasserkessel über einer Gasflamme, weit heißer als jedes solche Bad, erzeugt noch mehr Entropie.
+
+Das Gefrieren von unterkühltem Wasser läuft von selbst ab, obwohl die Entropie des Wassers sinkt, und
+folgt demselben Muster: Die Umgebung erhält die beim Gefrieren freigesetzte Wärme bei der tiefen
+Temperatur. Die Vertiefungsaufgaben am Ende des Kapitels rechnen diesen Fall durch. Bei jeder irreversiblen
+Zustandsänderung dieses Abschnitts ist die Gesamtentropie gestiegen, bei jeder reversiblen ist sie
+konstant geblieben; Abschnitt~\ref{sec-ch04-carnot} macht aus dieser Beobachtung eine allgemeine
+Aussage über jeden Vorgang.

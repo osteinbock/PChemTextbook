@@ -1,0 +1,152 @@
+{
+  "checker": "numbers",
+  "section": "17.1",
+  "status": "complete (2026-11-15). compute/ch17/ch17_01.py rerun on a scratch copy (python -I): output identical to SB/compute/out/ch17_01.tex (163 lines), all asserts pass. Every \\val key used exists; 17 written keys are unused (harmless). Every printed value recomputed from the registry and, where a step prints its inputs, from the printed inputs. Registry: the writer added no values; every key used was checked against its stored source fields (CODATA 2022 constants, ASD H I and D I levels, ASD Balmer lines, ASD ionization energies, NASA visible range, history.balmer-hydrogen-lines-1885). Registry-check findings: N2 handled (H-D only through the two limits, 29.84 cm-1 measured = 29.84 predicted; Halpha-Dalpha shift 0.18 nm printed only as computed from the masses; D Balmer alpha key not used; n = 2, 3 levels are all-level centroids), N4 (no A values), N5 (H, D limits and He II, Li III, Be IV called NIST's evaluated values, never measured), N11 (IE in eV from the eV table, cm-1 table not read, asserted equal). Writer's 4/R_H = 364.71 nm is correct (364.7054); the registry note's 364.70 is a truncation. Shared values: hbar, hc and k_BT are not printed (only ratios to k_BT, 1100 and 400, consistent with 25.7 meV); 436.0 kJ/mol and 96.485 kJ/mol per eV as in 0.1; E(3)-E(2) 1.89 eV and E(2) -3.40 eV as in 13.3; Balmer constant: 17.1's 'a fit to air wavelengths gives a constant smaller by about 3 parts in 10^4' agrees with 13.3's lambda_inf = 364.600 nm (air) against 364.705 nm (2.9e-4), and R_H = 109,677.6 cm-1 agrees with 13.3's 4/lambda_inf = 1.097e5 cm-1 to its four figures. si_comma_check: 0 hits. Split display lines checked in book_print.pdf pp. 13-18 and 22 (Hamiltonian, radial equation, Derivation lines, E_h, Example 17.1 product and 1/n2^2): every factor kept.",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d",
+    "work/ch17/17-01/packet.md": "a85781c6c647d04a70cd4f87cc63dac2c0a3d6954f7aa431f266eb32626b1a1c"
+  },
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s171/src/ch17_01.tex",
+      "line": 277,
+      "quote": "gives $(\\mu/m_\\mathrm{e})hcR_\\infty=\\SI{\\val{s171-hcRH-eV}}{\\electronvolt}$ ... NIST's evaluated value is \\SI{\\val{s171-IE-H}}{\\electronvolt}, larger by \\val{s171-IE-excess5} parts in $10^5$",
+      "problem": "The printed result does not follow from the printed inputs. The page shows 13.5983 eV and 13.5984 eV, which differ by 0.7 parts in 10^5, not 1.1; and the printed inputs mu/m_e = 0.99946 and hcR_inf = 13.6057 eV multiply to 13.59835, which rounds to 13.5984, the same as NIST's value. The 1.1 (true 1.08e-5) needs about eight figures in eV. The same 1.1 is quoted again at lines 393 and 496.",
+      "rule": "agents/checker_numbers.md; packet §2 (printed results follow from printed inputs; print a difference rather than two many-figure numbers)",
+      "suggested_fix": "Make the comparison in cm-1, where the digits already exist: IE = 109,678.77 cm-1 (s171-IE-H-cm) against R_H = 109,677.58 cm-1 (print R_H to two decimals here), a difference of 1.19 cm-1 (s171-IE-minus-RH-cm, already computed), 1.1 parts in 10^5 (checked: 1.08 from the two printed values). Or print both eV values to eight figures (13.598287 and 13.598435).",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s171/src/ch17_01.tex",
+      "line": 376,
+      "quote": "Lyman $\\alpha$ ($2\\to1$) & \\val{s171-tab-lya-f} & \\val{s171-tab-lya-l} & \\val{s171-tab-lya-d}",
+      "problem": "Table 17.1's last column does not follow from its printed wavelengths: 121.568/121.567 gives 0.8 (printed 1.1), 102.573/102.572 gives 1.0 (printed 1.2), 434.173/434.168 gives 1.2 (printed 1.1), 410.294/410.289 gives 1.2 (printed 1.1). With three decimals the Lyman differences are one unit in the last digit. The same applies, more mildly, to the opening (656.47 against 656.46 nm reads as 1.5 parts in 10^5).",
+      "rule": "agents/checker_numbers.md; packet §2 (printed results follow from printed inputs)",
+      "suggested_fix": "Print lambda_calc and lambda_meas to four decimals (0.1 pm): 121.5684/121.5671, 102.5734/102.5722, 656.4696/656.4610, 486.2738/486.2680, 434.1730/434.1682, 410.2935/410.2891; recomputed from these, the column rounds to the printed 1.1, 1.2, 1.3, 1.2, 1.1, 1.1 (checked). Add an assert in the script that the column follows from the printed cells.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s171/src/ch17_01.tex",
+      "line": 439,
+      "quote": "NIST's evaluated values, \\SI{\\val{s171-ie-he}}{\\electronvolt}, \\SI{\\val{s171-ie-li}}{\\electronvolt} and \\SI{\\val{s171-ie-be}}{\\electronvolt}, are \\val{s171-ratio-he}, \\val{s171-ratio-li} and \\val{s171-ratio-be} times hydrogen's",
+      "problem": "The Li2+ ionization energy prints as 122.45 eV here and as 122.454 eV in P17.3 (s171-p3-ie), the same value two ways in one section. The ratio 9.0050 does not follow from the printed 122.45 eV and 13.5984 eV (they give 9.0047); 217.72 eV gives 16.0107 against the printed 16.0106.",
+      "rule": "agents/checker_numbers.md (printed results follow from printed inputs; one value, one printed form)",
+      "suggested_fix": "Print the three energies to six figures, 54.4178, 122.454 and 217.719 eV (sig(..., 6)); divided by 13.5984 they give the printed 4.0018, 9.0050 and 16.0106 (checked), and Li2+ then matches P17.3.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s171/src/ch17_01.tex",
+      "line": 212,
+      "quote": "It equals \\SI{\\val{s171-a0-pm}}{\\pico\\metre}",
+      "problem": "The Bohr radius prints as 52.9 pm (also line 34), while Section 13.4 prints it as 52.92 pm (book/compute/out/ch13_04.tex, s134-p5-a0, in the practice item prc-ch13-mat-bohr). Sections 14.2 (final) and 14.4 (draft) print 52.9 pm, and the packet's Chapter 17 rule says a0 = 52.9 pm, so the book is already split; 17.1, where a0 is defined, is the natural place to settle the printed form.",
+      "rule": "orchestrator brief (values shared with Chapters 0-16 print the same way: the Bohr radius 52.92 pm in 13.4)",
+      "suggested_fix": "At the definition (Eq. 17.3, line 212) print a0 = 52.92 pm (sig(a0_pm, 4)), matching 13.4, and keep 52.9 pm where it is used as a size; or the editor settles one form book-wide and changes 13.4.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s171/src/ch17_01.tex",
+      "line": 399,
+      "quote": "listed at \\SI{\\val{s171-ex-air}}{\\nano\\metre} in air",
+      "problem": "Example 17.1 lists the blue-green line at 486.13 nm in air (ASD shell-row Ritz value); Section 13.3 lists the same line at 486.136 nm in air (its Balmer table, the strongest fine-structure component) and 486.1 nm in its prose. A reader comparing the two sees two 'listed' air values for one line. The Your turn line, 434.05 nm, agrees with 13.3's 434.046. Only the vacuum value enters the calculation.",
+      "rule": "orchestrator brief (shared values print the same way)",
+      "suggested_fix": "Print the air values to 0.1 nm (486.1 and 434.0 nm), which agree with 13.3's prose values, since the air value is only an identifier here.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s171/src/ch17_01.tex",
+      "line": 325,
+      "quote": "The Balmer lines start at \\SI{\\val{s171-ha-formula}}{\\nano\\metre} in the red and end at \\SI{\\val{s171-lim-ba1}}{\\nano\\metre}",
+      "problem": "Section 13.3 puts the series limit at 364.6 nm (fitted to air wavelengths); this sentence puts the Balmer limit at 364.7 nm without saying vacuum, and the air-against-vacuum explanation comes 30 lines later. A reader who remembers 13.3's 364.6 nm meets an unexplained 0.1 nm change.",
+      "rule": "packet §2 (Vacuum and air: say which)",
+      "suggested_fix": "Add 'in vacuum' to this sentence (for example, 'end at 364.7 nm in vacuum').",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s171/src/ch17_01_practice.tex",
+      "line": 42,
+      "quote": "(b) Compare the result with $m_\\mathrm{e}/m_\\mathrm{p}=\\val{s171-me-over-mp-m}\\times10^{\\val{s171-me-over-mp-e}}$",
+      "problem": "C17.2 gives m_e/m_p = 5.446e-4 (four figures), but the solution compares the result 5.4433e-4 with 5.4462e-4 and reports 0.053%. A student who uses the value the item gives gets 0.050%.",
+      "rule": "agents/checker_numbers.md (each solution answers its item as worded, with the same numbers)",
+      "suggested_fix": "Give 5.4462e-4 in the item (keys s171-c2-acc-m/-e), or compute the percentage in the solution from the item's 5.446e-4.",
+      "confidence": "high"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s171/src/ch17_01.tex",
+      "line": 341,
+      "quote": "the lines that end on $n=1$ lie in the ultraviolet and those that end on $n=2$ mostly in the visible",
+      "problem": "Panel (b) draws the Balmer lines up to n2 = 40: 38 lines, of which 7 lie in the shaded visible range (s171-f2-nvis) and 31 in the near ultraviolet, as the long description says. 'Mostly in the visible' contradicts the count in the figure (true only of the first, strongest lines).",
+      "rule": "style_guide.md §11 (caption states the finding the figure shows)",
+      "suggested_fix": "'... and those that end on n = 2 start in the visible' or '... the first seven of those that end on n = 2 in the visible'.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N9",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s171/compute/ch17/ch17_01.py",
+      "line": 16,
+      "quote": "The line comparisons (formula against levels) use the H shell rows; the script also computes the all-level centroids of n = 2 and 3",
+      "problem": "The docstring is stale: the code (lines 142-146) uses the all-level centroids for n = 2, 3 and the shell rows only for n >= 4, as the writer note says. Related N2-type mix: the air-vacuum fraction (line 239) divides ASD's Ritz air wavelengths, which ASD computes from the shell rows (Ei = 82259.158), by vacuum wavelengths from the centroids (82259.111); for H alpha that moves the fraction from 2.76e-4 to 2.73e-4. The printed 'about 3 parts in 10^4' does not change.",
+      "rule": "registry check N2 (compare like with like)",
+      "suggested_fix": "Correct the docstring; compute airfrac with lam_levels(2, n, shell), the levels the Ritz air values come from.",
+      "confidence": "high"
+    },
+    {
+      "id": "N10",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s171/src/ch17_01.tex",
+      "line": 282,
+      "quote": "\\val{s171-IE-kJ}~$\\mathrm{kJ\\,mol^{-1}}$",
+      "problem": "1,312 kJ/mol carries a thousands comma, while the section's other four-digit numbers do not (1100 at line 36; 1875.6, 1458.8 and 4052.3 nm in the C17.3 solution). The packet's Chapter 17 rule puts commas on numbers of 10,000 or more.",
+      "rule": "packet §2 (Rounding: thousands commas for 10,000 or more); formatting.md §7",
+      "suggested_fix": "Print 1312 (apply comma() only from 10,000 up), or comma every four-digit number in the section.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N11",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s171/src/ch17_01.tex",
+      "line": 420,
+      "quote": "\\frac{1}{n_2^2}&=0.25000-\\val{s171-ex-inv}",
+      "problem": "0.25000 is typed in the source. It is exact (1/4 written to the precision of the next term), so it is not a data value, but it is the only typed decimal in the section.",
+      "rule": "CLAUDE.md hard rule 1",
+      "suggested_fix": "Write it through the script (a key such as s171-ex-quarter = 0.25000), or keep it and accept it as a defined number.",
+      "confidence": "low"
+    }
+  ]
+}

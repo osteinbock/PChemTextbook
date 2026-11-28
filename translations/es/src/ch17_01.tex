@@ -1,0 +1,536 @@
+% Capítulo 17, sección 17.1 Niveles de energía y espectro del hidrógeno (traducción al español, 2026-11-24; de book/src/ch17_01.tex, commit 0130b9a0).
+% Cada número llega por \val{s171-...} desde compute/ch17/ch17_01.py.
+\section{Niveles de energía y espectro del hidrógeno}\label{sec-ch17-hydrogen}
+\keyidea{La atracción de Coulomb da a un átomo de un electrón energías que dependen de un solo
+número entero, $E_n\propto-Z^2/n^2$, y cada línea de su espectro es la diferencia entre dos de esos
+niveles.}
+Como mostró la sección~\ref{sec-ch13-discrete}, las líneas visibles del hidrógeno siguen la fórmula
+de Balmer de \val{s171-balmer-year}, en la que el número de onda de cada línea es una diferencia de
+dos términos, $1/2^2-1/n^2$, multiplicada por una constante que hubo que ajustar a las propias líneas.
+La ecuación de Schrödinger de la sección~\ref{sec-ch14-schrodinger} da esa fórmula y explica su
+constante. La atracción de Coulomb entre el electrón y el núcleo da al átomo una escalera de energías
+que dependen de un solo número entero $n$, y cada línea del espectro es la diferencia entre dos
+peldaños de esa escalera.
+
+Esa constante no contiene más que constantes de la naturaleza: la masa y la carga del electrón, la
+constante de Planck, la permitividad del vacío, la velocidad de la luz y, a través de una pequeña
+corrección, la masa del protón. Con ella, la fórmula sitúa la línea roja del hidrógeno en
+\SI{\val{s171-ha-f3}}{\nano\metre} en el vacío. Los niveles de energía que han medido los
+espectroscopistas sitúan la misma línea en \SI{\val{s171-ha-l3}}{\nano\metre}, de modo que los dos
+valores coinciden con una diferencia de aproximadamente \val{s171-ha-ppm5} parte en $10^5$.
+
+\subsection{Un electrón ligado por la ley de Coulomb}
+
+Un átomo de hidrógeno es un protón y un electrón unidos por la atracción eléctrica entre sus cargas
+opuestas. La misma atracción liga el único electrón de los iones $\mathrm{He^+}$ y $\mathrm{Li^{2+}}$,
+y tratamos a la vez todos estos átomos \term{hidrogenoides} (también llamados de tipo
+hidrógeno\index{átomo de tipo hidrógeno|see{hidrogenoide}}), con un núcleo de carga $Ze$. La energía
+potencial del electrón a una distancia $r$ del núcleo es el \term{potencial de Coulomb},
+\begin{equation}
+  V(r)=-\frac{Ze^2}{4\pi\varepsilon_0 r},
+  \label{eq-ch17-hyd-coulomb}
+\end{equation}
+donde $Z$ es el número atómico ($Z=1$ para el hidrógeno), $e$ es la carga elemental y
+$\varepsilon_0$ es la permitividad del vacío. El cero de esta energía corresponde al electrón lejos
+del núcleo, y la energía disminuye sin límite a medida que los dos se acercan. La deducción de esta
+sección halla la longitud natural del átomo, el radio de Bohr $a_0=\SI{\val{s171-a0-pm}}{\pico\metre}$,
+que es aproximadamente el radio de un átomo de hidrógeno en su estado fundamental; a esta distancia,
+la energía potencial del hidrógeno es de \SI{\val{s171-V-a0}}{\electronvolt}.
+
+Por ahora mantenemos el núcleo fijo en el espacio, como si tuviera masa infinita, y escribimos como
+$\mu$ la masa del electrón que se mueve a su alrededor, que para un núcleo fijo es $m_\mathrm{e}$. Un
+núcleo libre de moverse no hace más que reducir ligeramente $\mu$, hasta la masa reducida
+$\val{s171-muH}\,m_\mathrm{e}$ en el hidrógeno, y no cambia ninguna ecuación, como muestra la última
+subsección de esta sección. La ecuación de Schrödinger de la sección~\ref{sec-ch14-schrodinger} para
+el electrón es entonces $\hat{H}\psi=E\psi$, con el hamiltoniano
+\[
+  \hat{H}=-\frac{\hbar^2}{2\mu}\nabla^2+V(r),
+\]
+donde $\nabla^2=\partial^2/\partial x^2+\partial^2/\partial y^2+\partial^2/\partial z^2$, y el primer
+término es el operador de la energía cinética en tres dimensiones.
+
+\begin{mathnote}
+En coordenadas esféricas, un punto queda fijado por tres números, como en la
+sección~\ref{sec-ch16-rotor}. Son su distancia $r$ al origen, el ángulo $\theta$ entre su dirección
+y el eje $z$, y el ángulo $\varphi$ de giro alrededor del eje $z$, medido desde el eje $x$. Con el
+núcleo en el origen, el potencial de Coulomb depende solo de $r$, así que cada esfera alrededor del
+núcleo es una superficie de energía potencial constante. Por eso estas coordenadas se adaptan mejor
+al átomo que $x$, $y$ y $z$, que mezclan la distancia y la dirección.
+\end{mathnote}
+
+Escrito en coordenadas esféricas, $\nabla^2$ se divide en una parte que actúa sobre $r$ y otra que
+actúa solo sobre los ángulos. La parte angular es el operador $\hat{L}^2$ del cuadrado del momento
+angular de la partícula en una esfera (sección~\ref{sec-ch16-rotor}), dividido entre $-\hbar^2r^2$,
+y el hamiltoniano queda
+\begin{eqchain*}
+  \hat{H}&=-\frac{\hbar^2}{2\mu r^2}\,\frac{\partial}{\partial r}
+    \left(r^2\frac{\partial}{\partial r}\right)\eqbreak
+  &\quad+\frac{\hat{L}^2}{2\mu r^2}+V(r).
+\end{eqchain*}
+El primer término es la energía cinética del movimiento de acercamiento y alejamiento respecto del núcleo, y el
+segundo, la del movimiento a su alrededor. La partícula en una esfera no tiene parte radial, porque
+su $r$ es fija. Escribir $\nabla^2$ en coordenadas esféricas es un largo ejercicio de regla de la
+cadena, y damos solo el resultado; para una función solo de $r$, \ref{chl-ch17-hyd-laplacian} lleva
+a cabo ese cambio de coordenadas.
+
+El problema puede resolverse exactamente porque el átomo tiene un solo electrón. La energía
+potencial del electrón depende entonces solo de su distancia al núcleo, y eso permite tratar por
+separado el movimiento hacia el núcleo y el movimiento a su alrededor. En un átomo con un segundo
+electrón, la repulsión entre los dos depende de dónde están ambos, y no se conoce ninguna solución
+exacta de la ecuación de Schrödinger. Por lo tanto, el hidrógeno y los iones de un electrón son los
+únicos átomos cuyas energías se deducen exactamente de la ecuación, y sus soluciones son el modelo
+sobre el que se construye la descripción de todos los demás átomos.
+
+\subsection{Movimiento radial en un potencial efectivo}
+
+Como la energía potencial depende solo de $r$, los ángulos entran en el hamiltoniano únicamente a
+través de $\hat{L}^2$, y de ellos se ocupan los armónicos esféricos $Y_l^{m_l}(\theta,\varphi)$ de la
+sección~\ref{sec-ch16-rotor}. Son las funciones propias de $\hat{L}^2$,
+$\hat{L}^2Y_l^{m_l}=l(l+1)\hbar^2\,Y_l^{m_l}$, con $l=0,1,2,\ldots$. Por eso separamos las variables,
+como para la caja en más de una dimensión (sección~\ref{sec-ch15-tunneling}), y buscamos funciones de
+onda de la forma
+\[
+  \psi(r,\theta,\varphi)=R_{nl}(r)\,Y_l^{m_l}(\theta,\varphi),
+\]
+donde $R_{nl}(r)$ es la función de onda radial, una función solo de la distancia. No es la constante
+de los gases, y sus subíndices son los dos números enteros que la identifican.
+
+Cuando introducimos este producto en $\hat{H}\psi=E\psi$, el operador $\hat{L}^2$ actúa solo sobre
+$Y_l^{m_l}$ y da el número $l(l+1)\hbar^2$. Todos los términos llevan entonces el mismo factor
+$Y_l^{m_l}$, que se cancela, y lo que queda es la \term{ecuación radial},
+\begin{align}
+  &-\frac{\hbar^2}{2\mu r^2}\,\frac{\mathrm{d}}{\mathrm{d}r}
+    \left(r^2\frac{\mathrm{d}R}{\mathrm{d}r}\right)\notag\\
+  &\quad+V_\mathrm{eff}(r)\,R=ER,\notag\\
+  &V_\mathrm{eff}(r)=-\frac{Ze^2}{4\pi\varepsilon_0 r}+\frac{l(l+1)\hbar^2}{2\mu r^2},
+  \label{eq-ch17-hyd-radial}
+\end{align}
+donde $R$ representa $R_{nl}(r)$ y $V_\mathrm{eff}$ es el \term{potencial efectivo}. Las derivadas
+son ahora ordinarias, porque $R$ depende solo de $r$.
+
+\begin{mathnote}
+El potencial efectivo es una suma de dos términos, y su forma se obtiene sumando sus curvas punto
+por punto (figura~\ref{fig-ch17-hyd-veff}). El primero, el término de Coulomb, es negativo y varía
+como $1/r$, por lo que atrae al electrón hacia dentro. El segundo, el término centrífugo, es positivo y
+crece como $1/r^2$, que aumenta más deprisa que $1/r$ cuando $r$ disminuye; por eso, para $l>0$,
+domina cerca del núcleo y la suma tiene un mínimo. El término centrífugo es la energía de rotación
+$L^2/(2I)$ de la partícula en una esfera (sección~\ref{sec-ch16-rotor},
+ec.~\ref{eq-ch16-rot-sphere}), con $L^2=l(l+1)\hbar^2$ y el momento de inercia $I=\mu r^2$.
+\end{mathnote}
+
+En consecuencia, la ecuación~\ref{eq-ch17-hyd-radial} describe una partícula que se mueve a lo largo
+de una sola coordenada, $r$, con la energía potencial $V_\mathrm{eff}(r)$. En sentido estricto, es el
+producto $rR$ el que cumple una ecuación de Schrödinger unidimensional con exactamente este
+potencial. La partícula en una caja y el oscilador armónico planteaban el mismo tipo de problema
+(secciones~\ref{sec-ch15-box} y~\ref{sec-ch15-oscillator}). El movimiento angular no ha
+desaparecido, sino que ha pasado al término centrífugo, donde su energía depende solo de $l$. La
+misma separación sirve para cualquier energía potencial que dependa solo de la distancia, y solo
+cambiaría la ecuación radial. En la ecuación~\ref{eq-ch17-hyd-radial} no aparece
+$m_l$. La energía no puede depender de cómo esté orientado el momento
+angular, porque alrededor de un átomo aislado ninguna dirección del espacio es especial.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch17_01_veff}{\val{s171-f1-alt}}{\val{s171-f1-long}}
+  \caption{El término centrífugo mantiene alejado del núcleo a un electrón con momento angular. Las
+  curvas son el potencial efectivo del hidrógeno con el núcleo fijo, calculado con la ecuación~\ref{eq-ch17-hyd-radial}. Se representa en función de la distancia en
+  unidades del radio de Bohr $a_0$. La
+  curva continua es para $l=0$ y contiene solo el término de Coulomb. La discontinua es para $l=1$ y la
+  de trazo y punto, para $l=2$. La curva punteada es el término centrífugo para $l=1$, y al sumarlo a la
+  curva continua se obtiene la discontinua.}
+  \label{fig-ch17-hyd-veff}
+\end{figure}
+
+Las tres curvas de la figura~\ref{fig-ch17-hyd-veff} muestran el efecto del término centrífugo. Para
+$l=0$ no existe, y el electrón siente el pozo de Coulomb desnudo, que no tiene fondo en el núcleo.
+Para $l=1$, el pozo adquiere una pared cerca del núcleo y tiene su mínimo, de
+\SI{\val{s171-f1-min1}}{\electronvolt}, en $r=2a_0$, mientras que para $l=2$ el mínimo es menos
+profundo, de \SI{\val{s171-f1-min2}}{\electronvolt}, y queda todavía más lejos. Cuanto mayor es el
+momento angular del electrón, más lejos del núcleo se levanta la pared centrífuga.
+
+\subsection{Energías que varían como uno entre \texorpdfstring{$n$}{n} al cuadrado}
+
+La energía más baja debería corresponder al estado sin movimiento angular, $l=0$, porque para él el
+término centrífugo se anula y el electrón se sitúa en lo más hondo del pozo. Lejos del núcleo, los
+dos términos del potencial efectivo se desvanecen. El término cinético contiene
+$(1/r^2)\,\mathrm{d}(r^2\,\mathrm{d}R/\mathrm{d}r)/\mathrm{d}r$
+${}=\mathrm{d}^2R/\mathrm{d}r^2+(2/r)\,\mathrm{d}R/\mathrm{d}r$, cuya segunda parte también se
+desvanece, y la ecuación radial tiende a $-(\hbar^2/(2\mu))\,\mathrm{d}^2R/\mathrm{d}r^2=ER$. Para una
+energía negativa, su solución es una exponencial que decae con la distancia, como dentro de la pared
+de la sección~\ref{sec-ch15-tunneling}. Por eso suponemos que el estado fundamental es una
+exponencial en todas partes y comprobamos la suposición por sustitución.
+
+\begin{derivation}{El estado fundamental por sustitución}
+\label{der-ch17-hyd-ground}
+Suponemos el potencial de Coulomb de la ecuación~\ref{eq-ch17-hyd-coulomb}, una partícula de masa
+$\mu$ y $l=0$, de modo que el potencial efectivo de la ecuación~\ref{eq-ch17-hyd-radial} se reduce
+al término de Coulomb. La función radial de prueba es $R=\mathrm{e}^{-r/a}$, con una longitud $a$
+todavía desconocida. Un factor constante delante se cancelaría en todos los términos, así que lo
+omitimos.
+
+La ecuación radial necesita la primera derivada de $R$ y la derivada de
+$r^2\,\mathrm{d}R/\mathrm{d}r$. Por la regla de la cadena (ec.~\ref{eq-ch00-clc-chain}), la
+derivada de $\mathrm{e}^{-r/a}$ es la exponencial multiplicada por la derivada de su exponente, así
+que
+\begin{align*}
+  \frac{\mathrm{d}R}{\mathrm{d}r}&=-\frac{1}{a}\,\mathrm{e}^{-r/a},\\
+  r^2\frac{\mathrm{d}R}{\mathrm{d}r}&=-\frac{r^2}{a}\,\mathrm{e}^{-r/a}.
+\end{align*}
+La regla del producto de la sección~\ref{sec-ch00-calculus} deriva sucesivamente el factor $-r^2/a$
+y la exponencial, y suma los dos resultados:
+\begin{align*}
+  \frac{\mathrm{d}}{\mathrm{d}r}\left(r^2\frac{\mathrm{d}R}{\mathrm{d}r}\right)
+  &=-\frac{2r}{a}\,\mathrm{e}^{-r/a}\\
+  &\quad+\left(-\frac{r^2}{a}\right)\left(-\frac{1}{a}\right)\mathrm{e}^{-r/a}\\
+  &=\left(-\frac{2r}{a}+\frac{r^2}{a^2}\right)\mathrm{e}^{-r/a}.
+\end{align*}
+Dividiendo entre $r^2$ y multiplicando por $-\hbar^2/(2\mu)$ se obtiene el término cinético de la
+ecuación~\ref{eq-ch17-hyd-radial}, y al añadir el término de Coulomb la ecuación radial queda
+\begin{eqchain*}
+  &\left(\frac{\hbar^2}{\mu ar}-\frac{\hbar^2}{2\mu a^2}
+    -\frac{Ze^2}{4\pi\varepsilon_0 r}\right)\mathrm{e}^{-r/a}\eqbreak
+  &\quad=E\,\mathrm{e}^{-r/a}.
+\end{eqchain*}
+Una exponencial nunca vale cero, así que dividimos ambos lados entre $\mathrm{e}^{-r/a}$ y agrupamos
+los términos en $1/r$:
+\[
+  \left(\frac{\hbar^2}{\mu a}-\frac{Ze^2}{4\pi\varepsilon_0}\right)\frac{1}{r}
+  -\frac{\hbar^2}{2\mu a^2}=E.
+\]
+El lado derecho es una constante, mientras que el término en $1/r$ cambia con la distancia. La
+ecuación puede cumplirse para todo $r$ solo si el paréntesis se anula,
+$\hbar^2/(\mu a)=Ze^2/(4\pi\varepsilon_0)$, de modo que la longitud debe ser
+\[
+  a=\frac{4\pi\varepsilon_0\hbar^2}{\mu Ze^2}.
+\]
+Los términos constantes dan entonces la energía,
+$E=-\hbar^2/(2\mu a^2)$ ${}=-(1/(2a))\,\hbar^2/(\mu a)$. Al sustituir $\hbar^2/(\mu a)$ por
+$Ze^2/(4\pi\varepsilon_0)$, se convierte en
+\[
+  E=-\frac{Ze^2}{8\pi\varepsilon_0 a}.
+\]
+Las unidades son coherentes. Como un farad es un coulomb al cuadrado por joule, $\varepsilon_0$
+se expresa en $\mathrm{C^2\,J^{-1}\,m^{-1}}$, así que $e^2/(\varepsilon_0a)$ resulta en
+$\mathrm{C^2}/(\mathrm{C^2\,J^{-1}\,m^{-1}}\times\mathrm{m})=\mathrm{J}$, una energía.
+\end{derivation}
+
+Para el hidrógeno con el núcleo fijo, $Z=1$ y $\mu=m_\mathrm{e}$, la longitud de la deducción es el
+\term{radio de Bohr},
+\begin{equation}
+  a_0=\frac{4\pi\varepsilon_0\hbar^2}{m_\mathrm{e}e^2}=\frac{\varepsilon_0h^2}{\pi m_\mathrm{e}e^2},
+  \label{eq-ch17-hyd-a0}
+\end{equation}
+donde la segunda forma usa $\hbar=h/(2\pi)$. Vale \SI{\val{s171-a0-pm}}{\pico\metre}, la distancia a
+la que la función de onda del estado fundamental ha caído a $1/\mathrm{e}$ de su valor en el núcleo.
+La energía del estado fundamental del hidrógeno con el núcleo fijo es entonces
+$E=-e^2/(8\pi\varepsilon_0a_0)$, la mitad de la energía de Coulomb a la distancia $a_0$. Al
+introducir la segunda forma de $a_0$ se ve qué constantes la fijan:
+\begin{eqchain*}
+  E&=-\frac{e^2}{8\pi\varepsilon_0}\times\frac{\pi m_\mathrm{e}e^2}{\varepsilon_0h^2}\eqbreak
+  &=-\frac{m_\mathrm{e}e^4}{8\varepsilon_0^2h^2}=-hcR_\infty,
+\end{eqchain*}
+donde el último paso multiplica y divide por $hc$, y la \term{constante de Rydberg}
+\begin{equation}
+  R_\infty=\frac{m_\mathrm{e}e^4}{8\varepsilon_0^2h^3c}
+  \label{eq-ch17-hyd-rinf}
+\end{equation}
+es un número de onda, \val{s171-Rinf-cm}~$\mathrm{cm^{-1}}$. Por lo tanto, el estado fundamental del
+hidrógeno con el núcleo fijo está en $-hcR_\infty=\SI{\val{s171-E1-fixed}}{\electronvolt}$, una
+energía formada únicamente por la masa y la carga del electrón, la constante de Planck, la
+permitividad del vacío y la velocidad de la luz.
+
+El tamaño del átomo es un compromiso entre dos energías. Para la exponencial de la deducción con
+cualquier longitud $a$, la energía cinética media es $\hbar^2/(2\mu a^2)$ y la energía potencial
+media es $-Ze^2/(4\pi\varepsilon_0a)$; ambos resultados salen de integrales que no mostramos. Acercar
+el electrón al núcleo reduce su energía potencial, pero aumenta más deprisa su energía cinética,
+porque una función de onda confinada en una región más pequeña debe curvarse más bruscamente
+(sección~\ref{sec-ch14-schrodinger}). La suma de las dos es mínima donde su pendiente es cero, la
+condición que localizó el máximo de la sección~\ref{sec-ch01-speeds}. Por la regla de la potencia
+(sección~\ref{sec-ch00-calculus}),
+\begin{align*}
+  E(a)&=\frac{\hbar^2}{2\mu a^2}-\frac{Ze^2}{4\pi\varepsilon_0a},\\
+  \frac{\mathrm{d}E}{\mathrm{d}a}&=-\frac{\hbar^2}{\mu a^3}+\frac{Ze^2}{4\pi\varepsilon_0a^2}=0.
+\end{align*}
+Multiplicando por $a^3$ se obtiene $\hbar^2/\mu=Ze^2a/(4\pi\varepsilon_0)$, de donde
+$a=4\pi\varepsilon_0\hbar^2/(\mu Ze^2)$, la longitud que halló la deducción. Con esta longitud,
+$Ze^2/(4\pi\varepsilon_0a)$ es igual a $\hbar^2/(\mu a^2)$, por lo que la energía potencial media es,
+en valor absoluto, el doble de la energía cinética media, y su suma es la energía
+$-\hbar^2/(2\mu a^2)$ de la deducción.
+
+Más allá del estado fundamental, un tratamiento completo de la ecuación radial, que no reproducimos,
+encuentra soluciones aceptables solo para las energías
+\begin{equation}
+  E_n=-\frac{Z^2\mu}{m_\mathrm{e}}\,\frac{hcR_\infty}{n^2},
+  \label{eq-ch17-hyd-energy}
+\end{equation}
+donde $n=1,2,3,\ldots$. Para $n=1$, $Z=1$ y $\mu=m_\mathrm{e}$, da la energía $-hcR_\infty$ que
+acabamos de hallar. La condición que selecciona estas energías es la misma que cuantizó el oscilador
+armónico (sección~\ref{sec-ch15-oscillator}). Para cualquier otra energía negativa, la solución de
+la ecuación~\ref{eq-ch17-hyd-radial} crece sin límite lejos del núcleo y no puede normalizarse
+(sección~\ref{sec-ch14-born}). Las soluciones que quedan son exponenciales multiplicadas por
+polinomios en $r$, y \ref{chl-ch17-hyd-substitution} comprueba una de ellas para $n=2$.
+
+La energía depende solo de $n$ y no de $l$, aunque $l$ aparece en la ecuación radial y los pozos de
+la figura~\ref{fig-ch17-hyd-veff} tienen profundidades distintas. Es una propiedad especial del
+potencial en $1/r$, y permite que varios estados angulares compartan cada valor de $n$, como cuenta
+la sección~\ref{sec-ch17-orbitals}.
+
+Las energías de la ecuación~\ref{eq-ch17-hyd-energy} forman una escalera cuyos peldaños se apiñan,
+desde abajo, hacia el cero. Para el hidrógeno, el peldaño más bajo está en
+\SI{\val{s171-E1}}{\electronvolt}. El salto de $n=1$ a $n=2$ es de
+\SI{\val{s171-E2-E1}}{\electronvolt}, mientras que el de $n=2$ a $n=3$ es solo de
+\SI{\val{s171-E3-E2}}{\electronvolt}. Por encima de cero se permite cualquier energía, porque un
+electrón libre puede llevar cualquier energía cinética.
+
+El valor absoluto de la energía de Coulomb a la distancia $a_0$ es una unidad natural de energía
+para los electrones de los átomos, el \term{hartree},
+\begin{eqchain*}
+  E_\mathrm{h}&=\frac{e^2}{4\pi\varepsilon_0a_0}=2hcR_\infty\eqbreak
+  &=\SI{\val{s171-Eh-eV}}{\electronvolt},
+\end{eqchain*}
+el doble del valor absoluto de la energía del estado fundamental,
+$-e^2/(8\pi\varepsilon_0a_0)=-hcR_\infty$. Juntos, $a_0$ y $E_\mathrm{h}$ son las unidades atómicas
+de longitud y de energía, y en ellas las energías de la ecuación~\ref{eq-ch17-hyd-energy} con el
+núcleo fijo toman la forma compacta $E_n=-Z^2E_\mathrm{h}/(2n^2)$. Los valores de $a_0$,
+$E_\mathrm{h}$ y $R_\infty$ proceden de un ajuste conjunto de muchas mediciones, entre ellas las de
+la espectroscopia del hidrógeno; la incertidumbre relativa de $R_\infty$ es de solo
+$\val{s171-Rinf-rel-m}\times10^{\val{s171-Rinf-rel-e}}$. Así, la fórmula de la
+ecuación~\ref{eq-ch17-hyd-rinf} muestra de qué depende la constante de Rydberg, pero no es una
+prueba independiente de ella. La prueba es que una sola constante se ajusta a todas las líneas.
+
+La \term{energía de ionización} de un átomo es la energía mínima que arranca un electrón de su
+estado fundamental y lo deja en reposo muy lejos. Para un átomo de un electrón es $-E_1$, y para el
+hidrógeno la ecuación~\ref{eq-ch17-hyd-energy} da
+$(\mu/m_\mathrm{e})hcR_\infty=\SI{\val{s171-hcRH-eV5}}{\electronvolt}$, con el valor de $\mu$ dado
+más arriba. El valor recomendado del NIST coincide en estas cinco cifras.
+
+Por mol de átomos, la energía de ionización del hidrógeno es de
+\val{s171-IE-kJ}~$\mathrm{kJ\,mol^{-1}}$, \val{s171-IE-DHH} veces los
+\SI{\val{s171-DHH}}{\kilo\joule\per\mole} que rompen el enlace de una molécula de hidrógeno
+(sección~\ref{sec-ch00-units}). Arrancar el electrón del átomo cuesta mucho más que separar la
+molécula en sus átomos.
+
+\begin{misconception}
+\textit{Algunos estudiantes interpretan la energía negativa de un electrón ligado como un error de
+signo, o como prueba de que su energía cinética es negativa.}
+El cero de energía es una elección, el electrón en reposo lejos del núcleo, y un electrón ligado
+tiene menos energía que eso. Su energía cinética media es positiva. Para el potencial de Coulomb, y
+no en general, la energía cinética media de cada estado estacionario es igual a $-E$ y la energía
+potencial media es igual a $2E$, como halló para el estado fundamental el compromiso descrito más
+arriba. Así, en el estado fundamental del hidrógeno, el electrón tiene en promedio
+\SI{\val{s171-ke-1s}}{\electronvolt} de energía cinética y \SI{\val{s171-pe-1s}}{\electronvolt} de
+energía potencial, que suman \SI{\val{s171-E1-3}}{\electronvolt}. El total es negativo no porque el
+movimiento lleve energía negativa, sino porque la energía potencial es, en valor absoluto, el doble
+de la energía cinética.
+\end{misconception}
+
+\subsection{Dos series de una misma escalera}
+
+Un átomo que baja de un nivel $n_2$ a un nivel inferior $n_1$ emite un fotón que se lleva la
+diferencia de energía, $h\nu=E_{n_2}-E_{n_1}$ (sección~\ref{sec-ch13-photons}). Al dividir esa
+diferencia de energía entre $hc$, se obtiene el número de onda $\tilde{\nu}=\nu/c=1/\lambda$ de la
+sección~\ref{sec-ch13-waves}, y la ecuación~\ref{eq-ch17-hyd-energy} da
+\begin{equation}
+  \tilde{\nu}=\frac{1}{\lambda}=Z^2\,\frac{\mu}{m_\mathrm{e}}\,R_\infty
+  \left(\frac{1}{n_1^2}-\frac{1}{n_2^2}\right).
+  \label{eq-ch17-hyd-lines}
+\end{equation}
+Para el hidrógeno, la constante $(\mu/m_\mathrm{e})R_\infty$ se escribe $R_\mathrm{H}$, la constante
+de Rydberg del hidrógeno, \val{s171-RH-cm}~$\mathrm{cm^{-1}}$. Para la línea roja de Balmer, de
+$n_2=3$ a $n_1=2$, el paréntesis vale $1/4-1/9=5/36$, y
+$\lambda=36/(5R_\mathrm{H})=\SI{\val{s171-ha-f3}}{\nano\metre}$, el valor con el que empezó la
+sección. La absorción recorre los mismos saltos hacia arriba (sección~\ref{sec-ch13-discrete}), así
+que un átomo en el nivel $n_1$ absorbe a estas mismas longitudes de onda.
+
+Las líneas que terminan en $n_1=1$ forman la \term{serie de Lyman}, y las que terminan en $n_1=2$, la
+\term{serie de Balmer}. Dentro de cada serie, las líneas se agrupan a medida que $n_2$ crece, porque
+los niveles superiores se apiñan hacia el cero, y se acercan al límite de la serie de la
+sección~\ref{sec-ch13-discrete}, que se alcanza cuando $n_2\to\infty$, donde
+$1/\lambda=R_\mathrm{H}/n_1^2$ para el hidrógeno. Todo fotón de Lyman lleva al menos los
+\SI{\val{s171-E2-E1}}{\electronvolt} del salto de $n=1$ a $n=2$, así que las líneas de Lyman quedan
+entre \SI{\val{s171-lya-f}}{\nano\metre} y su límite, en \SI{\val{s171-lim-ly}}{\nano\metre}, en el
+ultravioleta (figura~\ref{fig-ch17-hyd-levels}). Las líneas de Balmer empiezan en
+\SI{\val{s171-c3-first2}}{\nano\metre}, en el rojo, y terminan en \SI{\val{s171-lim-ba1}}{\nano\metre}
+en el vacío, y las \val{s171-f2-nvis-w} primeras quedan en el intervalo visible,
+\val{s171-vis-lo}--\SI{\val{s171-vis-hi}}{\nano\metre}. Las series que terminan en $n_1=3$ y en
+niveles superiores quedan en el infrarrojo, ya que incluso el límite para $n_1=3$ está en
+\SI{\val{s171-lim-3}}{\nano\metre}.
+
+Qué líneas absorbe un gas depende de qué niveles ocupan sus átomos. A temperatura ambiente, las
+colisiones prácticamente nunca sacan un átomo de su estado fundamental, porque el primer salto, de
+\SI{\val{s171-E2-E1}}{\electronvolt}, es unas \val{s171-E21-kT} veces la energía térmica
+$k_\mathrm{B}T$ (sección~\ref{sec-ch13-discrete}). Por lo tanto, un gas frío de átomos de hidrógeno
+absorbe solo las líneas que parten de $n=1$, las líneas ultravioletas de Lyman, y deja pasar la luz
+visible. Las líneas de Balmer aparecen en absorción solo en un gas lo bastante caliente como para
+mantener parte de sus átomos en el nivel $n=2$.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch17_01_levels}{\val{s171-f2-alt}}{\val{s171-f2-long}}
+  \caption{Como los niveles del hidrógeno se apiñan hacia el cero, las líneas que terminan en $n=1$
+  quedan en el ultravioleta, y las \val{s171-f2-nvis-w} primeras de las que terminan en $n=2$, en el
+  visible. (a)~Los niveles de $n=1$ a 6 se calcularon con la ecuación~\ref{eq-ch17-hyd-energy}. Las
+  flechas marcan las tres primeras líneas de Lyman y las cuatro primeras de Balmer. Están rotuladas con
+  sus longitudes de onda en el vacío, calculadas con la ecuación~\ref{eq-ch17-hyd-lines}. (b)~Las líneas
+  de ambas series hasta $n_2=\val{s171-f2-nmax}$ aparecen sobre un eje de longitudes de onda, con el
+  intervalo visible sombreado. Cada serie se agrupa hacia su límite.}
+  \label{fig-ch17-hyd-levels}
+\end{figure}
+
+Con $n_1=2$ y $Z=1$, la ecuación~\ref{eq-ch17-hyd-lines} es la fórmula de la
+sección~\ref{sec-ch13-discrete}, y su constante queda ahora explicada. La constante
+$4/\lambda_\infty$ ajustada allí es $R_\mathrm{H}$, construida con las constantes de la
+ecuación~\ref{eq-ch17-hyd-rinf} y la masa reducida, y las dos coinciden en las cuatro cifras que se
+dieron allí. Así, el límite de la serie es
+$\lambda_\infty=4/R_\mathrm{H}=\SI{\val{s171-lim-ba}}{\nano\metre}$ en el vacío. El ajuste de la
+sección~\ref{sec-ch13-discrete} usó longitudes de onda medidas en el aire, que son menores que las
+longitudes de onda en el vacío en unas \val{s171-air-1e4} partes en $10^4$, y su $\lambda_\infty$ es
+menor en esa misma fracción. Además, la constante aditiva que los niveles de esa sección dejaron sin
+fijar queda ahora fijada en cero, la energía del electrón en reposo lejos del núcleo. La fórmula da
+longitudes de onda en el vacío, y solo la comparamos con longitudes de onda en el vacío.
+
+\begin{table}[!tb]
+  \centering
+  \caption{La fórmula de las líneas reproduce las longitudes de onda del hidrógeno con una diferencia de
+  aproximadamente \val{s171-ha-ppm5} parte en $10^5$. Las dos columnas son longitudes de onda en el
+  vacío. $\lambda_\mathrm{calc}$ se calculó con la ecuación~\ref{eq-ch17-hyd-lines} y $R_\mathrm{H}$, y
+  $\lambda_\mathrm{med}$ se obtuvo de los niveles de energía medidos.}
+  \label{tab-ch17-hyd-lines}
+  \tablefont
+  \setlength{\tabcolsep}{4.5pt}%
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Línea ($n_2\to n_1$) & $\lambda_\mathrm{calc}$/nm & $\lambda_\mathrm{med}$/nm
+      & Diferencia, $10^5\,\Delta\lambda/\lambda$\\
+    \midrule
+    Lyman α ($2\to1$) & \val{s171-tab-lya-f} & \val{s171-tab-lya-l} & \val{s171-tab-lya-d}\\
+    Lyman β ($3\to1$) & \val{s171-tab-lyb-f} & \val{s171-tab-lyb-l} & \val{s171-tab-lyb-d}\\
+    Balmer α ($3\to2$) & \val{s171-tab-ha-f} & \val{s171-tab-ha-l} & \val{s171-tab-ha-d}\\
+    Balmer β ($4\to2$) & \val{s171-tab-hb-f} & \val{s171-tab-hb-l} & \val{s171-tab-hb-d}\\
+    Balmer γ ($5\to2$) & \val{s171-tab-hg-f} & \val{s171-tab-hg-l} & \val{s171-tab-hg-d}\\
+    Balmer δ ($6\to2$) & \val{s171-tab-hd-f} & \val{s171-tab-hd-l} & \val{s171-tab-hd-d}\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{$\lambda_\mathrm{med}$ se calcula a partir de los niveles de energía del NIST; cada
+  nivel con $n=2$ o 3 es el promedio de sus componentes, muy próximas entre sí, ponderado por sus
+  números de estados. $\Delta\lambda=\lambda_\mathrm{calc}-\lambda_\mathrm{med}$.}
+\end{table}
+
+La prueba de la tabla~\ref{tab-ch17-hyd-lines} es exigente, porque a la fórmula no le queda ningún
+parámetro ajustable. Cada longitud de onda calculada es mayor que la medida, en
+una cantidad de entre \val{s171-tab-dmin} y \val{s171-tab-dmax} partes en $10^5$, lo que significa que cada nivel medido
+está algo más hondo de lo que predice la ecuación~\ref{eq-ch17-hyd-energy}. La energía de
+ionización, comparada en números de onda, donde se dispone de más cifras, muestra el mismo pequeño
+exceso. La predicción $(\mu/m_\mathrm{e})R_\infty$ es de \val{s171-RH-cm}~$\mathrm{cm^{-1}}$, y el
+valor del NIST, de \val{s171-IE-H-cm}~$\mathrm{cm^{-1}}$, mayor en \val{s171-IE-excess5} partes en
+$10^5$. La ecuación de Schrödinger de esta sección deja fuera la relatividad y el espín del electrón,
+que juntos harían más hondo el nivel fundamental en \val{s171-rel5} partes en $10^5$, algo más de lo
+observado; otros efectos aún menores anulan aproximadamente una quinta parte de ese desplazamiento.
+Aparte de estas pequeñas desviaciones, los niveles de la ecuación~\ref{eq-ch17-hyd-energy}
+concuerdan bien con el espectro del hidrógeno, línea por línea.
+
+\begin{example}{La transición de la línea azul verdosa del hidrógeno}
+\label{ex-ch17-hyd-line}
+Una lámpara de descarga de hidrógeno brilla con una línea azul verdosa, que las tablas dan en
+\SI{\val{s171-ex-air}}{\nano\metre} en el aire. Su longitud de onda en el vacío, obtenida de los
+niveles de energía medidos, es de \SI{\val{s171-ex-lam}}{\nano\metre}. Halle los dos niveles entre
+los que salta el electrón.
+
+\step{Método} Una línea visible no puede terminar en $n_1=1$, porque incluso la línea de Lyman de
+menor energía, de \SI{\val{s171-ex-lya-eV}}{\electronvolt}, queda en el ultravioleta. Tampoco puede
+terminar en $n_1=3$ o en un nivel superior, porque incluso la de menor longitud de onda de esas líneas
+supera los \SI{\val{s171-lim-3}}{\nano\metre}. Por lo tanto, $n_1=2$, y despejamos $n_2$ de la
+ecuación~\ref{eq-ch17-hyd-lines} con $Z=1$ y
+$R_\mathrm{H}=\val{s171-RH-m-m}\times10^{\val{s171-RH-m-e}}\ \mathrm{m^{-1}}$. La fórmula da
+longitudes de onda en el vacío, así que usamos el valor en el vacío.
+
+\step{Resolución} Multiplicando ambos lados de la ecuación~\ref{eq-ch17-hyd-lines} por $\lambda$ y
+dividiéndolos entre $\lambda R_\mathrm{H}$ queda $1/(\lambda R_\mathrm{H})=1/4-1/n_2^2$, y al pasar
+los términos de un lado al otro se obtiene $1/n_2^2=1/4-1/(\lambda R_\mathrm{H})$. El producto del
+denominador es un número puro,
+\begin{eqchain*}
+  \lambda R_\mathrm{H}&=(\val{s171-ex-lam}\times10^{-9}\ \mathrm{m})\eqbreak
+  &\quad\times(\val{s171-RH-m-m}\times10^{\val{s171-RH-m-e}}\ \mathrm{m^{-1}})\eqbreak
+  &=\val{s171-ex-prod},
+\end{eqchain*}
+así que $1/(\lambda R_\mathrm{H})=\val{s171-ex-inv}$ y
+\begin{eqchain*}
+  \frac{1}{n_2^2}&=\val{s171-ex-quarter}-\val{s171-ex-inv}\eqbreak
+  &=\val{s171-ex-diff}.
+\end{eqchain*}
+Tomando el inverso y la raíz cuadrada se obtiene
+$n_2=(\val{s171-ex-diff})^{-1/2}=\val{s171-ex-n2}$. El resultado es un número entero dentro de la
+precisión de los datos, y la línea azul verdosa es la transición de $n=4$ a $n=2$, la segunda línea
+de la serie de Balmer.
+
+\step{Ahora usted} La línea violeta de la misma lámpara figura en las tablas en
+\SI{\val{s171-yt-air}}{\nano\metre} en el aire y está en \SI{\val{s171-yt-lam}}{\nano\metre} en el
+vacío. Halle su nivel superior.
+[Resultado: $n_2=\val{s171-yt-n2}$, la transición de $n=5$ a $n=2$]
+\end{example}
+
+\subsection{Núcleos más pesados y masa reducida}
+
+Un ion hidrogenoide tiene un solo electrón alrededor de un núcleo de carga $Ze$, como
+$\mathrm{He^+}$, $\mathrm{Li^{2+}}$ y $\mathrm{Be^{3+}}$. Todas las ecuaciones de esta sección
+contienen la carga nuclear $Ze$, de modo que estos iones se resuelven exactamente con las mismas
+ecuaciones. Sus energías son proporcionales a $Z^2$, de modo que sus energías de ionización
+deberían ser cercanas a 4, 9 y 16 veces la del hidrógeno. Las energías de ionización recomendadas por
+el NIST para estos iones son \val{s171-ratio-he}, \val{s171-ratio-li} y \val{s171-ratio-be} veces la
+del hidrógeno, cada una con una diferencia menor que el \val{s171-dev-max-pct}\,\% respecto de $Z^2$.
+
+Las longitudes se reducen como $1/Z$, mientras que las energías crecen como $Z^2$, y la longitud $a$
+de la deducción es de solo \SI{\val{s171-a-he-pm}}{\pico\metre} en el $\mathrm{He^+}$. Una carga
+nuclear doble duplica la atracción a cualquier distancia dada. También atrae al electrón hasta la
+mitad de la distancia, y los dos factores 2 se multiplican para dar el factor 4 de la energía. Las
+líneas de los iones se obtienen de la ecuación~\ref{eq-ch17-hyd-lines} con el factor $Z^2$, así que
+una línea del $\mathrm{He^+}$ tiene casi cuatro veces el número de onda de la línea del hidrógeno
+entre los mismos dos niveles (\ref{prc-ch17-hyd-heplus-lya}).
+
+Hasta ahora hemos mantenido fijo el núcleo, pero en un átomo real el electrón y el núcleo se mueven
+ambos alrededor de su centro de masas común, de forma muy parecida a como lo hacen los dos átomos de
+una molécula diatómica que vibra. Al separar el movimiento del centro de masas queda el movimiento
+relativo de las dos partículas, que se comporta como el de una sola partícula con la masa reducida
+de la sección~\ref{sec-ch15-oscillator},
+\begin{equation}
+  \mu=\frac{m_\mathrm{e}m_\mathrm{N}}{m_\mathrm{e}+m_\mathrm{N}}
+  =\frac{m_\mathrm{e}}{1+m_\mathrm{e}/m_\mathrm{N}},
+  \label{eq-ch17-hyd-mu}
+\end{equation}
+donde $m_\mathrm{N}$ es la masa del núcleo. Esta es la masa que todas las ecuaciones de la sección
+han llevado desde el principio.
+
+Para el hidrógeno, $m_\mathrm{N}$ es la masa del protón, $m_\mathrm{p}$, y con
+$m_\mathrm{e}/m_\mathrm{p}=\val{s171-me-over-mp-m}\times10^{\val{s171-me-over-mp-e}}$ el cociente
+$\mu/m_\mathrm{e}$ vale \val{s171-muH}. Como $m_\mathrm{e}/m_\mathrm{p}$ es pequeño, la aproximación
+lineal de la sección~\ref{sec-ch00-estimates} da $\mu/m_\mathrm{e}\approx1-m_\mathrm{e}/m_\mathrm{N}$,
+ya que $1/(1+x)$, con $x=m_\mathrm{e}/m_\mathrm{N}$, tiene el valor 1 y la pendiente $-1$ en $x=0$;
+el error es de solo $\val{s171-lin-err-m}\times10^{\val{s171-lin-err-e}}$. Así, cada energía del
+hidrógeno es, en valor absoluto, un \val{s171-muH-pct}\,\% menor que con un núcleo de masa infinita,
+y la constante de las líneas es $R_\mathrm{H}$ y no $R_\infty$.
+
+La corrección es pequeña porque un núcleo mucho más pesado que el electrón apenas se mueve. El
+centro de masas está sobre la recta que une las dos partículas, y su distancia al protón es solo la fracción
+$m_\mathrm{e}/(m_\mathrm{e}+m_\mathrm{p})$ de la separación entre ellas, de nuevo el
+\val{s171-muH-pct}\,\%. En el límite $m_\mathrm{N}\to\infty$, la ecuación~\ref{eq-ch17-hyd-mu} da
+$\mu=m_\mathrm{e}$, y la constante se convierte en la propia $R_\infty$; por eso la constante de
+Rydberg lleva el subíndice $\infty$.
+
+El deuterio, el isótopo pesado del hidrógeno, pone a prueba la corrección directamente. Su núcleo,
+el deuterón, tiene la masa $m_\mathrm{d}$, \val{s171-md-mp3} veces la del protón. Su masa reducida
+está más cerca de $m_\mathrm{e}$, y sus niveles están algo más hondos que los del hidrógeno. La
+energía de ionización del deuterio recomendada por el NIST supera a la del hidrógeno en
+\val{s171-dIE-meas}~$\mathrm{cm^{-1}}$, y las dos masas reducidas predicen
+\val{s171-dIE-pred}~$\mathrm{cm^{-1}}$. Cada línea del deuterio se desplaza en la misma fracción,
+un \val{s171-dIE-pct}\,\%, hacia longitudes de onda menores. Calculada a partir de las masas, su
+línea Balmer α queda \SI{\val{s171-shift-HD}}{\nano\metre} hacia el azul respecto de la del
+hidrógeno, una diferencia pequeña pero clara entre dos isótopos de un mismo elemento.
+
+El ion helio repite la prueba con un núcleo más pesado, la partícula alfa. El cociente entre su
+energía de ionización y la del hidrógeno es \val{s171-ratio-he}, mientras que $Z^2$ con las dos
+masas reducidas predice \val{s171-pred-he}. Así, la masa reducida explica casi toda la desviación
+respecto de 4. Lo que queda crece con la carga nuclear. Para el $\mathrm{He^+}$, la energía de
+ionización recomendada supera a $Z^2(\mu/m_\mathrm{e})hcR_\infty$ en \val{s171-he-excess5} partes
+en $10^5$, aproximadamente cuatro veces el exceso del hidrógeno. La relatividad produciría un
+crecimiento de este tipo, ya que un electrón ligado por una carga mayor se mueve más deprisa, y es
+probablemente la causa principal de ese resto.

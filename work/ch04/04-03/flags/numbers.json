@@ -1,0 +1,130 @@
+{
+  "checker": "numbers",
+  "section": "4.3",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8",
+    "spec/voice_textbook.md": "c242c0a5c0e9f099",
+    "spec/style_guide.md": "f509b7da681d6e27",
+    "spec/formatting.md": "13178699cb3dcd9c",
+    "spec/notation.md": "7ce46e3172372278",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2",
+    "work/ch04/04-03/packet.md": "439bcb2514cce469",
+    "agents/README.md": "6b4a2f7b0c226f13",
+    "agents/checker_numbers.md": "8c4424b43e9d5a13",
+    "agents/flag_schema.json": "68668c2407e70d56"
+  },
+  "summary": "Reran compute/ch04/ch04_03.py with python -I: compute/out/ch04_03.tex, figures/src/ch04_03_values.tex and ch04_03_cycle.csv reproduce byte for byte, and every assert passes. Every \\val key used in the section, exercises and solutions exists; the only numbers typed by hand are years (as in the edited Chapters 1-2), state labels 1-4, the plate's figure numbers, 0, 1 and 3/2. Every printed value was recomputed by hand or in a scratch script (cycle heats and works, gap case, one-step expansion, NETL plant limit, fraction, rejected heats, levers, Clausius sums, EIA fleet efficiencies, freezer, heat pumps, E1-E6, P1, P2); all agree except the items flagged. Registry: the NETL, EIA and Fraunhofer entries were verified earlier (flags_registry.json); the writer's seven history additions were checked against their sources on 2026-11-12 (MacTutor Carnot and Thomson biographies, French Wikisource text of the Reflexions, Liege DONum record '118 pages, 1 feuillet de planche depliant') and all are supported, including 1824, 1834, 1848 and 1892. Registry-check findings: N3 handled correctly (866 K, 311.5 K, 64.0%, 63%); N2 not used; N9 handled (fleet values never put on NETL's HHV basis; P1 states its assumption). The rounding helper sig() is correct for every value it now produces; see N7 for its latent limits.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "error",
+      "file": "sandboxes/s43/src/ch04_03_solutions.tex",
+      "line": 98,
+      "quote": "$-\\SI{\\val{s43-p2-dS}}{\\joule\\per\\kelvin}$ at \\SI{\\val{s43-p2-T0}}{\\kelvin}, so the engine rejects\n$\\SI{\\val{s43-p2-T0}}{\\kelvin}\\times(-\\SI{\\val{s43-p2-dS}}{\\joule\\per\\kelvin})$",
+      "problem": "s43-p2-dS is already signed (-904), so both expressions print a double minus, '-−904 J K⁻¹' and '290 K × (-−904 J K⁻¹)'; the built HTML confirms it (Chx1.Sx3.html alttext '-$-904…'). A student reads 'gain −904 J/K' or cannot parse the line.",
+      "suggested_fix": "Add a magnitude key in the script (s43-p2-dS-mag = 904) and write 'the surroundings must gain +904 J K⁻¹' and '290 K × 904 J K⁻¹ = 262.2 kJ'.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s43/src/ch04_03.tex",
+      "line": 317,
+      "quote": "the heat it rejects to the cooling water for each\nmegajoule of electricity ... so the real plant sends\n\\val{s43-pl-rejx} times the minimum into the cooling water",
+      "problem": "(1−η)/η with NETL's net HHV efficiency (0.402) is all the heat not turned into net electricity, including the flue-gas losses that the same Example then says leave 'before it reaches the steam' (and the auxiliary load); only part of the 1.49 MJ goes to the cooling water. The same mislabel is in line 82 ('sends 60% of its heat into the cooling water'), the flow-figure caption ('rejects the other 60% to its condenser') and its long description, which puts this coal-basis 100% arrow at 'steam at 866 K'.",
+      "suggested_fix": "Call 1.49 MJ (and the 60%) the heat the plant rejects or wastes, most of it through the condenser, rather than heat to the cooling water; or add NETL's condenser duty (or boiler efficiency) to the registry and compute the cooling-water share from it.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s43/src/ch04_03.tex",
+      "line": 435,
+      "quote": "for each\n\\SI{\\val{s43-cl-qh}}{\\mega\\joule} of heat from the steam the plant has\n$q_\\mathrm{cold}=\\SI{\\val{s43-cl-qc}}{\\mega\\joule}$",
+      "problem": "The script sets cl_qc = −(1 − 0.402) × 1.00 MJ, using the efficiency on the basis of the coal's heat for a megajoule of heat taken from the steam. Per megajoule delivered to the steam the plant makes more than 0.402 MJ of electricity (the boiler loss is excluded), so q_cold = −0.598 MJ and the sums 1155 − 1920 = −765 J K⁻¹ and '765 J/K for every megajoule of heat it takes from its steam' are on a mixed basis. The sign conclusion is unaffected.",
+      "suggested_fix": "Either state the balance per megajoule of the coal's heat (and say the hot side is treated as the steam at 866 K), or obtain the steam-cycle heat input or boiler efficiency from the NETL report and add it to the registry.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s43/compute/ch04/ch04_03.py",
+      "line": 200,
+      "quote": "val.add(\"s43-pl-rejx\", sig(float(sig(pl_rej)) / float(sig(pl_rejC)), 2))   # real / minimum",
+      "problem": "Rounding the ratio from already rounded values (1.49/0.562 = 2.651) prints 2.7, but the full-precision ratio is 1.48756/0.56177 = 2.648, which is 2.6 to two figures. The printed 'sends 2.7 times the minimum' (ch04_03.tex line 341) is wrong in its last digit.",
+      "suggested_fix": "Compute from pl_rej/pl_rejC and print three figures, 2.65, which also matches 1.49/0.562 as the reader checks it.",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s43/compute/ch04/ch04_03.py",
+      "line": 286,
+      "quote": "val.add(\"s43-hp-frac-gnd\", f\"{100 * spf_gnd / float(sig(cop_gnd, 2)):.0f}\")",
+      "problem": "Double rounding again: 4.0/12 = 33%, but 4.0/12.33 (308.15 K/25 K) = 32.4%, so 'about 33% of the Carnot limit' (ch04_03.tex line 512) should be 'about 32%'. The same pattern in line 155 gives s43-ir-gen = 1.60 J/K (5.76 − 4.16) where nR(ln 2 − 1/2) = 1.606 J/K, that is 1.61.",
+      "suggested_fix": "Compute fractions and differences from unrounded values (32%; 1.61 J/K), or print the inputs with one more digit (5.763 and 4.157) so the printed arithmetic and the true value agree.",
+      "confidence": "high"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s43/compute/ch04/ch04_03.py",
+      "line": 452,
+      "quote": "val.add(\"s43-p1-ratio\", sig(p1_ratio))",
+      "problem": "The heat-pump ratio 1.36 and the 1210 kJ of P1 (b) carry three figures, but the COP 3.1 has two; 3.1 × 0.4385 = 1.4 to two figures. Also, the solution writes 0.439 × 890 kJ = 390 kJ, while the printed factors give 391 (the script multiplies unrounded 0.43850 × 890.30).",
+      "rule": "checker_numbers.md (results not more precise than their inputs); formatting.md §7",
+      "suggested_fix": "Print the ratio as 1.4 and the heat as 1.2 × 10³ kJ (or 1,210 with a note of the guard digit); print the efficiency as 0.4385 or the furnace heat as 890.3 kJ so the product reproduces.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s43/compute/ch04/ch04_03.py",
+      "line": 58,
+      "quote": "d = max(d, 0)\n    return f\"{round(x, d):.{d}f}\"",
+      "problem": "The rounding helper is correct for every value this section prints, but it has two latent faults: for |x| ≥ 10^n it returns all integer digits (sig(1234.5, 3) gives '1234', not 1230), and when rounding carries into the next decade it adds a figure (sig(9.996, 3) gives '10.00'). A later change of chosen data could print unjustified figures silently.",
+      "suggested_fix": "Recompute d after rounding (or format with Decimal quantize) and, for |x| ≥ 10^n, round to the tens or hundreds or use scientific notation.",
+      "confidence": "high"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s43/src/ch04_03_solutions.tex",
+      "line": 24,
+      "quote": "first law the kitchen receives the heat removed plus the work,\n\\SI{\\val{s43-e3-qh}}{\\kilo\\joule}.}",
+      "problem": "The solution prints 58 kJ for 50.0 kJ + 7.8 kJ; the sum is justified to the tenths place, 57.8 kJ (full precision 57.84), and a student adding the printed numbers gets 57.8.",
+      "suggested_fix": "Round s43-e3-qh to one decimal place (57.8).",
+      "confidence": "medium"
+    },
+    {
+      "id": "N9",
+      "category": "units",
+      "severity": "suggestion",
+      "file": "sandboxes/s43/src/ch04_03_solutions.tex",
+      "line": 38,
+      "quote": "${}=\\SI{\\val{s43-R}}{\\joule\\per\\kelvin}\\times\\SI{\\val{s43-e5-Th}}{\\kelvin}\\times\\val{s43-e5-ln}$",
+      "problem": "The key s43-R is the gas constant, but it is printed with the unit J K⁻¹ because n = 1 mol is silently absorbed; the student sees R = 8.314 J K⁻¹, without mol⁻¹.",
+      "suggested_fix": "Write 1.00 mol × 8.314 J K⁻¹ mol⁻¹ × 500 K × 0.6931.",
+      "confidence": "high"
+    },
+    {
+      "id": "N10",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s43/src/ch04_03.tex",
+      "line": 149,
+      "quote": "its first step triples the volume",
+      "problem": "'Triples' states the computed ratio V2/V1 = 3.00 in words, typed by hand; the script has s43-cy-r for it but the text does not use it, so a change of the chosen volumes would leave the word wrong.",
+      "suggested_fix": "Drop 'triples the volume' or write 'expands it by a factor of \\val{s43-cy-r}'.",
+      "confidence": "medium"
+    }
+  ]
+}

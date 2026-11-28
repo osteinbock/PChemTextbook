@@ -1,0 +1,126 @@
+{
+  "checker": "science",
+  "section": "1.1",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "f4f9cc230ec55510a25be4941ad36ca0acdb0c62fbcdf52f90bac1056961cf81",
+    "spec/style_guide.md": "db4f4ae36a09c17ba14e892d9197079d46d05f334bd395b15a91e782a5f0d396",
+    "spec/formatting.md": "006a8a4968794bdffbe0e966f376123f807ae0300829a23365e72a6803da90df",
+    "spec/notation.md": "9ceeb7b8f877c03f3a2c5215f470220325a59c0164554cac176612fe30753337",
+    "spec/figures_and_accessibility.md": "c18dccfb66ff54adb4b1b6a59642974c128fbd1accced0657a11b57a22ec88d2",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/ch01/01-01/packet.md": "93664fc4b545918694ca38432da10c57914880aa0edcfdc00bb658976159e0e2"
+  },
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s11/src/ch01_01.tex",
+      "line": 6,
+      "quote": "A mole of hydrogen and a mole of carbon dioxide differ in mass by a factor of \\val{s11-lead-ratio}, yet at \\SI{\\val{s11-lead-T}}{\\kelvin} and \\SI{\\val{s11-lead-p}}{\\bar} each fills \\SI{\\val{s11-lead-V}}{\\litre}.",
+      "problem": "The sentence states as a fact about the real gases that each fills 24.8 L, but 24.8 L is RT/p, not a property of carbon dioxide. The registry's NIST density for CO2 at 300 K and 1 bar gives 24.82 L against the ideal 24.94 L (0.49% low), so at 298 K CO2 fills about 24.65 L, which rounds to 24.7 L, not 24.8 L (H2 does fill 24.8 L).",
+      "rule": "checker_science.md (true as stated); CLAUDE.md hard rule 1",
+      "suggested_fix": "Either say the ideal-gas value holds to within half a percent for both (\"each fills close to 24.8 L\"), or use the registry's 300 K NIST densities of H2 and CO2 and print both real molar volumes from the script, which differ from each other by well under 1%.",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s11/src/ch01_01.tex",
+      "line": 17,
+      "quote": "In a gas at rest the pressure has the same value throughout and acts equally in all directions",
+      "problem": "In a gravitational field the pressure of a gas at rest falls with height; the next paragraph explains atmospheric pressure as the weight of the air column, and the Everest example relies on pressure falling with altitude, so the unqualified statement contradicts the section itself. Uniform pressure is an approximation valid for a container of laboratory size, and an approximation must state its condition.",
+      "rule": "checker_science.md (an approximation must state its condition); style_guide.md §4",
+      "suggested_fix": "\"In a gas at rest in a container of ordinary size the pressure has the same value throughout (its change with height matters only over large heights, such as in the atmosphere) and acts equally in all directions\", or a shorter equivalent.",
+      "confidence": "high"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s11/src/ch01_01.tex",
+      "line": 167,
+      "quote": "The ideal gas law contains each of the three gas laws as a special case.",
+      "problem": "\"The three gas laws\" refers back to Boyle's law, Charles's law and Avogadro's principle (lines 112-117), but the paragraph then recovers Boyle, Charles and the pressure-temperature proportionality at constant n and V; Avogadro's principle is never recovered, and the third case is a different law. A student is left with the wrong list of the three laws.",
+      "rule": "checker_science.md (true as stated)",
+      "suggested_fix": "Add the Avogadro case (at constant p and T, V = (RT/p) n) and introduce p = (nR/V) T as a further special case, or write \"contains the gas laws as special cases\".",
+      "confidence": "high"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s11/src/ch01_01.tex",
+      "line": 62,
+      "quote": "At fixed pressure the volume of a gas grows in proportion to the temperature measured from absolute zero.",
+      "problem": "The figure's own fitted lines reach zero volume at -272, -270 and -269 degrees C, not at absolute zero, so the plotted nitrogen data are only nearly proportional to T; the caption states the ideal-gas limit as an exact finding about \"a gas\".",
+      "rule": "style_guide.md §11; checker_science.md (figure shows what the caption says)",
+      "suggested_fix": "\"At fixed pressure the volume of a gas grows nearly in proportion to the temperature measured from absolute zero.\" (or \"at low pressure\").",
+      "confidence": "medium"
+    },
+    {
+      "id": "S5",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s11/src/ch01_01.tex",
+      "line": 46,
+      "quote": "Gases make particularly good thermometers, because they all respond to temperature in the same way.",
+      "problem": "Gases respond to temperature in the same way only in the low-pressure limit; the same paragraph shows the extrapolated zero shifting with pressure. The condition is missing.",
+      "rule": "checker_science.md (an approximation must state its condition)",
+      "suggested_fix": "\"..., because at low pressure they all respond to temperature in the same way.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s11/src/ch01_01.tex",
+      "line": 82,
+      "quote": "In thermodynamics we always use $T$ in kelvin, because only on that scale does the volume of a gas grow in proportion to the temperature.",
+      "problem": "Proportionality holds on any scale whose zero is absolute zero (the Rankine scale, for example), not only on the kelvin scale; what matters is the zero, not the unit.",
+      "rule": "checker_science.md (true as stated)",
+      "suggested_fix": "\"..., because only on a scale that starts at absolute zero does the volume of a gas grow in proportion to the temperature.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S7",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s11/src/ch01_01.tex",
+      "line": 279,
+      "quote": "contributes a partial pressure of \\SI{\\val{s11-air-p-o2}}{\\bar} at a total pressure of 1~atm, and it is this partial pressure, not the total pressure, that drives oxygen from the lungs into the blood.",
+      "problem": "\"This partial pressure\" points at the 0.2123 bar of dry inspired air, but the oxygen partial pressure in the alveoli is markedly lower (inspired air is humidified and mixes with CO2-rich gas), and transfer is driven by the alveolar-to-blood difference. The physiological point (partial, not total, pressure matters) is right; tying it to this specific value is not.",
+      "rule": "checker_science.md (true as stated)",
+      "suggested_fix": "\"... and it is the oxygen partial pressure, not the total pressure, that drives oxygen from the lungs into the blood.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S8",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s11/src/ch01_01.tex",
+      "line": 31,
+      "quote": "Pressure gauges measure the force on a diaphragm, a spring-loaded tube, or a column of liquid.",
+      "problem": "The common dial gauge uses a Bourdon tube, a curved elastic metal tube that straightens under pressure; it is not spring-loaded. A liquid column (manometer) also measures pressure through the height of the column rather than a force on it.",
+      "rule": "checker_science.md (true as stated)",
+      "suggested_fix": "\"Pressure gauges measure the bending of a diaphragm or of a curved metal tube, or the height of a liquid column.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S9",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s11/src/ch01_01.tex",
+      "line": 297,
+      "quote": "Carbon dioxide & \\val{s11-air-y-co2} & \\val{s11-air-p-co2}\\\\",
+      "problem": "Outside my categories. The table note says the partial pressures are calculated from p_B = y_B p, but a reader who multiplies the printed values gets 0.000426 x 1.01325 = 0.000432 bar, while the table prints 0.000431 (computed from the unrounded 425.62 ppm). The other three rows reproduce.",
+      "rule": "formatting.md §7 (text never re-rounds; values should be reproducible)",
+      "suggested_fix": "Print y_CO2 with one more digit (0.0004256) or compute the printed partial pressure from the printed mole fraction.",
+      "confidence": "medium"
+    }
+  ]
+}

@@ -1,0 +1,411 @@
+% Section 8.4 Calculating equilibrium compositions (Chapter 8 wave, writer draft 2026-11-12).
+% Every number comes from compute/ch08/ch08_04.py through \val{s84-...}.
+\section{Calculating equilibrium compositions}\label{sec-ch08-compositions}
+\keyidea{Writing every amount in terms of the extent of reaction turns an equilibrium constant
+into one equation for each reaction, and its root inside the allowed interval gives the
+equilibrium composition.}
+At \SI{\val{s84-T}}{\kelvin} the equilibrium constant of the ammonia synthesis is only
+$K=\val{s84-K700-mant}\times10^{\val{s84-K700-exp}}$, yet at that temperature and
+\SI{\val{s84-p}}{\bar} the equilibrium mixture is \val{s84-y200pct}\% ammonia. The constant alone does not
+reveal this, because it fixes a quotient of partial pressures, not the amounts themselves. To get
+from $K$ to a composition we need bookkeeping, which writes the amount of every species in terms of
+a single unknown, the extent of reaction of Section~\ref{sec-ch03-transitions}. Inserted into $K$,
+the amounts give one equation in that unknown, a quadratic in simple cases and in general a
+polynomial of higher degree, whose root we find numerically. Two reactions that share
+species need two extents and two equations, solved together. With these tools we follow the
+ammonia synthesis from its equilibrium constant to the design of the plant that feeds about half
+the world.
+
+\subsection{Bookkeeping with the extent of reaction}
+
+As a reaction proceeds, every amount changes in step with every other, in proportion to its
+stoichiometric number, $\Delta n_\mathrm{B}=\nu_\mathrm{B}\Delta\xi$
+(Section~\ref{sec-ch03-transitions}). Starting from the amounts $n_\mathrm{B}(0)$ present at
+$\xi=0$, the amount of each species at extent $\xi$ is
+\begin{equation}
+  n_\mathrm{B}=n_\mathrm{B}(0)+\nu_\mathrm{B}\xi,
+  \label{eq-ch08-cmp-amounts}
+\end{equation}
+where $\nu_\mathrm{B}$ is negative for a reactant and positive for a product. Adding the amounts of
+all gases gives the total amount $n$, which changes by $\Delta\nu_\mathrm{g}\,\xi$, the change in
+the number of moles of gas per mole of reaction. The mole fraction of each gas is then
+$y_\mathrm{B}=n_\mathrm{B}/n$ (Eq.~\ref{eq-ch01-ide-molefrac}) and its partial pressure
+$p_\mathrm{B}=y_\mathrm{B}p$ (Eq.~\ref{eq-ch01-ide-partial}). Every quantity in the equilibrium
+constant is thus a function of the one unknown $\xi$.
+
+Not every value of $\xi$ describes a real mixture, because no amount can be negative. A reactant
+runs out when $\xi$ reaches its initial amount divided by $|\nu_\mathrm{B}|$. If the reaction runs
+backward, a product present at the start runs out when $\xi$ falls to minus its initial amount
+divided by $\nu_\mathrm{B}$. The physical extents therefore lie in the interval
+\begin{align}
+  \xi&\ge-\min_\text{products}\frac{n_\mathrm{B}(0)}{\nu_\mathrm{B}},\nonumber\\
+  \xi&\le\min_\text{reactants}\frac{n_\mathrm{B}(0)}{|\nu_\mathrm{B}|},
+  \label{eq-ch08-cmp-limits}
+\end{align}
+where each minimum is taken over the species named under it. With no product in the feed, the
+lower limit is zero.
+
+\begin{table}[!tb]
+  \centering
+  \caption{In an extent-of-reaction table every amount, and with it every mole fraction, is a
+  function of the one unknown $x=\xi/\mathrm{mol}$. Ammonia synthesis,
+  $\mathrm{N_2}+3\,\mathrm{H_2}\rightleftharpoons2\,\mathrm{NH_3}$, from a feed of
+  \SI{1}{\mole} of nitrogen and \SI{3}{\mole} of hydrogen.}
+  \label{tab-ch08-cmp-nh3}
+  \tablefont
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Species & $n_\mathrm{B}(0)$/mol & $n_\mathrm{B}$/mol & \textit{y}\textsubscript{B}\\
+    \midrule
+    N$_2$ & 1 & $1-x$ & $\dfrac{1-x}{4-2x}$\\[6pt]
+    H$_2$ & 3 & $3-3x$ & $\dfrac{3-3x}{4-2x}$\\[6pt]
+    NH$_3$ & 0 & $2x$ & $\dfrac{2x}{4-2x}$\\[6pt]
+    Total & 4 & $4-2x$ & 1\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{The stoichiometric numbers $\nu_\mathrm{B}$ are $-1$, $-3$ and $+2$; the total
+  amount changes by $\Delta\nu_\mathrm{g}\,x=-2x$.}
+\end{table}
+
+Laid out as a table, with one row per species, this bookkeeping is an \term{extent-of-reaction
+table}, the general form of the ``ICE table'' of general chemistry. Table~\ref{tab-ch08-cmp-nh3}
+gives it for the ammonia synthesis from a feed of \SI{1}{\mole} of nitrogen and \SI{3}{\mole} of
+hydrogen. To keep the algebra light, we write the extent as the pure number $x=\xi/\mathrm{mol}$.
+Both reactants run out together at $x=1$, so by Eq.~\ref{eq-ch08-cmp-limits} the physical
+extents lie between 0 and 1. The total amount falls from \SI{4}{\mole} toward \SI{2}{\mole}, and
+this shrinking total is why compression favors the products, as Section~\ref{sec-ch08-shifting}
+argued.
+
+The same equilibrium mixture can also be reached from the other side of the reaction. A vessel filled with \SI{2}{\mole} of pure
+ammonia starts with products only, so by Eq.~\ref{eq-ch08-cmp-limits} its extent runs from $-1$
+to 0, and the ammonia decomposes until the quotient reaches $K$. Its amounts, $-x$, $-3x$ and
+$2+2x$, are those of Table~\ref{tab-ch08-cmp-nh3} with $x$ shifted by one, because both vessels
+hold the same atoms. Both therefore end at the same composition. The extent itself depends on
+where the bookkeeping starts, whereas the equilibrium mixture does not.
+
+\subsection{One reaction, one quadratic}
+
+For ideal gases the activity of each gas is its partial pressure divided by $p^\circ$
+(Section~\ref{sec-ch08-constant}), so with $p_\mathrm{B}=y_\mathrm{B}p$ the equilibrium constant
+becomes a quotient of mole fractions times a power of the pressure. Inserting the mole fractions
+of an extent table gives an equation in $x$ alone. The dissociation of dinitrogen tetroxide,
+$\mathrm{N_2O_4(g)}$ ${}\rightleftharpoons2\,\mathrm{NO_2(g)}$, shows the procedure at its
+simplest, because its equation is a quadratic that the quadratic formula solves.
+
+\begin{example}{Dinitrogen tetroxide under a piston}
+\label{ex-ch08-cmp-n2o4}
+A cylinder closed by a piston holds dinitrogen tetroxide at \SI{\val{s84-n-T}}{\kelvin}, and the
+piston keeps the total pressure at \SI{\val{s84-ex-pa}}{\bar}. What fraction of the
+$\mathrm{N_2O_4}$ is dissociated at equilibrium, and what is the mole fraction of $\mathrm{NO_2}$?
+Repeat the calculation with the piston holding \SI{\val{s84-ex-pb}}{\bar}.
+
+\step{Method} Write the extent table for \SI{1}{\mole} of $\mathrm{N_2O_4}$, insert its mole
+fractions into $K$, and keep the root of the resulting quadratic that lies between 0 and 1. The
+standard reaction Gibbs energy follows from the formation enthalpies and entropies in the data
+collections, $\Delta_\mathrm{r}G^\circ=\Delta_\mathrm{r}H^\circ-T\Delta_\mathrm{r}S^\circ$
+${}=\SI{\val{s84-n-dG}}{\kilo\joule\per\mole}$, so that
+$K=\exp(-\Delta_\mathrm{r}G^\circ/RT)=\val{s84-n-K}$ (Section~\ref{sec-ch08-constant}).
+
+\step{Answer} The amounts are $1-x$ for $\mathrm{N_2O_4}$ and $2x$ for $\mathrm{NO_2}$, in moles,
+with the total $1+x$, so $y_\mathrm{NO_2}=2x/(1+x)$ and $y_\mathrm{N_2O_4}=(1-x)/(1+x)$. With
+$\Delta\nu_\mathrm{g}=+1$,
+\begin{align*}
+  K&=\frac{y_\mathrm{NO_2}^2}{y_\mathrm{N_2O_4}}\,\frac{p}{p^\circ}
+  =\frac{4x^2}{(1+x)(1-x)}\,\frac{p}{p^\circ}\\
+  &=\frac{4x^2}{1-x^2}\,\frac{p}{p^\circ},
+\end{align*}
+using $(1+x)(1-x)=1-x^2$. Multiplying out gives the quadratic
+$(4p/p^\circ+K)\,x^2-K=0$. Its roots, $x=\pm\sqrt{K/(4p/p^\circ+K)}$, are equal and opposite, and
+only the positive one lies between 0 and 1. At \SI{\val{s84-ex-pa}}{\bar} the quadratic reads
+$\val{s84-ex-ca}\,x^2=\val{s84-n-K}$, so $x=\val{s84-ex-xa}$. Accordingly,
+\val{s84-ex-pcta}\% of the $\mathrm{N_2O_4}$ is dissociated, and
+$y_\mathrm{NO_2}=2x/(1+x)=\val{s84-ex-ya}$. At \SI{\val{s84-ex-pb}}{\bar} it reads
+$\val{s84-ex-cb}\,x^2=\val{s84-n-K}$, so $x=\val{s84-ex-xb}$, \val{s84-ex-pctb}\% is dissociated,
+and $y_\mathrm{NO_2}=\val{s84-ex-yb}$.
+
+The extent at \SI{\val{s84-ex-pa}}{\bar} is the minimum of the Gibbs energy that
+Section~\ref{sec-ch08-constant} plotted against $\xi$, found here without the plot. Lowering the
+pressure tenfold more than doubles the dissociated fraction, because the reaction makes two moles of
+gas from one; this is the argument of Section~\ref{sec-ch08-shifting} in numbers.
+
+\medskip
+\step{Your turn} At what total pressure is half of the $\mathrm{N_2O_4}$ dissociated at
+\SI{\val{s84-n-T}}{\kelvin}? [Answer: \SI{\val{s84-yt-p}}{\bar}]
+\end{example}
+
+\subsection{Ammonia at converter conditions}
+
+The ammonia synthesis takes the same steps as the example, with more algebra. We take the chapter's converter
+conditions, \SI{\val{s84-T}}{\kelvin} and \SI{\val{s84-p}}{\bar}, a typical pressure within the
+industrial range. Twice the standard Gibbs energy of formation of ammonia at
+\SI{\val{s84-T}}{\kelvin} gives
+$\Delta_\mathrm{r}G^\circ=\SI{\val{s84-K700-dG}}{\kilo\joule\per\mole}$ and
+$K=\val{s84-K700-mant}\times10^{\val{s84-K700-exp}}$. With $\Delta\nu_\mathrm{g}=-2$ and the mole
+fractions of Table~\ref{tab-ch08-cmp-nh3}, the equilibrium condition
+(Section~\ref{sec-ch08-constant}) becomes
+\begin{align}
+  K&=\frac{y_\mathrm{NH_3}^2}{y_\mathrm{N_2}\,y_\mathrm{H_2}^3}\left(\frac{p^\circ}{p}\right)^2
+  \nonumber\\
+  &=\frac{4x^2(4-2x)^2}{27(1-x)^4}\left(\frac{p^\circ}{p}\right)^2.
+  \label{eq-ch08-cmp-nh3}
+\end{align}
+The second line follows because the total $4-2x$ appears twice in the numerator and four times in
+the denominator, and $(3-3x)^3=27(1-x)^3$.
+
+Expanded, Eq.~\ref{eq-ch08-cmp-nh3} is a quartic in $x$, but for this feed it has a shortcut.
+Both sides are perfect squares, so their square roots are equal. With
+$s=\sqrt{27K}\,p/p^\circ$ and $2x(4-2x)=4x(2-x)$, this leaves
+\[
+  4x(2-x)=s\,(1-x)^2,
+\]
+and multiplying out and collecting the powers of $x$ gives the quadratic
+$(4+s)x^2-(8+2s)x+s=0$. At \SI{\val{s84-p}}{\bar}, $s=\val{s84-cl-s}$ and the quadratic reads
+$\val{s84-cl-A}\,x^2-\val{s84-cl-B}\,x+\val{s84-cl-s}=0$. Of its two roots, $x=\val{s84-cl-x}$
+and $x=\val{s84-cl-x2}$, only the first lies between 0 and 1. The mole fraction of ammonia is then
+$y_\mathrm{NH_3}=2x/(4-2x)=\val{s84-y200}$, and \val{s84-conv200}\% of the nitrogen and hydrogen
+has reacted. At \SI{\val{s84-plow}}{\bar} the same calculation gives $x=\val{s84-x1}$ and
+$y_\mathrm{NH_3}=\val{s84-y1}$.
+
+The shortcut of general chemistry, which assumes that the extent is small, works at the lower
+pressure and fails at the higher one. For $x\ll1$ the equation $4x(2-x)=s(1-x)^2$ becomes
+$8x\approx s$. At \SI{\val{s84-plow}}{\bar}, $s=\val{s84-sm-s1}$ and $x\approx\val{s84-sm-x1}$, in
+good agreement with the exact \val{s84-sm-x1-exact}. At \SI{\val{s84-p}}{\bar} the same shortcut
+gives $x\approx\val{s84-sm-x200}$, more than the feed can supply. An approximate root should
+therefore always be checked against the interval of Eq.~\ref{eq-ch08-cmp-limits} and against the
+size of the terms it neglected.
+
+\begin{misconception}
+\textit{Many students expect that a reaction with a small equilibrium constant, such as
+$K=\val{s84-K700-mant}\times10^{\val{s84-K700-exp}}$, yields almost no product.} For a reaction
+that changes the amount of gas, $K$ does not fix the composition alone; the pressure enters through
+$(p/p^\circ)^{\Delta\nu_\mathrm{g}}$. The ammonia synthesis at \SI{\val{s84-T}}{\kelvin} gives
+$y_\mathrm{NH_3}=\val{s84-y1}$ at \SI{\val{s84-plow}}{\bar} but \val{s84-y200} at
+\SI{\val{s84-p}}{\bar}, with the same $K$. Only for a reaction with $\Delta\nu_\mathrm{g}=0$, such
+as the water--gas shift below, does $K$ alone set the composition for a given feed.
+\end{misconception}
+
+Section~\ref{sec-ch08-shifting} showed that raising the pressure from \SI{\val{s84-plow}}{\bar} to
+\SI{\val{s84-p}}{\bar} multiplies the mole-fraction quotient at equilibrium by $(p/p^\circ)^2$
+${}=\val{s84-pfac-mant}\times10^{\val{s84-pfac-exp}}$. The mole fraction of ammonia rises only
+about \val{s84-yratio}-fold. While ammonia is scarce, its mole fraction enters the quotient squared
+and the reactants hardly change, so $y_\mathrm{NH_3}$ grows in proportion to $p$; at high
+pressure the reactants themselves run low, and the growth slows.
+
+The square root works only because the feed holds nitrogen and hydrogen in the ratio $1{:}3$ of the
+equation. A plant that saved hydrogen with a $1{:}\val{s84-q-h}$ feed would replace $3-3x$ by
+$\val{s84-q-h}-3x$ in Table~\ref{tab-ch08-cmp-nh3} and the total by $3-2x$, and
+Eq.~\ref{eq-ch08-cmp-nh3} would become
+\begin{align*}
+  K&=\frac{4x^2(3-2x)^2}{(1-x)(2-3x)^3}\left(\frac{p^\circ}{p}\right)^2,
+\end{align*}
+a genuine quartic. Hydrogen now runs out first, at $x=\val{s84-q-hi}$, and the quartic must be
+solved numerically.
+
+\begin{mathnote}
+Section~\ref{sec-ch01-vdw} found a root by bisection, halving an interval in which the function
+changes sign. For an equilibrium the interval is given by Eq.~\ref{eq-ch08-cmp-limits}. On it
+the reaction quotient $Q(\xi)$ rises steadily from zero at the lower end, where a product is
+missing, to infinity at the upper end, where a reactant is. It accordingly crosses $K$ exactly once,
+so bisection between the two ends always finds the one physical root. A routine that returns every
+root of the polynomial, such as \texttt{numpy.roots}, also returns roots outside the interval,
+which would make some amount negative and are discarded.
+\end{mathnote}
+
+For the $1{:}\val{s84-q-h}$ feed at \SI{\val{s84-T}}{\kelvin} and \SI{\val{s84-p}}{\bar}, the
+interval runs from 0 to \val{s84-q-hi}. Halfway, at $x=\val{s84-q-m1}$, the right side of the
+equation is $\val{s84-q-Q1-mant}\times10^{\val{s84-q-Q1-exp}}$, \val{s84-q-side1} $K$, so the root
+lies in the lower half. At $x=\val{s84-q-m2}$ the quotient is
+$\val{s84-q-Q2-mant}\times10^{\val{s84-q-Q2-exp}}$, \val{s84-q-side2} $K$, and at
+$x=\val{s84-q-m3}$ it is $\val{s84-q-Q3-mant}\times10^{\val{s84-q-Q3-exp}}$, still
+\val{s84-q-side3}, so the root lies between \val{s84-q-m3} and \val{s84-q-m1}. After
+\val{s84-q-n} steps the interval is narrower than \val{s84-q-tol}, far below the precision that
+$K$ justifies, and the root is $x=\val{s84-q-x}$. Inserting it back gives
+$Q=\val{s84-q-back-mant}\times10^{\val{s84-q-back-exp}}$, equal to $K$ to the two figures it
+carries. The quartic has \val{s84-q-nreal} real roots, and the second, \val{s84-q-out}, lies beyond
+the point where the hydrogen runs out. The ammonia mole fraction is
+$y_\mathrm{NH_3}=2x/(3-2x)=\val{s84-q-y}$, slightly below the \val{s84-y200} of the $1{:}3$ feed. For
+ideal gases the stoichiometric feed gives the most ammonia, as \ref{exr-ch08-cmp-ratio} shows.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch08_04_ammonia}{\val{s84-fig-alt}}{\val{s84-fig-long}}
+  \caption{The equilibrium fraction of ammonia rises with pressure and falls with temperature.
+  Mole fraction of ammonia for a $1{:}3$ feed of nitrogen and hydrogen, computed from the
+  equilibrium constants in the data collections with the gases treated as ideal: solid,
+  \SI{\val{s84-fT1}}{\kelvin}; dashed, \SI{\val{s84-T}}{\kelvin}; dash-dot,
+  \SI{\val{s84-fT3}}{\kelvin}. The filled circle
+  marks the converter conditions of this chapter, \SI{\val{s84-T}}{\kelvin} and
+  \SI{\val{s84-p}}{\bar}, and the shaded band the pressures of industrial converters. The
+  pressure axis is logarithmic.}
+  \label{fig-ch08-cmp-ammonia}
+\end{figure}
+
+Repeating the calculation at other pressures and temperatures gives
+Figure~\ref{fig-ch08-cmp-ammonia}. At \SI{\val{s84-p}}{\bar}, the ammonia fraction falls from
+\val{s84-f-y600-200} at \SI{\val{s84-fT1}}{\kelvin} to \val{s84-f-y800-200} at
+\SI{\val{s84-fT3}}{\kelvin}, because
+the exothermic reaction has a smaller $K$ at higher temperature (Section~\ref{sec-ch08-shifting}).
+Every curve rises with pressure, steeply at first and then more slowly, as the reactants run low.
+Read together, the curves state the dilemma of the industrial process, which needs a high
+temperature for a usable rate and a high pressure to win back the yield that the temperature costs.
+
+\subsection{Simultaneous equilibria}
+
+Most of the hydrogen for the ammonia synthesis comes from steam reforming of natural gas, in which
+methane and steam react over a catalyst. Two reactions take place together, the reforming itself,
+$\mathrm{CH_4(g)}+\mathrm{H_2O(g)}$ ${}\rightleftharpoons\mathrm{CO(g)}+3\,\mathrm{H_2(g)}$
+(reaction 1), and the water--gas shift,
+$\mathrm{CO(g)}+\mathrm{H_2O(g)}$ ${}\rightleftharpoons\mathrm{CO_2(g)}+\mathrm{H_2(g)}$
+(reaction 2), which uses the carbon monoxide that the first makes. Each reaction
+changes the amounts that enter the other's quotient, so neither can be solved alone. Reactions
+that share species and come to equilibrium together are \term{simultaneous equilibria}. Each
+needs its own extent, $\xi_1$ and $\xi_2$, and the amount of every species collects the
+contributions of both, $n_\mathrm{B}=n_\mathrm{B}(0)+\nu_\mathrm{B,1}\xi_1$
+${}+\nu_\mathrm{B,2}\xi_2$, where $\nu_\mathrm{B,1}$ and $\nu_\mathrm{B,2}$ are the stoichiometric
+numbers of B in the two reactions.
+
+\begin{table}[!tb]
+  \centering
+  \caption{With two reactions, every amount depends on two extents, one for each reaction. Steam reforming (1) and the
+  water--gas shift (2) from a feed of \SI{1}{\mole} of methane and
+  \SI{\val{s84-r-steam}}{\mole} of steam, with $x_1=\xi_1/\mathrm{mol}$ and
+  $x_2=\xi_2/\mathrm{mol}$.}
+  \label{tab-ch08-cmp-reform}
+  \tablefont
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    Species & $\nu_\mathrm{B}$ in (1) & $\nu_\mathrm{B}$ in (2) & $n_\mathrm{B}(0)$/mol & $n_\mathrm{B}$/mol\\
+    \midrule
+    CH$_4$ & $-1$ & 0 & 1 & $1-x_1$\\
+    H$_2$O & $-1$ & $-1$ & \val{s84-r-steam} & $3-x_1-x_2$\\
+    CO & 1 & $-1$ & 0 & $x_1-x_2$\\
+    H$_2$ & 3 & 1 & 0 & $3x_1+x_2$\\
+    CO$_2$ & 0 & 1 & 0 & $x_2$\\
+    Total & 2 & 0 & 4 & $4+2x_1$\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+We take \SI{\val{s84-r-T}}{\kelvin} and \SI{\val{s84-r-p}}{\bar} with \val{s84-r-steam} moles of
+steam per mole of methane as an example (Table~\ref{tab-ch08-cmp-reform}). The formation Gibbs
+energies at that temperature give
+$\Delta_\mathrm{r}G_1^\circ=\SI{\val{s84-r-dG1}}{\kilo\joule\per\mole}$ and
+$\Delta_\mathrm{r}G_2^\circ=\SI{\val{s84-r-dG2}}{\kilo\joule\per\mole}$, so $K_1=\val{s84-r-K1}$
+and $K_2=\val{s84-r-K2}$. With the mole fractions $n_\mathrm{B}/n$ from the table, the two
+equilibrium conditions read
+\begin{align}
+  K_1&=\frac{y_\mathrm{CO}\,y_\mathrm{H_2}^3}{y_\mathrm{CH_4}\,y_\mathrm{H_2O}}
+  \left(\frac{p}{p^\circ}\right)^2\nonumber\\
+  &=\frac{(x_1-x_2)(3x_1+x_2)^3}{(1-x_1)(3-x_1-x_2)}\nonumber\\
+  &\qquad{}\times\frac{1}{(4+2x_1)^2}\left(\frac{p}{p^\circ}\right)^2,\nonumber\\
+  K_2&=\frac{y_\mathrm{CO_2}\,y_\mathrm{H_2}}{y_\mathrm{CO}\,y_\mathrm{H_2O}}\nonumber\\
+  &=\frac{x_2(3x_1+x_2)}{(x_1-x_2)(3-x_1-x_2)}.
+  \label{eq-ch08-cmp-two}
+\end{align}
+The shift has $\Delta\nu_\mathrm{g}=0$, so its total amount and the pressure cancel. No amount may
+be negative, which confines $x_1$ to the interval from 0 to 1 and, for each $x_1$, confines $x_2$
+to the interval from 0 to $x_1$, where the carbon monoxide runs out.
+
+The two equations can be solved by nesting the bisection of the Math note. For each trial value of
+$x_1$, an inner bisection finds the $x_2$ that satisfies the second equation; the outer bisection
+then adjusts $x_1$ until the first equation holds as well. Library routines for systems of
+equations, such as \texttt{scipy.optimize.fsolve}, do the same job faster from a starting guess
+inside the allowed region. Nested bisection, which cannot leave the region, gives $x_1=\val{s84-r-x1}$
+and $x_2=\val{s84-r-x2}$, and \texttt{fsolve} agrees. Inserting these values back into
+Eq.~\ref{eq-ch08-cmp-two} returns \val{s84-r-Q1} and \val{s84-r-Q2}, the two constants to the
+figures they carry. Of every mole of methane, \val{s84-r-ch4-left}\% is left. The gas, with a total
+of \SI{\val{s84-r-ntot}}{\mole}, has $y_\mathrm{H_2}=\val{s84-r-y-h2}$,
+$y_\mathrm{H_2O}=\val{s84-r-y-h2o}$, $y_\mathrm{CO}=\val{s84-r-y-co}$,
+$y_\mathrm{CO_2}=\val{s84-r-y-co2}$ and $y_\mathrm{CH_4}=\val{s84-r-y-ch4}$, so each mole of
+methane has yielded \SI{\val{s84-r-h2-per-ch4}}{\mole} of hydrogen.
+
+The coupling acts in both directions, and not always in the expected one. Solved alone, with
+$x_2=0$, the reforming equation leaves \val{s84-r-alone-left}\% of the methane unreacted, slightly
+less than the \val{s84-r-ch4-left}\% left when the shift runs as well. The hydrogen that the shift
+adds enters the reforming quotient cubed, and together with the steam it uses, it raises that
+quotient more than the removal of carbon monoxide lowers it. The hydrogen yield moves the other
+way, from \SI{\val{s84-r-alone-h2}}{\mole} per mole of methane for reforming alone to
+\SI{\val{s84-r-h2-per-ch4}}{\mole} with the shift.
+
+The two reactions pull in opposite directions as conditions change. Reforming makes two extra moles
+of gas, so pressure works against it; at \SI{\val{s84-r-p10}}{\bar} and the same temperature,
+\val{s84-r-ch4-left10}\% of the methane is left. Reforming is endothermic, and $K_1$ rises from
+$\val{s84-r-K1-800-mant}\times10^{\val{s84-r-K1-800-exp}}$ at \SI{\val{s84-r-Tlo}}{\kelvin} to
+$\val{s84-r-K1-1200-mant}\times10^{\val{s84-r-K1-1200-exp}}$ at \SI{\val{s84-r-Thi}}{\kelvin}. The
+shift is exothermic, and over the same range $K_2$ falls from \val{s84-r-K2-800} to
+\val{s84-r-K2-1200}. No single temperature suits both, which is why hydrogen plants follow the
+reformer with a separate shift step at lower temperature (\ref{exr-ch08-cmp-shift}).
+
+\begin{practice}{The Haber--Bosch process}
+The industrial ammonia synthesis, the \term{Haber--Bosch process}, runs at
+\val{s84-tlo}--\SI{\val{s84-thi}}{\degreeCelsius}
+(\val{s84-tlo-K}--\SI{\val{s84-thi-K}}{\kelvin}) and \val{s84-plo}--\SI{\val{s84-phi}}{\bar}, over a catalyst. The temperature is needed for
+the rate, because the reaction is slow at room temperature (Section~\ref{sec-ch05-gtp}), and the
+pressure wins back part of the yield that the temperature costs
+(Figure~\ref{fig-ch08-cmp-ammonia}). Even at equilibrium, \SI{\val{s84-T}}{\kelvin} and
+\SI{\val{s84-p}}{\bar} convert only \val{s84-conv200}\% of the feed in one pass, and a real
+converter, in which the gas spends a limited time on the catalyst, converts less.
+
+Because a single pass converts so little, the plant runs as a loop. The gas leaving the
+converter is cooled until most of the
+ammonia condenses, which it does readily because its critical temperature,
+\SI{\val{s84-nh3-Tc}}{\kelvin} (Section~\ref{sec-ch01-vdw}), lies far above room temperature. The
+unreacted nitrogen and hydrogen, together with fresh feed, are compressed and sent back, a
+\term{recycle} that eventually converts nearly all of the feed. Removing the product keeps the
+reaction quotient below $K$ each time the gas enters the converter, so the reaction keeps running
+forward (Section~\ref{sec-ch08-shifting}). Gases that do not react, such as argon from the air and
+methane left by the reformer, do not condense with the ammonia. They build up in the loop, and a
+small stream of gas is purged to remove them.
+
+The process runs on a scale few others match, with a world production of \val{s84-prod}
+million metric tons of ammonia in \val{s84-prod-year}. Most of it goes into fertilizer, which
+supports the food of about half of the world's population. Making it takes about \val{s84-energy-pct}\% of the world's energy output, most
+of it for the hydrogen, which comes almost entirely from the steam reforming of fossil fuels,
+mostly natural gas.
+
+Fritz Haber showed in his laboratory in Karlsruhe that nitrogen and hydrogen combine directly to
+ammonia at high pressure over a catalyst. From 1908 a team at BASF led by Carl Bosch turned his
+laboratory procedure into an industrial one, and the first ammonia synthesis plant went into
+operation in 1913 at Oppau, north of Ludwigshafen.
+\end{practice}
+
+\subsection{Real gases at converter pressures}
+
+At \SI{\val{s84-p}}{\bar} the molecules are close enough that the gases are no longer ideal, and
+the activity of each gas is its fugacity divided by $p^\circ$ (Section~\ref{sec-ch08-constant}).
+Writing the fugacity of each gas in the mixture with its own fugacity coefficient,
+$f_\mathrm{B}=\varphi_\mathrm{B}y_\mathrm{B}p$ (Eq.~\ref{eq-ch05-fug-phi}), the equilibrium
+condition of the ammonia synthesis gains a factor,
+\begin{align}
+  K&=K_\varphi\,\frac{y_\mathrm{NH_3}^2}{y_\mathrm{N_2}\,y_\mathrm{H_2}^3}
+  \left(\frac{p^\circ}{p}\right)^2,\nonumber\\
+  K_\varphi&=\frac{\varphi_\mathrm{NH_3}^2}{\varphi_\mathrm{N_2}\,\varphi_\mathrm{H_2}^3}.
+  \label{eq-ch08-cmp-real}
+\end{align}
+The constant $K$ is the same as before, because it depends only on the standard states. If
+$K_\varphi<1$, the mole-fraction quotient must be larger than for ideal gases, and more ammonia
+forms.
+
+The second virial coefficient gives an estimate of each $\varphi_\mathrm{B}$,
+$\ln\varphi_\mathrm{B}\approx B p/RT$ (Eq.~\ref{eq-ch05-fug-virial}). We obtain $B$ from the van
+der Waals constants, $B=b-a/RT$ (Eq.~\ref{eq-ch01-vdw-B}), with $a$ and $b$ calculated from the
+critical constants (Eq.~\ref{eq-ch01-vdw-ab}). We also assume that each gas in the mixture has the
+fugacity coefficient it would have alone at the same temperature and total pressure. At
+\SI{\val{s84-T}}{\kelvin} this gives
+$B=+\val{s84-fug-B-n2}\ \mathrm{cm^3\,mol^{-1}}$ for nitrogen and
+$+\val{s84-fug-B-h2}\ \mathrm{cm^3\,mol^{-1}}$ for hydrogen, whose repulsions dominate, but
+$-\val{s84-fug-B-nh3}\ \mathrm{cm^3\,mol^{-1}}$ for ammonia, whose molecules attract one another
+strongly. At \SI{\val{s84-p}}{\bar}, $\varphi_\mathrm{N_2}=\val{s84-fug-phi-n2}$,
+$\varphi_\mathrm{H_2}=\val{s84-fug-phi-h2}$ and $\varphi_\mathrm{NH_3}=\val{s84-fug-phi-nh3}$, so
+$K_\varphi=\val{s84-fug-Kphi}$. The quotient of mole fractions must hence be \val{s84-fug-inv}
+times larger than for ideal gases, and Eq.~\ref{eq-ch08-cmp-nh3} with $K/K_\varphi$ in place of
+$K$ gives $y_\mathrm{NH_3}=\val{s84-fug-y}$ instead of \val{s84-y200}.
+
+The direction of this correction follows from the signs of $B$, while its size is only an
+estimate. Attractions lower the
+chemical potential of the ammonia, and repulsions raise those of nitrogen and hydrogen, so the
+real mixture is pushed toward the product. The virial form neglects the higher terms, which matter
+at hundreds of bar, and the rule that each gas keeps its pure-gas coefficient ignores the forces
+between unlike molecules. Both limitations grow with pressure (\ref{exr-ch08-cmp-fugacity}), and
+for an accurate yield at the highest pressures the fugacity coefficients must come from an
+equation of state fitted to measured data on the mixture.

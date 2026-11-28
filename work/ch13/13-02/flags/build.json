@@ -1,0 +1,78 @@
+{
+  "checker": "build",
+  "section": "13.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "65d0986ccb1a77c7dd8999b41d99dee633aab5881d597dca7c5fb96fbf9650bf",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a"
+  },
+  "build_summary": "Writer's builds were newer than every section source (ch13_02.tex 22:31:48; book_print.pdf 22:35:12; HTML 22:37:25; figures 21:55 after the script at 21:43), so they were checked without rebuilding. veraPDF 1.30.4 --flavour ua2 on SB/book_print.pdf: PASS. column_gaps.py --pages 3-8: 0 columns with a gap over 10%. Print log: no undefined references; the only overfull boxes are in the ch19 and ch20 opener stubs (not this section). LaTeXML log: only the three 'no image processing module' warnings (environment), no errors, no ltx_ERROR in Ch13.S2.html. axe-core 4.14 (audit_all.js, FILTER /^(Ch13\\.S2|Ch13|Ch13\\.Sx\\d+|Chx\\d+(\\.Sx\\d+)?|idx)\\.html$/): 19 pages, 76 runs at 320 and 1000 px, details closed and open: 0 violations; 320 px overflow only Chx1.html (known, ignored). Ch13.S2 at 320 px: no math wider than 290 px; the only horizontal scrollers are the three figure-data tables inside their focusable table-scroll containers (by design). Figures checked in PDF (rendered at 250-600 dpi) and SVG (in the browser): palette and dash patterns per figures_and_accessibility.md section 3, Arial text kept as text, no overlapping labels, combining tilde of the wavenumber renders correctly in the SVG. Alt text 130-145 characters, literal Unicode; long descriptions 100-120 words, from the script through \\val; PDF /Alt holds alt plus long description for all three figures; CSV linked for all three. Table 13.1: marked header row (thead), quantity-calculus headings, numeric cells right-aligned in HTML. MathML reads hbar as U+210F, E_k,max with upright 'k,max', lambda_max, nu_0 and Phi correctly.",
+  "flags": [
+    {
+      "id": "B1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s132/src/ch13_02.tex",
+      "line": 297,
+      "quote": "and nowhere by more than $\\val{s132-firas-dev-m}\\times10^{\\val{s132-firas-dev-e}}$",
+      "problem": "Outside my categories. The bound prints as 1 × 10⁻³, but the largest departure is 1.1 × 10⁻³ of the maximum (last point, 21.33 cm⁻¹: I = 4.523 MJy sr⁻¹ against 4.955 for Planck's law at 2.725 K, residual −432 kJy sr⁻¹, σ = 282; the figure CSV shows 0.0118 against 0.0129). Rounding an upper bound down to one figure makes 'nowhere by more than' false; the same wording is in the Figure 13.3 long description and hence in the PDF /Alt.",
+      "rule": "style_guide.md §4 (printed results follow from the inputs)",
+      "suggested_fix": "Round s132-firas-dev to two figures (1.1 × 10⁻³), or round the bound up, in compute/ch13/ch13_02.py line 266; the text and long description follow.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s132/compute/ch13/ch13_02.py",
+      "line": 584,
+      "quote": "ax.text(12.5, 0.6, \"FIRAS data\", color=NAVY, ha=\"left\", va=\"center\")",
+      "problem": "In Figure 13.3 both direct labels ('Planck's law, 2.725 K' and 'FIRAS data') float in empty space to the right of the curve, and the points and the line coincide, so the labels tell the two series apart by color only. The caption does say circles and line, so the figure is readable, but the labels themselves do not.",
+      "rule": "figures_and_accessibility.md §3 (never color alone; direct labels next to the lines)",
+      "suggested_fix": "Name the marks in the labels, for example 'FIRAS data (circles)' and 'Planck's law, 2.725 K (line)', or attach each label to its series with a short leader line.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B3",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s132/src/ch13_02_practice.tex",
+      "line": 44,
+      "quote": "is $\\rho(\\nu,T)$ ${}=(8\\pi h\\nu^3/c^3)$ ${}/(\\mathrm{e}^{h\\nu/k_\\mathrm{B}T}-1)$",
+      "problem": "Splitting an inline chain at a slash (and in the solutions at × and −: solutions lines 6, 9, 14, 18, 25, 35, 37, 40, 41, 47, 50, 55, 66, 95, 98, 105, 114) inserts a word space before the operator, so print shows '(8πhν³/c³) /(e…−1)' and 'E − hν0 … −1.82 eV' with a space before the slash or an uneven gap. formatting.md asks for splits at relation signs and no space around an inline slash. The same pattern is common in earlier chapters' solutions, so this is a book-wide habit rather than this section's alone.",
+      "rule": "formatting.md §11 (no space around an inline slash) and the reflow rule (split at relation signs)",
+      "suggested_fix": "Split only before '=', keeping each side whole (for C13.3, '$\\rho(\\nu,T)$ ${}=(8\\pi h\\nu^3/c^3)/(\\mathrm{e}^{h\\nu/k_\\mathrm{B}T}-1)$'), or set the long quotients as displays; leave the book-wide habit to the editor-in-chief.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B4",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s132/src/ch13_02.tex",
+      "line": 117,
+      "quote": "\\mathrm{e}^{hc/\\lambda k_\\mathrm{B}T}-1",
+      "problem": "In MathML the exponent hc/λk_BT is tagged as (hc/λ)·k_B·T (mrow: h c / λ, then invisible times k_B, invisible times T), so a screen reader speaks 'h c over lambda, k B T', which is a different expression; the same holds for hν/k_BT throughout the section and its practice items. Sighted readers know the convention; a listener does not.",
+      "rule": "figures_and_accessibility.md §7 (math accessible in MathML)",
+      "suggested_fix": "Leave the print convention, or write hc/(λk_BT) and hν/(k_BT) where the exponent stands alone (as Eq. 0.7 writes Mgh/(RT)); a decision for the whole book rather than this section.",
+      "confidence": "low"
+    },
+    {
+      "id": "B5",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s132/src/ch13_02.tex",
+      "line": 115,
+      "quote": "\\rho(\\lambda,T)&=\\frac{8\\pi}{\\lambda^4}\\notag\\\\ &\\quad\\times\\frac{hc/\\lambda}{\\mathrm{e}^{hc/\\lambda k_\\mathrm{B}T}-1}\\notag\\\\ &=\\frac{8\\pi hc}{\\lambda^5}\\notag\\\\ &\\quad\\times\\frac{1}{\\mathrm{e}^{hc/\\lambda k_\\mathrm{B}T}-1}.",
+      "problem": "Eq. 13.3 is set on four lines, each factor alone, so in print it takes about a fifth of a column for two short equalities (page 4). At 320 px no math in the page is wider than 290 px, which suggests one line per equality would still reflow; the derivative in Derivation 13.1 is split the same way.",
+      "rule": "formatting.md (aligned lines only for displays wider than about 300 px on a phone)",
+      "suggested_fix": "Try two lines, one per '=', and check the 320 px width; keep four only if two overflow.",
+      "confidence": "low"
+    }
+  ]
+}

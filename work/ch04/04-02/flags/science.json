@@ -1,0 +1,102 @@
+{
+  "checker": "science",
+  "section": "4.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "c242c0a5c0e9f09982d0f3472698ebb381ab8918e61cfdbc6fc9609693a0289e",
+    "spec/style_guide.md": "f509b7da681d6e27c1fabf72bbe6b6095e60e4c6435c8eeda2dd7735cb86a0ea",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch04/04-02/packet.md": "ed35fd84bf318e5e369d1ed8bdd44bbb18ad4a4510ff9c1a4bb4b2629bdf85f2",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb"
+  },
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s42/src/ch04_02.tex",
+      "line": 354,
+      "quote": "among them, from diethyl ether to toluene, boil between",
+      "problem": "Diethyl ether is counted, named and plotted as a nonpolar liquid (also in the caption's 'Circles, nonpolar liquids', the long description in compute/ch04/ch04_02.py line 577, and the figure label 'nonpolar liquids'). Diethyl ether is a polar molecule (dipole moment about 1.15 D, the C-O-C bond is bent); it is only free of hydrogen bonds. A student would learn that ether is nonpolar. The writer note (decision 4) acknowledges the stretch.",
+      "rule": "checker_science.md (statements of fact true as stated)",
+      "suggested_fix": "Name the group by what matters for the argument, for example 'liquids without hydrogen bonds' (text, caption, long description, figure label, group name in the CSV), or replace diethyl ether with a nonpolar liquid in the registry and recompute the mean.",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s42/src/ch04_02.tex",
+      "line": 364,
+      "quote": "packed molecules into a vapor of about the same volume per molecule, whatever the liquid, so that",
+      "problem": "At 1 atm the molar volume of the vapor is proportional to the boiling point, so it is about the same only for liquids that boil at similar temperatures, not 'whatever the liquid'. The section itself says so 50 lines later: nitrogen vapor at 77.4 K fills only 0.22 of the volume of benzene vapor, and that is the reason it gives for the low-boiling exceptions. As written, the picture for the rule contradicts the explanation of its exceptions.",
+      "rule": "checker_science.md (true as stated, conditions)",
+      "suggested_fix": "Replace 'whatever the liquid' with 'for any liquid that boils at a similar temperature' (the nonpolar set boils between 308 and 384 K).",
+      "confidence": "high"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s42/src/ch04_02.tex",
+      "line": 233,
+      "quote": "The extra $R$ per mole is the\nentropy that the gas gains by expanding as it warms.",
+      "problem": "The extra entropy at constant pressure is R ln(T_f/T_i) per mole (the nR ln(V_f/V_i) term with V_f/V_i = T_f/T_i), not R per mole. Read literally, the sentence tells the student the expansion adds R = 8.3 J K-1 mol-1 whatever the temperature range (E4's solution shows it is 3.37 J K-1 for 300 to 450 K).",
+      "rule": "checker_science.md (re-derive displayed results)",
+      "suggested_fix": "\"The extra term, $nR\\ln(T_\\mathrm{f}/T_\\mathrm{i})$, is the entropy that the gas gains by expanding as it warms.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s42/src/ch04_02.tex",
+      "line": 88,
+      "quote": "whatever the temperature; the gas gives off heat to its surroundings as it is squeezed, and its",
+      "problem": "The value R ln(1.00/10.0) and the claim 'whatever the temperature' hold for an ideal gas, but the sentence is about real nitrogen and never states the ideal-gas condition. For real nitrogen it fails at low temperature: near 100 K, 10 bar exceeds its vapor pressure (about 8 bar) and the gas would condense. An approximation must state its condition.",
+      "rule": "checker_science.md (an approximation must state its condition); style_guide.md §4",
+      "suggested_fix": "\"Compressing a mole of nitrogen, treated as an ideal gas, at constant temperature ...\" (and drop or qualify 'whatever the temperature').",
+      "confidence": "medium"
+    },
+    {
+      "id": "S5",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s42/src/ch04_02.tex",
+      "line": 34,
+      "quote": "system at \\SI{\\val{s42-df-T1}}{\\kelvin}, \\SI{\\val{s42-df-q}}{\\kilo\\joule} of heat raises its",
+      "problem": "Delta S = q/T needs the temperature to stay at 300 K (or 600 K) while the 1.00 kJ goes in, which holds only for a system large enough that the heat barely warms it. The condition is not stated; the next paragraph's ΔS = q_rev/T is stated for constant temperature, but this example comes first.",
+      "rule": "checker_science.md (an approximation must state its condition)",
+      "suggested_fix": "\"Delivered reversibly to a system large enough to stay at 300 K, ...\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s42/src/ch04_02.tex",
+      "line": 267,
+      "quote": "\\SI{\\val{s42-w-Vliq}}{\\milli\\litre} per mole into a vapor that fills about",
+      "problem": "The text describes boiling, but the liquid volume (18.1 mL per mole) is computed from the density at 298.15 K (compute script line 227). At the normal boiling point liquid water fills about 18.8 mL per mole. The difference does not change the point, but the number is for the wrong state.",
+      "rule": "checker_science.md (true as stated, conditions)",
+      "suggested_fix": "Compute the liquid volume at the boiling point (or the highest row of the registry's liquid isobar), or say 'a liquid that fills about 18 mL per mole'.",
+      "confidence": "high"
+    },
+    {
+      "id": "S7",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s42/src/ch04_02.tex",
+      "line": 207,
+      "quote": "lets us test the claim that $1/T$ turns the path-dependent heat into a state function.",
+      "problem": "Heat does not become a state function; dividing đq_rev by T gives the exact differential of a state function, as line 58-60 says correctly. The loose wording here could suggest that q_rev/T itself is a property of a state.",
+      "rule": "checker_science.md (misleading statement)",
+      "suggested_fix": "\"... turns the path-dependent heat into the change of a state function.\"",
+      "confidence": "medium"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+% Path difference between two scatterers a distance d apart (Section 13.4). Schematic, not to
+% scale. Two points (two slits, or two neighboring rows of surface atoms) send waves toward a
+% distant detector at the angle theta from the normal; the wave from the left point travels the
+% extra distance d sin(theta), the short leg of a right triangle whose hypotenuse is d.
+\documentclass[border=3pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,
+  ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{unicode-math}
+\setmathfont{FiraMath-Regular.otf}% sans math, letters from the label font (OS 2026-11-11)
+\setmathfont[range=it/{latin,Latin}]{texgyreheros-italic.otf}
+\setmathfont[range=up/{latin,Latin,num}]{texgyreheros-regular.otf}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{garnet}{HTML}{782F40}
+\definecolor{slate}{HTML}{2C2A29}
+\definecolor{slateB}{HTML}{565554}
+\definecolor{goldB}{HTML}{E7DCC4}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,color=slate,
+  ray/.style={line width=0.8pt,slate,-{Stealth[length=4.5pt]}},
+  dim/.style={line width=0.5pt,slateB,{Stealth[length=3.5pt]}-{Stealth[length=3.5pt]}},
+  lead/.style={line width=0.45pt,slate}]
+  \pgfmathsetmacro{\th}{36}                 % the angle theta, in degrees (drawing only)
+  \pgfmathsetmacro{\d}{2.6}                 % the spacing d
+  \pgfmathsetmacro{\L}{1.5}                 % length of the shorter ray
+  \pgfmathsetmacro{\ds}{\d*sin(\th)}        % the path difference d sin(theta)
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (\d,0);
+  \coordinate (u) at ({sin(\th)},{cos(\th)});   % direction of the rays
+  \coordinate (w) at ({cos(\th)},{-sin(\th)});  % perpendicular to them, from F toward B
+  \coordinate (F) at ($(A)+\ds*(u)$);       % foot of the perpendicular from B
+  % the barrier with two openings (or the crystal face with two rows of atoms)
+  \fill[goldB] (-0.9,-0.12) rectangle (\d+0.9,0.0);
+  \draw[slateB,line width=0.6pt] (-0.9,0) -- (\d+0.9,0);
+  \fill[slate] (A) circle (0.055);
+  \fill[slate] (B) circle (0.055);
+  % normal at B, and the angle theta between the normal and the ray
+  \draw[slateB,line width=0.5pt,dash pattern=on 2pt off 1.5pt] (B) -- ++(0,1.75);
+  \draw[slateB,line width=0.5pt] ($(B)+(0,0.75)$) arc[start angle=90,end angle={90-\th},radius=0.75];
+  \node at ($(B)+({90-\th/2}:1.0)$) {$\theta$};
+  % the two rays toward the distant detector
+  \draw[ray] (A) -- ($(A)+{\L+\ds}*(u)$);
+  \draw[ray] (B) -- ($(B)+\L*(u)$);
+  % the extra path of the left ray, and the line of equal path through B
+  \draw[garnet,line width=2.0pt] (A) -- (F);
+  \draw[slateB,line width=0.5pt,dash pattern=on 1pt off 1.5pt] (B) -- (F);
+  % right-angle mark at F
+  \draw[slateB,line width=0.45pt] ($(F)+0.16*(u)$) -- ($(F)+0.16*(u)+0.16*(w)$)
+    -- ($(F)+0.16*(w)$);
+  % label of the extra path, to the left of the garnet segment
+  \node[garnet,anchor=east] at ($(A)!0.55!(F)+(-0.12,0.05)$) {$d\sin\theta$};
+  % the spacing d below the barrier
+  \draw[dim] (0,-0.42) -- (\d,-0.42);
+  \node[anchor=north] at (\d/2,-0.46) {$d$};
+  \draw[lead] (A) ++(0,-0.15) -- ++(0,-0.38);
+  \draw[lead] (B) ++(0,-0.15) -- ++(0,-0.38);
+  % where the rays go
+  \node[anchor=south west,align=left] at ($(B)+\L*(u)+(-0.25,0.05)$) {to a distant\\detector};
+\end{tikzpicture}
+\end{document}

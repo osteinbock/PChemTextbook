@@ -1,0 +1,106 @@
+{
+  "checker": "science",
+  "section": "7.4",
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "error",
+      "file": "sandboxes/s74/src/ch07_04.tex",
+      "line": 202,
+      "quote": "curves meet between ethanol mole fractions of \\val{s74-az-x1} and \\val{s74-az-x2}, at",
+      "problem": "The Kamihama data the script reads put the azeotrope (x = y) between x = 0.869 (y = 0.873, so y > x) and x = 0.901 (y = 0.900, so y < x), at about 0.895 by linear interpolation. It is not between 0.901 and 0.914, where y < x at both points. The 0.901-0.914 bracket is just the two rows with the lowest tabulated T (351.26 K, read to 0.01 K on a flat minimum). The text then contradicts P7.3, whose answer gives Merriman's 101.3 kPa azeotrope as x = 0.895. With the crossing read correctly, the two sources agree (0.895 against 0.894), and the 'inconsistency' in the writer note disappears. The same bracket appears in the long description s74-f2-long. The Figure 2 'azeotrope' pointer sits at the midpoint 0.9075, and the registry's derive note for vle_101kPa_kamihama makes the same misreading.",
+      "rule": "checker_science.md (statements of fact true as stated)",
+      "suggested_fix": "In the script, compute the x = y crossing by interpolating y - x between the bracketing rows (0.869 and 0.901, giving about 0.895). Print it as 'the measured curves cross near an ethanol mole fraction of \\val{...}, at 351.26 K', and use the same value in the long description and for the figure pointer. Ask the registry agent to correct the derive note.",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s74/src/ch07_04.tex",
+      "line": 227,
+      "quote": "richer than the liquid in whichever component lies farther from the azeotrope, so distillation",
+      "problem": "Read literally, 'the component that lies farther from the azeotrope' is a fixed end of the diagram (for HCl-water, with the azeotrope near x_HCl = 0.11, pure HCl is always the farther end), which would make the vapor always richer in HCl. In fact the vapor is richer in whichever component the liquid holds in excess of the azeotropic composition: water on the water side, HCl on the HCl side.",
+      "suggested_fix": "\"The vapor over such a mixture is richer than the liquid in the component that the liquid holds in excess of the azeotropic composition, so distillation removes that component over the top ...\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s74/src/ch07_04.tex",
+      "line": 269,
+      "quote": "as for any mixture (Section~\\ref{sec-ch07-ideal})",
+      "problem": "The entropy of mixing is positive for an ideal mixture, not for every mixture. The same paragraph's last sentence says that mixing triethylamine with water lowers the entropy. The two statements contradict each other.",
+      "suggested_fix": "\"while the entropy of mixing is positive, as for an ideal mixture (Section~\\ref{sec-ch07-ideal})\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s74/src/ch07_04.tex",
+      "line": 271,
+      "quote": "solution temperature the term $-T\\Delta_\\mathrm{mix}S$ outweighs the enthalpy at every composition,",
+      "problem": "The sentence presents 'the entropy term outweighs the enthalpy' (a negative Delta_mix G) as the condition for one stable liquid. That is not the criterion. Just below the critical solution temperature, Delta_mix G is still negative at every composition (in the regular-solution model, separation starts at w/RT = 2, while Delta_mix G at x = 0.5 turns positive only at w/RT = 2.77), yet two layers form because splitting lowers G further. Students would take away the common wrong rule 'liquids separate when Delta_mix H > T Delta_mix S'. The preceding sentence ('two layers have a lower Gibbs energy than one liquid') states the criterion correctly.",
+      "suggested_fix": "\"Above the critical solution temperature the term $-T\\Delta_\\mathrm{mix}S$ is large enough that no division into two layers lowers the Gibbs energy, and a single liquid is stable at every composition.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S5",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s74/compute/ch07/ch07_04.py",
+      "line": 364,
+      "quote": "The vapor curve rises steeply on the left: a ",
+      "problem": "The long description of Figure 7.(ew) misdescribes the figure. Moving right from pure water, the vapor curve falls gently and almost straight (373 K at y = 0 to 368 K at y = 0.18). The liquid curve is the one that drops steeply on the left (373 K to 357 K by x = 0.15). A screen-reader user would get the shape wrong.",
+      "suggested_fix": "\"The liquid curve falls steeply on the left, while the vapor curve falls gently, so a liquid with 0.018 ethanol gives a vapor with 0.18.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s74/src/ch07_04.tex",
+      "line": 330,
+      "quote": "and points where three phases meet",
+      "problem": "'Every diagram in this section has ... points where three phases meet' is false for the benzene-toluene diagrams, the ethanol-water diagram and the phenol-heptane curve. Only the eutectic diagram has a three-phase point.",
+      "suggested_fix": "\"Every diagram in this section has areas where one phase is present and two-phase regions crossed by tie lines, and the eutectic diagram has a point where three phases meet.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S7",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s74/src/ch07_04.tex",
+      "line": 283,
+      "quote": "For an ideal solution it obeys",
+      "problem": "The displayed liquidus equation also assumes that the solid is pure A and that Delta_fus H does not depend on temperature. Purity is stated for the pair, but the constant enthalpy of fusion, an approximation, is not stated here (the role file requires an approximation's condition).",
+      "suggested_fix": "\"For an ideal solution, with $\\Delta_\\mathrm{fus}H$ taken as independent of temperature, it obeys\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S8",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s74/src/ch07_04_exercises.tex",
+      "line": 44,
+      "quote": "How many theoretical plates",
+      "problem": "Stepping with vertical drops (each vapor condensed completely and reboiled) describes a column that returns all of its condensate (total reflux). It gives the minimum number of theoretical plates. A column that draws off product needs more. The answer 'eight plates take the benzene mole fraction past 0.990' is right for the model but could be read as the plate count of a working column.",
+      "suggested_fix": "Add one clause to the solution: 'the staircase assumes that all condensate returns to the column, so this is the minimum number of plates'.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S9",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s74/src/ch07_04.tex",
+      "line": 204,
+      "quote": "\\SI{\\val{s74-az-below}}{\\kelvin} below the boiling point of pure ethanol",
+      "problem": "Outside my categories. The 0.19 K subtracts a tabulated azeotrope temperature from one still (Kamihama, stated uncertainty of order 1 K) from an Antoine-fit boiling point of another source (WebBook). Two decimals overstate how well the difference is known. The physics point (a fraction of a kelvin, consistent with Merriman's 78.15 deg C against about 78.3 deg C) stands.",
+      "suggested_fix": "Print the difference to one significant figure (about 0.2 K), or say 'only a fraction of a kelvin below'.",
+      "confidence": "medium"
+    }
+  ]
+}

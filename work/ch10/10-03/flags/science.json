@@ -1,0 +1,89 @@
+{
+  "checker": "science",
+  "section": "10.3",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8 (first 16 hex digits of SHA-256)",
+    "spec/voice_textbook.md": "9b4823455bad9136",
+    "spec/style_guide.md": "6c8bcb0a88060811",
+    "spec/formatting.md": "2bb274a1b49b9510",
+    "spec/notation.md": "3a38d1cbad8a2259",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2",
+    "work/ch10/10-03/packet.md": "382d403a412ccd4d",
+    "agents/README.md": "fad347ab1f9884be",
+    "agents/checker_science.md": "7fd4ff72a944d016",
+    "agents/flag_schema.json": "68668c2407e70d56",
+    "work/prompts/checker_common_v4.md": "a75fd9395ac28cca"
+  },
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "error",
+      "file": "sandboxes/s103/src/ch10_03.tex",
+      "line": 163,
+      "quote": "An independent test needs rate constants and an equilibrium constant measured by different means. Dinitrogen tetroxide, whose equilibrium Section~\\ref{sec-ch08-constant} computed from thermochemical tables, supplies one, because both of its directions have been measured in kinetic experiments.",
+      "problem": "The N2O4 comparison is not an independent test. The IUPAC data sheets behind the two stored k_inf values (Atkinson et al. 2004, I.A3.59 and I.A3.60, pp. 1584-1587) show that both underlying studies (Borrell et al. 1988; Markwalder et al. 1992) measured the relaxation of NO2-N2O4 mixtures and split the relaxation rate into the two directions with literature equilibrium constants: I.A3.60 comment (a) 'The equilibrium constant from Chao et al. (1974) was employed', comment (b) 'Equilibrium constants from Vosper (1970) were employed'. The preferred dissociation and recombination values are then separate averages of the two studies, so k_f/k_r returns those equilibrium constants up to the averaging; the 20 percent offset from JANAF measures that averaging and the differences between the K sources, not a test of K = k_f/k_r. The closing sentence ('in good agreement ... because the evaluation ... rates them reliable only to within a factor of 2.5 ... and 2.0') inherits the problem. The packet (section 5) asked for this framing, so the writer followed it; the orchestrator should know.",
+      "rule": "agents/checker_science.md (claims the book cannot back)",
+      "suggested_fix": "Keep the N2O4 numbers but drop 'independent test' and 'both of its directions have been measured': say that a relaxation experiment measures how fast the mixture returns to equilibrium, and that Eq. eq-ch10-seq-k with a known equilibrium constant is what splits that into k_f and k_r; the ratio of the evaluated constants, converted with c°RT/p°, accordingly returns the thermochemical K to within about 20 percent. This also ties the paragraph to the temperature-jump subsection. Alternatively cut the 'independent test' paragraph and let lactose (stated candidly as a fit) carry the link to 8.1.",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s103/src/ch10_03.tex",
+      "line": 142,
+      "quote": "For lactose, the measured forward rate constant is $k_\\mathrm{f}=\\val{s103-lac-kf}\\ \\mathrm{h^{-1}}$, so ... the ratio $k_\\mathrm{f}/k_\\mathrm{r}=\\val{s103-lac-Kk}$ is in good agreement with the measured equilibrium ratio, \\val{s103-lac-K}. The agreement is a consistency check rather than an independent test, because the rate constants and the ratio come from one fit to one set of measurements.",
+      "problem": "k_alpha = 0.687 h-1 is not measured: the registry entry says it was 'computed by the authors from K and k_sum' (k_f = K k_sum/(1+K) = 0.6867 h-1). The text then recovers K from k_f and k_sum - k_f, so the 1.60 against 1.596 is an arithmetic identity up to rounding, not even a consistency check. A student would read 'in good agreement' as evidence. The Worked example right after does the same split the honest way (k_r = k_sum/(1+K)).",
+      "rule": "agents/checker_science.md (true as stated)",
+      "suggested_fix": "Say that the experiment gives the equilibrium ratio and the relaxation rate constant k_f + k_r, and that Eq. eq-ch10-seq-k is what turns these two into the separate rate constants (as the Worked example then does); drop the 'measured forward rate constant' and the 'good agreement' comparison.",
+      "confidence": "high"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s103/src/ch10_03.tex",
+      "line": 441,
+      "quote": "They swing between positive and negative values and grow, although no amount can be negative. Any step longer than $2/k_2=\\SI{\\val{s103-eu-lim}}{\\hour}$ fails in this way, however accurate the rate constants.",
+      "problem": "2/k2 is correct as the forward-Euler stability limit (|1 - k2 dt| < 1; the A equation's limit 2/k1 is far weaker). But the paragraph ties failure to negative amounts, and negative amounts already appear below 2/k2: with dt = 17 h (factor -0.96) the technetium fractions run 0.179, -0.025, 0.145, -0.040, -0.049, so a student would wrongly take 17.3 h as the step below which the method behaves. For 1/k2 < dt < 2/k2 (8.67 to 17.3 h) the factor is negative and the values oscillate, with damping; only beyond 2/k2 does the oscillation grow. (Checked by rerunning the Euler recursion.)",
+      "rule": "agents/checker_science.md (true as stated)",
+      "suggested_fix": "One clause: steps longer than 1/k2 already make the factor negative, so the values oscillate around the true curve (and can dip below zero); beyond 2/k2 the oscillation grows without bound.",
+      "confidence": "high"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s103/src/ch10_03.tex",
+      "line": 10,
+      "quote": "A freshly made solution covers \\val{s103-lac-p90}\\% of the way to that ratio in \\SI{\\val{s103-lac-t90}}{\\hour}.",
+      "problem": "What closes by 90 percent in 2.06 h is the gap in the concentrations (or the fraction of beta), not the ratio beta/alpha: at that time the fraction of beta is 0.553 and the ratio 1.24, only 78 percent of the way to 1.596, because the ratio is not linear in the fraction.",
+      "rule": "agents/checker_science.md (true as stated)",
+      "suggested_fix": "\"covers 90% of the way to equilibrium\" (or \"to its equilibrium composition\").",
+      "confidence": "high"
+    },
+    {
+      "id": "S5",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s103/src/ch10_03_practice.tex",
+      "line": 38,
+      "quote": "In the technetium generator of the previous item,",
+      "problem": "Outside my categories: the previous item is the lactose Euler item (prc-ch10-seq-euler); the generator is two items back (prc-ch10-seq-tc).",
+      "suggested_fix": "\"In the technetium generator of \\ref{prc-ch10-seq-tc}\" (formatting.md §9 cross-reference form), or move the item to follow prc-ch10-seq-tc.",
+      "confidence": "high"
+    },
+    {
+      "id": "S6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s103/src/ch10_03.tex",
+      "line": 218,
+      "quote": "t&=\\frac{\\ln\\val{s103-ex-inv}}{k_\\mathrm{f}+k_\\mathrm{r}} =\\frac{\\val{s103-ex-ln100}}{\\val{s103-lac-ksum}\\ \\mathrm{h^{-1}}}\\\\ &=\\SI{\\val{s103-ex-t99}}{\\hour}.",
+      "problem": "Outside my categories: rounding ln 100 to 4.61 before dividing gives 4.13 h, while ln 100/1.117 h-1 = 4.12 h. The same intermediate rounding moves P10 prc-ch10-seq-beta (b) to 2.69 h (exact 2.68 h, from ln 20 printed as 3.00) and prc-ch10-seq-rds to 44.0 h (exact 43.9 h). Exact logarithms of exact numbers need not be rounded to three figures before use.",
+      "suggested_fix": "Compute t from the unrounded logarithm, or print the logarithm to four figures.",
+      "confidence": "medium"
+    }
+  ]
+}

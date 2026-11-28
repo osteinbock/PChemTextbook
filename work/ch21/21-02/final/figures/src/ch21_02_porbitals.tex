@@ -1,0 +1,82 @@
+% Figure for Section 21.2: what E, C2 and the two mirror planes of water do to oxygen's three 2p
+% orbitals. Schematic, not to scale. The page is the molecular plane (yz), z up along the C2
+% axis (dotted), x out of the page, drawn slanting down to the left (oblique view). Each row
+% shows one orbital, shaded positive lobe marked +, unshaded negative lobe marked -; each cell
+% holds the diagonal entry of the operation's matrix, +1 (kept) or -1 (reversed), from
+% compute/ch21/ch21_02.py through ch21_02_values.tex (with the H positions from water's angle).
+\documentclass[border=3pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,
+  ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{unicode-math}
+\setmathfont{FiraMath-Regular.otf}% sans math, letters from the label font (OS 2026-11-11)
+\setmathfont[range=it/{latin,Latin}]{texgyreheros-italic.otf}
+\setmathfont[range=up/{latin,Latin,num}]{texgyreheros-regular.otf}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{garnet}{HTML}{782F40}
+\definecolor{slate}{HTML}{2C2A29}
+\definecolor{slateB}{HTML}{565554}
+\definecolor{goldB}{HTML}{E7DCC4}
+\definecolor{goldC}{HTML}{F3EDE1}
+\input{ch21_02_values.tex}
+% one lobe from the oxygen nucleus: #1 direction (degrees), #2 fill, #3 sign, #4 length scale
+\newcommand{\lobe}[4]{%
+  \begin{scope}[rotate=#1]
+    \filldraw[fill=#2,draw=slate,line width=0.6pt,xscale=#4]
+      (0,0) .. controls (0.22,0.19) and (0.60,0.21) .. (0.62,0)
+            .. controls (0.60,-0.21) and (0.22,-0.19) .. (0,0);
+    \node[inner sep=0pt] at (0.40*#4,0) {#3};
+  \end{scope}}
+% the molecule: bonds, hydrogen atoms, oxygen atom
+\newcommand{\water}{%
+  \draw[slate,line width=0.9pt] (0,0) -- (\wHx,\wHy) (0,0) -- (-\wHx,\wHy);
+  \filldraw[fill=white,draw=slate,line width=0.6pt] (\wHx,\wHy) circle (0.075)
+    (-\wHx,\wHy) circle (0.075);
+  \filldraw[fill=slateB,draw=slate,line width=0.6pt] (0,0) circle (0.1);}
+\newcommand{\axis}{\draw[slateB,line width=0.6pt,dash pattern=on 1pt off 1.5pt]
+  (0,-0.7) -- (0,0.72);}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,color=slate]
+  % column centers 2.9, 4.3, 5.7, 7.1; rows centered at -1.0, -2.55, -4.1
+  \foreach \x/\op in {2.9/$E$,4.3/$C_2$,5.7/$\sigma_\mathrm{v}(xz)$,7.1/$\sigma_\mathrm{v}'(yz)$}
+    \node at (\x,0.25) {\op};
+  % axes in the header cell (oblique view)
+  \begin{scope}[shift={(1.0,0.2)},line width=0.6pt,-{Stealth[length=3.5pt,width=3pt]}]
+    \draw (0,0) -- (0,0.42) node[above,inner sep=1pt] {$z$};
+    \draw (0,0) -- (0.42,0) node[right,inner sep=1pt] {$y$};
+    \draw (0,0) -- (235:0.30) node[left,inner sep=1pt] {$x$};
+  \end{scope}
+  \draw[slateB,line width=0.6pt] (0,-0.2) -- (7.8,-0.2);
+  % rows: label, drawing, four cells
+  \foreach \yc/\orb/\name in {-1.0/Px/$\mathrm{p}_x$,-2.55/Py/$\mathrm{p}_y$,-4.1/Pz/$\mathrm{p}_z$} {
+    \node[anchor=west] at (0,\yc) {\name};
+    \foreach \x/\col in {2.9/E,4.3/Ctwo,5.7/Sxz,7.1/Syz} {
+      \filldraw[fill=\csname fill\orb\col\endcsname,draw=slateB,line width=0.4pt]
+        (\x-0.66,\yc-0.69) rectangle (\x+0.66,\yc+0.69);
+      \node at (\x,\yc) {$\csname grid\orb\col\endcsname$};
+    }
+  }
+  % p_x: back lobe (negative), molecule, front lobe (positive, toward the viewer)
+  \begin{scope}[shift={(1.35,-1.12)}]
+    \axis
+    \lobe{55}{white}{$-$}{0.8}
+    \water
+    \lobe{235}{goldB}{$+$}{0.8}
+  \end{scope}
+  % p_y: in the plane, positive lobe to the right (+y)
+  \begin{scope}[shift={(1.35,-2.67)}]
+    \axis
+    \lobe{0}{goldB}{$+$}{1}
+    \lobe{180}{white}{$-$}{1}
+    \water
+  \end{scope}
+  % p_z: along the axis, positive lobe up (+z)
+  \begin{scope}[shift={(1.35,-4.22)}]
+    \axis
+    \lobe{90}{goldB}{$+$}{1}
+    \lobe{270}{white}{$-$}{1}
+    \water
+  \end{scope}
+\end{tikzpicture}
+\end{document}

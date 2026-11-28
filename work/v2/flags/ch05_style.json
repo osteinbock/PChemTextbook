@@ -1,0 +1,149 @@
+{
+  "checker": "style",
+  "section": "Chapter 5 (version 2 edit, sandboxes/v2c05)",
+  "rule_hashes": {
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "05672ad60e3a7705ffdcfc4f38324076048aed66c4989a512f2f097447c54ba2",
+    "spec/formatting.md": "cac7f46d71128147999ee9be698ff968e8bcbb2cd57bd2ce297b814ad2c87421",
+    "spec/notation.md": "9dbec84246290b168810166024f03ca155f2a5ee6de2186585ce7f37759c146a",
+    "agents/checker_style.md": "de5ce57099e45b6f4cbd41ebd58e714135e65ed74ff8ffc2391981c9c402fdbf",
+    "agents/checker_pedagogy.md": "695aa8c44e54e4d991bcc4b785f2895fb8867b1252109384eb818068a5b65ba0",
+    "work/v2/prompts/checkers.md": "4210bccad23f3099e835cfb08e96574dad7c8f3e0da508fe9189f5e94482fc31",
+    "work/v2/decisions.md": "874794a355cf865b76eceb97b4adb52d38e10b275c2a0e48c22bdde6d037f087"
+  },
+  "notes": "Diff read: v1.0 book/src/ch05*.tex against sandboxes/v2c05/src (plus compute/out). Regression compare.py: 47 differences, 0 untraced. prose_stats.py (v1 -> v2, scratch copies): 5.1 median 22, short openers 0, colons 0.3/1k (unchanged); 5.2 median 22, 1 short opener, 0.7/1k (unchanged); 5.3 median 22, short sentences 4 -> 5, 1 short opener, 0.4/1k; 5.4 unchanged (median 22, 1 short opener, 0.7/1k). No British usage in the diff, letter or changelog. Letter covers every triage item (34 IDs) plus NEW-ch05-1, D47, D24/PC-031, D23 and pass 5; the D23 count (36) matches the diff. ch05_03_practice.tex and ch05_03_solutions.tex changed from CRLF to LF line endings (whole-file diffs; no text effect).",
+  "flags": [
+    {
+      "id": "S1",
+      "category": "style",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c05/src/ch05_01_practice.tex",
+      "line": 6,
+      "quote": "Explain why the most electrical work of the hydrogen cell falls short of the heat its reaction releases in a flame, while the most work from glucose exceeds that heat.",
+      "problem": "New D47 item: \"that heat\" grammatically refers back to the hydrogen reaction's heat, so the question compares glucose's work with hydrogen's heat (trivially larger per mole). The intended comparison is glucose's work with its own heat of combustion. \"The most electrical work of the hydrogen cell\" is also an odd construction.",
+      "rule": "formatting.md §10 (conceptual item worded so it is recognizable and unambiguous); style_guide.md §12 (one unambiguous answer)",
+      "suggested_fix": "Explain why the most electrical work the hydrogen cell can deliver falls short of the heat its reaction releases in a flame, while the most work from glucose exceeds the heat of its own combustion.",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "style",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c05/compute/ch05/ch05_04.py",
+      "line": 706,
+      "quote": "\\opchemsetval{s54-p3-RT}{2{,}494.34} (also s54-e3-RT 2{,}494, s54-e6-C 2{,}500, s54-e6-Bsq 1{,}781, s54-p3-ratio 5{,}000; script lines 540, 592, 594, 698)",
+      "problem": "D25 (four-digit numbers ungrouped, comma from 10,000; formatting.md §7) was not applied in Chapter 5, although Chapters 3, 4 and 13 applied it in their scripts. Five printed four-digit values in 5.4 (P5.23 and P5.25 solutions, P5.25 prompt, C5.10 solution) keep the comma, among them s54-p3-RT, a value this edit touched. The letter (D24 entry) already quotes it as \"2494.34 J/mol\", which does not match the print.",
+      "rule": "work/v2/decisions.md D25; formatting.md §7",
+      "suggested_fix": "Format these five keys without the thousands group below 10,000 (as ch13_04.py's thousands() does): 2494.34, 2494, 2500, 1781, 5000; add D25 rows to the changelog.",
+      "confidence": "high"
+    },
+    {
+      "id": "S3",
+      "category": "style",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c05/src/ch05_01.tex",
+      "line": 4,
+      "quote": "\\keyidea{At constant temperature and pressure a change can run by itself ...}; Fig. 5.1 caption (line 341) \"Above \\SI{\\val{s51-lm-T}}{\\kelvin} the entropy term outweighs\"; ch05_02.tex:425 \"In the inversion temperature all units but the kelvin cancel\"; ch05_03.tex:35 \"For one mole of a pure substance the same equations hold\"; ch05_03.tex:130 \"In the other direction the logarithm falls\"",
+      "problem": "Pass 2 (D23) missed five introductory phrases: four of four or more words and one ending in a number (the Fig. 5.1 caption, whose caption this edit touched). The 5.1 Key idea also feeds the chapter summary.",
+      "rule": "style_guide.md §7 (comma after introductory phrase of four or more words or ending in a number; OS 2026-11-21); decisions.md D23",
+      "suggested_fix": "Add the comma: \"At constant temperature and pressure, a change\"; \"Above \\SI{\\val{s51-lm-T}}{\\kelvin}, the entropy term\"; \"In the inversion temperature, all units\"; \"For one mole of a pure substance, the same equations\"; \"In the other direction, the logarithm\".",
+      "confidence": "high"
+    },
+    {
+      "id": "S4",
+      "category": "voice",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c05/src/ch05_02.tex",
+      "line": 318,
+      "quote": "\\textit{The internal pressure of a liquid is often taken to be the pressure that the liquid exerts on the walls of its container.}",
+      "problem": "New misconception opener (NEW-ch05-1). In physical-science prose \"X is often taken to be Y\" signals an accepted convention or approximation, so the italic statement can read as the book's own claim, the failure voice_textbook.md §6.7 warns about.",
+      "rule": "voice_textbook.md §6.7; style_guide.md §9; formatting.md §5 (Common misconception)",
+      "suggested_fix": "\\textit{It is easy to mistake the internal pressure of a liquid for the pressure that the liquid exerts on the walls of its container.}",
+      "confidence": "medium"
+    },
+    {
+      "id": "S5",
+      "category": "style",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c05/src/ch05_04.tex",
+      "line": 343,
+      "quote": "\\textit{A common reading of fugacity is a correction factor that makes a real gas obey the ideal gas law, with no meaning of its own.}",
+      "problem": "New misconception opener (NEW-ch05-1): \"a reading ... is a correction factor\" equates a reading with a quantity, which does not parse.",
+      "rule": "style_guide.md §9 (\"A common reading of … is …\" needs a clause); voice_textbook.md §6.8",
+      "suggested_fix": "\\textit{A common reading of fugacity is that it is a correction factor that makes a real gas obey the ideal gas law, with no meaning of its own.}",
+      "confidence": "high"
+    },
+    {
+      "id": "S6",
+      "category": "voice",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c05/src/ch05_01.tex",
+      "line": 504,
+      "quote": "A negative $\\Delta_\\mathrm{r}G^\\circ$ says that the change from pure reactants to pure products, each in its standard state, can run, and how much non-expansion work it can deliver at most.",
+      "problem": "PC-556 inserts a long phrase between subject and verb (\"the change ... can run\"), and the new comma after \"run\" makes \"and how much ... at most\" read as a clause without a verb.",
+      "rule": "style_guide.md §3 (long insertions that separate subject from verb)",
+      "suggested_fix": "A negative $\\Delta_\\mathrm{r}G^\\circ$ says that the change can run when every reactant and product is pure and in its standard state, and it sets the most non-expansion work the change can deliver.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S7",
+      "category": "voice",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c05/src/ch05_01.tex",
+      "line": 473,
+      "quote": "Because the heat capacities of products and reactants differ, the reaction enthalpy and entropy drift between \\SI{\\val{s51-T}}{\\kelvin} and the kiln, so the crossover is an estimate, and it holds for pure calcite and lime with the carbon dioxide at \\SI{\\val{s51-p}}{\\bar}.",
+      "problem": "PC-084 appends a third clause, making a 44-word sentence of three clauses joined by \"so\" and \"and\"; the new condition is buried at its end.",
+      "rule": "voice_textbook.md §2 (cap about 40 words); style_guide.md §3",
+      "suggested_fix": "... so the crossover is an estimate. It also holds only for pure calcite and lime with the carbon dioxide at \\SI{\\val{s51-p}}{\\bar}.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S8",
+      "category": "style",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c05/src/ch05_03.tex",
+      "line": 4,
+      "quote": "\\keyidea{At constant pressure the Gibbs energy falls on heating at a rate equal to the entropy; at constant temperature it rises with pressure at a rate equal to the volume, large only for gases.}",
+      "problem": "PC-634 Key idea is 34 words (v1: 29), over the about-30 limit; it also feeds the chapter summary.",
+      "rule": "formatting.md §4 (Key idea at most about 30 words)",
+      "suggested_fix": "\\keyidea{Gibbs energy falls on heating at constant pressure, at a rate equal to the entropy, and rises with pressure at constant temperature, at a rate equal to the volume.} (29 words; the \"large only for gases\" point is made in the body.) Or accept 34 words as \"about 30\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "S9",
+      "category": "style",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c05/src/ch05_02.tex",
+      "line": 35,
+      "quote": "it holds for any infinitesimal change between neighboring equilibrium states, reversible or not.",
+      "problem": "After the PC-009 insertion, \"reversible or not\" sits next to \"states\" and can attach to them; it belongs to \"change\".",
+      "rule": "style_guide.md §3",
+      "suggested_fix": "it holds for any infinitesimal change, reversible or not, between neighboring equilibrium states.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S10",
+      "category": "style",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c05/src/ch05_02.tex",
+      "line": 148,
+      "quote": "which makes it the test for exactness, known as Euler's criterion (or the Euler reciprocity relation).",
+      "problem": "OS [054] clause: \"known as\" follows \"exactness\" and reads as naming exactness rather than the test.",
+      "rule": "style_guide.md §3",
+      "suggested_fix": "which makes the equality of the mixed derivatives the test for exactness, known as Euler's criterion (or the Euler reciprocity relation).",
+      "confidence": "low"
+    },
+    {
+      "id": "S11",
+      "category": "style",
+      "severity": "suggestion",
+      "file": "work/v2/letter/ch05.md",
+      "line": 125,
+      "quote": "in agreement with your 8.3144598 ... Nitrogen, methane and carbon dioxide keep the 8.31451",
+      "problem": "PC-829 entry addresses the reviewer as \"your\" in a letter OS reads (elsewhere the letter says \"the review\"), and drops the serial comma.",
+      "rule": "style_guide.md §7 (serial comma); CLAUDE.md rule 9 (house style in everything written for the editor-in-chief)",
+      "suggested_fix": "in agreement with the review's 8.3144598 ... Nitrogen, methane, and carbon dioxide keep",
+      "confidence": "high"
+    }
+  ]
+}

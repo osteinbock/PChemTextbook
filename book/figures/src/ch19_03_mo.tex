@@ -1,0 +1,78 @@
+% Valence molecular orbitals of N2 (mixed ordering) and O2 (unmixed ordering), Section 19.3.
+% Schematic: energies are not to scale and carry no numbers; the vertical order is the message.
+% One message: N2's electrons are all paired, while O2's last two occupy the two degenerate
+% antibonding 1pi_g orbitals with parallel spins.
+\documentclass[border=3pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,
+  ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{unicode-math}
+\setmathfont{FiraMath-Regular.otf}% sans math, letters from the label font (OS 2026-11-11)
+\setmathfont[range=it/{latin,Latin}]{texgyreheros-italic.otf}
+\setmathfont[range=up/{latin,Latin,num}]{texgyreheros-regular.otf}
+\setmathfont[range={"03BD,"1D708}]{STIXTwoMath-Regular.otf}% D30: the Greek nu from STIX Two Math, as in the text (OS, 2026-11-21)
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{garnet}{HTML}{782F40}
+\definecolor{slate}{HTML}{2C2A29}
+\definecolor{slateB}{HTML}{565554}
+\definecolor{steelblue}{HTML}{2E6DA4}% series color 2 (OS [115]: N2 garnet, O2 steel blue, arrows slate)
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,color=slate,
+  lev/.style={line width=1.1pt,levc},
+  eup/.style={line width=0.65pt,slate,-{Stealth[length=2.6pt,width=2.6pt]}},
+  lab/.style={anchor=east,inner sep=1pt}]
+  % --- one electron, up or down, centered on level height #2 at x = #1
+  \newcommand{\up}[2]{\draw[eup] (#1,#2-0.17) -- (#1,#2+0.17);}
+  \newcommand{\dn}[2]{\draw[eup] (#1,#2+0.17) -- (#1,#2-0.17);}
+  % --- a sigma level (#1 x offset, #2 height, #3 label, #4 electrons: 0, 1 or 2)
+  \newcommand{\slev}[4]{%
+    \draw[lev] (#1+1.50,#2) -- (#1+2.40,#2);
+    \node[lab] at (#1+1.47,#2) {#3};
+    \ifcase#4\or\up{#1+1.95}{#2}\or\up{#1+1.86}{#2}\dn{#1+2.04}{#2}\fi}
+  % --- a degenerate pi pair (#4 electrons: 0, 2 parallel, or 4)
+  \newcommand{\plev}[4]{%
+    \draw[lev] (#1+1.33,#2) -- (#1+1.88,#2);
+    \draw[lev] (#1+2.02,#2) -- (#1+2.57,#2);
+    \node[lab] at (#1+1.30,#2) {#3};
+    \ifnum#4=2 \up{#1+1.605}{#2}\up{#1+2.295}{#2}\fi
+    \ifnum#4=4 \up{#1+1.515}{#2}\dn{#1+1.695}{#2}\up{#1+2.205}{#2}\dn{#1+2.385}{#2}\fi}
+  % --- atomic levels on both sides (#1 x offset, #2 height, #3 label)
+  \newcommand{\alev}[3]{%
+    \draw[lev] (#1+0,#2) -- (#1+0.50,#2);
+    \draw[lev] (#1+2.95,#2) -- (#1+3.45,#2);
+    \node[anchor=south,inner sep=1.5pt] at (#1+0.25,#2) {#3};
+    \node[anchor=south,inner sep=1.5pt] at (#1+3.20,#2) {#3};}
+  % energy arrow
+  \draw[line width=0.6pt,slateB,-{Stealth[length=4pt,width=3.5pt]}] (-0.25,-0.9) -- (-0.25,5.9);
+  \node[rotate=90,anchor=south,inner sep=2pt] at (-0.25,2.5) {Energy (schematic)};
+  % ================= N2: s-p mixing, 3sigma_g above 1pi_u =================
+  \def\ox{0}
+  \colorlet{levc}{garnet}
+  \node at (\ox+0.25,6.25) {N};
+  \node at (\ox+3.20,6.25) {N};
+  \node[font=\footnotesize\bfseries] at (\ox+1.95,6.25) {N$_2$};
+  \alev{\ox}{0.70}{2s}
+  \alev{\ox}{3.35}{2p}
+  \slev{\ox}{0.00}{$2\sigma_\mathrm{g}$}{2}
+  \slev{\ox}{1.35}{$2\sigma_\mathrm{u}$}{2}
+  \plev{\ox}{2.55}{$1\pi_\mathrm{u}$}{4}
+  \slev{\ox}{3.15}{$3\sigma_\mathrm{g}$}{2}
+  \plev{\ox}{4.35}{$1\pi_\mathrm{g}$}{0}
+  \slev{\ox}{5.35}{$3\sigma_\mathrm{u}$}{0}
+  % ================= O2: no mixing, 3sigma_g below 1pi_u =================
+  \def\ox{4.15}
+  \colorlet{levc}{steelblue}
+  \node at (\ox+0.25,6.25) {O};
+  \node at (\ox+3.20,6.25) {O};
+  \node[font=\footnotesize\bfseries] at (\ox+1.95,6.25) {O$_2$};
+  \alev{\ox}{0.10}{2s}
+  \alev{\ox}{3.35}{2p}
+  \slev{\ox}{-0.65}{$2\sigma_\mathrm{g}$}{2}
+  \slev{\ox}{0.80}{$2\sigma_\mathrm{u}$}{2}
+  \slev{\ox}{2.30}{$3\sigma_\mathrm{g}$}{2}
+  \plev{\ox}{2.95}{$1\pi_\mathrm{u}$}{4}
+  \plev{\ox}{4.20}{$1\pi_\mathrm{g}$}{2}
+  \slev{\ox}{5.25}{$3\sigma_\mathrm{u}$}{0}
+\end{tikzpicture}
+\end{document}

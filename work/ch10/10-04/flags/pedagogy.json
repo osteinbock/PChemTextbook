@@ -1,0 +1,151 @@
+{
+  "checker": "pedagogy",
+  "section": "10.4",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "9b4823455bad91361fc3bab40c412b58abb43dcc8744c58555dee52d883d775b",
+    "spec/style_guide.md": "6c8bcb0a880608112b28147c5a1e78ad3d42060c66567d5a4b66a15dc6a70a27",
+    "spec/formatting.md": "2bb274a1b49b95100d543a16ac8ee086bfd874bef49ded00aa14b669575bb67c",
+    "spec/notation.md": "3a38d1cbad8a2259a85cbc2f08f80b94759bda09c3cd07f0bc1f03677d43461c",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch10/10-04/packet.md": "b29e499936f6f10246a5f4af348dce264b5b0bb56b1148a86fd138ce66d9ed24",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_pedagogy.md": "695aa8c44e54e4d991bcc4b785f2895fb8867b1252109384eb818068a5b65ba0",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "a75fd9395ac28cca76b24aefa0a4ae8e730de72a960cde6ce156f7f285fd94b2"
+  },
+  "flags": [
+    {
+      "id": "P1",
+      "category": "math-scaffold",
+      "severity": "should-fix",
+      "file": "sandboxes/s104/src/ch10_04.tex",
+      "line": 51,
+      "quote": "Taking the natural logarithm of both sides of Eq.~\\ref{eq-ch10-arr-arrhenius} gives \\begin{equation} \\ln k=\\ln A-\\frac{E_\\mathrm{a}}{R}\\,\\frac{1}{T}.",
+      "problem": "The step that linearizes the equation is never displayed: the reader goes from k = A exp(-Ea/RT) straight to the result, and the Math note afterward names the two rules but not the line they produce. A student who cannot apply log rules (the reader of style_guide.md §5a) does not see ln k = ln A + ln[exp(-Ea/RT)] = ln A - Ea/RT, nor the rewriting of Ea/RT as (Ea/R)(1/T) that makes x = 1/T visible.",
+      "rule": "style_guide.md §5 (derivations show every step) and §5a (never skip obvious algebra); outline Math note 'ln of an exponential; linearizing an equation'",
+      "suggested_fix": "Display the middle line before Eq. arr-lin, e.g. \\ln k=\\ln A+\\ln\\exp(-E_\\mathrm{a}/RT) = \\ln A-E_\\mathrm{a}/RT, and let the Math note keep the rule names and the y = b + mx reading; one short clause can note that Ea/RT is written as (Ea/R)(1/T) so that 1/T stands alone.",
+      "confidence": "high"
+    },
+    {
+      "id": "P2",
+      "category": "math-scaffold",
+      "severity": "should-fix",
+      "file": "sandboxes/s104/src/ch10_04.tex",
+      "line": 133,
+      "quote": "Writing Eq.~\\ref{eq-ch10-arr-lin} at $T_2$ and at $T_1$ and subtracting removes $\\ln A$, and since a difference of logarithms is the logarithm of a ratio, we obtain",
+      "problem": "The two-temperature form is the equation students use most, and its sign is where they go wrong, yet the subtraction and the factoring out of -Ea/R are described in words only. The reader never sees ln k2 - ln k1 = -(Ea/R)(1/T2) + (Ea/R)(1/T1).",
+      "rule": "style_guide.md §5a (never skip obvious algebra)",
+      "suggested_fix": "Add one display line, ln k2 - ln k1 = -(Ea/R)(1/T2) + (Ea/R)(1/T1), before Eq. arr-two, or reuse 8.2's phrasing that the rise is the slope times the run 1/T2 - 1/T1.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P3",
+      "category": "math-scaffold",
+      "severity": "should-fix",
+      "file": "sandboxes/s104/src/ch10_04.tex",
+      "line": 75,
+      "quote": "Its intercept gives $A=\\val{s104-f-A}\\times10^{\\val{s104-f-A-exp}}\\ \\mathrm{cm^3\\,molecule^{-1}\\,s^{-1}}$",
+      "problem": "Reading A from an Arrhenius plot is in the outline's scope, but the text prints neither the intercept nor the step A = e^b times the unit, so the second half of 'Ea and A from an Arrhenius plot' is asserted rather than taught. The ruler paragraph that follows reads only the slope, and the intercept at 1/T = 0 lies far off the plotted axis, which the reader is not told until the Worked example.",
+      "rule": "outline row 10.4 scope ('Ea and A from an Arrhenius plot'); style_guide.md §5a",
+      "suggested_fix": "Print the fitted intercept (a new key from the script) and one clause: 'Its intercept, ln A = ..., is found by calculation because 1/T = 0 lies far off the graph; exponentiating, and restoring the unit removed in Eq. arr-lin, gives A = ...'.",
+      "confidence": "high"
+    },
+    {
+      "id": "P4",
+      "category": "math-scaffold",
+      "severity": "should-fix",
+      "file": "sandboxes/s104/src/ch10_04.tex",
+      "line": 203,
+      "quote": "By Eq.~\\ref{eq-ch10-arr-two}, warming from $T_1$ to $T_2$ multiplies $k$ by $\\exp[(E_\\mathrm{a}/R)(1/T_1-1/T_2)]$.",
+      "problem": "Where the misconception is met head on, two steps are taken silently: exponentiating both sides to undo the logarithm (the inverse of the Math note's ln exp x = x, nowhere stated), and turning -(1/T2 - 1/T1) into (1/T1 - 1/T2). A student who struggles with logarithms cannot see where the factor comes from, and the sign flip recurs unexplained in the P10 ozone and pentoxide solutions. The Worked example's A = k exp(Ea/RT) likewise uses 1/exp(-x) = exp(x) without naming it.",
+      "rule": "style_guide.md §5 (elementary steps name their rule) and §5a",
+      "suggested_fix": "Add a clause: 'taking the exponential of both sides, which undoes the logarithm, and writing -(1/T2 - 1/T1) as 1/T1 - 1/T2'. Optionally one clause in the Math note that exp(ln y) = y as well, which then also covers A = k exp(+Ea/RT).",
+      "confidence": "medium"
+    },
+    {
+      "id": "P5",
+      "category": "math-scaffold",
+      "severity": "suggestion",
+      "file": "sandboxes/s104/src/ch10_04.tex",
+      "line": 113,
+      "quote": "IUPAC therefore defines the activation energy at each temperature through the slope there, \\begin{equation} E_\\mathrm{a}=RT^2\\,\\frac{\\mathrm{d}\\ln k}{\\mathrm{d}T}.",
+      "problem": "The sentence promises 'the slope there', but the displayed definition contains d ln k/dT, which is not the slope of the Arrhenius plot; the link (d ln k/d(1/T) and the chain rule) arrives only in the Math note after the claim that the definition 'returns the constant Ea'. The Math note also jumps to the product (-Ea/R)(-1/T^2) without writing the chain rule's form d ln k/dT = [d ln k/d(1/T)] x [d(1/T)/dT]. The order slope, chain rule, then definition would let the student derive the definition instead of checking it.",
+      "rule": "style_guide.md §5 (picture, equation, meaning, in that order); formatting.md §5a",
+      "suggested_fix": "Move the second Math note before Eq. arr-ea (or say 'through the slope of the Arrhenius plot there, converted to a derivative in T') and write the chain-rule product once in general form.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P6",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s104/src/ch10_04.tex",
+      "line": 310,
+      "quote": "high-pressure limit, in which the rate constants no longer depend on the pressure (Section~\\ref{sec-ch10-mechanisms})",
+      "problem": "This is the section's second forward pointer to 10.5. The first, at line 423 (fast equilibrium ahead of the slow step), is the one the packet names. Both targets are delivered according to the packet (10.5 owns pre-equilibrium and Lindemann-Hinshelwood), but only one forward pointer is allowed per section.",
+      "rule": "checker_common_v4.md (forward pointers); voice_textbook.md §6 item 4",
+      "suggested_fix": "Drop the parenthetical citation and keep the clause 'in which the rate constants no longer depend on the pressure'.",
+      "confidence": "high"
+    },
+    {
+      "id": "P7",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s104/src/ch10_04_practice.tex",
+      "line": 31,
+      "quote": "(a) Use Eq.~\\ref{eq-ch10-arr-ea} to find $E_\\mathrm{a,f}$ and $E_\\mathrm{a,r}$ at \\SI{\\val{s104-T298}}{\\kelvin}.",
+      "problem": "To answer this Practice item, students must differentiate ln of C(T/T0)^n exp(-D/T). The section text never shows that step: it states only the result for OH + CH4 and sends the derivation to Challenge chl-ch10-arr-local, whose part (a) asks for exactly this derivation and which comes after the item. The Practice item thus combines two ideas (a Challenge-level derivation and the energy balance), and its solution gives away the Challenge's Math-skill part.",
+      "rule": "style_guide.md §12 (a Practice item tests one idea; challenges combine ideas); checker_pedagogy.md (one idea each)",
+      "suggested_fix": "Give the result in the item ('for k of the form C(T/T0)^n exp(-D/T), Eq. arr-ea gives Ea = R(D + nT); see C10.x'), so that it trains the energy balance of Eq. arr-diff, and leave the derivation to the Challenge. Alternatively move the item into the Challenges after chl-ch10-arr-local.",
+      "confidence": "high"
+    },
+    {
+      "id": "P8",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s104/src/ch10_04_practice.tex",
+      "line": 3,
+      "quote": "\\practicegroup{sec-ch10-arrhenius}",
+      "problem": "No Practice item trains the section's central skill, Ea and A from an Arrhenius plot (several points or a fitted line, slope and intercept). Every item works from two temperatures, a given Ea, or a given expression, so the Math note on linearizing an equation and reading the slope in a scaled axis (1000 K/T) go unpracticed. Challenge chl-ch10-arr-pairs uses pairs, not a line.",
+      "rule": "checker_pedagogy.md (the set covers the section's content; the section's math is practiced inside chemical questions); formatting.md §10",
+      "suggested_fix": "Add one Practice item, for example a line through ln k against 1000 K/T for one of the section's reactions (slope and intercept stated, or three or four points from an evaluated expression), asking for Ea and A with units; the packet suggested 'reading Ea off a slope stated in kelvin'. A seventh item keeps the set within 4-8.",
+      "confidence": "high"
+    },
+    {
+      "id": "P9",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s104/src/ch10_04_practice.tex",
+      "line": 45,
+      "quote": "(a) Find its activation energy.",
+      "problem": "The answer to part (a), -4.41 kJ/mol from the same evaluated expression, is printed in the section text (ch10_04.tex line 419), so a student can copy it instead of applying Eq. arr-ea. Part (a) of the pentoxide balance item repeats the printed 92.4 kJ/mol in the same way.",
+      "rule": "style_guide.md §12",
+      "suggested_fix": "Ask in (a) for the sign of the slope of the Arrhenius plot and what it means, or ask for the fractional change of k per kelvin at 298 K, so that the item no longer reproduces a printed result.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P10",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s104/src/ch10_04.tex",
+      "line": 419,
+      "quote": "Near \\SI{\\val{s104-t-Tmin}}{\\kelvin} the rate constant passes through a minimum and then rises again.",
+      "problem": "The minimum is stated but not read with the section's own tool: at a minimum of k the slope d ln k/dT is zero, so by Eq. arr-ea the local activation energy passes through zero and turns positive. This one clause would practice the general definition on a case where the constant-Ea picture fails.",
+      "rule": "outline Math note 'd ln k/dT ... as slopes'",
+      "suggested_fix": "Add 'so its local activation energy, Eq. arr-ea, passes through zero there and becomes positive at higher temperature'.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P11",
+      "category": "math-scaffold",
+      "severity": "suggestion",
+      "file": "sandboxes/s104/src/ch10_04.tex",
+      "line": 262,
+      "quote": "$\\ln K_\\mathrm{c}=\\ln k_\\mathrm{f}-\\ln k_\\mathrm{r}$, and we differentiate with respect to $T$, multiply by $RT^2$, and use Eq.~\\ref{eq-ch10-arr-ea} for each rate constant,",
+      "problem": "Three operations are packed into one clause before the result. The rest of the Derivation is step by step, so this is the one place where a reader may lose the thread.",
+      "rule": "formatting.md §5 (Derivation: every step shown)",
+      "suggested_fix": "Display RT^2 d ln Kc/dT = RT^2 d ln kf/dT - RT^2 d ln kr/dT before the result.",
+      "confidence": "low"
+    }
+  ]
+}

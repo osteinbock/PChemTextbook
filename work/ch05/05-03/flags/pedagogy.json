@@ -1,0 +1,173 @@
+{
+  "checker": "pedagogy",
+  "section": "5.3",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "c242c0a5c0e9f09982d0f3472698ebb381ab8918e61cfdbc6fc9609693a0289e",
+    "spec/style_guide.md": "f509b7da681d6e27c1fabf72bbe6b6095e60e4c6435c8eeda2dd7735cb86a0ea",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_pedagogy.md": "2871d506c3a429b4b9163113ddbc6ba42c6b6e51bd9198a2568a3344499c72d1",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb"
+  },
+  "flags": [
+    {
+      "id": "P1",
+      "category": "math-scaffold",
+      "severity": "should-fix",
+      "file": "sandboxes/s53/src/ch05_03.tex",
+      "line": 320,
+      "quote": "Integrating Eq.~\\ref{eq-ch05-gtp-ghr} from $T_1$ to $T_2$, multiplying by $T_2$, and\ncollecting terms gives",
+      "problem": "Eq. ghcp, the result the Worked example and P2 are built on, is reached by three unshown steps: the integrated line before multiplying by T2 (with the sign of the -Delta_rC_p/T term), and the regrouping in which -Delta_rC_p T1(1 - T2/T1) becomes +Delta_rC_p(T2 - T1) inside the bracket. I checked the result and it is correct, but a student cannot reproduce it from the text, and the -(T2-T1) in the bracket appears from nowhere.",
+      "rule": "style_guide.md §5 and §5a (show every step; never skip obvious algebra); checker_pedagogy.md",
+      "suggested_fix": "Before 'multiplying by T2', display the integrated line, Delta_rG°(T2)/T2 - Delta_rG°(T1)/T1 = [Delta_rH°(T1) - Delta_rC_p° T1](1/T2 - 1/T1) - Delta_rC_p° ln(T2/T1), and add one clause saying that -Delta_rC_p° T1(1 - T2/T1) = +Delta_rC_p°(T2 - T1) joins the logarithm term in the bracket. Two lines, no new prose beyond that.",
+      "confidence": "high"
+    },
+    {
+      "id": "P2",
+      "category": "math-scaffold",
+      "severity": "should-fix",
+      "file": "sandboxes/s53/src/ch05_03.tex",
+      "line": 72,
+      "quote": "and the product $TS_\\mathrm{m}$ grows faster, because both factors grow. Warming by one kelvin adds\n$S_\\mathrm{m}$ through the first factor and, since $(\\partial S_\\mathrm{m}/\\partial T)_p$ ${}=C_{p,\\mathrm{m}}/T$\n(Section~\\ref{sec-ch04-entropy}), another $C_{p,\\mathrm{m}}$ through the second",
+      "problem": "The misconception box differentiates the product T S_m without naming the product rule, and it does so before the section's Math note that states the product rule (line 245). The first use of the technique in the section comes before its explanation, and the step 'another C_p,m through the second' also hides the multiplication T x C_p,m/T.",
+      "rule": "formatting.md §5a (Math note at first use); checker_pedagogy.md (each step that uses a rule names it)",
+      "suggested_fix": "Name the rule in the box ('by the product rule, warming by one kelvin adds S_m through the first factor and T times (dS_m/dT)_p = C_p,m through the second'), and let the later Math note refer back to it, or move the product-rule sentence of the Math note to the first use.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P3",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s53/src/ch05_03.tex",
+      "line": 234,
+      "quote": "This exact result is less useful than it looks, because the entropy of reaction changes with\ntemperature and is rarely measured directly.",
+      "problem": "The reason given does not separate entropy from enthalpy: the reaction enthalpy changes with temperature too, and a student who has Section 4.4's third-law entropies and Section 4.2's Delta S = C_p ln(T2/T1) can carry Delta_rS° to T2 just as easily. Eq. ghcp is in fact identical to Delta_rH°(T2) - T2 Delta_rS°(T2) with both carried by Delta_rC_p°, so a student who tries that route gets the same 55.4 kJ/mol and is left wondering what the Gibbs-Helmholtz equation bought.",
+      "rule": "style_guide.md §4 (claims carry their reason); checker_pedagogy.md (misconceptions the text implies)",
+      "suggested_fix": "State the real advantage, already given later at lines 285-286: the equation needs only a Gibbs energy at one temperature and a calorimetric enthalpy, no entropy at all. Optionally add one sentence after Eq. ghcp that it equals Delta_rH°(T2) - T2 Delta_rS°(T2) with Delta_rS°(T2) = Delta_rS°(T1) + Delta_rC_p° ln(T2/T1), a check the student can make.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P4",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s53/src/ch05_03_exercises.tex",
+      "line": 48,
+      "quote": "(c) Combine the two as independent uncertainties and say how many significant figures the\npressure deserves.",
+      "problem": "Combining independent uncertainties in quadrature is not taught anywhere in Chapters 1-5 (searched book/src and the sandbox; there is no Chapter 0 yet), and the rule first appears in the solution. The problem asks the student to use a technique the book has not given.",
+      "rule": "checker_pedagogy.md (nothing used before it is introduced); style_guide.md §5a",
+      "suggested_fix": "Give the rule in the problem statement ('independent uncertainties combine as the square root of the sum of their squares'), or ask for the larger of the two shifts instead.",
+      "confidence": "high"
+    },
+    {
+      "id": "P5",
+      "category": "math-scaffold",
+      "severity": "should-fix",
+      "file": "sandboxes/s53/src/ch05_03_solutions.tex",
+      "line": 70,
+      "quote": "At this pressure its compressibility lowers the\nresult by about \\val{s53-e6-pct}\\%, which does not change the conclusion.",
+      "problem": "The result of E5.6 is a pressure. Compressibility lowers the Gibbs energy rise at a given pressure, so the pressure needed for the same rise goes up by about 2%, not down; 'lowers the result' reads as the opposite direction.",
+      "rule": "style_guide.md §12 (one unambiguous answer)",
+      "suggested_fix": "'At this pressure its compressibility lowers the rise in G_m by about 2%, so the water must be compressed about 2% further, which does not change the conclusion.'",
+      "confidence": "medium"
+    },
+    {
+      "id": "P6",
+      "category": "math-scaffold",
+      "severity": "suggestion",
+      "file": "sandboxes/s53/src/ch05_03.tex",
+      "line": 282,
+      "quote": "Because\n$\\mathrm{d}(1/T)=-\\mathrm{d}T/T^2$, the same equation also says that the slope of\n$\\Delta_\\mathrm{r}G^\\circ/T$ plotted against $1/T$ is $\\Delta_\\mathrm{r}H^\\circ$.",
+      "problem": "Exercise exr-ch05-gtp-slope rests entirely on this sentence, which changes the variable from T to 1/T by dividing differentials without showing it. A student who cannot integrate 1/x will not see why the minus signs cancel.",
+      "rule": "style_guide.md §5a",
+      "suggested_fix": "Add the division in one clause: 'dividing Eq. ghr by d(1/T)/dT = -1/T^2 gives d(Delta_rG°/T)/d(1/T) = Delta_rH°'.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P7",
+      "category": "math-scaffold",
+      "severity": "suggestion",
+      "file": "sandboxes/s53/src/ch05_03.tex",
+      "line": 384,
+      "quote": "because the bracket in Eq.~\\ref{eq-ch05-gtp-ghcp}\ngrows roughly as the square of $T_2-T_1$",
+      "problem": "The quadratic growth follows from a series expansion of the logarithm, a technique the style guide lists for a Math note, and the text neither shows it nor supports it with a number. As written the student must take it on trust.",
+      "rule": "style_guide.md §4 (every claim carries a number or equation), §5a (series expansions)",
+      "suggested_fix": "Support the claim with the computed bracket at 400 K beside the 196 K at 700 K (through \\val), or state the approximation bracket ≈ (T2 - T1)^2/(2T1) in a one-sentence clause.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P8",
+      "category": "math-scaffold",
+      "severity": "suggestion",
+      "file": "sandboxes/s53/src/ch05_03.tex",
+      "line": 260,
+      "quote": "&\\quad= -\\frac{G+TS}{T^2},",
+      "problem": "The step from -S/T - G/T^2 to -(G+TS)/T^2 (common denominator, multiplying S/T by T/T) is not named, while the text names the step before it. A small but real stumbling point for the reader of style_guide.md §5a.",
+      "rule": "style_guide.md §5 (name the rule an elementary step uses)",
+      "suggested_fix": "Extend the sentence after the align: 'where the third line inserts (dG/dT)_p = -S and the fourth puts both terms over the common denominator T^2.'",
+      "confidence": "medium"
+    },
+    {
+      "id": "P9",
+      "category": "math-scaffold",
+      "severity": "suggestion",
+      "file": "sandboxes/s53/src/ch05_03.tex",
+      "line": 27,
+      "quote": "Comparing the two expressions term by term identifies the\ntwo partial derivatives,",
+      "problem": "The reason the comparison is allowed, that dp and dT can be chosen independently, is not stated; without it the term-by-term matching looks like a trick.",
+      "rule": "style_guide.md §5 (state the assumptions; show every step)",
+      "suggested_fix": "'Because dp and dT can be chosen independently, the coefficients must match term by term, which identifies the two partial derivatives,'",
+      "confidence": "low"
+    },
+    {
+      "id": "P10",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s53/src/ch05_03.tex",
+      "line": 195,
+      "quote": "For this reason the standard Gibbs energies of liquids and solids serve at the pressures of an\nordinary laboratory without correction, while those of gases never do.",
+      "problem": "'Never' overstates: a gas at about 1 bar is at its standard pressure and its standard value serves. The contrast the student needs is that a gas's partial pressure, even at laboratory pressures, moves G_m by kilojoules (for example RT ln 0.2 for air's oxygen), while a liquid's does not.",
+      "rule": "style_guide.md §4 (state an approximation's condition)",
+      "suggested_fix": "'... while those of gases need the term RT ln(p/p°) whenever the pressure, or partial pressure, differs from p°.'",
+      "confidence": "medium"
+    },
+    {
+      "id": "P11",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s53/src/ch05_03.tex",
+      "line": 127,
+      "quote": "For this reason a gas at constant temperature flows\nfrom high pressure to low, the direction in which its molar Gibbs energy falls.",
+      "problem": "'For this reason' ties the flow to the preceding sentence about the logarithm falling without limit as p goes to 0, but flow from high to low pressure follows from G_m rising with p at every pressure (Eq. dgdp), not from the limit; only the next sentence, spreading into an evacuated space, rests on the limit.",
+      "rule": "style_guide.md §3 (paragraph logic)",
+      "suggested_fix": "Start the sentence with 'Because G_m rises with pressure everywhere, a gas ...' and keep 'for this reason' (or 'because of the limit') for the spreading into an evacuated space.",
+      "confidence": "low"
+    },
+    {
+      "id": "P12",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s53/src/ch05_03_exercises.tex",
+      "line": 57,
+      "quote": "(c) Compare both with the tabulated\n\\SI{-\\val{s53-p2-janaf}}{\\kilo\\joule\\per\\mole}, and explain why the correction is small for this\nreaction.",
+      "problem": "The correction (5.0 kJ/mol) is not small relative to the error it fixes: the constant-enthalpy estimate misses by 4.9 kJ/mol and the correction removes nearly all of it. 'Small' compared with ammonia's 8.7 kJ/mol over a much shorter range is not an unambiguous comparison, and a student who computes the numbers may answer that it is not small.",
+      "rule": "style_guide.md §12 (one unambiguous answer)",
+      "suggested_fix": "Ask instead: '(c) Compare both with the tabulated value. Why is Delta_rC_p° so much smaller for this reaction than for the ammonia synthesis, and what does the correction do to the error?'",
+      "confidence": "medium"
+    },
+    {
+      "id": "P13",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s53/src/ch05_03_exercises.tex",
+      "line": 38,
+      "quote": "\\problem{exr-ch05-gtp-diamond}{The text finds that graphite and diamond have equal Gibbs energies",
+      "problem": "Exercise coverage: no exercise has the student apply (dDelta G/dp)_T = Delta V to a solid or solid reaction themselves (the diamond problem only propagates uncertainties of a pressure the text computes), and there is no sign-change temperature with Kirchhoff's law. The packet asked to keep calcium carbonate for the problem that extends Section 5.1's constant-Delta H estimate, and the lead promises 'a geologist reading a rock', but no exercise has a geological context.",
+      "rule": "checker_pedagogy.md (the set covers the section's content); packet §10",
+      "suggested_fix": "Replace or extend one item: either the packet's calcium carbonate problem (Delta_rG° at kiln temperatures with Kirchhoff's law, and the temperature where it changes sign against 5.1's estimate), or a solid-solid pressure problem in a geological setting (registry data needed), or the packet's copper against nitrogen at 1000 bar.",
+      "confidence": "medium"
+    }
+  ]
+}

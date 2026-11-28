@@ -1,0 +1,55 @@
+{
+  "checker": "build",
+  "section": "Chapter 19",
+  "scope": "Build checker (Opus 5.5, claude-opus-5-5), 2026-11-22, about 01:09-01:45 ET, sandbox sandboxes/v2c19 (short book, Chapter 19 only). Rebuilt everything: build_figures.ps1 (all Chapter 19 compute scripts passed; ch19_03_mo PDF + SVG, 53 text elements), build_print.ps1 (66 pages), build_html.ps1 (LaTeXML 'Conversion complete: No obvious problems'; the imagesize warnings and the four 'duplicate destination page.1/page.2' warnings in the print log are the same in book/ and v2c14). Print: no undefined or multiply defined references, no overfull boxes; veraPDF 1.30.4 PDF/UA-2: PASS; tools/column_gaps.py on the whole PDF: 0 columns. The three joined displays render on one line in print and fit the column (Eq. 19.4 p. 15, 19.15 p. 24 in the example box, 19.19 p. 27). axe-core 4.14 (tools/axe/headless_axe.mjs + audit_all.js) on all 31 HTML pages at 320 and 1000 px, details closed and open, 124 runs: 0 violations; page overflow at 320 px on Ch19.S1 and Ch19.S3. tools/v2_reflow_check.py on Ch19, Ch19.S1-S4, Ch19.Sx1, Ch19.Sx2, Chx6.Sx1, Chx5.Sx1, Chx5.Sx2, Chx3.Sx4, idx: FAIL 4, OVERHANG 7, OK-SCROLL 8, 2 pages with page-level overflow. The same check on the v1 build (book/html, Ch19.S1-S4) gives only the Eq. 19.14 failures (B4), so the failures of Eqs. 19.4 and 19.15 and the overhang of 19.19 are regressions of the pass 15 joins; the changelog's 'it fits the print column and 320 px' (pass 15 row, Eq. 19.4) does not hold. Changed figures: Fig. 19.5 (OS [115]) rendered from the PDF at 200 dpi and inspected: N2 levels garnet #782F40, O2 levels steel blue #2E6DA4, arrows slate, no overlaps; the SVG carries the same three colors (24/24/127 uses); panels labeled N2 and O2, so color is not alone; alt 142 characters, long description present. Alt texts in the HTML: Fig. 19.1 149 characters (PC-021 wording), Fig. 19.8 151 characters (PC-319 wording). CSVs: Fig. 19.2 header 'Paired spins, symmetric sum of two products E/eV' (PC-741) and Fig. 19.3 fourth column with the 105.7 pm, -2.79 eV row (PC-837) appear in the HTML data tables; all seven Chapter 19 CSVs in html/ identical to figures/. Regression: compare.py, 68 differences, 0 untraced. axe.min.js was copied into html/ for the audit and removed afterward.",
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "error",
+      "file": "sandboxes/v2c19/src/ch19_01.tex",
+      "line": 207,
+      "quote": "\\psi=\\varphi_\\mathrm{A}(1)\\,\\varphi_\\mathrm{B}(2)+\\varphi_\\mathrm{A}(2)\\,\\varphi_\\mathrm{B}(1),",
+      "problem": "Eq. 19.4, joined onto one line by pass 15, is 342 px wide in a 298 px column and widens Ch19.S1 to 352 px at 320 px, so the page scrolls sideways on a phone. Tool output: 'FAIL [closed+open] equation table.ltx_equation.ltx_eqn_table #Ch19.E4 (19.4): widens the page; element 342 px (scroll 342, client 342, right edge 353), container 298 px (right edge 309), viewport 320 px'. v1 (two lines) had no hit. Even the right side alone is about 305 px, so no break at the relation sign fits.",
+      "rule": "spec/formatting.md (Equations must reflow at 320 px); work/v2/triage/book.md item 15 (break a display only where one line would not fit the print column or a 320 px screen)",
+      "suggested_fix": "Restore the v1 two-line align (v1 ch19_01.tex:204-208, break before the second product, label unchanged) and correct the pass 15 row of the changelog, which says the line fits 320 px.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "error",
+      "file": "sandboxes/v2c19/src/ch19_03.tex",
+      "line": 328,
+      "quote": "D_0(\\mathrm{N_2^+})=D_0(\\mathrm{N_2})+I(\\mathrm{N})-I(\\mathrm{N_2}).",
+      "problem": "Eq. 19.15, joined by pass 15, sits in Example 19.x (ex-ch19-dia-ions), whose column is 266 px at 320 px; the display is 353 px wide and widens Ch19.S3 to 380 px. Tool output: 'FAIL [closed+open] equation table.ltx_equation.ltx_eqn_table #Ch19.E15 (19.15): widens the page; element 353 px (scroll 353, client 353, right edge 380), container 266 px (right edge 293), viewport 320 px'. v1 (two lines) did not widen the page (it overhung its box by 16 px, 282 px in 266 px).",
+      "rule": "spec/formatting.md (Equations must reflow at 320 px); work/v2/triage/book.md item 15",
+      "suggested_fix": "Break once at the relation sign, which also removes the v1 overhang: '\\begin{align} D_0(\\mathrm{N_2^+})&=D_0(\\mathrm{N_2})\\notag\\\\ &\\quad+I(\\mathrm{N})-I(\\mathrm{N_2}). \\label{eq-ch19-dia-cycle} \\end{align}' (or restore v1 ch19_03.tex:327-331); rerun tools/v2_reflow_check.py on Ch19.S3.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c19/src/ch19_04.tex",
+      "line": 111,
+      "quote": "c_\\mathrm{B}^2=\\frac{1}{2}+\\frac{\\Delta\\alpha}{2\\bigl(\\Delta\\alpha^2+4\\beta^2\\bigr)^{1/2}},",
+      "problem": "Eq. 19.19, joined by pass 15, is 309 px wide in a 298 px column at 320 px; it stays inside the viewport (right edge 320), so the tool counts it as OVERHANG, but the brief fails any element wider than its container and formatting.md sets displays over about 300 px as aligned lines. Tool output: 'OVERHANG [closed+open] equation table.ltx_equation.ltx_eqn_table #Ch19.E19 (19.19): sticks out of div.ltx_para but stays inside the viewport; element 309 px (scroll 309, client 309, right edge 320), container 298 px'. v1 (two lines) had no hit. Any slightly larger font setting makes it widen the page.",
+      "rule": "work/v2/prompts/checkers.md (build: an element wider than its container fails); spec/formatting.md (displays over about 300 px as aligned lines)",
+      "suggested_fix": "Restore the v1 two-line align (v1 ch19_04.tex:109-113) and correct the pass 15 row of the changelog.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B4",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c19/src/ch19_03.tex",
+      "line": 149,
+      "quote": "&\\quad-\\tfrac{1}{2}\\times\\text{antibonding electrons},",
+      "problem": "Pre-existing (the same in the v1 build), untouched by this edit: at 320 px the second line of Eq. 19.14 (bond order) is squeezed by the equation-number column, so '\\text{antibonding electrons}' wraps and its second line is hidden, and the content spills over the number '(19.14)'. Tool output: 'FAIL [closed+open] mtext #~Ch19.E14.m1 (19.14): \\text \"antibonding electrons\" wraps and its later lines are hidden; has 159 px, needs 171 px' and 'FAIL ... td.ltx_eqn_cell #~Ch19.E14 (19.14): a cell's content spills over the next cell (\"(19.14)\")'. A phone reader loses a word of the definition.",
+      "rule": "work/v2/prompts/checkers.md (build: every display measured at 320 px); WCAG 1.4.10",
+      "suggested_fix": "Editor's choice; the cell has 161 px because 'bond order' takes the left column on every line. For example set three lines with the alignment point at the start ('&\\text{bond order}\\notag\\\\ &=\\tfrac12\\times\\text{bonding electrons}\\notag\\\\ &\\quad-\\tfrac12\\times\\text{antibonding electrons},'), so the long lines get the full width, and confirm with tools/v2_reflow_check.py on Ch19.S3 (or try a CSS rule with its --css option first). Not caused by this edit; may be deferred.",
+      "confidence": "high"
+    }
+  ]
+}

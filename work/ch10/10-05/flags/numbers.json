@@ -1,0 +1,151 @@
+{
+  "checker": "numbers",
+  "section": "10.5",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8",
+    "spec/voice_textbook.md": "9b4823455bad9136",
+    "spec/style_guide.md": "6c8bcb0a88060811",
+    "spec/formatting.md": "2bb274a1b49b9510",
+    "spec/notation.md": "3a38d1cbad8a2259",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2",
+    "agents/README.md": "fad347ab1f9884be",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3",
+    "agents/flag_schema.json": "68668c2407e70d56",
+    "work/prompts/checker_common_v4.md": "a75fd9395ac28cca"
+  },
+  "summary": "Numbers checker, 2026-11-13. compute/ch10/ch10_05.py rerun from a scratch copy (python -I): exit 0, every assertion passes, compute/out/ch10_05.tex and ch10_05_falloff.csv byte-identical to the sandbox files; every \\val key used in the three .tex files exists; no hand-typed numbers in the .tex files; shared sig() from compute/registry.py is used. Every printed result was recomputed from its printed inputs (H2 + Br2 at 500 and 600 K, 2 NO + O2, N2O5 falloff and figure, In practice box, P1-P6, C1-C3) and against the unrounded chain; the IUPAC falloff formula (N = 0.75 - 1.27 log Fc) was re-implemented independently and reproduces F = 0.660, k(1 bar) = 4.449e-2 s-1, 88% of kinf at 100 bar, 77% of k0 at 1e-4 bar and every CSV row. Registry flags: N1 handled (Kc_298_iupac never read; the association challenge computes 2.75e-11 from the stored kinf, matching the registry derive); N2 handled (the text says the constants describe the dissociation step alone with NO3 removed; no 2 N2O5 -> 4 NO2 + O2 and no N2O5 half-life anywhere; the In practice lifetimes are of the dissociation step). H2 + Br2: k4/k3 = 0.0767 (500 K) and k2 Kc^1/2 = 2.93e-16 follow exactly from the printed k3, k4, k2 and Kc^1/2 = 181; the registry's 0.0762 and 2.92e-16 come from the unrounded chain. The 0.6% and 0.3% differences lie within the rounding of the printed three-figure inputs, so the writer's choice is defensible and needs no change; the same holds for 7.18e-6 (unrounded 7.17e-6), 6.86e-3 (6.88e-3), the P4 rate 1.70e-9 (1.69e-9), the crossover 13.0 (13.1) and the C1 ratio 956 (959). Delta_f G(Br) = 70.1 kJ/mol is JANAF's 70.100, Delta_r G = 140.2, ln K = -33.7244 and K = 2.258e-15 reproduce the registry; see N4 on the precision chain. 2 NO + O2: k = 2.0e-38 (IUPAC convention v = -d[O2]/dt, matching the text's v) and 7.3e3 L2 mol-2 s-1, E_a = -4.4 kJ/mol all reproduce. R = 8.3145 and k_B = 1.380649e-23 print as in Chapters 1-9.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s105/compute/ch10/ch10_05.py",
+      "line": 277,
+      "quote": "kE5_pr = put_sci(\"s105-n5-kE\", kL5_pr * float(sig(F5, 3)))  -> printed k = 4.46e-2 s-1, 'only 65% of k_infty' (ch10_05.tex lines 389-390) and '4.46 × 10⁻² per second at 1 bar' in the long description",
+      "problem": "The evaluated k at 1 bar is 4.449e-2 s-1 (registry derive 4.45e-2; the figure's own CSV row at 1 bar, shown in the HTML next to the long description, reads 4.449e-02). The printed 4.46e-2 arises only because 6.75 × 0.660 = 4.455 lands exactly on a rounding tie, so the text and long description disagree with the plotted curve and the CSV; the 65% follows from 4.46 (unrounded 64.5%, which prints as 64).",
+      "rule": "checker_numbers.md: each value printed matches the computation; figures_and_accessibility.md §5 (long description numbers match the plotted data)",
+      "suggested_fix": "Print kE5 from the unrounded chain (4.45e-2, which still follows from 6.75 × 0.660 = 4.455) and the percentage from it (64); the long description then matches the CSV.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s105/src/ch10_05.tex",
+      "line": 406,
+      "quote": "at both heights $k$ stays close to $k_\\infty$ (\\val{s105-c2-sea-pct}\\% and \\val{s105-c2-top-pct}\\%)",
+      "problem": "The 97.9% and 97.7% (and the lifetimes 53 s and 9.0 days) are pure-Lindemann values, which the section has just said overshoot in the falloff region; with the evaluation's broadening factor, which the script already computes (s105-c2-sea-kE 1.3e-2 and s105-c2-top-kE 8.6e-7 s-1, unused), k is 66% and 65% of k_infty and the lifetimes are about 78 s and 13.5 days, so 'stays close to k_infty' does not hold for the evaluated curve. In addition, the two percentages are over-precise: 1.89/1.93 and 1.28/1.31 give 97.9 and 97.7, while the unrounded chain gives 98.1 and 98.0. The 1.5e4 ratio, which carries the box's message, is unchanged either way (1.49e4 evaluated).",
+      "rule": "checker_numbers.md: results not more precise than their inputs; consistency with the section's own evaluated values",
+      "suggested_fix": "Either use the evaluated k (keys already computed) for k, the lifetimes and the percentages (about two thirds of k_infty at both heights, so the comparison with kinf stays the point), or say in the box that it uses Eq. falloff without the broadening factor, and print the percentages to two figures (98%).",
+      "confidence": "medium"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s105/compute/ch10/ch10_05.py",
+      "line": 431,
+      "quote": "k0 = put_sci(f\"s105-p5-k0{tag}\", c04 * cN)  /  kL = put_sci(f\"s105-p5-kL{tag}\", ...)  -> P10 N2O4 solution: k0 = 1.48e5, k = 1.43e5, k0 = 1.48e3, k = 1.48e3 s-1",
+      "problem": "The N2O4 item prints its inputs to two figures (c0 = 6.1e-15, kinf = 4.4e6, the IUPAC preferred values), but the solution's k0 and k at 1 bar and 0.0100 bar are printed to three, more precise than the inputs. The percentages in (b) are correctly two figures.",
+      "rule": "checker_numbers.md: results not more precise than their inputs; formatting.md §7",
+      "suggested_fix": "put_sci(..., 2) for s105-p5-k0hi, s105-p5-kLhi, s105-p5-k0lo and s105-p5-kLlo (1.5e5, 1.4e5, 1.5e3, 1.5e3 from the unrounded chain).",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s105/src/ch10_05.tex",
+      "line": 227,
+      "quote": "$\\Delta_\\mathrm{r}G^\\circ=2\\times\\SI{\\val{s105-hb-dGf}}{...}$ ${}=\\SI{\\val{s105-hb-dGr}}{...}$. With $RT=\\SI{\\val{s105-hb-RT}}{\\joule\\per\\mole}$, $K=\\mathrm{e}^{\\val{s105-hb-lnKp}}$ ${}={\\val{s105-hb-Kp-m}\\times10^{...}}$  (140.2 kJ/mol, ln K = -33.7244, K = 2.258e-15)",
+      "problem": "70.1 and 140.2 kJ/mol are correct to 0.1 kJ/mol (JANAF gives 70.100 at 500 K, so nothing is lost) and K reproduces the registry, but the printed chain overstates its precision: 140.2 kJ/mol (half a unit = 50 J/mol) fixes ln K only to ±0.012 and K to about ±1.2%, yet ln K is printed to six figures and K to four. formatting.md §7 allows more digits for a Gibbs energy where a calculation needs them, provided the text says so; here the extra digits appear downstream instead, with no remark.",
+      "rule": "checker_numbers.md: results not more precise than their inputs; formatting.md §7 (0.1 kJ/mol, more digits only where a calculation needs them, and the text says so)",
+      "suggested_fix": "Use the §7 exception explicitly: print Delta_f G(Br) = 70.100 and Delta_r G = 140.200 kJ/mol with one clause saying the extra digits are kept because K depends exponentially on them (the rest of the chain is then justified as printed).",
+      "confidence": "medium"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s105/compute/ch10/ch10_05.py",
+      "line": 542,
+      "quote": "val.add(\"s105-c2-pratio\", sig(1.01325 / 0.3149, 2))            # sea-level over summit pressure",
+      "problem": "The printed pressure ratio (3.2, In practice box) is computed from two hand-typed pressures, and the assertion below it hand-types 314.92. The value is right, but it does not come from the registry rows the same loop already reads. (Also stale comments: line 262 says c0 is 1.23e-19 and line 267 says '2.99 from printed inputs', while the script prints 1.24e-19 and 3.01.)",
+      "rule": "CLAUDE.md hard rule 1",
+      "suggested_fix": "Store the printed sea-level and summit pressures in the C2 loop (as C2[tag]['p']) and compute the ratio from them; correct the two stale comments.",
+      "confidence": "high"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s105/compute/ch10/ch10_05.py",
+      "line": 462,
+      "quote": "put_sci(\"s105-c1-dinvT\", dinvT)  ...  dinvT_pr = pr(dinvT)   (C10 activation-energy challenge: 1/T1 - 1/T2 = 3.33e-4 K-1)",
+      "problem": "1/500 - 1/600 is exactly 1/3000 K-1, and rounding it to 3.33e-4 before dividing raises all three activation energies by 0.1%: E_a,2 prints 76.6 (76.5 with the exact difference), the K_c coefficient 190 (189.5) and the sum 172 (171). With the exact value the challenge's comparisons get tighter: 171 against 171, and a coefficient of 189 against Delta_r H - RT = 189.4.",
+      "rule": "formatting.md §7 (the script rounds results, not exact inputs)",
+      "suggested_fix": "Divide by the exact 1/3000 K-1 (print it as 3.333e-4 or as 1/(3000 K)).",
+      "confidence": "high"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s105/src/ch10_05_solutions.tex",
+      "line": 77,
+      "quote": "${}=\\SI{\\val{s105-p6-pa}}{\\pascal}$, or \\SI{\\val{s105-n5-phalf}}{\\bar}  (2290 Pa, or 0.023 bar); C1: 'For K_c the ratio is \\val{s105-c1-Kcratio}' (1990)",
+      "problem": "sig() returns three-figure values of 1000 or more with a trailing zero (its docstring warns of this), so 2290 Pa and 1990 read as four figures; 2290 Pa is then restated as 0.023 bar, two figures.",
+      "rule": "formatting.md §7; compute/registry.py sig() docstring",
+      "suggested_fix": "Print 2.29e3 Pa (or 0.0229 bar) and 1.99e3 in scientific notation.",
+      "confidence": "high"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s105/src/ch10_05.tex",
+      "line": 371,
+      "quote": "$k_\\infty={\\val{s105-n5-kinf-m}\\times10^{\\val{s105-n5-kinf-e}}}$ ... a low-pressure limit $k_0$ of ${\\val{s105-n5-c0-m}\\times10^{\\val{s105-n5-c0-e}}}$  (6.90e-2 s-1, 1.24e-19)",
+      "problem": "Both are the IUPAC temperature expressions evaluated at 298 K to three figures, from two-figure coefficients (9.7e14, 1.3e-3); the registry's preferred 298 K values, which the back-matter data collections will print, are 0.069 s-1 and 1.2e-19. A reader sees 1.24e-19 in the text and 1.2e-19 in the data table. The packet quoted 6.90e-2 and 3.01, so this follows the brief; P10's N2O4 item, by contrast, uses the two-figure preferred values.",
+      "rule": "checker_numbers.md: results not more precise than their inputs",
+      "suggested_fix": "Either say once that the limits are evaluated from the temperature expressions at 298 K, or use the preferred 298 K values; no change needed if the editor keeps the packet's three figures.",
+      "confidence": "low"
+    },
+    {
+      "id": "N9",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s105/compute/ch10/ch10_05.py",
+      "line": 380,
+      "quote": "\"Both axes are logarithmic. The horizontal axis is the pressure of nitrogen from 0.0001 to \" \"100 bar ... from 0.0001 to 0.3 per second ... bends over between about 0.001 and 10 bar\"; val.add(\"s105-n5-lo-p\", \"0.0001\"); val.add(\"s105-n5-hi-p\", \"100\")",
+      "problem": "The axis ranges and the 1e-4 and 100 bar evaluation points are typed as strings separately from the LP0, LP1, YLO, YHI and 1e-4, 1e2 values the script computes with, so a change to the plot range would leave the long description and text stale. All values match the current figure.",
+      "rule": "CLAUDE.md hard rule 1; figures_and_accessibility.md §5 (numbers in a long description come from the script)",
+      "suggested_fix": "Format the strings from LP0, LP1, YLO, YHI and from the pressures used in the 77% and 88% computations.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N10",
+      "category": "notation",
+      "severity": "suggestion",
+      "file": "sandboxes/s105/src/ch10_05_solutions.tex",
+      "line": 79,
+      "quote": "$E_\\mathrm{a}=R\\ln(k_2/k_1)/(1/T_1-1/T_2)$ with $T_1$ and $T_2$ the two temperatures ... (b) For $k_2$ the ratio is",
+      "problem": "Outside my categories. In the same solution k_2 and k_1 first mean the rate constants at T2 and T1 and then, two sentences later, the rate constant of step 2, which the challenge itself is about.",
+      "rule": "notation.md §8 (one meaning per symbol within a section)",
+      "suggested_fix": "Write the two-point form with k(T_1) and k(T_2).",
+      "confidence": "high"
+    },
+    {
+      "id": "N11",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s105/compute/ch10/ch10_05.py",
+      "line": 348,
+      "quote": "ax.text(90, kinf5 * 1.22, \"high-pressure limit, $k_∞$\", color=SLATE, ha=\"right\", va=\"bottom\")",
+      "problem": "Outside my categories. In the rendered figure the dashed 1 bar vertical line runs through the word 'pressure' of this label.",
+      "rule": "figures_and_accessibility.md §3 (labels must not overlap lines)",
+      "suggested_fix": "Move the label right of the 1 bar line (for example ha='right' at 90 bar with a smaller font run, or two lines starting at 1.3 bar), or stop the vertical line below the label.",
+      "confidence": "high"
+    }
+  ]
+}

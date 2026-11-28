@@ -1,0 +1,129 @@
+{
+  "checker": "numbers",
+  "section": "26.1",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "ce643c2e2a1f3d7fb138af2f83e542e657ff2ce9bf6ff0e6479558d3bc666009",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch26/26-01/packet.md": "9d85669a0683e8aaf771d67594d0bdfb27f7c717dc4305ff169a7598290615e9",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d",
+    "work/prompts/writer_part5_2026-11-15.md": "85cbd8b2bba39e23f0e170ed1904178f6b95d2f621bc16ccd1cf471aa254f639"
+  },
+  "summary": "Script rerun on a copy (scratch numchk261_rerun, same layout so the book/compute/out asserts resolve): exit 0, all asserts pass, compute/out/ch26_01.tex and both figure CSVs byte-identical to the sandbox's; the draft copies in WORK/draft match the sandbox. Every \\val key used is defined (three defined keys are unused: s261-c1-B300-10, s261-lj-rms, s261-yt-3N). No hand-typed values found (only exponents, unit conversions, 10^5 Pa = 1 bar, and structural counts). Registry entries used (Ar molar mass, Cv at 298.15 K and 1 bar, isotherms; Cu Cp and Vm; H2O Cp; N2 molar mass; Svehla LJ set; constants) are identical to book/registry and carry full sources. Every worked step and every Answer line recomputed by hand from the printed inputs; the Lennard-Jones numbers of C1 (N_A sigma^3 = 26.76, B* = -2.181, -0.108, +0.578, B = -58.4, -2.9, +15.5, T*_B = 3.418, T_B = 319 and 351 K) reproduced with an independent trapezoid integration. Registry check (flags_registry.json N1-N10): none touches a value this section uses; the writer says so correctly. The fitted Lennard-Jones set (342 pm, 120 K) is labeled fitted in the text, caption and long description.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "error",
+      "file": "sandboxes/s261/src/ch26_01.tex",
+      "line": 199,
+      "quote": "To see the spread, a calorimeter would have to read the energy of the mole to \\val{s261-ex-digits} significant figures.",
+      "problem": "The printed values give thirteen, not twelve: U = 3718 J has its first digit at 10^3 and Delta E_rms = 3.91 x 10^-9 J at 10^-9, so resolving the spread needs 3 - (-9) + 1 = 13 significant figures (3718.00000000391). Twelve figures read U only to 10^-8 J. The script takes the count as -floor(log10(Delta E_rms/U)) = 12 (compute/ch26/ch26_01.py lines 160-161), which drops the leading-digit term.",
+      "rule": "agents/checker_numbers.md (printed results follow from printed inputs)",
+      "suggested_fix": "In the script, ex_digits = floor(log10(U)) - floor(log10(Delta E_rms)) + 1 (gives 13, so the key prints \"thirteen\"); the dictionary already holds 13.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s261/src/ch26_01.tex",
+      "line": 184,
+      "quote": "$C_{V,\\mathrm{m}}=\\val{s261-ex-cv}\\ \\mathrm{J\\,K^{-1}\\,mol^{-1}}$, within \\val{s261-ex-cvdiff-pct}\\% of $\\tfrac{3}{2}R=\\val{s261-ex-cvid}\\ \\mathrm{J\\,K^{-1}\\,mol^{-1}}$",
+      "problem": "The printed inputs 12.48 and 12.47 differ by 0.08%, but the text prints 0.06% (computed from the unrounded 12.479213 and 12.471693, script line 146). A student checking the sentence from the printed numbers gets 0.08%.",
+      "rule": "packet §2 Rounding (printed results follow from printed inputs); spec/formatting.md §7",
+      "suggested_fix": "Either compute the percentage from the printed values (0.08) or print the comparison as \"within 0.1%\"; printing C_V,m to five figures (12.479) just for this clause is the other option.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s261/src/ch26_01_solutions.tex",
+      "line": 83,
+      "quote": "${}/(\\val{s261-kT-m}\\times10^{\\val{s261-kT-e}}\\ \\mathrm{J})$",
+      "problem": "The solution prints k_B T at 298.15 K as 4.117 x 10^-21 J, the product of the rounded 1.381 x 10^-23 and 298.15 (script line 371). The book's constants page (src/frontmatter_constants.tex, line 47) and Chapter 12 (s122-p3-kTa-m) print this combination as 4.116 x 10^-21 J, from the exact k_B (4.11640e-21). A value the front matter prints should print the same way here.",
+      "rule": "brief (values shared with earlier chapters print the same way); spec/formatting.md §1 (constants page)",
+      "suggested_fix": "add_sci(\"s261-kT\", KB * T25, 4) (4.116); N = 2.43 x 10^16 and the relative spread 4.1 x 10^-9 are unchanged.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s261/src/ch26_01.tex",
+      "line": 209,
+      "quote": "bulk copper, $\\val{s261-yt-cp}\\ \\mathrm{J\\,K^{-1}\\,mol^{-1}}$",
+      "problem": "Copper's C_p,m at 298.15 K prints as 24.44 here but as 24.442 in Sections 4.2 (s42-p2-cpCu) and 13.3 (s133-cu-cp298) and in the data collection. Same value, different precision.",
+      "rule": "brief (values shared with Chapters 0-24 print the same way)",
+      "suggested_fix": "Print 24.442 and assert it against printed(\"ch13_03\", \"s133-cu-cp298\"); the Your-turn answers (54.2, 2.23e-19 J, 1.8%) do not change.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s261/compute/ch26/ch26_01.py",
+      "line": 144,
+      "quote": "val.add(\"s261-ex-cv\", sig(cv_ar, 4))",
+      "problem": "Several printed values that earlier chapters also print come out the same but are not asserted: argon C_V,m 12.48 (s24-tab-ar-cv), water C_p,m 75.33 (s31-w-cp), N2 molar mass 28.01 (s11-M-N2), copper V_m 7.113 (s53-Vm-cu), and argon B = -86.3 at 150 K and 15.1 at 700 K, which Section 1.3 prints in its Figure 1.7 long description (s13-fig-b-long) and this section prints in C1 and the Figure 26.2 long description. The script asserts only 3/2 R, B(300 K), T_B, the grid ends and the Svehla set.",
+      "rule": "writer_part5_2026-11-15.md (assert values an earlier chapter prints)",
+      "suggested_fix": "Add printed(...) asserts for these keys (for the two B values, against the numbers in s13-fig-b-long or by recomputing them with the 1.3 rounding).",
+      "confidence": "high"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s261/src/ch26_01_solutions.tex",
+      "line": 32,
+      "quote": "$U_\\mathrm{m}\\to\\SI{\\val{s261-p2-Uinf}}{\\joule\\per\\mole}$",
+      "problem": "The high-temperature limit prints 832 J/mol, half of the rounded 1663 rounded up again; the value itself is N_A Delta epsilon/2 = R x 100 K = 831.4 J/mol, so a student who computes it directly gets 831 and finds the answer key off by one.",
+      "rule": "spec/formatting.md §7 (the script rounds once)",
+      "suggested_fix": "Print sig(R4 * p2_gap / 2, 3) = 831 (half of the printed 1663 is 831.5, which reads as 831 or 832 equally well).",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s261/compute/ch26/ch26_01.py",
+      "line": 460,
+      "quote": "the dotted curve for 10,000 atoms is a thin spike (0.0082) that stays above one percent of its peak only between 0.98 and 1.02",
+      "problem": "The N = 10,000 density exceeds 1% of its peak from 0.975 to 1.025 (independent root find: 0.9754 and 1.0249); the figure's own CSV gives 0.0488 at E/U = 0.98. Two decimals understate the interval, so \"only between 0.98 and 1.02\" is not quite true.",
+      "rule": "spec/figures_and_accessibility.md §5 (key values in the long description)",
+      "suggested_fix": "Format spike_lo and spike_hi to three decimals (0.975 and 1.025), or write \"from about 0.98 to 1.02\".",
+      "confidence": "high"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s261/figures/ch26_01_spread.csv",
+      "line": 42,
+      "quote": "0.97,0.9895,0.9591,0.5175,0.0011",
+      "problem": "The CSV behind the HTML data table runs 0.05 to 2.00 and then starts again at 0.97 to 1.03, so the table is out of order and the row 1.00 appears twice (script lines 453-456).",
+      "rule": "spec/figures_and_accessibility.md §5 (data table built from the CSV)",
+      "suggested_fix": "Write the union of the two grids, sorted and without duplicates.",
+      "confidence": "high"
+    },
+    {
+      "id": "N9",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "work/ch25/registry_values.md",
+      "line": 92,
+      "quote": "−58.2 (150 K), −29.0 (200 K), −2.8 (300 K), +9.0 (400 K) cm³ mol⁻¹, Boyle point near 325 K",
+      "problem": "The registry note's B(T) from Svehla's argon parameters is approximate: the section's script and an independent integration give -58.4 at 150 K, -2.9 at 300 K and a Boyle temperature of 319 K (the same 325 K appears again at line 192). The section prints its own correct values; the note could mislead a later reader or the chapter editor comparing the two.",
+      "rule": "agents/checker_numbers.md (rerun the derivation)",
+      "suggested_fix": "Replace the note's numbers with the script's (-58.4, -2.9, T_B = 319 K) or mark them approximate.",
+      "confidence": "high"
+    }
+  ]
+}

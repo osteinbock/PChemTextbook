@@ -1,0 +1,496 @@
+% Section 12.2 Diffusion in liquids and encounter-limited reactions (Chapter 12 wave, writer draft
+% 2026-11-13). Every number comes from compute/ch12/ch12_02.py through \val{s122-...}.
+% Long displays are set as aligned lines so that they reflow at 320 px.
+\section{Diffusion in liquids and encounter-limited reactions}\label{sec-ch12-liquids}
+\keyidea{Diffusion spreads molecules over a distance that grows only as the square root of time;
+in a liquid, viscous drag slows the spreading and caps how fast two solutes can meet.}
+A thin layer of oxygen dissolved in still water spreads about \SI{\val{s122-lead-rms}}{\micro\metre}
+in a second, measured as the root-mean-square distance that its molecules have moved along one
+direction. To spread a centimeter, the same layer needs about \val{s122-lead-1cm-h} hours. The time
+grows with the square of the distance, and this rule decides what diffusion can and cannot do in a
+cell, in a pond, and in a test tube. It follows from Fick's first law of
+Section~\ref{sec-ch12-gases} once we ask how a concentration profile changes in time, and it has a
+simple reading as the random walk of single molecules. In a liquid, the viscosity sets the
+diffusion coefficient of a solute and with it the fastest rate at which two neutral solutes of
+similar size can react.
+
+\subsection{Curvature drives change}
+
+In a solution whose composition varies along one direction $x$, Fick's first law
+(Section~\ref{sec-ch12-gases}) gives the flux of a solute B down its concentration gradient,
+\[
+  J_\mathrm{B}=-D\,\frac{\partial c_\mathrm{B}}{\partial x},
+\]
+written here with a partial derivative because the concentration now depends on time as well.
+
+\begin{mathnote}
+A partial derivative (Section~\ref{sec-ch02-dependence}) is the slope with respect to one variable
+while the others are held fixed. Here $\partial c_\mathrm{B}/\partial t$ is the rate of change at a
+fixed place, and $\partial c_\mathrm{B}/\partial x$ is the slope of the profile at a fixed instant.
+In thermodynamics the subscript matters because several variables could be held fixed; here
+$c_\mathrm{B}$ depends only on $x$ and $t$, so the variable held fixed is the other one, and we
+drop the subscript. An equation
+that ties such derivatives together is a partial differential equation, and its solution is not a
+number but a whole profile that changes in time, fixed by the profile at the start and by what
+happens at the ends of the column or tube that holds the liquid.
+\end{mathnote}
+
+A flux alone does not tell us how the concentration at a given place changes. Where as much B flows
+into a thin slab of the liquid as flows out of it, the concentration in the slab stays the same,
+however steep the gradient. The concentration rises only where more B arrives through one face than
+leaves through the other, that is, where the flux itself changes along $x$. Combining this
+bookkeeping with Fick's first law (Derivation~\ref{der-ch12-dif-fick2}) gives
+\begin{equation}
+  \frac{\partial c_\mathrm{B}}{\partial t}=D\,\frac{\partial^2 c_\mathrm{B}}{\partial x^2},
+  \label{eq-ch12-dif-fick2}
+\end{equation}
+where $c_\mathrm{B}(x,t)$ is the concentration of B at position $x$ and time $t$. This is
+\term{Fick's second law}, also called the diffusion equation. It holds for diffusion along $x$
+alone, with a diffusion coefficient that depends neither on the concentration nor on the position,
+and with no reaction that makes or consumes B.
+
+\begin{mathnote}
+The second derivative $\partial^2c_\mathrm{B}/\partial x^2$ is the slope of the slope. It measures
+how the slope of the profile changes along $x$, and with it how the curve bends, its curvature. Where
+the profile bends upward, as at the bottom of a dip, the second derivative is positive; where it
+bends downward, as at the top of a hump, it is negative; and on a straight stretch it is zero. These
+are the signs at a minimum and a maximum that Section~\ref{sec-ch01-vdw} used for the van der Waals
+isotherm.
+\end{mathnote}
+
+Read in this way, Eq.~\ref{eq-ch12-dif-fick2} says that the concentration changes in time
+in proportion to the curvature of the profile in space. A hump flattens, because its concentration
+falls where the curvature is negative, and a dip fills. A straight profile, along which Fick's first
+law gives the same flux everywhere, carries B steadily from the high end to the low end without
+changing anywhere, because each slab passes on exactly what it receives. It is the one case that
+Fick's first law describes completely; a concentration difference that evens out in time, as in the
+tube of labeled gas of Section~\ref{sec-ch12-gases}, needs Eq.~\ref{eq-ch12-dif-fick2}.
+
+The equation also tells us how the time of diffusion depends on distance, before we solve it. The
+diffusion coefficient has units of $\mathrm{m^2\,s^{-1}}$, and the only way to form a time from it
+and a distance is to divide the square of the distance by $D$. A feature of the profile twice as wide therefore takes four times as
+long to smooth out, which is the square law of the opening example.
+
+\begin{derivation}{From a flux to a change in time}
+\label{der-ch12-dif-fick2}
+We assume diffusion along $x$ only, a diffusion coefficient $D$ that does not depend on
+concentration or position, and no reaction that makes or consumes B.
+
+Consider a thin slab of the liquid between $x$ and $x+\Delta x$, with area $A$ perpendicular to
+$x$. It holds the amount $c_\mathrm{B}A\,\Delta x$ of B. Because a flux is an amount per unit area
+and time, B enters through the face at $x$ at the rate $AJ_\mathrm{B}(x)$ and leaves through the face
+at $x+\Delta x$ at the rate $AJ_\mathrm{B}(x+\Delta x)$. No B is made or destroyed, so the amount in
+the slab changes at the difference of the two rates,
+\begin{eqchain*}
+  \frac{\partial(c_\mathrm{B}A\,\Delta x)}{\partial t}
+  &=AJ_\mathrm{B}(x)\eqbreak
+  &\quad-AJ_\mathrm{B}(x+\Delta x).
+\end{eqchain*}
+Dividing both sides by the constant $A\,\Delta x$ gives
+\[
+  \frac{\partial c_\mathrm{B}}{\partial t}
+  =-\frac{J_\mathrm{B}(x+\Delta x)-J_\mathrm{B}(x)}{\Delta x}.
+\]
+As $\Delta x$ shrinks toward zero, the quotient on the right becomes the derivative
+$\partial J_\mathrm{B}/\partial x$, by the definition of a derivative as the limit of a difference
+quotient, and the concentration in the slab becomes the concentration at $x$. The result,
+\[
+  \frac{\partial c_\mathrm{B}}{\partial t}=-\frac{\partial J_\mathrm{B}}{\partial x},
+\]
+states the conservation of matter in one dimension and holds for any flux. Inserting Fick's
+first law, $J_\mathrm{B}=-D\,\partial c_\mathrm{B}/\partial x$, and taking the constant $D$ outside
+the derivative,
+\begin{eqchain*}
+  \frac{\partial c_\mathrm{B}}{\partial t}
+  &=-\frac{\partial}{\partial x}\left(-D\,\frac{\partial c_\mathrm{B}}{\partial x}\right)\eqbreak
+  &=D\,\frac{\partial^2 c_\mathrm{B}}{\partial x^2},
+\end{eqchain*}
+which is Eq.~\ref{eq-ch12-dif-fick2}. The units agree. On the left a concentration per time is in
+$\mathrm{mol\,m^{-3}\,s^{-1}}$; on the right
+$\mathrm{m^2\,s^{-1}}\times\mathrm{mol\,m^{-3}}/\mathrm{m^2}$ is the same.
+\end{derivation}
+
+\subsection{A profile that spreads as a bell}
+
+Suppose that at $t=0$, a thin layer of B is placed across the plane $x=0$ of a column of still
+liquid long enough that its ends play no part, for example a little dissolved oxygen released across
+a tube of water. The molecules spread
+to both sides, and the solution of Fick's second law for this start, written relative to its own
+center value, is
+\begin{equation}
+  \frac{c_\mathrm{B}(x,t)}{c_\mathrm{B}(0,t)}=\exp\left(-\frac{x^2}{4Dt}\right).
+  \label{eq-ch12-dif-gauss}
+\end{equation}
+The center value itself falls as $1/t^{1/2}$, because the amount of B stays the same while the
+profile widens. Substituting the full profile into Eq.~\ref{eq-ch12-dif-fick2} confirms that it is
+a solution (\ref{chl-ch12-dif-gauss}).
+
+\begin{mathnote}
+The function $\exp(-x^2/(2w^2))$ is a Gaussian, a bell centered at $x=0$ whose width is set by $w$. At
+$x=\pm w$, it has fallen to $\mathrm{e}^{-1/2}$, about \val{s122-g1-pct}\% of its peak, and at
+$\pm2w$ to $\mathrm{e}^{-2}$, about \val{s122-g2-pct}\%. The mean of $x^2$ over the bell is $w^2$, so
+$w$ is also the root-mean-square distance from the center. Comparing exponents,
+Eq.~\ref{eq-ch12-dif-gauss} is a Gaussian with $w^2=2Dt$.
+\end{mathnote}
+
+The width of the spreading profile is accordingly
+\[
+  x_\mathrm{rms}=(2Dt)^{1/2},
+\]
+the root-mean-square displacement of the molecules along $x$, and it grows as the square root of
+time. Tenfold more time spreads the profile only $10^{1/2}$, about \val{s122-f1-wratio},
+times further, as Figure~\ref{fig-ch12-dif-gauss} shows for oxygen in water. Between
+\SI{\val{s122-f1-t1}}{\second} and \SI{\val{s122-f1-t3}}{\second}, the width grows from
+\SI{\val{s122-f1-w1}}{\micro\metre} to \SI{\val{s122-f1-w3}}{\micro\metre}, while the peak falls to
+\val{s122-f1-p3} of its first height.
+
+The dots in Figure~\ref{fig-ch12-dif-gauss} also mark where the curvature of each bell changes
+sign, since the second derivative of the profile vanishes at $x=\pm x_\mathrm{rms}$
+(\ref{chl-ch12-dif-gauss}). Between the two dots, the
+profile bends downward, and by Eq.~\ref{eq-ch12-dif-fick2} the concentration there falls. Outside
+them the profile bends upward, and the concentration rises as molecules arrive from the center. The
+bell therefore loses height in its middle and gains it in its flanks, which is how it widens.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch12_02_gauss}{\val{s122-fig1-alt}}{\val{s122-fig1-long}}
+  \caption{Tenfold more time spreads a diffusing layer only about \val{s122-f1-wratio} times
+  further, while its peak falls. Concentration of oxygen released as a thin layer at $x=0$ in still
+  water, at \SI{\val{s122-f1-t1}}{\second} (solid), \SI{\val{s122-f1-t2}}{\second} (dashed), and
+  \SI{\val{s122-f1-t3}}{\second} (dash-dot), relative to the peak of the first curve. Computed from
+  Eq.~\ref{eq-ch12-dif-gauss}, with the center value falling as $1/t^{1/2}$, for a diffusion
+  coefficient of $\val{s122-DO2}\times10^{-9}\ \mathrm{m^2\,s^{-1}}$. The dots mark
+  $x=\pm x_\mathrm{rms}$ on each curve.}
+  \label{fig-ch12-dif-gauss}
+\end{figure}
+
+A diffusing layer is sometimes pictured as a front that advances like a wave, with nothing beyond
+it, but the profile has no such edge, because the Gaussian approaches zero without ever reaching it. At three
+times the width, $x=3x_\mathrm{rms}$, it still holds \val{s122-g3-pct}\% of its peak value, so a few
+molecules are always found far ahead of the bulk.
+
+\subsection{Distance grows as the square root of time}
+
+The square root of time has a simple origin in the motion of single molecules. A molecule in a liquid is never free for long,
+because it is jostled by its neighbors from all sides, and its path changes direction at almost
+every step. We model this motion as a \term{random walk} in one dimension. In each time interval
+$\Delta t$, the molecule takes a step of length $l$ forward or backward along $x$, with equal
+probability and independently of all earlier steps. After $N$ steps (here $N$ counts steps, not
+molecules), its displacement is the sum
+\[
+  x=s_1+s_2+\dots+s_N,
+\]
+where each $s_i$ is $+l$ or $-l$.
+
+The average displacement over many molecules is zero, because forward and backward steps are
+equally likely. The square of the displacement is not. For two steps,
+\[
+  x^2=(s_1+s_2)^2=s_1^2+s_2^2+2s_1s_2,
+\]
+and in the same way the square of a sum of $N$ steps gives the $N$ squares $s_i^2$, each equal to
+$l^2$, plus the cross terms $s_is_j$ with $i\neq j$. A cross term is $+l^2$ or $-l^2$ with equal
+probability, so the cross terms average to zero, and the \term{mean square displacement}, written
+with angle brackets for the average over many molecules, is
+\[
+  \langle x^2\rangle=Nl^2.
+\]
+
+The typical distance from the start, $\langle x^2\rangle^{1/2}=N^{1/2}l$, grows only as the square
+root of the number of steps. With $N=t/\Delta t$ steps in the time $t$,
+\begin{equation}
+  \langle x^2\rangle=\frac{l^2}{\Delta t}\,t=2Dt,
+  \label{eq-ch12-dif-msd}
+\end{equation}
+where $D=l^2/(2\Delta t)$. The factor 2 is chosen so that this $D$ is the diffusion coefficient of
+Fick's laws, because Eq.~\ref{eq-ch12-dif-msd} then matches the width of the Gaussian,
+$x_\mathrm{rms}^2=2Dt$. The match is no coincidence, since the bell of Eq.~\ref{eq-ch12-dif-gauss}
+is the distribution of the displacements of many independent walkers that started together at
+$x=0$. The diffusion coefficient packs the step length and the step time into one measured number.
+In three dimensions, independent walks along $x$, $y$, and $z$ add, and the mean square distance
+from the start is
+$\langle r^2\rangle=\langle x^2\rangle+\langle y^2\rangle+\langle z^2\rangle$ ${}=6Dt$.
+
+Water's own molecules show how slow the net progress is. Their self-diffusion coefficient at
+\SI{\val{s122-c25}}{\degreeCelsius} is
+$\val{s122-Dw25}\times10^{-9}\ \mathrm{m^2\,s^{-1}}$, so in one second a water molecule wanders
+$x_\mathrm{rms}=(2Dt)^{1/2}=\SI{\val{s122-w-rms}}{\micro\metre}$ along a given direction. The
+self-diffusion coefficient of nitrogen gas at \SI{\val{s122-gas-T}}{\kelvin} and
+\SI{\val{s122-gas-p}}{\bar} is about \val{s122-gas-liq} times larger
+(Section~\ref{sec-ch12-gases}). In a
+liquid the molecules have the same distribution of speeds as in a gas
+(Section~\ref{sec-ch01-speeds}), because the distribution of speeds of classical molecules depends
+only on their mass and the temperature, not on the forces between them. Accordingly,
+Eq.~\ref{eq-ch01-spd-vmean} gives water a mean speed of
+\SI{\val{s122-w-vmean}}{\metre\per\second} at \SI{\val{s122-T25r}}{\kelvin}. We do not assign a step
+length to water. In a gas the step would be the mean free path of Section~\ref{sec-ch01-speeds},
+but the jostling in a liquid has no clean step; the model needs only the ratio $l^2/\Delta t$, and
+the measured $D$ supplies it.
+
+\begin{misconception}
+\textit{It is tempting to think that a molecule moving at hundreds of meters per second must
+cross a centimeter of water almost at once.}
+The speed is real, but the direction changes at nearly every step, so the molecule mostly wanders
+back and forth. Its distance from the start grows not in proportion to the time but rather as the
+square root of the time, Eq.~\ref{eq-ch12-dif-msd}. For oxygen in water, with
+$D=\val{s122-DO2}\times10^{-9}\ \mathrm{m^2\,s^{-1}}$, the time $t=x^2/(2D)$ is about
+\SI{\val{s122-o2-10um-ms}}{\milli\second} across a cell-sized \SI{\val{s122-cell-um}}{\micro\metre}, about
+\val{s122-o2-1cm-h} hours across a centimeter, and about \val{s122-o2-1m-yr} years across a meter.
+In the first of these times, an oxygen molecule, with a mean speed of
+\SI{\val{s122-o2-vmean}}{\metre\per\second}, travels a path about \SI{\val{s122-o2-path}}{\metre}
+long, some $10^{\val{s122-o2-path-e}}$ times the distance it gains. Diffusion is hence fast over short
+distances and hopeless over long ones.
+\end{misconception}
+
+\begin{example}{How long does a neurotransmitter take to cross a synapse?}
+\label{ex-ch12-dif-synapse}
+At a chemical synapse, one nerve cell releases the neurotransmitter glutamate into a narrow gap,
+the synaptic cleft, and the molecules diffuse to receptors in the membrane of the next cell.
+Electron micrographs give cleft heights between \val{s122-ex-hlo} and \SI{\val{s122-ex-hhi}}{\nano\metre},
+and inside the cleft glutamate diffuses with
+$D=\SI{\val{s122-ex-Dc-um}}{\micro\metre\squared\per\milli\second}$. Estimate the time a glutamate
+molecule needs to cross a cleft \SI{\val{s122-ex-h}}{\nano\metre} high, the middle of the measured
+range, and the times for the two ends of the range.
+
+\step{Method} We estimate the time at which the root-mean-square displacement along the axis
+across the cleft equals the cleft height. By Eq.~\ref{eq-ch12-dif-msd}, with $x$ equal to the
+height, this time is $t=x^2/(2D)$; an exact arrival time would also depend on whether the membranes
+take up the molecules or turn them back.
+
+\step{Answer} The diffusion coefficient must first be converted to SI units. Because $\SI{1}{\micro\metre\squared}=10^{-12}\ \mathrm{m^2}$ and
+$\SI{1}{\milli\second}=10^{-3}\ \mathrm{s}$, it is
+$D=\val{s122-ex-Dc-m}\times10^{\val{s122-ex-Dc-e}}\ \mathrm{m^2\,s^{-1}}$. With
+$x=\SI{\val{s122-ex-h}}{\nano\metre}$,
+$x^2=\val{s122-ex-x2-m}\times10^{\val{s122-ex-x2-e}}\ \mathrm{m^2}$, and
+\begin{eqchain*}
+  t=\frac{x^2}{2D}
+  &=\frac{\val{s122-ex-x2-m}\times10^{\val{s122-ex-x2-e}}\ \mathrm{m^2}}
+         {\val{s122-ex-2D-m}\times10^{\val{s122-ex-2D-e}}\ \mathrm{m^2\,s^{-1}}}\eqbreak
+  &=\val{s122-ex-t-m}\times10^{\val{s122-ex-t-e}}\ \mathrm{s},
+\end{eqchain*}
+or \SI{\val{s122-ex-t-us}}{\micro\second}. The same steps give \SI{\val{s122-ex-tlo-us}}{\micro\second}
+for \SI{\val{s122-ex-hlo}}{\nano\metre} and \SI{\val{s122-ex-thi-us}}{\micro\second} for
+\SI{\val{s122-ex-hhi}}{\nano\metre}. Because the time grows with the square of the height, the
+longest time is \val{s122-ex-tratio} times the shortest, while the heights differ by a factor of
+only \val{s122-ex-hratio}.
+
+\vspace{4pt}
+\step{Your turn} In free solution at \SI{\val{s122-c37g}}{\degreeCelsius}, glutamate diffuses with
+$D\approx\SI{\val{s122-ex-Df-um}}{\micro\metre\squared\per\milli\second}$, about
+\val{s122-ex-ratio} times faster than inside the cleft. How long would it take to cross
+\SI{\val{s122-ex-h}}{\nano\metre}? [Answer: $t=\SI{\val{s122-ex-tf-us}}{\micro\second}$]
+\end{example}
+
+Diffusion hence carries a neurotransmitter across the cleft in less than a microsecond.
+
+\subsection{How viscosity slows a molecule}
+
+A molecule that diffuses through a liquid is pushed at random by thermal motion and held back by
+the drag of the liquid around it. A sphere of radius $r_\mathrm{A}$ that moves at speed $v$ through
+a liquid of viscosity $\eta$ feels a drag force $6\pi\eta r_\mathrm{A}$ times $v$, provided the liquid
+sticks to its surface. Balancing the random push of thermal motion, whose strength is set by
+$k_\mathrm{B}T$, against this drag gives the \term{Stokes--Einstein relation},
+\begin{equation}
+  D=\frac{k_\mathrm{B}T}{6\pi\eta r_\mathrm{A}},
+  \label{eq-ch12-dif-se}
+\end{equation}
+which we state without derivation. The relation ties diffusion to friction. A steady force pulls
+the sphere through the liquid at a drift speed equal to the force divided by $6\pi\eta r_\mathrm{A}$,
+so $1/(6\pi\eta r_\mathrm{A})$ measures how easily the sphere moves. The liquid that resists a steady
+pull also delivers the random kicks of thermal motion, and the diffusion coefficient is this ease of
+motion multiplied by the thermal energy $k_\mathrm{B}T$.
+
+The radius found from a measured diffusion coefficient with this relation is the
+\term{hydrodynamic radius} of the molecule. The relation treats the liquid as a
+continuous fluid around the sphere, so it assumes a sphere much larger than the solvent molecules.
+It says that a molecule diffuses faster in a warmer or less viscous liquid and more slowly when it
+is larger. The dependence on size is weak, because $D$ falls only as $1/r_\mathrm{A}$; a molecule
+with eight times the volume of another diffuses half as fast.
+
+Water itself tests the relation at its limit, because its molecules are no larger than their
+neighbors. With the self-diffusion coefficient at \SI{\val{s122-c25}}{\degreeCelsius} and the
+viscosity at \SI{\val{s122-T25r}}{\kelvin},
+$\eta=\SI{\val{s122-eta25}}{\milli\pascal\second}$, Eq.~\ref{eq-ch12-dif-se} gives
+$r_\mathrm{A}=k_\mathrm{B}T/(6\pi\eta D)=\SI{\val{s122-se-rw}}{\nano\metre}$, where A is now a water
+molecule. A liter of
+liquid water holds \SI{\val{s122-se-rho}}{\mole}, that is, $\val{s122-se-rho}\,N_\mathrm{A}$
+molecules, so each molecule has a share $V$ of the volume, \SI{\val{s122-se-vmol}}{\nano\metre\cubed}, the
+volume of a sphere of radius
+$(3V/(4\pi))^{1/3}=\SI{\val{s122-se-rvol}}{\nano\metre}$. That volume includes the gaps between the
+molecules, so a water molecule itself is somewhat smaller than \SI{\val{s122-se-rvol}}{\nano\metre},
+but not as small as the Stokes--Einstein radius.
+
+If the liquid slips along the surface instead of sticking to it, the factor $6\pi$ becomes $4\pi$,
+and the radius becomes \SI{\val{s122-se-rw-slip}}{\nano\metre}, about the size of the molecule. The
+slip form thus fits water better than the stick form, which assumes a sphere much larger than its
+neighbors. For proteins, many times larger than water molecules, the stick form is the usual
+way to assign a size from a measured diffusion coefficient (\ref{prc-ch12-dif-gfp}).
+
+Heating changes the viscosity of a liquid in the opposite direction from that of a gas. A gas
+becomes more viscous when heated
+(Section~\ref{sec-ch12-gases}), whereas the viscosity of liquid water falls from
+\SI{\val{s122-v-etalo}}{\milli\pascal\second} at \SI{\val{s122-v-Tlo}}{\kelvin} to
+\SI{\val{s122-v-etahi}}{\milli\pascal\second} at \SI{\val{s122-v-Thi}}{\kelvin}, by a factor of
+\val{s122-v-ratio}. In a gas, molecules carry momentum across a free path, and faster molecules
+carry it more effectively. In a liquid there is no free path; a molecule moves on only when it
+squeezes past its neighbors, and such moves probably become more frequent as the liquid warms. The diffusion coefficient of a solute accordingly rises
+steeply with temperature, through both the $T$ and the $\eta$ of Eq.~\ref{eq-ch12-dif-se}.
+
+Water's measured self-diffusion shows how well this temperature dependence holds, even though the
+radius came out too small. Between \SI{\val{s122-c25}}{\degreeCelsius} and
+\SI{\val{s122-c30}}{\degreeCelsius}, $D$ rises from $\val{s122-Dw25}\times10^{-9}$ to
+$\val{s122-Dw30}\times10^{-9}\ \mathrm{m^2\,s^{-1}}$, by a factor of \val{s122-se-meas}. At constant
+radius, Eq.~\ref{eq-ch12-dif-se} predicts $D\propto T/\eta$. The ratio of the absolute temperatures
+contributes a factor of \val{s122-se-Tr}, and the ratio of the viscosities, interpolated from the
+tabulated values linearly in $\ln\eta$, a factor of \val{s122-se-er}. Together they predict
+\val{s122-se-pred}, in good agreement with the measured \val{s122-se-meas}, and nearly all of the
+rise comes from the viscosity.
+
+\subsection{When meeting is the slow step}
+
+A reaction that succeeds at nearly every encounter is limited by how fast its partners diffuse
+together (Section~\ref{sec-ch11-collisions}), and Fick's laws let us calculate that limit. Picture
+one molecule B that reacts with every molecule A touching it. The A molecules diffuse toward it from
+a solution of concentration $[\mathrm{A}]$, and those that reach the distance of contact,
+$d_\mathrm{AB}=r_\mathrm{A}+r_\mathrm{B}$, are consumed. The concentration of A near B therefore
+drops, and a steady flow of A toward B sets in. Fick's first law, applied around a sphere in three
+dimensions, gives this total flow into the sphere of contact as $4\pi d_\mathrm{AB}D_\mathrm{AB}[\mathrm{A}]$,
+an amount of A per unit time, not per unit area like a flux.
+
+We outline rather than derive this result. At steady state the same amount of A must cross every
+spherical shell around B in each second. The area of a shell grows as the square of its radius, so
+the gradient must weaken as the inverse square of the distance from B. A rough estimate already
+gives the form of the result. Near B, the concentration rises from zero to about $[\mathrm{A}]$ over
+a distance comparable to $d_\mathrm{AB}$, so the flow is about the area $4\pi d_\mathrm{AB}^2$
+times $D_\mathrm{AB}$ times the gradient $[\mathrm{A}]/d_\mathrm{AB}$, that is,
+$4\pi d_\mathrm{AB}D_\mathrm{AB}[\mathrm{A}]$. Adding up the concentration change from contact to
+far away shows that this estimate is exact. A larger target therefore gains in proportion to its
+radius, not to its area.
+
+The contact distance is the pair diameter of Section~\ref{sec-ch11-collisions}, written with radii.
+Because B diffuses too, what counts is the relative motion of the two, and its diffusion
+coefficient is $D_\mathrm{AB}=D_\mathrm{A}+D_\mathrm{B}$. The two coefficients add because the
+separation of two independent walkers has
+$\langle(x_\mathrm{A}-x_\mathrm{B})^2\rangle$
+${}=\langle x_\mathrm{A}^2\rangle+\langle x_\mathrm{B}^2\rangle$
+${}=2(D_\mathrm{A}+D_\mathrm{B})t$, the cross term averaging to zero as in the random walk.
+
+Multiplying the total flow into one B by the number of B molecules per unit volume,
+$N_\mathrm{A}[\mathrm{B}]$, gives the rate of encounters, $4\pi d_\mathrm{AB}D_\mathrm{AB}N_\mathrm{A}[\mathrm{A}][\mathrm{B}]$,
+an amount per unit volume and time. The rate constant of encounters is accordingly
+\begin{equation}
+  k_\mathrm{d}=4\pi d_\mathrm{AB}D_\mathrm{AB}N_\mathrm{A},
+  \label{eq-ch12-dif-smol}
+\end{equation}
+in $\mathrm{m^3\,mol^{-1}\,s^{-1}}$ when $d_\mathrm{AB}$ is in meters and $D_\mathrm{AB}$ in
+$\mathrm{m^2\,s^{-1}}$. It is the \term{diffusion-controlled rate constant}, and a reaction whose
+rate, $k_\mathrm{d}[\mathrm{A}][\mathrm{B}]$, is set by it is an \term{encounter-limited reaction},
+the case that Section~\ref{sec-ch11-collisions} called diffusion control.
+
+For two molecules of the same radius, $r_\mathrm{B}=r_\mathrm{A}$, the Stokes--Einstein relation
+gives each the diffusion coefficient $k_\mathrm{B}T/(6\pi\eta r_\mathrm{A})$, so that
+$D_\mathrm{AB}=2k_\mathrm{B}T/(6\pi\eta r_\mathrm{A})$ ${}=k_\mathrm{B}T/(3\pi\eta r_\mathrm{A})$, and
+the contact distance is $d_\mathrm{AB}=2r_\mathrm{A}$. Inserted into Eq.~\ref{eq-ch12-dif-smol},
+\begin{align}
+  k_\mathrm{d}&=4\pi\times2r_\mathrm{A}\times\frac{k_\mathrm{B}N_\mathrm{A}T}{3\pi\eta r_\mathrm{A}}\notag\\
+  &=\frac{8k_\mathrm{B}N_\mathrm{A}T}{3\eta}\notag\\
+  &=\frac{8RT}{3\eta},
+  \label{eq-ch12-dif-kd}
+\end{align}
+because $\pi$ and $r_\mathrm{A}$ cancel and $k_\mathrm{B}N_\mathrm{A}=R$. The radius has dropped out. A larger
+molecule diffuses more slowly but offers a larger target, and the two effects cancel exactly, so
+only the temperature and the viscosity of the solvent remain.
+
+In water at \SI{\val{s122-c25}}{\degreeCelsius}, with $RT=\SI{\val{s122-kd-RT}}{\joule\per\mole}$ and
+$\eta=\val{s122-eta25-4}\times10^{-4}\ \mathrm{Pa\,s}$,
+\begin{eqchain*}
+  k_\mathrm{d}&=\frac{8\times\SI{\val{s122-kd-RT}}{\joule\per\mole}}
+                 {3\times\val{s122-eta25-4}\times10^{-4}\ \mathrm{Pa\,s}}\eqbreak
+  &=\val{s122-kd-m3-m}\times10^{\val{s122-kd-m3-e}}\ \mathrm{m^3\,mol^{-1}\,s^{-1}},
+\end{eqchain*}
+since a pascal second is a $\mathrm{J\,m^{-3}\,s}$. Multiplied by $10^3\ \mathrm{L\,m^{-3}}$, this is
+$k_\mathrm{d}=\val{s122-kd25-m}\times10^{\val{s122-kd25-e}}\ \mathrm{L\,mol^{-1}\,s^{-1}}$, the
+ceiling quoted in Section~\ref{sec-ch11-collisions}. A reaction between neutral molecules of
+similar size that has no barrier at all is then limited not by its chemistry but rather by how fast
+its partners find each other. At \SI{\val{s122-c37}}{\degreeCelsius}
+(\SI{\val{s122-T37}}{\kelvin}), water is less viscous, and $k_\mathrm{d}$ is larger
+(\ref{prc-ch12-dif-body}).
+
+The ceiling is easier to grasp when it is turned into the waiting time between encounters. In a solution with
+$[\mathrm{A}]=\SI{\val{s122-kd-A}}{\milli\mole\per\litre}$, one B molecule meets A molecules at the
+rate
+$k_\mathrm{d}[\mathrm{A}]=\val{s122-kd-kA-m}\times10^{\val{s122-kd-kA-e}}\ \mathrm{s^{-1}}$, the
+pseudo-first-order rate constant of Section~\ref{sec-ch10-rates} with A in excess. If every encounter
+reacts, a B molecule survives for $1/(k_\mathrm{d}[\mathrm{A}])$, on average about
+\SI{\val{s122-kd-tau-us}}{\micro\second}, before it meets its first A.
+
+Two measured rate constants, one above the ceiling and one below it, show what it means. The
+recombination
+$\mathrm{H^+}+\mathrm{OH^-}\rightarrow\mathrm{H_2O}$, with
+$k=\val{s122-hoh-m}\times10^{\val{s122-hoh-e}}\ \mathrm{L\,mol^{-1}\,s^{-1}}$ at
+\SI{\val{s122-c25}}{\degreeCelsius} (Section~\ref{sec-ch10-sequence}), runs \val{s122-hoh-ratio}
+times faster than $k_\mathrm{d}$. The accepted explanation has two parts. The opposite charges
+attract each other from beyond contact, and the two ions move through water faster than ordinary
+diffusion allows, because protons pass along chains of hydrogen-bonded water molecules. The enzyme
+carbonic anhydrase~II, by contrast, has a ratio
+$k_\mathrm{cat}/K_\mathrm{M}=\val{s122-ca-m}\times10^{\val{s122-ca-e}}\ \mathrm{L\,mol^{-1}\,s^{-1}}$
+(Section~\ref{sec-ch11-catalysis}), about \val{s122-ca-ratio} times below $k_\mathrm{d}$. Only a
+small part of the enzyme's surface, its active site, leads to reaction, which probably wastes most
+encounters.
+
+The simple result $8RT/(3\eta)$ rests on the stick form of the Stokes--Einstein relation and has
+limits of its own; the slip form, which fits water better, would raise it by a factor of
+\val{s122-kd-slip}. Partners of unequal size meet faster (\ref{chl-ch12-dif-unequal}). Charges
+raise the encounter rate when they attract, as for $\mathrm{H^+}$ and $\mathrm{OH^-}$, and lower it
+when they repel.
+
+\subsection{Diffusion inside a cell}
+
+The square law sets the pace of life inside a cell. Green fluorescent protein (GFP), a protein of
+about \val{s122-gfp-kda}~kDa that glows green and is used to label other proteins in living
+cells, diffuses in saline with $D=\val{s122-DGFP}\times10^{-11}\ \mathrm{m^2\,s^{-1}}$
+(\SI{\val{s122-DGFP-um}}{\micro\metre\squared\per\second}). The value was found by bleaching the
+fluorescence in a small spot with a laser and timing how fast unbleached molecules diffused back in,
+a direct use of the spreading that Fick's second law describes. Across a cell \SI{\val{s122-cell-um}}{\micro\metre}
+wide, a size we choose as typical, it needs $t=x^2/(2D)$, about \SI{\val{s122-gfp-tw}}{\second}.
+
+In the cytoplasm of cultured cells, the same measurement found diffusion slower by a factor of
+\val{s122-cyto}, so that $D\approx\val{s122-gfp-Dcyt}\times10^{-11}\ \mathrm{m^2\,s^{-1}}$ and the
+crossing takes about \SI{\val{s122-gfp-tc}}{\second}. That factor was measured in one cell type with
+GFP as the probe, and other cells and other proteins may differ. Oxygen, a far smaller molecule,
+diffuses through water \val{s122-o2-gfp} times faster than GFP and, as the misconception box
+showed, crosses the same distance in tens of milliseconds.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch12_02_times}{\val{s122-fig2-alt}}{\val{s122-fig2-long}}
+  \caption{Diffusion time grows with the square of the distance, so crossing a synapse takes under a
+  microsecond, crossing a cell milliseconds to seconds, and crossing a centimeter hours. Time
+  $t=x^2/(2D)$ computed from the measured diffusion coefficients of glutamate in the synaptic cleft
+  (solid; circle at the cleft height of \SI{\val{s122-ex-h}}{\nano\metre}), oxygen in water at
+  \SI{\val{s122-c25}}{\degreeCelsius} (dashed; squares at \SI{\val{s122-cell-um}}{\micro\metre} and
+  \SI{\val{s122-cm}}{\centi\metre}), and GFP in cytoplasm (dash-dot; triangle at \SI{\val{s122-cell-um}}{\micro\metre}; the
+  saline value divided by \val{s122-cyto}). Dotted lines mark \SI{\val{s122-f2-guide}}{\micro\second},
+  \SI{\val{s122-f2-guide}}{\second}, \SI{\val{s122-f2-guide}}{\hour}, and one year.}
+  \label{fig-ch12-dif-times}
+\end{figure}
+
+These times fall on one scale in Figure~\ref{fig-ch12-dif-times}, together with the crossing of
+the synaptic cleft. Because every line has slope 2 on
+logarithmic axes, a factor of ten in distance costs a factor of one hundred in time, whatever the
+molecule. A cell can rely on diffusion to move molecules within itself, over micrometers, in
+milliseconds to seconds. Over millimeters it cannot, and larger organisms move their molecules by
+flow instead.
+
+\begin{practice}{Why oxygen needs a bloodstream}
+Most cells of an animal consume oxygen, and diffusion alone delivers it quickly only over short
+distances. We use the diffusion coefficient of oxygen in water,
+$\val{s122-DO2}\times10^{-9}\ \mathrm{m^2\,s^{-1}}$; values in tissue differ and are not used here.
+For two distances chosen as illustrations, $t=x^2/(2D)$ gives about
+\SI{\val{s122-ip-100um-s}}{\second} to cover \SI{\val{s122-ip-x1-um}}{\micro\metre} and about
+\val{s122-ip-1mm-min} minutes to cover \SI{\val{s122-ip-x2-mm}}{\milli\metre}. The cells along the
+way also consume part of the oxygen, so less of it reaches a distant cell. A small organism, only a
+few cell layers thick, can live on diffusion from its surface. In a large animal, most cells must
+instead lie close to a capillary, and diffusion covers only this last stretch. Over the long distances from the lungs to the capillaries, the blood
+carries the oxygen by flow, a transport whose time grows only in proportion to the distance rather
+than with its square.
+\end{practice}

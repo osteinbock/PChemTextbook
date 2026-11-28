@@ -1,0 +1,114 @@
+{
+  "checker": "numbers",
+  "section": "5.3",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "c242c0a5c0e9f09982d0f3472698ebb381ab8918e61cfdbc6fc9609693a0289e",
+    "spec/style_guide.md": "f509b7da681d6e27c1fabf72bbe6b6095e60e4c6435c8eeda2dd7735cb86a0ea",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch05/05-03/packet.md": "a5a3276e078716d72a5d7d1c57a6663664649f85bbe0f3970bcf7a7ed06ba2c5",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_numbers.md": "8c4424b43e9d5a13994bd40177ac9f124cceb39339e5df25a81149754eefcc6d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb"
+  },
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "error",
+      "file": "sandboxes/s53/src/ch05_03.tex",
+      "line": 55,
+      "quote": "one more bar raises $G_\\mathrm{m}$ of nitrogen, treated as an ideal gas with $\\Vm=\\SI{\\val{s53-Vm-id-L}}{\\litre\\per\\mole}$, by \\SI{\\val{s53-dGbar-id}}{\\kilo\\joule\\per\\mole}",
+      "problem": "At 1 bar, one more bar doubles the pressure, so the ideal-gas rise is RT ln 2 = 1.72 kJ/mol, which the section itself prints at line 123 for the step from 1 bar to 2 bar. The printed 2.48 kJ/mol is the slope V_m times 1 bar, a linearization that is 44% too high for a 100% pressure change, so the two printed numbers contradict each other.",
+      "rule": "agents/checker_numbers.md (printed results follow from their inputs); internal consistency",
+      "suggested_fix": "State it as a slope: \"raises G_m of nitrogen at a rate of 2.48 kJ mol^-1 per bar\" (or use a small step, e.g. 0.01 bar raising it by 24.8 J mol^-1), and keep the 1.81 J mol^-1 per bar of water, which is linear.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s53/src/ch05_03.tex",
+      "line": 64,
+      "quote": "while for nitrogen \\SI{\\val{s53-offset-n2}}{\\bar} suffices",
+      "problem": "s53-offset-n2 = S_m/V_m = 0.077 bar is the linear estimate. For an ideal gas at 1 bar the pressure that raises G_m by S_m x 1 K = 191.6 J/mol is exp(191.6/2479) - 1 = 0.080 bar, so the printed second digit is wrong (RT ln 1.077 = 185 J/mol, not 191.6). The water value, 38.7 bar, is fine because V_m of the liquid is constant.",
+      "rule": "spec/formatting.md §7 (significant figures follow from the inputs)",
+      "suggested_fix": "Compute it as math.expm1(S_n2/RT0) * 1 bar (0.080 bar), or print one figure (about 0.08 bar).",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "units",
+      "severity": "should-fix",
+      "file": "sandboxes/s53/src/ch05_03.tex",
+      "line": 76,
+      "quote": "$G_\\mathrm{m}$ falls by exactly $S_\\mathrm{m}=\\SI{\\val{s53-mc-S}}{\\joule\\per\\mole}$ per kelvin",
+      "problem": "The equation S_m = 188.8 J mol^-1 gives the molar entropy the units of an energy; S_m is 188.8 J K^-1 mol^-1.",
+      "rule": "agents/checker_numbers.md (units in every equation)",
+      "suggested_fix": "\"$G_\\mathrm{m}$ falls by exactly $S_\\mathrm{m}\\times\\SI{1}{\\kelvin}$, \\SI{\\val{s53-mc-S}}{\\joule\\per\\mole} per kelvin\", or write $S_\\mathrm{m}=\\SI{\\val{s53-mc-S}}{\\joule\\per\\kelvin\\per\\mole}$.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s53/src/ch05_03.tex",
+      "line": 188,
+      "quote": "${}=\\SI{\\val{s53-q-w}}{\\kilo\\joule\\per\\mole}$, about \\val{s53-q-ratio} times less",
+      "problem": "The ratio is computed from unrounded values (36.5, printed 37), but the Quick example prints 13.1 and 0.360 kJ/mol, whose ratio is 36.4, so a student checking the arithmetic gets 36, not 37.",
+      "rule": "agents/checker_numbers.md (printed results follow from their printed inputs)",
+      "suggested_fix": "Compute s53-q-ratio from the printed values, float(sig(q_gas/1e3,3))/float(sig(q_w/1e3,3)), giving 36.",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s53/src/ch05_03_solutions.tex",
+      "line": 70,
+      "quote": "At this pressure its compressibility lowers the result by about \\val{s53-e6-pct}\\%, which does not change the conclusion.",
+      "problem": "The result here is the pressure. Compressibility makes V_m smaller, so the same rise of G_m needs a higher pressure: solving V_m(dp - kappa_T dp^2/2) = RT ln 2 gives dp = 972 bar, about 2% higher, not lower. (The 2% lowers Delta G_m at a fixed pressure, not the pressure.)",
+      "rule": "agents/checker_numbers.md (each solution answers its exercise as worded)",
+      "suggested_fix": "\"At this pressure its compressibility raises the required pressure by about 2%, which does not change the conclusion.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s53/src/ch05_03_solutions.tex",
+      "line": 85,
+      "quote": "The second digit of \\SI{\\val{s53-di-p-GPa}}{\\giga\\pascal} is therefore uncertain by a few units",
+      "problem": "The combined uncertainty is 420 bar = 0.042 GPa, less than half a unit in the second digit of 1.5 GPa (unrounded 1.543 GPa). It is the third digit that is uncertain by about four units, which is why two figures are justified; as written the sentence would argue for one figure.",
+      "rule": "spec/formatting.md §7 (significant figures follow from the inputs)",
+      "suggested_fix": "\"A third digit, 1.54 GPa, would therefore be uncertain by about four units, so two significant figures are all the data support.\" (the 1.54 through a new \\val key)",
+      "confidence": "high"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s53/src/ch05_03_solutions.tex",
+      "line": 33,
+      "quote": "${}=\\SI{-\\val{s53-e3-dG}}{\\kilo\\joule\\per\\mole}$",
+      "problem": "The linear estimate -S_m dT = -2.05 kJ/mol is printed to three figures, but over 10 K the curvature term C_p dT^2/(2T) = 4.9 J/mol moves the exact value to -2.06 kJ/mol, so the last printed digit is off. The exercise says \"estimate\", so this is minor.",
+      "rule": "spec/formatting.md §7",
+      "suggested_fix": "Print the estimate as about -2.1 kJ/mol, or keep -2.05 and leave it as the stated linear estimate.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s53/src/ch05_03_solutions.tex",
+      "line": 27,
+      "quote": "\\val{s53-e2-f}\\%, so $\\Delta G_\\mathrm{m}=\\SI{\\val{s53-e2-G1}}{\\kilo\\joule\\per\\mole}$",
+      "problem": "With the printed factor 2.3% and the printed 1.805 kJ/mol, 1.805 x (1 - 0.023) = 1.763 kJ/mol, while the solution prints 1.764 (computed from the unrounded 2.258%). The printed chain is off by one unit in the last digit.",
+      "rule": "agents/checker_numbers.md (printed results follow from their printed inputs)",
+      "suggested_fix": "Print the factor to three figures (2.26%), which gives 1.764, or compute s53-e2-G1 from the printed factor.",
+      "confidence": "high"
+    }
+  ]
+}

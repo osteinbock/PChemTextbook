@@ -1,0 +1,73 @@
+{
+  "checker": "numbers",
+  "section": "registry ch06",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "book/registry/data.json",
+      "line": 2772,
+      "quote": "{\"feature\": \"graphite-diamond equilibrium, same estimate\", \"T\": 500, \"p\": 2, \"p_unit\": \"GPa\", \"approx\": true, \"ref\": \"GH, p. 5\"}",
+      "problem": "The open primary source disagrees with this row. Rossini and Jessup, J. Res. Natl. Bur. Stand. 21, 491 (1938), RP1141, printed p. 509 (public domain, https://nvlpubs.nist.gov/nistpubs/jres/21/jresv21n4p491_A1b.pdf) says about 20,000 atm at 470 K, not 500 K. The paper also gives about 16,000 atm at 300 K, and says diamond is stable at no temperature below about 13,000 atm. Ghiringhelli et al. rounded these to 2 GPa at 500 K and 1.3 GPa at 0 K. The paper is a primary source, so the row should not rest on the secondary paraphrase.",
+      "rule": "CLAUDE.md hard rule 1; checker_numbers.md (registry value against its stated source)",
+      "suggested_fix": "Cite Rossini and Jessup (1938), p. 509, directly for both Rossini-Jessup rows: T = 470 K, p = 20000 atm (2.03 GPa); add the 300 K, 16000 atm row; for the 0 K row use 13000 atm (1.32 GPa). Its Eq. 38 (p. 509; abstract p. 491) is a numeric graphite-diamond Gibbs-energy equation valid for 273-1400 K and 0-20000 atm. It fills the gap the notes report ('No graphite-diamond equilibrium line with numeric coefficients was sourced').",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "line": 2768,
+      "quote": "\"T_min\": 4400, \"T_max\": 4800, \"p_unit\": \"GPa\"",
+      "problem": "I checked the carbon key points against the two secondary sources. Every value matches as quoted: DO p. 3 gives 4100 +- 200 K, 12.5 +- 1 GPa (its ref. 19 is Kennedy and Kennedy 1976) and 4400-4800 K; GH p. 6 gives about 4600 K at 6-7 GPa and about 5000 K, 10 MPa. These secondary values are good enough for a schematic diagram labeled approximate: the scatter between experiments (several hundred K) is larger than any error from quoting a secondary source. Except for the Rossini-Jessup rows (N1), the primaries are paywalled. Bundy et al. 1996 and Bundy 1963/1989 are closed. Kennedy and Kennedy 1976 is an AGU paper, which AGU normally makes free to read after 24 months, but the site returned HTTP 403 to my fetch too, so I could not confirm it. This row also has a p_unit but no pressure.",
+      "suggested_fix": "Give this row a pressure (or drop p_unit). Keep the 'approximate' label on any figure that uses these points.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "line": 4429,
+      "quote": "read from the page images (PDF page = printed page + 14)",
+      "problem": "In the NTRS PDF (19770009539.pdf, 18,101,069 bytes), printed p. 53 is PDF page 68, p. 55 is page 70 and p. 57 is page 72 (1-based). The offset is +15, not +14. The stored rows themselves are right: I re-read Z = 0, 1600, 3650 and 8850 m from the page images (Table I, Geometric Altitude, Metric Units, Part 4 'Main tables'). T, H, P (mb) and P/P0 all match.",
+      "suggested_fix": "Change to 'PDF page = printed page + 15' (here and in work/ch06/registry_values.md).",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "line": 4029,
+      "quote": "\"conditions\": \"liquid against its vapor and air (as measured by the original authors), at the listed Celsius temperatures\"",
+      "problem": "This conditions string, the same in all four Jasper entries, does not match the atmospheres Jasper prints with each table (p. 844 explains the codes A = air, N2 = nitrogen, V = own vapor). n-Hexane (Table 51.4) was measured by capillary rise under nitrogen (N2). Mercury (Table 60) was measured by sessile drop in its own vapor (V) and by maximum bubble pressure in CO2. Only ethanol (Table 8) and benzene (Table 23) were measured in air (A). The numbers themselves all match the page images.",
+      "suggested_fix": "Give each entry its own atmosphere: ethanol 'against air (capillary rise)', benzene 'against air (maximum bubble pressure)', n-hexane 'against nitrogen (capillary rise)', mercury 'against its own vapor (sessile drop) and CO2 (maximum bubble pressure)'. The C6H6 (line 2541), C2H5OH (line 3495) and Hg (line 4264) entries need the same change.",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "line": 3469,
+      "quote": "\"table_source\": \"WebBook Antoine parameters (one row per liquid, chosen to cover about 280-350 K)\"",
+      "problem": "Two of the three stored fits do not cover 280-350 K: ethanol's starts at 292.77 K and diethyl ether's ends at 328.57 K (line 4088). A Clausius-Clapeyron plot over 280-350 K would extrapolate. Related error in work/ch06/registry_values.md: it says ethanol's 42.936 kJ mol-1 at 298.15 K is '5.7 K below the fit range', but 298.15 K lies 5.4 K inside the 292.77-366.63 K range. Constants, units (log10, p in bar, T in K) and ranges otherwise match the WebBook pages exactly.",
+      "suggested_fix": "Either state each fit's own range in table_source, or, for ethanol, use the WebBook row 'Kretschmer and Wiebe, 1949' (273.-351.70 K: A 5.37229, B 1670.409, C -40.191), which covers the plot range. Correct the note's sentence on ethanol.",
+      "confidence": "high"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "line": 2223,
+      "quote": "steamed and heated to 930 F in air for 2 h, cooled slowly), room temperature;",
+      "problem": "NASA TN D-3705, p. 7, gives no temperature for the water cleanliness test, so 'room temperature' is not supported by the source. The value 0 and the cleaning steps match the page.",
+      "suggested_fix": "Drop 'room temperature' or mark it as an assumption.",
+      "confidence": "medium"
+    }
+  ]
+}

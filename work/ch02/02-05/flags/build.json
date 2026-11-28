@@ -1,0 +1,67 @@
+{
+  "checker": "build",
+  "section": "2.5",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "f4f9cc230ec55510a25be4941ad36ca0acdb0c62fbcdf52f90bac1056961cf81",
+    "spec/style_guide.md": "db4f4ae36a09c17ba14e892d9197079d46d05f334bd395b15a91e782a5f0d396",
+    "spec/formatting.md": "006a8a4968794bdffbe0e966f376123f807ae0300829a23365e72a6803da90df",
+    "spec/notation.md": "9ceeb7b8f877c03f3a2c5215f470220325a59c0164554cac176612fe30753337",
+    "spec/figures_and_accessibility.md": "c18dccfb66ff54adb4b1b6a59642974c128fbd1accced0657a11b57a22ec88d2",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_build.md": "2cf99a0fbd52ef4a26dfc5bc5f3631ad508a1efefb6b6c853db49883a0d13233",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a",
+    "work/ch02/02-05/packet.md": "77c0a63d9e4ece522819efe17608d23cc06f1facf2cd2032c249bd6a7dfe2869"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "build",
+      "severity": "error",
+      "file": "sandboxes/s25/book_html.tex",
+      "line": 36,
+      "quote": "\\newenvironment{derivation}[1]{\\refstepcounter{derivation}% \\begin{opchembox}{derivation}{Derivation \\thederivation\\ #1}}",
+      "problem": "In the HTML edition every \\ref to a Derivation shows the number of the enclosing section and links to the enclosing subsection, because LaTeXML attaches the box's \\label to the enclosing heading. Ch2.S5.html says \"used in Derivation 2.3\" (print and the box itself: Derivation 2.2, der-ch02-cap-cpcv) and \"but Derivation 2.5 shows\" (print and box heading: Derivation 2.3, der-ch02-dep-throttle; link goes to #SSx4, the subsection \"The Joule–Thomson effect\"); the P2.8 solution (Chx1.Sx1.html) also says \"Derivation 2.5\". The print PDF is correct (aux: der-ch02-cap-cpcv 2.2, der-ch02-dep-throttle 2.3). Same bug in Ch2.S2.html (\"Derivation 2.2\" for der-ch02-wrev, print 2.1) and latent for Example refs (Example 2.4 in Section 2.5 would show 2.5).",
+      "rule": "formatting.md §9 (Derivation 3.1, Example 3.2); task: box cross-references must show the right numbers in both editions",
+      "suggested_fix": "Fix in the HTML wrapper/binding, not in the section: give derivation and example boxes their own anchor and reference number in the HTML edition, as \\exercise already does with \\hypertarget (formatting.md header), or map opchembox to a LaTeXML element that carries the label and refnum.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "error",
+      "file": "sandboxes/s25/src/ch02_05_solutions.tex",
+      "line": 67,
+      "quote": "${}=-\\SI{\\val{s25-p2-he-cp}}{\\joule\\per\\kelvin\\per\\mole}\\times(\\SI{\\val{s25-he-mu}}{\\kelvin\\per\\bar})$",
+      "problem": "This inline math piece in the P2.8(b) solution renders 334 px wide and makes the solutions page Chx1.Sx1.html scroll horizontally at 320 px (audit_all.js: overflow [\"Chx1.Sx1.html\"]; scrollWidth 334 > 320). It is the only reflow failure among the audited pages.",
+      "rule": "formatting.md, Equations must reflow at 320 px (WCAG 1.4.10); HOW_TO_AUDIT.md pass criterion",
+      "suggested_fix": "Break the piece before \\times into two math pieces (for example \"${}=-\\SI{...}$ ${}\\times(\\SI{...})$\"), or set this chain as an align* display.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "style",
+      "severity": "should-fix",
+      "file": "sandboxes/s25/src/ch02_05.tex",
+      "line": 343,
+      "quote": "\\begin{tabular}{@{}lcc@{}}",
+      "problem": "Outside my categories. Both tables center their number columns (lccc, lcc), so the decimal points do not line up: in Table 2.3 the entries 0.215, −0.0299 and −0.0629 and the whole numbers 607, 201 and 45 sit centered, visibly misaligned in the print PDF (page 15) and in HTML; Table 2.2 mixes 1.00 with 3.35 × 10⁻³ in a centered column.",
+      "rule": "formatting.md §8 (numbers aligned on the decimal point)",
+      "suggested_fix": "Use r columns for the whole numbers and decimal alignment (for example siunitx S columns, if they survive LaTeXML, or r with padded entries) for the decimal columns, as Section 2.3's table does with lrrr.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B4",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s25/src/ch02_05_solutions.tex",
+      "line": 57,
+      "quote": "\\solution{exr-ch02-dep-isothermal}{When heat enters the flowing gas, the steps of",
+      "problem": "Long unbreakable inline math chains in the solutions leave visibly loose lines in the print column (book_print.log: Underfull \\hbox, badness up to 7168, in the paragraphs of E2.19 at line 26, E2.21 at line 40 and P2.8 at line 74 of ch02_05_solutions.tex; wide word gaps on PDF page 27). Not an accessibility failure.",
+      "rule": "formatting.md §11 (page design)",
+      "suggested_fix": "Optional: set the longest chains in P2.8 and E2.21 as align* displays, which also fixes B2.",
+      "confidence": "medium"
+    }
+  ]
+}

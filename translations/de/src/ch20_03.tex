@@ -1,0 +1,464 @@
+% Kapitel 20, Abschnitt 20.3 Hartree-Fock-Methode und Basissätze (deutsche Übersetzung, 2026-11-22; aus book/src/ch20_03.tex, commit 976908b).
+% Jede Zahl kommt über \val{s203-...} aus compute/ch20/ch20_03.py; die Werte für Wasser stammen aus dem
+% gespeicherten Psi4-Lauf (compute/ch20/ch20_03_psi4.json). „mean field“ und „average field“ heißen
+% beide „mittleres Feld“ (Termbank).
+\section{Hartree-Fock-Methode und Basissätze}\label{sec-ch20-hartreefock}
+\keyidea{In der Hartree-Fock-Theorie bewegt sich jedes Elektron im mittleren Feld der übrigen, bis
+Orbitale und Feld zueinander passen; je vollständiger die Basis wird, desto näher kommt die
+Hartree-Fock-Energie einem Grenzwert, der über der wahren Energie liegt.}
+
+Die Orbitale eines Moleküls mit vielen Elektronen lassen sich nicht Elektron für Elektron finden, weil
+jedes Elektron von allen anderen abgestoßen wird. Um das Feld zu berechnen, das ein Elektron spürt,
+müssen wir wissen, wo sich die anderen Elektronen aufhalten, und dazu müssen wir ihre Orbitale kennen.
+Um diese Orbitale zu berechnen, brauchen wir wiederum das Feld. Der Ausweg aus diesem Zirkel besteht
+darin, die Orbitale zu schätzen, das Feld zu berechnen, das sie erzeugen, und in diesem Feld neue
+Orbitale zu bestimmen. Wir wiederholen das, bis die Orbitale, die herauskommen, dieselben sind, die
+hineingegangen sind. Diese Schleife ist die \term{Hartree-Fock-Methode}: Jedes Elektron bewegt sich im
+mittleren Feld der anderen, statt ihre augenblickliche Abstoßung zu spüren, und die Orbitale bilden
+eine antisymmetrische Slater-Determinante, die den Austausch mit sich bringt
+(Abschnitt~\ref{sec-ch18-pauli}).
+
+Die Abstoßung durch einen Mittelwert zu ersetzen, ist die erste Entscheidung einer solchen
+Rechnung. Eine zweite kommt hinzu, denn jedes Orbital wird aus einem endlichen Satz von Funktionen
+zusammengesetzt, dessen Größe das Ergebnis begrenzt. Wir verfolgen beide Entscheidungen mit Zahlen.
+Für Helium kommt eine Rechnung, die klein genug ist, um sie auszuschreiben, nach einer Handvoll Runden
+zur Ruhe. Für Wasser senken sieben Sätze von Funktionen die berechnete Energie um
+\val{s203-w-fall}~$E_\mathrm{h}$. Die Orbitalenergien des Satzes $\mathord{\text{cc-pVTZ}}$ geben dann
+die Banden des Photoelektronenspektrums des Wassers in der richtigen Reihenfolge wieder; jede liegt um
+\val{s203-ex-errmin}--\val{s203-ex-errmax}~eV zu hoch. Was kein Satz von Funktionen beheben kann, ist
+der Teil der Physik, den die Mittelung weglässt.
+
+\subsection{Jedes Elektron im Feld der anderen}
+
+Die Schwierigkeit liegt in einem einzigen Term des Hamilton-Operators. Im Helium hängt die Abstoßung
+$e^2/(4\pi\varepsilon_0r_{12})$ zwischen den beiden Elektronen von ihrem Abstand $r_{12}$ ab und damit
+von beiden Orten zugleich. Sie verhindert, dass die Schrödinger-Gleichung in je eine
+wasserstoffähnliche Gleichung für jedes Elektron zerfällt (Abschnitt~\ref{sec-ch18-helium}). Eine
+Lösung in geschlossener Form gibt es weder für Helium noch für Wasser mit seinen zehn Elektronen.
+
+Der Ansatz ersetzt die Abstoßung, die ein Elektron in jedem Augenblick von den anderen
+erfährt, durch die Abstoßung, die von deren mittlerer Verteilung ausgeht. Ein Elektron im Orbital
+$\psi_j$ ist in einem kleinen Volumen mit einer Wahrscheinlichkeit proportional zu $|\psi_j|^2$
+anzutreffen (Abschnitt~\ref{sec-ch14-born}). Im Mittel wirkt es daher auf die anderen wie eine glatte
+Ladungswolke mit der Dichte $-e|\psi_j|^2$. Jedes Elektron bewegt sich dann in einem festen Potential
+aus der Anziehung durch die Kerne und der Abstoßung durch die Wolken aller anderen Elektronen; dieses
+Potential heißt \term{mittleres Feld}. Das Feld hat einen zweiten Teil, der von der Antisymmetrie
+herrührt. Der Austausch aus Abschnitt~\ref{sec-ch18-pauli} hält Elektronen mit gleichem Spin
+voneinander fern und verringert so ihre Abstoßung, und das mittlere Feld enthält diese Korrektur.
+
+In diesem Feld gehorcht jedes Orbital einer Eigenwertgleichung von der Art aus
+Abschnitt~\ref{sec-ch14-operators},
+\begin{equation}
+  \hat{F}\psi_i=\varepsilon_i\psi_i,
+  \label{eq-ch20-har-hf}
+\end{equation}
+wobei der Fock-Operator $\hat{F}$ die kinetische Energie eines Elektrons, seine Anziehung durch die
+Kerne und seine Abstoßung durch das mittlere Feld zusammenfasst. Der Eigenwert $\varepsilon_i$ ist die
+\term{Orbitalenergie} des Orbitals $i$, wobei die Orbitale in der Reihenfolge steigender Energie ab 1
+nummeriert sind. Gleichung~\ref{eq-ch20-har-hf} unterscheidet sich in einer Hinsicht von allen
+bisherigen Eigenwertgleichungen. Ihr Operator enthält die Orbitale, die sich erst aus der Gleichung ergeben
+sollen, weil das mittlere Feld aus ihnen aufgebaut ist. Die Mehrelektronenwellenfunktion ist die
+einzelne Slater-Determinante aus Abschnitt~\ref{sec-ch18-pauli}, gebildet aus den besetzten
+Orbitalen; in einem Molekül mit lauter gepaarten Elektronen wie Wasser enthält jedes Orbital zwei
+Elektronen mit entgegengesetztem Spin. Die Methode ist nach Hartree und Fock benannt.
+
+\subsection{Eine selbstkonsistente Rechnung}
+
+Weil $\hat{F}$ seine eigenen Lösungen enthält, lässt sich Gl.~\ref{eq-ch20-har-hf} nicht in einem
+Durchgang lösen. Wir beginnen stattdessen mit geschätzten Orbitalen und bauen aus ihnen das mittlere
+Feld auf. Lösen wir Gl.~\ref{eq-ch20-har-hf} in diesem Feld, so erhalten wir neue Orbitale, aus denen wir
+das Feld erneut aufbauen, und so weiter. Ändern sich die Orbitale nicht mehr, so liefert das Feld,
+das sie erzeugen, wieder dieselben Orbitale. Eine solche Lösung heißt \term{selbstkonsistentes Feld}
+(SCF),\index{SCF|see{selbstkonsistentes Feld}} und Programme nennen eine Hartree-Fock-Rechnung oft
+einfach „SCF“.
+
+\begin{mathnote}
+Eine Größe $x$, die $x=g(x)$ erfüllt, ist ein Fixpunkt der Funktion $g$. Wir können $x$ schätzen,
+$g(x)$ berechnen, das Ergebnis als nächste Schätzung verwenden und das wiederholen ($x_{n+1}=g(x_n)$,
+wobei $n$ die Schritte zählt), bis die Änderung von einem Schritt zum nächsten unter eine selbst
+gewählte Toleranz fällt. In der Nähe des Fixpunkts multipliziert jeder Schritt den verbleibenden
+Fehler ungefähr mit der dortigen Steigung $g'$, weil $g$ dort nahe an seiner Tangente liegt (die
+lineare Näherung aus Abschnitt~\ref{sec-ch00-estimates}). Die Schätzungen nähern sich daher dem
+Fixpunkt, wenn $|g'|<1$ ist, und zwar von einer Seite her, wenn $g'$ positiv ist, und mit
+abwechselndem Überschießen, wenn es negativ ist; für $|g'|>1$ schwingen sie immer weiter aus oder
+laufen davon.
+\end{mathnote}
+
+Damit diese Schleife laufen kann, muss das Orbital in einer Form geschrieben sein, die ein Computer
+anpassen kann. Im Grundzustand des Heliums besetzen beide Elektronen ein Orbital $\psi_1$. Wir bauen es
+wie in Abschnitt~\ref{sec-ch19-lcao} als Linearkombination $\psi_1=c_1\chi_1+c_2\chi_2+\cdots+c_N\chi_N$
+auf, wobei $\chi_1$ bis $\chi_N$ feste, auf den Kern zentrierte
+Funktionen sind. Solche Funktionen heißen \term{Basisfunktionen}, und zusammen bilden sie einen
+\term{Basissatz} (engl. \engl{\textit{basis set}}). Hier sind es Gauß-Funktionen verschiedener Breite. Sind
+sie festgelegt, so wird Gl.~\ref{eq-ch20-har-hf} zu einem Matrix-Eigenwertproblem für die
+Koeffizienten $c_j$, wie es Abschnitt~\ref{sec-ch20-huckel} für das Hückel-Modell löst. Weil sich
+diese Gauß-Funktionen überlappen, behält das Problem die Überlappungsintegrale der
+Gl.~\ref{eq-ch19-lca-secular}; das Hückel-Modell hat sie gleich null gesetzt.
+
+Bei zwei Elektronen in einem Orbital ist das mittlere Feld allein die Abstoßung durch die Wolke des
+anderen Elektrons. Die beiden Elektronen des Heliums haben entgegengesetzte Spins; der Austauschanteil
+des Feldes spielt hier daher keine Rolle. Wir lassen die Schleife für Helium mit \val{s203-it-Nw}
+Gauß-Funktionen laufen, deren Breiten wir so gewählt haben, dass sie die tiefste Endenergie ergeben
+(eine Modellentscheidung). Energien solcher Rechnungen werden in Hartree angegeben
+($E_\mathrm{h}=e^2/(4\pi\varepsilon_0a_0)$, Abschnitt~\ref{sec-ch17-hydrogen}). Dabei ist
+$1\ E_\mathrm{h}$ gleich \val{s203-EheV}~eV; ein Hartree pro Molekül entspricht
+\SI{\val{s203-EhkJ}}{\kilo\joule\per\mole}.
+
+Die Anfangsschätzung ist das Orbital, das ein Elektron allein mit dem Kern hätte, ohne jede Abstoßung.
+Seine Energie, einschließlich der Abstoßung der beiden Elektronen in diesem Orbital, beträgt
+$\val{s203-it-E0}\ E_\mathrm{h}$; das ist die Abschätzung erster Ordnung aus
+Abschnitt~\ref{sec-ch18-helium}, berechnet mit der Form dieses Orbitals aus \val{s203-it-Nw}
+Gauß-Funktionen. Sie liegt \val{s203-it-dev0}~m$E_\mathrm{h}$ über dem konvergierten Wert, weil ein
+Orbital, das die Abstoßung außer Acht lässt, zu kompakt ist. Die nächsten Runden ergeben
+$\val{s203-it-E1}\ E_\mathrm{h}$ und $\val{s203-it-E2}\ E_\mathrm{h}$, und die Energie kommt bei
+$\val{s203-it-Einf}\ E_\mathrm{h}$ zur Ruhe (Abbildung~\ref{fig-ch20-har-scf}).
+
+In der Sprache des Mathe-Hinweises ist $x$ das Orbital und $g$ eine Runde, die aus dem Orbital das Feld
+aufbaut und Gl.~\ref{eq-ch20-har-hf} nach einem neuen Orbital löst. Das Orbital schießt über: Nach der
+ersten Runde ist es zu diffus, nach der zweiten zu kompakt. Gemessen am mittleren quadratischen
+Abstand des Elektrons vom Kern wird sein Fehler in jeder Runde ungefähr mit $-\val{s203-it-gp}$
+multipliziert; das ist die Steigung $g'$ aus dem Mathe-Hinweis. Die Energie ist beim konvergierten Orbital am
+tiefsten; ihr Fehler wächst daher nur mit dem Quadrat des Fehlers des Orbitals. Die Energie nähert
+sich deshalb von oben, und ihr Abstand vom konvergierten Wert schrumpft in jeder Runde um einen Faktor
+von etwa \val{s203-it-fac}, dem Quadrat von \val{s203-it-gp}. Der Betrag der Änderung von einer Runde
+zur nächsten schrumpft um denselben Faktor; auf einer logarithmischen Achse ergibt er nahezu eine
+Gerade, wie in den halblogarithmischen Diagrammen aus Abschnitt~\ref{sec-ch00-calculus}. Er fällt in
+Runde \val{s203-it-nstop} unter eine Toleranz von $10^{-\val{s203-it-tol-exp}}\ E_\mathrm{h}$, wo ein
+Programm mit dieser Toleranz anhalten würde; die späteren Runden in
+Abbildung~\ref{fig-ch20-har-scf} zeigen, wie die Iteration weiter konvergiert.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch20_03_scf}{\val{s203-fig1-alt}}{\val{s203-fig1-long}}
+  \caption{Feld und Orbital stimmen nach wenigen Runden überein. Aufgetragen ist der Betrag der
+  Änderung der Hartree-Fock-Energie des Heliums gegenüber der vorigen Runde der Iteration. Er ist
+  mit dem Skript dieses Abschnitts mit \val{s203-it-Nw} Gauß-Basisfunktionen berechnet, ausgehend
+  vom Orbital eines einzelnen Elektrons ohne Abstoßung. Die senkrechte Achse ist logarithmisch. Die
+  gepunktete Linie markiert eine Toleranz von $10^{-\val{s203-it-tol-exp}}\ E_\mathrm{h}$. In Runde
+  \val{s203-it-nstop} fällt die Änderung erstmals darunter. Die späteren Runden zeigen, wie die
+  Iteration weiter konvergiert.}
+  \label{fig-ch20-har-scf}
+\end{figure}
+
+Die konvergierte Energie liegt unter derjenigen mit einer einzigen effektiven Kernladung aus
+Abschnitt~\ref{sec-ch18-helium}, obwohl das Variationsprinzip aus Abschnitt~\ref{sec-ch18-approx} das
+nicht verlangt, denn \val{s203-it-Nw} Gauß-Funktionen können diese Exponentialfunktion nicht bilden.
+Was das Prinzip dagegen verlangt, ist, dass das beste aller Einzelorbitale auf oder unter ihr liegt,
+weil das Orbital aus Abschnitt~\ref{sec-ch18-helium} eines davon ist. Vier Gauß-Funktionen erreichen
+das bereits, drei nicht. Iteration und Variationsprinzip beantworten dabei verschiedene Fragen. Die
+Iteration findet ein Orbital, das mit seinem eigenen Feld übereinstimmt; für Helium ist es zugleich
+das beste Orbital, das ein gegebener Satz von Funktionen bilden kann. Das Variationsprinzip sagt uns
+dagegen, dass ein Satz, der ein gegebenes Orbital bilden kann, nicht schlechter abschneiden kann als
+dieses Orbital.
+
+Das Skript fügt außerdem Gauß-Funktionen einzeln hinzu und wählt die Breiten jedes Satzes neu, sodass
+jeder Satz mindestens das Ergebnis des vorigen wiederholen kann. Es erhält
+$\val{s203-he-E1}\ E_\mathrm{h}$ mit einer Funktion, $\val{s203-he-E2}\ E_\mathrm{h}$ mit zwei,
+$\val{s203-he-E3}\ E_\mathrm{h}$ mit drei und $\val{s203-he-E6}\ E_\mathrm{h}$ mit sechs. Mit
+\val{s203-he-Nbestw} Funktionen erreicht es $\val{s203-he-E8}\ E_\mathrm{h}$, und die zuletzt
+hinzugefügte Funktion senkt die Energie nur noch um \val{s203-he-d8}~m$E_\mathrm{h}$.
+
+\subsection{Funktionen als Bausteine der Orbitale}
+
+Am nächsten an den Orbitalen realer Atome liegen die \term{Slater-Orbitale} (STO); für eine
+s-Funktion lautet ihr Radialteil
+\begin{equation}
+  \chi(r)=\mathrm{e}^{-\zeta r},
+  \label{eq-ch20-har-sto}
+\end{equation}
+mit dem Exponenten $\zeta$ in Einheiten von $a_0^{-1}$; p- und d-Funktionen tragen zusätzlich eine
+Potenz von $r$ und die Winkelfaktoren aus Abschnitt~\ref{sec-ch17-orbitals}. Das 1s-Orbital eines
+wasserstoffähnlichen Atoms hat genau diese Form, mit $\zeta=Z/a_0$ (Abschnitt~\ref{sec-ch17-hydrogen}).
+Eine Slater-s-Funktion teilt zwei Merkmale mit den s-Orbitalen realer Atome. Sie hat am Kern eine
+Spitze (Cusp), an der ihre Steigung nicht null ist, und einen Ausläufer, der weit vom Kern
+exponentiell abfällt.
+
+Ein \term{Gauß-Orbital} (GTO) hat stattdessen den Radialteil
+\begin{equation}
+  \chi(r)=\mathrm{e}^{-\zeta r^2},
+  \label{eq-ch20-har-gto}
+\end{equation}
+mit $\zeta$ in Einheiten von $a_0^{-2}$. Das ist die Glockenform des Grundzustands des Oszillators
+(Abschnitt~\ref{sec-ch15-oscillator}), in drei Dimensionen gedreht. Es hat die beiden Mängel, die
+Beispiel~\ref{ex-ch18-app-gauss} für Wasserstoff gefunden hat: eine flache Kuppe am Kern und einen
+Ausläufer, der zu schnell abfällt. Pro Funktion ist eine
+Gauß-Funktion daher die schlechtere Wahl. Eine Gauß-Funktion ergibt für Helium nur
+$\val{s203-he-E1}\ E_\mathrm{h}$, und selbst drei schneiden schlechter ab als die einzelne
+Slater-Funktion aus Abschnitt~\ref{sec-ch18-helium}.
+
+Dennoch verwendet fast jedes Programm Gauß-Funktionen, und zwar wegen der Integrale. Das mittlere Feld
+eines Moleküls erfordert Abstoßungsintegrale über Produkte von vier Basisfunktionen, die an vier
+verschiedenen Atomen sitzen können. Für Wasser im Satz $\mathord{\text{cc-pVTZ}}$ aus
+Tabelle~\ref{tab-ch20-har-ladder} mit \val{s203-w-N-tz} Funktionen gibt es davon etwa
+\val{s203-eri-tz-m}~Millionen verschiedene. Das Produkt zweier Gauß-Funktionen an verschiedenen
+Zentren ist wieder eine Gauß-Funktion, zentriert auf einen Punkt zwischen ihnen; daher hat jedes
+solche Integral eine geschlossene Form. In einer Dimension zeigt sich das für Gauß-Funktionen bei 0 und bei
+$d$ durch quadratische Ergänzung in der Summe der beiden Exponenten,
+\begin{eqchain*}
+  &\mathrm{e}^{-\zeta_1x^2}\,\mathrm{e}^{-\zeta_2(x-d)^2}\eqbreak
+  &\quad=\mathrm{e}^{-\zeta_1\zeta_2d^2/(\zeta_1+\zeta_2)}\eqbreak
+  &\qquad\times\mathrm{e}^{-(\zeta_1+\zeta_2)(x-x_\mathrm{c})^2},
+\end{eqchain*}
+eine einzige Gauß-Funktion mit dem Zentrum $x_\mathrm{c}=\zeta_2d/(\zeta_1+\zeta_2)$ zwischen den
+beiden. Produkten von Slater-Funktionen fehlt diese Eigenschaft, und ihre Integrale müssen mit weit höherem Aufwand
+numerisch ausgewertet werden.
+
+Mehrere Gauß-Funktionen, mit festen Koeffizienten addiert, können eine Slater-Funktion nachahmen, und
+Abbildung~\ref{fig-ch20-har-sto} zeigt, wie gut. Wir passen eine, zwei und drei Gauß-Funktionen nach
+der Methode der kleinsten Quadrate an eine 1s-Slater-Funktion an. Weiter als
+$\val{s203-fit-rcut}\,a_0$ vom Kern entfernt weicht die Summe aus drei Gauß-Funktionen höchstens um
+\val{s203-fit3-maxdev-out} von der Slater-Funktion ab, deren Wert am Kern 1 ist. Am Kern selbst
+erreicht diese Anpassung nur \val{s203-fit3-r0}. Ihre Steigung ist dort null, wie bei jeder Summe von
+Funktionen mit flacher Kuppe; sie hat also keine Spitze. Der minimale Basissatz
+$\mathord{\text{STO-3G}}$, der minimale Gauß-Satz aus Abschnitt~\ref{sec-ch19-lcao}, ist eine solche
+Nachahmung, und sein Name steht für „\engl{Slater-type orbital from three Gaussians}“ (ein Slater-Orbital aus
+drei Gauß-Funktionen).
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch20_03_sto}{\val{s203-fig2-alt}}{\val{s203-fig2-long}}
+  \caption{Gauß-Funktionen können eine Slater-Funktion nachahmen, außer am Kern. (a) Gezeigt sind
+  die 1s-Slater-Funktion $\mathrm{e}^{-r/a_0}$ (durchgezogen) und ihre Anpassungen durch eine
+  (gestrichelt), zwei (strichpunktiert) und drei (gepunktet) Gauß-Funktionen. Die Anpassungen folgen
+  der Methode der kleinsten Quadrate und sind mit dem Skript dieses Abschnitts berechnet. (b) Der
+  Bereich nahe am Kern ist vergrößert. Nur die Slater-Funktion hat bei $r=0$ eine Spitze.}
+  \label{fig-ch20-har-sto}
+\end{figure}
+
+\subsection{Von wenigen Funktionen zu Hunderten}
+
+Ein \term{minimaler Basissatz} hat eine Funktion für jedes besetzte Atomorbital. Für Wasser sind das
+das 1s-, das 2s- und die drei 2p-Orbitale des Sauerstoffs und das 1s-Orbital jedes Wasserstoffatoms,
+insgesamt \val{s203-w-N-sto} Funktionen, und in $\mathord{\text{STO-3G}}$ ist jede eine feste Summe
+aus drei Gauß-Funktionen. Ein solcher Satz hat keine Freiheit in der Größe. Jedes Atomorbital behält
+eine einzige feste Form, die einmal für Atome in Molekülen angepasst wurde
+(Abschnitt~\ref{sec-ch19-lcao}), obwohl ein gebundenes Atom von verschiedenen Nachbarn verschieden
+stark zusammengedrückt oder aufgebläht wird. Ein \term{Split-Valence-Basissatz} gibt daher jedem
+Valenzorbital zwei Funktionen, eine kompakte und eine diffuse, deren Mischung das Orbital schrumpfen
+oder anschwellen lässt; der Rumpf behält eine Funktion. In $\mathord{\text{3-21G}}$ ist die
+Rumpffunktion eine Summe aus drei Gauß-Funktionen, und jedes Valenzorbital ist in eine Summe aus zwei
+und eine einzelne Gauß-Funktion aufgeteilt. Der Satz $\mathord{\text{6-31G}}$ verwendet sechs, dann
+drei und eine und ergibt für Wasser \val{s203-w-N-631} Funktionen.
+
+Zwei weitere Arten von Funktionen vervollständigen die Namen in Tabelle~\ref{tab-ch20-har-ladder}. Die
+erste Art, die \term{Polarisationsfunktionen} (engl. \engl{\textit{polarization functions}}), hat einen
+höheren Drehimpuls als jedes besetzte Orbital des Atoms: d-Funktionen am Sauerstoff und p-Funktionen
+am Wasserstoff. Sie erlauben einem Orbital, seine Ladung aus dem Zentrum heraus zu einer Bindung hin
+zu verschieben, wie es ein Hybridorbital durch Mischen von s und p tut
+(Abschnitt~\ref{sec-ch20-hybrids}). Der Stern in $\mathord{\text{6-31G*}}$ fügt jedem Atom, das
+schwerer ist als Helium, einen Satz von d-Funktionen hinzu (nach einer Konvention dieses Satzes sechs
+statt fünf); das ergibt für Wasser \val{s203-w-N-631s} Funktionen. Zwei Sterne fügen auch am
+Wasserstoff p-Funktionen hinzu. Die zweite Art, \term{diffuse Funktionen}, kommt durch die Vorsilbe
+$\mathord{\text{aug-}}$ hinzu. Es sind breite Funktionen mit kleinen Exponenten für Elektronen, die
+weit von den Kernen locker gebunden sind, wie in Anionen oder in den freien Elektronenpaaren des
+Wassers.
+
+Die korrelationskonsistenten Sätze $\mathord{\text{cc-pVDZ}}$, $\mathord{\text{cc-pVTZ}}$ und
+$\mathord{\text{cc-pVQZ}}$ (für „\engl{polarized valence double, triple, and quadruple zeta}“, nach dem
+Exponenten $\zeta$) geben jedem Valenzorbital zwei, drei oder vier Funktionen mit verschiedenen
+Exponenten. Mit jeder Stufe fügen sie außerdem eine Schale von Polarisationsfunktionen hinzu (am
+Sauerstoff d, dann f, dann g), sodass sich die Reihe systematisch einem Grenzwert nähert.
+
+\begin{table}[!tb]
+  \centering
+  \caption{Die Hartree-Fock-Energie des Wassers fällt mit jeder Verbesserung der Basis, zuerst in
+  großen Stufen, dann nur noch wenig. Die Psi4-Rechnungen für diesen Abschnitt gelten jeweils für
+  die Struktur, die mit der betreffenden Basis die tiefste Energie ergibt. Die CCCBDB führt
+  dieselben Energien bis auf \val{s203-w-dbdiff}~μ$E_\mathrm{h}$ genau. $\mathord{\text{STO-3G}}$
+  ist minimal, $\mathord{\text{3-21G}}$ ein Split-Valence-Satz und $\mathord{\text{6-31G*}}$ ein
+  Split-Valence-Satz mit Polarisationsfunktionen. Die cc-Sätze sind korrelationskonsistent, und
+  $\mathord{\text{aug-}}$ fügt diffuse Funktionen hinzu. Dabei ist $N$ die Zahl der Basisfunktionen,
+  $\Delta E$ der Abfall gegenüber der Zeile darüber und $-\varepsilon_\mathrm{HOMO}$ die
+  Koopmans-Abschätzung der ersten Ionisierungsenergie. Ihr Messwert beträgt \val{s203-w-IEexp}~eV.}
+  \label{tab-ch20-har-ladder}
+  \tablefont
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    Basissatz & Funktionen, $N$ & $E_\mathrm{HF}$/$E_\mathrm{h}$ & $\Delta E$/m$E_\mathrm{h}$ & $-\varepsilon_\mathrm{HOMO}$/eV\\
+    \midrule
+    $\mathord{\text{STO-3G}}$ & \val{s203-w-N-sto} & $\val{s203-w-E-sto}$ & & \val{s203-k-sto}\\
+    $\mathord{\text{3-21G}}$ & \val{s203-w-N-321} & $\val{s203-w-E-321}$ & \val{s203-w-d-321} & \val{s203-k-321}\\
+    $\mathord{\text{6-31G*}}$ & \val{s203-w-N-631s} & $\val{s203-w-E-631s}$ & \val{s203-w-d-631s} & \val{s203-k-631s}\\
+    $\mathord{\text{cc-pVDZ}}$ & \val{s203-w-N-dz} & $\val{s203-w-E-dz}$ & \val{s203-w-d-dz} & \val{s203-k-dz}\\
+    $\mathord{\text{cc-pVTZ}}$ & \val{s203-w-N-tz} & $\val{s203-w-E-tz}$ & \val{s203-w-d-tz} & \val{s203-k-tz}\\
+    $\mathord{\text{cc-pVQZ}}$ & \val{s203-w-N-qz} & $\val{s203-w-E-qz}$ & \val{s203-w-d-qz} & \val{s203-k-qz}\\
+    $\mathord{\text{aug-cc-pVQZ}}$ & \val{s203-w-N-aqz} & $\val{s203-w-E-aqz}$ & \val{s203-w-d-aqz} & \val{s203-k-aqz}\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Die Energien in Tabelle~\ref{tab-ch20-har-ladder} stammen aus Rechnungen mit dem frei verfügbaren
+Programm Psi4 für diesen Abschnitt. Sie stimmen mit denen der \engl{Computational Chemistry Comparison and
+Benchmark Database} (CCCBDB) des NIST bis auf \val{s203-w-dbdiff}~μ$E_\mathrm{h}$ überein. Die erste
+Verbesserung, vom minimalen zu einem Split-Valence-Satz, senkt die Energie um
+\val{s203-w-d-321}~m$E_\mathrm{h}$. Der Schritt zu $\mathord{\text{6-31G*}}$ senkt sie um weitere
+\val{s203-w-d-631s}~m$E_\mathrm{h}$, doch der größte Teil davon (\val{s203-w-d-sv}~m$E_\mathrm{h}$)
+stammt vom größeren Split-Valence-Satz $\mathord{\text{6-31G}}$; die d-Funktionen tragen nur
+\val{s203-w-d-pol}~m$E_\mathrm{h}$ bei. Der letzte Schritt, von $\mathord{\text{cc-pVQZ}}$ zu
+$\mathord{\text{aug-cc-pVQZ}}$, bringt nur \val{s203-w-d-aqz}~m$E_\mathrm{h}$. Insgesamt fällt die
+Energie um \val{s203-w-fall}~$E_\mathrm{h}$ oder \val{s203-w-fall-eV}~eV.
+
+Die Sätze der Zeilen sind nicht ineinander enthalten, weil ein größerer Satz die Funktionen eines
+kleineren nicht enthält; das Variationsprinzip garantiert ihre Reihenfolge daher nicht, und der
+stetige Abfall ist eine Beobachtung. Was das Prinzip dagegen garantiert, ist eine Untergrenze. Eine
+vollständige Basis kann jedes Orbital bilden, das sich mit einer endlichen Basis bilden lässt. Daher fällt kein Satz
+unter das \term{Hartree-Fock-Limit}, also unter die Energie, die sich mit einer vollständigen Basis ergäbe, und die Reihe
+nähert sich diesem Limit. Dieses Limit ist nicht die wahre Energie des Wassers, sondern das Beste, was ein
+mittleres Feld leisten kann. Für das einzelne Elektron von $\mathrm{H_2^+}$ näherten sich die größeren
+Sätze aus Abschnitt~\ref{sec-ch19-lcao} der exakten Energie; bei mehr Elektronen bleibt die Leiter
+hinter ihr zurück. Der Preis der größeren Sätze ist Rechenzeit, denn \val{s203-w-N-aqz} Funktionen
+treten an die Stelle von \val{s203-w-N-sto}. Eine bessere Basis verschiebt auch die berechnete
+Bindungslänge und den Bindungswinkel.
+
+\begin{practice}{Die Methodenangabe einer Rechnung}
+Der Methodenteil einer Veröffentlichung benennt eine Rechnung in der Form „HF/$\mathord{\text{cc-pVTZ}}$“,
+mit der Methode vor dem Schrägstrich und dem Basissatz dahinter. Die Angabe
+„HF/$\mathord{\text{6-31G*}}$“ bezeichnet dieselbe Methode mit einem polarisierten
+Split-Valence-Satz. In Psi4, dem frei verfügbaren Programm, mit dem Tabelle~\ref{tab-ch20-har-ladder}
+berechnet wurde, ist eine Rechnung eine reine Textdatei, und die Tabellenzeile $\mathord{\text{cc-pVTZ}}$
+stammt aus genau der folgenden Datei:\par
+{\small
+\begin{verbatim}
+molecule water {
+  0 1
+  O
+  H 1 0.958
+  H 1 0.958 2 104.4776
+}
+
+set {
+  basis cc-pVTZ
+  scf_type pk
+}
+
+optimize('scf')
+\end{verbatim}
+}
+\noindent Der Block \texttt{molecule water} gibt die Struktur an; seine erste Zeile, \texttt{0 1}, nennt
+Ladung und Spinmultiplizität, hier ein neutrales Molekül mit lauter gepaarten Elektronen, und dann
+folgt Sauerstoff als Atom 1. Jede
+Wasserstoffzeile nennt ihren Bindungspartner (Atom 1) und den gemessenen \mbox{O--H}-Abstand in
+Ångström, der Standardeinheit von Psi4 (\SI{1}{\angstrom} entspricht \SI{100}{\pico\metre}), und die
+zweite außerdem ihren Winkel zu Atom 2 in Grad. Der Block \texttt{set} wählt die Basis und eine
+Option; \texttt{scf\_type pk} verlangt, dass jedes Abstoßungsintegral vollständig berechnet wird, ohne
+die Abkürzung, die das Programm standardmäßig nimmt. Die letzte Zeile passt die Struktur an, bis die
+Energie für diese Methode und Basis am tiefsten ist, und \texttt{scf} ist der Name des Programms für
+die Hartree-Fock-Methode; \texttt{energy('scf')} an ihrer Stelle würde nur die Energie bei der
+gegebenen Struktur berechnen. Speichert man die Datei als \texttt{water\_hf.in} und startet sie mit dem Befehl
+\texttt{psi4 -n 2 water\_hf.in} (\texttt{-n 2} lässt Psi4 zwei Prozessorkerne nutzen), so liefert
+sie eine Energie, die gerundet $E_\mathrm{HF}=\val{s203-w-E-tz}\ E_\mathrm{h}$ beträgt.
+\end{practice}
+
+\subsection{Orbitalenergien und Ionisierungsenergien}
+
+Die Orbitalenergien sind das am unmittelbarsten nützliche Ergebnis der Rechnung. Jede von ihnen
+enthält als Eigenwert des Fock-Operators die kinetische Energie eines Elektrons in diesem Orbital,
+seine Anziehung durch die Kerne und seine Abstoßung durch alle anderen Elektronen. Nehmen wir an, ein
+Elektron wird aus dem Orbital $i$ entfernt, während jedes andere Orbital bleibt, wie es war. Dann geht
+genau diese Energie mit ihm verloren; die Energie des Moleküls steigt also um $-\varepsilon_i$, und
+für die Ionisierungsenergie gilt
+\begin{equation}
+  I_i\approx-\varepsilon_i.
+  \label{eq-ch20-har-koopmans}
+\end{equation}
+Das ist das \term{Koopmans-Theorem}, benannt nach Koopmans. Innerhalb des mittleren Feldes ist seine
+einzige Annahme, dass sich die übrigen Orbitale nicht ändern, wenn ein Elektron das Molekül verlässt.
+Auf diesem Theorem beruht die Aussage aus Abschnitt~\ref{sec-ch19-diatomics}, dass
+Ionisierungsenergien Orbitalenergien abbilden.
+
+\begin{example}{Orbitalenergien und das Photoelektronenspektrum des Wassers}
+\label{ex-ch20-har-koopmans}
+Unsere Psi4-Rechnung für Wasser mit dem Satz $\mathord{\text{cc-pVTZ}}$ ergibt für die vier
+Valenzorbitale die Orbitalenergien
+$-\val{s203-ex-eps-1b1}$ ($1\mathrm{b}_1$, das HOMO), $-\val{s203-ex-eps-3a1}$ ($3\mathrm{a}_1$),
+$-\val{s203-ex-eps-1b2}$ ($1\mathrm{b}_2$) und $-\val{s203-ex-eps-2a1}\ E_\mathrm{h}$
+($2\mathrm{a}_1$). Das Photoelektronenspektrum von Wasserdampf hat Banden bei \val{s203-ex-meas-1b1},
+\val{s203-ex-meas-3a1}, \val{s203-ex-meas-1b2} und \val{s203-ex-meas-2a1}~eV
+(Abschnitt~\ref{sec-ch20-hybrids}). Gesucht sind die vier vorhergesagten Ionisierungsenergien und ihr
+Vergleich mit dem Spektrum.
+
+\step{Vorgehen} Gleichung~\ref{eq-ch20-har-koopmans} auf jedes Orbital anwenden und mit
+$1\ E_\mathrm{h}=\val{s203-EheV}\ \mathrm{eV}$ von Hartree in Elektronenvolt umrechnen.
+
+\step{Lösung} Für das HOMO ist
+\begin{eqchain*}
+  I&\approx-\varepsilon_\mathrm{HOMO}\eqbreak
+  &=\val{s203-ex-eps-1b1}\ E_\mathrm{h}\times\frac{\val{s203-EheV}\ \mathrm{eV}}{1\ E_\mathrm{h}}\eqbreak
+  &=\val{s203-ex-I-1b1}\ \mathrm{eV},
+\end{eqchain*}
+und dieselbe Umrechnung ergibt für die übrigen Orbitale \val{s203-ex-I-3a1}, \val{s203-ex-I-1b2} und
+\val{s203-ex-I-2a1}~eV. Die Reihenfolge der vier Banden stimmt; die Vorhersagen liegen um
+\val{s203-ex-err-1b1}, \val{s203-ex-err-3a1}, \val{s203-ex-err-1b2} und \val{s203-ex-err-2a1}~eV zu hoch.
+
+In der Koopmans-Abschätzung wirken zwei Fehler mit entgegengesetztem Vorzeichen, und hier überwiegt
+einer davon. Nachdem ein Elektron das Molekül verlassen hat, werden die anderen weniger abgestoßen, und
+ihre Orbitale ziehen sich zusammen, was die Energie des Ions senkt. Die eingefrorenen Orbitale nach
+Koopmans erfassen diese Relaxation nicht und überschätzen daher $I$. Das mittlere Feld erfasst
+außerdem nicht, wie viel Energie Elektronen gewinnen, indem sie einander in jedem Augenblick
+ausweichen. Das neutrale Molekül hat ein Elektron mehr und damit mehr Elektronenpaare und mehr von
+dieser Energie als das Ion; dieser Fehler wirkt daher in die andere Richtung. Bei den Valenzorbitalen
+des Wassers überwiegt offenbar die Relaxation, am deutlichsten beim tiefen Loch in $2\mathrm{a}_1$, um
+das herum sich die verbleibenden Elektronen am stärksten umordnen müssen.
+
+\medskip
+\step{Jetzt Sie} Das beste Hartree-Fock-Orbital des Heliums aus dem Skript hat
+$\varepsilon_1=-\val{s203-yt-eps}\ E_\mathrm{h}$, und die gemessene erste Ionisierungsenergie des
+Heliums beträgt \val{s203-he-IE1}~eV. Wie weit liegt die Koopmans-Abschätzung daneben? [Ergebnis:
+\val{s203-yt-I}~eV, \val{s203-yt-err}~eV zu hoch]
+\end{example}
+
+Die HOMO-Spalte von Tabelle~\ref{tab-ch20-har-ladder} und vier weitere Basissätze aus dem Vergleich
+der CCCBDB ($\mathord{\text{6-31G}}$, $\mathord{\text{6-311G**}}$,
+$\mathord{\text{aug-cc-pVDZ}}$ und $\mathord{\text{aug-cc-pVTZ}}$) zeigen, dass dieser Fehler nicht von der
+Basis stammt. Der Koopmans-Wert steigt von \val{s203-k-sto}~eV mit $\mathord{\text{STO-3G}}$
+(unterhalb der gemessenen \val{s203-w-IEexp}~eV) auf \val{s203-k-321}~eV mit
+$\mathord{\text{3-21G}}$. Mit den neun größeren Sätzen ergeben unsere Rechnungen Werte zwischen
+\val{s203-k-min-rest} und \val{s203-k-max-rest}~eV, in Übereinstimmung mit den Werten der CCCBDB bis
+auf \val{s203-k-dbdiff}~eV. Der letzte Schritt, von $\mathord{\text{aug-cc-pVTZ}}$ zu
+$\mathord{\text{aug-cc-pVQZ}}$, ändert den Wert nur um etwa \val{s203-k-last}~meV; der Wert kommt
+\val{s203-k-gap-aqz}~eV über dem Experiment zur Ruhe. Dass der kleine Satz $\mathord{\text{3-21G}}$
+näher herankommt, ist also Zufall, und eine größere Basis kann einen Fehler nicht beseitigen, der zur
+Methode gehört.
+
+\begin{misconception}
+\textit{Oft wird eine Orbitalenergie als Energie eines Elektrons gelesen, sodass die Gesamtenergie
+eines Moleküls die Summe seiner Orbitalenergien wäre, zwei pro besetztem Orbital.} Für Helium beträgt
+die beste Orbitalenergie des Skripts $\varepsilon_1=-\val{s203-mc-eps}\ E_\mathrm{h}$; die Summe für
+zwei Elektronen ist also $-\val{s203-mc-2eps}\ E_\mathrm{h}$, während die Hartree-Fock-Energie
+$-\val{s203-mc-E-exact}\ E_\mathrm{h}$ beträgt. Jede Orbitalenergie enthält die kinetische Energie des
+Elektrons, seine Anziehung durch den Kern und seine Abstoßung
+$J=\val{s203-mc-J}\ E_\mathrm{h}$ durch das andere Elektron. Die Summe der beiden Orbitalenergien zählt diese Abstoßung doppelt,
+einmal für jedes Elektron, obwohl sie nur einmal auftritt; also ist
+\begin{eqchain*}
+  E_\mathrm{HF}&=2\varepsilon_1-J\eqbreak
+  &=-\val{s203-mc-2eps}\ E_\mathrm{h}-\val{s203-mc-J}\ E_\mathrm{h}\eqbreak
+  &=-\val{s203-mc-E}\ E_\mathrm{h}.
+\end{eqchain*}
+Die $\pi$-Energie des Hückel-Modells (Abschnitt~\ref{sec-ch20-huckel}) ist eine solche Summe; auch
+deshalb ist sein $\beta$ ein angepasster Parameter und keine berechnete Energie.
+\end{misconception}
+
+\subsection{Was ein mittleres Feld nicht erfasst}
+
+Selbst in einer vollständigen Basis liegt die Energie der besten Rechnung mit mittlerem Feld über der
+wahren Energie, weil ein Elektron, das nur die gemittelte Wolke der anderen sieht, ihnen nicht in
+jedem Augenblick ausweichen kann, wie es reale Elektronen tun. Die Heliumrechnung im Skript dieses
+Abschnitts beziffert diese Lücke. Ihr
+Ergebnis von $\val{s203-he-E8}\ E_\mathrm{h}$ mit \val{s203-he-Nbestw} Funktionen liegt bis auf einen
+Bruchteil eines Millihartree am Hartree-Fock-Limit, denn die zuletzt hinzugefügte Funktion hat es nur
+um \val{s203-he-d8}~m$E_\mathrm{h}$ verändert. Die gemessene Energie des Heliums, die negative
+Summe seiner beiden Ionisierungsenergien (Abschnitt~\ref{sec-ch18-helium}), beträgt
+$\val{s203-he-Emeas}\ E_\mathrm{h}$. Dem mittleren Feld fehlen \val{s203-gap-Eh}~$E_\mathrm{h}$, das
+sind \val{s203-gap-eV}~eV oder \SI{\val{s203-gap-kJ}}{\kilo\joule\per\mole}. Diese Zahlen bestätigen
+die Aufteilung aus Abschnitt~\ref{sec-ch18-helium}, wo der Fehler eines einzelnen Exponenten einen
+kleineren Anteil aus der Form des Orbitals hatte und einen größeren, der wahrscheinlich davon
+herrührt, dass die Elektronen einander ausweichen. Das
+bessere Orbital beseitigt \val{s203-he-zeff-gain}~m$E_\mathrm{h}$ dieses Fehlers, und die verbleibende
+Lücke sind die hier gefundenen \val{s203-gap-mEh}~m$E_\mathrm{h}$.
+
+Diese Lücke beträgt nur \val{s203-gap-pct}\,\% der Gesamtenergie des Heliums, ist aber
+\val{s203-gap-RT}-mal so groß wie die thermische Energie $RT$ bei Raumtemperatur
+(\SI{\val{s203-Troom}}{\kelvin}), der Vergleichsmaßstab aus Abschnitt~\ref{sec-ch00-units}. Die
+Energie, die dem mittleren Feld fehlt, und die Methoden, die sie zurückgewinnen, sind Gegenstand von
+Abschnitt~\ref{sec-ch20-correlation}.

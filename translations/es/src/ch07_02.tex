@@ -1,0 +1,522 @@
+% Sección 7.2 Mezclas ideales y soluciones ideales (traducción al español, 2026-11-24; de book/src/ch07_02.tex, commit 0130b9a0).
+% Cada número llega por \val{s72-...} desde compute/ch07/ch07_02.py, con el punto decimal de la
+% fuente inglesa; la construcción con coma decimal lo cambia. Primer uso de mix en el libro: el
+% subíndice se explica una vez (estilo_es.md R45).
+\section{Mezclas ideales y soluciones ideales}\label{sec-ch07-ideal}
+\keyidea{En una mezcla ideal, el potencial químico de cada componente es el de la sustancia pura
+más $RT$ por el logaritmo de su fracción molar, de modo que mezclar disminuye la energía libre
+de Gibbs solo a través de la entropía.}
+El nitrógeno, el oxígeno y el argón se mezclan por sí solos, y nunca vuelven a separarse por sí
+mismos. Un mol de aire seco formado a partir de sus gases puros a \SI{\val{s72-T-r}}{\kelvin} y a
+presión constante tiene una energía libre de Gibbs \SI{\val{s72-air-dg}}{\kilo\joule\per\mole}
+menor que la que tenían los gases por separado. Sin embargo, no se libera calor y el volumen no
+cambia. Todo el efecto proviene de la entropía, y se deduce de una sola fórmula para el potencial
+químico de un componente de una mezcla: una constante más $RT$ por el logaritmo de una composición.
+En un líquido, esa fórmula se convierte en la ley de Raoult para un componente casi puro y en la
+ley de Henry para uno diluido.
+
+\subsection{Mezcla de gases ideales}
+
+Las moléculas de un gas ideal no interaccionan, así que cada gas de una mezcla ideal se comporta
+como si llenara solo el recipiente. Su presión es entonces su presión parcial
+$p_\mathrm{B}=x_\mathrm{B}\,p$ (ecuaciones~\ref{eq-ch01-ide-partial} y~\ref{eq-ch01-ide-dalton}), y
+su potencial químico es el del gas puro a esa presión parcial. Al sustituir $p$ por $p_\mathrm{B}$
+en la ecuación~\ref{eq-ch05-fug-muid} se obtiene
+\begin{equation}
+  \mu_\mathrm{B}=\mu_\mathrm{B}^\circ+RT\ln\frac{p_\mathrm{B}}{p^\circ},
+  \label{eq-ch07-idl-mugas}
+\end{equation}
+donde $\mu_\mathrm{B}^\circ$ es el potencial químico estándar de B puro a la temperatura $T$. Este
+es el potencial químico de un gas en una mezcla ideal.
+
+El logaritmo de un producto es la suma de los logaritmos, así que, con $p_\mathrm{B}=x_\mathrm{B}\,p$,
+el miembro derecho se divide en dos partes. La primera, $\mu_\mathrm{B}^\circ+RT\ln(p/p^\circ)$,
+es el potencial químico de B puro a la misma temperatura y a la misma presión total. La segunda es
+$RT\ln x_\mathrm{B}$, que es negativa porque una fracción molar menor que 1 tiene un logaritmo
+negativo. Por lo tanto, un gas en una mezcla tiene un potencial químico menor que el gas puro que
+está a su lado a la misma presión.
+
+Así, un gas pasa de una muestra pura a una mezcla que lo contiene siempre que ambas estén
+conectadas a la misma temperatura y a la misma presión total (sección~\ref{sec-ch05-fugacity}). En
+el aire a \SI{\val{s72-T-r}}{\kelvin}, el potencial químico del
+nitrógeno, con $x_\mathrm{N_2}=\val{s72-y-n2}$, está \SI{\val{s72-mu-n2}}{\kilo\joule\per\mole}
+por debajo del del nitrógeno puro a la misma presión. El del argón, con
+$x_\mathrm{Ar}=\val{s72-y-ar}$, está \SI{\val{s72-mu-ar}}{\kilo\joule\per\mole} por debajo del del
+argón puro. Cuanto menos hay de un gas en una mezcla, más ha bajado el potencial químico de ese gas.
+
+\begin{derivation}{Mezcla de dos gases ideales a temperatura y presión constantes}
+\label{der-ch07-idl-gmix}
+Tomamos las cantidades $n_\mathrm{A}$ del gas A y $n_\mathrm{B}$ del gas B, ambos ideales, en dos
+compartimentos a la misma temperatura $T$ y a la misma presión $p$, y quitamos el tabique que los
+separa. Los gases se mezclan mientras la temperatura y la presión total siguen como estaban. La
+energía libre de Gibbs de cada estado es la suma de las cantidades por los potenciales químicos,
+$G=\sum_\mathrm{J}n_\mathrm{J}\mu_\mathrm{J}$ (ec.~\ref{eq-ch07-pmq-gsum}). Antes de la mezcla,
+cada gas está puro a la presión $p$, así que, según la ecuación~\ref{eq-ch05-fug-muid},
+\begin{eqchain*}
+  G_\mathrm{i}&=n_\mathrm{A}\left(\mu_\mathrm{A}^\circ+RT\ln\frac{p}{p^\circ}\right)\eqbreak
+  &\quad+n_\mathrm{B}\left(\mu_\mathrm{B}^\circ+RT\ln\frac{p}{p^\circ}\right).
+\end{eqchain*}
+Después de la mezcla, cada gas tiene su presión parcial, así que, según la
+ecuación~\ref{eq-ch07-idl-mugas},
+\begin{eqchain*}
+  G_\mathrm{f}&=n_\mathrm{A}\left(\mu_\mathrm{A}^\circ+RT\ln\frac{p_\mathrm{A}}{p^\circ}\right)\eqbreak
+  &\quad+n_\mathrm{B}\left(\mu_\mathrm{B}^\circ+RT\ln\frac{p_\mathrm{B}}{p^\circ}\right).
+\end{eqchain*}
+En la diferencia $\Delta_\mathrm{mix}G=G_\mathrm{f}-G_\mathrm{i}$ (mix, del inglés
+\en{\textit{mixing}}: mezcla), los potenciales químicos estándar se cancelan. Cada par de
+logaritmos se convierte en uno solo por la regla $\ln a-\ln b=\ln(a/b)$
+(sección~\ref{sec-ch02-work}), así que
+\begin{eqchain*}
+  \Delta_\mathrm{mix}G&=n_\mathrm{A}RT\ln\frac{p_\mathrm{A}}{p}\eqbreak
+  &\quad+n_\mathrm{B}RT\ln\frac{p_\mathrm{B}}{p}.
+\end{eqchain*}
+Como $p_\mathrm{A}/p=x_\mathrm{A}$ y $p_\mathrm{B}/p=x_\mathrm{B}$, esto es
+$\Delta_\mathrm{mix}G$ ${}=n_\mathrm{A}RT\ln x_\mathrm{A}+n_\mathrm{B}RT\ln x_\mathrm{B}$. Con
+$n_\mathrm{A}=x_\mathrm{A}n$ y $n_\mathrm{B}=x_\mathrm{B}n$, donde $n$ es la cantidad total, queda
+$\Delta_\mathrm{mix}G$
+${}=nRT\,(x_\mathrm{A}\ln x_\mathrm{A}+x_\mathrm{B}\ln x_\mathrm{B})$. La temperatura solo aparece
+en el factor $RT$, y la presión no aparece en absoluto. Por lo tanto, a presión y composición
+constantes, $\Delta_\mathrm{mix}S=-(\partial\Delta_\mathrm{mix}G/\partial T)_p$
+(ec.~\ref{eq-ch05-gtp-dgdt}) vale $-nR\,(x_\mathrm{A}\ln x_\mathrm{A}+x_\mathrm{B}\ln
+x_\mathrm{B})$. A temperatura y composición constantes,
+$\Delta_\mathrm{mix}V=(\partial\Delta_\mathrm{mix}G/\partial p)_T=0$ (ec.~\ref{eq-ch05-gtp-dgdp}).
+De $G=H-TS$ a temperatura constante se obtiene
+$\Delta_\mathrm{mix}H=\Delta_\mathrm{mix}G+T\Delta_\mathrm{mix}S=0$. Las fracciones molares y sus
+logaritmos son números puros, así que $\Delta_\mathrm{mix}G$ tiene las unidades de $nRT$, joules, y
+$\Delta_\mathrm{mix}S$ las de $nR$, joules por kelvin.
+\end{derivation}
+
+Los mismos pasos valen para cualquier número de gases, con un término por gas. La
+\term{energía libre de mezcla} y la \term{entropía de mezcla} de gases ideales son
+\begin{equation}
+  \Delta_\mathrm{mix}G=nRT\sum_\mathrm{J}x_\mathrm{J}\ln x_\mathrm{J}
+  \label{eq-ch07-idl-gmix}
+\end{equation}
+y
+\begin{equation}
+  \Delta_\mathrm{mix}S=-nR\sum_\mathrm{J}x_\mathrm{J}\ln x_\mathrm{J},
+  \label{eq-ch07-idl-smix}
+\end{equation}
+donde las sumas recorren todos los componentes J. La entalpía y el volumen de mezcla son ambos cero
+(deducción~\ref{der-ch07-idl-gmix}).
+
+\begin{mathnote}
+Una fracción molar $x$ está entre 0 y 1, y el logaritmo de un número así es negativo
+(sección~\ref{sec-ch02-work}). Un número positivo por uno negativo es negativo, así que cada
+término $x\ln x$ es negativo. En los extremos del intervalo, el producto tiende a cero: en $x=1$
+porque $\ln1=0$, y cuando $x\to0$ porque $x$ se reduce más deprisa de lo que crece $\ln x$ en valor
+absoluto.
+\end{mathnote}
+
+Todos los términos de la ecuación~\ref{eq-ch07-idl-gmix} son negativos, así que la energía libre
+de mezcla es negativa en todas las composiciones. En consecuencia, los gases ideales se mezclan
+espontáneamente en cualquier proporción (sección~\ref{sec-ch05-gibbs}). Como
+$\Delta_\mathrm{mix}H=0$, no se intercambia energía en forma de calor con el entorno, y la mezcla
+se debe por completo a la entropía de los gases, igual que la tinta de la
+sección~\ref{sec-ch04-spontaneous} se extiende por el agua. La entropía de mezcla, la
+ecuación~\ref{eq-ch07-idl-smix}, también se deduce de la sección~\ref{sec-ch04-entropy} sin ningún
+potencial químico. Cada gas se expande a temperatura constante desde su propio volumen
+$x_\mathrm{J}V$ hasta el volumen total $V$ (a la misma temperatura y presión, cada gas ocupa un
+volumen proporcional a su cantidad), y la ecuación~\ref{eq-ch04-ent-iso} da
+$n_\mathrm{J}R\ln(V/(x_\mathrm{J}V))=-n_\mathrm{J}R\ln x_\mathrm{J}$ para cada uno de ellos, por la
+regla $\ln(1/x)=-\ln x$ (sección~\ref{sec-ch02-work}). Aunque la mezcla en sí no intercambia calor,
+la entropía es una función de estado, así que la ecuación~\ref{eq-ch04-ent-iso}, obtenida a partir
+del calor de una expansión reversible, da su cambio entre los mismos dos estados.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch07_02_mixing}{\val{s72-fig1-alt}}{\val{s72-fig1-long}}
+  \caption{Mezclar disminuye la energía libre de Gibbs de los gases ideales en todas las composiciones, con la
+  mayor pendiente en los extremos. La línea continua es la energía libre de mezcla de una mezcla
+  binaria ideal dividida por $nRT$, calculada con la ecuación~\ref{eq-ch07-idl-gmix}. Sus dos
+  términos son $x_\mathrm{A}\ln x_\mathrm{A}$ (discontinua) y $x_\mathrm{B}\ln x_\mathrm{B}$ (de
+  trazo y punto). El punto marca el mínimo, con cantidades iguales.}
+  \label{fig-ch07-idl-mixing}
+\end{figure}
+
+Para dos componentes, la figura~\ref{fig-ch07-idl-mixing} muestra los dos términos y su suma. La
+suma es mínima con cantidades iguales, donde $\Delta_\mathrm{mix}G/(nRT)=-\ln2=-\val{s72-half-ln2}$.
+Para ver por qué baja con más pendiente desde los dos extremos, necesitamos su pendiente. Por la
+regla del producto, $\mathrm{d}(uv)=u\,\mathrm{d}v+v\,\mathrm{d}u$, y, como la derivada de $\ln x$
+es $1/x$, la pendiente de $x\ln x$ es $\ln x+1$. Como $x_\mathrm{A}=1-x_\mathrm{B}$, se cumple
+$\mathrm{d}x_\mathrm{A}/\mathrm{d}x_\mathrm{B}=-1$, así que la pendiente de la suma respecto de
+$x_\mathrm{B}$ es $(\ln x_\mathrm{B}+1)-(\ln x_\mathrm{A}+1)$
+${}=\ln x_\mathrm{B}-\ln x_\mathrm{A}$, que crece sin límite en valor absoluto cuando
+$x_\mathrm{B}\to0$. Por lo tanto, la primera traza de una segunda sustancia es la que más
+disminuye la energía libre de Gibbs. A \SI{\val{s72-T-r}}{\kelvin}, un componente presente con una
+fracción molar de \val{s72-trace-y} tiene un potencial químico
+$RT\ln x_\mathrm{B}=-\SI{\val{s72-trace-mu}}{\kilo\joule\per\mole}$ respecto de la sustancia pura,
+frente a $-\SI{\val{s72-half-mu}}{\kilo\joule\per\mole}$ con una fracción molar de un medio. Por
+eso, por mol de impureza eliminada, las últimas trazas son las más difíciles de quitar.
+
+Para el aire seco, la suma de la ecuación~\ref{eq-ch07-idl-gmix} sobre el nitrógeno, el oxígeno,
+el argón y el dióxido de carbono vale $-\val{s72-air-ylny}$. Por lo tanto, un mol de aire a
+\SI{\val{s72-T-r}}{\kelvin} tiene
+$\Delta_\mathrm{mix}G=-\SI{\val{s72-air-dg}}{\kilo\joule\per\mole}$, el número del párrafo
+inicial, y $\Delta_\mathrm{mix}S=\SI{\val{s72-air-ds}}{\joule\per\kelvin\per\mole}$. El argón, que
+es solo el \val{s72-air-ar-y-pct}\,\% del aire, aporta el \val{s72-air-ar-pct}\,\% de la suma,
+porque su pequeña fracción molar se multiplica por un logaritmo grande.
+
+Leídos al revés, los mismos números ponen precio a la separación. Separar una mezcla es lo
+contrario de mezclar, con $\Delta G=-\Delta_\mathrm{mix}G>0$, y a temperatura y presión
+constantes el trabajo necesario es como mínimo $\Delta G$ (ec.~\ref{eq-ch05-gib-wnonexp}). Separar
+un mol de aire en sus componentes puros cuesta como mínimo \SI{\val{s72-air-dg}}{\kilo\joule},
+sea cual sea la máquina.
+
+\begin{practice}{Trabajo mínimo para capturar dióxido de carbono}
+Capturar dióxido de carbono significa extraerlo de una mezcla de gases y entregarlo como una
+corriente pura para almacenarlo o usarlo. Cuando se extrae una cantidad pequeña de una mezcla
+grande, el potencial químico del dióxido de carbono extraído sube desde el valor en la mezcla hasta el del gas puro a la misma
+presión, en $-RT\ln x_\mathrm{CO_2}$ por mol (ec.~\ref{eq-ch07-idl-mugas}). Este es el trabajo
+mínimo por mol que debe aportar cualquier proceso de captura.
+
+Para el dióxido de carbono tomado directamente de la atmósfera, con su fracción molar actual de
+\val{s72-ip-yair}, el trabajo mínimo a \SI{\val{s72-T-r}}{\kelvin} es
+\SI{\val{s72-ip-w-air}}{\kilo\joule\per\mole}, es decir, \val{s72-ip-w-air-gj}~GJ por tonelada. Los
+gases de combustión de una central térmica de carbón contienen entre un \val{s72-ip-fg-lo-pct} y
+un \val{s72-ip-fg-hi-pct}\,\% de dióxido de carbono en base seca, así que capturarlo de ellos
+cuesta como mínimo entre \val{s72-ip-w-fg-lo} y \SI{\val{s72-ip-w-fg-hi}}{\kilo\joule\per\mole}.
+Los gases de escape de una turbina de gas contienen solo entre un \val{s72-ip-gt-lo-pct} y un
+\val{s72-ip-gt-hi-pct}\,\% en base seca, y capturarlo de ellos cuesta como mínimo entre
+\val{s72-ip-w-gt-lo} y \SI{\val{s72-ip-w-gt-hi}}{\kilo\joule\per\mole}. Por lo tanto, la captura
+directa del aire necesita entre \val{s72-ip-ratio-lo} y \val{s72-ip-ratio-hi} veces el trabajo
+mínimo de captura en una central de carbón, una consecuencia del logaritmo y de nada más.
+
+Una planta de captura extrae la mayor parte del dióxido de carbono, no una cantidad pequeña, y la
+fracción molar en los gases de combustión baja a medida que trabaja. Para unos gases de combustión
+con un \val{s72-ip-ymid-pct}\,\% de dióxido de carbono en base seca, los primeros moles cuestan
+\SI{\val{s72-ip-w-first}}{\kilo\joule\per\mole}. Cuando se ha extraído el
+\val{s72-ip-fcap-pct}\,\%, el gas contiene un \val{s72-ip-ydep-pct}\,\% y los últimos moles
+cuestan \SI{\val{s72-ip-w-last}}{\kilo\joule\per\mole}. Promediado sobre toda la captura, el
+mínimo es la energía libre de mezcla del gas empobrecido menos la del gas de entrada, dividida por
+la cantidad de dióxido de carbono extraída: \SI{\val{s72-ip-w-cap}}{\kilo\joule\per\mole}.
+Las plantas reales, con sus bombas, sus pérdidas de calor y sus velocidades finitas, necesitan más
+que este mínimo, pero ninguna tecnología puede bajar de él.
+\end{practice}
+
+\subsection{Ley de Raoult y soluciones ideales}
+
+Una mezcla líquida en un recipiente cerrado llena de vapor el espacio que tiene encima, y cada
+componente aporta una presión parcial a ese vapor. Cuando los dos líquidos son químicamente
+parecidos, como el benceno y el tolueno, la presión parcial de cada componente es su fracción molar
+en el líquido por la presión de vapor del líquido puro a la misma temperatura,
+\begin{equation}
+  p_\mathrm{A}=x_\mathrm{A}\,p_\mathrm{A}^*,
+  \label{eq-ch07-idl-raoult}
+\end{equation}
+donde $x_\mathrm{A}$ es la fracción molar de A en el líquido y $p_\mathrm{A}^*$ la presión de vapor
+de A puro. Esta proporcionalidad es la
+\term{ley de Raoult}. En el equilibrio, las moléculas de A abandonan la superficie del líquido con
+la misma rapidez con que vuelven a ella desde el vapor, y la velocidad de regreso es proporcional a
+$p_\mathrm{A}$. Si una molécula de A escapa con la misma facilidad rodeada de vecinas B que de
+vecinas A, la velocidad de escape, y con ella $p_\mathrm{A}$, disminuye en proporción a la fracción
+de las moléculas de la superficie que son A.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch07_02_raoult}{\val{s72-fig2-alt}}{\val{s72-fig2-long}}
+  \caption{Las presiones de vapor totales medidas de soluciones de benceno y tolueno se apartan
+  menos de un \val{s72-bt-maxdev-pct}\,\% de la ley de Raoult. La gráfica da las presiones de vapor sobre soluciones de
+  benceno y tolueno a \SI{\val{s72-bt-T}}{\kelvin}, calculadas con la ecuación~\ref{eq-ch07-idl-raoult}
+  a partir de las presiones de vapor de los líquidos puros. La línea discontinua corresponde al
+  benceno, la de trazo y punto al tolueno y la continua a su suma. Los círculos son presiones totales medidas.}
+  \label{fig-ch07-idl-raoult}
+\end{figure}
+
+El benceno y el tolueno a \SI{\val{s72-bt-T}}{\kelvin} siguen de cerca esta ley
+(figura~\ref{fig-ch07-idl-raoult}). A esa temperatura, el benceno puro tiene una presión de vapor
+de \SI{\val{s72-bt-pb}}{\bar} y el tolueno puro, una de \SI{\val{s72-bt-pt}}{\bar}. Cada presión
+parcial es una recta que va desde cero hasta la presión de vapor del líquido puro. Según la ley de
+Dalton, su suma también es una recta, que va de un líquido puro al otro, y las presiones totales
+medidas se apartan de ella menos de un \val{s72-bt-maxdev-pct}\,\% en todo el intervalo.
+
+Una solución equimolar, por ejemplo, tiene una
+presión total calculada de
+$\SI{\val{s72-bt-half-pbp}}{\bar}+\SI{\val{s72-bt-half-ptp}}{\bar}=\SI{\val{s72-bt-phalf}}{\bar}$,
+en buena concordancia con los \SI{\val{s72-bt-half-meas}}{\bar} medidos.
+
+La ley de Raoult fija el potencial químico de cada componente en el líquido. En el equilibrio, el
+líquido y su vapor tienen potenciales químicos iguales para cada componente
+(sección~\ref{sec-ch06-criterion}). En toda esta sección tratamos el vapor como un gas ideal; a
+presiones más altas, la fugacidad de la ecuación~\ref{eq-ch05-fug-f} ocuparía el lugar de la
+presión parcial.
+
+El potencial químico de A en la solución es entonces el de su vapor, dado por la
+ecuación~\ref{eq-ch07-idl-mugas}, y lo mismo vale para A líquido puro en equilibrio con su propio
+vapor a la presión $p_\mathrm{A}^*$. Estas son las dos primeras líneas de abajo. Al restar la
+segunda de la primera desaparece $\mu_\mathrm{A}^\circ$, y la regla $\ln a-\ln b=\ln(a/b)$
+(sección~\ref{sec-ch02-work}) reúne los dos logaritmos en uno solo en la tercera línea,
+\begin{align}
+  \mu_\mathrm{A}(\mathrm{l})&=\mu_\mathrm{A}^\circ+RT\ln\frac{p_\mathrm{A}}{p^\circ},\nonumber\\
+  \mu_\mathrm{A}^*(\mathrm{l})&=\mu_\mathrm{A}^\circ+RT\ln\frac{p_\mathrm{A}^*}{p^\circ},\nonumber\\
+  \mu_\mathrm{A}(\mathrm{l})&=\mu_\mathrm{A}^*(\mathrm{l})+RT\ln\frac{p_\mathrm{A}}{p_\mathrm{A}^*}.
+  \label{eq-ch07-idl-mupa}
+\end{align}
+Aquí $\mu_\mathrm{A}^*(\mathrm{l})$ es el potencial químico de A líquido puro a la misma
+temperatura, en rigor a la presión $p_\mathrm{A}^*$; la pequeña diferencia respecto de la presión
+sobre la solución cambia el potencial químico de un líquido de forma despreciable
+(sección~\ref{sec-ch05-gtp}). La última línea vale para cualquier mezcla líquida cuyo vapor sea
+ideal. Cuando el componente cumple la ley de Raoult, $p_\mathrm{A}/p_\mathrm{A}^*=x_\mathrm{A}$, y
+\begin{equation}
+  \mu_\mathrm{A}(\mathrm{l})=\mu_\mathrm{A}^*(\mathrm{l})+RT\ln x_\mathrm{A}.
+  \label{eq-ch07-idl-mu}
+\end{equation}
+
+Una solución en la que todos los componentes cumplen la ecuación~\ref{eq-ch07-idl-mu} en todas las
+composiciones es una \term{solución ideal} (también disolución ideal). Por analogía con la
+ecuación~\ref{eq-ch07-idl-mugas}, el potencial químico de cada componente es el de la sustancia
+pura más $RT\ln x_\mathrm{A}$, con el líquido puro en lugar del gas puro y con $x_\mathrm{A}$ ahora
+como fracción molar en el líquido. Cuando $x_\mathrm{A}\to1$, se acerca al del líquido puro, y
+baja sin límite cuando $x_\mathrm{A}\to0$. Los pasos de la deducción~\ref{der-ch07-idl-gmix} valen
+sin cambios, así que las funciones de mezcla de una solución ideal son las de las
+ecuaciones~\ref{eq-ch07-idl-gmix} y~\ref{eq-ch07-idl-smix}, ahora con $x_\mathrm{J}$ como
+fracciones molares en el líquido. Su entalpía y su volumen de mezcla son cero, y una solución
+equimolar de benceno y tolueno a \SI{\val{s72-bt-T}}{\kelvin} tiene
+$\Delta_\mathrm{mix}G=-\SI{\val{s72-mc-dg}}{\kilo\joule\per\mole}$, el valor de cualquier mezcla
+ideal equimolar a esa temperatura.
+
+También podemos obtener la entropía de mezcla de una solución ideal contando las disposiciones
+moleculares, como en la sección~\ref{sec-ch04-spontaneous}. Cuando las moléculas de A y de B son
+parecidas en tamaño y en atracciones, todas las disposiciones de $N_\mathrm{A}$ moléculas de A y
+$N_\mathrm{B}$ de B en las $N=N_\mathrm{A}+N_\mathrm{B}$ posiciones del líquido tienen la misma
+energía. El número de esas disposiciones es el coeficiente binomial de la
+ecuación~\ref{eq-ch04-spo-binom}, $W=N!/(N_\mathrm{A}!\,N_\mathrm{B}!)$, mientras que cada líquido
+puro solo tiene una, porque intercambiar dos moléculas idénticas no cambia nada.
+
+\begin{mathnote}
+Para $N$ grande, la aproximación de Stirling, $\ln N!\approx N\ln N-N$, sustituye un factorial por
+una función sencilla. Es plausible porque un factor más aumenta $\ln N!$ en aproximadamente
+$\ln N$ y, por la regla del producto, la pendiente de $N\ln N-N$ también es
+$(\ln N+1)-1=\ln N$. Ya funciona bien para $N=\val{s72-st-N}$, donde $\ln N!=\val{s72-st-exact}$ y
+$N\ln N-N=\val{s72-st-approx}$, que difieren en un \val{s72-st-pct}\,\%, y su error relativo se
+reduce aún más al crecer $N$.
+\end{mathnote}
+
+Por las reglas del logaritmo de un cociente y de un producto (la “Nota de matemáticas” de la
+sección~\ref{sec-ch04-spontaneous}), $\ln W=\ln N!-\ln N_\mathrm{A}!-\ln N_\mathrm{B}!$. La
+aproximación de Stirling para cada uno de los tres factoriales introduce los términos $-N$,
+$+N_\mathrm{A}$ y $+N_\mathrm{B}$, que se cancelan porque $N=N_\mathrm{A}+N_\mathrm{B}$; queda la
+primera línea de abajo. Al escribir $N\ln N$ como $N_\mathrm{A}\ln N+N_\mathrm{B}\ln N$ y reunir
+cada par de logaritmos con $\ln a-\ln b=\ln(a/b)$ se obtiene la segunda línea, y los cocientes
+$N_\mathrm{A}/N=x_\mathrm{A}$ y $N_\mathrm{B}/N=x_\mathrm{B}$, con $N_\mathrm{A}=x_\mathrm{A}N$
+y $N_\mathrm{B}=x_\mathrm{B}N$, dan la tercera,
+\begin{align*}
+  \ln W&=N\ln N-N_\mathrm{A}\ln N_\mathrm{A}-N_\mathrm{B}\ln N_\mathrm{B}\\
+  &=-N_\mathrm{A}\ln\frac{N_\mathrm{A}}{N}-N_\mathrm{B}\ln\frac{N_\mathrm{B}}{N}\\
+  &=-N\,(x_\mathrm{A}\ln x_\mathrm{A}+x_\mathrm{B}\ln x_\mathrm{B}).
+\end{align*}
+La entropía de mezcla es $k_\mathrm{B}\ln W$ (ec.~\ref{eq-ch04-spo-boltzmann}). El número de
+moléculas $N$ es la cantidad $n$ por la constante de Avogadro, y la constante de Avogadro por
+$k_\mathrm{B}$ es $R$, así que $Nk_\mathrm{B}=nR$ y la entropía de mezcla es
+$-nR\,(x_\mathrm{A}\ln x_\mathrm{A}+x_\mathrm{B}\ln x_\mathrm{B})$, la
+ecuación~\ref{eq-ch07-idl-smix} para el líquido. Las dos vías, una a través del vapor y del
+potencial químico y otra contando disposiciones, coinciden. Mezclar una solución ideal no aumenta
+nada más que el número de formas de disponer sus moléculas.
+
+\begin{misconception}
+\textit{Es tentador pensar que una solución ideal es aquella cuyas moléculas no interaccionan, como
+las moléculas de un gas ideal.} El benceno y el tolueno, el ejemplo clásico de un par casi ideal,
+son líquidos precisamente porque sus moléculas se atraen. Sus entalpías de vaporización miden esas
+atracciones: \SI{\val{s72-mc-hb}}{\kilo\joule\per\mole} para el benceno y
+\SI{\val{s72-mc-ht}}{\kilo\joule\per\mole} para el tolueno. La del benceno es \val{s72-mc-ratio-b}
+veces, y la del tolueno \val{s72-mc-ratio-t} veces, el valor absoluto de toda la energía libre de
+mezcla de una solución equimolar, $RT\ln2=\SI{\val{s72-mc-dg}}{\kilo\joule\per\mole}$ a
+\SI{\val{s72-bt-T}}{\kelvin}. Una solución ideal no aparece cuando desaparecen las atracciones,
+sino cuando un par de vecinas A--B se mantiene unido con la misma fuerza que el promedio de un par
+A--A y un par B--B, y cuando las moléculas son parecidas en tamaño y forma. Intercambiar una
+molécula por la otra no cuesta entonces ni entalpía ni volumen, así que $\Delta_\mathrm{mix}H=0$ y
+$\Delta_\mathrm{mix}V=0$, y solo la entropía impulsa la mezcla. En un gas ideal, en cambio, las
+interacciones faltan por completo.
+\end{misconception}
+
+\subsection{Ley de Henry y soluciones diluidas ideales}
+
+Un soluto presente en pequeña cantidad está casi por completo rodeado de moléculas de solvente. Por
+eso, su tendencia a escapar (sección~\ref{sec-ch05-fugacity}) la fijan las interacciones B--A que
+lo rodean, y no las interacciones B--B de su propio líquido puro. Su presión parcial sigue siendo
+proporcional a su fracción molar, pero la constante ya no es la presión de vapor de B puro. Para un
+soluto B diluido,
+\begin{equation}
+  p_\mathrm{B}=K_\mathrm{H}\,x_\mathrm{B},
+  \label{eq-ch07-idl-henry}
+\end{equation}
+donde $K_\mathrm{H}$, que tiene unidades de presión, es la constante de la ley de Henry de B en el
+solvente dado a la temperatura dada.
+
+Esta proporcionalidad es la \term{ley de Henry}, y se cumple para cualquier soluto que se disuelva
+sin disociarse ni reaccionar, cuando su fracción molar tiende a cero. Una solución en la que el
+solvente cumple la ley de Raoult y los solutos cumplen la ley de Henry es una \term{solución
+diluida ideal} (también disolución diluida ideal). Las dos leyes van juntas, porque la ecuación de
+Gibbs-Duhem, la ecuación~\ref{eq-ch07-pmq-gd}, liga el cambio del potencial químico del soluto con
+el del solvente (\ref{chl-ch07-idl-duhem}).
+
+El potencial químico del soluto se obtiene como el del solvente. Al igualarlo con el del vapor y
+escribir $p_\mathrm{B}=K_\mathrm{H}x_\mathrm{B}$ en la ecuación~\ref{eq-ch07-idl-mugas} se obtiene
+$\mu_\mathrm{B}=\mu_\mathrm{B}^\circ+RT\ln(K_\mathrm{H}x_\mathrm{B}/p^\circ)$, que se divide, por la
+regla $\ln(ab)=\ln a+\ln b$, en
+\[
+  \mu_\mathrm{B}=\left[\mu_\mathrm{B}^\circ+RT\ln\frac{K_\mathrm{H}}{p^\circ}\right]+RT\ln x_\mathrm{B}.
+\]
+El término entre corchetes es una constante a una temperatura dada, y contiene $K_\mathrm{H}$ en
+lugar de $p_\mathrm{B}^*$. Así, el soluto de una solución diluida ideal tiene la misma dependencia
+logarítmica de su fracción molar que un componente de una solución ideal, con otra constante.
+
+\begin{table}[!tb]
+  \centering
+  \caption{El dióxido de carbono se disuelve en agua mucho más fácilmente que el oxígeno o el
+  nitrógeno. Constantes de la ley de Henry de tres gases en agua a
+  \SI{\val{s72-kh-Tdata}}{\kelvin}, en la forma $p_\mathrm{B}=K_\mathrm{H}x_\mathrm{B}$.}
+  \label{tab-ch07-idl-henry}
+  \tablefont
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    Gas & $K_\mathrm{H}$/bar\\
+    \midrule
+    Oxígeno            & $\val{s72-kh-o2-mant}\times10^{\val{s72-kh-o2-exp}}$\\
+    Nitrógeno          & $\val{s72-kh-n2-mant}\times10^{\val{s72-kh-n2-exp}}$\\
+    Dióxido de carbono & $\val{s72-kh-co2-mant}\times10^{\val{s72-kh-co2-exp}}$\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{Convertidas a partir de solubilidades tabuladas (concentración molar
+  disuelta por unidad de presión parcial) con la concentración molar
+  del agua líquida, \SI{\val{s72-cw}}{\mole\per\litre}. El valor del dióxido de carbono solo cuenta
+  las moléculas disueltas, no los iones hidrogenocarbonato que se forman a partir de algunas de
+  ellas.}
+\end{table}
+
+La ley de Henry es la ley de la solubilidad de los gases, porque un gas disuelto en un líquido a
+presiones ordinarias es casi siempre un soluto diluido. Las constantes del oxígeno, del nitrógeno y
+del dióxido de carbono en agua figuran en la tabla~\ref{tab-ch07-idl-henry}. Las tablas de
+solubilidad de gases dan la misma información de varias formas, a menudo como la inversa, una
+concentración disuelta por unidad de presión parcial, y aquí convertimos cada uno de esos
+valores en $K_\mathrm{H}$ en bar. Una constante grande indica un gas poco soluble, porque hace
+falta una presión parcial alta para mantener en solución una fracción molar dada. La constante del
+dióxido de carbono es menor que la del oxígeno en un factor de \val{s72-kh-ratio}, así que, a la
+misma presión parcial, el dióxido de carbono alcanza en solución una fracción molar mayor en ese mismo factor. La
+ley de Raoult no podría describir el oxígeno disuelto ni siquiera en principio. Por encima de su
+temperatura crítica, \SI{\val{s72-o2-tc}}{\kelvin}, el oxígeno no forma líquido y no tiene presión
+de vapor, así que la ley de Henry, con su propia constante, es la única forma disponible.
+
+Las constantes aumentan con la temperatura, así que el agua caliente contiene menos gas que el
+agua fría. Disolver oxígeno en agua libera unos \SI{\val{s72-dsolh-o2}}{\kilo\joule\per\mole}, y
+la tendencia a escapar del gas disuelto crece con la temperatura por la misma razón que crece una
+presión de vapor (sección~\ref{sec-ch06-boundaries}). El agua en equilibrio con aire a
+\val{s72-atm}~atm contiene \SI{\val{s72-do-10}}{\milli\gram\per\litre} de oxígeno cuando está a
+\SI{\val{s72-p3-t10}}{\degreeCelsius}, pero solo
+\SI{\val{s72-do-30}}{\milli\gram\per\litre} cuando está a \SI{\val{s72-p3-t30}}{\degreeCelsius}, un
+\val{s72-do-drop-pct}\,\% menos. Por eso los peces de un estanque cálido y de aguas quietas pueden
+quedarse sin oxígeno en verano.
+
+\begin{example}{Oxígeno disuelto en un lago}
+\label{ex-ch07-idl-oxygen}
+El agua de la superficie de un lago a \SI{\val{s72-ex-tC}}{\degreeCelsius}
+(\SI{\val{s72-ex-TK}}{\kelvin}) está en equilibrio con el aire que tiene encima, a una presión total
+de \val{s72-atm}~atm (\SI{\val{s72-ex-patm}}{\bar}). El
+aire está saturado de vapor de agua, cuya presión parcial es la presión de vapor del agua,
+\SI{\val{s72-ex-pw}}{\bar}, y la fracción molar de oxígeno en el aire seco es \val{s72-ex-yo2}.
+Estime la fracción molar de oxígeno en el agua y su concentración en miligramos por litro, la
+unidad que se usa para las aguas naturales, y compare la estimación con la solubilidad medida,
+\SI{\val{s72-ex-meas}}{\milli\gram\per\litre}.
+
+\step{Método} Los componentes del aire seco se reparten la presión total menos la presión parcial
+del vapor de agua, y la presión parcial del oxígeno es la parte de esa diferencia que le corresponde, según la
+ecuación~\ref{eq-ch01-ide-partial}. La ley de Henry, la ecuación~\ref{eq-ch07-idl-henry}, con
+$K_\mathrm{H}$ de la tabla~\ref{tab-ch07-idl-henry}, da la fracción molar. Como el oxígeno está
+tan diluido, la cantidad de oxígeno por litro es su fracción molar por la cantidad de agua por
+litro.
+
+\step{Resolución} El aire seco tiene la presión
+$\SI{\val{s72-ex-patm}}{\bar}-\SI{\val{s72-ex-pw}}{\bar}=\SI{\val{s72-ex-pdry}}{\bar}$, y el oxígeno
+aporta $p_\mathrm{O_2}=\val{s72-ex-yo2}\times\SI{\val{s72-ex-pdry}}{\bar}$
+${}=\SI{\val{s72-ex-po2}}{\bar}$. Su fracción molar en el agua es
+\begin{eqchain*}
+  x_\mathrm{O_2}&=\frac{p_\mathrm{O_2}}{K_\mathrm{H}}
+  =\frac{\val{s72-ex-po2}\ \mathrm{bar}}{\val{s72-kh-o2-mant}\times10^{\val{s72-kh-o2-exp}}\ \mathrm{bar}}\eqbreak
+  &=\val{s72-ex-xo2-mant}\times10^{\val{s72-ex-xo2-exp}},
+\end{eqchain*}
+unas pocas moléculas de oxígeno por millón de moléculas de agua. El agua contiene
+\SI{\val{s72-cw}}{\mole\per\litre}, así que la concentración de oxígeno es
+$\val{s72-ex-xo2-mant}\times10^{\val{s72-ex-xo2-exp}}\times\SI{\val{s72-cw}}{\mole\per\litre}$
+${}=\val{s72-ex-co2mol-mant}\times10^{\val{s72-ex-co2mol-exp}}\ \mathrm{mol\,L^{-1}}$. Con la
+masa molar del oxígeno, \SI{\val{s72-mo2}}{\gram\per\mole}, esto es
+\SI{\val{s72-ex-mg}}{\milli\gram\per\litre}. Todo resultado obtenido a partir de $K_\mathrm{H}$ se
+da con dos cifras significativas, porque $K_\mathrm{H}$ tiene dos; la concentración intermedia
+lleva una tercera cifra. La estimación queda un \val{s72-ex-diff-pct}\,\% por encima de los
+\SI{\val{s72-ex-meas}}{\milli\gram\per\litre} medidos. Es una buena concordancia, ya que la segunda
+cifra de $K_\mathrm{H}$ tiene por sí sola una incertidumbre de alrededor del
+\val{s72-ex-kh-unc-pct}\,\%.
+
+\medskip
+\step{Ahora usted} Un lago a una altitud de \SI{\val{s72-yt-z}}{\metre}, donde la presión del aire
+es de \SI{\val{s72-yt-p}}{\bar}, tiene el agua de la superficie a la misma temperatura. Estime su
+oxígeno disuelto.
+[Resultado: $p_\mathrm{O_2}=\SI{\val{s72-yt-po2}}{\bar}$,
+$x_\mathrm{O_2}=\val{s72-yt-xo2-mant}\times10^{\val{s72-yt-xo2-exp}}$,
+\SI{\val{s72-yt-mg}}{\milli\gram\per\litre}]
+\end{example}
+
+\subsection{Cómo se apartan de ambas leyes las mezclas reales}
+
+La mayoría de las mezclas líquidas no cumplen ninguna de las dos leyes en todo el intervalo de
+composiciones. El etanol y el agua son un ejemplo (figura~\ref{fig-ch07-idl-deviation}), medidos a
+una presión constante de
+\val{s72-atm}~atm, a la que el punto de ebullición de la mezcla cambia con la composición
+desde \val{s72-ew-Tmin} hasta \SI{\val{s72-ew-Tmax}}{\kelvin}. Cada presión parcial se divide por la
+presión de vapor del líquido puro a la misma temperatura, lo que elimina la parte de ese cambio que
+procede de los líquidos puros. En esta escala, la ley de Raoult es la diagonal
+$p_\mathrm{J}/p_\mathrm{J}^*=x_\mathrm{J}$ para cada componente J en cada punto, y la ley de Henry,
+dividida por $p_\mathrm{J}^*$, se escribe
+$p_\mathrm{J}/p_\mathrm{J}^*=(K_\mathrm{H}/p_\mathrm{J}^*)\,x_\mathrm{J}$, una recta que parte de
+cero con la pendiente $K_\mathrm{H}/p_\mathrm{J}^*$. Conviene notar que los puntos siguen
+correspondiendo a temperaturas distintas, así que la figura no es una isoterma.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch07_02_deviation}{\val{s72-fig3-alt}}{\val{s72-fig3-long}}
+  \caption{Cada componente de las mezclas de etanol y agua se acerca a la ley de Raoult cuando está
+  casi puro y queda muy por encima de ella cuando está diluido. La gráfica da las presiones
+  parciales del etanol (círculos, línea continua) y del agua (cuadrados, línea discontinua) sobre
+  sus mezclas, medidas a \val{s72-atm}~atm. Cada una se divide por la presión de vapor del líquido
+  puro en el punto de ebullición de la mezcla. Las líneas punteadas representan la ley de Raoult.
+  Las líneas discontinuas finas representan la ley de Henry. Cada una parte del extremo donde la
+  fracción molar de su componente es cero y pasa por el punto más diluido de ese componente.}
+  \label{fig-ch07-idl-deviation}
+\end{figure}
+
+Ambos componentes quedan por encima de sus rectas de Raoult: el etanol en un
+\val{s72-ew-mid-e-pct}\,\% y el agua en un \val{s72-ew-mid-w-pct}\,\%, con una fracción molar de
+etanol de \val{s72-ew-mid-x}. Una mezcla así presenta una \term{desviación positiva} de la ley de
+Raoult, y cada componente escapa de la mezcla con más facilidad que de una solución ideal de la misma
+composición. Cerca del borde derecho de la figura, los puntos del etanol se funden con su recta de
+Raoult, y cerca del borde izquierdo los puntos del agua hacen lo mismo, porque un líquido casi puro
+tiene como vecinas casi solo moléculas de su propia clase. En los extremos opuestos, cada
+componente queda muy por encima de su recta de Raoult. Todos los puntos del agua con fracciones
+molares de agua de hasta \val{s72-ew-xw-max} tienen presiones parciales relativas que son entre
+\val{s72-ew-rw-lo} y \val{s72-ew-rw-hi} veces su fracción molar, cerca de una sola recta de Henry
+con una pendiente de aproximadamente \val{s72-ew-kslope-w}. Para el etanol, la figura puede
+mostrar menos. Solo su punto más diluido, en $x_\mathrm{etanol}$
+${}=\val{s72-ew-xe-dilute}$, está lo bastante diluido, y el siguiente punto ya queda por debajo de
+la recta de Henry trazada por el punto más diluido. Esa recta tiene una pendiente de
+aproximadamente \val{s72-ew-kslope-e}, con una incertidumbre de alrededor del
+\val{s72-ew-kslope-e-unc-pct}\,\%, porque la composición del vapor en ese punto es difícil de
+medir. Por lo tanto, cerca de \SI{\val{s72-ew-Tmax}}{\kelvin}, el punto de ebullición en ese
+extremo, la constante de la ley de Henry del etanol en agua es aproximadamente
+\val{s72-ew-kslope-e} veces la presión de vapor del etanol puro. Entre ambos extremos, las curvas
+se apartan de las dos leyes, y la solución diluida ideal de la subsección anterior es válida
+solo en los bordes.
+
+En la imagen más sencilla, una desviación positiva significa que un par de vecinas A--B se mantiene
+unido con menos fuerza que el promedio de un par A--A y un par B--B, así que una molécula rodeada
+en parte por moléculas de la otra clase escapa con más facilidad. El caso contrario, una
+\term{desviación negativa}, sitúa las presiones parciales por debajo de las rectas de Raoult. Se
+produce cuando las moléculas distintas se atraen con más fuerza que las iguales. En el ejemplo
+clásico, la acetona y el cloroformo, se forma un enlace de hidrógeno entre el átomo de hidrógeno del
+cloroformo y el átomo de oxígeno de la acetona, un enlace que no tiene ninguno de los dos líquidos
+puros.
+
+Aunque esta imagen de las atracciones explica muchas mezclas, no lo explica todo en el caso del
+etanol y el agua. Ambos son líquidos con enlaces de hidrógeno, y la disposición de unas moléculas
+alrededor de otras cambia al mezclarlas, así que el signo de la desviación no dice por sí solo qué
+atracciones son más fuertes. Una desviación positiva
+suficientemente grande da al etanol y al agua una mezcla que hierve a una temperatura más baja que
+cualquiera de los dos líquidos puros, y la destilación ordinaria no puede pasar de esa composición.

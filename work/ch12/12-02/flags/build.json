@@ -1,0 +1,73 @@
+{
+  "checker": "build",
+  "section": "12.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "2148fd21c49a01c9e2199ece8b7fb8e4c4fc341a6f73912ac8f5ee51d8f5a0a1",
+    "spec/style_guide.md": "4c262089ffeca8561ea4b69a81978f702e658eebd32a4b212d777693ea5190ce",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "65d0986ccb1a77c7dd8999b41d99dee633aab5881d597dca7c5fb96fbf9650bf",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch12/12-02/packet.md": "c756ab0c3d9dd83adb2a93e5d3c2e73c74eff873c7088f49ac781b90227c0a7e",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a",
+    "work/prompts/checker_common_v4.md": "a75fd9395ac28cca76b24aefa0a4ae8e730de72a960cde6ce156f7f285fd94b2"
+  },
+  "build_summary": {
+    "print": "The writer's PDF (01:08) was stale: its log ended with 'Label(s) may have changed', and the solutions and script were edited at 00:58, during that build. Rebuilt once with .\\build_print.ps1 (01:25 to 01:51, 26 min). New log has no 'Label(s) may have changed', no undefined or multiply defined references. veraPDF 1.30.4 --flavour ua2: PASS. Both figures carry alt text plus long description as /Alt on their /Figure structure elements. column_gaps.py, printed pages 174-180: 0 columns over 10%.",
+    "html": "Build (01:21:54) is newer than every section source (ch12_02.tex 00:23, _practice 23:38 on Nov 13, _solutions 00:58, ch12_02.py 00:58); not rebuilt. compute/out/ch12_02.tex and the figure files were rewritten at 01:24 by a rerun of the script, after the HTML build; the CSVs are byte-identical to the HTML copies and the SVGs are identical apart from matplotlib's date and ids. axe-core 4.14 with FILTER /^(Ch12\\.S2|Ch12|Ch12\\.Sx\\d+|Chx\\d+(\\.Sx\\d+)?|idx)\\.html$/: 17 pages, 68 runs (320 px and 1000 px, details closed and open), 0 violations, 0 pages overflowing at 320 px. At 320 px no math, table, figure or image on Ch12.S2.html is wider than its container. Ch12.S2.html: 252 math elements, all with alttext; all cross-references resolve (Eq. 12.1-12.5, Figures 12.1-12.2, Derivation 12.1, Example 12.1, P12.3, P12.4, C12.1, C12.3, Sections 1.2, 1.4, 2.5, 10.1, 10.3, 11.1, 11.2, 12.1); headings nest h1 > h2 > h3.",
+    "figures": "Both figures checked as PDF (rendered at 300-900 dpi), as SVG in the browser and on the printed page. Fonts in the figure PDFs: ArialMT and Arial-ItalicMT, TrueType (Type0), no STIX, no plus-minus glyph. Palette and dash patterns match spec §3 in both (garnet solid, steel blue dashed, dark gold dash-dot; guides #565554 dotted). Figure 12.1 has no overlaps. Figure 12.2 has the two label collisions in B1 and B2. Long descriptions are 116 and 136 words, values through \\val from the script, literal Unicode; HTML details hold the long description, a data table with a marked header row in a focusable, labeled scroll region, and a CSV download link."
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "compute/ch12/ch12_02.py",
+      "line": 456,
+      "quote": "ax.text(1.4e-8, tg * 1.6, lab, color=SLATE, ha=\"left\", va=\"bottom\", fontsize=7)",
+      "problem": "In Figure 12.2 the guide label \"1 h\" starts right at the inward tick mark of 10^4 on the y axis, so the tick runs into the \"1\" (PDF and SVG). PDF text bbox of \"1 h\" starts at x = 35.2 pt, with the tick ending at the same place; at 900 dpi the tick visibly touches the label. \"1 year\" clears the 10^7 tick only because it sits higher above its line.",
+      "rule": "figures_and_accessibility.md §3 (labels must not overlap curves, each other or the axes)",
+      "suggested_fix": "Start the long-time guide labels a little further right (for example x = 2.5e-8 instead of 1.4e-8), or raise them slightly above their lines so they clear the tick marks.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "compute/ch12/ch12_02.py",
+      "line": 479,
+      "quote": "ax.set_yticks([1e-8, 1e-5, 1e-2, 1e1, 1e4, 1e7, 1e10])",
+      "problem": "In Figure 12.2 the lowest y tick label \"10^-8\" and the first x tick label \"10 nm\" crowd into each other at the lower-left corner: in the PDF their text boxes overlap (\"10\" of 10^-8 spans x 13.4-22.3 pt, y 171.8-180.7 pt; \"10 nm\" spans x 21.8-44.0 pt, y 176.7-185.7 pt), and on the page and in the SVG the two read as one cluster, \"10 10 nm\".",
+      "rule": "figures_and_accessibility.md §3 (labels must not overlap each other or the axes)",
+      "suggested_fix": "Drop the 1e-8 y tick (start the ticks at 1e-5, or use ticks 1e-7, 1e-4, ... 1e10), or increase the x tick label padding (ax.tick_params(axis=\"x\", pad=5)); then render and look again.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "compute/ch12/ch12_02.py",
+      "line": 491,
+      "quote": "wtr.writerow([f\"{xx:.0e}\"] + [f\"{xx ** 2 / (2 * D_):.2e}\" for _, D_, _, _ in SERIES])",
+      "problem": "The HTML data table of Figure 12.2, built from the CSV, shows programming-style exponents (\"1e-08\", \"1.52e-07\", \"1.85e+10\"), which screen readers read as letters and digits and which many students will not recognize as 1.52 × 10^-7.",
+      "rule": "figures_and_accessibility.md §5 (long description and data readable by every reader)",
+      "suggested_fix": "Low priority. For example, give the distance column in the units the figure's ticks use (\"x\" as 10 nm, 20 nm, 100 nm, 1 µm, ...) and the times with sig() in plain decimals where they are short; or have the HTML postprocessor show e-notation as × 10^n. A chapter-level choice, since other sections' CSVs may do the same.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B4",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "compute/ch12/ch12_02.py",
+      "line": 429,
+      "quote": "Graph of three bell-shaped concentration profiles of oxygen in water: from 0.01 to 1 s the bell widens about threefold per tenfold time while its peak falls.",
+      "problem": "The alt text of Figure 12.1 is 158 characters, a little over the about-150 limit (Figure 12.2's is 149).",
+      "rule": "figures_and_accessibility.md §5 (alt text at most about 150 characters)",
+      "suggested_fix": "Drop \"concentration\": \"Graph of three bell-shaped profiles of oxygen in water: ...\" (144 characters).",
+      "confidence": "high"
+    }
+  ]
+}

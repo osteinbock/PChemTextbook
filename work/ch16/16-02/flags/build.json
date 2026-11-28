@@ -1,0 +1,38 @@
+{
+  "checker": "build",
+  "section": "16.2",
+  "rule_hashes": {
+    "CLAUDE.md": "EA0805EDDD3ECAD8F23B5AEBCAA4F69F97E7DF991E2717A16AADA5FDC4ECCDA7",
+    "spec/voice_textbook.md": "B3CCDFD48E042615EEF2FAA222FBB4D0B6E6C8F1B4F92A747FA56370D7DC041D",
+    "spec/style_guide.md": "C48F883626382B81973FBA4DE4A6002372A11A9CE515AA7F87FE5E88E0A3BA37",
+    "spec/formatting.md": "8C8D3294F5BD2EB170F8ACF4DAEB7E68C73CFD4A1BBA267472C322FCA58B44ED",
+    "spec/notation.md": "4535883AFCBE83FF626007D39C864A941368CCBBF77B3EECB60E344259043E4D",
+    "spec/figures_and_accessibility.md": "4BB1E6F654D03FB2D1864D9CDAC101280EDAEBC4A5BBA06533EEC51B60EF408A",
+    "agents/checker_build.md": "366E13353647409FB8205D3693F4AC5AB1A1A3F316EB63458C995FF2C5334519"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "notation",
+      "severity": "error",
+      "file": "sandboxes/s162/src/ch16_02.tex",
+      "line": 29,
+      "quote": "We write vectors in bold italic type, $\\boldsymbol{a}$, and draw them as arrows; the length of the arrow is the size of the vector, written $a$ or $|\\boldsymbol{a}|$.",
+      "problem": "Every vector in the print edition is plain italic, identical to the scalar of the same letter. The section uses \\boldsymbol 74 times (ch16_02.tex 49, _practice.tex 12, _solutions.tex 13); under unicode-math it falls back to the regular math font (book_print.log lines 2459-2469: 'Font shape TU/texgyretermes-math.otf(1)/b/n undefined'). PDF text layer of pages 12-23: zero bold math letters; a, b, r, p, L are U+1D44E, U+1D44F, U+1D45F, U+1D45D, U+1D43F (MATHEMATICAL ITALIC), and the PDF's MathML (book_print-luamml-mathml.html) has no bold variant either. So the print reads 'written a or |a|' for vector and length alike, and Eq. 16.2 reads 'L = r × p'. The HTML edition is right (MathML U+1D482, U+1D483, U+1D46B, U+1D493, U+1D491, bold italic, on Ch16.S2, Ch16.Sx2 and the solutions page).",
+      "rule": "notation.md §1 (vectors bold italic, always through \\vect{}, never \\boldsymbol)",
+      "suggested_fix": "Replace every \\boldsymbol{...} by \\vect{...} in ch16_02.tex, ch16_02_practice.tex and ch16_02_solutions.tex (opchem-print.sty now defines \\vect as \\symbfit; opchemhtml.sty.ltxml maps \\vect to \\boldsymbol, so the HTML stays as it is), then rebuild the print edition and check the text layer for U+1D482-range letters. This replaces the writer's request to redefine \\boldsymbol.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s162/compute/ch16/ch16_02.py",
+      "quote": "Component perpendicular to the axis, in units of ħ",
+      "problem": "Figure 16.2's horizontal axis label has no quantity-calculus form, while its vertical label does ('Component along the axis, L_z/ħ'); the two axes of one plot read differently.",
+      "rule": "figures_and_accessibility.md §3 (axis labels in quantity-calculus form with the name spelled out)",
+      "suggested_fix": "Optional, editor's call: leave as is (no symbol for the perpendicular component exists in notation.md, and none should be invented), or word both labels alike.",
+      "confidence": "low"
+    }
+  ]
+}

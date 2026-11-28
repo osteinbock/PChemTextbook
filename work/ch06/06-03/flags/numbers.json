@@ -1,0 +1,149 @@
+{
+  "checker": "numbers",
+  "section": "6.3",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8 (first 16 hex digits of SHA-256)",
+    "spec/voice_textbook.md": "c242c0a5c0e9f099",
+    "spec/style_guide.md": "f509b7da681d6e27",
+    "spec/formatting.md": "13178699cb3dcd9c",
+    "spec/notation.md": "7ce46e3172372278",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2",
+    "agents/README.md": "6b4a2f7b0c226f13",
+    "agents/checker_numbers.md": "8c4424b43e9d5a13",
+    "agents/flag_schema.json": "68668c2407e70d56"
+  },
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s63/src/ch06_03_exercises.tex",
+      "line": 19,
+      "quote": "Benzene boils at \\SI{\\val{s63-e4-Tb}}{\\kelvin} under \\SI{\\val{s63-atm-bar}}{\\bar}.",
+      "problem": "E4 prints benzene's normal boiling point as 353.3 K and its enthalpy of vaporization there as 30.72 kJ/mol (solution, s63-e4-Hbp), from species.C6H6.dHvap (Majer and Svoboda). Sections 3.1 and 4.2 print 353.22 K and 30.75 kJ/mol (s31-tab-bz-Tb, s31-tab-bz-dvap, s42-tr-bz-Tb, s42-tr-bz-dH), because the Chapter 4 editor (chapter flag C6) moved benzene to species.C6H6.saturation_enthalpies so that both chapters agree. The script's Trouton mean (organic('C6H6'), line 555) also uses the old entry: 85.652 against Section 4.2's 85.670. Both print 85.7, so the mean is only a method mismatch.",
+      "rule": "packet section 5 (values Chapters 3 and 4 printed are recomputed in the same way); CLAUDE.md hard rule 1",
+      "suggested_fix": "In compute/ch06/ch06_03.py, take benzene's Tb and dvapH from the 1.01325 bar row of species.C6H6.saturation_enthalpies, with Tb to two decimals (353.22 K, 30.75 kJ/mol), and use that benzene value in the Trouton mean, as ch04_02.py does. For a consistent pair, consider the 298.15 K row of the same key for s63-e4-H298 (33.86 instead of Majer-Svoboda's 33.92). Rerun; e4-H, e4-x, e4-p and e4-pct may shift slightly.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s63/src/ch06_03.tex",
+      "line": 266,
+      "quote": "Because the plot treats the vapor as ideal, the enthalpy it gives comes out slightly high, by about the \\val{s63-bp-idpct}\\% found above for water at its boiling point.",
+      "problem": "The 1.6% is the vapor's nonideality at 373 K only. For the 275-370 K fit of the preceding sentences it overstates the bias about fourfold. I fitted the same rows twice, once to the measured ln p and once to the ln p that the measured dvapH(T) gives with an ideal vapor and no liquid volume. The fitted enthalpy (43.29 kJ/mol) is 0.42% above the ideal-vapor fit (43.11 kJ/mol), not 1.6%.",
+      "rule": "style_guide.md section 4 (every claim carries the right number); CLAUDE.md hard rule 1",
+      "suggested_fix": "Compute the bias of this fit in the script (integrate -dvapH(T)/R d(1/T) over the fitted rows, fit it the same way, compare the slopes) and print it, or say 'by less than the 1.6% found above for water at its boiling point'.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s63/src/ch06_03_solutions.tex",
+      "line": 80,
+      "quote": "$x=\\val{s63-p1-b2-x}$ and $p^*=\\SI{\\val{s63-p1-pb2}}{\\bar}$, \\val{s63-p1-pb2-pct}\\% off, at the",
+      "problem": "s63-p1-pb2-pct is '-22' and is set in text mode, so the print shows a hyphen, not a minus sign. A signed percentage followed by 'off' also reads oddly; part (a) of the same solution uses an unsigned value with 'too high'.",
+      "rule": "formatting.md section 7 (negative values use a true minus sign, math mode)",
+      "suggested_fix": "Print the magnitude (abs in the script, sig 2: '22') and write '22% too low', in parallel with '6.9% too high' in part (a).",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s63/src/ch06_03_exercises.tex",
+      "line": 30,
+      "quote": "Canning guides allow a pressure canner to run at up to \\val{s63-e6-psi}~psi above the atmosphere, which is \\SI{\\val{s63-e6-pg}}{\\bar}. ... compare it with the \\val{s63-e6-F}\\,\\textdegree F that the guides give for this pressure.",
+      "problem": "On p. 1-8 the USDA guide (checked in the PDF served by nchfp.uga.edu, PDF page 8) says only that 240 to 250 degF is 'attainable with pressure canners operated at 10 to 15 PSIG'. It does not pair 250 degF with 15 psi, and it says nothing about what canners are allowed. The 10.5 psi / 240 degF row (p. 1-19) is verbatim and correct. The registry entry's conditions already call the 15 psi row a pairing of the range ends, but the exercise presents it as a stated value.",
+      "rule": "checker_numbers.md (a value whose source does not support it as worded)",
+      "suggested_fix": "Word it as the source does: 'Canning guides give 240 to 250 degF for canners run at 10 to 15 psi above the atmosphere. Estimate the steam temperature at 15 psi and compare it with the upper end of that range.' Keep the solution's numbers.",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s63/src/ch06_03.tex",
+      "line": 325,
+      "quote": "canning guides give \\val{s63-yt-F}\\,\\textdegree F, which is \\SI{\\val{s63-yt-FK}}{\\kelvin}]",
+      "problem": "240 degF and 250 degF are given to the whole degree (1 degF = 0.56 K), but they are printed in kelvin to 0.1 K (388.7 K, 394.3 K; also s63-e6-FK in the E6 solution). The comparison with the 389.1 K estimate then suggests a precision the guide does not have.",
+      "rule": "formatting.md section 7 (a converted temperature keeps the precision of its input); style_guide.md section 4",
+      "suggested_fix": "Print fx(TF, 0): 389 K and 394 K.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s63/src/ch06_03.tex",
+      "line": 322,
+      "quote": "with its gauge showing \\val{s63-yt-psi}~psi, a pressure of \\SI{\\val{s63-yt-pg}}{\\bar} above that of the atmosphere",
+      "problem": "10.5 psi has three significant figures, but its conversion prints four (0.7239 bar). The same happens in E6, where 15 psi becomes 1.034 bar (script line 416, sig(..., 4)).",
+      "rule": "checker_numbers.md (results not more precise than inputs); style_guide.md section 4",
+      "suggested_fix": "Use sig(..., 3) for s63-yt-pg (0.724 bar). For 15 psi, either say that the gauge settings are nominal values taken as exact, or print 1.03 bar.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s63/src/ch06_03.tex",
+      "line": 148,
+      "quote": "its melting line rises by \\SI{\\val{s63-co2-mslope}}{\\bar} per kelvin at its triple point",
+      "problem": "46.76 bar/K is printed to four figures, but the Span-Wagner melting equation it comes from fits the data to within 1.5% between T_t and 225 K (registry uncertainty). In E1, the straight-line estimate (218.62 K) and the full equation (218.60 K) are compared to 0.01 K, below that uncertainty.",
+      "rule": "style_guide.md section 4 (values with their stated precision)",
+      "suggested_fix": "Print the slope to three figures (46.8 bar/K) and the E1 temperatures to 0.1 K, or leave it as it is if four figures are wanted only to show that the two routes agree.",
+      "confidence": "low"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s63/compute/ch06/ch06_03.py",
+      "line": 366,
+      "quote": "The points follow the line closely near the boiling point and lie slightly below it toward both ends.",
+      "problem": "The long description says 'slightly below' and then quotes departures of 15%, 16% and 27% at 645 K, 298.15 K and the triple point. The main text says the same points fall below the line 'by 16%' and 'by 15%'.",
+      "rule": "style_guide.md section 4 (never replace a number with 'small')",
+      "suggested_fix": "Drop 'slightly': 'and lie below it toward both ends'.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N9",
+      "category": "notation",
+      "severity": "should-fix",
+      "file": "sandboxes/s63/src/ch06_03_solutions.tex",
+      "line": 90,
+      "quote": "$mg/A=\\SI{\\val{s63-sk-m}}{\\kilo\\gram}\\times",
+      "problem": "Outside my categories. The P2 solution writes the skater's mass and the blade's contact area as m and A. The packet (section 4) says that A is the Helmholtz energy only and that the contact area is written in words. The writer note says the mass and area are written in words, but this line uses symbols.",
+      "rule": "packet section 4 (collisions); notation.md section 8",
+      "suggested_fix": "'The pressure above the atmosphere is the skater's weight divided by the contact area, 70 kg x 9.807 m s^-2 / 0.50 cm^2 = 14 MPa' (all through \\val).",
+      "confidence": "high"
+    },
+    {
+      "id": "N10",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/src/ch04_02.tex",
+      "line": 263,
+      "quote": "into a vapor that fills about \\SI{\\val{s42-w-Vvap}}{\\litre} per mole at \\val{s42-atm}~atm",
+      "problem": "Cross-chapter consistency, for the chapter reader, not an error in 6.3. Section 4.2 says water vapor at the normal boiling point fills about 30.6 L/mol, which is the ideal-gas value. Section 6.3 (line 167) prints the true value, 30.14 L/mol, and calls 30.62 L/mol the ideal-gas value that is 1.6% too large.",
+      "rule": "packet section 5 (values the earlier chapters printed)",
+      "suggested_fix": "None needed in 6.3. The chapter reader may want Section 4.2 to say 30.1 L or to call 30.6 L the ideal-gas value.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N11",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s63/compute/ch06/ch06_03.py",
+      "line": 466,
+      "quote": "sk_p = F(\"70\") * F(s_g) / (F(\"1.0\") * 1e-4)                     # Pa",
+      "problem": "The chosen skater values are stated twice: as SK_M and SK_A (lines 461-462) and as the string literals '70' and '1.0' (lines 463-466, 618). The pressure uses the literals, while s63-pond-m uses SK_A. A later edit to one copy would make the printed blade area and the computed values disagree. The text correctly states both values as 'typical round values'.",
+      "rule": "CLAUDE.md hard rule 1 (one source for each number)",
+      "suggested_fix": "Define the printed strings once (s_m = '70', s_A = '1.0', s_A2 = '0.50') and compute every skater value from them.",
+      "confidence": "high"
+    }
+  ]
+}

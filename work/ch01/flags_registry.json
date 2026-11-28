@@ -1,0 +1,87 @@
+{
+  "checker": "numbers",
+  "section": "registry ch01, 2.4, 2.5",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/formatting.md": "006a8a4968794bdffbe0e966f376123f807ae0300829a23365e72a6803da90df",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_numbers.md": "8c4424b43e9d5a13994bd40177ac9f124cceb39339e5df25a81149754eefcc6d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb"
+  },
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "species.N2.low_pressure_isotherms; species.Ar.low_pressure_isotherms (derived Boyle temperatures in work/ch01/registry_values.md)",
+      "quote": "Boyle temperature by linear interpolation where B = 0: **N2 328.0 K**, **Ar 408.5 K**.",
+      "problem": "The B(T) values reproduce exactly, but linear interpolation across the 50 K gap ignores the curvature of B(T) and puts both Boyle temperatures about 3 K too high. The same NIST equations of state on a 1 K grid give 324.8 K (N2) and 405.6 K (Ar). An independent ab initio B(T) correlation for N2 (Hellmann, Garberoglio and Harvey 2026, arXiv 2607.24634, Eq. 15 and Table 2) gives 325.8 K. Printed to 0.1 K, 328.0 K claims an accuracy it does not have.",
+      "rule": "formatting.md §7 (significant figures follow from the inputs); checker_numbers.md (derived values must be supported)",
+      "suggested_fix": "Add WebBook isotherms near B = 0 (for example 320-330 K for N2 and 400-410 K for Ar, 1 K steps) or interpolate with a quadratic through three points, and report whole kelvins (about 325 K and 406 K). Readers may know the often quoted values of about 327 K (N2) and 411 K (Ar). Those come from older data, so the text should use the registry values and not mix sources.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "species.N2.jt_isobar_1bar; species.H2.jt_isobar_1bar; species.He.jt_isobar_1bar (derived inversion temperatures in work/ch02/registry_values_2.4-2.5.md)",
+      "quote": "**N2 607.33 K, H2 200.55 K, He 45.35 K.**",
+      "problem": "All three values reproduce from the stored rows, and the rows match NIST exactly. The N2 value differs from the often quoted 621 K because of better data, not an error. An independent ab initio B(T) for N2 (arXiv 2607.24634) puts T dB/dT = B at 607.5 K, and the NIST EOS gives 607.9 K at 0.001 bar. The 621 K and about 40 K (He) values quoted in older tables come from older data. Two smaller points: (1) the maximum inversion temperature is defined at p -> 0, where NIST gives 607.9 K (N2), 200.8 K (H2) and 45.7 K (He); the 1 bar values are 0.3-0.6 K lower. (2) Linear interpolation over 10 K changes the result by about 0.04 K against a 1 K grid (607.29, 200.52, 45.32 K), so the second decimal is not meaningful.",
+      "rule": "formatting.md §7 (significant figures)",
+      "suggested_fix": "Round to whole kelvins (607 K, 201 K, 45 K) or to 0.1 K at most. Say whether the value is at 1 bar or the zero-pressure limit. If the text mentions the familiar 621 K, a single clause can say that modern data give 608 K.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "species.H2O.liquid_density_isotherm_298K; species.C6H6.liquid_density_isotherm_298K (derived kappa_T and pi_T)",
+      "quote": "| water | 2.57261e-4 | 4.52438e-5 | 4.52438e-10 | 1694.3 |  /  | benzene | 1.20553e-3 | 9.62026e-5 | 9.62026e-10 | 3735.2 |",
+      "problem": "The derivation reproduces digit for digit, but the precision is overstated. kappa_T comes from a density difference of 0.002504 mol L-1 (water) and 0.001076 mol L-1 (benzene) between 8-digit values that resolve 1e-6 mol L-1. That makes kappa_T good to about 4 significant figures for water and 3 for benzene, not 6. pi_T inherits the same limit. alpha (Delta rho of about 0.027-0.028 mol L-1) is fine to 4-5 figures.",
+      "rule": "formatting.md §7 (significant figures follow from the inputs)",
+      "suggested_fix": "Have the compute script round kappa_T to 3 significant figures (benzene) and 4 (water), and pi_T to match. Alternatively, query a wider pressure span (for example 1-11 bar) so the difference carries more digits.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "materials.dry_air.gamma",
+      "quote": "\"value\": 1.4,",
+      "problem": "The U.S. Standard Atmosphere 1976 (p. 4) gives the adopted value as 1.400, four significant figures. JSON drops the trailing zeros, and unlike the critical-constant entries this entry has no 'printed' field, so a compute script cannot recover the stated precision.",
+      "rule": "formatting.md §7 (trailing zeros count as significant)",
+      "suggested_fix": "Add \"printed\": \"1.400\" as for the Tc, pc and rhoc entries.",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "standards.T_triple_water",
+      "quote": "\"source\": \"definition: assigned value of the triple point of water, International Temperature Scale of 1990 (ITS-90), Table 1",
+      "problem": "The value 273.16 K is correct, and it is exact within ITS-90 as the entry says. Since 2019, however, the kelvin is defined through k_B, and the thermodynamic triple-point temperature is a measured quantity: 273.16 K with relative standard uncertainty 3.7e-7 (SI Brochure 9th ed., p. 129, the page already cited for T_celsius_zero). Labeling it 'definition' could lead the book to call it exact by definition.",
+      "suggested_fix": "Keep the value. Change 'definition:' to 'ITS-90 defining fixed point:' and add a note citing the SI Brochure 9th ed., p. 129, on its status since 2019.",
+      "confidence": "high"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "materials.dry_air.composition",
+      "quote": "mean molar mass M = sum x_i M_i (USSA 1976 Eq. 21); with the WebBook molar masses of N2, O2, Ar and CO2 this gives 28.9639 g mol-1",
+      "problem": "USSA Eq. 21 divides by the sum of F_i. The 28.9639 g mol-1 is the sum over the four main components without normalization (their x_i sum to 0.99997); normalized, the same data give 28.9648 g mol-1. The notes do normalize Cp,m(air) (sum x_i Cp,m,i / sum x_i), so the two derived air properties use different conventions. The effect is 0.003%, but a script that follows the 'derive' text will not get the stated number.",
+      "suggested_fix": "Pick one convention (normalized, as in Eq. 21) for both M and Cp,m of air and restate the derived M as 28.9648 g mol-1. Or simply use the stored M0 = 28.9644 g mol-1.",
+      "confidence": "high"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "species.N2.isotherm_300K; species.CH4.isotherm_300K; species.CO2.isotherm_320K",
+      "quote": "{\"p\": 25.0, \"rho\": 1.0054294, \"phase\": \"vapor\"}",
+      "problem": "All densities match NIST. The phase labels, though, follow NIST's convention, which calls any state above Tc but below pc 'vapor' (N2 and CH4 at 300 K up to 25 bar; CO2 at 320 K up to 50 bar). NIST also lists the first point above pc three times (vapor, supercritical, supercritical), and the registry keeps one row labeled 'supercritical'. A table or figure that prints these labels would call N2 at 300 K (2.4 Tc) a vapor, next to He at 25 bar labeled 'supercritical'.",
+      "suggested_fix": "Add a note to these entries that the phase labels are NIST's: above Tc, NIST calls a state 'vapor' when p < pc. Compute scripts should not print the phase column for T > Tc without explaining it.",
+      "confidence": "medium"
+    }
+  ]
+}

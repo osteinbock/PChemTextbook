@@ -1,0 +1,96 @@
+{
+  "checker": "science",
+  "section": "3.1",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "c242c0a5c0e9f09982d0f3472698ebb381ab8918e61cfdbc6fc9609693a0289e",
+    "spec/style_guide.md": "f509b7da681d6e27c1fabf72bbe6b6095e60e4c6435c8eeda2dd7735cb86a0ea",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch03/03-01/packet.md": "81dd54afc7fa7c28cf9f176d73b16ae5155a25d732b2a68e9d0ad4ea6c478d11",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb"
+  },
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "error",
+      "file": "sandboxes/s31/src/ch03_01_exercises.tex",
+      "line": 42,
+      "quote": "(a) Calculate the heat that the cooling system must remove for every \\SI{\\val{s31-p2-m}}{\\kilo\\gram} of glucose fermented, if the broth is to stay at constant temperature.",
+      "problem": "The solution (ch03_01_solutions.tex line 62, \"Each mole releases \\SI{\\val{s31-ferm}}{\\kilo\\joule} at constant pressure\") uses the standard reaction enthalpy for solid glucose turning into pure liquid ethanol, but in a fermenter glucose and ethanol are dissolved in water. With literature enthalpies of solution (alpha-D-glucose about +11 kJ/mol, ethanol at infinite dilution about -10 kJ/mol each), the reaction in the broth releases about 100 kJ/mol, roughly 45 percent more, so the printed cooling load (387 kJ per kg) is about 560 kJ per kg in reality. The section itself teaches that the physical states fix the reaction enthalpy, so this teaches the student the wrong heat load.",
+      "rule": "checker_science.md (right equation for the situation); style_guide.md §4 (state an approximation's condition)",
+      "suggested_fix": "Either state the condition in the problem (\"treat the glucose as the solid and the ethanol as the pure liquid, neglecting the enthalpies of dissolving them\") and in the solution, or ask for the standard value per kilogram rather than for the cooling load of the broth. Enthalpies of solution are not in the registry; if the editor wants the real load, they must be added with sources.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s31/src/ch03_01.tex",
+      "line": 266,
+      "quote": "in a slow reaction in a dilute broth whose heat is hard to measure directly. Calculate its standard reaction enthalpy",
+      "problem": "Read together, the sentence suggests that the computed standard value (solid glucose to pure liquid ethanol) is the heat of the reaction in the broth, which differs by the enthalpies of dissolving glucose and ethanol (see S1). The calculation itself is correct.",
+      "suggested_fix": "Keep the motivation but avoid equating the two, for example \"Its heat in a dilute broth is hard to measure directly. Calculate the standard reaction enthalpy, for solid glucose and pure liquid ethanol, at ...\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s31/src/ch03_01.tex",
+      "line": 4,
+      "quote": "\\keyidea{Enthalpy changes refer to substances in standard states;",
+      "problem": "As a general statement this is wrong: an enthalpy change can refer to any conditions, and the section's own Table 3.1 lists enthalpies of vaporization that, as line 113 says, \"hold where liquid and vapor coexist, not in standard states\". The Key idea also feeds the chapter summary, where it will be read without the section.",
+      "suggested_fix": "\"Tabulated enthalpy changes refer to substances in agreed standard states; ...\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s31/src/ch03_01.tex",
+      "line": 165,
+      "quote": "Dry ice hence keeps biological samples frozen during shipping",
+      "problem": "\"Hence\" makes the larger enthalpy per kilogram the reason dry ice keeps samples frozen. The reason is its sublimation temperature, 195 K; water ice at 273 K cannot keep a sample frozen whatever its enthalpy of fusion. The enthalpy per kilogram decides how long a given mass of coolant lasts.",
+      "suggested_fix": "For example: \"A kilogram of dry ice hence absorbs more heat than a kilogram of melting ice, and at \\SI{\\val{s31-co2-T}}{\\kelvin} it keeps biological samples frozen during shipping; ...\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S5",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s31/src/ch03_01.tex",
+      "line": 25,
+      "quote": "This state is hypothetical, because the enthalpy of a real gas depends slightly on pressure (Section~\\ref{sec-ch02-dependence}), but the difference is small;",
+      "problem": "The causal link is slightly off: the state is hypothetical because no real gas behaves ideally at p°. The pressure dependence of the enthalpy of a real gas is what makes its enthalpy differ from the ideal-gas value (the 6 J/mol that follows), not why the state is hypothetical.",
+      "suggested_fix": "\"This state is hypothetical, because no real gas behaves ideally at $p^\\circ$. Since the enthalpy of a real gas depends slightly on pressure (Section~\\ref{sec-ch02-dependence}), its enthalpy differs from the ideal-gas value, but the difference is small; ...\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s31/src/ch03_01.tex",
+      "line": 234,
+      "quote": "A spark sets the same mixture off at once.",
+      "problem": "Only mixtures within the flammability limits (roughly 5 to 15 percent methane in air) ignite from a spark; \"a mixture of methane and air\" in general does not. Minor, but stated as a general fact.",
+      "suggested_fix": "\"A spark sets off a mixture in the right proportions at once.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S7",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s31/src/ch03_01_exercises.tex",
+      "line": 16,
+      "quote": "In a frost-free freezer, ice sublimes slowly from uncovered food. Use the enthalpies of fusion and vaporization of water at its triple point (Figure~\\ref{fig-ch03-trn-levels}) to calculate the heat needed to sublime \\SI{\\val{s31-e3-m}}{\\gram} of ice at that temperature.",
+      "problem": "A freezer runs near 255 K, not at the triple point (273.16 K). The exercise is self-consistent (\"at that temperature\"), but the context invites the student to take the answer as the heat at freezer temperature, which the section itself warns against (\"Every transition enthalpy belongs to a temperature\").",
+      "suggested_fix": "Either say that the triple-point values serve as an estimate for the colder freezer, or choose a context at 273 K (for example frost subliming from a surface near 0 °C).",
+      "confidence": "low"
+    }
+  ]
+}

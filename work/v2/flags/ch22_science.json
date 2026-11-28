@@ -1,0 +1,89 @@
+{
+  "checker": "science",
+  "section": "Chapter 22 (version 2 diff against v1.0, sandbox sandboxes/v2c22)",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06",
+    "spec/voice_textbook.md": "b3ccdfd48e042615",
+    "spec/style_guide.md": "05672ad60e3a7705",
+    "spec/formatting.md": "cac7f46d71128147",
+    "spec/notation.md": "9dbec84246290b16",
+    "spec/figures_and_accessibility.md": "f0953a02d23e0c7a",
+    "agents/checker_science.md": "7fd4ff72a944d016",
+    "work/v2/prompts/checkers.md": "4210bccad23f3099",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05"
+  },
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c22/src/ch22_05.tex",
+      "line": 301,
+      "quote": "its emission peaks in the infrared, near \\SI{\\val{s225-pk-wn}}{\\per\\centi\\metre}, a wavelength of \\SI{\\val{s225-pk-wn-um}}{\\micro\\metre}",
+      "problem": "The OS [125] rewrite now states the peak (565 cm^-1, 17.7 um) as a fact before saying per what it is measured. Read as written, the emission peaks at a wavelength of 17.7 um, and two sentences later Wien's law puts the peak per unit wavelength at 10.06 um. The next paragraph has to correct the first sentence. In v1 the peak came only after the per-wavenumber form was set up.",
+      "rule": "checker_science.md (true as stated)",
+      "suggested_fix": "\"and its emission per unit wavenumber peaks in the infrared, near 565 cm^-1, a wavelength of 17.7 um.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c22/src/ch22_02.tex",
+      "line": 381,
+      "quote": "Each polar molecule has its own comb of lines,",
+      "problem": "PC-185 now limits the even comb to linear molecules (Key idea and lead). This sentence is in the In practice box that the same edit changed (PC-672), and it still gives every polar molecule a comb, although most interstellar molecules (NH3, H2CO, CH3OH) are nonlinear and have no comb.",
+      "rule": "checkers.md (e): untouched text that a change now contradicts",
+      "suggested_fix": "\"Each polar molecule has its own pattern of lines, which identifies it.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c22/src/ch22_03_solutions.tex",
+      "line": 100,
+      "quote": "The triangle under it has the area $\\frac{1}{2}\\times\\val{s223-c1-b}\\times\\val{s223-c1-x0}$ ${}={}$\\val{s223-c1-area}",
+      "problem": "The PC-031 guard digits make the arithmetic that the solution prints disagree with its result in the last digit. 1/2 x 557.09 x 101.7 = 28,328, which a student rounds to 28,330, but the solution prints 28,320. The same happens in C22.8(b), lines 116 and 121: 2990.95 x 0.71720 = 2145.11 but the solution prints 2145.12, and 2 x 2145.12 - 6 x 27.169 = 4127.23 but it prints 4127.22. In v1 the shown steps and the results agreed. The new values are correct, as formatting.md section 7 requires.",
+      "rule": "formatting.md section 7 (full precision, rounded once); student-visible consistency",
+      "suggested_fix": "For C22.7, write the area as $b^2/2|m|$ = 557.09^2/(2 x 5.480), which gives 28,320 from the printed numbers, or print x0 as 101.66. For C22.8(b), print rho to six figures, or add \"(carried at full precision)\" once. Numbers checker to confirm.",
+      "confidence": "high"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c22/src/ch22_03.tex",
+      "line": 432,
+      "quote": "\\frac{D_0}{hc}&\\approx\\int_0^{-b/m}\\Delta\\tilde{G}\\,\\mathrm{d}(v+\\tfrac{1}{2})",
+      "problem": "The new PC-301 sentence after this display says the area is exact for spacings on a straight line, which is the derivation's own stated assumption. The display and the Morse display at line 443 still write approximately equal. Checked numerically: for linear spacings the area equals D_e/hc - G(0) exactly, so the new sentence is right and the approximation sign now contradicts it.",
+      "rule": "checkers.md (e)",
+      "suggested_fix": "Write = in both displays, or say \"For real levels, which only approximately follow a straight line, the error lies in the line itself\" and keep the approximation sign.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S5",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c22/src/ch22_02.tex",
+      "line": 356,
+      "quote": "is proportional to $(J+1)/(2J+1)$ for the line $J+1\\leftarrow J$ and changes only slowly with $J$.",
+      "problem": "The factor is 1 for the first line and 0.667 for the second, then 0.60, 0.57 and so on toward 1/2. It changes slowly only from the second line on, so \"changes only slowly with J\" understates the drop of one third between the first two lines.",
+      "rule": "checker_science.md (true as stated)",
+      "suggested_fix": "\"…and falls from 1 for the first line toward 1/2 at high J.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c22/src/ch22_04.tex",
+      "line": 5,
+      "quote": "splits the infrared band of a diatomic molecule into P and R branches",
+      "problem": "PC-642 narrowed the claim to diatomic molecules, but the rule that excludes the Q branch holds for molecules like HCl (closed shell, no electronic angular momentum), as the text itself says at line 56. NO, which P22.13 uses, has a Q branch in its infrared fundamental. This is minor at the level of a Key idea.",
+      "rule": "checker_science.md (conditions stated)",
+      "suggested_fix": "\"splits the infrared band of a diatomic molecule such as HCl into P and R branches\" (stays under 30 words), or leave it as it is.",
+      "confidence": "low"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "checker": "build",
+  "section": "23.3",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2",
+    "spec/formatting.md": "ce643c2e2a1f3d7f",
+    "spec/notation.md": "4535883afcbe83ff",
+    "spec/style_guide.md": "c48f883626382b81",
+    "spec/voice_textbook.md": "b3ccdfd48e042615",
+    "agents/README.md": "fad347ab1f9884be",
+    "agents/checker_build.md": "366e13353647409f"
+  },
+  "checked": "Writer's final builds checked without rebuilding (book_print.pdf 12:48:59 and html/ 12:54 are newer than every section source, compute output and figure file). veraPDF 1.30.4 --flavour ua2 on sandboxes/s233/book_print.pdf: PASS. Headless axe (tools/axe/audit_all.js, every page of the short book): 39 pages, 156 runs, 0 violations, 0 pages wider than 320 px; axe.min.js removed afterward. column_gaps.py --pages 5-8: 0 columns over 10% (0 over 5%); page 8 is the chapter's last page and not checked by the tool, inspected by eye. si_comma_check.py: 0 hits. Thousands commas in plain math: none in ch23_03.tex, _practice.tex, _solutions.tex, compute/out/ch23_03.tex or the figure sources; no <mn>d</mn><mo>,</mo><mn>ddd</mn> in any HTML page; no 'd, ddd' or 'd,ddd' in the PDF text. No undefined references; the only log warnings in the section are two underfull boxes (B4 and a harmless one in a P23.3/P23.5 line). Both figures inspected in print (PDF) and SVG; Figure 23.2's CSV data table has a th header row and row headers in a focusable scroll region; both long descriptions present in HTML details. MathML of the Chapman steps reads h nu and the third body M as upright mi; populations and rate constants as msub. No tables other than the figure data table.",
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s233/figures/src/ch23_03_schemes.tex",
+      "line": 64,
+      "quote": "\\node[arrlab,rotate=90,anchor=south] at (0.45,1.3) {pump};",
+      "problem": "In panel (b) the rotated label 'pump' is centered at y = 1.3 and runs down to the lower-laser-level line at y = 1.0, so its first letter touches the level line (visible in the PDF rendered at 5x and in the SVG). Panel (a) is fine because its nearest level is at y = 0.",
+      "rule": "spec/figures_and_accessibility.md §3 (labels must not overlap curves, each other or the axes)",
+      "suggested_fix": "In panel (b) only, move the label up between levels 1 and 2, for example at (0.45,1.75), and rebuild the figure.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s233/compute/ch23/ch23_03.py",
+      "line": 224,
+      "quote": "w.writerow([\"Time/us\", \"Upper, N2/N\", \"Lower, N1/N\"])",
+      "problem": "The CSV header, which becomes the column header of the HTML data table of Figure 23.2, writes microseconds as ASCII 'us'; a screen reader reads the word 'us', and it does not match the axis label t/µs. The book's other CSVs use the Unicode micro sign (book/figures/ch10_01_loglog.csv, ch12_01_temp.csv, ch13_04_buildup.csv).",
+      "rule": "spec/figures_and_accessibility.md §5 (alt text and long descriptions are literal Unicode text)",
+      "suggested_fix": "Write \"Time/µs\" (and, optionally, N₂/N and N₁/N), then rerun build_figures.ps1 and build_html.ps1.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "build",
+      "severity": "should-fix",
+      "file": "sandboxes/s233/src/ch23_03.tex",
+      "line": 170,
+      "quote": "one direction and one color.",
+      "problem": "The Common misconception box breaks at the bottom of printed page 6, right column, and leaves its last line alone at the top of page 7, left column (book_print.pdf page 13). The writer note reports the same and expects it to move once 23.1 and 23.2 replace their placeholders; it is layout-dependent, so it must be rechecked in the merged chapter.",
+      "rule": "spec/formatting.md §5 (a broken box never leaves its title alone or with a single line)",
+      "suggested_fix": "Recheck in the merged Chapter 23 build; if a single carried-over line remains, shorten the box by one line or let the orchestrator adjust the box-break penalty in the style file (not in the section).",
+      "confidence": "high"
+    },
+    {
+      "id": "B4",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s233/src/ch23_03.tex",
+      "line": 329,
+      "quote": "\\begin{practice}{How much ultraviolet the ozone layer lets through}",
+      "problem": "The In practice title breaks over two lines and its first line is justified with visibly stretched word spaces (log: 'Underfull \\hbox (badness 1137) in paragraph at lines 329--329', 'In prac-ticeHow much ul-tra-vi-o-let the ozone layer lets'). Cosmetic, print only.",
+      "rule": "spec/formatting.md §11 (page design)",
+      "suggested_fix": "A shorter title that fits on one line (for example 'What the ozone layer lets through'), or, book-wide, set box titles ragged right in the style file (orchestrator).",
+      "confidence": "medium"
+    }
+  ]
+}

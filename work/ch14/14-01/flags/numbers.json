@@ -1,0 +1,91 @@
+{
+  "checker": "numbers",
+  "section": "14.1",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "65d0986ccb1a77c7dd8999b41d99dee633aab5881d597dca7c5fb96fbf9650bf",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d",
+    "work/ch14/14-01/packet.md": "018ded4d28816c2457baba5aa89b59949f67c4ee5d1cfe88bc33237eb2d4dcac"
+  },
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s141/src/ch14_01.tex",
+      "line": 300,
+      "quote": "one electronvolt needs $k^2$ of about \\SI{\\val{s141-ex-k2}}{\\per\\nano\\metre\\squared}, the order of magnitude that Section~\\ref{sec-ch13-matterwaves} found for slow electrons.",
+      "problem": "Section 13.4 (draft, work/ch13/13-04) does not find this order of magnitude. Its slow electrons are the 54 V Davisson-Germer beam, with lambda = 0.167 nm and an order-of-magnitude estimate of 1e-10 m (s134-lam54-nm, s134-mn-lam-e = -10). That is k^2 of about 1400 nm^-2, against 26 nm^-2 here, and a wavelength seven times shorter than the 1.2 nm of the Example. The clause claims a match the cited section does not give.",
+      "rule": "agents/checker_numbers.md (printed results follow from printed inputs); checker_common_v4.md (a pointer must be delivered)",
+      "suggested_fix": "Drop the clause after the 26 nm^-2. If a link to 13.4 is wanted, make it a scaling from the script: lambda goes as E^(-1/2), so the 54 eV electrons of Section 13.4 have a wavelength (54)^(1/2), or about 7, times shorter, 0.17 nm.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s141/src/ch14_01_solutions.tex",
+      "line": 67,
+      "quote": "$\\lambda_\\mathrm{e}/\\lambda_\\mathrm{p}=(m_\\mathrm{p}/m_\\mathrm{e})^{1/2}=\\val{s141-p4-mratio}^{1/2}$",
+      "problem": "The 1836 comes from the full-precision registry masses (sig(M_P/M_E, 4), script line 242). The masses the item and solution print, 1.673e-27 kg and 9.109e-31 kg, give 1836.6, which is 1837 to four figures. A student who divides the printed values gets a different fourth figure. The square root, 43, is the same either way.",
+      "rule": "agents/checker_numbers.md (printed results follow from printed inputs)",
+      "suggested_fix": "In the script, compute s141-p4-mratio from MPp/MEp (1837), or print the ratio to three figures (1840) so that it agrees with both.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s141/compute/ch14/ch14_01.py",
+      "line": 406,
+      "quote": "a horizontal axis of position from 0 to 2.5 nanometers, two wavelengths of the standing wave sin kx for a free electron of 1.0 electronvolt (wavelength 1.2 nanometers)",
+      "problem": "The long description gives the axis as two wavelengths, 0 to 2.5 nm, and the wavelength as 1.2 nm. Two times the printed 1.2 nm is 2.4 nm. Both are correct roundings of 2.45 nm and 1.226 nm, but the printed pair does not add up.",
+      "rule": "agents/checker_numbers.md (printed results follow from printed inputs)",
+      "suggested_fix": "Write 'from 0 to about 2.5 nanometers', or give the wavelength and the axis end to three figures in the long description (1.23 and 2.45 nanometers).",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s141/src/ch14_01_solutions.tex",
+      "line": 136,
+      "quote": "$E-V_0=\\val{s141-ex-E}-\\SI{\\val{s141-c3-V0}}{\\electronvolt}=\\SI{\\val{s141-c3-Ek}}{\\electronvolt}$",
+      "problem": "Two problems in one line. First, 1.0 eV minus 0.60 eV prints as 0.40 eV. A difference keeps the decimal places of the less precise term, which is one decimal here, so the result is 0.4 eV. The 1.9 nm and the factor 1.6 that follow are then one figure too precise. Second, the unit is attached only to the second term, so the line reads '1.0 − 0.60 eV'.",
+      "rule": "spec/formatting.md §7 (significant figures follow from the inputs); agents/checker_numbers.md (units)",
+      "suggested_fix": "Write the units on both terms, '1.0 eV − 0.60 eV'. On the figures, the editor decides. One option is to treat both chosen values as exact and say so where V0 is introduced. Another is to choose V0 = 0.6 eV and print 0.4 eV.",
+      "confidence": "low"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s141/src/ch14_01.tex",
+      "line": 263,
+      "quote": "$\\SI{1}{\\electronvolt}=\\val{s141-e-m}\\times10^{\\val{s141-e-e}}\\ \\mathrm{J}$",
+      "problem": "Section 0.1 defines the electronvolt as exactly 1.602176634e-19 J (s01-e-mant). Here it is printed with an equals sign as 1.602e-19 J. Rounding to four figures inside a calculation matches the book's practice (0.2 and 9.3 solutions; 13.2, 13.4 and 14.3 drafts). Only the bare equals sign, written as if it were the definition, departs from how 0.1 prints this shared value.",
+      "rule": "brief: values shared with Chapters 0-12 print the same way",
+      "suggested_fix": "Write 'with 1 eV = 1.602e-19 J to four figures' (or use ≈).",
+      "confidence": "medium"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s141/src/ch14_01.tex",
+      "line": 253,
+      "quote": "\\begin{example}{A free electron of one electronvolt}",
+      "problem": "The title types the chosen 1.0 eV by hand, as a word. The text takes it from s141-ex-E, so the two would no longer match if the chosen value changed.",
+      "rule": "CLAUDE.md hard rule 1",
+      "suggested_fix": "Name the example without the value ('A free electron of a chosen energy'), or accept the risk and note it in the script beside EX_EV.",
+      "confidence": "low"
+    }
+  ]
+}

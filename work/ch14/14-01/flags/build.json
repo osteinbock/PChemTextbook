@@ -1,0 +1,56 @@
+{
+  "checker": "build",
+  "section": "14.1",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8",
+    "spec/voice_textbook.md": "b3ccdfd48e042615",
+    "spec/style_guide.md": "c48f883626382b81",
+    "spec/formatting.md": "8c8d3294f5bd2eb1",
+    "spec/notation.md": "65d0986ccb1a77c7",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2",
+    "agents/README.md": "fad347ab1f9884be",
+    "agents/checker_build.md": "366e13353647409f",
+    "agents/flag_schema.json": "68668c2407e70d56",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc33"
+  },
+  "notes": "Checked without rebuilding: book_print.pdf (22:49) and html/ (22:44) are newer than every section source (latest 22:24, practice and solutions); only the style files changed later (23:08, \\vect macro). veraPDF 1.30.4 --flavour ua2: PASS sandboxes\\s141\\book_print.pdf ua2. Print log: no undefined references; overfull boxes only in the stub openers of Chapters 19 and 20; three mild underfull boxes in this section (Derivation title, C14.2 and its solution). column_gaps.py, printed pages 4-8 (and whole book): 0 columns with a gap over 10%. axe-core (audit_all.js, FILTER /^(Ch14\\.S1|Ch14|Ch14\\.Sx\\d+|Chx\\d+(\\.Sx\\d+)?|idx)\\.html$/, own tab, axe.min.js copied and removed): 19 pages, 76 runs, 0 violations; only Chx1.html (front matter, known) wider than 320 px. HTML: lang en-US, no ltx_ERROR, headings h1 > h2 > h3 in order, box titles are h3, Figure 14.2 data table has scope=col headers, row headers, tabindex container and CSV link; PDF Alt text of both figures is correct. Both figures inspected in PDF (250 dpi) and SVG (browser, up to 7x): palette and dash patterns as spec §3, nothing by color alone, Arial TrueType fonts, text kept as text in SVG.",
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "error",
+      "file": "sandboxes/s141/compute/ch14/ch14_01.py",
+      "line": 403,
+      "quote": "while |Ψ|² keeps one shape.",
+      "problem": "In the HTML edition every ASCII vertical bar in the figure alt text and long descriptions comes out as an em dash, so a screen reader announces \"em dash Psi em dash squared\". html/Ch14.S1.html has alt=\"... while —Ψ—² keeps one shape.\" (Figure 14.2), \"Panel (b) shows —Ψ—² = sin² kx\" (Figure 14.2 long description) and \"has the length —z— = 2.0, the modulus\" (Figure 14.1 long description, line 355). The print PDF's /Alt strings are correct. Cause: the HTML binding \\figimage{}{}{} passes the alt and long-description text through LaTeX text mode, where | is the OT1 em dash.",
+      "rule": "spec/figures_and_accessibility.md §5 (alt text and long descriptions are literal text that reaches the reader as written)",
+      "suggested_fix": "Section-level: avoid | in the three strings (lines 355, 403, 412), e.g. \"has the length 2.0, the modulus of z\", \"while the density, the squared modulus of Ψ, keeps one shape\", \"Panel (b) shows the squared modulus of Ψ, sin² kx, ...\". Book-level (orchestrator): make the HTML \\figimage binding keep | literal (another sandbox's alt text also contains |).",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s141/compute/ch14/ch14_01.py",
+      "line": 398,
+      "quote": "0.613,-0.0000,-0.0000,-0.0000,0.0000,0.0000",
+      "problem": "The CSV of Figure 14.2, and hence the HTML data table read by screen-reader users, contains 21 negative zeros (\"-0.0000\") at the nodes and throughout the ωt = π/2 column, which the long description calls zero everywhere; a screen reader reads \"minus zero\".",
+      "rule": "spec/figures_and_accessibility.md §5 (data table for data plots)",
+      "suggested_fix": "Format each value with a negative-zero guard, e.g. f\"{round(v, 4) + 0.0:.4f}\" (adding 0.0 turns -0.0 into 0.0).",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s141/compute/ch14/ch14_01.py",
+      "line": 380,
+      "quote": "a1.text(0.01, 0.97, \"(a)\", transform=a1.transAxes",
+      "problem": "Labels crowd lines in the rendered figures without overlapping them: the panel label (a) of Figure 14.2 almost touches the inward tick at y = 1 (both PDF and SVG), and in the SVG of Figure 14.1 the superscript iθ of the e^{iθ} label sits just under the dotted line at height b (the browser raises the superscript more than the PDF does).",
+      "rule": "spec/figures_and_accessibility.md §3 (labels must not overlap curves, each other or the axes)",
+      "suggested_fix": "Move (a) and (b) slightly right (x = 0.03), and lower the e^{iθ} label a little or move it left, then look at the SVG again.",
+      "confidence": "medium"
+    }
+  ]
+}

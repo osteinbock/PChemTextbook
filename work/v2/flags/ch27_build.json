@@ -1,0 +1,30 @@
+{
+  "checker": "build",
+  "section": "Chapter 27",
+  "scope": "Build checker (Opus 5.5, claude-opus-5-5), 2026-11-22, about 02:15-02:35 ET, sandbox sandboxes/v2c27 (short book, Chapter 27 only). Print rebuilt by this checker (the lead's PDF of 02:06:57 came from a LuaLaTeX run that started at 02:04, before the last edit of src/ch27_02.tex at 02:06:01): build_print.ps1, 54 pages, veraPDF 1.30.4 PDF/UA-2 PASS; book_print.log has no undefined or multiply defined references, no Overfull boxes; the Chapter 27 underfull boxes are the v1 ones shifted by the new lines (ch27_02.tex 151-157 and 278-285, ch27_02_practice.tex 73), none new, and the two of v1 in ch27_01_solutions.tex (53, 108) are gone. tools/column_gaps.py on the whole PDF: 0 columns. Print pages looked at (PDF pp. 13-15, 51): Fig. 27.1 (arrow over delta above the ladder, no label collision), the two-step scheme, the new Math note, Eq. 27.2 in two lines, Derivation 27.1, the C27.1 solution. HTML: the lead's LaTeXML build (started after the last source edit; Status:conversion:1) was used. Math-parser warnings: 6 (v1: 8); the ch27_02.tex 68-70 pair is v1, the v1 pair at ch27_02.tex 206-209 is gone, and the new pair is Eq. 27.2 (ch27_01.tex 143, the second line of the split align), rendering correctly. axe-core 4.14 (tools/axe/headless_axe.mjs with audit_all.js) on all 29 pages at 320 and 1000 px, details closed and open, 116 runs: 0 violations, once with the sandbox CSS and once on a scratch copy with the merged book/opchem.css and book/fonts; 1 page with overflow at 320 px (Ch27.S1) in both. Temporary servers on 127.0.0.1:8794 and :8795 (port 8770 not reachable) were stopped; axe.min.js was copied into sandboxes/v2c27/html and removed. Note: sandboxes/v2c27/opchem.css is older than book/opchem.css (it lacks the D30 math font, the D50 step headings and the NEW-bm-8 320 px rules), so the sandbox HTML does not show the CSS the merged book will ship. tools/v2_reflow_check.py: sandbox, 29 pages: 1 page-level overflow, FAIL 2, OVERHANG 1, OK-SCROLL 7; with the book CSS (scratch copy of the five Ch27 pages): FAIL 1, OVERHANG 1. v1 (book/html Ch27 pages): with its own CSS FAIL 1 (Eq. 27.5 mtext), with the book CSS FAIL 1 (Eq. 27.5 widens the page). So the one new item is the [AB‡] display of Derivation 27.1 (flag B1); Eq. 27.5 is unchanged from v1 (flag B2). Figures: ch27_02_temperature.csv differs from v1 exactly as the changelog says (limits 6.71, 4.92, 4.03, 3.45), its SVG differs only in the limit line's path (two y coordinates moved by < 0.1 pt); ch27_02_zpe.svg/.csv identical to v1; Fig. 27.1 regenerated (PDF height 199.7 -> 216.7 pt, y axis lengthened), looked at at 200 dpi: no overlapping labels. HTML data table of Fig. 27.3 shows the new limits (no 6.72 left). Alt texts 142 (Fig. 27.1, changed), 131 and 149 characters, literal Unicode, no TeX residue; the changed long description of Fig. 27.1 matches the new drawing (straight arrow over delta above the ladder). No color or palette change. Regression: compare.py, 81 differences, 0 untraced.",
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c27/src/ch27_01.tex",
+      "line": 208,
+      "quote": "[\\mathrm{AB}^\\ddagger]=\\frac{(2\\pi mk_\\mathrm{B}T)^{1/2}\\,\\delta}{h}\\,K^\\ddagger\\,[\\mathrm{A}][\\mathrm{B}].",
+      "problem": "The new display for the concentration of complexes in Derivation 27.1 (D46) does not fit the derivation box at 320 px. With the sandbox CSS it widens Ch27.S1 to 336 px: 'FAIL [closed+open] equation table.ltx_equation.ltx_eqn_table #Ch27.Ex7: widens the page; element 306 px (scroll 306, client 306, right edge 336), container 263 px (right edge 293), viewport 320 px'. With the merged book CSS (body-size displays on phones) it still runs 17 px into the box padding: 'OVERHANG [closed+open] ... #Ch27.Ex7: sticks out of div.ltx_para but stays inside the viewport; element 280 px ... container 263 px'. The v1 display it replaces fitted.",
+      "rule": "checker_build.md (equations reflow at 320 px); figures_and_accessibility.md (320 px reflow)",
+      "suggested_fix": "Break before K‡ as the rate display below it is broken: '\\begin{align*} [\\mathrm{AB}^\\ddagger]&=\\frac{(2\\pi mk_\\mathrm{B}T)^{1/2}\\,\\delta}{h}\\\\ &\\quad\\times K^\\ddagger\\,[\\mathrm{A}][\\mathrm{B}]. \\end{align*}'; rerun tools/v2_reflow_check.py on Ch27.S1 (with --css or the book CSS).",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c27/src/ch27_01.tex",
+      "quote": "\\approx(\\text{number of equivalent passes})",
+      "problem": "Eq. 27.5 fails at 320 px, unchanged from v1 (not a v2 regression). With the sandbox CSS the \\text wraps and its later lines are hidden ('FAIL ... mtext #~Ch27.Ex16.m2 (27.5): \\text \"number of equivalent passes\" wraps and its later lines are hidden; has 192 px, needs 225 px'); with the merged book CSS (mtext nowrap) it widens the page ('FAIL ... #Chx7.Sx1.EGx7 (27.5): widens the page; element 320 px ... right edge 331'). The v1 build gives the same two results.",
+      "rule": "checker_build.md (equations reflow at 320 px)",
+      "suggested_fix": "For the book-wide 320 px pass, or now if the chapter lead prefers: put the factor on its own line, or shorten the words in the \\text (for example a symbol for the number of equivalent passes defined in the sentence).",
+      "confidence": "high"
+    }
+  ]
+}

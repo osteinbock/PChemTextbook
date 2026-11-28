@@ -1,0 +1,152 @@
+{
+  "checker": "numbers",
+  "section": "19.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch19/19-02/packet.md": "0b3743e9a5236ca1ddc5c6fcbb4b2a057fe3d6edbaffe1b99be11f48b3b70d3f",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "summary": "Compute script rerun on a copy (scratch folder, python -I): compute/out/ch19_02.tex and both CSVs reproduce byte for byte. Every printed number is a \\val key or an exact constant (1/2, 3/2, Z = 1, 2); no hand-typed data. Independent re-implementation (own closed forms plus spherical-coordinate quadrature of S, j, k at 2.00 and 3.00 a0) reproduces the LCAO minimum (2.4928 a0, 131.9 pm, D_e 1.7641 eV), the Z_eff optimum (1.2380, 106.0 pm, 2.3540 eV), the zero crossing (80.7 pm), the Example and Your turn, the misconception numbers, the Figure 2 densities, C19.2's three V values and both force constants, and the ladder rows from the registry. Registry values match the stored entries; N4 (proton mass) and N9 (cycle is the WebBook's note-9 route; spectroscopic r_e quoted to the picometer) are handled as the registry check asks. Shared values: E_h 27.211 eV, D_0(H2) 432.1 kJ/mol and 4.478 eV, E_h N_A 2625.5 kJ/mol and eN_A 96.485 agree with 17.1, 19.1, 19.3, 19.4 and 20.3; a0 = 52.92 pm in P19.1 matches 13.4, 14.4 and 17.2 (17.1 prints 52.9; no flag). 20.3 prints no H2+ value; its 'minimal basis set' (one function per occupied orbital, STO-3G a fixed sum of three Gaussians) is consistent with the ladder's 'minimal Gaussian set' row (STO-3G, 2.250 eV, 106 pm). si_comma_check: 0 hits. All split display lines in the PDF (Hamiltonian, S, alpha, beta, Example, D_0 cycle, C19.1, P19.2, C19.2, C19.3) keep every factor.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s192/src/ch19_02.tex",
+      "line": 431,
+      "quote": "D_0(H_2^+) = 4.478 eV + 13.598 eV − 15.426 eV = 2.651 eV",
+      "problem": "The printed terms sum to 2.650 eV, not 2.651 eV (4.478 + 13.598 − 15.426 = 2.650). The script computes 2.6506 eV from unrounded D_0(H2) = 4.47819 and IE(H) = 13.59843, and its check allows 1.5 meV, so the printed step does not follow from the printed inputs. The same rounding shows in P19.6: its solution prints IE(H2) − IE(H) = 1.828 eV, while part (a) equates this to D_0(H2) − D_0(H2+), which a student evaluates from the printed values as 4.478 − 2.651 = 1.827 eV. (Smaller: the entry's 255.7 kJ/mol comes from the unrounded 2.6506 eV; 2.651 eV × 96.485 gives 255.8.)",
+      "rule": "formatting.md §7; checker brief (printed results follow from printed inputs)",
+      "suggested_fix": "Print D_0(H2) and IE(H) in the cycle with one guard digit (4.4782 eV + 13.5984 eV − 15.426 eV = 2.6506 eV, which rounds to the 2.651 eV quoted), or state that the sum is rounded at the end. P19.6 then reads consistently if its solution adds one sentence that 4.4782 − 2.6506 = 1.8276 eV, matching 1.828 eV.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s192/src/ch19_02.tex",
+      "line": 329,
+      "quote": "An electron in the bonding orbital is better off than in a hydrogen atom far from the proton, by \\SI{\\val{s192-ex-Vp-ev}}{\\electronvolt} at this distance",
+      "problem": "s192-ex-Vp-ev is −1.46, so the PDF reads \"better off ... by −1.46 eV\": a negative amount after \"better off by\" says the opposite of what is meant.",
+      "rule": "checker_numbers.md (each number as worded)",
+      "suggested_fix": "Add a key for the magnitude (1.46 eV) and print it here, as the next sentence does for the antibonding case (\"worse off by 9.23 eV\").",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s192/src/ch19_02.tex",
+      "line": 14,
+      "quote": "about \\SI{\\val{s192-db-aqz-R}}{\\pico\\metre} long against \\SI{\\val{s192-r-H2-pm}}{\\pico\\metre} in $\\mathrm{H_2}$",
+      "problem": "The bond length of H2 prints as 74.1 pm here and in P19.1 (s192-r-H2-pm, which P19.1 calls \"the bond length of H2 (Section 19.1)\"), but Section 15.3 (final, s153-hd-re-h2) and the 19.1 draft (s191-Re-pm) print the same registry value as 74.14 pm. (The 19.3 draft also prints 74.1; the chapter reader should settle one form for Chapter 19.)",
+      "rule": "checker brief (shared values print as earlier chapters print them)",
+      "suggested_fix": "Print 74.14 pm, as 15.3 and 19.1 do (fx(r_H2_pm, 2)). In P19.1 the doubled distance then is 148.28 pm, printed 148.3 pm, which also removes N5.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s192/src/ch19_02.tex",
+      "line": 444,
+      "quote": "The spectroscopic bond length, \\SI{\\val{s192-re-spec}}{\\pico\\metre}, agrees with the calculated minimum to within its stated precision.",
+      "problem": "The printed numbers contradict the claim: 105 pm, stated to the nearest picometer (table note), against the calculated minimum of 105.7 pm printed two paragraphs earlier and 106 pm in the table row above it. 105.7 pm lies outside 105 ± 0.5 pm. The registry values themselves differ by 0.5 pm (1.052 against 1.057 angstrom), which N9 of the registry check traces to the Rydberg-limit origin of the spectroscopic value (WebBook notes 4 and 7).",
+      "rule": "checker brief (printed results follow from printed inputs)",
+      "suggested_fix": "Say \"agrees with the calculated minimum to within a picometer\" (105 against 105.7 pm), or drop the sentence.",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s192/src/ch19_02_solutions.tex",
+      "line": 8,
+      "quote": "At \\SI{\\val{s192-p1b-R}}{\\pico\\metre}, $R/a_0=\\val{s192-p1b-rho}$",
+      "problem": "P19.1 asks for \"twice that distance\" after printing 74.1 pm; a student doubles it to 148.2 pm, but the solution prints 148.3 pm and R/a0 = 2.802 (the script doubles the unrounded 74.144 pm). With 148.2 pm, R/a0 = 2.800 and the polynomial is 6.415, not 6.419; the final S = 0.390 is unchanged.",
+      "rule": "checker brief (printed results follow from printed inputs)",
+      "suggested_fix": "Resolved by N3 (74.14 pm doubled is 148.28, printed 148.3). Otherwise double the printed value in the script: R_b = 2 * rnd(r_H2_pm, 1).",
+      "confidence": "high"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s192/src/ch19_02.tex",
+      "line": 333,
+      "quote": "a rise \\val{s192-ex-ratio} times the fall, as the factor $(1+S)/(1-S)=\\val{s192-ex-fac}$ predicts",
+      "problem": "Prints \"a rise 3.8 times the fall, as the factor ... = 3.84 predicts\". The ratio is exactly the factor, and the printed rise and fall (0.3118 and 0.0813, four and three figures) support 0.3118/0.0813 = 3.84, so the two numbers can agree to the digit.",
+      "rule": "formatting.md §7 (significant figures follow from the inputs)",
+      "suggested_fix": "Print s192-ex-ratio with two decimals (3.84); likewise s192-yt-ratio (2.07) if wanted.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s192/compute/ch19/ch19_02.py",
+      "line": 278,
+      "quote": "be = rnd(-0.5 * S - k, d)",
+      "problem": "In Your turn (R = 3.00 a0) the student's beta is −0.5 × 0.3485 − 0.1991 = −0.37335, an exact tie. The script's float gives −0.37334999… and rounds to −0.3733, while a student rounding half up gets −0.3734, which carries through to V− − E_1s = 0.1325 E_h = 3.61 eV against the printed answer 3.60 eV (the unrounded value is 3.604 eV). Only Your turn's printed answer is affected.",
+      "rule": "formatting.md §7 (the script rounds; printed answers follow from printed inputs)",
+      "suggested_fix": "Either compute beta in the worked steps with Decimal arithmetic so ties round as a student rounds, or have Your turn give S to four decimals and note that the answers are rounded from unrounded intermediates.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s192/src/ch19_02_practice.tex",
+      "line": 66,
+      "quote": "the reduced mass $\\mu$ is half the proton mass, $\\val{s192-c2-mp-mant}\\times10^{\\val{s192-c2-mp-exp}}\\ \\mathrm{kg}$",
+      "problem": "The appositive can be read as μ = 1.6726 × 10^−27 kg, which would double the force constant. The solution uses μ = 8.363 × 10^−28 kg (correct for two protons, registry finding N4).",
+      "rule": "checker_numbers.md (each number as worded)",
+      "suggested_fix": "\"... is half the proton mass of 1.6726 × 10^−27 kg\" or \"half the proton mass (m_p = 1.6726 × 10^−27 kg)\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "N9",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s192/src/ch19_02_solutions.tex",
+      "line": 107,
+      "quote": "With $c=\\val{s192-c2-c-mant}\\times10^{\\val{s192-c2-c-exp}}\\ \\mathrm{cm\\,s^{-1}}$, $2\\pi c\\tilde{\\nu}=\\val{s192-c2-cw}\\times10^{\\val{s192-c2-cw-exp}}\\ \\mathrm{s^{-1}}$",
+      "problem": "From the printed c (2.9979 × 10^10 cm/s) and 2321.7 cm−1, 2πcν̃ = 4.3732 × 10^14 s−1; the solution prints 4.3733 (computed from the exact c). The final 160 N/m is unaffected.",
+      "rule": "checker brief (printed results follow from printed inputs)",
+      "suggested_fix": "Print c to five figures (2.99792 × 10^10 cm/s) or compute s192-c2-cw from the printed mantissa.",
+      "confidence": "high"
+    },
+    {
+      "id": "N10",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s192/src/ch19_02.tex",
+      "line": 387,
+      "quote": "The minimal Gaussian set is a minimal set of Gaussian functions fitted to a hydrogen orbital.",
+      "problem": "Outside my categories. The STO-3G hydrogen functions are fitted to a Slater 1s orbital with the molecular exponent 1.24, not to the free-atom 1s orbital (exponent 1); the registry entry itself says \"a minimal-basis LCAO with a contracted, scaled 1s function\". The wording is the packet's, and the text's reason for the row order (a fit only imitates the orbital it replaces) still holds, even better: the STO-3G row imitates almost exactly the Z_eff = 1.24 row and lands below it. As printed, a reader would expect a fit to the unscaled orbital to land near the 1.764 eV row, not at 2.250 eV.",
+      "rule": "registry derive for species.H2+.hf_calc_cccbdb",
+      "suggested_fix": "\"... fitted to a hydrogen 1s orbital contracted as in the scaled row\" (here and at line 405), if the part editor accepts a phrase beyond the packet's wording; 20.3 owns the basis-set detail.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N11",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s192/compute/ch19/ch19_02.py",
+      "line": 367,
+      "quote": "f\"... starts at {V50p:.1f} eV at 50 pm, falls below zero at about {R_cross:.0f} pm ... from 0 to 0.34, against the position along the internuclear axis from −250 to 250 pm\"",
+      "problem": "The two long descriptions round with Python format specifiers instead of the shared sig(), and Figure 2's long description types its axis limits (0 to 0.34, −250 to 250 pm) as literals that duplicate set_ylim/set_xlim. All values print correctly today (no ties); a later change of the axes would leave the description stale.",
+      "rule": "checker brief (the script uses the shared sig()); CLAUDE.md hard rule 1",
+      "suggested_fix": "Use fx()/sig() for the numbers and module-level constants for Figure 2's axis limits, as Figure 1 already does with XMIN, XMAX, YMIN, YMAX.",
+      "confidence": "high"
+    }
+  ]
+}

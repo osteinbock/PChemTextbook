@@ -1,0 +1,46 @@
+{
+  "checker": "build",
+  "section": "6",
+  "scope": "Version 2 edit of Chapter 6 in sandboxes/v2c06 (short book, Chapter 6 only), against v1.0; changelog work/v2/changelog/ch06.md. Build checker, Opus 5.5 (claude-opus-5-5), 2026-11-22. Pages audited: Ch6.html (opener), Ch6.S1-S4, Ch6.Sx1 (summary), Ch6.Sx2 (practice), Chx6.Sx1 (Chapter 6 solutions), Chx5.Sx1 (data collection, new He lambda-point entry), idx.html (new terms).",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06",
+    "spec/voice_textbook.md": "b3ccdfd48e042615",
+    "spec/style_guide.md": "05672ad60e3a7705",
+    "spec/formatting.md": "cac7f46d71128147",
+    "spec/notation.md": "9dbec84246290b16",
+    "spec/figures_and_accessibility.md": "f0953a02d23e0c7a",
+    "agents/checker_build.md": "366e13353647409f",
+    "agents/flag_schema.json": "68668c2407e70d56",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05",
+    "work/v2/prompts/checkers.md": "4210bccad23f3099",
+    "work/v2/decisions.md": "874794a355cf865b"
+  },
+  "checks": {
+    "regression": "python -I work/v2/regression/compare.py work/v2/regression/v1 sandboxes/v2c06 --chapters 06 --changelog work/v2/changelog/ch06.md: 'Differences: 89; untraced: 0' (the changelog's build note says 87; the two extra are registry citations of the He entries in ch06_03.py, traced).",
+    "print_build": "build_print.ps1 rerun by this checker (14.8 min; sources unchanged since the lead's 23:47 build): 'Output written on book_print.pdf (63 pages, 12719094 bytes)'. Log: no LaTeX or package warning, no undefined reference, no overfull box; only the four 'ignoring duplicate destination page.1/page.2' backend warnings of every build. Pages 22 (new first-order, second-order and continuous-transition paragraphs, 6.3) and 26 (Fig. 6.8 with the -h label, caption, 6.4) looked at: clean, no overlap.",
+    "verapdf_ua2": "PASS sandboxes\\v2c06\\book_print.pdf ua2",
+    "column_gaps": "python -I tools/column_gaps.py sandboxes/v2c06/book_print.pdf (whole PDF): '0 column(s) with a gap over 10% of the text height'",
+    "html_build": "Not rerun: the lead's LaTeXML build of 23:47-23:59 is newer than every source, compute output, figure and registry file in the sandbox (latest input 23:30), and its log ends 'Post-processing complete: 9 warnings' (all 'No image processing module found for image sizing', as in every build), 'Status:conversion:1'. No ltx_ERROR or ltx_missing reference in any Chapter 6 page. Changed passages found in the HTML (second-order transition, lambda transition, Curie point, 'leaves no trace of itself', 'provided that', the four misconception openers, 'unnamed subglacial canyon', 'per unit area', 'air-free', 'as the zero').",
+    "axe": "axe-core 4.14 in headless Chrome (tools/axe/headless_axe.mjs with audit_all.js filtered to Ch6, Ch6.S*, Chx6.Sx1, Chx5.Sx1, idx), tags wcag2a, wcag2aa, wcag21a, wcag21aa, best-practice; 320 and 1000 px; details closed and open: {\"pages\":10,\"runs\":40,\"viol\":[],\"overflow\":[]}. axe.min.js removed from the html folder afterward.",
+    "reflow_320_per_element": "python -I tools/v2_reflow_check.py sandboxes/v2c06/html Ch6 Ch6.S1 Ch6.S2 Ch6.S3 Ch6.S4 Ch6.Sx1 Ch6.Sx2 Chx6.Sx1 Chx5.Sx1 idx: 'SUMMARY: 10 pages checked in 7 s (0 missing, 0 errors); 0 with page-level overflow; FAIL 0, OVERHANG 0, OK-SCROLL 7'. The 7 OK-SCROLL are the figure-data tables of Figs. 6.3-6.7 and 6.9 and Table 6.2, each in a focusable scroll region. Every display of the new 6.3 paragraphs fits at 320 px.",
+    "figures": "Changed figure text compared with the v1 HTML (book/html): Fig. 6.1 alt now 149 characters, one sentence, states the critical-point end of the vapor-pressure curve (PC-014); Figs. 6.4-6.6 captions and long descriptions 'with liquid water at ... as the zero' (PC-467), Fig. 6.6 caption 612 Pa (D24); Fig. 6.8 caption and long description '-h ... because h is measured upward and is negative here' (PC-093). Fig. 6.8 rebuilt: PDF rendered and inspected, label in panel (b) is '-h', no overlap; the SVG text is a real minus sign U+2212 followed by h (dvisvgm text elements), palette colors unchanged from v1. Fig. 6.8 is a schematic (no CSV needed); every data figure keeps its CSV link and HTML data table. No figure color or dash pattern changed, so contrast is as in v1; axe color-contrast found no violation."
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c06/compute/ch06/ch06_03.py",
+      "line": 382,
+      "quote": "f\"{um(sig(dep_645, 2))} percent at 645 K, \" f\"{um(sig(dep_298, 2))} percent at 298.15 K and ...",
+      "problem": "D24 changed the departure of the vapor pressure in the prose of 6.3 to room temperature, 298 K ('by 16% at 298 K', ch06_03.tex:278-279), but the long description of Fig. 6.7 (key s63-fig-long) still says '-16 percent at 298.15 K'. A ripple of the D24 pass, not an error: the two state the same point to different precision.",
+      "rule": "work/v2/changelog/ch06.md D24 (pass 8) row; checkers.md (e)",
+      "suggested_fix": "Write the temperature in s63-fig-long as in the prose (298 K), or leave it if the long description is meant to match the CSV grid.",
+      "confidence": "medium"
+    }
+  ],
+  "notes_for_editor": [
+    "The changelog gives the new Fig. 6.1 alt text as 142 characters; the rendered alt attribute is 149 characters, still within the about-150 limit of figures_and_accessibility.md.",
+    "figures/src/ch06_04_capillary.tex lost its UTF-8 byte-order mark and changed line endings, so a plain diff against v1 shows every line changed; the only content change is the -h label and its comment."
+  ]
+}

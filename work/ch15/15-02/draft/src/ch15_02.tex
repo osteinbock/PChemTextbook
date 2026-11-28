@@ -1,0 +1,520 @@
+% Section 15.2 Boxes in more dimensions, and tunneling (Chapter 15 wave, writer draft 2026-11-14).
+% Every number comes from compute/ch15/ch15_02.py through \val{s152-...}.
+% Long displays are set as aligned lines so that they reflow at 320 px.
+\section{Boxes in more dimensions, and tunneling}\label{sec-ch15-tunneling}
+\keyidea{In a box of several dimensions the energies of the directions add, so equal sides give
+equal energies; at a wall of finite height the wavefunction decays exponentially and can tunnel
+through.}
+In the night of March 16, \val{s152-stm-year}, Gerd Binnig and Heinrich Rohrer watched an electric
+current fall exponentially as they widened a vacuum gap. At the IBM Zurich Research Laboratory they
+had brought a metal tip close to a metal surface, with nothing joining the two. An electron in the
+gap would have needed more energy than it had, so classical physics allows no current at all. The
+current flowed because the wavefunction of an electron does not stop at a wall.
+
+This section takes the box of Section~\ref{sec-ch15-box} in two directions. First we give the box
+more than one dimension. That brings a new feature, several states with the same energy, and it
+explains why the color of a semiconductor crystal a few nanometers across depends on its size. Then
+we lower the walls to a finite height and follow the wavefunction into the wall and through it. This
+leads back to the microscope of \val{s152-stm-year}, to an enzyme that moves hydrogen through its
+barrier, and to a ring of atoms that fences in electrons.
+
+\subsection{Energies that add, one direction at a time}
+
+Consider a particle of mass $m$ that moves freely inside a flat rectangle with sides $L_x$ along $x$
+and $L_y$ along $y$. Walls of infinite height keep it inside. For one direction,
+Section~\ref{sec-ch15-box} found the energies $E_n=n^2h^2/8mL^2$ and the wavefunctions
+$\psi_n(x)=(2/L)^{1/2}\sin(n\pi x/L)$, with $n=1$, 2, 3, \ldots. Inside the rectangle the potential
+energy is zero, and the Hamiltonian (Section~\ref{sec-ch14-operators}) is the sum of the kinetic
+energies of the motion along $x$ and along $y$. The Schrödinger equation
+(Section~\ref{sec-ch14-schrodinger}) therefore reads
+\begin{align*}
+  -\frac{\hbar^2}{2m}\frac{\partial^2\psi}{\partial x^2}
+  &-\frac{\hbar^2}{2m}\frac{\partial^2\psi}{\partial y^2}\\
+  &=E\psi(x,y),
+\end{align*}
+where each partial derivative (Section~\ref{sec-ch02-dependence}) acts on one coordinate while the
+other is held fixed. The wavefunction must vanish on all four walls.
+
+Because each term on the left involves only one direction, we try a product of two of the
+one-dimensional wavefunctions, $\psi(x,y)=\psi_{n_x}(x)\,\psi_{n_y}(y)$, with $L_x$ in the first
+factor and $L_y$ in the second. Substituting it and dividing both sides by the product gives
+\begin{align*}
+  -\frac{\hbar^2}{2m}\frac{1}{\psi_{n_x}}\frac{\mathrm{d}^2\psi_{n_x}}{\mathrm{d}x^2}
+  &-\frac{\hbar^2}{2m}\frac{1}{\psi_{n_y}}\frac{\mathrm{d}^2\psi_{n_y}}{\mathrm{d}y^2}\\
+  &=E.
+\end{align*}
+
+\begin{mathnote}
+A partial derivative with respect to $x$ treats every factor that depends only on $y$ as a constant.
+The second derivative of $\psi_{n_x}(x)\psi_{n_y}(y)$ with respect to $x$ is therefore $\psi_{n_y}(y)$
+times $\mathrm{d}^2\psi_{n_x}/\mathrm{d}x^2$, and after the division the first term depends on $x$
+alone and the second on $y$ alone. Their sum equals the constant $E$ everywhere, so moving along $x$
+at fixed $y$ cannot change the first term, which must be a constant, and so is the second. Splitting
+one equation in two variables into two equations in one variable each is called \term{separation of
+variables}.
+\end{mathnote}
+
+Each of the two constants is the energy of a one-dimensional box, $n_x^2h^2/8mL_x^2$ and
+$n_y^2h^2/8mL_y^2$. The energy of the rectangle is their sum,
+\begin{equation}
+  E_{n_x,n_y}=\frac{h^2}{8m}\left(\frac{n_x^2}{L_x^2}+\frac{n_y^2}{L_y^2}\right),
+  \label{eq-ch15-tun-2d}
+\end{equation}
+where $n_x$ and $n_y$ each take the values 1, 2, 3, \ldots{} independently of each other. Two
+directions need two quantum numbers, and each direction contributes its energy as if the other
+were not there. The lowest state, $(n_x,n_y)=(1,1)$, carries zero-point energy from both
+directions.
+
+The wavefunction that belongs to this energy is the product of two sines,
+\begin{align*}
+  \psi_{n_x,n_y}&=(4/L_xL_y)^{1/2}\\
+  &\quad\times\sin(n_x\pi x/L_x)\\
+  &\quad\times\sin(n_y\pi y/L_y).
+\end{align*}
+It is already normalized,
+because the integral of its square over the rectangle splits into two one-dimensional integrals,
+each equal to 1. A node of one factor now extends across the whole box. The state $(2,1)$, for
+example, vanishes everywhere on the line $x=L_x/2$, and a particle in it is never found on that line.
+In two dimensions the nodes are nodal lines instead of nodal points. The state $(n_x,n_y)$ has
+$n_x-1$ of them parallel to the $y$ axis and $n_y-1$ parallel to the $x$ axis.
+
+A box with a third side $L_z$ adds a third term in the same way,
+\[
+  E_{n_x,n_y,n_z}=\frac{h^2}{8m}\left(\frac{n_x^2}{L_x^2}+\frac{n_y^2}{L_y^2}+\frac{n_z^2}{L_z^2}\right),
+\]
+with three quantum numbers and nodal planes. A particle in a cube is the simplest model of an
+electron confined in all three directions, and we use it below for crystals a few nanometers across.
+
+\subsection{Equal sides, equal energies}
+
+The sum in Eq.~\ref{eq-ch15-tun-2d} has a consequence that a one-dimensional box never shows. In a
+square, $L_x=L_y=L$, the energy depends only on $n_x^2+n_y^2$, in units of $h^2/8mL^2$. The lowest
+state, $(1,1)$, has $E=\val{s152-t1-sq}h^2/8mL^2$. The next two, $(1,2)$ and $(2,1)$, share the
+energy $\val{s152-five}h^2/8mL^2$, although their wavefunctions differ. The first has its nodal line
+along $x$, halfway up the square, and the second along $y$, halfway across.
+
+Two or more states with the same energy are \term{degenerate}, and the occurrence is called \term{degeneracy}. A level
+shared by two states is twofold degenerate, one shared by three is threefold degenerate, and so on.
+The square in Table~\ref{tab-ch15-tun-levels} has twofold degenerate levels at \val{s152-five},
+\val{s152-t5-sq} and \val{s152-t7-sq} units.
+
+The shared energy has its origin in the symmetry of the square, which a quarter turn carries onto
+itself. The same turn carries the state $(1,2)$ onto the state $(2,1)$, and turning the box cannot
+change the energy of a particle in it. The argument also predicts what happens when the symmetry is
+broken.
+
+Suppose we stretch the side along $y$ by \val{s152-stretch-pct}\%, so that
+$L_y=\val{s152-stretch}L_x$. The second term of Eq.~\ref{eq-ch15-tun-2d} is then divided by
+$\val{s152-stretch}^2=\val{s152-stretch-sq}$, and the pair splits into $\val{s152-e12}$ and
+$\val{s152-e21}$ units of $h^2/8mL_x^2$, a gap of \val{s152-split} units. Every other degenerate pair
+of the square splits in the same way (Table~\ref{tab-ch15-tun-levels}). The state that lies lower,
+$(1,2)$, fits its two half-waves along the longer side, where a longer wavelength costs less energy.
+
+\begin{table}[!tb]
+  \caption{Equal sides make equal energies, and a stretch of one side lifts the degeneracy. Energies of
+  the eight lowest states of a particle in a square box of side $L_x$ and in a rectangle whose
+  side along $y$ is \val{s152-stretch-pct}\% longer, $L_y=\val{s152-stretch}L_x$, from
+  Eq.~\ref{eq-ch15-tun-2d}. The states are labeled $(n_x,n_y)$, and the last two columns give
+  $E/(h^2/8mL_x^2)$.}
+  \label{tab-ch15-tun-levels}
+  \centering
+  \tablefont
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    State & Square & Stretched\\
+    \midrule
+    $(\val{s152-t1-nx},\val{s152-t1-ny})$ & \val{s152-t1-sq} & \val{s152-t1-re}\\
+    $(\val{s152-t2-nx},\val{s152-t2-ny})$ & \val{s152-t2-sq} & \val{s152-t2-re}\\
+    $(\val{s152-t3-nx},\val{s152-t3-ny})$ & \val{s152-t3-sq} & \val{s152-t3-re}\\
+    $(\val{s152-t4-nx},\val{s152-t4-ny})$ & \val{s152-t4-sq} & \val{s152-t4-re}\\
+    $(\val{s152-t5-nx},\val{s152-t5-ny})$ & \val{s152-t5-sq} & \val{s152-t5-re}\\
+    $(\val{s152-t6-nx},\val{s152-t6-ny})$ & \val{s152-t6-sq} & \val{s152-t6-re}\\
+    $(\val{s152-t7-nx},\val{s152-t7-ny})$ & \val{s152-t7-sq} & \val{s152-t7-re}\\
+    $(\val{s152-t8-nx},\val{s152-t8-ny})$ & \val{s152-t8-sq} & \val{s152-t8-re}\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+A cube has still more symmetry, and its levels are more degenerate. With all three sides equal to
+$L$, the energy is $(n_x^2+n_y^2+n_z^2)h^2/8mL^2$, and the lowest state, $(1,1,1)$, has
+\val{s152-cube-1} units. The next level, at \val{s152-cube-2} units, is shared by $(2,1,1)$,
+$(1,2,1)$ and $(1,1,2)$. These three states of equal energy are related by the turns that carry the
+cube onto itself (\ref{prc-ch15-tun-cube}). Symmetry makes degeneracy, and breaking the symmetry lifts
+it. The rule holds well beyond boxes, wherever a system looks the same after a turn or a reflection.
+
+Degenerate states have a property that states of different energy lack. Because the Schrödinger
+equation is linear, any sum of two solutions with the same energy $E$, each multiplied by a constant,
+is again a solution with that energy. In the square, for example, $\psi_{1,2}+\psi_{2,1}$ and
+$\psi_{1,2}-\psi_{2,1}$ serve as well as the two states we started from. Their nodal lines run along
+the diagonals of the square instead of parallel to its sides. Which set of states we use is a matter
+of convenience, since the energy and the number of states at that energy stay the same. A sum of two
+states of different energy, by contrast, is not a state of definite energy at all.
+
+\subsection{Color set by size}
+
+A semiconductor absorbs light when a photon lifts an electron across its band gap, the energy between
+the filled states and the empty ones. In a large crystal the gap is a property of the material
+alone. A \term{quantum dot} is a semiconductor crystal so small, only a few nanometers across, that
+the excited electron is confined in all three directions, as in a cube. Its lowest excitation then
+lies above the bulk band gap by a confinement energy. The third term of the box energy says that
+this confinement energy grows as $1/L^2$ as the crystal shrinks. Smaller dots should therefore
+absorb and emit at higher energy, that is, toward the blue.
+
+Measurements on crystals of decreasing size show this blue shift and the $1/L^2$ law behind it. In
+\val{s152-yek-year} Aleksey Yekimov studied copper(I) chloride nanocrystals grown in glass at
+\SI{\val{s152-yek-T}}{\kelvin}. Their absorption shifted to the blue in proportion to the inverse
+square of their average radius, the box's $1/L^2$ seen in a measurement. Cadmium selenide, CdSe, has
+a bulk band gap of \SI{\val{s152-qd-bulk}}{\electronvolt}, which corresponds to light of about
+\SI{\val{s152-qd-lam-bulk}}{\nano\metre} at the red end of the visible range. In the smallest CdSe
+dots the gap rises to about \SI{\val{s152-qd-small}}{\electronvolt}
+(\SI{\val{s152-qd-lam-small}}{\nano\metre}, violet), so that size alone tunes the absorption across
+nearly the entire visible range.
+
+Colloidal CdSe particles from about \val{s152-qd-slo} to \SI{\val{s152-qd-shi}}{\nano\metre} in size
+became available through a synthesis that Moungi Bawendi's group introduced in
+\val{s152-qd-murray-year}. The \val{s152-qd-nobel-year} Nobel Prize in Chemistry went to Bawendi,
+Louis Brus and Yekimov ``for the discovery and synthesis of quantum dots.''
+
+A particle in a cube is a crude model of a dot. The real crystal is roughly spherical, its walls are
+not infinitely high, and the excited electron is attracted by the vacancy it leaves behind. In
+addition, an electron that moves through a crystal is pushed and pulled by the ions of the lattice.
+It responds to forces as if its mass were different from $m_\mathrm{e}$, and this apparent mass, the
+\term{effective mass} $m_\mathrm{eff}$, replaces $m$ in the box energies. Our data collections hold no
+effective masses for CdSe, so we use the model only for what it captures reliably, the scaling with
+size.
+
+\begin{quick}
+Suppose that the smallest stored dots, \SI{\val{s152-qd-slo}}{\nano\metre}, absorb near
+\SI{\val{s152-qd-small}}{\electronvolt}. Their confinement energy is then
+$\val{s152-qd-small}-\SI{\val{s152-qd-bulk}}{\electronvolt}$ ${}=\SI{\val{s152-qd-conf}}{\electronvolt}$.
+Dots \SI{\val{s152-qd-shi}}{\nano\metre} in size have the confinement energy smaller by
+$(\val{s152-qd-shi}/\val{s152-qd-slo})^2=\val{s152-qd-ratio}$, that is,
+$\val{s152-qd-conf}/\val{s152-qd-ratio}=\SI{\val{s152-qd-conf-large}}{\electronvolt}$, so they absorb
+almost at the bulk gap.
+\end{quick}
+
+\subsection{Inside a wall}
+
+The walls of Section~\ref{sec-ch15-box} were infinitely high, but real walls are not, and a wall of
+finite height changes the picture qualitatively. Consider a particle of energy $E$ that moves along
+$x$ toward a wall of height $V_0>E$ and width $d$. The potential energy $V(x)$ is zero outside the
+wall and $V_0$ inside it, from $x=0$ to $x=d$. A classical particle would turn back at the wall,
+because inside it the kinetic energy $E-V_0$ would be negative. Inside the wall the Schrödinger
+equation reads
+\[
+  -\frac{\hbar^2}{2m}\frac{\mathrm{d}^2\psi}{\mathrm{d}x^2}+V_0\psi=E\psi,
+\]
+and moving the terms in $\psi$ to the right gives
+\[
+  \frac{\mathrm{d}^2\psi}{\mathrm{d}x^2}=\frac{2m(V_0-E)}{\hbar^2}\,\psi.
+\]
+
+The factor on the right is positive, and this decides the shape of the wavefunction. Outside the
+wall, where $E$ exceeds the potential energy, the second derivative of $\psi$ has the opposite sign to
+$\psi$. The solutions there are the oscillating waves of the free particle
+(Section~\ref{sec-ch14-schrodinger}). Inside the wall the second derivative has the same sign as
+$\psi$, so the wavefunction bends away from the axis instead of back toward it. The solution is an
+exponential,
+\begin{align}
+  \psi(x)&\propto\mathrm{e}^{-\kappa x},\notag\\
+  \kappa&=\frac{[2m(V_0-E)]^{1/2}}{\hbar},
+  \label{eq-ch15-tun-kappa}
+\end{align}
+where $\kappa$ is the decay constant, in units of inverse length.
+
+\begin{mathnote}
+The function $\mathrm{e}^{-\kappa x}$ falls by the factor e, to about \val{s152-e1-pct}\% of its
+value, each time $x$ grows by $1/\kappa$. Over twice that distance it falls to $\mathrm{e}^{-2}$, about
+\val{s152-e2-pct}\%. Its logarithm, $-\kappa x$, falls on a straight line, the semi-log plot of
+Section~\ref{sec-ch00-calculus}. Differentiating twice by the chain rule brings down the factor
+$-\kappa$ twice, so $\mathrm{d}^2\mathrm{e}^{-\kappa x}/\mathrm{d}x^2=\kappa^2\mathrm{e}^{-\kappa x}$,
+which is the equation above with $\kappa^2=2m(V_0-E)/\hbar^2$.
+\end{mathnote}
+
+The growing exponential $\mathrm{e}^{+\kappa x}$ solves the same equation, but in a thick wall it
+would grow without limit, which an acceptable wavefunction cannot do
+(Section~\ref{sec-ch14-born}), so only the decaying solution remains; in a thin wall both appear. At
+the face of the wall, $\psi$ and its slope must both be continuous (Section~\ref{sec-ch14-born}). The
+wave outside therefore does not fall to zero at the face. It continues into the wall with the value
+and the slope it has there, and only then decays.
+
+A particle whose wavefunction reaches into the wall can be found there. Any region in which the
+potential energy exceeds the particle's total energy is a \term{classically forbidden region}. A
+classical particle would need a negative kinetic energy to enter it. Quantum mechanics forbids no such
+region outright, because the probability density $|\psi|^2$ in it is small and falls off as
+$\mathrm{e}^{-2\kappa x}$ but is not zero. The definition does not depend on the shape of the wall.
+Any potential that rises above $E$, steeply or gently, has a forbidden region beyond the point where
+it crosses $E$.
+
+The decay constant tells how far the wavefunction reaches into the wall, and for an electron it is
+quickly computed. The constant $\hbar^2/2m_\mathrm{e}$, computed from $h$ and $m_\mathrm{e}$, is
+$\val{s152-hb2m}\ \mathrm{eV\,nm^2}$, and Eq.~\ref{eq-ch15-tun-kappa} becomes
+$\kappa^2=(V_0-E)/(\hbar^2/2m_\mathrm{e})$. A wall \SI{\val{s152-dv}}{\electronvolt} above the
+electron's energy gives
+\begin{align*}
+  \kappa&=\left(\frac{\SI{\val{s152-dv}}{\electronvolt}}{\val{s152-hb2m}\ \mathrm{eV\,nm^2}}\right)^{1/2}\\
+  &=\val{s152-kap1}\ \mathrm{nm^{-1}},
+\end{align*}
+so the wavefunction falls by the factor e within $1/\kappa=\SI{\val{s152-pen1}}{\nano\metre}$, about
+the size of an atom. A heavier particle or a higher wall makes $\kappa$ larger and the reach shorter,
+both through a square root. As $V_0$ grows without limit, so does $\kappa$, and the wavefunction
+falls to zero at the face itself. We then recover the hard wall of Section~\ref{sec-ch15-box}, where
+$\psi=0$ at the wall.
+
+\subsection{Through a thin wall}
+
+If the wall is thin, the decaying wave still has some amplitude when it reaches the far face. There
+the same continuity of $\psi$ and its slope starts a new wave, which travels on beyond the wall. Part
+of the particle's wave thus passes through a region it could not enter classically, and a particle
+detected on the far side has crossed it. This is \term{tunneling}.
+
+The computed wave in
+Figure~\ref{fig-ch15-tun-barrier} shows it for an electron of \SI{\val{s152-f1-E}}{\electronvolt} that
+meets a barrier \SI{\val{s152-f1-V0}}{\electronvolt} high and \SI{\val{s152-f1-d}}{\nano\metre} wide.
+On the left the incident and the reflected wave add to a wave of wavelength
+\SI{\val{s152-f1-lam}}{\nano\metre}. Inside the barrier the wavefunction bends smoothly toward zero,
+and on the right a wave of the same wavelength leaves with an amplitude of only \val{s152-f1-amp}.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch15_02_barrier}{\val{s152-fig1-alt}}{\val{s152-fig1-long}}
+  \caption{A wave that meets a thin barrier decays inside it and emerges smaller but with the same
+  wavelength. Real part of the wavefunction of an electron of \SI{\val{s152-f1-E}}{\electronvolt}
+  that meets a barrier \SI{\val{s152-f1-V0}}{\electronvolt} high and \SI{\val{s152-f1-d}}{\nano\metre}
+  wide (shaded), computed exactly by joining the waves at both faces, for an incident wave of
+  amplitude 1; barrier and energy are chosen for illustration. The arrows mark one wavelength on
+  each side. The fraction that gets through is \val{s152-f1-trans}.}
+  \label{fig-ch15-tun-barrier}
+\end{figure}
+
+Over the width $d$ the amplitude falls roughly by the factor $\mathrm{e}^{-\kappa d}$. The probability
+of finding the particle goes as $|\psi|^2$, so the fraction of the wave that gets through is roughly
+the square of that factor. For $\kappa d\gg1$,
+\begin{equation}
+  \text{fraction transmitted}\approx\mathrm{e}^{-2\kappa d}.
+  \label{eq-ch15-tun-trans}
+\end{equation}
+The exact result for a rectangular barrier carries an extra factor that depends on $E/V_0$ and never
+exceeds \val{s152-pref-max}. We leave it out, because the exponential dominates whenever $\kappa d$ is
+large. For the barrier \SI{\val{s152-dv}}{\electronvolt} above the electron's energy, a wall
+\SI{\val{s152-tr-a-d}}{\nano\metre} wide gives $2\kappa d=\val{s152-tr-a-x}$ and a fraction of
+$\mathrm{e}^{-\val{s152-tr-a-x}}=\val{s152-tr-a}$. Doubling the width to
+\SI{\val{s152-tr-b-d}}{\nano\metre} doubles the exponent to \val{s152-tr-b-x} and squares the
+fraction, to $\val{s152-tr-b-m}\times10^{\val{s152-tr-b-e}}$.
+
+Read term by term, the estimate of Eq.~\ref{eq-ch15-tun-trans} makes three predictions that the
+rest of this section uses. The fraction falls exponentially with the width of the barrier, so a small
+change in $d$ makes a large change in the current of tunneling particles. It depends on the mass of
+the particle and on the height of the barrier above its energy, both through the square root inside
+$\kappa$. Light particles therefore tunnel far more readily than heavy ones. And the fraction is never
+exactly zero, although for a wide or high barrier it becomes so small that tunneling is never
+observed.
+
+\begin{misconception}
+\textit{It is tempting to think that a particle loses energy as it tunnels, because the wave that
+emerges from the barrier is smaller.}
+The smaller amplitude means a smaller probability of getting through, not a smaller energy. The
+energy of a free particle is set by its wavelength, $\lambda=h/p$ with $E=p^2/2m$, and beyond the
+barrier the wavelength is the same as before it (Figure~\ref{fig-ch15-tun-barrier}). Of many
+electrons sent against the barrier, most are reflected and a few get through. Each one that is
+detected on the far side carries its full energy.
+\end{misconception}
+
+\subsection{A current that measures a distance}
+
+The exponential dependence on width turns tunneling into a ruler for distances smaller than an atom.
+In the \term{scanning tunneling microscope}, or STM, a sharp metal tip is held about
+\SI{\val{s152-stm-gap}}{\nano\metre} above a conducting surface, a distance of about two atom
+diameters. A small voltage drives electrons across the vacuum gap between them. The barrier is the
+energy that an electron at the top of the occupied states of the metal needs to leave it for the
+vacuum. The measured barrier height is therefore already $V_0-E$, the height of the barrier above
+the electron's own energy. For a metal tip and a metal surface it is expected to be about
+\SI{\val{s152-phi5}}{\electronvolt}, the typical energy needed to remove an electron from a metal.
+
+Binnig and Rohrer measured this barrier in the experiment of \val{s152-stm-year} with which this
+section began. The logarithm of the current, plotted against the width of the gap, fell on a
+straight line, as the semi-log plot of Section~\ref{sec-ch00-calculus} predicts for an exponential.
+Its slope, $-2\kappa$, gave a barrier height of more than \SI{\val{s152-phi4}}{\electronvolt}. A
+barrier that high could only be the vacuum itself, which established that the electrons tunneled
+through empty space. Later images resolved the arrangement of single atoms on surfaces, among them
+the $7\times7$ reconstruction of Si(111), a rearranged surface of a silicon crystal. In
+\val{s152-stm-nobel-year} Binnig and Rohrer shared half of the Nobel Prize in Physics ``for their
+design of the scanning tunneling microscope.''
+
+\begin{example}{How much does the current change when the tip moves closer?}
+\label{ex-ch15-tun-stm}
+The tip of a scanning tunneling microscope moves \SI{\val{s152-step}}{\nano\metre} closer to the
+surface. By what factor does the tunneling current change, for the expected barrier height of
+\SI{\val{s152-phi5}}{\electronvolt} and for the \SI{\val{s152-phi4}}{\electronvolt} of the first
+measurement?
+
+\step{Method} The current is proportional to the fraction transmitted, so by
+Eq.~\ref{eq-ch15-tun-trans} the ratio of the currents after and before the move is
+$\mathrm{e}^{-2\kappa(d-\Delta d)}/\mathrm{e}^{-2\kappa d}=\mathrm{e}^{2\kappa\Delta d}$, where
+$\Delta d$ is the distance moved. The gap itself and the factor left out of
+Eq.~\ref{eq-ch15-tun-trans} cancel. The electron's energy does not appear separately, because the
+measured barrier height is already $V_0-E$.
+
+\step{Answer} With $\kappa^2=(V_0-E)/(\hbar^2/2m_\mathrm{e})$ and
+$\hbar^2/2m_\mathrm{e}=\val{s152-hb2m}\ \mathrm{eV\,nm^2}$, the barrier of
+\SI{\val{s152-phi5}}{\electronvolt} gives
+\begin{align*}
+  \kappa&=(\val{s152-phi5-sq}\ \mathrm{nm^{-2}})^{1/2}\\
+  &=\val{s152-kap5}\ \mathrm{nm^{-1}},\\
+  2\kappa\Delta d&=2\times\val{s152-kap5}\ \mathrm{nm^{-1}}\\
+  &\quad\times\SI{\val{s152-step}}{\nano\metre}\\
+  &=\val{s152-x5},
+\end{align*}
+and the current rises by the factor $\mathrm{e}^{\val{s152-x5}}=\val{s152-f5}$. The barrier of
+\SI{\val{s152-phi4}}{\electronvolt} gives $\kappa=(\val{s152-phi4-sq}\ \mathrm{nm^{-2}})^{1/2}$
+${}=\val{s152-kap4}\ \mathrm{nm^{-1}}$, $2\kappa\Delta d=\val{s152-x4}$ and a factor of
+$\mathrm{e}^{\val{s152-x4}}=\val{s152-f4}$. Because the first measurement gave more than
+\SI{\val{s152-phi4}}{\electronvolt}, the current changes by a factor between about
+\val{s152-f4-round} and \val{s152-f5} for each \SI{\val{s152-step}}{\nano\metre}.
+
+\vspace{4pt}
+\step{Your turn} By what factor does the current rise when the tip moves only
+\SI{\val{s152-yt-step}}{\nano\metre} closer, for the barrier of \SI{\val{s152-phi5}}{\electronvolt}?
+[Answer: $\mathrm{e}^{\val{s152-yt-x}}=\val{s152-yt-f}$]
+\end{example}
+
+The microscope turns this sensitivity into images by holding the current constant. As the tip scans
+across the surface, a feedback circuit moves it up and down so that the current stays the same. A
+constant current means a constant gap, so the height of the tip traces the contours of the surface.
+At the working gap of about \SI{\val{s152-stm-gap}}{\nano\metre}, $2\kappa d$ is \val{s152-gap-x} for
+the expected barrier, and the fraction transmitted is only about
+$\val{s152-gap-tr-m}\times10^{\val{s152-gap-tr-e}}$. Because it changes about tenfold for every
+\SI{\val{s152-step}}{\nano\metre} of the gap (Example~\ref{ex-ch15-tun-stm}), nearly all of the
+current passes between the surface and the one atom at the apex of the tip that lies closest to it.
+A tip that ends in a single atom therefore probes the surface at a single point, and the microscope
+resolves the individual atoms beneath it.
+
+\subsection{Hydrogen through the barrier}
+
+Mass enters the decay constant as $m^{1/2}$, and this makes tunneling a matter mostly for electrons.
+From the masses of the nuclide $^1$H and of the electron, a hydrogen atom has \val{s152-mh-me} times
+the mass of an electron. At the same height of barrier above its energy, its $\kappa$ is therefore
+$\val{s152-mh-me}^{1/2}=\val{s152-rh}$ times larger. To get through as easily as an electron does
+through a gap of \SI{\val{s152-stm-gap}}{\nano\metre}, a hydrogen atom needs a barrier
+\val{s152-rh} times thinner, about \SI{\val{s152-h-1nm-pm}}{\pico\metre}. Hydrogen can be expected to
+tunnel only where it moves a short distance between two atoms held close together. An enzyme that
+passes a hydrogen atom from a carbon atom to a nearby acceptor in its active site is such a case.
+
+Deuterium, with twice the mass of hydrogen, tunnels far less readily. Its decay constant is larger by
+$(m_\mathrm{D}/m_\mathrm{H})^{1/2}=\val{s152-rd}$, where $m_\mathrm{H}$ and $m_\mathrm{D}$ are the
+masses of the two atoms. The exponent $2\kappa d$ of Eq.~\ref{eq-ch15-tun-trans} is accordingly
+\val{s152-rd} times larger, and the fraction transmitted for deuterium is the fraction for hydrogen
+raised to the power \val{s152-rd}. A fraction of $10^{\val{s152-hd-h-e}}$ for hydrogen, for example,
+becomes $\val{s152-hd-d-m}\times10^{\val{s152-hd-d-e}}$ for deuterium. Replacing hydrogen by deuterium
+thus slows a reaction that tunnels far more than one that passes over its barrier, where the mass
+enters only weakly.
+
+Soybean lipoxygenase-1, an enzyme that removes a hydrogen atom from a C--H bond of linoleic acid, a
+fatty acid, shows both effects. A hydrogen atom is a proton and an electron that move together, and
+the reaction is described as hydrogen tunneling. At \SI{\val{s152-slo-c}}{\degreeCelsius}
+(\SI{\val{s152-slo-T}}{\kelvin}) the enzyme turns over \val{s152-slo-kcat} times a second,
+$k_\mathrm{cat}=\SI{\val{s152-slo-kcat}}{\per\second}$ (Section~\ref{sec-ch11-catalysis}). Its
+activation energy is only $\val{s152-slo-ea-kcal}\ \mathrm{kcal\,mol^{-1}}$, or
+$\val{s152-slo-ea}\ \mathrm{kJ\,mol^{-1}}$ (converted with 1~kcal = \SI{\val{s152-slo-cal}}{\kilo\joule},
+Section~\ref{sec-ch00-units}). That is about \val{s152-slo-ea-rt} times
+$RT=\val{s152-slo-rt}\ \mathrm{kJ\,mol^{-1}}$, so the rate changes little with temperature.
+
+Feeding the
+enzyme linoleic acid with two deuterium atoms on that carbon replaces the transferred hydrogen by
+deuterium, and the turnover then falls by a factor of \val{s152-slo-kie}. This ratio of rate constants
+for the light and the heavy isotope, here $k_\mathrm{cat,H}/k_\mathrm{cat,D}$, is the \term{kinetic
+isotope effect}.
+
+A small activation energy and a large isotope effect are, together, the accepted signature of
+hydrogen tunneling. In the picture of Section~\ref{sec-ch10-arrhenius}, a reaction climbs over its
+barrier, the pass of Figure~\ref{fig-ch11-cls-surface}, and its rate is set by the height of the pass.
+The lipoxygenase reaction depends weakly on temperature and steeply on mass. This suggests that the
+hydrogen passes through the barrier, below its top, more than over it.
+
+A double mutant of the enzyme, in which two leucines are replaced by the smaller alanine, turns over
+only \val{s152-slo-dm-kcat} times a second. Its isotope effect is \val{s152-slo-dm-kie}, both values
+measured at \SI{\val{s152-slo-c}}{\degreeCelsius}. In the one-barrier picture of
+Eq.~\ref{eq-ch15-tun-trans}, the ratio of the transmitted fractions of hydrogen and deuterium is
+$\exp[2(\kappa_\mathrm{D}-\kappa_\mathrm{H})d]$, which grows steeply with the width $d$. A mutation
+that holds the hydrogen donor and acceptor farther apart probably widens the barrier in just this
+way. No height or width of the enzyme's barrier has been measured directly, and a single rectangular
+barrier is far simpler than the real reaction (\ref{chl-ch15-tun-kie}).
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch15_02_corral}{\val{s152-fig2-alt}}{\val{s152-fig2-long}}
+  \caption{Electrons in a circular box of the IBM corral's size form concentric rings about
+  \SI{\val{s152-cr-half}}{\nano\metre} apart. (a)~Map and (b)~profile along the diameter (dotted in a)
+  of the density of surface electrons near the Fermi energy, relative to its average over the disk,
+  computed for a circular box of radius \SI{\val{s152-cr-r0}}{\nano\metre} with infinite walls, the
+  effective mass of the Cu(111) surface state, and each level broadened by
+  \SI{\val{s152-f2-gamma}}{\milli\electronvolt} (chosen). Dots mark the \val{s152-cr-n} iron atoms
+  of the real ring. The model reproduces the spacing of the rings; it leaves out that the real wall
+  is a ring of separate atoms that lets electrons leak out and absorbs some of them, so the measured
+  rings differ in height and width.}
+  \label{fig-ch15-tun-corral}
+\end{figure}
+
+\begin{practice}{Electrons fenced in by atoms}
+In \val{s152-cr-year}, Michael Crommie, Christopher Lutz and Donald Eigler at IBM moved
+\val{s152-cr-n} iron atoms, one by one, with the tip of a scanning tunneling microscope at
+\SI{\val{s152-cr-T}}{\kelvin}. They placed them in a ring of radius \SI{\val{s152-cr-r0}}{\nano\metre}
+on the (111) face of a copper crystal, Cu(111). Imaged with the same tip, the inside of the ring
+showed concentric ripples. The authors found the interior dominated by the states of an electron
+trapped in a round two-dimensional box, and these were the first \term{quantum corral}s.
+
+The ripples are not the wavefunctions of the iron atoms interfering with one another. They are
+standing waves of the copper's own electrons. On the Cu(111) face some electrons occupy a
+\term{surface state}. They are bound to the outermost layer of atoms and move freely along the
+surface but cannot enter the bulk or the vacuum, so they form a nearly free two-dimensional electron
+gas. They move with an effective mass of $\val{s152-cr-meff}m_\mathrm{e}$ and fill their states up to
+the \term{Fermi energy}, $E_\mathrm{F}$, the energy of the highest occupied electron states of the
+metal. On Cu(111), $E_\mathrm{F}$ lies \SI{\val{s152-cr-bot}}{\milli\electronvolt} above the bottom of
+the surface-state band.
+
+The iron atoms scatter these electrons, and the ring acts as the wall of a
+round box. At a small voltage the tip draws its current from states with energies near
+$E_\mathrm{F}$. The image therefore maps the density of surface electrons near the Fermi energy, and
+that density is what ripples.
+
+\begin{mathnote}
+In a round box the standing waves that vanish at the rim are not sines but Bessel functions, their
+circular counterparts, which a computer evaluates as readily as a sine. Instead of evenly spaced
+nodal points they have rings on which the density is zero, spaced by nearly half a wavelength away
+from the center. A standing wave fits the box when the rim falls on a zero of its Bessel function,
+as a sine fits the box of Section~\ref{sec-ch15-box} when the wall falls on a node.
+\end{mathnote}
+
+For a particle in a circular box of radius $r_0$, the position of that zero fixes the energy. Above
+the bottom of the band, the energy is the square of the zero times $\hbar^2/2m_\mathrm{eff}r_0^2$. For the IBM corral this energy unit is
+$(\hbar^2/2m_\mathrm{e})/(\val{s152-cr-meff}\,r_0^2)$ ${}=\SI{\val{s152-cr-unit}}{\milli\electronvolt}$. The
+first zero of the lowest Bessel function, \val{s152-z01}, puts the lowest level
+$\val{s152-z01}^2\times\SI{\val{s152-cr-unit}}{\milli\electronvolt}$
+${}=\SI{\val{s152-cr-low}}{\milli\electronvolt}$ above the bottom of the band, and up to the Fermi
+energy the corral holds \val{s152-cr-count} standing waves (\ref{prc-ch15-tun-corral}). The electrons at
+$E_\mathrm{F}$ have the wavelength
+$\lambda_\mathrm{F}=h/(2m_\mathrm{eff}\times\SI{\val{s152-cr-bot}}{\milli\electronvolt})^{1/2}$
+${}=\SI{\val{s152-cr-lamf}}{\nano\metre}$ (computed). The corral is accordingly
+\val{s152-cr-across} wavelengths across, and rings about half a wavelength apart,
+\SI{\val{s152-cr-half}}{\nano\metre}, fill it from the center to the rim
+(Figure~\ref{fig-ch15-tun-corral}).
+
+A smaller corral spreads its levels apart, as $1/r_0^2$ demands. A ring of \val{s152-ag-n} iron atoms
+with a radius of \SI{\val{s152-ag-r0}}{\nano\metre} on the (111) face of silver, Ag(111), was reported
+in \val{s152-ag-year} and imaged at about \SI{\val{s152-ag-T}}{\kelvin}. Its surface electrons have an
+effective mass of $\val{s152-ag-meff}m_\mathrm{e}$, and its energy unit is
+\SI{\val{s152-ag-unit}}{\milli\electronvolt}, \val{s152-ag-ratio} times that of the IBM corral. The
+lowest level lies \SI{\val{s152-ag-low}}{\milli\electronvolt} above the bottom of the band, which on
+Ag(111) lies only \SI{\val{s152-ag-bot}}{\milli\electronvolt} below $E_\mathrm{F}$. The next level, at
+\SI{\val{s152-ag-second}}{\milli\electronvolt}, lies almost exactly at the Fermi energy. The few low
+levels of this corral thus stand apart, instead of crowding together as in the IBM corral.
+
+The circular box reproduces the main rings, but its wall is too perfect. The real wall is a ring of
+separate atoms with gaps between them, and the surface electrons leak out through the gaps. At each
+iron atom some electrons are also scattered into the bulk of the metal and lost from the surface
+state. The levels of the corral are therefore broad, and their peaks are lower than an ideal box
+predicts. A full description treats each iron atom as a scatterer of the surface waves and adds up
+the waves scattered back and forth among all the atoms, in what are called multiple-scattering
+models. In such a model the corral is a round box whose walls are low enough, and porous enough, to
+leak.
+\end{practice}

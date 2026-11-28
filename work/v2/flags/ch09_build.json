@@ -1,0 +1,28 @@
+{
+  "checker": "build",
+  "section": "9",
+  "scope": "Version 2 edit of Chapter 9 in sandboxes/v2c09 (short book, Chapter 9 only), against v1.0; changelog work/v2/changelog/ch09.md, triage work/v2/triage/ch09.md. Build checker, Opus 5.5 (claude-opus-5-5), 2026-11-22. Builds reused as the lead stated (print 23:46, HTML 23:58, 2026-11-21; latest section file 23:29, latest compute output 23:30). Changed HTML pages audited: Ch9 (opener), Ch9.S1-S3, Ch9.Sx1, Ch9.Sx2 (practice), Chx6.Sx1 (Chapter 9 solutions), Chx5.* (data pages, registry entry history.daniell-cell-1836), idx (new emf entries).",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06",
+    "agents/checker_build.md": "366e13353647409f",
+    "agents/flag_schema.json": "68668c2407e70d56",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05",
+    "work/v2/prompts/checkers.md": "4210bccad23f3099"
+  },
+  "checks": {
+    "regression": "python -I work/v2/regression/compare.py work/v2/regression/v1 sandboxes/v2c09 --chapters 09 --changelog work/v2/changelog/ch09.md: 'Differences: 63; untraced: 0' (19 value changes, 1 key added, 2 practice items added, displays, boxes, solutions, captions, long description and opener changes; all traced).",
+    "print_build": "Reused book_print.pdf (58 pages). Log: no LaTeX or package warnings, no undefined references, no overfull box. Underfull boxes in Chapter 9 files match v1 (same badness, shifted lines) except one new one, ch09_03.tex lines 133-139, badness 3158 (paragraph with the D23 comma after 'with M = 207.2 g mol^-1'); cosmetic, not flagged. makeindex: 36 entries, 0 rejected, 0 warnings; book_print.ind has 'electromotive force (emf), 4' and 'emf, see cell potential' (PC-747).",
+    "verapdf_ua2": "PASS sandboxes\\v2c09\\book_print.pdf ua2",
+    "column_gaps": "python -I tools/column_gaps.py sandboxes/v2c09/book_print.pdf (whole PDF): '0 column(s) with a gap over 10% of the text height'",
+    "html_build": "book_html.latexml.log: 'Conversion complete: No obvious problems'; 3 'No image processing module found for image sizing' warnings, as in earlier builds; all 30 pages written 23:58. Index page idx.html carries 'electromotive force (emf)' and 'emf'.",
+    "axe": "axe-core 4.14 in headless Chrome (tools/axe/headless_axe.mjs with a copy of audit_all.js, FILTER /^(Ch9|Chx6\\.Sx1|Chx5|idx)/), tags wcag2a, wcag2aa, wcag21a, wcag21aa, best-practice; 320 and 1000 px; details closed and open: {\"pages\":12,\"runs\":48,\"viol\":[],\"overflow\":[]}. axe.min.js removed from the html folder afterward.",
+    "reflow_320_per_element": "python -I tools/v2_reflow_check.py sandboxes/v2c09/html Ch9 Ch9.S1 Ch9.S2 Ch9.S3 Ch9.Sx1 Ch9.Sx2 Chx6.Sx1 idx: 'SUMMARY: 8 pages checked in 8 s (0 missing, 0 errors); 0 with page-level overflow; FAIL 0, OVERHANG 2, OK-SCROLL 1'. v1 book/html Ch9 pages: FAIL 0, OVERHANG 3, OK-SCROLL 1. The v1 OVERHANG of the smelting align* in Ch9.S1 (273 px in 261 px) is gone (OS [062]); the two remaining OVERHANGs (Ch9.S2, Delta_r H deg align group 300 in 298 px and Eq. 9.8 group 283 in 263 px) are identical to v1 and not in changed text. The Fig. 9.2 data table scrolls in its focusable div.table-scroll (465 px in 298 px, v1 396 px; wider by the new tangent column), OK-SCROLL.",
+    "figures": "Fig. 9.2 (harned): CSV gains 'Tangent at 298.15 K/V' (PC-834); the HTML data table has it as a th scope=col header and matches the CSV; caption change is the D23 comma only; alt text and long description unchanged. Fig. 9.3 (nerve, PC-113): CSV 'measured' -> 'typical value'; SVG and PDF labels read 'Action-potential peak, typical, +40 mV' and 'Resting potential, typical, -70 mV'; rendered PDF has no overlapping labels; HTML long description says 'Dashed bars are typical values', agrees with caption, CSV and labels; alt text unchanged and still true. Fig. 9.1 (daniell) files untouched. Print p. 6 of the chapter (PDF p. 16) looked at: the smelting reaction of OS [062] prints on one line, box clean."
+  },
+  "flags": [],
+  "notes_for_editor": [
+    "Pre-existing, not a change (identical in v1): at 320 px two align groups in Ch9.S2 stick out of their paragraph into the margin but stay inside the viewport (OVERHANG): the Delta_r H deg group (300 px in 298 px) and the Eq. 9.8 group (283 px in 263 px). Book-level CSS items, not Chapter 9 edits.",
+    "Pre-existing, unchanged text: the long description of Fig. 9.3 gives the axis as 'from minus 120 millivolts to plus 90 millivolts', while the labeled ticks run from -100 to 75 mV; the drawn axis line spans roughly -110 to +88 mV. Not flagged (no change touched it); the science or figure owner may want to check it.",
+    "Not read in full for this run: the five spec/ rule files (the build checks are tool-based; figures_and_accessibility.md was not consulted beyond the role file)."
+  ]
+}

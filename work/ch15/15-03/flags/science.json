@@ -1,0 +1,109 @@
+{
+  "checker": "science",
+  "section": "15.3",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "verified": [
+    "Derivation 15.1 re-derived with SymPy: H psi/psi = (k_f/2 - 2 hbar^2 a^2/mu) x^2 + hbar^2 a/mu; a = mu omega/2 hbar; E = hbar omega/2; units of a (m^-2) correct.",
+    "Reduced-mass derivation (signs of the two forces, subtraction, center of mass unaccelerated) and omega = (k_f/mu)^(1/2) correct; HCl: mu 2.8% below m_H, hydrogen carries 97% of the stretch (m_Cl/(m_H+m_Cl)).",
+    "Classical oscillator: x = x_tp cos(omega t), energy (1/2)k_f x_tp^2, turning points (2E/k_f)^(1/2), F = -dV/dx; Taylor argument k_f = V''(r_e).",
+    "Scaled variable: x_tp(v=0)^2 = hbar/(mu omega), turning points y = +/-(2v+1)^(1/2), a x^2 = y^2/2; psi_0, psi_1 = 2^(1/2) y, psi_2 = 2^(-1/2)(2y^2-1) (times the common factor and Gaussian) match normalized Hermite functions; normalization check of psi_0; nodes of psi_2 at +/-2^(-1/2); parity arguments, <x> = 0, psi_0 psi_1 orthogonality.",
+    "Probability beyond turning points: v = 0 erfc(1) = 0.1573 (16%), v = 1 0.1116 (11%), v = 15 0.0530 (about 5%); |psi_15|^2 has 16 peaks, lowest at the center, highest near y = +/-5.57; classical density 1/[pi(x_tp^2-x^2)^(1/2)], center values 1/pi^(1/2) = 0.56 and 1/pi = 0.32 per unit y.",
+    "Uncertainty argument for (1/2)hbar omega as the minimum energy compatible with Delta x Delta p >= hbar/2: correct. Einstein statement agrees with the 13.3 draft (steps h nu measured from the lowest level), so the zero-point offset indeed leaves his heat capacity unchanged.",
+    "All eight molecules recomputed from the registry: mu, nu, k_f, (1/2)h nu per mole, h nu/k_B T at 298 K, ground-state turning points and fractions of r_e agree with the printed values; HCl example chain, period 11 fs (inside 0.1's 10-100 fs), anharmonic G(0) 0.88% below harmonic; CO Your turn 1902 N m^-1; H2/D2 k_f within 0.14%, r_e 74.14/74.15 pm, x_tp 12.3/10.4 pm (17%/14%).",
+    "Practice items P1-P6 and Challenges C1-C3: every step and result checked (C1 by SymPy: -psi'' + y^2 psi = 3 psi; C2 <x^2> = hbar/2 mu omega, <V> = hbar omega/4; C3 time-fraction density and normalization).",
+    "Figures rendered and inspected: Figure 15.1 (levels at 0.5-4.5, dots at the turning points, v nodes, tails past the parabola, signs of psi_1-psi_4 as standard) and Figure 15.2 (a, b) agree with captions, alt text and long descriptions.",
+    "Cited earlier material checked in book/src: 0.3 pendulum (period independent of a small swing), 0.1 vibration range 10-100 fs, Figure 1.6 (well between molecules), Eq. 11.1 reduced mass, 2.3 nitrogen, 4.4 crystal atoms vibrate in the lowest state, 12.2 Gaussian; 15.1 draft (node, zero-point energy, correspondence principle terms) and 15.2 draft (classically forbidden region term) deliver what is cited."
+  ],
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s153/src/ch15_03.tex",
+      "line": 100,
+      "quote": "For the lowest levels of a bond the stretch is only a few percent of the bond length (Example~\\ref{ex-ch15-osc-hcl}), and the parabola serves well.",
+      "problem": "The cited Example gives 8.4% for HCl, and the same section later gives 17% for H2 (and P15.3 gives 10% for HF); \"only a few percent\" understates the zero-point stretch for exactly the hydride molecules the section features, and contradicts the section's own numbers.",
+      "rule": "checker_science.md (true as stated)",
+      "suggested_fix": "\"For the lowest levels of a bond the stretch is a small fraction of the bond length, \\val{s153-ex-frac}\\% for HCl (Example~\\ref{ex-ch15-osc-hcl}), and the parabola serves well.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s153/src/ch15_03.tex",
+      "line": 494,
+      "quote": "For every molecule but iodine the step is \\val{s153-tab-rmin} to \\val{s153-tab-rmax} times larger.",
+      "problem": "Outside my categories (numbers). The text prints \"8 to 21\" while Table 15.1 prints 7.63 for O2 just above it, and the iodine solution states \"Every other molecule ... has a step at least 8 times k_BT\", which is false for O2 (7.63). s153-tab-rmin is O2's ratio rounded to one figure.",
+      "rule": "formatting.md §7 (printed results follow from printed inputs)",
+      "suggested_fix": "Print the minimum with two figures (7.6), or write \"about 8 to 21\" in the text and \"more than 7 times\" in the solution of prc-ch15-osc-iodine (ch15_03_solutions.tex line 52).",
+      "confidence": "high"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s153/src/ch15_03.tex",
+      "line": 9,
+      "quote": "Yet $\\mathrm{D_2}$ vibrates more slowly than $\\mathrm{H_2}$ by a factor of \\val{s153-hd-wnratio3}, close to $2^{1/2}$. Even at absolute zero, ... a mole of $\\mathrm{D_2}$ keeps about $\\val{s153-hd-dzpe2}\\ \\mathrm{kJ\\,mol^{-1}}$ less vibrational energy",
+      "problem": "The lead states harmonic-model values as facts of the measured vibrations. From the same stored constants, the observed fundamentals give a ratio of 1.389 (4158.54/2993.69 cm^-1) and the anharmonic zero-point energies differ by 7.51 kJ mol^-1, not 7.7 (likewise H2's real zero-point energy is 25.96, not the 26.3 kJ mol^-1 that line 188 says \"a mole of hydrogen keeps\"). The departures are 1.5-2.5%, small, but the two-figure numbers imply more.",
+      "rule": "style_guide.md §4 (state an approximation's condition)",
+      "suggested_fix": "Minimal: drop the 1.41 and keep \"by a factor close to $2^{1/2}$\", and print the difference to one figure (\"nearly 8 kJ mol^-1\"), which covers both the harmonic 7.7 and the real 7.5. The later uses (Table 15.1, the last subsection) are already framed as computed for harmonic oscillators and need no change.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s153/src/ch15_03.tex",
+      "line": 172,
+      "quote": "In the box of Section~\\ref{sec-ch15-box} the walls stay put, and the levels spread apart as $n^2$.",
+      "problem": "The box levels rise as n^2; the spacing between neighbors grows as 2n+1, not as n^2. Read literally, the sentence says the gaps scale as n^2.",
+      "suggested_fix": "\"... the walls stay put, the levels rise as $n^2$, and the steps between them widen.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S5",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s153/src/ch15_03.tex",
+      "line": 538,
+      "quote": "and a frequency falls as the square root of the mass.",
+      "problem": "Ambiguous in the one box meant to correct a misreading: \"falls as the square root of the mass\" can be read as nu proportional to m^(1/2). The relation is nu proportional to mu^(-1/2).",
+      "suggested_fix": "\"and a frequency is inversely proportional to the square root of the mass.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s153/src/ch15_03.tex",
+      "line": 500,
+      "quote": "Nitrogen, with a ratio of \\val{s153-tab-n2-r}, is the case of Section~\\ref{sec-ch02-heatcap}, whose stiff bond hardly takes up energy as the gas is warmed.",
+      "problem": "Section 2.3 shows nitrogen's heat capacity rising by 12% between 300 and 1000 K because its vibration does take up energy as the gas is warmed further; the statement holds near room temperature only, and the ratio computed here is for 298 K.",
+      "suggested_fix": "\"... whose stiff bond hardly takes up energy near room temperature.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S7",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s153/src/ch15_03.tex",
+      "line": 330,
+      "quote": "The Schrödinger equation shows why a wavefunction cannot stop at a turning point.",
+      "problem": "The curvature argument that follows explains how the wavefunction behaves beyond the turning point (it must bend away and decay), but not why it cannot simply drop to zero there; that needs the continuity of psi and its slope (15.2 states it for the finite wall), since psi is not zero at the turning point.",
+      "suggested_fix": "Add one clause, e.g. \"... instead of ending there, because $\\psi$ and its slope must continue smoothly through the turning point (Section~\\ref{sec-ch15-tunneling}), where $\\psi$ is not zero.\"",
+      "confidence": "low"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "checker": "numbers",
+  "section": "Chapter 6 (version 2, sandbox sandboxes/v2c06)",
+  "rule_hashes": {
+    "work/v2/prompts/checkers.md": "4210bccad23f3099e835cfb08e96574dad7c8f3e0da508fe9189f5e94482fc31",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05ea895c4a9f28b9b6c352079a2ba70cecf7224e4d1c921854",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "spec/formatting.md": "cac7f46d71128147999ee9be698ff968e8bcbb2cd57bd2ce297b814ad2c87421",
+    "work/v2/decisions.md": "874794a355cf865b76eceb97b4adb52d38e10b275c2a0e48c22bdde6d037f087"
+  },
+  "summary": "Numbers checker, 2026-11-22. All four compute scripts rerun in a scratch copy (sandboxes/_scratch_n06): compute/out/ch06_0[1-4].tex byte-identical to the sandbox's, figure CSVs identical, SVGs differ only in date and path ids. Regression (compare.py, chapter 6, this changelog): 89 differences, 0 untraced. Checked by hand: Bedmap3 chain (2148 m -> 19.31 MPa -> 1.43 K -> 271.72 K; 4757 m -> 42.77 MPa -> 3.17 K -> 269.98 K), the IAPWS R14 melting-curve values 271.66 and 269.69 K (reproduced with absolute pressure), the CO2 melting slope 46.76 -> 46.8 bar/K, 0.089 K, 214 x 0.089 = 19 J/mol, the He-4 lambda point 2.1768 -> 2.18 K against its registry source, P6.24 (0.956 nm, 3.66e-27 m3, 122), C6.7 (19%, 3.5%, 22%, means 42.32 and 36.78 kJ/mol), P6.10 (491.3 - 450.5 = 40.8). No hand-typed values in the diff; every new number is a \\val key; problem-solution pairs and the renumbering (by \\ref) are intact. No errors. The four suggestions are one pattern: after D24 (round once, never feed a printed value back), four printed results no longer follow from the printed inputs beside them by one unit in the last digit. Rule-compliant; offered only because a student checking the arithmetic sees the mismatch.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c06/src/ch06_04_solutions.tex",
+      "line": 104,
+      "quote": "at \\SI{\\val{s64-p2-T}}{\\kelvin}, which is \\SI{\\val{s64-p2-dT}}{\\kelvin} above the normal boiling point",
+      "problem": "C6.10 solution now prints 376.2 K and 'which is 3.0 K above' the normal boiling point printed as 373.12 K elsewhere in 6.4; 376.2 - 373.12 = 3.08, so a reader gets 3.1 K (the v1 value). The 3.0 K comes from the unrounded 376.154 K.",
+      "rule": "formatting.md §7 (D24); checker_numbers.md (solutions answer with the same numbers)",
+      "suggested_fix": "Print s64-p2-T to five figures in the solution (376.15 K, justified by the 1.0830/1.2885 bar inputs), so that 376.15 - 373.12 = 3.03 -> 3.0 K checks.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c06/src/ch06_03_solutions.tex",
+      "line": 82,
+      "quote": "$p^*=\\SI{\\val{s63-p1-pb}}{\\bar}$, \\val{s63-p1-pb-pct}\\% too high",
+      "problem": "C6.7(a) prints 28.2 bar against the measured 26.39 bar and calls it 6.7% too high; 28.2/26.39 = 1.069, so a reader gets 6.9% (the v1 value). The 6.7% comes from the unrounded 28.17 bar.",
+      "rule": "formatting.md §7 (D24)",
+      "suggested_fix": "Print s63-p1-pb to four figures (28.17 bar; the inputs 40.65 kJ/mol and 1.01325 bar justify it), as s63-p1-pb-meas already has four.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c06/src/ch06_02_solutions.tex",
+      "line": 24,
+      "quote": "The gap in (b) is \\val{s62-e2-ratio} times that in (a)",
+      "problem": "P6.9 solution prints the gaps 330 J/mol and 1.63 kJ/mol and then the ratio 5.0; 1.63/0.330 = 4.94, so a reader gets 4.9 (the v1 value). The 5.0 comes from the unrounded 1633.5/329.85 = 4.95.",
+      "rule": "formatting.md §7 (D24)",
+      "suggested_fix": "Print s62-e2-vap as 1.634 kJ/mol (108.9 x 15.0 = 1633.5 J/mol keeps four figures), or accept the one-digit mismatch.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c06/src/ch06_01.tex",
+      "line": 170,
+      "quote": "Liquid water is stable here over a span of only \\SI{\\val{s61-qe-span}}{\\kelvin}.",
+      "problem": "The Quick example prints the melting point 273.16 K and the boiling point 280.1 K two lines earlier; 280.1 - 273.16 = 6.94, so a reader gets 6.9 K (the v1 value), not the printed 7.0 K from the unrounded endpoints.",
+      "rule": "formatting.md §7 (D24)",
+      "suggested_fix": "Print the boiling point to 0.01 K here, as the melting point is, so the subtraction checks; or keep 7.0 K and accept the one-digit mismatch under the round-once rule.",
+      "confidence": "medium"
+    }
+  ]
+}

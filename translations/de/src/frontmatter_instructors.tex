@@ -1,0 +1,85 @@
+% Vorspann, Das Buch anpassen (deutsche Übersetzung, 2026-11-22; aus book/src/frontmatter_instructors.tex, commit 976908b).
+% Technisch auf Wunsch von OS: nennt Regeldateien und Werkzeuge. Die Pfade sind die des englischen
+% Buches, relativ zur Wurzel des Repositorys (wie im Englischen); dazu ein Satz mit den Pfaden der
+% deutschen Ausgabe (OS, 2026-11-24, Entscheidung 4). DOI und
+% Internetadresse aus src/frontmatter_version.tex.
+\opchemchapterstar{Das Buch anpassen}
+
+\noindent Alles in diesem Buch kann jeder ändern: den Text, die Abbildungen, die Daten, die
+Reihenfolge der Kapitel, die Notation und die Regeln, nach denen es geschrieben wurde,
+einschließlich des Tonfalls. Diese Seite beschreibt, wie das Buch aufgebaut ist und wie wir es
+mit einem Sprachmodell geschrieben haben, damit Sie dasselbe mit dem Modell Ihrer Wahl tun können.
+Alle genannten Dateien liegen im Repository des Buches auf GitHub,
+\url{https://github.com/osteinbock/PChemTextbook}.
+
+\vspace{14pt}% the first heading after the opener loses its space above; this restores it
+\section*{Woraus das Buch besteht}
+
+Der Text liegt im \LaTeX{}-Format unter \path{book/src/} vor, mit einer Datei je Abschnitt und
+eigenen Dateien für Übungen und Lösungen. Keine Zahl im Text ist von Hand getippt. Die
+Datenwerte stehen jeweils mit ihrer Quelle in \path{book/registry/data.json}; die Bilder anderer
+Urheber stehen mit ihren Lizenzen in \path{book/registry/images.json}. Für jeden Abschnitt berechnet ein
+Python-Skript in \path{book/compute/} die Beispiele, Ergebnisse und Datenabbildungen aus dem
+Register und schreibt sie nach \path{book/compute/out/}; von dort übernimmt der Text sie mit dem
+Befehl \verb|\val|. Wer einen Wert im Register ändert und das Skript erneut ausführt, aktualisiert
+deshalb jede Zahl, die von ihm abhängt.
+
+Aus einer Quelle entstehen zwei Ausgaben. \path{book/build_print.ps1} setzt mit Lua\LaTeX{} ein
+getaggtes PDF und prüft es mit veraPDF auf PDF/UA-2; \path{book/build_html.ps1} wandelt dieselben
+Dateien mit La\TeX ML in eine HTML-Ausgabe mit MathML um, die mit axe-core geprüft wird,
+einschließlich des Umbruchs auf einen 320 Pixel breiten Bildschirm. Die Build-Skripte sind für
+Windows geschrieben und brauchen die frei verfügbaren Programme, die sie nennen. Ein vollständiger Build
+des ganzen Buches als PDF und HTML kann auf einem gewöhnlichen Laptop einige Stunden dauern.
+Die deutsche Ausgabe liegt unter \path{translations/de/}: der Text in \path{src/}, die Texte der
+Abbildungen in \path{strings/}, Termbank und Stilregeln in \path{spec/}; \path{build_de.ps1} erstellt
+sie mit den Zahlen der englischen Skripte (Anleitung in \path{BUILD.md}).
+
+\section*{Die Regeldateien}
+
+Die Regeln sind reiner Text, für Menschen wie für Modelle. \path{CLAUDE.md}
+ist der Einstieg. \path{spec/voice_textbook.md} beschreibt den Tonfall des Textes, mit Beispielen
+dafür, was beizubehalten und was zu vermeiden ist. \path{spec/style_guide.md} behandelt Sätze,
+Begriffe, Rechtschreibung und die Fehlvorstellungen, die der Text nicht bestärken darf;
+\path{spec/formatting.md} behandelt den Aufbau von Kapiteln und Abschnitten, die Kastentypen,
+Gleichungen, Zahlen und Einheiten; \path{spec/figures_and_accessibility.md} behandelt Abbildungen,
+Alternativtexte und Bildlizenzen; und \path{spec/notation.md} führt jedes Symbol auf. Jede Änderung
+an diesen Dateien wird mit Datum und Grund in \path{spec/CHANGELOG.md} festgehalten. Die
+Gliederung jedes Abschnitts, mit Umfang und Seitenbudget, liegt in \path{outline/}.
+
+\section*{Arbeiten mit einem Sprachmodell}
+
+Die Agenten, die dieses Buch schrieben, hatten jeweils eine einzige Aufgabe, beschrieben in
+\path{agents/}. Ein Schreiber entwarf nach einem kurzen Arbeitsauftrag einen Abschnitt und sein
+Skript; fünf Prüfer prüften den Entwurf dann unabhängig voneinander auf Fachinhalt, Zahlen, Stil,
+Didaktik und den Build; ein Redakteur entschied, wie mit ihren Befunden umzugehen war; und Kapitelleser lasen die
+Kapitel als Ganzes. Unsere Arbeitsaufträge liegen in \path{work/prompts/}
+und, für Version 2, in \path{work/v2/prompts/}. Einige Arbeitsweisen waren entscheidend.
+\begin{itemize}
+\item Geben Sie dem Modell die Regeldateien vor der Aufgabe, vollständig und nicht als
+  Zusammenfassung.
+\item Arbeiten Sie einen Abschnitt nach dem anderen ab, in einer Kopie des Buches, und erstellen Sie
+  das Buch nach jeder Änderung neu.
+\item Lassen Sie das Modell nie eine Zahl tippen. Tragen Sie die Werte ins Register ein und lassen
+  Sie rechnen.
+\item Lassen Sie das Ergebnis von einer zweiten, unabhängigen Instanz prüfen, bevor Sie es
+  übernehmen. Prüfer melden ihre Befunde; nur der Redakteur ändert den Text.
+\item Wenn dasselbe Problem wiederkehrt, ändern Sie die Regel und nicht den nächsten Entwurf, und
+  protokollieren Sie die Änderung.
+\end{itemize}
+Modelle irren sich mit großer Selbstsicherheit. Lassen Sie einen Menschen als Redakteur
+entscheiden, und prüfen Sie wissenschaftliche Aussagen, historische Fakten, Zitate und
+Bildlizenzen an ihren Quellen. Die Skripte in \path{tools/} helfen bei den Routineprüfungen, etwa
+\path{prose_stats.py} für die Satzlänge und \path{column_gaps.py} für den Drucksatz.
+
+\section*{Eigene Versionen erstellen und teilen}
+
+Am einfachsten beginnen Sie mit einem Fork: Die gleichnamige Schaltfläche auf GitHub kopiert das
+ganze Repository in Ihr Konto, wo Sie alles ändern und Ihre Ausgabe erstellen können. Ihr Fork
+bleibt mit dem Original verbunden, sodass Sie später unsere Korrekturen übernehmen oder Ihre eigenen
+als Pull Request anbieten können. Fehler und Vorschläge gehören in die Issue-Liste des
+Repositorys, \url{https://github.com/osteinbock/PChemTextbook/issues}. Jede veröffentlichte Version
+wird mit PDF, HTML-Ausgabe und Quelldateien auf Zenodo unter einer dauerhaften DOI
+archiviert (diese Version: \opchemdoiurl{\opchemdoiversion}), sodass Sie auch ohne GitHub arbeiten
+können. Die Online-Ausgabe steht unter \opchemhtmlurl. Text, Abbildungen und Datensammlungen stehen
+unter CC~BY~4.0: Sie dürfen sie weiterverwenden und bearbeiten, wenn Sie dieses Buch als Quelle angeben, auf die
+Lizenz verlinken und Ihre Änderungen angeben.

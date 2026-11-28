@@ -1,0 +1,88 @@
+{
+  "checker": "numbers",
+  "section": "22",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "work/v2/prompts/checkers.md": "4210bccad23f3099e835cfb08e96574dad7c8f3e0da508fe9189f5e94482fc31",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05ea895c4a9f28b9b6c352079a2ba70cecf7224e4d1c921854",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "spec/formatting.md": "cac7f46d71128147999ee9be698ff968e8bcbb2cd57bd2ce297b814ad2c87421",
+    "work/v2/decisions.md": "874794a355cf865b76eceb97b4adb52d38e10b275c2a0e48c22bdde6d037f087"
+  },
+  "summary": "All five scripts (compute/ch22/ch22_01-05.py) rerun with python -I in a scratch copy of sandboxes/v2c22 (compute + registry): exit 0; compute/out/ch22_0[1-5].tex and all eight figure CSVs byte-identical to the sandbox. Against v1.0 (v1 scripts and v1 registry rerun the same way), the outputs differ only in the traced keys: s221-fig2-alt/long, s223-air-co2p (new, 426), s223-fig1-long, s223-c1-area 28,330 -> 28,320, s223-c1-area-kJ 338.9 -> 338.7, s223-c2-we/F/O (+0.01 each), s224-yt-dB (new, 0.303), s224-yt-nu0 2885.99 -> 2885.98, s225-fig2-long (0-3000), s225-ip-nowp/prep (new, 426, 278); ch22_05_earth.csv gains the rows 2600-3000 only. Registry: the only change that touches Chapter 22 is the new statement entry materials.pulse_oximetry.principle_pulsatile_calibration (no number). Regression (compare.py): 84 differences, 1 untraced (N5, a changelog line-number slip). Recomputed by hand: 0.303 = (62.62 - 60.80)/6; 2885.675 + 0.303 = 2885.98; DCl 2145.116, 2090.778, 4127.219 (and the same at two decimals from the printed 2990.95); Cl2 area 28,316.5 cm-1 = 338.74 kJ/mol, 42% over 239.3; 426/278 and 425.62/278.3 both 1.53; dipole rise 1.1685/1.1085 = 5.4%; N1/N0 = 1.7 at 10 K; 2349 cm-1 and HCl band now inside the 0-3000 axis. No hand-typed values in any added line. Practice/solution pairs match in order in all five sections (10, 9, 8, 10, 10).",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "error",
+      "file": "sandboxes/v2c22/src/ch22_04.tex",
+      "line": 198,
+      "quote": "The upper level's constant is smaller by $\\val{s224-ex-dB}\\ \\mathrm{cm^{-1}}$, or \\val{s224-ex-dBpct}\\% (prints 0.31 cm-1, 3.0%); Your turn, line 226: \"where $\\val{s224-yt-dB}$ cm-1 is $\\tilde{B}_0-\\tilde{B}_1$ before rounding\" (prints 0.303)",
+      "problem": "Example 22.4 now gives two values for the same difference eight lines apart: 0.31 cm-1 in the Answer and 0.303 cm-1 'before rounding' in the Your turn, and 0.303 rounds to 0.30, not 0.31. s224-ex-dB and s224-ex-dBpct are still computed from the printed 10.44 and 10.13 (addv returns the printed value), the fault PC-031/D24 removed from the Your turn; the full values are 0.30 cm-1 and 2.9% (the script's own comment says '# 2.9 percent').",
+      "rule": "formatting.md §7 (a printed value is never fed back); checkers.md (e) untouched text a change now contradicts",
+      "suggested_fix": "In ch22_04.py compute s224-ex-dB = sig((d0 - d1)/6, 2) -> 0.30 and s224-ex-dBpct = sig(100*(d0 - d1)/d0, 2) -> 2.9; see N2 for the one ripple (C22.9 uses s224-ex-dB).",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c22/src/ch22_04_solutions.tex",
+      "line": 104,
+      "quote": "$\\tilde{B}_\\mathrm{e}=\\val{s224-ex-b0}\\ \\mathrm{cm^{-1}}+\\frac{1}{2}\\times\\val{s224-ex-dB}\\ \\mathrm{cm^{-1}}$ ${}=\\val{s224-c1-be}$ (prints 10.44 + 1/2 x 0.31 = 10.60)",
+      "problem": "C22.9 (chl-ch22-ban-equilibrium) feeds the printed B0 = 10.44 and the printed 0.31 back in, a fourth PC-031 site of the same kind as the three fixed (the changelog's question 3 notes column P counts six). Carried at full precision from the two combination differences, B_e = 10.588 -> 10.59 (equal to the measured 10.59 the solution compares with), I_e = 2.644e-47 kg m2, r_e = 127.5 pm (printed 10.60, 2.641e-47, 127.4; the script comment at ch22_04.py:495 already says 127.5 pm). Fixing N1 alone would print 10.44 + 1/2 x 0.30 with the result still 10.60.",
+      "rule": "formatting.md §7 (D24); PC-031",
+      "suggested_fix": "Compute be_c from d0/6 + (d0 - d1)/12 at full precision and I_e, r_e from it; or, if the editor keeps C22.9 as a printed-value exercise, leave it and record the decision. Editor's call (question 3).",
+      "confidence": "medium"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c22/src/ch22_03_solutions.tex",
+      "line": 100,
+      "quote": "The triangle under it has the area $\\frac{1}{2}\\times\\val{s223-c1-b}\\times\\val{s223-c1-x0}$ ${}={}$\\val{s223-c1-area}~\\si{\\per\\centi\\metre}, or \\SI{\\val{s223-c1-area-kJ}}{...} (prints 1/2 x 557.09 x 101.7 = 28,320, or 338.7 kJ/mol)",
+      "problem": "After the full-precision change (PC-031) the printed step no longer gives the printed result: 1/2 x 557.09 x 101.7 = 28,328, which a student rounds to 28,330 and converts to 338.9 kJ/mol, the v1 numbers the key now calls wrong. The new values are right (x0 = 101.659, area 28,316.5 cm-1 = 338.74 kJ/mol); only the one-decimal zero hides them.",
+      "rule": "formatting.md §7; agents/checker_numbers.md (each solution's steps reproduce its answer)",
+      "suggested_fix": "Print s223-c1-x0 with two decimals, dec(c1_x0, 2) = 101.66 (in the solution and wherever x0 is printed); then 1/2 x 557.09 x 101.66 = 28,317 -> 28,320 and 338.7 kJ/mol follow from the printed step.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c22/src/ch22_03_solutions.tex",
+      "line": 116,
+      "quote": "The ratio $\\rho=\\ldots=\\val{s223-c2-rho}$ scales the harmonic wavenumber to \\SI{\\val{s223-c2-we}}{\\per\\centi\\metre} (prints 0.71720 and 2145.12)",
+      "problem": "C22.8(b): 2990.95 x 0.71720 = 2145.11, so the shown multiplication is one in the last digit below the printed 2145.12 (full rho = 0.717203). The printed F = 2090.78 and O = 4127.22 are right from the full values and also from the printed 2990.95 with the full rho.",
+      "rule": "formatting.md §7",
+      "suggested_fix": "Print rho to six decimals (0.717203) so the shown step gives 2145.12; rho^2 = 0.514380 likewise. Optional.",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "work/v2/changelog/ch22.md",
+      "line": 25,
+      "quote": "| D23 (pass 2) | ch22_01_solutions.tex:65, 67, 105, 123, 133, 147 | ... \"By Eq. 22.4, each upper state\"; \"For the rotational line, it falls\" ...",
+      "problem": "The two commas in C22.2's key (chl-ch22-lig-net) sit at v1 lines 106 and 122, not 105 and 123, so compare.py reports 'solution changed: chl-ch22-lig-net' as the chapter's one UNTRACED difference. The edit itself is the traced D23 comma change; no number moves.",
+      "rule": "common.md §2 (no unexplained change)",
+      "suggested_fix": "Correct the line numbers to 106, 122 (or add the item ID chl-ch22-lig-net) and rerun the regression to 0 untraced.",
+      "confidence": "high"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c22/src/ch22_05.tex",
+      "line": 312,
+      "quote": "Wien's law, Eq.~\\ref{eq-ch13-pho-wien}, puts the peak per unit wavelength at \\SI{\\val{s225-wien-um}}{\\micro\\metre} instead (prints 10.06 µm)",
+      "problem": "The rewritten greenhouse paragraph (OS [125]) keeps a four-figure wavelength in running prose next to the three-figure 17.7 µm; it is neither a spectroscopic constant nor a fourth-digit comparison, so D24 caps it at three figures. The changelog's pass 8 trimmed only the CO2 mole fractions.",
+      "rule": "formatting.md §7 (D24, at most three figures in running prose)",
+      "suggested_fix": "Add a three-figure key (10.1 µm) for the prose; keep s225-wien-um where a solution needs it.",
+      "confidence": "medium"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "checker": "build",
+  "section": "5",
+  "scope": "Version 2 edit of Chapter 5 in sandboxes/v2c05 (short book, Chapter 5 only), against v1.0; changelog work/v2/changelog/ch05.md, triage work/v2/triage/ch05.md. Build checker, Opus 5.5 (claude-opus-5-5), 2026-11-21/22. Changed HTML pages: Ch5.html (opener), Ch5.S1-S4, Ch5.Sx1 (summary), Ch5.Sx2 (practice), Chx6.Sx1 (Chapter 5 solutions), idx.html (two new index entries).",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06",
+    "spec/voice_textbook.md": "b3ccdfd48e042615",
+    "spec/style_guide.md": "05672ad60e3a7705",
+    "spec/formatting.md": "cac7f46d71128147",
+    "spec/notation.md": "9dbec84246290b16",
+    "spec/figures_and_accessibility.md": "f0953a02d23e0c7a",
+    "agents/checker_build.md": "366e13353647409f",
+    "agents/flag_schema.json": "68668c2407e70d56",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05",
+    "work/v2/prompts/checkers.md": "4210bccad23f3099",
+    "work/v2/decisions.md": "874794a355cf865b"
+  },
+  "checks": {
+    "regression": "python -I work/v2/regression/compare.py work/v2/regression/v1 sandboxes/v2c05 --chapters 05 --changelog work/v2/changelog/ch05.md: 'Differences: 47; untraced: 0' (12 value changes, 2 keys added, 2 no longer used, box/solution/item/caption/Key idea/opener changes, 2 practice items added; all traced).",
+    "print_build": "Reused book_print.pdf of 23:05 (63 pages), built from the current sources (latest section file 22:43). Log: no LaTeX or package warnings, no undefined references, no overfull box in any ch05 file. The 16 underfull boxes in ch05 files are the same paragraphs as in the v1 full-book log (book/book_print.log), same badness except ch05_02_solutions.tex:33 (2096 in v1, 1205 now). Index: 'Euler's criterion for exactness' (p. 9) and 'free energy' with Gibbs (p. 4) and Helmholtz (p. 3) present in book_print.ind; makeindex log clean.",
+    "verapdf_ua2": "PASS sandboxes\\v2c05\\book_print.pdf ua2",
+    "column_gaps": "python -I tools/column_gaps.py sandboxes/v2c05/book_print.pdf (whole PDF): '0 column(s) with a gap over 10% of the text height'",
+    "html_build": "build_html.ps1 ran to completion (13 min 9 s; an earlier build in this sandbox, started 23:08 by someone else, had died with html/ empty and its log unlocked, so it was restarted): 'Conversion complete: No obvious problems'; 4 'No image processing module found for image sizing' warnings, as in earlier builds; postprocess: Ch5.S1-S4 'h1: 1 box titles: 4 leftovers: 0', all other pages leftovers 0. Changed passages found in the HTML (opener, 'It is tempting to read a negative', 'neighboring equilibrium states', 'known as Euler', new Key idea in Ch5.S3 and Ch5.Sx1, 'push it up', 'no net amount passes', 'only slightly, since its Boyle temperature' and 'about 45' in Chx6.Sx1).",
+    "axe": "axe-core 4.14 in headless Chrome (tools/axe/headless_axe.mjs with a copy of audit_all.js filtered to Ch5.*, Chx6.Sx1, idx and reporting incompletes), tags wcag2a, wcag2aa, wcag21a, wcag21aa, best-practice; 320 and 1000 px; details closed and open: 9 pages, 36 runs, 0 violations, no page wider than 320 px. Incomplete: color-contrast only (math glyphs); the same audit of v1 book/html Ch5.* (28 runs) gives 0 violations and the same incomplete counts per page within 2 nodes (S2 268 to 270, S3 162 to 160), so no flag. axe.min.js removed from both html folders afterward.",
+    "reflow_320_per_element": "python -I tools/v2_reflow_check.py sandboxes/v2c05/html Ch5 Ch5.S1 Ch5.S2 Ch5.S3 Ch5.S4 Ch5.Sx1 Ch5.Sx2 Chx6.Sx1 idx: 'SUMMARY: 9 pages checked in 14 s (0 missing, 0 errors); 0 with page-level overflow; FAIL 0, OVERHANG 5, OK-SCROLL 3'. The same run on v1 book/html (Ch5 pages) gives the identical 5 OVERHANG and 3 OK-SCROLL on the same equations and figure data tables; none is in changed text (see notes).",
+    "figures": "Only figure-data changes: figures/ch05_02_jt.csv gains the two labeled marker rows (PC-833), rendered in the HTML data table of Fig. 5.2 as row headers '607 (measured inversion temperature, filled triangle)' and '852 (van der Waals inversion temperature, filled square)'; figures/ch05_04_phi.csv changes only in the two hydrogen columns (max 0.0001 and 0.0013, PC-829), and the SVG/PDF of Fig. 5.4 in the hydrogen paths. Other figure SVGs differ from v1 only in metadata. Alt texts and long descriptions (keys s51/s52/s53/s54-fig-alt/-long) are byte-identical to v1 and still hold: hydrogen from B stays below the data at every pressure (e.g. 1.4200 vs 1.4496 at 600 bar), and the new Fig. 5.4 caption ('pull ... down', 'push it up') agrees with the long description. Print p. 17 (PDF p. 27) looked at: Fig. 5.4 and caption clean, no overlapping labels."
+  },
+  "flags": [],
+  "notes_for_editor": [
+    "Pre-existing, not a change (identical in v1): at 320 px four display equations stick out of their paragraph into the margin but stay inside the viewport (OVERHANG, not a page overflow): Ch5.S1 #Ch5.Ex5 (w_nonexp = w + pΔV ≥ ΔA + pΔV, 286 px in a 263 px box paragraph) and the align group with ΔrG° (293 in 266); Ch5.S3 the p − p° align group (306 in 298) and Eq. 5.31 (300 in 298); Ch5.S4 #Ch5.Ex56 in Derivation 5.4 (274 in 263). Under the strict reading of the brief (wider than its container fails) these would be book-level CSS items, not Chapter 5 edits.",
+    "Box titles still print without the colon of formatting.md §5 (for example 'Derivation 5.4 The fugacity coefficient ...'); a book-level macro change owned by the infrastructure sandbox, not flagged here."
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "checker": "numbers",
+  "section": "20.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/ch20/20-02/packet.md": "ab42c98999ddb8e191874e94c32772023841b9b8084d4782cf5aaeb04f8fcb6f",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "summary": "Script rerun on a scratch copy (python -I): compute/out/ch20_02.tex and both CSV files reproduce byte for byte (92 values). All 88 distinct \\val keys used exist; 5 computed keys are unused (s202-bz-kj, s202-car-gap-kj, s202-car-kj, s202-cp-2x1, s202-fig1-pmin), harmless. Registry values used (benzene, cyclohexene, cyclohexane formation enthalpies; C-C lengths of ethane, ethene, benzene; benzene 254.8 nm; beta-carotene 451.0 nm; h, c, e, N_A) match the book registry, and benzene's 1.397 A carries a 'checked 2026-11-14' note there. Shared values print as elsewhere: 206.0, 356.4 and 150.4 kJ/mol as Section 3.2 prints them (s32-bz-h, -bz-3, -bz-diff), recomputed with 3.2's own rounding of the formation enthalpies to 0.1 kJ/mol; the registry note's 150.3 comes from unrounded cyclohexene (-4.32) and gives the same |beta| = 75.2 kJ/mol, so matching 3.2 is the right choice. 139.7 pm as 15.1 (s151-d-pm) and 16.1 (s161-r-pm); 254.8 nm and 4.87 eV as 16.1 (s161-vweak-nm, -eV); 451.0 nm as 15.1 (s151-bc-meas); 153.6 and 133.9 pm as the 19.1 draft; eN_A = 96.485 as 0.1, 13.3, 17.1 and 18.2. Registry check: N10 handled as the packet allows (diphenylpolyenes not added, beta-carotene the one measured polyene, short chains compared with the box in relative terms only); N1-N9 do not touch this script. All Hueckel values match the packet's check values (+-1; +-1.618, +-0.618; +-1.802, +-1.247, +-0.445; 2,1,1,-1,-1,-2; 2,0,0,-2; 0.472, 2, 0.273). The eight-line numpy listing runs as printed and returns [-1.618, -0.618, 0.618, 1.618] (ascending), the four x values the text says it returns; no output is printed in the book. Split display and inline lines in the PDF (butadiene determinant and polynomial, E_pi of butadiene, |beta| in Example 20.1, inline E_pi chains, the solution chains) keep every factor. si_comma_check: 0 hits. Practice items and solutions agree with each other and with the script.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "error",
+      "file": "sandboxes/s202/src/ch20_02.tex",
+      "line": 326,
+      "quote": "if the box is $N+1$ bond lengths long and so reaches half a bond beyond each end carbon",
+      "problem": "N carbons span N - 1 bond lengths, so a box N + 1 bond lengths long reaches one full bond length beyond each end carbon, not half. The sampling claim confirms it: atom j at x = jd in a box of length (N + 1)d gives sin(n j pi/(N + 1)), with the walls at x = 0 and (N + 1)d, one bond length outside carbons 1 and N. This is also Section 15.1's rule ('one bond length beyond each end', 23 bond lengths for the 22 carbons of beta-carotene, s151-bc-nb). The writer note repeats the 'half a bond'.",
+      "rule": "checker_numbers.md (printed results follow from printed inputs)",
+      "suggested_fix": "\"... if the box is $N+1$ bond lengths long and so reaches one bond length beyond each end carbon.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s202/src/ch20_02.tex",
+      "line": 339,
+      "quote": "With our choice of box length the box gap relative to ethene's is $3/(N+1)$, or \\val{s202-box4} for butadiene and \\val{s202-box6} for hexatriene, against the Hückel ratios \\val{s202-rel4} and \\val{s202-rel6}. Section~\\ref{sec-ch15-box} may choose another length, which changes its numbers but not the trend.",
+      "problem": "Section 15.1 is now final and uses the same box: for beta-carotene it spans the 21 bonds of the 22-carbon chain plus one bond length at each end, 23 bond lengths (N + 1), with d = 139.7 pm, the same rule as its cyanines (L = Nd with one bond length past each end atom). The hedge that 15.1 'may choose another length' is now stale, and the section can say that its box is 15.1's. Aside (outside my categories): 15.1 states the bond-alternation explanation flatly ('The accepted reason lies in the bonds themselves'), while line 390 here says 'most likely'; the two chapters should agree.",
+      "rule": "orchestrator brief (values shared with earlier chapters print the same way); spec/voice_textbook.md §6 item 4",
+      "suggested_fix": "\"With the box of Section~\\ref{sec-ch15-box}, one bond length longer than the chain at each end, the box gap relative to ethene's is $3/(N+1)$, ...\" and drop the last sentence.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s202/compute/ch20/ch20_02.py",
+      "line": 281,
+      "quote": "the same $|\\beta|$ gives a gap of \\SI{\\val{s202-car-gap-ev}}{\\electronvolt}, which corresponds to \\SI{\\val{s202-car-gap-um}}{\\micro\\metre} (prints 0.212 eV and 5.84 um)",
+      "problem": "Printed results do not follow from printed inputs. The script rounds 0.273 x 75.2 = 20.53 kJ/mol to 20.5 (a value the text does not print) and converts the rounded value. From the printed inputs a reader gets 0.273 x 75.2 kJ/mol = 20.53 kJ/mol = 0.2128 eV, or 0.273 x 0.779 eV = 0.2127 eV, so 0.213 eV, and 5.83 um. From the printed 0.212 eV a reader would even get 5.85 um. The ratio 13 is unaffected.",
+      "rule": "packet §2 chapter-wide rules (printed results follow from printed inputs); formatting.md §7 (no double rounding)",
+      "suggested_fix": "Use the unrounded car_gap_kj (= f(g22_s) * beta_kj) for both conversions: sig(car_gap_kj / EV_KJ, 3) gives 0.213 and sig(lam_nm(car_gap_kj) / 1000, 3) gives 5.83.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s202/compute/ch20/ch20_02.py",
+      "line": 289,
+      "quote": "beta_spec_car = f(sig(e_car, 4)) / f(g22_s)  (prints 971 kJ/mol)",
+      "problem": "The script divides an unprinted rounded intermediate (265.2 kJ/mol) by 0.273 and gets 971.4, so 971. From the printed inputs, 451.0 nm (265.25 kJ/mol) or 2.75 eV, divided by the printed 0.273, a reader gets 971.6 or 971.9, so 972. The ratio 4.1 is unchanged (972/235 = 4.14).",
+      "rule": "packet §2 chapter-wide rules (printed results follow from printed inputs)",
+      "suggested_fix": "beta_spec_car = e_car / f(g22_s), which prints 972.",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s202/src/ch20_02.tex",
+      "line": 368,
+      "quote": "The Hückel chain of 22 carbons has the smallest gap in Table~\\ref{tab-ch20-huc-levels}, in line with this order.",
+      "problem": "Table 20.1 also lists cyclobutadiene with a gap of 0, which is smaller than the chain's 0.273|beta|. The claim holds only for the chains.",
+      "rule": "checker_numbers.md (claims must match the printed numbers)",
+      "suggested_fix": "\"The Hückel chain of 22 carbons has the smallest gap of the chains in Table~\\ref{tab-ch20-huc-levels}, in line with this order.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s202/compute/ch20/ch20_02.py",
+      "line": 349,
+      "quote": "ax.text(r + side * 0.07, -0.18, lab, ha=\"left\" if side > 0 else \"right\", ...)  (Figure 20.1 label for x = -1.618)",
+      "problem": "In the rendered PDF (page 11 of the short book) the label of the leftmost zero, '−1.618', is right-aligned at x = -1.69 and runs into the left axis spine at x = -2.2; its minus sign sits on the spine where the inward tick at 0 crosses it, so the label reads as '+1.618' or '1.618'. A reader cannot tell the antibonding root from the bonding one at the other end.",
+      "rule": "figures_and_accessibility.md §3 (labels must not overlap the axes; look at the rendered image)",
+      "suggested_fix": "Place the -1.618 label to the right of its circle (as for -0.618), or widen the x limits to about -2.4, and render again.",
+      "confidence": "high"
+    },
+    {
+      "id": "N7",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s202/src/ch20_02.tex",
+      "line": 330,
+      "quote": "fills its levels up to $n=N/2$, the HOMO (Section~\\ref{sec-ch19-diatomics}). The next level, $n=N/2+1$, is the \\term{lowest unoccupied molecular orbital} (LUMO)",
+      "problem": "Outside my categories: the final Section 15.1 (book/src/ch15_01.tex lines 334-335) already terms both HOMO and LUMO, for the same n = N/2 and N/2 + 1 of a chain. This \\term makes a second definition and index entry for LUMO, and HOMO is cited to 19.3 although 15.1 defined it first. (The sandbox holds only a 15.1 placeholder, so the writer could not see this.)",
+      "rule": "style_guide.md §6 (a term is defined once); packet §4 (terms owned elsewhere are cited)",
+      "suggested_fix": "\"... the HOMO, and the next level, $n=N/2+1$, is the LUMO (Section~\\ref{sec-ch15-box}), and the energy between the two is the \\term{HOMO--LUMO gap}, ...\"",
+      "confidence": "high"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s202/src/ch20_02.tex",
+      "line": 358,
+      "quote": "Chain of 22 & 22 & $22\\alpha+\\val{s202-c22-epi}\\beta$ & \\val{s202-c22-deloc} & \\val{s202-gap22}",
+      "problem": "Table 20.1 prints the chain of 22 to two decimals (27.31, 5.31) while the other computed rows use three (4.472, 6.988, 0.472, 0.988). formatting.md §8 asks for consistent precision within a column.",
+      "rule": "formatting.md §8",
+      "suggested_fix": "d(epi22, 3) and d(epi22 - 22, 3): 27.307 and 5.307 (check the column still fits at 320 px).",
+      "confidence": "medium"
+    },
+    {
+      "id": "N9",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s202/compute/ch20/ch20_02.py",
+      "line": 379,
+      "quote": "\"the energies α ± 1.618β and α ± 0.618β of butadiene's four π orbitals.",
+      "problem": "In the Figure 20.1 long description the roots are typed into the string, although the same sentence formats them from x4 a few words earlier. The values are right; the typed copy would not follow a change.",
+      "rule": "CLAUDE.md hard rule 1; figures_and_accessibility.md §5",
+      "suggested_fix": "f\"the energies α ± {d(x4[0], 3)}β and α ± {d(x4[1], 3)}β ...\"",
+      "confidence": "high"
+    },
+    {
+      "id": "N10",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s202/src/ch20_02_solutions.tex",
+      "line": 64,
+      "quote": "and only $N$ values of $m$ are distinct, $m=0,\\pm1,\\ldots$ up to $\\pm N/2$.",
+      "problem": "Outside my categories, a counting point: for even N the list 0, ±1, ..., ±N/2 has N + 1 entries, because +N/2 and -N/2 are the same orbital (the solution itself then lists m = 3 alone for benzene and m = 2 alone for cyclobutadiene). The same wording is at Eq. 20.4 (ch20_02.tex line 213).",
+      "rule": "checker_numbers.md (counts must add up)",
+      "suggested_fix": "\"... $m=0,\\pm1,\\ldots,\\pm(N/2-1)$ and $N/2$ for even $N$\", or say that $+N/2$ and $-N/2$ coincide.",
+      "confidence": "medium"
+    }
+  ]
+}

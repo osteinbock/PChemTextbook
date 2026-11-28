@@ -1,0 +1,53 @@
+% Spherical polar coordinates r, theta, phi (Section 16.3). Schematic, not to scale:
+% the point P is drawn at r = 3, theta = 42 degrees, phi = 55 degrees (drawing choices, no data).
+% Oblique projection: x points toward the viewer (down and left), y to the right, z up.
+% Simplified on 2026-11-15 (editor-in-chief): the volume element was removed; the figure only
+% introduces the three coordinates.
+\documentclass[border=3pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,
+  ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{unicode-math}
+\setmathfont{FiraMath-Regular.otf}% sans math, letters from the label font (OS 2026-11-11)
+\setmathfont[range=it/{latin,Latin}]{texgyreheros-italic.otf}
+\setmathfont[range=up/{latin,Latin,num}]{texgyreheros-regular.otf}
+\setmathfont[range={"03BD,"1D708}]{STIXTwoMath-Regular.otf}% D30: the Greek nu from STIX Two Math, as in the text (OS, 2026-11-21)
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{garnet}{HTML}{782F40}
+\definecolor{slate}{HTML}{2C2A29}
+\definecolor{slateB}{HTML}{565554}
+\begin{document}
+\begin{tikzpicture}[scale=1.45,x={(-0.46cm,-0.40cm)},y={(1cm,0cm)},z={(0cm,1cm)},
+  font=\footnotesize,color=slate,
+  axis/.style={line width=0.7pt,slate,-{Stealth[length=4pt]}}]
+  % geometry of the point (drawing choices)
+  \pgfmathsetmacro{\R}{3.0}
+  \pgfmathsetmacro{\Th}{42}
+  \pgfmathsetmacro{\Ph}{55}
+  \pgfmathsetmacro{\st}{sin(\Th)}  \pgfmathsetmacro{\ct}{cos(\Th)}
+  \pgfmathsetmacro{\sp}{sin(\Ph)}  \pgfmathsetmacro{\cp}{cos(\Ph)}
+  \coordinate (O) at (0,0,0);
+  \coordinate (P) at ({\R*\st*\cp},{\R*\st*\sp},{\R*\ct});
+  \coordinate (F) at ({\R*\st*\cp},{\R*\st*\sp},0);
+  % axes
+  \draw[axis] (O) -- (2.9,0,0) node[anchor=north east,inner sep=1pt] {$x$};
+  \draw[axis] (O) -- (0,3.4,0) node[anchor=west,inner sep=2pt] {$y$};
+  \draw[axis] (O) -- (0,0,3.5) node[anchor=south,inner sep=2pt] {$z$};
+  % projection of the point onto the xy plane, dashed
+  \draw[slateB,line width=0.7pt,dash pattern=on 3pt off 2pt] (P) -- (F);
+  \draw[slateB,line width=0.7pt,dash pattern=on 3pt off 2pt] (O) -- (F);
+  % polar angle theta, from +z to the radius
+  \draw[line width=0.6pt,-{Stealth[length=3pt]},domain=0:\Th,samples=30,variable=\t]
+    plot ({1.15*sin(\t)*\cp},{1.15*sin(\t)*\sp},{1.15*cos(\t)});
+  \node at ({1.5*sin(\Th/2)*\cp},{1.5*sin(\Th/2)*\sp},{1.5*cos(\Th/2)}) {$\theta$};
+  % azimuth phi, from +x in the xy plane to the projection
+  \draw[line width=0.6pt,-{Stealth[length=3pt]},domain=0:\Ph,samples=30,variable=\t]
+    plot ({0.72*cos(\t)},{0.72*sin(\t)},0);
+  \node at ({1.02*cos(\Ph/2)},{1.02*sin(\Ph/2)},0) {$\varphi$};
+  % the radius and the point
+  \draw[garnet,line width=1.3pt] (O) -- (P);
+  \fill[garnet] (P) circle[radius=1.6pt];
+  \node[garnet,anchor=north west,inner sep=2pt] at ($(O)!0.6!(P)$) {$r$};
+\end{tikzpicture}
+\end{document}

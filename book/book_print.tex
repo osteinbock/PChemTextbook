@@ -1,0 +1,93 @@
+%=====================================================================
+%  Print edition, build test: two chapters, both semester dividers, two parts,
+%  contents, solutions and index. LuaLaTeX + tagging -> PDF 2.0, PDF/UA-2.
+%  Build: build_print.ps1 (lualatex, makeindex, lualatex, lualatex)
+%=====================================================================
+\DocumentMetadata{
+  lang        = en-US,
+  pdfversion  = 2.0,
+  pdfstandard = ua-2,
+  tagging     = on,
+  tagging-setup = {math/setup=mathml-SE}
+}
+\documentclass[10pt,twocolumn,letterpaper,openany]{book}
+\usepackage{opchem-print}
+% PDF title as on the title page (PC-003, 2026-11-21; it was "Physical Chemistry (Part I)", left
+% from the Part I build); the HTML edition's \title is the same (book_html.tex)
+\hypersetup{pdftitle={{Physical Chemistry: A living, adaptable textbook}}}
+% Constants page (src/frontmatter_constants.tex): header row tagged as TH; decimals grouped in
+% threes; an ellipsis right after the digits (2026-11-15)
+\newcommand{\opchemconstantstable}[1]{{\tagpdfsetup{table/header-rows={1}}%
+  \sisetup{group-digits=decimal,group-separator={\,},table-align-text-after=false}%
+  \setlength{\tabcolsep}{5pt}#1\par}}
+% Data collections (back matter): src/data.tex, written by compute/make_data.py from the registry
+% (formatting.md 1, item 7; OS, 2026-11-15). One card per substance, never broken across columns.
+\makeatletter
+\newcommand{\datachapter}[1]{\opchemchapterstar{#1}\setcounter{table}{0}%
+  \renewcommand{\thetable}{D.\arabic{table}}}
+\newcommand{\datasection}[1]{\section*{#1}}
+% comparison tables in one column (floats flushed first, tables full width, two to a page),
+% then the sources in two columns again
+\newcommand{\datatables}[1]{\clearpage\onecolumn\section*{#1}}
+\newcommand{\datapart}[1]{\clearpage\twocolumn\section*{#1}}
+\newcommand{\opchemdatafile}[2]{#2}% a link in the HTML edition
+\newlength{\opchem@dcw}
+% Column widths (2026-11-15): the Source column is at least as wide as the card's longest source
+% word (PhotochemCAD overran it by 17 pt in the benzene and beta-carotene cards); the extra width
+% comes out of the Quantity and Used-in columns, so other cards keep their layout. In the Value
+% column a long quantity may break between number and unit (a thermal conductivity with nine
+% digits overran it by 4 pt).
+\newlength{\opchem@dcsrc}
+\newlength{\opchem@dcextra}
+\ExplSyntaxOn
+\seq_new:N \l__opchem_dc_seq
+\cs_new_protected:Npn \__opchem_dc_measure:n #1
+  {
+    \seq_set_split:Nnn \l__opchem_dc_seq { ~ } {#1}
+    \seq_map_inline:Nn \l__opchem_dc_seq
+      {
+        \hbox_set:Nn \l_tmpa_box {##1}
+        \dim_compare:nNnT { \box_wd:N \l_tmpa_box } > { \opchem@dcsrc }
+          { \dim_gset:Nn \opchem@dcsrc { \box_wd:N \l_tmpa_box } }
+      }
+  }
+\cs_new_eq:NN \opchemdcmeasure \__opchem_dc_measure:n
+\ExplSyntaxOff
+\NewDocumentEnvironment{datacard}{m +b}
+  {\par\addvspace{10pt plus 2pt}\noindent% 6 -> 10 pt between cards (OS [148], 2026-11-22)
+   \begin{minipage}{\linewidth}\footnotesize\setlength{\tabcolsep}{2.5pt}%
+   \setlength{\opchem@dcw}{\dimexpr\linewidth-6\tabcolsep\relax}%
+   \global\opchem@dcsrc=0.15\opchem@dcw
+   {\SuspendTagging{datacard}\def\datarow##1##2##3##4{\opchemdcmeasure{##3}}#2}%
+   \setlength{\opchem@dcextra}{\dimexpr(\opchem@dcsrc-0.15\opchem@dcw)/2\relax}%
+   {\sffamily\bfseries\color{garnet}#1}\par\nobreak\vspace{1pt}%
+   \sisetup{quantity-product={\,\allowbreak}}%
+   \tablerowheaders% the quantity names its row (PC-224, 2026-11-22)
+   % (2026-11-21: Quantity 0.30 -> 0.37, Value 0.36 -> 0.31, Used in 0.19 -> 0.17: the curated
+   %  labels of pass 20 are longer than the old key-made ones and wrapped to four or five lines)
+   \begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.37\opchem@dcw-\opchem@dcextra}%
+     >{\raggedright\arraybackslash}p{0.31\opchem@dcw}%
+     >{\raggedright\arraybackslash\hyphenpenalty10000\exhyphenpenalty10000}p{\opchem@dcsrc}%
+     >{\raggedright\arraybackslash}p{\dimexpr0.17\opchem@dcw-\opchem@dcextra}@{}}
+   \toprule Quantity & Value & Source & Used in\\\midrule
+   #2}
+  {\bottomrule\end{tabular}\end{minipage}\par}
+\newcommand{\datarow}[4]{#1 & #2 & #3 & #4\\}
+\newcommand{\datasource}[1]{\par\noindent\hangindent1.2em\hangafter1
+  \textsf{\textbf{\small\color{garnet}#1}}\enspace\small}
+\makeatother
+\begin{document}
+% Cover as the first page of the print PDF (book/cover/cover_final.pdf, letter size; OS, 2026-11-15).
+% Drawn in the page background, so the tagging code marks it as an artifact; the title page that
+% follows carries the same title and authors as real text. \frontmatter restarts the page count.
+\AddToHookNext{shipout/background}{\put(0,-\paperheight){%
+  \includegraphics[width=\paperwidth,height=\paperheight,artifact]{cover/cover_final.pdf}}}
+% PC-078 (2026-11-21): the cover and its back have their own page labels, "Cover" and "Cover
+% verso", instead of 1 and 2, which the Semester 1 divider page also had (and two pages with the
+% same link destination)
+\renewcommand{\thepage}{Cover}%
+\thispagestyle{empty}\mbox{}\clearpage
+\renewcommand{\thepage}{Cover verso}%
+\thispagestyle{empty}\mbox{}\clearpage% the blank back of the cover, without a page number
+\input{src/book_body}
+\end{document}

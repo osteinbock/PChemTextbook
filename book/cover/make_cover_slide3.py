@@ -1,0 +1,108 @@
+"""Cover after the editor-in-chief's PChemBookCover2.pptx, slide 3 (7.5 x 10 in, scaled by
+8.5/7.5 = 1.133 to letter width). Written by Claude (Opus 5.5, Anthropic), 2026-11-14.
+
+Art: the 80 s frame of the first run, the earlier preview's canvas columns 119-1802 and rows
+436-2400 (the slide's crop: l 1.6 %, t 18.2 %, r 75.5 % of the preview sheet), at full page
+width and running to the bottom edge of the page (as on the slide), sampled at 300 dpi.
+Run: python make_cover_slide3.py, then lualatex cover_slide3.tex.
+"""
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+from scipy.ndimage import map_coordinates
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import kee_cover as kc  # noqa: E402
+import make_cover as mc  # noqa: E402
+
+DPI = 300
+PAGE_W_IN, PAGE_H_IN = 8.5, 11.0
+X0, X1 = 4 * 0.01618 * 1840, 1800.0   # preview columns shown (the slide crop ends at the panel edge)
+Y0, Y1 = 4 * 0.18159 * 600, 2400.0                          # preview rows shown
+ZOOM = 0.90        # pattern 10 percent smaller than on the slide, lower and right edges kept (OS)
+
+
+def preview_window():
+    """The preview the slide uses is kee_cover.render() (full bleed): the whole 241 x 241 field
+    scaled to `big` pixels, rotated by ROT_DEG about its center, and an 1800 x 2400 window
+    cut at (left, top). Returns what is needed to map window pixels back to grid cells."""
+    v = np.load(kc.OUT / "kee_fields_t080.npz")["v"]
+    n = v.shape[0]
+    r0, r1 = (int(f * n) for f in kc.CROP_ROWS)
+    c0, c1 = (int(f * n) for f in kc.CROP_COLS)
+    lo, hi = np.percentile(v[r0:r1, c0:c1], (0.5, 99.5))
+    s = np.clip((v - lo) / max(hi - lo, 1e-12), 0, 1)
+    k = kc.FIELD_PX / (c1 - c0)
+    big = round(n * k)
+    sim = Image.fromarray(s.astype(np.float32)).resize((big, big), Image.Resampling.BICUBIC)
+    sim = sim.rotate(kc.ROT_DEG, resample=Image.Resampling.BICUBIC, expand=False,
+                     fillcolor=-1.0)
+    cx, cy = (c0 + c1) / 2 * k, (r0 + r1) / 2 * k
+    th, mid = np.deg2rad(kc.ROT_DEG), big / 2
+    x = mid + np.cos(th) * (cx - mid) + np.sin(th) * (cy - mid)
+    y = mid - np.sin(th) * (cx - mid) + np.cos(th) * (cy - mid)
+    a = np.asarray(sim, dtype=float)
+    invalid = np.pad((a < -0.5).astype(np.int64), ((1, 0), (1, 0))).cumsum(0).cumsum(1)
+    Wc, Hc = kc.CANVAS
+    tops, lefts = np.mgrid[0:big - Hc + 1:4, 0:big - Wc + 1:4]
+    bad = (invalid[tops + Hc, lefts + Wc] - invalid[tops, lefts + Wc]
+           - invalid[tops + Hc, lefts] + invalid[tops, lefts])
+    d2 = np.where(bad == 0, (lefts + Wc / 2 - x) ** 2 + (tops + Hc / 2 - y) ** 2, np.inf)
+    q = np.unravel_index(np.argmin(d2), d2.shape)
+    return a, int(tops[q]), int(lefts[q]), big, big / n
+
+
+def window_to_cells(Xw, Yw, top, left, big, scale_px):
+    """Grid (row, column) of window pixel (Xw, Yw) of the full-bleed preview."""
+    xp, yp = Xw + left, Yw + top                     # pixel in the rotated big image
+    c = big / 2
+    a = np.deg2rad(kc.ROT_DEG)
+    xs = c + np.cos(a) * (xp - c) - np.sin(a) * (yp - c)
+    ys = c + np.sin(a) * (xp - c) + np.cos(a) * (yp - c)
+    return (ys + 0.5) / scale_px - 0.5, (xs + 0.5) / scale_px - 0.5
+
+
+def check_preview(a, top, left, big, scale_px, v_norm):
+    Y, X = np.mgrid[100:2300:11, 100:1700:11].astype(float)
+    old = a[(Y + top).astype(int), (X + left).astype(int)]
+    row, col = window_to_cells(X, Y, top, left, big, scale_px)
+    new = map_coordinates(v_norm, [row, col], order=3, mode="nearest")
+    r = np.corrcoef(old, new)[0, 1]
+    print(f"check against the preview the slide uses: correlation {r:.4f}")
+    if r < 0.99:
+        raise RuntimeError("mapping does not reproduce the slide's preview")
+
+
+def art():
+    v = np.load(kc.OUT / "kee_fields_t080.npz")["v"]
+    n = v.shape[0]
+    a, top, left, big, scale_px = preview_window()
+    lo, hi = mc.color_limits()
+    s = np.clip((v - lo) / max(hi - lo, 1e-12), 0, 1)
+    check_preview(a, top, left, big, scale_px, s)
+    W = round(PAGE_W_IN * DPI)
+    scale = (X1 - X0) / W                                    # preview pixels per output pixel
+    H = round((Y1 - Y0) / scale)
+    scale /= ZOOM                    # zoom about the lower right corner, which stays in place
+    j, i = np.meshgrid(np.arange(W), np.arange(H))
+    row, col = window_to_cells(X1 - (W - (j + 0.5)) * scale, Y1 - (H - (i + 0.5)) * scale,
+                               top, left, big, scale_px)
+    if row.min() < 0 or col.min() < 0 or row.max() > n - 1 or col.max() > n - 1:
+        raise RuntimeError("window reaches outside the simulated field")
+    field = map_coordinates(s, [row, col], order=3, mode="nearest")
+    im = mc.colorize(np.clip(field, 0, 1), mc.OLD_K / scale)
+    im.save(kc.OUT / "cover_art_slide3.png", dpi=(DPI, DPI))
+    top = PAGE_H_IN - H / DPI
+    width_um = W * scale / mc.OLD_K * kc.DX
+    (HERE / "cover_slide3_layout.tex").write_text(
+        "%% Generated by make_cover_slide3.py (after cover_fonts.tex, which defines both)\n"
+        "\\renewcommand{\\ArtTop}{%.3fin}\n"
+        "\\renewcommand{\\ArtHeight}{%.3fin}\n" % (top, H / DPI), encoding="utf-8")
+    print(f"art {W} x {H} px, from {top:.2f} in to the bottom edge; field width {width_um:.0f} um")
+
+
+if __name__ == "__main__":
+    art()

@@ -1,0 +1,138 @@
+{
+ "checker": "pedagogy",
+ "section": "2.1",
+ "rule_hashes": {
+  "CLAUDE.md": "a4f068873f53dea5",
+  "spec/voice_textbook.md": "f4f9cc230ec55510",
+  "spec/style_guide.md": "9be3d7834d76b6b1",
+  "spec/formatting.md": "b48ded90719714c4",
+  "spec/notation.md": "ed6e97041d499a08",
+  "spec/figures_and_accessibility.md": "2eb7eabf8b5cb67f",
+  "agents/README.md": "0908e7554b566b9d",
+  "agents/checker_pedagogy.md": "ff3de01df52ee92d",
+  "agents/flag_schema.json": "a51b3932c182f81b",
+  "outline/part1_thermodynamics.md": "92de8049e8d4a0dd"
+ },
+ "flags": [
+  {
+   "id": "P1",
+   "category": "pedagogy",
+   "severity": "error",
+   "file": "design_samples/book_test_s21/src/ch02_01.tex",
+   "line": 135,
+   "quote": "\\Delta U=q-w.",
+   "problem": "The numbered first law, the equation the section exists to establish, carries the wrong sign. With w defined as work done on the system (lines 63-66) it must read ΔU = q + w, as the Key idea (line 5), Figure 2.1, the quick example (line 154), the engine argument (line 161, '−w = q'), every solution and Section 2.2 (line 241, 'the first law, ΔU=q+w') all assume. The printed form is exactly the by-the-system convention that lines 80-83 warn about, so a student cannot tell which is meant.",
+   "rule": "packet §2 (2.2 assumes ΔU = q + w); notation.md §1",
+   "suggested_fix": "\\Delta U=q+w.",
+   "confidence": "high"
+  },
+  {
+   "id": "P2",
+   "category": "numbers",
+   "severity": "error",
+   "file": "design_samples/book_test_s21/src/ch02_01.tex",
+   "line": 153,
+   "quote": "$q=+\\SI{580}{\\joule}$",
+   "problem": "Outside my categories. A hand-typed number that also contradicts the value two lines earlier: the gas absorbs \\val{s21-qe-q} = 850 J, and 850 − 320 = 530 J is the ΔU printed; 580 − 320 would be 260 J.",
+   "rule": "CLAUDE.md hard rule 1",
+   "suggested_fix": "$q=+\\SI{\\val{s21-qe-q}}{\\joule}$",
+   "confidence": "high"
+  },
+  {
+   "id": "P3",
+   "category": "notation",
+   "severity": "error",
+   "file": "design_samples/book_test_s21/src/ch02_01.tex",
+   "line": 167,
+   "quote": "While $\\Delta E$ depends only on the initial and final states",
+   "problem": "Outside my categories, but also a pedagogy problem: ΔE is never defined and is not in notation.md; the section's quantity is ΔU. A student meets a new symbol in the topic sentence of the subsection on path dependence and may think it is a different energy.",
+   "rule": "CLAUDE.md hard rule 2; notation.md §3",
+   "suggested_fix": "While $\\Delta U$ depends only on the initial and final states",
+   "confidence": "high"
+  },
+  {
+   "id": "P4",
+   "category": "math-scaffold",
+   "severity": "error",
+   "file": "design_samples/book_test_s21/src/ch02_01.tex",
+   "line": 229,
+   "quote": "Because $\\Delta U$ is a state function, it can be measured along whichever path is most",
+   "problem": "U is the state function; ΔU is the change in one. The Math note (lines 121-127) has just drawn this distinction, and calling ΔU a state function invites the common confusion between a function of state and its change.",
+   "rule": "checker_pedagogy.md (math scaffolding; text must not imply a misconception); packet §6",
+   "suggested_fix": "Because $U$ is a state function, $\\Delta U$ can be measured along whichever path is most",
+   "confidence": "high"
+  },
+  {
+   "id": "P5",
+   "category": "pedagogy",
+   "severity": "should-fix",
+   "file": "design_samples/book_test_s21/src/ch02_01.tex",
+   "line": 147,
+   "quote": "The stirred,\ninsulated flask of the opening example is such a system",
+   "problem": "The opening example (lines 7-12) never says the stirred sample is insulated; it only says 'a stirrer driven by a motor ... on an identical one'. Insulation first appears here and at line 169 ('In the insulated flask'), so the back-reference points to something the reader was not told, and without insulation the claim that both samples reach the same temperature is not justified.",
+   "rule": "checker_pedagogy.md (nothing used before it is introduced)",
+   "suggested_fix": "In line 11, say the stirred sample is in an insulated flask, e.g. 'a stirrer does 5.00 kJ of work on an identical one in an insulated flask'.",
+   "confidence": "high"
+  },
+  {
+   "id": "P6",
+   "category": "pedagogy",
+   "severity": "should-fix",
+   "file": "design_samples/book_test_s21/src/ch02_01.tex",
+   "line": 224,
+   "quote": "Once\nenergy has arrived, no measurement can say how much of it came as heat and how much as work",
+   "problem": "The same point is made four times: line 12 ('Nothing in the warmed water records which way the energy arrived'), lines 59-61 ('no measurement on the warmed water of the opening example reveals how it was warmed'), lines 174-175 ('Heat and work describe how a change happens, not where the system ends up'), and here. Line 132 likewise restates line 45. Saying a thing twice is padding the editor-in-chief has flagged before.",
+   "rule": "voice_textbook.md §6.5",
+   "suggested_fix": "Keep the molecular explanation at lines 59-61 and the misconception box; cut or shorten the restatements at line 12 and lines 174-175.",
+   "confidence": "medium"
+  },
+  {
+   "id": "P7",
+   "category": "math-scaffold",
+   "severity": "suggestion",
+   "file": "design_samples/book_test_s21/src/ch02_01.tex",
+   "line": 123,
+   "quote": "Adding up the\nsmall changes $\\mathrm{d}U$ along any path between the same two states therefore gives the same\n$\\Delta U$. Along a closed path, which returns the system to its initial state, the sum is zero,\nwritten $\\oint\\mathrm{d}U=0$",
+   "problem": "This is the book's first integral sign in Chapter 2, and it appears directly as a closed-path integral; the student who has forgotten calculus is never shown that the sum of small changes along an open path is written ∫ dU = U_f − U_i. The step from sum to integral is the one the reader of style_guide.md §5a is likely to miss.",
+   "rule": "style_guide.md §5a; formatting.md §5a",
+   "suggested_fix": "Write the open-path sum first, e.g. 'gives the same ΔU, written $\\int_\\mathrm{i}^\\mathrm{f}\\mathrm{d}U=U_\\mathrm{f}-U_\\mathrm{i}$', keeping the note at four sentences.",
+   "confidence": "medium"
+  },
+  {
+   "id": "P8",
+   "category": "pedagogy",
+   "severity": "suggestion",
+   "file": "design_samples/book_test_s21/src/ch02_01_exercises.tex",
+   "line": 4,
+   "quote": "For each process, give the signs of $q$ and $w$ for the system\nnamed, or state that one of them is zero.",
+   "problem": "No exercise tests the first subsection: classifying systems as open, closed or isolated and walls as diathermic or adiabatic. That vocabulary (adiabatic especially) is used again in Sections 2.3-2.4, and the set otherwise covers the section well.",
+   "rule": "checker_pedagogy.md (the set covers the section's content)",
+   "suggested_fix": "Add to E2.1 (or as a short new exercise) a part asking which class of system each example is and whether its walls are diathermic or adiabatic.",
+   "confidence": "medium"
+  },
+  {
+   "id": "P9",
+   "category": "math-scaffold",
+   "severity": "suggestion",
+   "file": "design_samples/book_test_s21/src/ch02_01_solutions.tex",
+   "line": 36,
+   "quote": "Here $nRT=\\SI{\\val{s21-e5-nRT}}{\\kilo\\joule}$, so\n$3nRT/2=\\SI{\\val{s21-e5-U}}{\\kilo\\joule}$.",
+   "problem": "The solution gives nRT without showing n × R × T with R and its units, and line 62 gives '34%' without showing 0.85 kJ / 2.50 kJ. The same skip occurs in the text at line 99-100 (3.72 kJ for 1.00 mol at 298 K). Elementary steps should be shown.",
+   "rule": "style_guide.md §5a ('Never skip obvious algebra'); formatting.md §10",
+   "suggested_fix": "Show nRT = 0.500 mol × R × 300 K with R from the script (\\val key), and the division 0.85 kJ/2.50 kJ = 0.34 before the percent.",
+   "confidence": "medium"
+  },
+  {
+   "id": "P10",
+   "category": "us-english",
+   "severity": "error",
+   "file": "design_samples/book_test_s21/src/ch02_01_exercises.tex",
+   "line": 35,
+   "quote": "the gas in an idealised engine absorbs",
+   "problem": "Outside my categories. British spelling.",
+   "rule": "CLAUDE.md hard rule 9; style_guide.md §7a",
+   "suggested_fix": "idealized",
+   "confidence": "high"
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+  "checker": "build",
+  "section": "2.3",
+  "rule_hashes": {
+    "CLAUDE.md": "a4f068873f53dea5",
+    "spec/voice_textbook.md": "f4f9cc230ec55510",
+    "spec/style_guide.md": "9be3d7834d76b6b1",
+    "spec/formatting.md": "b48ded90719714c4",
+    "spec/notation.md": "ed6e97041d499a08",
+    "spec/figures_and_accessibility.md": "2eb7eabf8b5cb67f",
+    "agents/README.md": "0908e7554b566b9d",
+    "agents/checker_build.md": "7b23026ec769b098",
+    "agents/flag_schema.json": "a51b3932c182f81b"
+  },
+  "build_summary": "2026-11-11, sandbox design_samples/book_test_s23. build_figures.ps1: all compute scripts and 5 TikZ figures built; ch02_03.py ran without assertion errors. build_print.ps1: lualatex x3 + makeindex, no Overfull/undefined/tagpdf warnings in book_print.log; veraPDF 1.30.4 --flavour ua2: 'PASS ... book_print.pdf ua2'. Section 2.3 is on printed pages 5-8 (PDF pages 7-10), exercises on page 8, solutions on page 15 (PDF 17). build_html.ps1: LaTeXML 'Conversion complete: No obvious problems' (8 imagesize warnings, as in the reference build), 33 pages, postprocess 0 leftovers. axe-core 4.14 (wcag2a, wcag2aa, wcag21a, wcag21aa, best-practice) over all 33 pages at 320 px and 1000 px, details closed and open: {\"runs\":132,\"viol\":[],\"overflow\":[]}. At 320 px no display equation overflows; only the figure-data tables and Table 2.1 (9 px) scroll inside their keyboard-focusable containers. All internal links on Ch2.html, Ch2.Sx2.html (exercises), Chx1.Sx2.html (Chapter 2 solutions) and idx.html resolve. PDF /Figure Alt = alt text + long description for both figures; HTML img alt present (131 and 136 characters), long description + CSV table + CSV link in each details element. axe.min.js removed afterward.",
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "error",
+      "file": "design_samples/book_test_s23/compute/ch02/ch02_03.py",
+      "line": 354,
+      "quote": "\"Graph of molar heat capacity against temperature: nitrogen stays flat, argon rises \"\n    f\"slightly and carbon dioxide rises by {...} percent.\"",
+      "problem": "The alt text of Figure 2.2 swaps argon and nitrogen: in the rendered figure (and in its CSV) argon is flat at 20.79 from 300 to 1000 K and nitrogen rises from 29.12 to 32.69. A screen-reader user gets the opposite of what the figure shows, and the alt text contradicts the long description (\"The dash-dot curve for argon lies on the lower line at every temperature\"). Reaches the reader through compute/out/ch02_03.tex line 156 (s23-fig-cp-alt), in both the HTML img alt and the PDF /Alt of the /Figure element.",
+      "rule": "figures_and_accessibility.md §5 (alt text states the figure's message)",
+      "suggested_fix": "\"Graph of molar heat capacity against temperature: argon stays flat, nitrogen rises slightly and carbon dioxide rises by {...} percent.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "design_samples/book_test_s23/compute/ch02/ch02_03.py",
+      "line": 377,
+      "quote": "ax.text(sT1 + 15, 0.5 * (y0 + y1), f\"{sig((y1 - y0), 3)} kJ mol$^{{-1}}$\", ha=\"left\",",
+      "problem": "In Figure 2.1 (ch02_03_u_h.pdf and .svg) the slope-triangle labels \"4.16 kJ mol−1\" and \"2.49 kJ mol−1\" start at 815 K and run past the right axis at 1000 K, so the axis line cuts through \"mol\" in both labels (seen at 900 dpi in the PDF and in the browser rendering of the SVG).",
+      "rule": "figures_and_accessibility.md §3 (labels must not overlap curves, each other or the axes)",
+      "suggested_fix": "Move the slope triangles left, for example sT0, sT1 = 500.0, 700.0, so the labels end near 930 K inside the axes (the triangle values and long description follow automatically); render again and look.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "design_samples/book_test_s23/compute/ch02/ch02_03.py",
+      "line": 324,
+      "quote": "ax.axhline(level, color=SLATEB, lw=0.7, ls=(0, (1, 1.6)))",
+      "problem": "In Figure 2.2 the dotted 7/2 R line shows through the gaps of the dashed nitrogen curve from 300 to about 450 K, and the dotted 5/2 R line through the gaps of the dash-dot argon curve everywhere, so in grayscale the nitrogen curve reads as dash-dot there and the argon curve as dash-dot-dot. The caption identifies the curves by line style (\"argon (dash-dot), nitrogen (dashed)\"); the direct labels still identify them, so this is minor.",
+      "rule": "figures_and_accessibility.md §3 (never color alone; matching dash pattern)",
+      "suggested_fix": "Draw the 5/2 R and 7/2 R reference lines only where no data curve lies on them (or mark the two levels with short ticks and labels at the right axis).",
+      "confidence": "medium"
+    },
+    {
+      "id": "B4",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "design_samples/book_test_s23/compute/ch02/ch02_03.py",
+      "line": 348,
+      "quote": "w.writerow([\"Temperature/K\", \"Argon, Cp,m/(J K-1 mol-1)\", \"Nitrogen, Cp,m/(J K-1 mol-1)\",",
+      "problem": "The CSV headers become the column headers of the HTML data table under \"Long description and data\" (Ch2.S3.html), where a screen reader reads \"K-1\" with a hyphen instead of a minus and \"Cp,m\" without subscripts. Same in ch02_03_u_h.csv (\"(kJ mol-1)\"). The other figures' CSVs use the same ASCII form, so this may be a book-wide convention rather than a section issue.",
+      "rule": "figures_and_accessibility.md §5 (literal Unicode in reader-facing text)",
+      "suggested_fix": "Decide book-wide; if Unicode is wanted, write \"J K⁻¹ mol⁻¹\" (UTF-8) in the CSV headers.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B5",
+      "category": "science",
+      "severity": "error",
+      "file": "design_samples/book_test_s23/src/ch02_03.tex",
+      "line": 34,
+      "quote": "general depends on the path between two states (Section 2.1), at constant pressure and without\nother work it equals $\\Delta U$,",
+      "problem": "Outside my categories: the heat equals ΔU at constant volume, not constant pressure (Eq. 2.1, and the next sentence speaks of a rigid vessel). At constant pressure it equals ΔH. Printed on page 5.",
+      "rule": "Eq. eq-ch02-cap-qv",
+      "suggested_fix": "\"at constant volume and without other work it equals $\\Delta U$\"",
+      "confidence": "high"
+    },
+    {
+      "id": "B6",
+      "category": "science",
+      "severity": "error",
+      "file": "design_samples/book_test_s23/src/ch02_03.tex",
+      "line": 317,
+      "quote": "For the estimate use\n$\\Delta H=nC_{V,\\mathrm{m}}\\Delta T$",
+      "problem": "Outside my categories: the Method of Example 2.1 tells the student to use C_V,m for the constant-heat-capacity estimate of ΔH at constant pressure; the Answer (line 333) correctly uses nC_p,mΔT with the value at 300 K. Printed on page 7.",
+      "rule": "Eq. eq-ch02-cap-dh-int with constant C_p,m",
+      "suggested_fix": "\"For the estimate use $\\Delta H=nC_{p,\\mathrm{m}}\\Delta T$\"",
+      "confidence": "high"
+    },
+    {
+      "id": "B7",
+      "category": "us-english",
+      "severity": "should-fix",
+      "file": "design_samples/book_test_s23/src/ch02_03.tex",
+      "line": 36,
+      "quote": "measured in a rigid vessel thus characterises the substance",
+      "problem": "Outside my categories: British spelling \"characterises\" (printed on page 5 and in Ch2.S3.html).",
+      "rule": "style_guide.md §7, §7a; CLAUDE.md rule 9",
+      "suggested_fix": "characterizes",
+      "confidence": "high"
+    }
+  ]
+}

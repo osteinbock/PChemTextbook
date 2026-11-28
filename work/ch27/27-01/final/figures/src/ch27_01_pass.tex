@@ -1,0 +1,53 @@
+% Figure 27.1 (Section 27.1): potential energy along the reaction coordinate, with the lowest level
+% of the reactants, a short ladder of levels of the complex's vibrations across the pass at the top,
+% the motion over the pass as a double arrow, and Delta-dagger E0 between the lowest levels.
+% Schematic, not to scale: the curve is a smooth model shape with no numbers (writer 27.1,
+% 2026-11-15; flagged for human review).
+\documentclass[border=3pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,
+  ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{unicode-math}
+\setmathfont{FiraMath-Regular.otf}% sans math, letters from the label font (OS 2026-11-11)
+\setmathfont[range=it/{latin,Latin}]{texgyreheros-italic.otf}
+\setmathfont[range=up/{latin,Latin,num}]{texgyreheros-regular.otf}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{garnet}{HTML}{782F40}
+\definecolor{steel}{HTML}{2E6DA4}
+\definecolor{navy}{HTML}{1B3A5C}
+\definecolor{slate}{HTML}{2C2A29}
+\definecolor{slateB}{HTML}{565554}
+\definecolor{goldB}{HTML}{E7DCC4}
+\begin{document}
+\begin{tikzpicture}[x=1.05cm,y=2.0cm,font=\footnotesize,color=slate,
+  axis/.style={line width=0.6pt,-{Stealth[length=4pt,width=3pt]}},
+  level/.style={line width=0.9pt,navy},
+  dim/.style={line width=0.6pt,{Stealth[length=4pt,width=3pt]}-{Stealth[length=4pt,width=3pt]}},
+  guide/.style={line width=0.5pt,slateB,dash pattern=on 1.2pt off 1.6pt}]
+  % potential energy along the reaction coordinate (model shape, no numbers)
+  \def\V(#1){1.6*exp(-((#1)/1.1)^2)-0.3*(1+tanh(((#1)-1.2)/0.7))}
+  % axes
+  \draw[axis] (-3.4,-0.75) -- (3.6,-0.75) node[anchor=north east,yshift=-2pt] {Reaction coordinate};
+  \draw[axis] (-3.4,-0.75) -- (-3.4,2.4);
+  \node[rotate=90,anchor=south] at (-3.45,0.8) {Potential energy};
+  \draw[line width=1.4pt,garnet,domain=-3.2:3.4,samples=160,smooth] plot (\x,{\V(\x)});
+  % lowest level of the reactants, above the floor of the reactant side
+  \draw[level] (-3.2,0.14) -- (-1.75,0.14);
+  \draw[guide] (-1.75,0.14) -- (2.45,0.14);
+  \node[anchor=south west,align=left,inner sep=1pt] at (-3.2,0.17) {lowest level\\of A + B};
+  % the complex: a short ladder of levels of its vibrations across the pass
+  \foreach \e in {1.86,2.00,2.14} \draw[level] (-0.45,\e) -- (0.45,\e);
+  \node[anchor=west,align=left,inner sep=1pt] at (0.55,2.12) {levels of the complex's\\vibrations across the pass};
+  % Delta-dagger E0, between the two lowest levels (to the right, clear of the curve)
+  \draw[guide] (0.45,1.86) -- (2.45,1.86);
+  \draw[dim] (2.3,0.14) -- (2.3,1.86);
+  \node[anchor=west] at (2.35,1.0) {$\Delta^{\ddagger}E_{0}$};
+  % the motion over the pass: a double arrow along the path, just above the top
+  \draw[line width=0.9pt,steel,{Stealth[length=5pt,width=3.5pt]}-{Stealth[length=5pt,width=3.5pt]},
+    domain=-0.8:0.8,samples=40,smooth] plot (\x,{\V(\x)+0.11});
+  \node[steel,anchor=east,align=right] at (-0.95,1.55) {motion\\over the pass};
+  % products
+  \node[anchor=south east,inner sep=1pt] at (3.4,-0.55) {products};
+\end{tikzpicture}
+\end{document}

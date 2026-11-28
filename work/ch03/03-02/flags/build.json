@@ -1,0 +1,66 @@
+{
+  "checker": "build",
+  "section": "3.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "work/ch03/03-02/packet.md": "408ea6f9cb00019addbcbe30eeadcd31431990e9b58d7e8565f1bbe5d309afde",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_build.md": "2cf99a0fbd52ef4a26dfc5bc5f3631ad508a1efefb6b6c853db49883a0d13233",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a"
+  },
+  "summary": "build_figures.ps1, build_print.ps1 and build_html.ps1 all completed. veraPDF: 'PASS ...\\sandboxes\\s32\\book_print.pdf ua2'. LaTeXML: 'Conversion complete: No obvious problems'. axe-core 4.14 over Ch3.html, Ch3.S2.html, Ch3.Sx1.html, Ch3.Sx2.html, Chx1.html, Chx1.Sx1-3.html, idx.html: 9 pages, 36 runs (320 px and 1000 px, details closed and open), 0 violations, no page wider than 320 px. At 320 px the only element wider than the viewport in Ch3.S2 is the fuels data table, inside its focusable scroll container; no math, image or equation overflows on the section, exercises or solutions pages. Table 3.1 has a marked header row (thead, th). Bonds are text-mode en dashes (C–H), none in math. Both figures inspected as PDF (rasterized at 250 dpi) and SVG (in the browser); print pages 38-42 and 54-55 inspected.",
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "error",
+      "file": "sandboxes/s32/compute/ch03/ch03_02.py",
+      "line": 430,
+      "quote": "ax.set_xlabel(\"Energy released per gram, $(-\\\\Delta_\\\\mathrm{c}H^\\\\circ/M)$/(kJ g$^{-1}$)\")",
+      "problem": "The standard-state mark in the axis label of Figure 3.2 is not a degree sign. Arial has no \\circ, so matplotlib falls back to the cmsy10 font, whose glyph is mapped to U+00B1. The SVG holds <tspan style=\"font-family: 'cmsy10'\">±</tspan>, and because browsers do not have cmsy10, the HTML edition shows 'Δc H±/M' (checked in the browser). The PDF draws a ring, but its text layer reads '(−ΔcH ± /M)' (PyMuPDF extraction, font CGMMQU+Cmsy10). So a screen reader and copy-and-paste both get 'plus-minus' in the print edition too.",
+      "rule": "figures_and_accessibility.md §3 (math in the label font; text stays text) and §7",
+      "suggested_fix": "Write the mark as a literal degree sign in Arial, for example \"Energy released per gram, (−Δ$_\\mathrm{c}$$H$°/$M$)/(kJ g$^{-1}$)\" (or $H$\\u00b0), then rebuild and confirm that the SVG text reads ° and that no cmsy10 font is left in the PDF.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s32/compute/ch03/ch03_02.py",
+      "line": 210,
+      "quote": "Enthalpy diagram: methane and oxygen lie slightly below the elements, carbon dioxide and liquid water far below, and the two routes between them give the same enthalpy change.",
+      "problem": "The alt text of Figure 3.1 is 175 characters, over the limit of about 150. The long description already gives the positions of the levels.",
+      "rule": "figures_and_accessibility.md §5 (alt text at most about 150 characters)",
+      "suggested_fix": "For example: \"Enthalpy diagram: burning methane directly and going by way of the elements give the same enthalpy change.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s32/compute/ch03/ch03_02.py",
+      "line": 424,
+      "quote": "ax.text(v[\"perg\"] + 2, y, sig(v[\"perg\"], 3), va=\"center\", ha=\"left\", fontsize=7.5)",
+      "problem": "The value labels at the ends of the bars in Figure 3.2 are 7.5 pt at final size (the figure is set at 3.25 in), below the 8–9 pt the figure rules ask for. The rest of the figure uses 8 pt.",
+      "rule": "figures_and_accessibility.md §3 (fonts 8–9 pt at final size)",
+      "suggested_fix": "Use fontsize=8.",
+      "confidence": "high"
+    },
+    {
+      "id": "B4",
+      "category": "notation",
+      "severity": "suggestion",
+      "file": "sandboxes/s32/figures/src/ch03_02_route.tex",
+      "line": 43,
+      "quote": "{$\\Delta_\\mathrm{f}H\\std(\\mathrm{CO_2})$\\\\$+\\,2\\Delta_\\mathrm{f}H\\std(\\mathrm{H_2O,l})$",
+      "problem": "Outside my categories: in the Figure 3.1 label, water carries its state, 'H2O, l', but carbon dioxide does not, 'CO2'. The text and the packet write Δ_fH°(CO_2, g).",
+      "rule": "packet §4 (species with state in parentheses after the symbol)",
+      "suggested_fix": "Write \\mathrm{CO_2,g} in the label and check in the rendered figure that the label still clears the dashed arrow.",
+      "confidence": "medium"
+    }
+  ]
+}

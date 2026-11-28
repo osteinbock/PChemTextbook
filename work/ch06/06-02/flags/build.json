@@ -1,0 +1,74 @@
+{
+  "checker": "build",
+  "section": "6.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_build.md": "2cf99a0fbd52ef4a26dfc5bc5f3631ad508a1efefb6b6c853db49883a0d13233",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a",
+    "work/ch06/06-02/packet.md": "8ec198c77329d0fa903695aea7ef96c5a57cac10b06f66c4ddf417ec956927ef"
+  },
+  "build_evidence": {
+    "build_figures": "sandboxes/s62/build_figures.ps1 ran to the end; ch06_02_mu_t and ch06_02_lowp rewritten (PDF, SVG, CSV) at 2:58 PM, compute/out/ch06_02.tex rewritten.",
+    "print": "book_print.log: no undefined references, no Overfull boxes, no errors. veraPDF: 'PASS sandboxes\\s62\\book_print.pdf ua2'. Figure Alt entries in the tagged PDF hold the alt text plus the long description, with every \\val expanded (821 and 831 characters).",
+    "html": "build_html.ps1 completed (exit 0); postprocess reports Ch6.S2.html h1: 1, box titles: 4, leftovers: 0. No ltx_ERROR, merror or '??' in Ch6.S2, Ch6.Sx2 (exercises) or Chx1.Sx5 (solutions); all 169/48/122 math elements carry alttext; no TeX leftovers in the text.",
+    "axe": "tools/axe/audit_all.js with FILTER /^(Ch6\\.S2|Ch6|Ch6\\.Sx\\d+|Chx\\d+(\\.Sx\\d+)?|idx)\\.html$/: {pages: 12, runs: 48, viol: [], overflow: []} (320 px and 1000 px, details closed and open).",
+    "reflow_320": "Extra check at 320 px with details open on Ch6.S2, Ch6.Sx1, Ch6.Sx2: document width 305 px; no math element wider than the viewport; the only horizontal scrollers are the two figure data tables inside their focusable .table-scroll regions (308 > 283 px, 307 > 283 px), as designed.",
+    "links": "Every internal link on Ch6.S2 (67), and the 6.2-related links on Ch6.Sx2 (17) and Chx1.Sx5 (24), resolves to an existing id. No new form of the known exercise/solution link problem seen.",
+    "pale_band": "envelope() draws the band as a 6.5 pt line in #DACAA6 under the lowest curve, zorder 1. It is used only as a fill, never as a data line or text; rendered in grayscale (PyMuPDF, csGRAY) it stays a visible light-gray halo, and the stable phase can also be read from which line lies lowest, from the caption and from the long description, so it does not carry meaning by color alone. Only the tint differs from the two fill colors §3 lists (flag B2)."
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s62/compute/ch06/ch06_02.py",
+      "line": 560,
+      "quote": "axb.text(xl, float(mu_l(xl)) / 1e3 - 0.35, \"liquid\", color=GARNET, ha=\"left\", va=\"top\", fontsize=8)",
+      "problem": "In Figure 6.1(b) the direct label \"liquid\" sits on the lower edge of the pale band (seen in the 400 dpi render of ch06_02_mu_t.pdf and on print page 78): the band runs through the upper half of the letters. In panel (a) the label \"ice\" (line 542, offset -0.18) touches the band's lower edge in the same way. The garnet text on #DACAA6 still has about 5.7:1 contrast, so it stays legible, but a label must not sit on a curve or band.",
+      "rule": "figures_and_accessibility.md §3 (labels must not overlap curves; look at the rendered image)",
+      "suggested_fix": "Move the panel (b) \"liquid\" label clear of the band, for example a larger offset below the line (about -0.9 kJ/mol) or above the line where the band is not; give the panel (a) \"ice\" label a slightly larger offset (about -0.3). Render again and look.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s62/compute/ch06/ch06_02.py",
+      "line": 58,
+      "quote": "GOLDA = \"#DACAA6\"",
+      "problem": "The pale band that marks the stable phase uses goldA #DACAA6, which is a page-design tint (formatting.md §11), not one of the two figure fill colors that §3 lists. Its use is otherwise correct: a fill only, never text or a data line, and readable in grayscale.",
+      "rule": "figures_and_accessibility.md §3 (Fills and shaded bands: FSU gold #CEB888 or the gold tint #E7DCC4)",
+      "suggested_fix": "Use #E7DCC4 (or #CEB888) for the band.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s62/compute/ch06/ch06_02.py",
+      "line": 647,
+      "quote": "Graph of the chemical potential of water against temperature at 100 Pa: the vapor line crosses ice at 253 K and lies below the liquid everywhere ice does not.",
+      "problem": "The alt text of Figure 6.2 is 158 characters, a little over the about-150 limit, and its second clause (\"lies below the liquid everywhere ice does not\") is hard to parse by ear and does not state the figure's message, that the liquid is never the lowest.",
+      "rule": "figures_and_accessibility.md §5 (alt text: one sentence of at most about 150 characters, kind of figure and its message)",
+      "suggested_fix": "For example: \"Graph of the chemical potential of water against temperature at 100 Pa: the vapor line crosses ice at 253 K, so the liquid is never lowest.\" (about 140 characters, values still through \\val).",
+      "confidence": "medium"
+    },
+    {
+      "id": "B4",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s62/compute/ch06/ch06_02.py",
+      "line": 577,
+      "quote": "\"Ice, mu/(kJ mol-1)\", \"Liquid, mu/(kJ mol-1)\",",
+      "problem": "The CSV headers become the column headers of the HTML data table in the long-description section, where a screen reader reads \"mu\" (a bare symbol spelled in ASCII, without the species label notation.md requires for the chemical potential) and \"mol-1\". The same headers are in ch06_02_lowp.csv (line 640).",
+      "rule": "figures_and_accessibility.md §5 (literal Unicode text in what the reader gets); notation.md §3 (μ_B always with a species label)",
+      "suggested_fix": "Headers such as \"Ice, chemical potential/(kJ mol⁻¹)\", as ch01_01_charles.csv writes its units.",
+      "confidence": "medium"
+    }
+  ]
+}

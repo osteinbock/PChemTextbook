@@ -1,0 +1,69 @@
+{
+  "checker": "build",
+  "section": "1.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "f4f9cc230ec55510a25be4941ad36ca0acdb0c62fbcdf52f90bac1056961cf81",
+    "spec/style_guide.md": "db4f4ae36a09c17ba14e892d9197079d46d05f334bd395b15a91e782a5f0d396",
+    "spec/formatting.md": "006a8a4968794bdffbe0e966f376123f807ae0300829a23365e72a6803da90df",
+    "spec/notation.md": "9ceeb7b8f877c03f3a2c5215f470220325a59c0164554cac176612fe30753337",
+    "spec/figures_and_accessibility.md": "c18dccfb66ff54adb4b1b6a59642974c128fbd1accced0657a11b57a22ec88d2",
+    "agents/checker_build.md": "2cf99a0fbd52ef4a26dfc5bc5f3631ad508a1efefb6b6c853db49883a0d13233",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb"
+  },
+  "summary": {
+    "builds": "build_figures.ps1 OK (ch01_02_cylinder PDF + SVG, 14 text elements; mb_speeds from compute script). build_print.ps1: no LaTeX warnings, undefined references or overfull boxes reported; veraPDF: PASS book_print.pdf ua2. build_html.ps1: 'Conversion complete: No obvious problems'; Ch1.S2.html h1: 1, box titles: 4, leftovers: 0.",
+    "axe": "tools/axe/audit_all.js with FILTER /^(Ch1\\.S2|Ch1|Ch1\\.Sx\\d+|Chx\\d+(\\.Sx\\d+)?|idx)\\.html$/: 8 pages, 32 runs (320 px and 1000 px, details closed and open): {\"pages\":8,\"runs\":32,\"viol\":[],\"overflow\":[]}. Extra element-level check at 320 px with details open: no math, image, table or figure extends past the viewport on Ch1.S2, Ch1.Sx1, Chx1.Sx1 or Ch1; Table 1.1 sits in its scroll container (scrollWidth 285 vs 283).",
+    "figures": "Both figures looked at in PDF and SVG. Alt texts 146 and about 150 characters; long descriptions present (127 words for Figure 1.1, numbers through \\val); CSV table and download link present for Figure 1.1; palette garnet solid and steel blue dashed as specified, gold fill and garnet hatching, nothing by color alone.",
+    "cross_references": "Print: Derivation 1.1 and Example 1.1 both titled and referenced correctly. HTML: titles correct, references wrong (flag B1). Index entries for all eight terms point to Ch1.S2.html."
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "build",
+      "severity": "error",
+      "file": "sandboxes/s12/src/ch01_02.tex",
+      "line": 35,
+      "quote": "Derivation~\\ref{der-ch01-spd-pressure} carries out this average",
+      "problem": "In the HTML edition the reference prints \"Derivation 1.2\" and links to the enclosing unnumbered subsection (#SSx2), while the box is titled \"Derivation 1.1\"; likewise the P1.1 solution (Chx1.Sx1.html, from ch01_02_solutions.tex lines 62 and 70) prints \"Example 1.2\" twice, linking to Ch1.S2.html#SSx6, for the box titled \"Example 1.1\". The print PDF is correct (Derivation 1.1, Example 1.1). The cause is the LaTeXML binding, not the section: \\label inside a derivation or example box attaches to the enclosing heading and takes the section number. The same wrong numbers already appear in Ch2.S1 (Example 2.1 shown as 2.1 by coincidence), Ch2.S2 (Derivation 2.1 and Example 2.2 both shown as 2.2) and Ch2.S3 (Derivation 2.2 shown as 2.3).",
+      "rule": "formatting.md §9 (Example 3.2, Derivation 3.1 via \\ref); one source, two outputs",
+      "suggested_fix": "Fix in opchemhtml.sty.ltxml (orchestrator; writers may not edit it): give the derivation and example environments their own refnum and id so \\label binds to the box, as was done for exercises with \\hypertarget. No change to ch01_02.tex is needed.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s12/compute/ch01/ch01_02.py",
+      "line": 393,
+      "quote": "ax.text(1040, 0.31, f\"area {sig(fa_hot, 2)}\", ...); ax.annotate(f\"area {sig(fa_cold, 2)}\", xy=(1080, 0.012), xytext=(1190, 0.105), ...)",
+      "problem": "In Figure 1.1 both area labels touch the dashed 1000 K curve: the \"4\" of \"area 0.34\" and the last \"0\" of \"area 0.010\" sit on the dashes, in the PDF and more so in the SVG (browser render at 780 px width). \"area 0.010\" also sits inside the gold-shaded 1000 K area, and its leader to the tiny hatched 298 K tail is barely visible, so a reader can take 0.010 as a second label of the shaded area.",
+      "rule": "figures_and_accessibility.md §3 (labels must not overlap curves; look at the rendered image)",
+      "suggested_fix": "Move \"area 0.34\" lower and left inside the shaded area, clear of the dashed curve; place \"area 0.010\" outside the gold fill (for example left of the dotted line, below the 298 K curve) with a visible leader to the hatched tail. Render and check both the PDF and the SVG.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s12/compute/ch01/ch01_02.py",
+      "line": 390,
+      "quote": "\"298 K\", color=GARNET ... ax.text(1060, 0.86, \"1000 K\", color=BLUE",
+      "problem": "Outside my categories: the two curve labels in Figure 1.1 are typed by hand instead of formatted from T and T_HOT, so they would not follow a change of temperature in the script (the alt text and long description already use T and T_HOT).",
+      "rule": "CLAUDE.md hard rule 1",
+      "suggested_fix": "f\"{T:.0f} K\" and f\"{T_HOT:.0f} K\".",
+      "confidence": "high"
+    },
+    {
+      "id": "B4",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s12/figures/src/ch01_02_cylinder.tex",
+      "quote": "center inside: collision",
+      "problem": "In Figure 1.2 the leader line from \"center inside: collision\" to the lower shaded molecule crosses the outline of the cylinder's end face, and in the SVG the superscript 2 in \"σ = πd²\" crowds the italic d. The long description also says both shaded circles and all three open circles are \"labeled\", while only one of each has a leader.",
+      "rule": "figures_and_accessibility.md §4 (leader lines thin and straight, never crossing other parts; labels never sit on a line)",
+      "suggested_fix": "Route the leader to the upper shaded molecule, or end it before the end face, or move the label below the cylinder; add a little space before the superscript; in the long description say \"one of them is labeled\".",
+      "confidence": "medium"
+    }
+  ]
+}

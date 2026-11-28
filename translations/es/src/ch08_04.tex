@@ -1,0 +1,466 @@
+% Sección 8.4 Cálculo de composiciones de equilibrio (traducción al español, 2026-11-24; de book/src/ch08_04.tex, commit 0130b9a0).
+% Cada número llega por \val{s84-...} desde compute/ch08/ch08_04.py.
+\section{Cálculo de composiciones de equilibrio}\label{sec-ch08-compositions}
+\keyidea{Escribir cada cantidad en función del grado de avance convierte cada constante de
+equilibrio en una ecuación en los grados de avance, y la raíz que está dentro del intervalo
+permitido da la composición de equilibrio.}
+A \SI{\val{s84-T}}{\kelvin}, la constante de equilibrio de la síntesis del amoníaco es solo
+$K=\val{s84-K700-mant}\times10^{\val{s84-K700-exp}}$; sin embargo, a esa temperatura y a
+\SI{\val{s84-p}}{\bar}, la mezcla de equilibrio contiene un \val{s84-y200pct}\,\% de amoníaco si los
+gases se tratan como ideales, y algo más para los gases reales. La constante por sí sola no lo
+revela, porque fija un cociente de presiones parciales, no las cantidades mismas. Para pasar de $K$
+a una composición necesitamos un balance que escriba la cantidad de cada especie en función de una
+sola incógnita, el grado de avance de la sección~\ref{sec-ch03-transitions}. Introducidas en $K$,
+las cantidades dan una ecuación en esa incógnita, de segundo grado en los casos sencillos y, en
+general, un polinomio de grado superior, cuya raíz hallamos numéricamente. Dos reacciones que
+comparten especies necesitan dos grados de avance y dos ecuaciones, que se resuelven juntas. El
+mismo balance explica por qué las plantas de amoníaco, cuyo producto alimenta a cerca de la mitad
+del mundo, funcionan como funcionan.
+
+\subsection{Balance de cantidades con el grado de avance}
+
+A medida que avanza una reacción, cada cantidad varía a la par que todas las demás, en proporción a
+su coeficiente estequiométrico, $\Delta n_\mathrm{B}=\nu_\mathrm{B}\Delta\xi$
+(sección~\ref{sec-ch03-transitions}). Partiendo de las cantidades $n_\mathrm{B}(0)$ presentes en
+$\xi=0$, la cantidad de cada especie para el grado de avance $\xi$ es
+\begin{equation}
+  n_\mathrm{B}=n_\mathrm{B}(0)+\nu_\mathrm{B}\xi,
+  \label{eq-ch08-cmp-amounts}
+\end{equation}
+donde $\nu_\mathrm{B}$ es negativo para un reactivo y positivo para un producto. Al sumar las
+cantidades de todos los gases se obtiene la cantidad total $n$, que varía en
+$\Delta\nu_\mathrm{g}\,\xi$ (sección~\ref{sec-ch03-transitions}). La fracción molar de cada gas es
+entonces $x_\mathrm{B}=n_\mathrm{B}/n$ (ecuación~\ref{eq-ch01-ide-molefrac}), y su presión parcial,
+$p_\mathrm{B}=x_\mathrm{B}p$ (ecuación~\ref{eq-ch01-ide-partial}). Así, cada magnitud de la
+constante de equilibrio es función de la única incógnita $\xi$.
+
+No todo valor de $\xi$ describe una mezcla posible, porque ninguna cantidad puede ser negativa. Un
+reactivo se agota cuando $\xi$ alcanza su cantidad inicial dividida por $|\nu_\mathrm{B}|$. Si la
+reacción avanza en sentido inverso, un producto presente al principio se agota cuando $\xi$ baja
+hasta menos su cantidad inicial dividida por $\nu_\mathrm{B}$. Por lo tanto, los grados de avance
+físicos están en el intervalo
+\begin{align}
+  \xi&\ge-\min_\text{productos}\frac{n_\mathrm{B}(0)}{\nu_\mathrm{B}},\nonumber\\
+  \xi&\le\min_\text{reactivos}\frac{n_\mathrm{B}(0)}{|\nu_\mathrm{B}|},
+  \label{eq-ch08-cmp-limits}
+\end{align}
+donde cada mínimo se toma sobre las especies indicadas debajo. Si la alimentación no contiene
+productos, el límite inferior es cero.
+
+\begin{table}[!tb]
+  \centering
+  \caption{En una tabla de grado de avance, cada cantidad, y con ella cada fracción molar, es
+  función de la única incógnita $x=\xi/\mathrm{mol}$. Síntesis del amoníaco,
+  $\mathrm{N_2}+3\,\mathrm{H_2}\rightleftharpoons2\,\mathrm{NH_3}$, a partir de una alimentación de
+  \SI{1}{\mole} de nitrógeno y \SI{3}{\mole} de hidrógeno.}
+  \label{tab-ch08-cmp-nh3}
+  \tablefont
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Especie & $n_\mathrm{B}(0)$/mol & $n_\mathrm{B}$/mol & \textit{x}\textsubscript{B}\\
+    \midrule
+    N$_2$ & 1 & $1-x$ & $\dfrac{1-x}{4-2x}$\\[6pt]
+    H$_2$ & 3 & $3-3x$ & $\dfrac{3-3x}{4-2x}$\\[6pt]
+    NH$_3$ & 0 & $2x$ & $\dfrac{2x}{4-2x}$\\[6pt]
+    Total & 4 & $4-2x$ & 1\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{Los coeficientes estequiométricos $\nu_\mathrm{B}$ son $-1$, $-3$ y $+2$; la cantidad
+  total varía en $\Delta\nu_\mathrm{g}\,x=-2x$.}
+\end{table}
+
+Dispuesto como una tabla, con una fila por especie, este balance es una \term{tabla de grado de
+avance}, la forma general de la “tabla ICE” de la química general. La
+tabla~\ref{tab-ch08-cmp-nh3} la da para la síntesis del amoníaco a partir de una alimentación de
+\SI{1}{\mole} de nitrógeno y \SI{3}{\mole} de hidrógeno. Para aligerar el álgebra, escribimos el
+grado de avance como el número puro $x=\xi/\mathrm{mol}$, sin subíndice, lo que lo distingue de una
+fracción molar $x_\mathrm{B}$. Los dos reactivos se agotan a la vez en $x=1$, de modo que, según la
+ecuación~\ref{eq-ch08-cmp-limits}, los grados de avance físicos están entre 0 y 1. La cantidad total
+baja de \SI{4}{\mole} hacia \SI{2}{\mole}, y esta disminución del total es la razón por la que la
+compresión favorece los productos, como argumentó la sección~\ref{sec-ch08-shifting}.
+
+A la misma mezcla de equilibrio se puede llegar también desde el otro lado de la reacción. Un
+recipiente lleno con \SI{2}{\mole} de amoníaco puro empieza solo con productos, de modo que, según
+la ecuación~\ref{eq-ch08-cmp-limits}, su grado de avance va de $-1$ a 0, y el amoníaco se descompone
+hasta que el cociente alcanza $K$. Sus cantidades, $-x$, $-3x$ y $2+2x$, son las de la
+tabla~\ref{tab-ch08-cmp-nh3} con $x$ desplazado en una unidad, porque los dos recipientes contienen
+los mismos átomos. Por eso, ambos terminan con la misma composición. El grado de avance en sí
+depende de dónde empieza el balance, mientras que la mezcla de equilibrio no.
+
+\subsection{Una reacción, una ecuación de segundo grado}
+
+Para gases ideales, la actividad de cada gas es su presión parcial dividida por $p^\circ$
+(sección~\ref{sec-ch08-constant}), de modo que, con $p_\mathrm{B}=x_\mathrm{B}p$, la constante de
+equilibrio pasa a ser un cociente de fracciones molares multiplicado por una potencia de la presión.
+Al introducir las fracciones molares de una tabla de grado de avance se obtiene una ecuación solo en
+$x$. La disociación del tetraóxido de dinitrógeno, $\mathrm{N_2O_4(g)}$
+${}\rightleftharpoons2\,\mathrm{NO_2(g)}$, muestra el procedimiento en su forma más sencilla, porque
+su ecuación en el grado de avance es solo de segundo grado.
+
+\begin{example}{Tetraóxido de dinitrógeno bajo un pistón}
+\label{ex-ch08-cmp-n2o4}
+Un cilindro cerrado por un pistón contiene tetraóxido de dinitrógeno a \SI{\val{s84-n-T}}{\kelvin},
+y el pistón mantiene la presión total en \SI{\val{s84-ex-pa}}{\bar}. ¿Qué fracción del
+$\mathrm{N_2O_4}$ está disociada en el equilibrio, y cuál es la fracción molar del $\mathrm{NO_2}$?
+Repita el cálculo con el pistón a \SI{\val{s84-ex-pb}}{\bar}.
+
+\step{Método} Escriba la tabla de grado de avance para \SI{1}{\mole} de $\mathrm{N_2O_4}$,
+introduzca sus fracciones molares en $K$ y quédese con la raíz de la ecuación de segundo grado
+resultante que está entre 0 y 1. La constante de equilibrio, $K=\val{s84-n-K}$, es la del
+ejemplo~\ref{ex-ch08-rgk-n2o4}.
+
+\step{Resolución} Las cantidades son $1-x$ para el $\mathrm{N_2O_4}$ y $2x$ para el
+$\mathrm{NO_2}$, en moles, con el total $1+x$, de modo que $x_\mathrm{NO_2}=2x/(1+x)$ y
+$x_\mathrm{N_2O_4}=(1-x)/(1+x)$. Con $\Delta\nu_\mathrm{g}=+1$,
+\begin{eqchain*}
+  K&=\frac{x_\mathrm{NO_2}^2}{x_\mathrm{N_2O_4}}\,\frac{p}{p^\circ}
+  =\frac{4x^2}{(1+x)(1-x)}\,\frac{p}{p^\circ}\eqbreak
+  &=\frac{4x^2}{1-x^2}\,\frac{p}{p^\circ},
+\end{eqchain*}
+usando $(1+x)(1-x)=1-x^2$. Al quitar denominadores se obtiene la ecuación de segundo grado
+$(4p/p^\circ+K)\,x^2-K=0$. Sus raíces, $x=\pm\sqrt{K/(4p/p^\circ+K)}$, difieren solo en el signo, y
+solo la positiva está entre 0 y 1. A \SI{\val{s84-ex-pa}}{\bar}, la ecuación queda
+$\val{s84-ex-ca}\,x^2=\val{s84-n-K}$, de modo que $x=\val{s84-ex-xa}$. Por lo tanto, está disociado
+un \val{s84-ex-pcta}\,\% del $\mathrm{N_2O_4}$, y $x_\mathrm{NO_2}=2x/(1+x)=\val{s84-ex-ya}$. A
+\SI{\val{s84-ex-pb}}{\bar}, queda $\val{s84-ex-cb}\,x^2=\val{s84-n-K}$, de modo que
+$x=\val{s84-ex-xb}$, está disociado un \val{s84-ex-pctb}\,\% y $x_\mathrm{NO_2}=\val{s84-ex-yb}$.
+
+El grado de avance a \SI{\val{s84-ex-pa}}{\bar} marca el mínimo de la energía libre de Gibbs que la
+sección~\ref{sec-ch08-constant} representó en función de $\xi$, hallado aquí sin la gráfica.
+Dividir la presión por diez hace que la fracción disociada aumente a más del doble, porque la
+reacción forma dos moles de gas a partir de uno; es el argumento de la
+sección~\ref{sec-ch08-shifting} expresado en números.
+
+\medskip
+\step{Ahora usted} ¿A qué presión total está disociada la mitad del $\mathrm{N_2O_4}$ a
+\SI{\val{s84-n-T}}{\kelvin}? [Resultado: \SI{\val{s84-yt-p}}{\bar}]
+\end{example}
+
+\subsection{Amoníaco en las condiciones del reactor}
+
+La síntesis del amoníaco sigue los mismos pasos que el ejemplo, con más álgebra. Tomamos las
+condiciones de reactor del capítulo, \SI{\val{s84-T}}{\kelvin} y \SI{\val{s84-p}}{\bar}, una presión
+típica dentro del intervalo industrial. El doble de la energía libre estándar de formación del
+amoníaco a \SI{\val{s84-T}}{\kelvin} da
+$\Delta_\mathrm{r}G^\circ=\SI{\val{s84-K700-dG}}{\kilo\joule\per\mole}$ y
+$K=\val{s84-K700-mant}\times10^{\val{s84-K700-exp}}$. Con $\Delta\nu_\mathrm{g}=-2$ y las fracciones
+molares de la tabla~\ref{tab-ch08-cmp-nh3}, la condición de equilibrio
+(sección~\ref{sec-ch08-constant}) pasa a ser
+\begin{eqchain}
+  K&=\frac{x_\mathrm{NH_3}^2}{x_\mathrm{N_2}\,x_\mathrm{H_2}^3}\left(\frac{p^\circ}{p}\right)^2\eqbreak
+  &=\frac{4x^2(4-2x)^2}{27(1-x)^4}\left(\frac{p^\circ}{p}\right)^2.
+  \label{eq-ch08-cmp-nh3}
+\end{eqchain}
+La segunda línea se deduce porque cada fracción molar tiene el total $4-2x$ en su denominador, dos
+veces bajo el amoníaco y cuatro veces bajo los reactivos, lo que deja $(4-2x)^2$ en el numerador, y
+porque $(3-3x)^3=27(1-x)^3$.
+
+Desarrollada, la ecuación~\ref{eq-ch08-cmp-nh3} es una ecuación de cuarto grado en $x$, pero para
+esta alimentación admite un atajo. Al multiplicar ambos miembros por $27(p/p^\circ)^2(1-x)^4$ y
+escribir $2x(4-2x)=4x(2-x)$ se obtiene
+\[
+  27K\left(\frac{p}{p^\circ}\right)^2(1-x)^4=\bigl[4x(2-x)\bigr]^2,
+\]
+donde ambos miembros son cuadrados perfectos. Sus raíces cuadradas positivas son iguales, y con
+$s=\sqrt{27K}\,p/p^\circ$ queda
+\[
+  4x(2-x)=s\,(1-x)^2.
+\]
+Al desarrollar y agrupar las potencias de $x$ se obtiene la ecuación de segundo grado
+$(4+s)x^2-(8+2s)x+s=0$, cuyas raíces, según la fórmula general de la ecuación de segundo grado, se
+simplifican a $x=1\pm2/\sqrt{4+s}$. A \SI{\val{s84-p}}{\bar}, $s=\val{s84-cl-s}$, y de las dos
+raíces, $x=\val{s84-cl-x}$ y $x=\val{s84-cl-x2}$, solo la primera está entre 0 y 1. La fracción
+molar del amoníaco es entonces $x_\mathrm{NH_3}=2x/(4-2x)=\val{s84-y200}$, y ha reaccionado un
+\val{s84-conv200}\,\% del nitrógeno y del hidrógeno. A \SI{\val{s84-plow}}{\bar}, el mismo cálculo
+da $x=\val{s84-x1}$ y $x_\mathrm{NH_3}=\val{s84-y1}$.
+
+La aproximación de “$x$ pequeño” de la química general funciona a la presión más baja y falla a la
+más alta. Para $x\ll1$, la ecuación $4x(2-x)=s(1-x)^2$ se convierte en $8x\approx s$. A
+\SI{\val{s84-plow}}{\bar}, $s=\val{s84-sm-s1}$ y $x\approx\val{s84-sm-x1}$, en buena concordancia
+con el valor exacto, \val{s84-x1}. A \SI{\val{s84-p}}{\bar}, la misma aproximación da
+$x\approx\val{s84-sm-x200}$, más de lo que puede aportar la alimentación. Por eso, una raíz
+aproximada debe comprobarse siempre con el intervalo de la ecuación~\ref{eq-ch08-cmp-limits} y con
+el tamaño de los términos que se despreciaron.
+
+\begin{misconception}
+\textit{Es fácil suponer que una reacción con una constante de equilibrio pequeña, como
+$K=\val{s84-K700-mant}\times10^{\val{s84-K700-exp}}$, apenas da producto.} Para una reacción que
+cambia la cantidad de gas, la composición no la fija solo $K$, sino $K$ junto con la presión, que
+entra a través de $(p/p^\circ)^{\Delta\nu_\mathrm{g}}$. La síntesis del amoníaco a
+\SI{\val{s84-T}}{\kelvin} da $x_\mathrm{NH_3}=\val{s84-y1}$ a \SI{\val{s84-plow}}{\bar}, pero
+\val{s84-y200} a \SI{\val{s84-p}}{\bar}, con el mismo $K$. Solo para una reacción con
+$\Delta\nu_\mathrm{g}=0$, como el desplazamiento del gas de agua,
+$\mathrm{CO}+\mathrm{H_2O}$ ${}\rightleftharpoons\mathrm{CO_2}+\mathrm{H_2}$, fija $K$ por sí sola
+la composición para una alimentación dada.
+\end{misconception}
+
+Este aumento de la fracción de amoníaco en un factor de \val{s84-yratio} es mucho menor que el
+factor $(p/p^\circ)^2=\val{s84-pfac-mant}\times10^{\val{s84-pfac-exp}}$ por el que la misma
+compresión multiplica el cociente de las fracciones molares en el equilibrio
+(sección~\ref{sec-ch08-shifting}). Mientras el amoníaco es escaso, su fracción molar entra al
+cuadrado en el cociente y los reactivos apenas cambian, de modo que $x_\mathrm{NH_3}$ crece en
+proporción a $p$; a presión alta, los propios reactivos empiezan a escasear, y el crecimiento se
+frena.
+
+Un gas inerte en la alimentación no estropea la raíz cuadrada. Con \SI{\val{s84-ar-a}}{\mole} de
+argón añadidos a la alimentación de la tabla~\ref{tab-ch08-cmp-nh3}, cada fracción molar tiene el
+total $\val{s84-ar-n0}-2x$ en su denominador, ambos miembros de la ecuación siguen siendo cuadrados
+perfectos, y la ecuación de segundo grado da $x_\mathrm{NH_3}=\val{s84-ar-y}$, en lugar de
+\val{s84-y200}, a \SI{\val{s84-T}}{\kelvin} y \SI{\val{s84-p}}{\bar}. El argón diluye los gases que
+reaccionan y actúa, por tanto, como una presión menor (sección~\ref{sec-ch08-shifting}). El atajo
+falla solo con una proporción de alimentación distinta de la $1{:}3$ de la ecuación. Una
+alimentación pobre en hidrógeno, $1{:}\val{s84-q-h}$, sustituye $3-3x$ por $\val{s84-q-h}-3x$ en la
+tabla~\ref{tab-ch08-cmp-nh3} y el total por $3-2x$, y la ecuación~\ref{eq-ch08-cmp-nh3} pasa a ser
+\begin{align*}
+  K&=\frac{4x^2(3-2x)^2}{(1-x)(2-3x)^3}\left(\frac{p^\circ}{p}\right)^2,
+\end{align*}
+una auténtica ecuación de cuarto grado. Ahora el hidrógeno se agota primero, en
+$x=\val{s84-q-hi}$, y la ecuación de cuarto grado debe resolverse numéricamente.
+
+\begin{mathnote}
+La sección~\ref{sec-ch01-vdw} halló una raíz por bisección, reduciendo a la mitad un intervalo en
+el que una función cambia de signo. Para un equilibrio, el intervalo lo da la
+ecuación~\ref{eq-ch08-cmp-limits}, y la función es $Q-K$, donde $Q$ es el cociente de reacción. Para
+gases ideales, $Q(\xi)$ crece de forma monótona desde cero, en el extremo inferior, donde falta un
+producto, hasta infinito, en el extremo superior, donde se agota un reactivo, de modo que $Q-K$
+cambia de signo exactamente una vez y la bisección siempre encuentra la única raíz física. Una
+rutina que da todas las raíces del polinomio, como \texttt{numpy.roots}, da también raíces fuera del
+intervalo, que harían negativa alguna cantidad y se descartan.
+\end{mathnote}
+
+Para la alimentación $1{:}\val{s84-q-h}$ a \SI{\val{s84-T}}{\kelvin} y \SI{\val{s84-p}}{\bar}, el
+intervalo va de 0 a \val{s84-q-hi}. Sus extremos nunca se evalúan, porque $Q$ es cero en uno e
+infinito en el otro, de modo que se sabe que $Q-K$ es negativo en $x=0$ y positivo en
+$x=\val{s84-q-hi}$. En el punto medio, $x=\val{s84-q-m1}$,
+$Q=\val{s84-q-Q1-mant}\times10^{\val{s84-q-Q1-exp}}$, \val{s84-q-side1} $K$, de modo que $Q-K$ es
+positivo y la raíz está en la mitad inferior. En $x=\val{s84-q-m2}$,
+$Q=\val{s84-q-Q2-mant}\times10^{\val{s84-q-Q2-exp}}$, \val{s84-q-side2} $K$, y en
+$x=\val{s84-q-m3}$, $Q=\val{s84-q-Q3-mant}\times10^{\val{s84-q-Q3-exp}}$, todavía
+\val{s84-q-side3} $K$, de modo que la raíz está entre \val{s84-q-m3} y \val{s84-q-m1}. Cada paso
+reduce el intervalo a la mitad, de modo que $n$ pasos lo dividen por $2^n$. Tras \val{s84-q-n}
+pasos, es decir, al dividirlo por \val{s84-q-2n}, el intervalo tiene una anchura de solo
+$\val{s84-q-w-mant}\times10^{\val{s84-q-w-exp}}$, lo que fija la raíz, $x=\val{s84-q-x}$, con más
+precisión de la que justifican las dos cifras de $K$; más pasos añadirían dígitos sin significado.
+
+Al sustituir de nuevo la raíz se obtiene $Q=\val{s84-q-back-mant}\times10^{\val{s84-q-back-exp}}$,
+igual a $K$ con las dos cifras que esta lleva. La ecuación de cuarto grado tiene \val{s84-q-nreal}
+raíces reales, y la segunda, \val{s84-q-out}, está más allá del punto en que se agota el hidrógeno.
+La fracción molar del amoníaco es $x_\mathrm{NH_3}=2x/(3-2x)=\val{s84-q-y}$, ligeramente inferior al
+\val{s84-y200} de la alimentación $1{:}3$. Para gases ideales, la alimentación estequiométrica es la
+que da más amoníaco, como ilustra \ref{prc-ch08-cmp-ratio}.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch08_04_ammonia}{\val{s84-fig-alt}}{\val{s84-fig-long}}
+  \caption{La fracción de amoníaco en el equilibrio aumenta con la presión y disminuye con la
+  temperatura. La gráfica da la fracción molar de amoníaco para una alimentación $1{:}3$ de
+  nitrógeno e hidrógeno. Se calcula para gases ideales con $K$ obtenido de las energías libres de
+  formación de JANAF, como en la figura~\ref{fig-ch08-shf-ammonia}. La línea continua corresponde a
+  \SI{\val{s84-fT1}}{\kelvin} ($K={\val{s84-K600-mant}\times10^{\val{s84-K600-exp}}}$), la
+  discontinua, a \SI{\val{s84-T}}{\kelvin} ($K={\val{s84-K700-mant}\times10^{\val{s84-K700-exp}}}$),
+  y la de trazo y punto, a \SI{\val{s84-fT3}}{\kelvin}
+  ($K={\val{s84-K800-mant}\times10^{\val{s84-K800-exp}}}$). El círculo relleno marca las
+  condiciones de reactor de este capítulo, \SI{\val{s84-T}}{\kelvin} y \SI{\val{s84-p}}{\bar}. La
+  banda sombreada marca las presiones de los reactores industriales. El eje de presión es
+  logarítmico.}
+  \label{fig-ch08-cmp-ammonia}
+\end{figure}
+
+Al repetir el cálculo a otras presiones y temperaturas se obtiene la
+figura~\ref{fig-ch08-cmp-ammonia}. A \SI{\val{s84-p}}{\bar}, la fracción de amoníaco baja desde
+\val{s84-f-y600-200}, a \SI{\val{s84-fT1}}{\kelvin}, hasta \val{s84-f-y800-200}, a
+\SI{\val{s84-fT3}}{\kelvin}, porque la reacción exotérmica tiene un $K$ menor a temperatura más
+alta (sección~\ref{sec-ch08-shifting}). Todas las curvas suben con la presión. En el eje logarítmico,
+cada una empieza casi plana, donde $x_\mathrm{NH_3}$ crece en proporción a $p$, y luego sube cada
+vez más deprisa; solo la curva de \SI{\val{s84-fT1}}{\kelvin} se estabiliza dentro del intervalo
+representado, a medida que los reactivos escasean.
+
+\subsection{Equilibrios simultáneos}
+
+La mayor parte del hidrógeno para la síntesis del amoníaco procede del reformado del gas natural con
+vapor, en el que el metano y el vapor de agua reaccionan sobre un catalizador. Tienen lugar dos
+reacciones a la vez: el reformado propiamente dicho,
+$\mathrm{CH_4(g)}+\mathrm{H_2O(g)}$ ${}\rightleftharpoons\mathrm{CO(g)}+3\,\mathrm{H_2(g)}$
+(reacción 1), y el desplazamiento del gas de agua,
+$\mathrm{CO(g)}+\mathrm{H_2O(g)}$ ${}\rightleftharpoons\mathrm{CO_2(g)}+\mathrm{H_2(g)}$
+(reacción 2), que consume el monóxido de carbono que forma la primera. Cada reacción cambia las
+cantidades que entran en el cociente de la otra, de modo que ninguna puede resolverse por separado.
+Las reacciones que comparten especies y alcanzan el equilibrio a la vez son \term{equilibrios
+simultáneos}. Cada una necesita su propio grado de avance, $\xi_1$ y $\xi_2$, y la cantidad de cada
+especie reúne las contribuciones de ambas, $n_\mathrm{B}=n_\mathrm{B}(0)+\nu_\mathrm{B,1}\xi_1$
+${}+\nu_\mathrm{B,2}\xi_2$, donde $\nu_\mathrm{B,1}$ y $\nu_\mathrm{B,2}$ son los coeficientes
+estequiométricos de B en las dos reacciones. Esto es válido solo para reacciones independientes. El
+reformado global, $\mathrm{CH_4(g)}+2\,\mathrm{H_2O(g)}$
+${}\rightleftharpoons\mathrm{CO_2(g)}+4\,\mathrm{H_2(g)}$, es la suma de las reacciones 1 y 2, con
+la constante $K_1K_2$ (sección~\ref{sec-ch08-constant}), y por eso no añade ninguna condición más.
+
+\begin{table}[!tb]
+  \centering
+  \caption{Con dos reacciones, cada cantidad depende de dos grados de avance, uno por cada reacción.
+  La tabla trata el reformado con vapor (1) y el desplazamiento del gas de agua (2). La
+  alimentación es de \SI{1}{\mole} de metano y \SI{\val{s84-r-steam}}{\mole} de vapor de agua. La
+  última columna da las fracciones molares de equilibrio a \SI{\val{s84-r-T}}{\kelvin} y
+  \SI{\val{s84-r-p}}{\bar}.}
+  \label{tab-ch08-cmp-reform}
+  \tablefont
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    Gas & $\nu_\mathrm{B}$ (1) & $\nu_\mathrm{B}$ (2) & $n_\mathrm{B}(0)$/mol & \textit{n}\textsubscript{B} & \textit{x}\textsubscript{B}\\
+    \midrule
+    CH$_4$ & $-1$ & 0 & 1 & $1\,\mathrm{mol}-\xi_1$ & \val{s84-r-y-ch4}\\
+    H$_2$O & $-1$ & $-1$ & \val{s84-r-steam} & $\val{s84-r-steam}\,\mathrm{mol}-\xi_1-\xi_2$ & \val{s84-r-y-h2o}\\
+    CO & 1 & $-1$ & 0 & $\xi_1-\xi_2$ & \val{s84-r-y-co}\\
+    H$_2$ & 3 & 1 & 0 & $3\xi_1+\xi_2$ & \val{s84-r-y-h2}\\
+    CO$_2$ & 0 & 1 & 0 & $\xi_2$ & \val{s84-r-y-co2}\\
+    Total & 2 & 0 & \val{s84-r-n0tot} & $\val{s84-r-n0tot}\,\mathrm{mol}+2\xi_1$ & 1\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{En la fila Total, las columnas de los coeficientes estequiométricos dan el
+  $\Delta\nu_\mathrm{g}$ de cada reacción.}
+\end{table}
+
+Tomamos como ejemplo \SI{\val{s84-r-T}}{\kelvin} y \SI{\val{s84-r-p}}{\bar}, con \val{s84-r-steam}
+moles de vapor de agua por mol de metano (tabla~\ref{tab-ch08-cmp-reform}). Las energías libres de
+formación a esa temperatura dan
+$\Delta_\mathrm{r}G_1^\circ=\SI{\val{s84-r-dG1}}{\kilo\joule\per\mole}$ y
+$\Delta_\mathrm{r}G_2^\circ=\SI{\val{s84-r-dG2}}{\kilo\joule\per\mole}$, de modo que
+$K_1=\val{s84-r-K1}$ y $K_2=\val{s84-r-K2}$. Con las fracciones molares $n_\mathrm{B}/n$ de la
+tabla, las dos condiciones de equilibrio quedan
+\begin{align}
+  K_1&=\frac{x_\mathrm{CO}\,x_\mathrm{H_2}^3}{x_\mathrm{CH_4}\,x_\mathrm{H_2O}}
+  \left(\frac{p}{p^\circ}\right)^2\nonumber\\
+  &=\frac{(\xi_1-\xi_2)(3\xi_1+\xi_2)^3}{1\,\mathrm{mol}-\xi_1}\nonumber\\
+  &\qquad{}\times\frac{1}{\val{s84-r-steam}\,\mathrm{mol}-\xi_1-\xi_2}\nonumber\\
+  &\qquad{}\times\frac{1}{(\val{s84-r-n0tot}\,\mathrm{mol}+2\xi_1)^2}\nonumber\\
+  &\qquad{}\times\left(\frac{p}{p^\circ}\right)^2,\nonumber\\
+  K_2&=\frac{x_\mathrm{CO_2}\,x_\mathrm{H_2}}{x_\mathrm{CO}\,x_\mathrm{H_2O}}\nonumber\\
+  &=\frac{\xi_2(3\xi_1+\xi_2)}{\xi_1-\xi_2}\nonumber\\
+  &\qquad{}\times\frac{1}{\val{s84-r-steam}\,\mathrm{mol}-\xi_1-\xi_2}.
+  \label{eq-ch08-cmp-two}
+\end{align}
+El desplazamiento tiene $\Delta\nu_\mathrm{g}=0$, de modo que su cantidad total y la presión se
+cancelan. Ninguna cantidad puede ser negativa, lo que limita $\xi_1$ al intervalo de 0 a
+\SI{1}{\mole} y, para cada $\xi_1$, limita $\xi_2$ al intervalo de 0 a $\xi_1$, donde se agota el
+monóxido de carbono.
+
+Las dos ecuaciones pueden resolverse anidando la bisección de la “Nota de matemáticas”. Para cada
+valor de prueba de $\xi_1$, una bisección interior halla el $\xi_2$ que cumple la segunda ecuación;
+la bisección exterior ajusta luego $\xi_1$ hasta que también se cumple la primera. Ambas disponen de
+un cambio de signo con el que trabajar, porque, para cada $\xi_1$, el cociente del desplazamiento
+sube desde cero, en $\xi_2=0$, hasta infinito, en $\xi_2=\xi_1$, y el cociente del reformado va de
+cero a infinito cuando $\xi_1$ va de 0 a \SI{1}{\mole}. Las rutinas de biblioteca para sistemas de
+ecuaciones, como \texttt{scipy.optimize.fsolve}, resuelven el par más deprisa, pero pueden converger
+fuera de la región permitida incluso partiendo de un valor inicial dentro de ella, de modo que su
+resultado solo vale si todas las cantidades son no negativas. La bisección anidada, que no puede
+salir de la región, da $\xi_1=\SI{\val{s84-r-x1}}{\mole}$ y $\xi_2=\SI{\val{s84-r-x2}}{\mole}$, y
+\texttt{fsolve} coincide. Al sustituir estos valores en la ecuación~\ref{eq-ch08-cmp-two} se obtienen
+\val{s84-r-Q1} y \val{s84-r-Q2}, las dos constantes con las cifras que llevan.
+
+Solo queda un \val{s84-r-ch4-left}\,\% del metano, y el hidrógeno constituye más de la mitad del gas
+(tabla~\ref{tab-ch08-cmp-reform}), de modo que cada mol de metano ha dado
+\SI{\val{s84-r-h2-per-ch4}}{\mole} de hidrógeno. El acoplamiento no siempre actúa en el sentido
+esperado. Resuelta por separado, con $\xi_2=0$, la ecuación del reformado deja sin reaccionar un
+\val{s84-r-alone-left}\,\% del metano, algo menos que el \val{s84-r-ch4-left}\,\% que queda cuando
+también transcurre el desplazamiento. El desplazamiento elimina monóxido de carbono, lo que hace
+bajar el cociente del reformado, pero también añade hidrógeno, que entra al cubo en ese cociente, y
+consume vapor de agua, que está en su denominador; a \SI{\val{s84-r-p}}{\bar}, donde casi todo el
+metano ha reaccionado, ganan los dos últimos efectos. A \SI{\val{s84-r-p10}}{\bar}, donde queda mucho
+más metano, el desplazamiento hace avanzar, en cambio, el reformado: el metano que queda pasa de un
+\val{s84-r-alone-left10}\,\%, con el reformado por sí solo, a un \val{s84-r-ch4-left10}\,\%. A
+\SI{\val{s84-r-p}}{\bar}, el desplazamiento eleva el rendimiento de hidrógeno de
+\SI{\val{s84-r-alone-h2}}{\mole} a \SI{\val{s84-r-h2-per-ch4}}{\mole} por mol de metano.
+
+La presión entra explícitamente en el cociente del reformado, porque el reformado forma dos moles de
+gas más, mientras que el desplazamiento no forma ninguno y su cociente no tiene factor de presión.
+Aun así, el equilibrio del desplazamiento se mueve con la presión, de forma indirecta, porque las
+dos reacciones comparten el monóxido de carbono, el agua y el hidrógeno. En consecuencia, elevar la
+presión de \SI{\val{s84-r-p}}{\bar} a \SI{\val{s84-r-p10}}{\bar} deja un \val{s84-r-ch4-left10}\,\%
+del metano en lugar de un \val{s84-r-ch4-left}\,\%. Solo la temperatura lleva las dos reacciones en
+sentidos opuestos. El reformado es endotérmico, y $K_1$ sube desde
+$\val{s84-r-K1-800-mant}\times10^{\val{s84-r-K1-800-exp}}$, a \SI{\val{s84-r-Tlo}}{\kelvin}, hasta
+$\val{s84-r-K1-1200-mant}\times10^{\val{s84-r-K1-1200-exp}}$, a \SI{\val{s84-r-Thi}}{\kelvin}. El
+desplazamiento es exotérmico, y en el mismo intervalo $K_2$ baja de \val{s84-r-K2-800} a
+\val{s84-r-K2-1200}. Ninguna temperatura sirve para ambas, y por eso las plantas de hidrógeno
+colocan tras el reformador una etapa de desplazamiento separada a temperatura más baja
+(\ref{chl-ch08-cmp-shift}).
+
+\begin{practice}{El proceso Haber-Bosch}
+La síntesis industrial del amoníaco, el \term{proceso Haber-Bosch} (también proceso de Haber),
+funciona entre \val{s84-tlo} y \SI{\val{s84-thi}}{\degreeCelsius}
+(\val{s84-tlo-K}--\SI{\val{s84-thi-K}}{\kelvin}) y entre \val{s84-plo} y \SI{\val{s84-phi}}{\bar}, sobre
+un catalizador. La temperatura es necesaria para la velocidad (sección~\ref{sec-ch08-shifting}), y
+la presión recupera parte del rendimiento que se pierde a esa temperatura
+(figura~\ref{fig-ch08-cmp-ammonia}). Aunque el gas llegara al equilibrio a
+\SI{\val{s84-T}}{\kelvin} y \SI{\val{s84-p}}{\bar}, en un solo paso reaccionaría solo un
+\val{s84-conv200}\,\% de la alimentación, para gases ideales. Un reactor real queda por debajo de
+su propia conversión de equilibrio cuando el gas pasa demasiado poco tiempo sobre el catalizador.
+
+Como un solo paso deja sin reaccionar más de la mitad de la alimentación, la planta funciona en
+circuito cerrado. El gas que sale del reactor se enfría hasta que condensa la mayor parte del
+amoníaco, lo que ocurre con facilidad porque su temperatura crítica,
+\SI{\val{s84-nh3-Tc}}{\kelvin} (sección~\ref{sec-ch01-vdw}), está muy por encima de la temperatura
+ambiente. El nitrógeno y el hidrógeno que no han reaccionado, junto con alimentación fresca, se
+comprimen y se devuelven al reactor. Este \term{reciclado} (también recirculación) acaba por
+convertir casi toda la alimentación. Retirar el producto mantiene el cociente de reacción por debajo
+de $K$ cada vez que el gas entra en el reactor, de modo que la reacción sigue avanzando en sentido
+directo (sección~\ref{sec-ch08-shifting}). Los gases que no reaccionan, como el argón del aire y el
+metano que deja el reformador, no condensan con el amoníaco. Se acumulan en el circuito y reducen el
+rendimiento, igual que el argón de antes hacía bajar la fracción de amoníaco en el equilibrio de
+\val{s84-y200} a \val{s84-ar-y}, de modo que se purga una pequeña corriente de gas para eliminarlos.
+
+El proceso funciona a una escala que pocos otros igualan, con una producción mundial de
+\val{s84-prod} millones de toneladas de amoníaco en \val{s84-prod-year}. La mayor parte se destina a
+fertilizantes, de los que depende la alimentación de cerca de la mitad de la población mundial. La
+síntesis consume alrededor de un \val{s84-energy-pct}\,\% de la producción mundial de energía, sobre
+todo para obtener el hidrógeno por reformado con vapor.
+
+Fritz Haber demostró en su laboratorio de Karlsruhe que el nitrógeno y el hidrógeno se combinan
+directamente para formar amoníaco a alta presión sobre un catalizador. A partir de
+\val{s84-hist-bosch}, un equipo de BASF dirigido por Carl Bosch convirtió su procedimiento de
+laboratorio en uno industrial, y la primera planta de síntesis de amoníaco entró en funcionamiento
+en \val{s84-hist-plant} en Oppau, al norte de Ludwigshafen.
+\end{practice}
+
+\subsection{Gases reales a las presiones del reactor}
+
+A \SI{\val{s84-p}}{\bar}, las moléculas están lo bastante cerca como para que los gases dejen de ser
+ideales, y la actividad de cada gas es su fugacidad dividida por $p^\circ$
+(sección~\ref{sec-ch08-constant}). Si escribimos la fugacidad de cada gas de la mezcla con su propio
+coeficiente de fugacidad, $f_\mathrm{B}=\varphi_\mathrm{B}x_\mathrm{B}p$
+(ecuación~\ref{eq-ch05-fug-phi}), la condición de equilibrio de la síntesis del amoníaco adquiere un
+factor,
+\begin{align}
+  K&=K_\varphi\,\frac{x_\mathrm{NH_3}^2}{x_\mathrm{N_2}\,x_\mathrm{H_2}^3}
+  \left(\frac{p^\circ}{p}\right)^2,\nonumber\\
+  K_\varphi&=\frac{\varphi_\mathrm{NH_3}^2}{\varphi_\mathrm{N_2}\,\varphi_\mathrm{H_2}^3}.
+  \label{eq-ch08-cmp-real}
+\end{align}
+La constante $K$ es la misma que antes, porque depende solo de los estados estándar. Si
+$K_\varphi<1$, el cociente de las fracciones molares debe ser mayor que para gases ideales, y se
+forma más amoníaco.
+
+El segundo coeficiente del virial da una estimación de cada $\varphi_\mathrm{B}$,
+$\ln\varphi_\mathrm{B}\approx B p/(RT)$ (ecuación~\ref{eq-ch05-fug-virial}). Obtenemos $B$ a partir
+de las constantes de van der Waals, $B=b-a/(RT)$ (ecuación~\ref{eq-ch01-vdw-B}), con $a$ y $b$
+calculadas a partir de las constantes críticas (ecuación~\ref{eq-ch01-vdw-ab}). Suponemos además que
+cada gas de la mezcla tiene el coeficiente de fugacidad que tendría por sí solo a la misma temperatura y
+presión total, lo que trata a sus vecinos distintos como si fueran moléculas de su misma clase. A
+\SI{\val{s84-T}}{\kelvin}, esto da $B=+\val{s84-fug-B-n2}\ \mathrm{cm^3\,mol^{-1}}$ para el
+nitrógeno y $+\val{s84-fug-B-h2}\ \mathrm{cm^3\,mol^{-1}}$ para el hidrógeno, en los que dominan las
+repulsiones, pero $-\val{s84-fug-B-nh3}\ \mathrm{cm^3\,mol^{-1}}$ para el amoníaco, cuyas moléculas
+se atraen intensamente. A \SI{\val{s84-p}}{\bar}, $\varphi_\mathrm{N_2}=\val{s84-fug-phi-n2}$,
+$\varphi_\mathrm{H_2}=\val{s84-fug-phi-h2}$ y $\varphi_\mathrm{NH_3}=\val{s84-fug-phi-nh3}$, de modo
+que $K_\varphi=\val{s84-fug-Kphi}$. Por lo tanto, el cociente de las fracciones molares debe ser
+\val{s84-fug-inv} veces el de los gases ideales, y la ecuación~\ref{eq-ch08-cmp-nh3} con
+$K/K_\varphi$ en lugar de $K$ da $x_\mathrm{NH_3}=\val{s84-fug-y}$, en lugar de \val{s84-y200}.
+
+El sentido de esta corrección se deduce de los signos de $B$, mientras que su tamaño es solo una
+estimación aproximada. Las atracciones hacen bajar el potencial químico del amoníaco, y las
+repulsiones elevan los del nitrógeno y el hidrógeno, de modo que la mezcla real se ve empujada hacia
+el producto. El error principal está en los propios valores de $B$ de van der Waals, que son
+aproximados para todos los gases, y el amoníaco, polar, es el tipo de molécula que la
+ecuación de van der Waals describe peor (sección~\ref{sec-ch01-vdw}); a \SI{\val{s84-p}}{\bar}, los términos del
+virial de orden superior que se desprecian importan menos. La regla para la mezcla añade un error
+propio, porque rodea cada molécula de amoníaco, en un gas rico en hidrógeno, de vecinos semejantes
+al amoníaco y sobrestima así sus atracciones. Para obtener un rendimiento preciso, los coeficientes
+de fugacidad deben proceder de una ecuación de estado ajustada a datos medidos.

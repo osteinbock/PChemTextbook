@@ -1,0 +1,141 @@
+{
+  "checker": "science",
+  "section": "4.1",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "c242c0a5c0e9f09982d0f3472698ebb381ab8918e61cfdbc6fc9609693a0289e",
+    "spec/style_guide.md": "f509b7da681d6e27c1fabf72bbe6b6095e60e4c6435c8eeda2dd7735cb86a0ea",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch04/04-01/packet.md": "1679d0bd7564a99af84eb825baaaaba3cbc2b2415824af1c5c37ee6c9ba212c8",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb"
+  },
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "error",
+      "file": "sandboxes/s41/src/ch04_01.tex",
+      "line": 388,
+      "quote": "An isolated system passes into the macrostate with the most microstates and, once there, stays, because the other macrostates together hold a vanishing fraction of its microstates.",
+      "problem": "With the section's own definition of a macrostate (the number N_L in the left half), the single most probable macrostate holds a vanishing fraction of the microstates, not nearly all of them: C(N,N/2)/2^N is 0.0796 for N = 100, 0.0252 for N = 1000 and about 1e-12 for a mole (it falls as (2/(pi N))^(1/2)). What holds nearly all microstates is the narrow band of macrostates near the even split, as the section's own Table (0.9986 for 0.45 to 0.55) and line 164 say. A careful student can check this against eq-ch04-spo-binom and the table and find the text wrong.",
+      "rule": "checker_science.md (statements of fact true as stated)",
+      "suggested_fix": "An isolated system passes into the macrostates near the even split and, once there, stays, because the macrostates far from it together hold a vanishing fraction of its microstates.",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "error",
+      "file": "sandboxes/s41/src/ch04_01.tex",
+      "line": 222,
+      "quote": "For a macroscopic system nearly all accessible microstates belong to the equilibrium macrostate, so it makes no practical difference whether $W$ counts all of them or only those.",
+      "problem": "Same root as S1: the single equilibrium macrostate holds only about 1e-12 of the 2^(N_A) microstates of a mole in the two-halves model. The conclusion is right for a different reason: ln W changes negligibly (ln of 1e-12 is about -28 next to N_A ln 2, about 4e23), so the logarithm, not the share of microstates, makes the choice irrelevant.",
+      "rule": "checker_science.md (statements of fact true as stated)",
+      "suggested_fix": "For a macroscopic system nearly all accessible microstates belong to macrostates indistinguishable from the equilibrium one, and the logarithm makes the remaining difference negligible, so it makes no practical difference whether W counts all of them or only those.",
+      "confidence": "high"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s41/src/ch04_01.tex",
+      "line": 30,
+      "quote": "Its reverse is nonspontaneous and happens only when work from outside drives it.",
+      "problem": "Too narrow as a general statement: a nonspontaneous change can also be driven by coupling it to another spontaneous change without any work, for example recrystallizing dissolved KCl by evaporating the water with heat from a hotter body, or a biochemical reaction driven by ATP hydrolysis. Work is one way, not the only one.",
+      "suggested_fix": "Its reverse is nonspontaneous and happens only when something outside drives it, for example a supply of work.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s41/src/ch04_01.tex",
+      "line": 463,
+      "quote": "&= +\\SI{\\val{s41-ex-dStot}}{\\joule\\per\\kelvin}.",
+      "problem": "The fixed-temperature approximation for the coffee is not good to the three figures printed. The coffee cools by 0.96 K, about 1.6% of the 60 K difference that sets Delta S_tot, so its mean temperature during the transfer is about 0.48 K lower. With the finite heat capacity (n C_p,m ln(T_f/T_i)) Delta S_coffee = -2.837 J/K, not -2.83, and Delta S_tot = 0.576 J/K, not 0.580. The Method's criterion is the right one, but the result it justifies carries two significant figures.",
+      "suggested_fix": "Print Delta S_coffee and Delta S_tot to two significant figures (-2.8 and +0.58 J/K, from the script), or say in the Method that the approximation limits the result to about 1 percent.",
+      "confidence": "high"
+    },
+    {
+      "id": "S5",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s41/src/ch04_01.tex",
+      "line": 123,
+      "quote": "In an isolated system at equilibrium every microstate is equally probable, because the molecules, moving at random, pass through all of them and favor none.",
+      "problem": "The sentence first calls equal probability an assumption, then derives it from the molecules passing through all microstates. A mole of gas cannot visit its 10^(1.8e23) microstates in any finite time; the 'because' presents the ergodic idea as established fact.",
+      "suggested_fix": "... every microstate is equally probable: the molecules move at random and favor none of them.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s41/src/ch04_01.tex",
+      "line": 330,
+      "quote": "Two equal portions of heat delivered at the same temperature each add the same entropy, because entropy is additive and the large surroundings are left in practically the same state after the first portion.",
+      "problem": "Additivity, as the section defines it, is about two separate systems combined (W1 W2). Successive increments of entropy change of one body add because S is a state function; the reason the second portion adds the same amount is only that the surroundings are practically unchanged. 'because entropy is additive' cites the wrong property.",
+      "suggested_fix": "... each add the same entropy, because the large surroundings are left in practically the same state after the first portion.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S7",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s41/src/ch04_01.tex",
+      "line": 138,
+      "quote": "$P$(\\val{s41-near-lo} to \\val{s41-near-hi})",
+      "problem": "The last column of Table 4.1 falls from 0.3750 (N = 4) to 0.2461 (N = 10) before rising, which contradicts the caption's 'As the number of molecules grows ... nearly every microstate puts close to half of them on each side' at first sight. For N = 4 and 10 the 0.45 to 0.55 window contains only the single even-split macrostate, so the drop is a discreteness artifact; a reader is not told this.",
+      "suggested_fix": "Add a clause to the table note (for N = 4 and 10 the window holds only the even split), or drop the N = 4 row from this column.",
+      "confidence": "high"
+    },
+    {
+      "id": "S8",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s41/src/ch04_01_solutions.tex",
+      "line": 103,
+      "quote": "(e) The entropy produced is proportional to $\\Delta T$ and falls to zero as $\\Delta T$ approaches zero.",
+      "problem": "Delta S_tot = q Delta T/[T_cold(T_cold + Delta T)] is proportional to Delta T only in the small-difference limit that part (d) just derived; part (a) shows a 33% departure at 100 K.",
+      "suggested_fix": "(e) For small differences the entropy produced is proportional to Delta T and falls to zero as Delta T approaches zero.",
+      "confidence": "high"
+    },
+    {
+      "id": "S9",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s41/src/ch04_01_solutions.tex",
+      "line": 116,
+      "quote": "${}=-\\val{s41-p2-Nair-m}\\times10^{\\val{s41-p2-Nair-e}}$ ${}\\times\\val{s41-p2-log2}$ ${}=-\\val{s41-p2-lg-m}\\times10^{\\val{s41-p2-lg-e}}$",
+      "problem": "Outside my categories. The printed step reads 2.43e7 x 0.3010 = 7.32e6, but 2.43 x 0.3010 = 0.7314, so the printed factors give 7.31e6. The script multiplies by the unrounded log10 2 (0.30103, giving 0.73150, which rounds up to 7.32), so the printed steps do not reproduce the printed answer.",
+      "suggested_fix": "Print log10 2 as 0.30103 (s41-p2-log2 with five decimals), or compute s41-p2-lg from the printed 0.3010.",
+      "confidence": "high"
+    },
+    {
+      "id": "S10",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s41/src/ch04_01.tex",
+      "line": 36,
+      "quote": "Thermodynamics says nothing about how fast a change runs, just as a large reaction enthalpy says nothing about the rate of a reaction (Section~\\ref{sec-ch03-transitions}).",
+      "problem": "Outside my categories. The merged Chapter 3 in the sandbox (ch03_01.tex to ch03_03.tex, opener) contains no statement about rates and no Common misconception box at all (grep for rate, fast, kinetic, misconception finds nothing), so the pointer sends the reader to a point Section 3.1 does not make. The packet's assumption that Chapter 3 carries this misconception does not hold in the merged text.",
+      "suggested_fix": "Drop the parenthetical pointer, or the whole 'just as' clause, unless Chapter 3 is changed to make the point.",
+      "confidence": "high"
+    },
+    {
+      "id": "S11",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s41/compute/ch04/ch04_01.py",
+      "line": 138,
+      "quote": "dH_kcl = (species(\"K+\", \"dHf_298_aq\") + species(\"Cl-\", \"dHf_298_aq\")\n          - species(\"KCl\", \"dHf_298_s\"))              # kJ mol-1, +17.464",
+      "problem": "Outside my categories. The dissolution enthalpy combines CODATA ion values with the NIST-JANAF value for KCl(s), two compilations on slightly different scales. The result, +17.46 kJ/mol (printed to 0.01 kJ in the text, E7 and solution), is about 0.24 kJ above the calorimetric standard enthalpy of solution of KCl, about +17.22 kJ/mol; NBS-consistent formation values (K+ -252.38, Cl- -167.159, KCl -436.747) also give 17.21. The sign and the argument are unaffected.",
+      "suggested_fix": "Take all three formation enthalpies from one compilation (CODATA also lists KCl(cr), if the registry agent confirms it), or print the value to three significant figures.",
+      "confidence": "medium"
+    }
+  ]
+}

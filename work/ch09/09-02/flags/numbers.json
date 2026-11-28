@@ -1,0 +1,139 @@
+{
+  "checker": "numbers",
+  "section": "9.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8",
+    "spec/voice_textbook.md": "d2174e417d4fda4a",
+    "spec/style_guide.md": "5de0824fb225ab24",
+    "spec/formatting.md": "e1e9905d9a69cc37",
+    "spec/notation.md": "7ce46e3172372278",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2",
+    "work/ch09/09-02/packet.md": "66c9cd6b16564aa1",
+    "agents/README.md": "6b4a2f7b0c226f13",
+    "agents/checker_numbers.md": "8c4424b43e9d5a13",
+    "agents/flag_schema.json": "68668c2407e70d56",
+    "work/prompts/checker_common_v3.md": "1034fe954e71b888"
+  },
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s92/src/ch09_02.tex",
+      "line": 290,
+      "quote": "$\\ln K=\\val{s92-yt-lnK}$, and $K=\\val{s92-yt-Km}\\times10^{\\val{s92-yt-Ke}}$",
+      "problem": "This prints ln K = -94.2 and K = 1.2 x 10^-41 from E = -1.21 V, which rests on E(Fe2+/Fe) = -0.44 V, given to two decimals only (registry check N7). Half a unit in that last digit (5 mV) with z = 2 moves ln K by 0.39 and K by a factor of about 1.5. Two significant figures in K are therefore false precision, and the Worked example's own justification (1 mV moves K by about 4%) does not apply to a two-decimal input.",
+      "rule": "formatting.md §7 (significant figures follow from the inputs); registry check N7",
+      "suggested_fix": "In the script, round the Your turn's ln K to the units place (-94) and K to one significant figure (1 x 10^-41), for example with sci(..., 1).",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s92/src/ch09_02.tex",
+      "line": 355,
+      "quote": "works at \\val{s92-T37C}~°C (\\val{s92-T37K}~K), where the Nernst slope is \\SI{\\val{s92-slope37}}{\\milli\\volt}",
+      "problem": "The text prints the temperature as 310 K but the slope as 61.54 mV, the value at 310.15 K. RT ln10/F at the printed 310 K is 61.51 mV, so a student who checks the number gets a different answer. The temperature, 37 degrees Celsius with no decimals, also cannot support a slope to 0.01 mV, because 0.5 K moves the slope by 0.1 mV. The same 61.54 mV appears in E9.5 (exercise line 33) and its solution, and it sets e5-pct (99.0%; 99.1% against 61.51).",
+      "rule": "formatting.md §7 (a converted temperature keeps the decimals of its input; results follow from printed inputs)",
+      "suggested_fix": "Compute SL37 at the printed 310 K and print it as 61.5 mV (three figures); recompute s92-e5-pct from it.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s92/src/ch09_02_solutions.tex",
+      "line": 76,
+      "quote": "At the higher molality $(I/b^\\circ)^{1/2}=\\val{s92-p1-sqb}$, $\\log_{10}\\gamma_\\pm=-\\val{s92-p1-lgb}$, and $\\gamma_\\pm=\\val{s92-p1-dhb}$",
+      "problem": "At 0.0200 mol/kg this prints (I/b°)^1/2 = 0.1414 and log10 γ± = −0.0721. Section 7.5 prints the same limiting-law step at the same molality and A_DH as 0.141 and −0.0719 (book/compute/out/ch07_05.tex: s75-p1-sqa, s75-p1-lga). The final γ± = 0.847 agrees. At 0.00500 mol/kg the two sections already agree (0.0707, 0.0361, 0.920), as do A_DH = 0.510 and γ± = 0.889 at 0.0100 mol/kg.",
+      "rule": "checker_common_v3: values shared with earlier chapters print as those chapters print them",
+      "suggested_fix": "Round the square root to three significant figures, as Section 7.5 does (sig(math.sqrt(b), 3)), and compute log10 γ± from the printed root; this prints 0.141 and 0.0719.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N4",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s92/compute/ch09/ch09_02.py",
+      "line": 454,
+      "quote": "A solid fit curve passes through all of them and bends slightly downward.",
+      "problem": "The fit is drawn only from 0 to 90 °C (273 to 363 K), as the caption says. The last measured point, 0.1651 V at 368 K, lies beyond the end of the curve (checked on the rendered figure), so the long description is wrong to say the curve passes through all 17 points.",
+      "rule": "figures_and_accessibility.md §5 (the long description gives what a sighted reader sees)",
+      "suggested_fix": "\"A solid fit curve passes through all of them up to 363 kelvin and bends slightly downward; the last point lies beyond its end.\" (Write the 363 through the script, as the other values are.)",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s92/src/ch09_02.tex",
+      "line": 127,
+      "quote": "On the standard pressure of \\SI{\\val{s92-pstd}}{\\bar} each value would be lower by \\val{s92-atm-lo}--\\SI{\\val{s92-atm-hi}}{\\milli\\volt}",
+      "problem": "\"Each value\" includes the hydrogen row (0.000 V), which does not shift (registry check N3: H+/H2 unchanged). The 0.17, 0.25 and 0.34 mV shifts are right for every other row in the table.",
+      "rule": "registry check N3",
+      "suggested_fix": "\"each value other than that of the hydrogen couple would be lower by ...\"",
+      "confidence": "high"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s92/src/ch09_02_solutions.tex",
+      "line": 72,
+      "quote": "$\\gamma_\\pm b/b^\\circ=\\val{s92-p1-gbb}$, and $\\gamma_\\pm=\\val{s92-p1-gb}$",
+      "problem": "At 0.0200 mol/kg the unrounded value is γ± = 0.87549, which rounds to 0.875, the value in Bates and Bower's Table 3 (0.8753). The script first rounds γ±b to 0.01751 and then divides, which gives exactly 0.8755 and rounds up to 0.876. This is a double-rounding artifact on a tie.",
+      "rule": "formatting.md §7 (the script rounds; results follow from inputs)",
+      "suggested_fix": "Print γ±b/b° to five significant figures (0.017510 still ties) or compute γ± from the unrounded product; either way the result prints 0.875. Recheck s92-p1-devb (3% either way).",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s92/src/ch09_02.tex",
+      "line": 437,
+      "quote": "${}\\times(\\val{s92-hc-dEdT}\\times10^{-3}\\ \\mathrm{V\\,K^{-1}})$ ${}=\\SI{\\val{s92-hc-TdEdT}}{\\volt}$",
+      "problem": "T dE°/dT is printed to five significant figures (−0.19260 V) from a slope with three (−0.646 mV/K), and the bracket follows at 0.41494 V. Problem P9.2 does the same with −0.653 mV/K (s92-p2-br, 0.41703 V). The final ΔrH° values (−40.0 and −40.2 kJ/mol) are unaffected.",
+      "rule": "formatting.md §7 (significant figures follow from the inputs)",
+      "suggested_fix": "Print T dE°/dT and the bracket to 0.1 mV (−0.1926 V, 0.4149 V; 0.4170 V in P9.2).",
+      "confidence": "medium"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s92/src/ch09_02_solutions.tex",
+      "line": 112,
+      "quote": "${}=(-\\val{s92-p3-K}+\\val{s92-p3-sqrt})/2$ ${}=\\SI{\\val{s92-p3-xe}}{\\mole\\per\\kilo\\gram}$",
+      "problem": "From the printed inputs, (−0.34 + 0.4285)/2 = 0.04425, a tie that a student rounds to 0.0443. The script prints 0.0442 because it uses the unrounded root (0.428486).",
+      "rule": "checker_common_v3: printed results follow from printed inputs",
+      "suggested_fix": "Print the square root to five decimals (0.42849), which gives 0.044245 and so 0.0442.",
+      "confidence": "high"
+    },
+    {
+      "id": "N9",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s92/registry/data.json",
+      "line": 6788,
+      "quote": "\"table_source\": \"Bates and Bower 1954 (NBS); Bates and Macaskill, Pure Appl. Chem. 50, 1701 (1978), reaffirm 0.22234 V at 25 degC\"",
+      "problem": "I could not verify that Bates and Macaskill reaffirm 0.22234 V: the IUPAC PDF returns HTTP 403, and a secondary source quotes a different recommended value (0.22249 V) from an IUPAC review. The writer's note does not say this paper was read. The text does not use the claim.",
+      "rule": "checker_numbers.md: a source that does not support the value",
+      "suggested_fix": "Verify against the paper, or drop the clause and leave table_source as Bates and Bower 1954 (NBS).",
+      "confidence": "low"
+    },
+    {
+      "id": "N10",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s92/compute/ch09/ch09_02.py",
+      "line": 314,
+      "quote": "val.add(\"s92-T25K\", \"298\")",
+      "problem": "The kelvin equivalent of 25 °C is typed by hand in the script instead of computed. s92-T37K, by contrast, is computed from T_celsius_zero.",
+      "rule": "CLAUDE.md hard rule 1 (never type a number by hand)",
+      "suggested_fix": "val.add(\"s92-T25K\", f(T0 + 25, 0)), with 25 itself kept as a single named input.",
+      "confidence": "high"
+    }
+  ]
+}

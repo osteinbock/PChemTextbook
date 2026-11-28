@@ -1,0 +1,41 @@
+{
+  "checker": "science",
+  "section": "20 (version 2, sandboxes/v2c20)",
+  "rule_hashes": {
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "work/v2/prompts/checkers.md": "4210bccad23f3099e835cfb08e96574dad7c8f3e0da508fe9189f5e94482fc31",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05ea895c4a9f28b9b6c352079a2ba70cecf7224e4d1c921854",
+    "spec/notation.md": "9dbec84246290b168810166024f03ca155f2a5ee6de2186585ce7f37759c146a",
+    "spec/formatting.md": "cac7f46d71128147999ee9be698ff968e8bcbb2cd57bd2ce297b814ad2c87421",
+    "spec/style_guide.md": "05672ad60e3a7705ffdcfc4f38324076048aed66c4989a512f2f097447c54ba2",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/figures_and_accessibility.md": "f0953a02d23e0c7aa88ec031aa548494f85091e37971942430fe509aeb4982cb"
+  },
+  "notes": "Diff of all 14 ch20 source files and the four compute scripts against v1.0 read in full; sandbox compute/out values used, nothing built. Re-derived or checked: both regrouped displays (Eq. 20.2 density sum, overlap expansion), butadiene determinant on one line, C20.8 slopes (-Ka/(2x) = -4.0 at x = 0.889 mM, Ka = 7.11 mM; -KaC/(Ka+x)^2 = -x/(Ka+x) = -(c-x)/c, size below 1 for 0 < x < c, here -0.11), P20.12 gaps 2x2cos(4pi/9) = 0.6946 -> 0.695 and 2x2cos(5pi/11) = 0.5693 -> 0.569, doubly degenerate root touches zero without a sign change, Gaussian sum has zero slope at r = 0, Hueckel pi energy independent of spin arrangement in the degenerate pair, real cyclobutadiene a rectangular singlet, Koopmans HOMO errors (STO-3G -1.92, 3-21G +0.39, 6-31G* +0.96 eV; 3-21G closest), the r^2 measure behind -0.27 (ch20_03.py:269-276), basis-slope vs size-slope (CCSD(T) ~o^3 v^4: basis-only doubling at fixed o much below 2^7, so a low estimate), 'at least' still holds with separately optimized structures (E_HF(R_HF) <= E_HF(R_CC) makes the estimate smaller in size), Psi4 output lines 5736-5757 (pre-proj all modes lists 1638.8585 etc.; (TR) on post-proj lines), P20.21(b) deviations from compute/out, eq-ch19-lca-secular is a two-line align (Eqs. correct), the box pointer of OS [118] lands in the same subsection. Regression script: 89 differences, 6 untraced (s204-t1-mp2-e and -ccsd-e format, D23 commas in three ch20_02 solutions and the Walsh alt-text comma: all in the changelog by line or key, none a science change). Two flags (1 should-fix, 1 suggestion); no error-level finding.",
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c20/src/ch20_04.tex",
+      "line": 366,
+      "quote": "\\caption{Between the two largest bases, the most accurate method, CCSD(T), grows most steeply in\n  cost.",
+      "problem": "Between the same two bases (116 and 184 functions) CCSD has the larger slope, 5.0 against 4.6 for CCSD(T) (s204-sl-ccsd, s204-sl-ccsdt), as the text says at :357-358 and as the caption itself half-concedes by naming CCSD as not drawn. Read as written, the new first sentence states that CCSD(T) grows more steeply than every method, which the section's own numbers contradict; v1's plural 'the most accurate methods' did not have this problem.",
+      "rule": "checker_science.md (statement true as stated); checkers.md (a), (e)",
+      "suggested_fix": "\"Between the two largest bases, CCSD(T), the most accurate of the four methods drawn, grows most steeply in cost.\" (alt text \"CCSD(T) highest and steepest at the largest bases\" already refers to the drawn lines and can stay)",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c20/src/ch20_04_solutions.tex",
+      "line": 25,
+      "quote": "and so does the B3LYP angle error, while the MP2 angle error grows slightly.",
+      "problem": "The MP2 angle error goes from -0.45 degrees (6-31G*) to -0.97 degrees (cc-pVTZ), more than double; 'slightly' fits the absolute half degree but understates the relative change that a student will compute in part (a). The direction (it grows) is right, so this is minor.",
+      "rule": "checker_science.md (true as stated)",
+      "suggested_fix": "\"while the MP2 angle error grows, from 0.45 to about 1 degree\" through the existing keys, or simply drop \"slightly\"; the letter entry (letter/ch20.md:131) would follow",
+      "confidence": "medium"
+    }
+  ]
+}

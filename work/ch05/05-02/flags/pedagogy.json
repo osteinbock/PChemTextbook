@@ -1,0 +1,126 @@
+{
+  "checker": "pedagogy",
+  "section": "5.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "c242c0a5c0e9f09982d0f3472698ebb381ab8918e61cfdbc6fc9609693a0289e",
+    "spec/style_guide.md": "f509b7da681d6e27c1fabf72bbe6b6095e60e4c6435c8eeda2dd7735cb86a0ea",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch05/05-02/packet.md": "0efead913febf6075639fef8f4d76719478a5f6625d1fb183e70bc1de3b8a495",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_pedagogy.md": "2871d506c3a429b4b9163113ddbc6ba42c6b6e51bd9198a2568a3344499c72d1",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb"
+  },
+  "flags": [
+    {
+      "id": "P1",
+      "category": "math-scaffold",
+      "severity": "should-fix",
+      "file": "sandboxes/s52/src/ch05_02.tex",
+      "line": 127,
+      "quote": "For a smooth function $z(x,y)$, differentiating first with respect to $x$ and then with respect to $y$ gives the same result as the reverse order. For $z=x/y$, the slope $(\\partial z/\\partial x)_y=1/y$ has the $y$-slope $-1/y^2$",
+      "problem": "The Math note never names or writes a mixed second derivative, yet its third sentence says \"the equality of mixed derivatives\", and P1 and its solution use $\\partial^2U/\\partial V\\partial T$ and $(\\partial^2p/\\partial T^2)_V$, notation the student has not seen. A student who barely remembers partial derivatives also has to work out alone that $(\\partial M/\\partial y)_x$ is \"z differentiated by x, then by y\" and that $-1/y^2$ comes from the power rule. Line 136 then drops the minus sign out of $(\\partial(-p)/\\partial S)_V$ without saying so; only the d$A$ case (line 152) mentions the signs.",
+      "rule": "formatting.md §5a; style_guide.md §5 (name the rule an elementary step uses); packet §6.1",
+      "suggested_fix": "Keep four sentences, but let the first one name the quantity and give its notation, for example: \"For a smooth function $z(x,y)$, the mixed second derivative $\\partial^2z/\\partial y\\,\\partial x$, the slope against $y$ of the slope against $x$, does not depend on the order of differentiation.\" In the example, write \"differentiating $1/y$ by the power rule gives $-1/y^2$\" in place of \"has the $y$-slope\". In the third sentence, add \"(each side is a mixed second derivative of $z$)\". At line 136, add \"and taking the constant factor $-1$ outside the derivative\".",
+      "confidence": "high"
+    },
+    {
+      "id": "P2",
+      "category": "math-scaffold",
+      "severity": "should-fix",
+      "file": "sandboxes/s52/src/ch05_02.tex",
+      "line": 78,
+      "quote": "Its entropy changes on heating and on expansion (Section~\\ref{sec-ch04-entropy}), with $C_{V,\\mathrm{m}}=\\tfrac{3}{2}R$, can be solved for the temperature, and they give its energy as $U=c\\,V^{-2/3}\\mathrm{e}^{2S/(3nR)}$",
+      "problem": "The hardest step of the paragraph is skipped. Adding $nC_{V,\\mathrm{m}}\\ln T$ and $nR\\ln V$, solving for $T$ by taking exponentials, and multiplying by $\\tfrac{3}{2}nR$ is never shown. The sentence is also ungrammatical (two subjects, \"changes ... can be solved ... and they give\"). The paragraph then says that $U(S,V)$ \"has delivered\" $U=\\tfrac{3}{2}nRT$ and $pV=nRT$, but both went into building $U(S,V)$ (the $\\tfrac{3}{2}R$ and the $nR\\ln V$ term), so a student may think the ideal gas law was derived here. It also relies on Section 4.2 giving $nC_{V,\\mathrm{m}}\\ln(T_\\mathrm{f}/T_\\mathrm{i})$, which the writer note says is not yet confirmed.",
+      "rule": "style_guide.md §5a (never skip \"obvious\" algebra); style_guide.md §5; agents/checker_pedagogy.md (nothing used before it is introduced)",
+      "suggested_fix": "Either show the two missing lines, for example $S=\\tfrac{3}{2}nR\\ln T+nR\\ln V+\\text{constant}$, so $T=(\\text{constant})\\,V^{-2/3}\\mathrm{e}^{2S/(3nR)}$ by the rule $\\mathrm{e}^{\\ln x}=x$, and $U=\\tfrac{3}{2}nRT$. Then reword the close as a consistency check (\"the two slopes return the temperature and the pressure, so nothing about the gas is lost\"), not as a derivation of the gas law. Or cut the paragraph, keeping its last sentence about entropy being hard to hold constant. The section would still be about 2,780 words, inside the range.",
+      "confidence": "high"
+    },
+    {
+      "id": "P3",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s52/src/ch05_02.tex",
+      "line": 67,
+      "quote": "In a reversible adiabatic expansion no heat flows and the entropy stays constant (Section~\\ref{sec-ch02-adiabatic}).",
+      "problem": "Section 2.4 comes before entropy is introduced and never mentions entropy (checked in sandboxes/s52/src/ch02_04.tex). A student who looks there will not find the claim. The reason the entropy stays constant is $\\mathrm{d}S=\\dbar q_\\mathrm{rev}/T=0$, from Section 4.2.",
+      "rule": "agents/checker_pedagogy.md (prerequisites referred to by the right section)",
+      "suggested_fix": "\"In a reversible adiabatic expansion no heat flows, so $\\mathrm{d}S=\\dbar q_\\mathrm{rev}/T=0$ (Section~\\ref{sec-ch04-entropy}).\" Section 2.4 can stay as the source of the reversible adiabatic process itself.",
+      "confidence": "high"
+    },
+    {
+      "id": "P4",
+      "category": "math-scaffold",
+      "severity": "should-fix",
+      "file": "sandboxes/s52/src/ch05_02.tex",
+      "line": 158,
+      "quote": "At constant pressure Eq.~\\ref{eq-ch05-max-dh} reads $\\mathrm{d}H=T\\,\\mathrm{d}S$, so $(\\partial S/\\partial T)_p=C_p/T$ ... ${}=TV\\alpha/C_p$. For liquid water at \\SI{\\val{s52-T0}}{\\kelvin}, ... this slope is \\SI{\\val{s52-ad-slope}}{\\kelvin\\per\\bar}.",
+      "problem": "Two links are missing. The step to $C_p/T$ needs $C_p=(\\partial H/\\partial T)_p$ (Section 2.3), which is not mentioned. The text also computes $(\\partial V/\\partial S)_p$ and then quotes \"this slope\" in kelvin per bar without saying that the second Maxwell relation makes it $(\\partial T/\\partial p)_S$. A volume-per-entropy given in K/bar will confuse the reader. In addition, line 156 calls a compression \"too fast for heat to flow\" a constant-entropy change, while line 67 rightly requires reversible and adiabatic, so a student could take any fast compression to be isentropic.",
+      "rule": "style_guide.md §5 (derivations show every step); style_guide.md §5a",
+      "suggested_fix": "Write \"so, because $C_p=(\\partial H/\\partial T)_p$ (Section~\\ref{sec-ch02-heatcap}), $(\\partial S/\\partial T)_p=C_p/T$\", and end the chain as $(\\partial T/\\partial p)_S=(\\partial V/\\partial S)_p={}TV\\alpha/C_p$. In line 156, write \"such as a reversible adiabatic compression\".",
+      "confidence": "high"
+    },
+    {
+      "id": "P5",
+      "category": "math-scaffold",
+      "severity": "suggestion",
+      "file": "sandboxes/s52/src/ch05_02.tex",
+      "line": 172,
+      "quote": "${}=\\SI{\\val{s52-w-ratio}}{\\bar\\per\\kelvin}$, or $\\SI{\\val{s52-w-dsdv}}{\\joule\\per\\kelvin\\per\\centi\\metre\\cubed}$",
+      "problem": "Two unit conversions are used before they are stated. At line 172, bar K⁻¹ becomes J K⁻¹ cm⁻³ (1 bar = 0.1 J cm⁻³, stated only in the E5 solution). At line 242, L bar becomes J (1 L bar = 100 J, stated only later, in the Worked example's Method at line 382). A reader who has forgotten that a bar is an energy per volume cannot follow either step.",
+      "rule": "style_guide.md §5a (never skip \"obvious\" algebra)",
+      "suggested_fix": "At line 172, add \"(because $\\SI{1}{\\bar}=\\SI{0.1}{\\joule\\per\\centi\\metre\\cubed}$)\", and at line 242 \"(because $\\SI{1}{\\litre\\bar}=\\SI{100}{\\joule}$)\", both through \\val keys, which already exist as s52-cm3bar-J and s52-Lbar-J.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P6",
+      "category": "math-scaffold",
+      "severity": "suggestion",
+      "file": "sandboxes/s52/src/ch05_02.tex",
+      "line": 233,
+      "quote": "the power rule of Section~\\ref{sec-ch02-heatcap}, $\\int V^{-2}\\,\\mathrm{d}V=-1/V$, gives \\[ \\Delta U=n^2a\\left(\\frac{1}{V_\\mathrm{i}}-\\frac{1}{V_\\mathrm{f}}\\right).",
+      "problem": "Evaluating the antiderivative between the limits, $-1/V_\\mathrm{f}-(-1/V_\\mathrm{i})$, is the step where students lose the sign, and it is skipped. The same happens at lines 345–347, where the bracket $T(R/p+\\mathrm{d}B/\\mathrm{d}T)-(RT/p+B)$ is described in words (\"the ideal-gas terms $RT/p$ cancel\") but not written out.",
+      "rule": "style_guide.md §5a",
+      "suggested_fix": "Write $\\Delta U=n^2a\\int_{V_\\mathrm{i}}^{V_\\mathrm{f}}V^{-2}\\,\\mathrm{d}V$ ${}=n^2a(-1/V_\\mathrm{f}+1/V_\\mathrm{i})$ before the displayed result. At line 346, give the bracket as one inline chain, $T(R/p+\\mathrm{d}B/\\mathrm{d}T)-RT/p-B$ ${}=T\\,\\mathrm{d}B/\\mathrm{d}T-B$.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P7",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s52/src/ch05_02.tex",
+      "line": 308,
+      "quote": "\\begin{misconception}\n\\textit{Many students take the internal pressure of a liquid to be the pressure that the liquid\nexerts on the walls of its container.}",
+      "problem": "The box is about water's internal pressure of 1694 bar, introduced in the Quick example at line 264, but it sits three paragraphs later. That places it between Eq. 5.x for $(\\partial H/\\partial p)_T$ and the Joule–Thomson subsection that starts from that equation, which interrupts the enthalpy thread at the point where the student most needs it.",
+      "rule": "style_guide.md §5 (explanation order); formatting.md §5",
+      "suggested_fix": "Move the box to follow the Quick example (a Quick example followed by a Common misconception is allowed, because they are different types), or to follow the $C_p-C_V$ paragraph, before the enthalpy paragraph begins.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P8",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s52/src/ch05_02_exercises.tex",
+      "line": 4,
+      "quote": "\\exercise{exr-ch05-max-derive}{(a) Starting from the fundamental equations for $H$ and $A$",
+      "problem": "The ten exercises and problems cover the Maxwell relations, the internal pressure and $\\mu_\\mathrm{JT}$ well. None practices the first quarter of the section: that d$U=T\\,$d$S-p\\,$d$V$ holds on an irreversible path while the heat and work do not equal its two terms, or reading slopes off a fundamental equation (natural variables). The packet gives about 800 words to that part.",
+      "rule": "agents/checker_pedagogy.md (the set covers the section's content); style_guide.md §12",
+      "suggested_fix": "Add one short exercise, for example: argon expands irreversibly into a vacuum, doubling its volume at a given temperature. State $q$, $w$, and $\\Delta U$, calculate $\\int T\\,\\mathrm{d}S$ and $\\int p\\,\\mathrm{d}V$, and say why the fundamental equation still holds. Alternatively, ask the student to read $(\\partial H/\\partial S)_p$ and $(\\partial A/\\partial V)_T$ off Eqs. 5.x and name what each equals.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P9",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s52/src/ch05_02.tex",
+      "line": 4,
+      "quote": "\\keyidea{The fundamental equation $\\mathrm{d}U=T\\,\\mathrm{d}S-p\\,\\mathrm{d}V$ and its partners for $H$, $A$, and $G$ turn slopes of entropy and energy, which no instrument reads, into slopes of measurable pressure, volume, and temperature.}",
+      "problem": "The Key idea feeds the chapter summary, yet it leaves out the Maxwell relations, which are in the section title. The fundamental equations alone do not do the conversion it describes; the Maxwell relations and the thermodynamic equation of state do.",
+      "rule": "formatting.md §4 (Key idea: the single thing to remember)",
+      "suggested_fix": "For example: \"The fundamental equation $\\mathrm{d}U=T\\,\\mathrm{d}S-p\\,\\mathrm{d}V$ and its partners for $H$, $A$, and $G$ yield the Maxwell relations, which turn slopes of entropy and energy into slopes of measurable pressure, volume, and temperature.\" (about 30 words)",
+      "confidence": "low"
+    }
+  ]
+}

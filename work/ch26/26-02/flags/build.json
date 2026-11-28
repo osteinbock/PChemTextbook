@@ -1,0 +1,62 @@
+{
+  "checker": "build",
+  "section": "26.2",
+  "rule_hashes": {
+    "agents/checker_build.md": "366E13353647409FB8205D3693F4AC5AB1A1A3F316EB63458C995FF2C5334519",
+    "spec/figures_and_accessibility.md": "4BB1E6F654D03FB2D1864D9CDAC101280EDAEBC4A5BBA06533EEC51B60EF408A",
+    "spec/formatting.md": "CE643C2E2A1F3D7FB138AF2F83E542E657FF2CE9BF6FF0E6479558D3BC666009",
+    "spec/notation.md": "4535883AFCBE83FF626007D39C864A941368CCBBF77B3EECB60E344259043E4D",
+    "spec/style_guide.md": "C48F883626382B81973FBA4DE4A6002372A11A9CE515AA7F87FE5E88E0A3BA37",
+    "spec/voice_textbook.md": "B3CCDFD48E042615EEF2FAA222FBB4D0B6E6C8F1B4F92A747FA56370D7DC041D"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s262/compute/ch26/ch26_02.py",
+      "line": 592,
+      "quote": "ax.set_ylabel(\"Excess entropy, ΔS/(J K$^{-1}$ mol$^{-1}$)\")",
+      "problem": "The y-axis label of Figure 26.1 uses mathtext for the unit exponents. The packet (§5) says to write superscripts in matplotlib labels as plain Unicode, never mathtext. Evidence: in ch26_02_routes.svg the whole label is broken into one <tspan> per glyph (E, x, c, e, s, s, …), with the minus as a separate 5.6 px tspan, so the text no longer reads as words. The quantity symbols in the figure print upright (\"ΔS\", \"count R ln 2\"), unlike the italic S and R of the text and caption. The count labels (fontsize=7) and bar values (7.5) are also below the 8–9 pt of figures_and_accessibility.md §3, since the figure prints at its natural width (214 pt).",
+      "rule": "packet §5 (plain Unicode, never mathtext); figures_and_accessibility.md §3 (fonts 8–9 pt)",
+      "suggested_fix": "Write the label as \"Excess entropy, ΔS/(J K⁻¹ mol⁻¹)\" in plain Unicode. If italic symbols are wanted, put only $S$ and $R$ in mathtext italic (mathtext.it is set to Arial italic). Raise the count labels and bar values to 8 pt.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B2",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s262/compute/ch26/ch26_02.py",
+      "line": 585,
+      "quote": "ax.plot([x - 0.38, x + 0.38], [count, count], color=BLUE, lw=1.4, ls=DASH, zorder=4)",
+      "problem": "For ice, the dashed R ln(3/2) line (3.37) is drawn at zorder 4. It sits on the top edge of the 3.4 bar and over the error bar (zorder 3). In both the PDF and the SVG, the bar's top outline and the error bar's center are hidden under the blue dashes. The agreement is the message, but the error bar, which the long description relies on (\"lies inside the error bar\"), is hard to see.",
+      "rule": "figures_and_accessibility.md §3 (look at the rendered image; nothing overlaps so it cannot be read)",
+      "suggested_fix": "Draw the count line below the error bar (zorder 2.5), or thinner, so the garnet error bar and its caps stay on top.",
+      "confidence": "low"
+    },
+    {
+      "id": "B3",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s262/src/ch26_02.tex",
+      "line": 120,
+      "quote": "S_\\mathrm{m}^\\circ &= R\\left[\\ln\\frac{k_\\mathrm{B}T}{p^\\circ\\Lambda^3}+\\frac{5}{2}\\right],\\notag\\\\\n  \\Lambda &= \\frac{h}{(2\\pi mk_\\mathrm{B}T)^{1/2}},\n  \\label{eq-ch26-ent-st}",
+      "problem": "The number (26.3) of the Sackur–Tetrode equation prints on the Λ line, both in print (page 5) and in HTML (the eqno cell is in the Λ row). It reads as if Eq. 26.3 were the definition of the thermal wavelength, and the equation the text cites by that number is on the line above.",
+      "rule": "formatting.md §6",
+      "suggested_fix": "Move \\notag to the Λ line and \\label{eq-ch26-ent-st} to the S_m° line.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B4",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s262/src/ch26_02.tex",
+      "line": 278,
+      "quote": "Sum/(\\si{\\joule\\per\\kelvin\\per\\mole}) & … Tabulated $S_\\mathrm{m}^\\circ$/(\\si{\\joule\\per\\kelvin\\per\\mole})",
+      "problem": "At 320 px in HTML, Table 26.1 fits without scrolling, but two row headers wrap badly. \"Sum/(J K⁻¹ mol⁻¹\" leaves the closing parenthesis alone on the next line, and \"Tabulated S°m/(\" breaks after the opening parenthesis. This is cosmetic: the header cells are marked (thead, th scope=col/row) and the numeric cells are right-aligned.",
+      "rule": "formatting.md §8",
+      "suggested_fix": "Optional: shorten the stubs (for example \"Tabulated\" with the symbol S_m° alone, and the unit given once in a column-header cell or in the caption), or keep each unit together with a non-breaking group.",
+      "confidence": "low"
+    }
+  ]
+}

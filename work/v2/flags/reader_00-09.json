@@ -1,0 +1,84 @@
+{
+  "checker": "chapter",
+  "section": "0-9",
+  "rule_hashes": {
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05ea895c4a9f28b9b6c352079a2ba70cecf7224e4d1c921854",
+    "agents/chapter_reader.md": "35c5c764762dcbad4e58894a5825375d7146df3fc0497bf837a3da2d459c6fcb",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "spec/notation.md": "2eb39c5472538aaec13198c2cbfd10f1e511c5f400fa458bcc6d3072195390ea",
+    "work/v2/decisions.md": "640c3bb7a701534bd646f136a21392448fd0e6711b3b22f351d3799bd32cf264",
+    "work/v2/spec_changes.md": "363e189a35bc21590a0cb10f22e93b71d578f069a40333bf05a5318626a9e107"
+  },
+  "flags": [
+    {
+      "id": "C1",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "book/src/ch05_04.tex",
+      "line": 169,
+      "quote": "to $p$, as in Section~\\ref{sec-ch01-speeds}, where an integral first appeared as an area.",
+      "problem": "The integral first appears as an area in Section 0.2 (ch00_02.tex:376, the work of an expanding gas as the area under its pressure curve), not in Section 1.2. PC-152 corrected the same claim in the Section 2.2 Math note (ch02_02.tex:54, now \"In Section 0.2, we found the work of an expanding gas as the area under its pressure curve\"); this Math note in 5.4 still carries the v1 pointer.",
+      "rule": "agents/chapter_reader.md (cross-references point to the right section); PC-152 applied unevenly",
+      "suggested_fix": "\"as in Section~\\ref{sec-ch00-calculus}, where an integral first appeared as an area\"",
+      "confidence": "high"
+    },
+    {
+      "id": "C2",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "book/src/ch07_04.tex",
+      "line": 279,
+      "quote": "the same critical opalescence that a fluid shows near its liquid–vapor critical point (Section~\\ref{sec-ch01-vdw} and Figure~\\ref{fig-ch07-bin-opal}).",
+      "problem": "The new figure (OS [012]) is cited as if it showed a fluid at its liquid–vapor critical point, but its caption (ch07_04.tex:296-301) shows a liquid mixture, 3-picoline and D2O, at its critical solution temperature. The reference belongs to the mixture, at the start of the sentence; Section 1.4 (ch01_04.tex:171, where the term is introduced) belongs to the liquid–vapor case.",
+      "suggested_fix": "\"...a mixture of the critical composition turns milky throughout (Figure~\\ref{fig-ch07-bin-opal}), because ... the same critical opalescence that a fluid shows near its liquid–vapor critical point (Section~\\ref{sec-ch01-vdw}).\"",
+      "confidence": "high"
+    },
+    {
+      "id": "C3",
+      "category": "notation",
+      "severity": "should-fix",
+      "file": "spec/notation.md",
+      "line": 174,
+      "quote": "Different sections: size parameter in Part I, cross-section in 11.1 and 27.1, symmetry number in Part V; never two in one section (OS, 2026-11-15)",
+      "problem": "The collision cross-section sigma is defined in Section 1.2 (ch01_02.tex:338, eq-ch01-spd-sigma), and 11.1 cites that equation (ch11_01.tex:32). No Part I section uses the Lennard-Jones sigma. That sigma appears in the Section 0.2 challenge chl-ch00-clc-lj (ch00_02_practice.tex:57) and in the Section 26.1 practice. Read literally, the row allows the size parameter in 1.2 and forbids the cross-section there.",
+      "rule": "notation.md §8",
+      "suggested_fix": "\"Different sections: size parameter in Section 0.2 and the practice of Section 26.1, cross-section in 1.2, 11.1, and 27.1, symmetry number in Part V; never two in one section\" (a rule-file change, for the editor-in-chief)",
+      "confidence": "high"
+    },
+    {
+      "id": "C4",
+      "category": "notation",
+      "severity": "suggestion",
+      "file": "spec/notation.md",
+      "line": 84,
+      "quote": "| *z* | charge number of the cell reaction (electrons transferred) |",
+      "problem": "Part I uses four symbols that notation.md does not list, two of which collide with listed ones. z is also the collision frequency (ch01_02.tex:343-345) and, as z_A, the mole fraction of A in the whole system (ch07_04.tex:90). The contact angle theta (ch06_04.tex:169) collides with the Celsius temperature theta (notation.md §1; ch01_01.tex:245). The surface tension gamma (ch06_04.tex, 42 uses) is not listed beside the heat-capacity ratio gamma and the activity coefficient gamma_B. No two of these meet in one section, so the text needs no change.",
+      "rule": "notation.md header (agents use only listed symbols); §8",
+      "suggested_fix": "Add to §3: z (collision frequency, Section 1.2), z_B (mole fraction of B in the whole two-phase system, lever rule, Section 7.4), gamma (surface tension, Section 6.4), theta (contact angle, Section 6.4). Add or extend the §8 rows for z, gamma, and theta (for the editor-in-chief)",
+      "confidence": "high"
+    },
+    {
+      "id": "C5",
+      "category": "style",
+      "severity": "suggestion",
+      "file": "book/src/ch00_02_practice.tex",
+      "line": 4,
+      "quote": "\\practiceitem{prc-ch00-clc-concept}{Two vials of iodine-131 are stored side by side",
+      "problem": "The \"(Concept)\" label of the D47 items differs by chapter. Both items carry it in Chapters 2 and 4-9 (e.g. ch02_02_practice.tex:4, \"{(Concept) Two identical samples of an ideal gas\"). Neither carries it in Chapters 0, 1, and 3: ch00_02_practice.tex:4, ch00_03_practice.tex:4, ch01_02_practice.tex:5, ch01_03_practice.tex:5, ch03_01_practice.tex:5, ch03_03_practice.tex:5. formatting.md §10 allows the label \"only where it helps\". A split by chapter is a per-lead habit, not a judgment about the items.",
+      "rule": "formatting.md §10 (D47); decisions applied evenly across chapters",
+      "suggested_fix": "Open the six unlabeled items with \"(Concept) \", as in Chapters 2 and 4-9, or drop the label everywhere; the editor-in-chief's choice",
+      "confidence": "medium"
+    },
+    {
+      "id": "C6",
+      "category": "math-scaffold",
+      "severity": "suggestion",
+      "file": "book/src/ch07_03.tex",
+      "line": 146,
+      "quote": "The series expansion of $\\ln(1-x)$, of the kind introduced in Section~\\ref{sec-ch01-real}, continues with $-x^2/2$, which makes the relative error about $x/2$.",
+      "problem": "Section 0.3 introduces the Taylor series (eq-ch00-est-taylor, ch00_03.tex:237-244). It treats this very case, ln(1+x) ≈ x with an error of about x²/2 and a relative error of about |x|/2 (ch00_03.tex:280-284). The Math note of Section 1.3 (ch01_03.tex:128) treats only the geometric series. The pointer sends the reader to the less relevant place.",
+      "suggested_fix": "\"of the kind introduced in Section~\\ref{sec-ch00-estimates}\"",
+      "confidence": "medium"
+    }
+  ]
+}

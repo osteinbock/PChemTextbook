@@ -1,0 +1,81 @@
+{
+  "checker": "numbers",
+  "section": "21.3",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "ce643c2e2a1f3d7fb138af2f83e542e657ff2ce9bf6ff0e6479558d3bc666009",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d",
+    "work/prompts/writer_part4_2026-11-15.md": "040b27882461ce4ed95f93b27db9a87db369a9d8e99287474ef47876502d2ff1",
+    "work/ch21/21-03/packet.md": "b16204fc882b9eddcac9cf687006d8dd045f4f73c301ff996533dc5c998f49de"
+  },
+  "summary": "Script rerun on a scratch copy (sandbox compute, registry and Psi4 JSON copied; the Psi4 JSON is byte-identical to book/compute/ch20): every assertion passes and compute/out/ch21_03.tex is reproduced byte for byte. Every \\val key used in the section, practice and solutions files exists. All characters, Gamma_3N characters, reduction sums and coefficients, and Gamma_vib for H2O, SO2, CH2O, NH3, CH4 (Td), CHCl3 and CH2Cl2 re-derived by hand: all correct, and every printed sum divided by h gives the printed coefficient. Measured fundamentals (H2O, CH4, CH2O, NH3, SO2) match registry/data.json and registry_values.md; the writer added no registry value; the 21-22 registry check (N1-N7) concerns Sections 22.1-22.5 only, as the writer says. Values shared with Chapter 20 print identically (water fundamentals 3657, 1595, 3756; Psi4 harmonic 1639, 3801, 3902 at four figures; Irrep line A1 A1 B2 and the yz orientation confirmed in ch20_04_water.out; 4a1 and 2b2 as lowest virtuals confirmed in ch20_03_water_cc-pVTZ.out). The 8.8% ratio (6.5/74.0 km/mol, two figures) uses the shared sig(). Four-digit wavenumbers print ungrouped in book_print.pdf. Answer lines checked against their solutions: one error (N1).",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "error",
+      "file": "sandboxes/s213/src/ch21_03_solutions.tex",
+      "line": 95,
+      "quote": "all \\val{s213-ch4-nfreq-w} species Raman active.}",
+      "problem": "The Answer line of C21.1 prints \"all four species Raman active\", but methane's Gamma_vib = A1 + E + 2T2 contains three species; four is the number of distinct frequencies (kinds of vibration). The solution above it says correctly \"all four kinds of vibration are Raman active\", so the Answer line disagrees with its own solution.",
+      "rule": "agents/checker_numbers.md (each solution answers its item with the same numbers); formatting.md §10",
+      "suggested_fix": "Answer: ... all \\val{s213-ch4-nfreq-w} kinds of vibration Raman active (or: all three species, A1, E and T2, Raman active, with the count from the script).",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s213/compute/ch21/ch21_03.py",
+      "line": 470,
+      "quote": "n_a1 = 2 + 1          # O 2s, O 2pz, H combination of species a1\nn_b2 = 1 + 1          # O 2py, H combination of species b2\nn_b1 = 1              # O 2px alone",
+      "problem": "The counts printed as \"six valence atomic orbitals into three of species a1, two of species b2\" are typed into the script rather than counted from O_SP and red_h1s, which the script already has; and the third count, \"one of species b1\" (ch21_03.tex line 137-138), is typed in the prose while its two neighbors come through \\val. The values are correct.",
+      "rule": "CLAUDE.md hard rule 1; packet §2 Numbers (mode counts and species counts are results the script computes)",
+      "suggested_fix": "Count n_a1, n_b2, n_b1 from O_SP.values() plus red_h1s, add s213-n-b1-w, and print \\val{s213-n-b1-w} in place of \"one\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s213/src/ch21_03.tex",
+      "line": 12,
+      "quote": "appears at \\SI{\\val{s213-ch4-a1}}{\\per\\centi\\metre} in the Raman spectrum",
+      "problem": "The registry entry species.CH4.vibrational_frequencies_cccbdb gives modes 1 (2917) and 2 (1534) only as Shimanouchi fundamentals with no measurement method, so \"in the Raman spectrum\" (here and in the misconception, line 326-327) and \"two infrared bands\" (line 9) rest on an inference the script makes from which rows carry a CCCBDB infrared intensity. The physics is right and the values match the source; only the source record does not state that these are Raman (gas) values and that the A1 and E fundamentals have no infrared band.",
+      "rule": "agents/checker_numbers.md (a value whose source does not fully support the statement made with it); packet §5 (say \"two infrared bands\" only if a measured source confirms it)",
+      "suggested_fix": "A registry agent adds to the CH4 entry's note the method Shimanouchi's table gives for each fundamental (Raman for nu1 and nu2, infrared for nu3 and nu4), so the statement has a recorded source; no change to the text is needed if that holds.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s213/src/ch21_03_practice.tex",
+      "line": 16,
+      "quote": "given that\nthe antisymmetric stretch lies highest, as it does in water.",
+      "problem": "Symmetry places 1151 and 518 cm-1 both in A1, and the item gives only the position of the antisymmetric stretch, so it does not fix which A1 band is the bend. The solution (line 41) supplies the missing input itself (\"the bend, as in water the lowest\"), so the answer depends on a premise the item does not state.",
+      "rule": "style_guide.md §12 (one unambiguous answer); agents/checker_numbers.md (solution answers the item as worded)",
+      "suggested_fix": "Item: \"given that, as in water, the antisymmetric stretch lies highest and the bend lowest.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s213/src/ch21_03_solutions.tex",
+      "line": 88,
+      "quote": "\\val{s213-ch4-nvib} vibrations, since E counts twice",
+      "problem": "Counts under ten print as digits in prose (\"9 vibrations\" here; \"9 vibrations at 6 frequencies\" in the C21.2 Answer line, line 109), while the rest of the section uses the spelled-out -w keys the script already writes.",
+      "rule": "style_guide.md §7 (spell out one to nine in prose)",
+      "suggested_fix": "Use \\val{s213-ch4-nvib-w}, \\val{s213-chcl3-nvib-w} and \\val{s213-chcl3-nfreq-w}.",
+      "confidence": "high"
+    }
+  ]
+}

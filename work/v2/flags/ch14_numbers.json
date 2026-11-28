@@ -1,0 +1,37 @@
+{
+  "checker": "numbers",
+  "section": "14 (version 2 edit, sandboxes/v2c14)",
+  "rule_hashes": {
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "work/v2/prompts/checkers.md": "4210bccad23f3099e835cfb08e96574dad7c8f3e0da508fe9189f5e94482fc31",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05ea895c4a9f28b9b6c352079a2ba70cecf7224e4d1c921854",
+    "spec/formatting.md": "cac7f46d71128147999ee9be698ff968e8bcbb2cd57bd2ce297b814ad2c87421"
+  },
+  "summary": "Reran compute/ch14/ch14_01-04.py in a scratch copy of the sandbox: all four exit 0, outputs identical to sandboxes/v2c14/compute/out. Against v1.0 only s142-qe-k2 (6,871 -> 6871), s142-qe-e2 (6,830 -> 6830) and s142-fig2-long (wording) differ, as the changelog says; all six ch14 figure CSVs are byte-identical to v1. Regression: 60 differences, 0 untraced. All 350 \\val keys used in src/ch14*.tex exist. No hand-typed values in the changed text (NEW-ch14-1 year now \\val{s141-year} = 1926). Checked by hand: peak density N^2 = 1/(sigma sqrt(2 pi)) = 3.99 -> 4.0 per nm, matches Example 14.2; P14.15 counts 100 x 0.0455 = 4.55 -> 4.6 and 455.0 -> 460, equal to the printed-input route; P14.3(c) difference of angles from z to w 2.68 - (-1.18) = 1.11 - (-2.75) = 3.86 rad; misconception speed p/m = 593 km/s for the free e^{ikx} state; P14.28 31.5 / 1769 m/s = 1.78% -> 1.8%; Fig. 14.4 envelope exp(-x^2/4 sigma^2) matches Re psi; no comma-grouped four-digit value left in the chapter's outputs.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c14/compute/ch14/ch14_02.py",
+      "line": 269,
+      "quote": "val.add(\"s142-qe-e2\", count(int(round(NQ2 * float(P1s_p)))))        # 6830 (v2: D25, no comma)",
+      "problem": "The Quick example's expected count is computed from the printed 0.683 and has no assert against the full-precision route, which gives 6826.9 (6827 as a whole count). The changelog's pass-8 note says the scripts assert this at every printed step. The printed 6830 agrees with full precision to three figures, so the book is not wrong, but the claim is overstated and the value reads as four figures.",
+      "rule": "formatting.md §7 (D24: rounded once, a printed value never fed back)",
+      "suggested_fix": "Either compute sig(NQ2 * P1s, 3) (prints 6830 too) with an assert that it equals the printed-input route, or leave it as the Quick example's plug-in of the printed P and reword the pass-8 note to say so.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "work/v2/letter/ch14.md",
+      "line": 186,
+      "quote": "in P14.13 the expected counts now carry the unrounded probability (PC-031, D24)",
+      "problem": "The letter uses v1 item numbers (P14.2(c), P14.10, P14.11, P14.13, P14.18, P14.20, P14.21, P14.24) but v2 numbers for the two new items (P14.1, P14.8), without saying so. In v2, P14.1 and P14.13 are different items from v1's P14.1 and P14.13 (v2 P14.13 is the slit item; the counts are in P14.15).",
+      "rule": "checkers.md (letter accurate to the diff)",
+      "suggested_fix": "State once that item numbers are those of version 1, and give the new items as \"new P14.1 (v2)\" and \"new P14.8 (v2)\", or give v2 numbers throughout with the v1 number in parentheses, as the changelog does.",
+      "confidence": "high"
+    }
+  ]
+}

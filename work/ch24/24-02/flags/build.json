@@ -1,0 +1,69 @@
+{
+  "checker": "build",
+  "section": "24.2",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "ce643c2e2a1f3d7fb138af2f83e542e657ff2ce9bf6ff0e6479558d3bc666009",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch24/24-02/packet.md": "8adce43abd291563b6188f82d4d162f77fb08531c0110c772c1ec91f11be9322",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d",
+    "work/prompts/writer_part4_2026-11-15.md": "040b27882461ce4ed95f93b27db9a87db369a9d8e99287474ef47876502d2ff1"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s242/compute/ch24/ch24_02.py",
+      "line": 575,
+      "quote": "At k = 20 per second the two lines are broader and lower and begin to move toward each other.",
+      "problem": "The long description of Figure 24.2 says the k = 20 s⁻¹ lines are lower, but every trace is scaled to its own maximum (y = y / y.max(), line 533), as the caption and the description's own first sentence say; in the rendered figure the k = 20 s⁻¹ peaks reach the same height as the others (CSV: 0.965 at ±16 Hz on the 2 Hz grid, 1.0 at the true peak). A screen-reader user is told something the figure does not show. The description is also 167 words, over the 50–150 range.",
+      "rule": "figures_and_accessibility.md §5 (long description: each curve and its trend, as a sighted reader sees it; 50–150 words)",
+      "suggested_fix": "Drop \"and lower\" (for example \"the two lines are broader and begin to move toward each other\"), and trim a clause elsewhere to bring the description under 150 words.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "build",
+      "severity": "should-fix",
+      "file": "sandboxes/s242/compute/ch24/ch24_02.py",
+      "line": 420,
+      "quote": "fig, ax = plt.subplots(figsize=(3.25, 2.75))",
+      "problem": "Figure 24.1 is 3.25 in wide in code, but savefig with bbox \"tight\" crops the unused left and right margins (no left spine or y ticks) to 184.9 pt = 2.57 in (book_print.log line 2472), and \\figimage scales it up to the column width by about 1.33. In the print PDF the axis label and tick labels are then 10.7 pt, the group labels 9.4 pt (PyMuPDF span sizes on PDF page 14), larger than the 8–9 pt rule and than the 10 pt body text beside it.",
+      "rule": "figures_and_accessibility.md §3 (fonts 8–9 pt at final size; one column 3.25 in)",
+      "suggested_fix": "Make the saved figure about one column wide before cropping (for example widen figsize, or set the axes position so the tight bounding box is about 3.3 in), so the 8 pt labels print at about 8 pt.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "build",
+      "severity": "should-fix",
+      "file": "sandboxes/s242/compute/ch24/ch24_02.py",
+      "line": 540,
+      "quote": "ax.text(-52, off + 0.18, f\"$k$ = {ks} s$^{{-1}}${note}\", ha=\"left\", va=\"bottom\", fontsize=7,",
+      "problem": "The five curve labels of Figure 24.2 (k = 2 s⁻¹, slow; … k = 71 s⁻¹ = k_c; …) print at 7.1 pt, with their superscripts at 5.0 pt (PyMuPDF span sizes on PDF page 15; the figure is scaled by about 1.01 to the column). These labels carry the figure's message and are below the 8 pt minimum.",
+      "rule": "figures_and_accessibility.md §3 (fonts 8–9 pt at final size)",
+      "suggested_fix": "Set the label fontsize to 8.",
+      "confidence": "high"
+    },
+    {
+      "id": "B4",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s242/compute/ch24/ch24_02.py",
+      "line": 496,
+      "quote": "and intensity in arbitrary units on the vertical axis",
+      "problem": "The long description of Figure 24.1 describes a vertical axis, but the figure draws none (left spine hidden, no y ticks, lines 424 and 426–427). Minor mismatch between the description and the picture.",
+      "rule": "figures_and_accessibility.md §5",
+      "suggested_fix": "\"…increasing to the left from 0.8 to 4.2 ppm; the vertical scale, intensity in arbitrary units, is not drawn.\" or simply drop the clause.",
+      "confidence": "medium"
+    }
+  ]
+}

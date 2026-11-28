@@ -1,0 +1,65 @@
+{
+  "checker": "build",
+  "section": "10.5",
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s105/compute/ch10/ch10_05.py",
+      "line": 352,
+      "quote": "ax.text(0.011, 0.014, \"Lindemann\", color=BLUE, ha=\"left\", va=\"center\")",
+      "problem": "The solid garnet \"evaluated\" curve runs diagonally through the blue \"Lindemann\" label (between the letters \"Lin\" and \"demann\"), in the figure PDF, in print (PDF p. 178, printed p. 176) and in the SVG. In figure coordinates the label box is x 98.6-138.2 pt, y 51.4-60.4 pt, and the garnet path passes through (112.5, 56.4); a curve crossing the label of the other curve also blurs which line the label names.",
+      "rule": "figures_and_accessibility.md §3 (labels must not overlap curves); checker_build.md (rendered figure has no overlapping labels)",
+      "suggested_fix": "Move the label where neither curve passes, close to the dashed curve it names (for example above the dashed curve's shoulder, or with a short thin leader line), then re-render and look at both PDF and SVG.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s105/compute/ch10/ch10_05.py",
+      "line": 343,
+      "quote": "ax.axvline(1.0, color=SLATEB, lw=0.6, ls=(0, (4, 3)))",
+      "problem": "The dashed vertical 1 bar line runs the full height of the axes and cuts through the label \"high-pressure limit, k∞\" (through the \"p\" of \"pressure\"), in PDF, print and SVG. Line at x = 157.8 pt from y 1.4 to 145.6 pt; label box x 137.9-215.7 pt, y 13.8-24.6 pt. The writer note says a label was moved off the 1 bar line; that was the \"1 bar\" label, not this one.",
+      "rule": "figures_and_accessibility.md §3 (labels must not overlap curves, each other or the axes)",
+      "suggested_fix": "End the vertical line below the label, for example axvline(1.0, ymax=...) stopping at the k∞ line (about 0.82 of the axis height with the current limits), or move the label clear of x = 1 bar.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "build",
+      "severity": "should-fix",
+      "file": "sandboxes/s105/src/ch10_05.tex",
+      "line": 185,
+      "quote": "\\begin{example}{Where the hydrogen--bromine rate law comes from}",
+      "problem": "In print the Worked example breaks with its title band alone at the foot of the right column of printed p. 174 (PDF p. 176): the title \"Example 10.1 Where the hydrogen-bromine rate law comes from\" sits on the page and the whole body starts on p. 175. column_gaps does not catch this (0 gaps over 10 percent on PDF pp. 175-179).",
+      "rule": "formatting.md §5 (a broken box never leaves its title alone or with a single line); packet §9 (check that a long Worked example does not leave its title alone)",
+      "suggested_fix": "Keep the title with the first lines of the body (a style-level keep for breakable boxes, or a local change of the text above the box so the break falls elsewhere); recheck the page after the merge, because the break position will move once 10.1-10.4 are real.",
+      "confidence": "high"
+    },
+    {
+      "id": "B4",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s105/compute/ch10/ch10_05.py",
+      "line": 344,
+      "quote": "ax.plot(ps, kLs, color=BLUE, lw=1.4, ls=(0, (5, 2)))",
+      "problem": "Where the Lindemann curve coincides with the dotted limits (below about 0.003 bar and above about 1 bar), the blue dashes and the gray dots interleave and read as a dash-dot line, the pattern the palette reserves for series 3; in grayscale print this looks like a third data series.",
+      "rule": "figures_and_accessibility.md §3 (never color alone; dash patterns identify series)",
+      "suggested_fix": "Draw the two limit lines only where they stand clear of the Lindemann curve (for example k0 only above about 0.003 bar and k∞ only below about 0.1 bar), or put them beneath with a visible offset.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B5",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s105/opchem-print.sty",
+      "quote": "[H]=k_2[Br][H_2]/(k_3[Br_2]+k_4[HBr]). / HBr forms in steps 2 and 3",
+      "problem": "Outside my section's files: inside boxes, a new paragraph has neither indent nor space, so a break after a full last line is invisible in print (Example 10.1 before \"HBr forms in steps 2 and 3\", printed p. 175; Derivation 10.1 before \"The fraction has the shape\", p. 176). This is the box style, not the section text.",
+      "rule": "formatting.md §11 (paragraph spacing about 0.45 em)",
+      "suggested_fix": "For the editor-in-chief or the style owner: give box paragraphs a small parskip or an indent in opchem-print.sty; no change to the section.",
+      "confidence": "medium"
+    }
+  ]
+}

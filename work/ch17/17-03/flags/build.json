@@ -1,0 +1,117 @@
+{
+  "checker": "build",
+  "section": "17.3",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d",
+    "work/ch17/17-03/packet.md": "1bc2d3aabe66ebc9287b6b379760d06bbd0e7d5d3e65837f52fbea0778457e16"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "notation",
+      "severity": "error",
+      "file": "sandboxes/s173/src/ch17_03.tex",
+      "line": 116,
+      "quote": "The length of the spin vector $𝒔$ ... $𝒋=𝒍+𝒔$ ... $𝒍\\cdot𝒔$ (lines 116-241, 43 occurrences)",
+      "problem": "The vectors typed as Unicode bold italic letters (U+1D48D, U+1D494, U+1D48B) print bold UPRIGHT in the PDF: the text layer of pages 8-9 holds MATHEMATICAL BOLD SMALL L/S/J (U+1D425 x19, U+1D42C x20, U+1D423 x4) and the PDF's MathML (book_print-luamml-mathml.html) has <mi>𝐥</mi>, <mi>𝐬</mi>, while the HTML MathML keeps the bold italic characters (<mi mathvariant=\"normal\">𝒍</mi>). The two editions disagree, and print breaks notation.md §1 (vectors bold italic, always through \\vect{}, never Unicode bold letters).",
+      "rule": "spec/notation.md §1",
+      "suggested_fix": "Replace every 𝒍, 𝒔, 𝒋 with \\vect{l}, \\vect{s}, \\vect{j} (defined since 23:08 in opchem-print.sty as \\symbfit and in opchemhtml.sty.ltxml); rebuild print and check the text layer shows U+1D48D/U+1D494/U+1D48B; update the comment at lines 3-4.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "error",
+      "file": "sandboxes/s173/compute/ch17/ch17_03.py",
+      "line": 419,
+      "quote": "w.writerow([\"Atom\", \"Level\", \"Measured level/cmâˆ’1\", \"Relative to the p mean/cmâˆ’1\"])",
+      "problem": "The CSV header is mojibake (UTF-8 minus sign double-encoded; bytes C3 A2 CB 86 E2 80 99) in the script source, so figures/ch17_03_levels.csv, the CSV download and the HTML data table under Figure 17.2 (Ch17.S3.html, 'Long description and data') show the column headings as 'Measured level/cmâˆ’1' and 'Relative to the p mean/cmâˆ’1'; a screen reader reads garbage in both table headers.",
+      "rule": "spec/figures_and_accessibility.md §5 (data table built from file.csv); style_guide.md §7",
+      "suggested_fix": "Write the headers as \"Measured level/cm−1\" and \"Relative to the p mean/cm−1\" (true minus sign U+2212, or 'cm-1'), rerun the script and rebuild HTML.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s173/src/ch17_03.tex",
+      "line": 142,
+      "quote": "the moment is $-(e/2m_\\mathrm{e})L$ ... a moment of $(e/2m_\\mathrm{e})$ times its angular momentum (line 179)",
+      "problem": "LaTeXML parses e/2m_e as (e/2)·m_e: the MathML is <mrow><mi>e</mi><mo>/</mo><mn>2</mn></mrow><mo>&InvisibleTimes;</mo><msub><mi>m</mi>..., so a screen reader reads 'e over 2 times m e', the wrong quantity. The writer already parenthesized the Bohr magneton for this reason (Eq. 17.2, display uses \\frac).",
+      "rule": "spec/figures_and_accessibility.md §7 (math read correctly by assistive technology); packet §9 (check that MathML reads the fraction eħ/2m_e sensibly)",
+      "suggested_fix": "Write $-[e/(2m_\\mathrm{e})]L$ and $e/(2m_\\mathrm{e})$ at lines 142 and 179.",
+      "confidence": "high"
+    },
+    {
+      "id": "B4",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s173/figures/src/ch17_03_sg.tex",
+      "line": 69,
+      "quote": "\\fill[garnet!45] (0.2,1.35) .. controls ...",
+      "problem": "Panel (a) of Figure 17.1 (the expected continuous band, the panel's whole message) is a borderless fill of 45% garnet, about 2.4:1 against the white plate, below the 3:1 for meaningful graphics; it is also outside the palette, which reserves fills for the gold tints. Readable thanks to its label 'a continuous band' and the long description, so low priority.",
+      "rule": "spec/figures_and_accessibility.md §3 (fills) and §7 (3:1 for meaningful graphics)",
+      "suggested_fix": "Give the band a thin garnet outline (0.6 pt) or a darker fill (garnet!65 or more, at least 3:1), in both PDF and SVG.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B5",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s173/compute/ch17/ch17_03.py",
+      "line": 385,
+      "quote": "ax.text(0.16, 0.8, \"mean\", ...); ax.text(0.02, h_rs + 0.008, r\"2s $^{2}$S$_{1/2}$\", ...); ax.text(0.16, 0.008, \"mean\", ...)",
+      "problem": "In Figure 17.2b (PDF at 600 dpi and the HTML SVG) the label 'mean' starts on the y-axis spine and its last letter touches the dotted connector; the '2s ²S1/2' label sits against the spine and its subscript 1/2 nearly touches the dotted line to 2p ²P1/2. Panel a's 'mean' also abuts its spine. Labels must not touch lines or axes.",
+      "rule": "spec/figures_and_accessibility.md §3 (labels must not overlap curves or axes)",
+      "suggested_fix": "Shift the panel-b labels right (or the level stubs) so 'mean' and '2s ²S1/2' clear the spine and the dotted connectors by a few points; re-render and look.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B6",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s173/compute/ch17/ch17_03.py",
+      "line": 434,
+      "quote": "Level diagrams: sodium's 3p splits into two levels 17.2 reciprocal centimeters apart, hydrogen's 2p into two levels 0.366 apart.",
+      "problem": "The alt text of Figure 17.2 gives hydrogen's 0.366 without a unit; read aloud it is not clear that it is also in reciprocal centimeters.",
+      "rule": "spec/figures_and_accessibility.md §5",
+      "suggested_fix": "\"... hydrogen's 2p into two levels 0.366 reciprocal centimeters apart.\" (about 150 characters) or \"... 0.366 apart, both in reciprocal centimeters\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "B7",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s173/src/ch17_03.tex",
+      "line": 186,
+      "quote": "angular momentum and not as the axis of a turning ball.",
+      "problem": "In print the Common misconception box breaks after its penultimate line: the single last line sits alone at the top of the left column of page 9 (book_print.pdf, page label 9), under the rule that a broken box should not leave a single line on either side.",
+      "rule": "spec/formatting.md §5 (a broken box never leaves its title alone or with a single line)",
+      "suggested_fix": "Let the editor check after the vector fix (B1) changes the line breaks; if it persists, a small rewording in the box or above it moves the break.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B8",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s173/src/ch17_03.tex",
+      "line": 360,
+      "quote": "The 3p\\,${}^{2}\\mathrm{P}_{1/2}$ and 3p\\,${}^{2}\\mathrm{P}_{3/2}$ levels of sodium lie",
+      "problem": "Underfull hboxes (badness 10000 at lines 360-366, 4108 and 4913 at 399-404): in Example 17.1 the first line of the problem and the Your turn lines are stretched with very wide word gaps on page 10, because the long numbers cannot break.",
+      "rule": "spec/formatting.md §11 (page design)",
+      "suggested_fix": "Reorder so a long number does not follow a short line start, e.g. 'Sodium's 3p ²P1/2 and 3p ²P3/2 levels lie ...', and in Your turn put the two numbers after 'at'; check the log after the rebuild.",
+      "confidence": "medium"
+    }
+  ],
+  "notes": "Print: book_print.pdf (22:57:35) is newer than every section source (latest src/credits.tex 22:55:16; ch17_03*.tex 22:55:01; compute/out 21:44; figures 21:44); not rebuilt. opchem-print.sty and opchemhtml.sty.ltxml changed at 23:08 (\\vect added), after the print build. veraPDF 1.30.4 PDF/UA-2: PASS on the existing PDF. column_gaps.py pages 13-18: 0 columns over 10%. si_comma_check.py: 0 hits. HTML rebuilt once with the T1 preamble (Conversion complete: No obvious problems; 3 min 19 s); section text and both alt texts and long descriptions free of em-dash/inverted-mark/curly-quote artifacts (the only curly quotes are the intended ``spin up'' and ``spin down''). axe-core (audit_all.js, FILTER /^(Ch17\\.S3|Ch17|Ch17\\.Sx\\d+|Chx\\d+(\\.Sx\\d+)?|idx)\\.html$/): 19 pages, 76 runs, 0 violations; at 320 px only Chx1.html overflows (known, ignored). Split display lines (Eqs. 17.1, 17.2, 17.4, 17.5, the l·s and j·j derivations, the Δν̃ align in Example 17.1, the C17.3 mean in the solutions) keep every factor in the HTML alttext and MathML (ħ² on each l·s row, ½hcζ on each E_so row). Term symbols are mmultiscripts with prescript 2. Figure 17.1 (TikZ) matches its caption, alt text and long description in PDF and SVG; text stays text in the SVG. Box titles: none at the foot of a column (look back mid-column p. 7, misconception and Example 17.1 mid-column). Table 17.1 has a marked header row; numeric cells right-aligned. No merror or ltx_ERROR on the section, practice or solutions pages."
+}

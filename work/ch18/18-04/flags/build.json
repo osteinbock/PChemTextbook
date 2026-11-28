@@ -1,0 +1,55 @@
+{
+  "checker": "build",
+  "section": "18.4",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch18/18-04/packet.md": "647008b5894a1cc188de8ba9a36d0a5d28a6c99636f12c377a6ce1f91a34e024",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "error",
+      "file": "sandboxes/s184/src/ch18_04.tex",
+      "line": 125,
+      "quote": "Orbital, $M_L$ & Spin, $M_S=1$ & Spin, $M_S=0$ & Spin, $M_S=-1$\\\\",
+      "problem": "In the HTML edition (rebuilt 2026-11-15 00:29) Table 18.1 has no marked header row: the header cells are <td class=\"ltx_td ltx_align_right ltx_border_tt\">, with no <thead> and no <th>, so a screen reader cannot tie a cell such as 3 to M_L = 0 and M_S = 0. LaTeXML marks headers only by guessing (ltx_guessed_headers); the earlier math-only headers were guessed (hence the earlier axe empty-table-header error), and the text added to fix that stopped the guess. axe does not report the missing header (its td-has-header rule is experimental and not in the audit's tags), so the 0-violation result does not cover this. Scratch LaTeXML tests of the same tabular: the current header and seven other text-plus-math variants are not guessed; only variants with some math-only header cells are.",
+      "rule": "formatting.md §8 (every table has a marked header row); figures_and_accessibility.md §7; WCAG 1.3.1",
+      "suggested_fix": "Mark the row explicitly rather than rely on LaTeXML's guess: for the orchestrator, postprocess_html.py (or the LaTeXML binding) turns the first row of an ltx_tabular whose cells carry ltx_border_tt into <thead> with <th scope=\"col\">, the way the figure data tables are built; the section text can stay as it is. Then rebuild and confirm <th> in Ch18.S4.html and zero axe violations. Check other tables in the book for the same silent loss.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "error",
+      "file": "sandboxes/s184/figures/ch18_04_helium.csv (built into sandboxes/s184/html/Ch18.S4.html by postprocess_html.py chem(), line 125)",
+      "quote": "<th scope=\"row\">1s<sub>2</sub>s ¹S₀</th>",
+      "problem": "The data table under Figure 18.2 (Long description and data) shows the configurations as 1s₂s and 1s₂p in all six excited rows: postprocess_html.py's chem() subscripts every digit that follows a letter, which suits formulas such as N2O4 but turns the 2 of the second orbital into a subscript. The rendered table at 320 px reads \"1s₂s ¹S₀\", and a screen reader hears \"1 s sub 2 s\". The carbon table is unaffected (no digit after a letter).",
+      "rule": "figures_and_accessibility.md §5 (data table built from file.csv must give the plotted data correctly); WCAG 1.3.1",
+      "suggested_fix": "Orchestrator: make chem() leave a digit alone when it follows an orbital letter s, p, d or f and is itself followed by an orbital letter (for example skip matches of [spdf]\\d[spdf]), or skip cells that already contain superscript characters such as ² ¹ ³. A section-side workaround (a space in the CSV, \"1s 2s\") would also avoid the match but changes the notation.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s184/src/ch18_04.tex",
+      "line": 81,
+      "quote": "$^{3}\\mathrm{P}_{0}$",
+      "problem": "Term symbols are structured differently in the two editions. HTML: <mmultiscripts><mi mathvariant=\"normal\">P</mi><mn>0</mn><mrow/><mprescripts/><mrow/><mn>3</mn></mmultiscripts>, a proper prescript on P (63 term symbols on the section page, 25 on the practice page, none with an empty-base msup). PDF (luamml): <msup><mrow/><mn>3</mn></msup><mi mathvariant=\"normal\">P</mi>, a superscript on nothing followed by a separate P, so a MathML-aware reader of the PDF hears roughly \"superscript 3, P, sub 0\" with the 3 not attached to the letter. Understandable, but not the structure the HTML gives, and the same holds for every term symbol in Chapters 17-18.",
+      "rule": "packet §9 (term symbols must read sensibly in MathML; check prescript superscripts)",
+      "suggested_fix": "Orchestrator, book-wide and not urgent: a \\termsym{3}{P}{0} command (writer note, decision 2) whose print definition emits a prescript structure (or at least an msup bound to the letter), mapped to mmultiscripts in the LaTeXML binding. No change needed in the section until such a command exists.",
+      "confidence": "medium"
+    }
+  ]
+}

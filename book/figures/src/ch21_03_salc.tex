@@ -1,0 +1,98 @@
+% Water's hydrogen 1s combinations and the oxygen orbitals they meet, Section 21.3.
+% Schematic, no numbers: one message, only orbitals of the same species combine, so the
+% out-of-plane oxygen 2p_x (b1) has no hydrogen partner and stays a lone pair (1b1).
+% Axis convention of Chapter 21: z along C2 (up), molecule in the yz plane (the page, y to the
+% right), x perpendicular to the page (drawn obliquely, toward the reader).
+% Phases: positive lobes filled gold with a printed +, negative lobes white with a printed minus;
+% never color alone.
+\documentclass[border=3pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,
+  ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{unicode-math}
+\setmathfont{FiraMath-Regular.otf}% sans math, letters from the label font (OS 2026-11-11)
+\setmathfont[range=it/{latin,Latin}]{texgyreheros-italic.otf}
+\setmathfont[range=up/{latin,Latin,num}]{texgyreheros-regular.otf}
+\setmathfont[range={"03BD,"1D708}]{STIXTwoMath-Regular.otf}% D30: the Greek nu from STIX Two Math, as in the text (OS, 2026-11-21)
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{garnet}{HTML}{782F40}
+\definecolor{gold}{HTML}{CEB888}
+\definecolor{slate}{HTML}{2C2A29}
+\definecolor{slateB}{HTML}{565554}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,color=slate,
+  lobep/.style={draw=slate,line width=0.6pt,fill=gold},
+  loben/.style={draw=slate,line width=0.6pt,fill=white},
+  bond/.style={slateB,line width=0.5pt,dash pattern=on 1.2pt off 1.2pt},
+  sgn/.style={inner sep=0pt,font=\footnotesize\bfseries},
+  rule/.style={slateB,line width=0.3pt},
+  hd/.style={font=\footnotesize\bfseries,align=center,anchor=south}]
+  % ---- the two hydrogen atoms around an oxygen position at (#1,#2); #3, #4: right and left phase
+  \newcommand{\hpair}[4]{%
+    \draw[bond] (#1,#2) -- (#1+0.78,#2-0.58);
+    \draw[bond] (#1,#2) -- (#1-0.78,#2-0.58);
+    \fill[slate] (#1,#2) circle (0.05);
+    \node[anchor=south,inner sep=1.5pt] at (#1,#2+0.03) {O};
+    \draw[#3] (#1+0.78,#2-0.58) circle (0.27);
+    \draw[#4] (#1-0.78,#2-0.58) circle (0.27);}
+  % ---- a p orbital centered at (#1,#2) along angle #3; #4 lobe toward #3, #5 lobe opposite
+  \newcommand{\porb}[5]{%
+    \begin{scope}[shift={(#1,#2)},rotate=#3]
+      \draw[#5] (-0.36,0) ellipse (0.36 and 0.21);
+      \draw[#4] (0.36,0) ellipse (0.36 and 0.21);
+    \end{scope}
+    \fill[slate] (#1,#2) circle (0.04);}
+  % ---- column headings
+  \node[hd] at (0.35,0) {Species};
+  \node[hd] at (2.35,0) {Hydrogen 1s\\combination};
+  \node[hd] at (5.75,0) {Oxygen orbitals of\\the same species};
+  \draw[rule] (-0.15,-0.08) -- (7.55,-0.08);
+  % ================= a1: in-phase sum, meets O 2s and O 2p_z =================
+  \node at (0.35,-1.05) {\small$\mathrm{a}_1$};
+  \hpair{2.35}{-0.75}{lobep}{lobep}
+  \node[sgn] at (3.13,-1.33) {+};
+  \node[sgn] at (1.57,-1.33) {+};
+  % O 2s
+  \draw[lobep] (4.85,-1.0) circle (0.33);
+  \fill[slate] (4.85,-1.0) circle (0.04);
+  \node[sgn] at (4.85,-0.82) {+};
+  \node at (4.85,-1.62) {2s};
+  % O 2p_z (up = +)
+  \porb{6.55}{-1.0}{90}{lobep}{loben}
+  \node[sgn] at (6.55,-0.64) {+};
+  \node[sgn] at (6.55,-1.36) {$-$};
+  \node[anchor=west] at (6.82,-1.0) {2p$_z$};
+  \draw[rule] (-0.15,-1.95) -- (7.55,-1.95);
+  % ================= b2: out-of-phase difference, meets O 2p_y =================
+  \node at (0.35,-2.85) {\small$\mathrm{b}_2$};
+  \hpair{2.35}{-2.55}{lobep}{loben}
+  \node[sgn] at (3.13,-3.13) {+};
+  \node[sgn] at (1.57,-3.13) {$-$};
+  % O 2p_y (right = +)
+  \porb{5.75}{-2.85}{0}{lobep}{loben}
+  \node[sgn] at (6.11,-2.85) {+};
+  \node[sgn] at (5.39,-2.85) {$-$};
+  \node at (5.75,-3.37) {2p$_y$};
+  \draw[rule] (-0.15,-3.75) -- (7.55,-3.75);
+  % ================= b1: no hydrogen combination; O 2p_x has no partner =================
+  \node at (0.35,-4.65) {\small$\mathrm{b}_1$};
+  \node[align=center] at (2.35,-4.65) {none of\\this species};
+  % O 2p_x, perpendicular to the page: back lobe (up-right, minus) first, front lobe (+) last
+  \begin{scope}[shift={(4.95,-4.6)},rotate=38]
+    \draw[loben] (0.33,0) ellipse (0.33 and 0.19);
+    \fill[slate] (0,0) circle (0.04);
+    \draw[lobep] (-0.33,0) ellipse (0.33 and 0.19);
+  \end{scope}
+  \node[sgn] at ({4.95+0.33*cos(38)},{-4.6+0.33*sin(38)}) {$-$};
+  \node[sgn] at ({4.95-0.33*cos(38)},{-4.6-0.33*sin(38)}) {+};
+  \node[anchor=west,align=left] at (5.55,-4.62) {2p$_x$, no partner:\\stays on O as\\the lone pair $1\mathrm{b}_1$};
+  % axis key under the b1 row
+  \begin{scope}[shift={(0.25,-5.75)},line width=0.45pt,->,>={Stealth[length=2.6pt,width=2.4pt]}]
+    \draw (0,0) -- (0,0.42) node[anchor=south,inner sep=1pt] {$z$};
+    \draw (0,0) -- (0.42,0) node[anchor=west,inner sep=1pt] {$y$};
+    \draw (0,0) -- (-0.26,-0.2) node[anchor=north east,inner sep=0.5pt] {$x$};
+  \end{scope}
+  \node[anchor=west,align=left,font=\footnotesize] at (0.9,-5.68) {Molecule in the $yz$ plane; $x$ toward the reader.\\Filled lobes $+$, open lobes $-$.};
+\end{tikzpicture}
+\end{document}

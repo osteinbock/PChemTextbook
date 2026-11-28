@@ -1,0 +1,46 @@
+{
+  "checker": "numbers",
+  "section": "13.4 (In practice box: Bragg's law and X-ray crystallography, Figure 13.12; commit 08266f5 against its parent)",
+  "rule_hashes": {
+    "work/v2/prompts/checkers.md": "4210bccad23f3099e835cfb08e96574dad7c8f3e0da508fe9189f5e94482fc31",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05ea895c4a9f28b9b6c352079a2ba70cecf7224e4d1c921854",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "spec/formatting.md": "cac7f46d71128147999ee9be698ff968e8bcbb2cd57bd2ce297b814ad2c87421"
+  },
+  "checked": [
+    "Source (NBS Circular 539 Vol. II, PDF pp. 45-47, page images): 1953 Swanson and Fuyat column 'Cu, 1.5405 A, 26 degC', hkl 200: d = 2.821 A, I = 100 (strongest line); lattice constant 5.6402 at 26 degC (table p. 42; average of last five lines 5.6402, p. 43); ACS sample recrystallized twice from HCl; O_h^5-Fm3m, 4(NaCl) per cell. Both registry entries match.",
+    "species.Cu.K_alpha1_xray_nist 1.5405929 A, printed 0.15406 nm (unchanged key s134-xr-nm).",
+    "Measured angle: theta_B = arcsin(1.5405/(2 x 2.821)) = 15.8453 deg, 2 theta_B = 31.691 deg -> 31.7 (3 s.f.); theta_B = 15.85 is the exact half of the printed 31.7 and also the rounded full-precision value.",
+    "sin(15.85 deg) = 0.27312 -> 0.2731 (guard digit of the shown step, D24; follows the section's documented rule that a shown step uses its printed inputs). 0.15406/(2 x 0.2731) = 0.28206 -> 0.282 nm; full precision d = 0.28212 nm -> 0.282; a/2 = 0.28201 nm -> 0.282. All three agree.",
+    "Precision: +/-0.05 deg in 2 theta_B moves d by +/-0.0004 nm, so 0.282 nm (3 s.f.) is justified and within the prose cap of formatting.md section 7.",
+    "Script rerun in a scratch copy of sandboxes/bragg13: s134-br-2th 31.7, s134-br-th 15.85, s134-br-sin 0.2731, s134-br-d 0.282; asserts pass; figure CSVs of 13.4 byte-identical; compute/out diff against the parent: additions only, no other value of the section changed (but see N1).",
+    "Printed PDF (sandbox, p. 28): 0.15406 nm, 31.7 deg, 15.85 deg, 0.15406 nm/(2 x 0.2731), 0.282 nm, 1913, 1915, 1953, 1958, all as computed or as in history.xray-crystallography-bragg-dna-myoglobin. Units and number-unit spacing correct.",
+    "Regression (compare.py, 8 changelogs): 176 differences, 0 untraced."
+  ],
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "book/compute/out/ch13_04.tex",
+      "line": 107,
+      "quote": "They close two shaded right triangles whose hypotenuse is the spacing d, with the angle θB marked at the top atom.",
+      "problem": "compute/out/ch13_04.tex (in book/ and in sandboxes/bragg13, from which book_print.pdf was built) is stale: the committed script ch13_04.py:368 now writes 'whose hypotenuse is the spacing d; inside the left triangle, the angle θB is marked again at the top atom.' Rerunning the script changes s134-fb-long; the committed output does not match its script. The script's wording matches the figure (the third θB arc inside the left triangle).",
+      "rule": "agents/checker_numbers.md (rerun the compute script; each printed value matches); CLAUDE.md hard rule 1",
+      "suggested_fix": "Rerun python -I book/compute/ch13/ch13_04.py, commit the regenerated compute/out/ch13_04.tex, and rebuild the sandbox before the build check.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/src/ch13_04.tex",
+      "line": 188,
+      "quote": "and in 1958, John Kendrew and his co-workers obtained a three-dimensional model of the protein myoglobin by X-ray analysis.",
+      "problem": "The registry entry supports 1958 as the year of publication ('In 1958, Kendrew and co-workers published a three-dimensional model', Nature 181, 1958), not of obtaining the model; the text attaches 1958 to 'obtained'.",
+      "rule": "agents/checker_numbers.md (registry value supports the printed statement)",
+      "suggested_fix": "'... in 1958, John Kendrew and his co-workers published a three-dimensional model of the protein myoglobin obtained by X-ray analysis.'",
+      "confidence": "medium"
+    }
+  ]
+}

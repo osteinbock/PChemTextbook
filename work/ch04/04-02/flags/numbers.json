@@ -1,0 +1,127 @@
+{
+  "checker": "numbers",
+  "section": "4.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8",
+    "spec/voice_textbook.md": "c242c0a5c0e9f099",
+    "spec/style_guide.md": "f509b7da681d6e27",
+    "spec/formatting.md": "13178699cb3dcd9c",
+    "spec/notation.md": "7ce46e3172372278",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2",
+    "work/ch04/04-02/packet.md": "ed35fd84bf318e5e",
+    "agents/README.md": "6b4a2f7b0c226f13",
+    "agents/checker_numbers.md": "8c4424b43e9d5a13",
+    "agents/flag_schema.json": "68668c2407e70d56"
+  },
+  "summary": "2026-11-12. Reran sandboxes/s42/compute/ch04/ch04_02.py with python -I: compute/out/ch04_02.tex and both figure CSVs reproduce byte for byte. Every \\val key used in ch04_02.tex, _exercises.tex and _solutions.tex exists (no missing keys); no hand-typed numbers outside defined quantities (3/2 R, 5/2 R, 7/2 R, ln 2, 1/T, Chapter 23). Every printed value was recomputed by hand from the registry inputs and matches. The writer's one registry addition, species.C8H18.dHvap = 34.41 kJ/mol at 398.8 K (Majer and Svoboda 1985), matches the NIST WebBook octane phase-change page row for row, and the WebBook Tboil 398.7 +/- 0.5 K matches the note; the sandbox registry differs from the pre-writer registry only by this entry. Registry finding N1 is handled correctly: P4 computes dH = -dfusH + (Cp,l - Cp,s)(Tm - T) = -5.627 kJ/mol at 263.2 K, asserts the heat released is smaller than dfusH, and gets dS_sur = +21.38 and dS_tot = +0.80 J K-1 mol-1, consistent with the flag's 263.15 K values (5624.2 J/mol, 21.373, 0.810). The rounding helper sig() clamps negative decimal counts to zero, so it never rounds a value of 10^n or more; an instrumented run of the script (outputs disabled) found exactly one affected call, s42-cf-C (N1 below). The P3 terms also reproduce with Section 2.3's printed (four-decimal) CO2 coefficients.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s42/compute/ch04/ch04_02.py",
+      "line": 346,
+      "quote": "val.add(\"s42-cf-C\", sig(cf_C, 3))  -> \\opchemsetval{s42-cf-C}{1045}; printed in ch04_02.tex line 441: \"with a heat capacity of \\SI{\\val{s42-cf-C}}{\\joule\\per\\kelvin}\"",
+      "problem": "The helper sig() (lines 46-52) sets d = max(d, 0), so for any value of 10^n or more it returns all integer digits unrounded. Here sig(1045.33, 3) prints 1045 (four figures) for a heat capacity whose input mass, 250 g, carries three. It is the only call in this run that hits the clamp, but any future large value will slip through the same way. The coffee's dS (-194.6) and dS_sur (213.9) are likewise printed to four figures from the three-figure mass, presumably as guard digits for the difference.",
+      "rule": "formatting.md section 7 (significant figures follow from the inputs; the compute script rounds); style_guide.md section 4",
+      "suggested_fix": "Make sig() round to n significant figures for large values too (round(x, d) with negative d), and print this heat capacity in kJ (sig(cf_C/1000, 3) = 1.05 kJ K-1) so no trailing-zero ambiguity arises (the value file forbids ^ and \\, so 1.05 x 10^3 cannot go through \\val). Then either keep dS and dS_sur at four figures deliberately or round them to three and check the printed total still adds up.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s42/src/ch04_02_solutions.tex",
+      "line": 94,
+      "quote": "(c) $\\Delta S_\\mathrm{tot}=\\SI{\\val{s42-p1-Ssys}}{...}$ ${}+\\SI{\\val{s42-p1-Ssur}}{...}$ ${}=+\\SI{\\val{s42-p1-Stot}}{...}$  (prints -20.57 + 21.38 = +0.80)",
+      "problem": "The printed sum does not add up: -20.57 + 21.38 = 0.81, but the solution prints +0.80 (from the unrounded -20.5727 + 21.3774 = 0.8047). A student checking the arithmetic of this key result finds a discrepancy in the only digit that matters.",
+      "rule": "agents/checker_numbers.md (each solution answers its exercise with the same numbers); style_guide.md section 12",
+      "suggested_fix": "Print s42-p1-Ssys and s42-p1-Ssur with three decimals (-20.573 and +21.377, which sum to 0.804 and round to 0.80), or print the total as 0.81 computed from the two rounded parts; the first keeps the true value.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s42/src/ch04_02_solutions.tex",
+      "line": 87,
+      "quote": "$\\Delta H=-\\SI{\\val{s42-w-dfusH-J}}{\\joule\\per\\mole}+\\SI{\\val{s42-p1-corr}}{\\joule\\per\\mole}$ ${}=\\SI{\\val{s42-p1-H}}{\\kilo\\joule\\per\\mole}$  (prints -6007 + 381 = -5.627 kJ/mol)",
+      "problem": "The printed addends give -5626 J/mol, that is -5.626 kJ/mol, while the result prints -5.627 (from the unrounded -6007.11 + 380.57 = -5626.54). Same last-digit mismatch as N2; the heat released 5.627 then feeds dS_sur.",
+      "rule": "agents/checker_numbers.md",
+      "suggested_fix": "Print the correction to four figures (380.6 J/mol) and the enthalpy of fusion as 6007.1 J/mol, or round the result from the printed addends.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s42/src/ch04_02.tex",
+      "line": 417,
+      "quote": "$R\\ln(\\val{s42-tr-bz-Tb}/\\val{s42-tr-n2-Tb})=\\SI{\\val{s42-tr-n2-corr}}{...}$ by Eq.~\\ref{eq-ch04-ent-iso}, which brings nitrogen to \\SI{\\val{s42-tr-n2-adj}}{...}  (prints 72.13 + 12.6 -> 84.8)",
+      "problem": "The printed numbers give 72.13 + 12.6 = 84.73, that is 84.7, but the text prints 84.8 (from the unrounded 72.130 + 12.629 = 84.759). The argon case has the same mismatch in the script (73.73 + 11.6 printed would give 85.3, text prints 85.4), but its correction is not printed.",
+      "rule": "agents/checker_numbers.md",
+      "suggested_fix": "Print s42-tr-n2-corr with two decimals (12.63), which makes the printed sum round to 84.8.",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s42/src/ch04_02.tex",
+      "line": 267,
+      "quote": "on boiling they spread from a liquid that fills \\SI{\\val{s42-w-Vliq}}{\\milli\\litre} per mole into a vapor that fills about \\SI{\\val{s42-w-Vvap}}{\\litre} per mole at \\val{s42-atm}~atm",
+      "problem": "The two volumes refer to different temperatures: s42-w-Vliq (18.1 mL/mol) is computed from the liquid density at 298.15 K and 1 bar, while s42-w-Vvap (30.6 L/mol) is the ideal-gas volume at the normal boiling point. Liquid water at its boiling point fills about 18.8 mL/mol (density about 958 kg/m3), roughly 4 percent more. The message (a factor of about 1,700) is unaffected.",
+      "rule": "formatting.md section 7; style_guide.md section 4 (values with their stated conditions)",
+      "suggested_fix": "Either add the saturated-liquid density of water at 1.01325 bar (NIST WebBook fluid data, the same IAPWS-95 source as the other water entries) to the registry and compute the liquid volume at 373.12 K, or say the 18.1 mL is at room temperature.",
+      "confidence": "high"
+    },
+    {
+      "id": "N6",
+      "category": "units",
+      "severity": "should-fix",
+      "file": "sandboxes/s42/src/ch04_02_solutions.tex",
+      "line": 66,
+      "quote": "$\\val{s42-e7-Hkcal}\\times\\SI{\\val{s42-e7-cal}}{\\kilo\\joule\\per\\mole}=\\SI{\\val{s42-e7-H}}{\\kilo\\joule\\per\\mole}$  (prints 110 x 4.184 kJ mol-1 = 460 kJ mol-1)",
+      "problem": "The conversion factor 4.184 carries the unit kJ per kcal, not kJ mol-1, and the 110 carries kcal mol-1; as printed the equation's units are wrong even though the number is right. The exercise itself states the factor correctly as 4.184 J per calorie.",
+      "rule": "agents/checker_numbers.md (units and dimensions in every equation)",
+      "suggested_fix": "Write (110 kcal mol-1) x (4.184 kJ per kcal) = 460 kJ mol-1, for example $\\val{s42-e7-Hkcal}\\ \\mathrm{kcal\\,mol^{-1}}\\times\\val{s42-e7-cal}\\ \\mathrm{kJ\\,kcal^{-1}}$.",
+      "confidence": "high"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s42/compute/ch04/ch04_02.py",
+      "line": 252,
+      "quote": "val.add(\"s42-we-S1\", fx(we_S1, 2)) ... val.add(\"s42-we-S\", fx(we_S, 2)) ... val.add(\"s42-yt-S\", fx(we_S1 + we_S2 + yt_S3, 2))  (prints 2.60, 6.56, total 31.15; Your turn 34.12)",
+      "problem": "The worked example's temperatures are given to the degree (-18, 25 and 37 degC, hence 255, 298 and 310 K, each +/- 0.5 K). That alone makes S1 uncertain by about 0.07 J/K and S3 by about 0.13 J/K, so the total and the Your-turn answer justify one decimal (31.1, 34.1), not two; the constant heat capacities add more. The fixed two-decimal format overstates the precision.",
+      "rule": "formatting.md section 7 (significant figures follow from the inputs); style_guide.md section 4",
+      "suggested_fix": "Print S1, S3, the total and the Your-turn answer to one decimal (2.6, 6.6, 31.1; 34.1), or keep a guard digit on the steps and round only the total. Check that the printed steps still add to the printed total.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s42/compute/ch04/ch04_02.py",
+      "line": 359,
+      "quote": "val.add(\"s42-mx-Tfc\", \"50.0\"); val.add(\"s42-e2-Vf\", \"5.00\"); val.add(\"s42-e2-ratio\", \"5.00\"); val.add(\"s42-p2-mW\", \"1.00\") with p2_mW = 1000.0 set separately",
+      "problem": "These are derived values typed into the script as strings rather than computed from the inputs: the mixed-water temperature 50.0 degC is the mean of 80.0 and 20.0 degC, the final volume 5.00 L and ratio 5.00 follow from 1.00 L + 4.00 L, and the printed 1.00 kg is decoupled from the 1000.0 g used in the calculation. All are correct now, but they go stale silently if an input changes.",
+      "rule": "CLAUDE.md hard rule 1 (worked examples and answers are computed by the section's script)",
+      "suggested_fix": "Compute them: fx((cf_Thc + cf_Tcc)/2, 1), fx(e2_V1 + e2_V2, 2), fx((e2_V1 + e2_V2)/e2_V1, 2), fx(p2_mW/1000, 2).",
+      "confidence": "high"
+    },
+    {
+      "id": "N9",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s42/src/ch04_02.tex",
+      "line": 476,
+      "quote": "its surroundings receive the heat of fusion at the low temperature, and the problems at the end of the chapter work it out",
+      "problem": "This is the qualitative form of registry finding N1: at 263.2 K the surroundings receive the heat released by freezing, 5.627 kJ/mol in the problem (s42-p1-Hmag), which is less than the enthalpy of fusion at the melting point, 6.007 kJ/mol. Read literally, 'the heat of fusion' says the surroundings get the full 6.007, the error N1 corrected.",
+      "rule": "work/ch04/flags_registry.json N1",
+      "suggested_fix": "\"its surroundings receive the heat released by the freezing at the low temperature\".",
+      "confidence": "medium"
+    }
+  ]
+}

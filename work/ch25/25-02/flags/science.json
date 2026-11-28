@@ -1,0 +1,104 @@
+{
+  "checker": "science",
+  "section": "25.2",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "ce643c2e2a1f3d7fb138af2f83e542e657ff2ce9bf6ff0e6479558d3bc666009",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d",
+    "work/prompts/writer_part5_2026-11-15.md": "85cbd8b2bba39e23f0e170ed1904178f6b95d2f621bc16ccd1cf471aa254f639",
+    "work/ch25/25-02/packet.md": "39489653273818b1b3949d3f190151f7af8d0e2aa0bbd973a5c2f6002ed7f79b"
+  },
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "error",
+      "file": "sandboxes/s252/src/ch25_02.tex",
+      "line": 8,
+      "quote": "Every diatomic molecule has an endless ladder of vibrational levels, yet at room temperature it uses only the bottom rungs",
+      "problem": "A real diatomic molecule has a finite number of bound vibrational levels. Section 22.3 says the harmonic ladder \"climbs ... past the dissociation limit and never ends, which no real bond allows\" and that the HCl well holds only a finite number of levels. This section's own C25.2 also says \"A real bond breaks, so its ladder of vibrational levels ends.\" The opening sentence states the harmonic model as a fact about real molecules.",
+      "rule": "agents/checker_science.md (true as stated)",
+      "suggested_fix": "Make it the model, for example \"In the harmonic model every diatomic molecule has an endless ladder of vibrational levels, ...\", or \"Every diatomic molecule has a tall ladder of vibrational levels, dozens of rungs up to the point where the bond breaks, ...\".",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "error",
+      "file": "sandboxes/s252/src/ch25_02.tex",
+      "line": 364,
+      "quote": "The vibrational ladder of nitrogen has infinitely many states, yet at room temperature its $q_\\mathrm{V}$ is \\val{s252-qe-n2-q}, barely above 1.",
+      "problem": "This is the same problem as S1, inside the box that is meant to correct a misconception. Nitrogen's bound ladder is finite (Section 22.3, and C25.2 here); only the harmonic model's ladder is infinite. The box's point holds either way.",
+      "rule": "agents/checker_science.md",
+      "suggested_fix": "\"The harmonic ladder of nitrogen has infinitely many states, ...\" (or \"Nitrogen's vibrational ladder has dozens of bound levels, ...\").",
+      "confidence": "high"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "error",
+      "file": "sandboxes/s252/src/ch25_02.tex",
+      "line": 160,
+      "quote": "No temperature puts more atoms in the upper level than its share of the states. An upper level more populated than the lower, the population inversion that a laser needs (Section~\\ref{sec-ch23-lasers}), hence cannot be reached by heating",
+      "problem": "As a general statement this is false. With unequal degeneracies, heating can make an upper level hold more molecules than the lower whenever g1 > g0, because the ceiling g1/(g0+g1) is then above one half. The rotational levels of Section 25.3 are the everyday case: J = 3 holds more molecules than J = 0 at room temperature. Section 23.3 defines inversion for two levels of equal degeneracy. In general, what heating cannot invert is the population per state, N1/g1 against N0/g0, whose ratio is e^(-Δε/k_BT) < 1. The conclusion holds for chlorine only because g1 < g0.",
+      "rule": "agents/checker_science.md (true as stated, conditions)",
+      "suggested_fix": "Either restrict the claim to this atom (\"Here, where the upper level has fewer states than the lower, heating can never make it the more populated one, the population inversion that a laser needs ...\"), or state the general rule per state (\"No temperature makes an upper state more populated than a lower one, because each state's share is its Boltzmann factor divided by q ...\").",
+      "confidence": "high"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s252/src/ch25_02.tex",
+      "line": 236,
+      "quote": "Nitric oxide is one such molecule, and the halogen atoms of the last subsection belong to the same group.",
+      "problem": "The last subsection treats only chlorine, and not every halogen atom belongs to this group. Iodine's upper level lies 7603 cm−1 up, 36.7 k_BT at room temperature (the section's own P25.1 solution, where q_E is \"simply 4\" and the upper level \"stays nearly empty even in a flame\"). That gap is about as large as O2's a state, which this same subsection treats as negligible. Bromine's gap is about 18 k_BT. Only fluorine and chlorine have gaps within a few k_BT.",
+      "rule": "agents/checker_science.md",
+      "suggested_fix": "\"..., and the chlorine atom of the last subsection belongs to the same group.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S5",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s252/src/ch25_02.tex",
+      "line": 354,
+      "quote": "one factor $1/(1-\\mathrm{e}^{-\\Theta_\\mathrm{V}/T})$ for each normal mode (Eq.~\\ref{eq-ch22-nor-count} gives their number)",
+      "problem": "Eq. 22.21 is 3N − 6, the count for a nonlinear molecule. A few lines later the text, and P25.5, turn to CO2, which is linear and has 3N − 5 = 4 modes (22.5's Math note). A student who applies Eq. 22.21 to CO2 gets 3.",
+      "rule": "agents/checker_science.md (conditions stated)",
+      "suggested_fix": "\"(Eq.~22.21 gives their number for a nonlinear molecule; a linear one has one more, Section 22.5)\", without writing 3N − 6 (packet §4).",
+      "confidence": "medium"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s252/src/ch25_02.tex",
+      "line": 202,
+      "quote": "The a state of $\\mathrm{O_2}$ lies $\\val{s252-yt-wn}\\ \\mathrm{cm^{-1}}$ above the ground state X",
+      "problem": "7918.1 cm−1 is T_e, the gap between the minima of the two potential curves. With the section's zero of energy at the lowest level, the gap between the lowest levels, T0, is about 36 cm−1 smaller (the 1.27 μm band is at about 7882 cm−1, from the stored ω_e of X and a). At 2100 K the exponent changes by about 0.025, so the answer, 0.293%, moves in its third figure to about 0.300%. The printed third figure is therefore not justified by the model.",
+      "rule": "spec/style_guide.md §4 (significant figures the inputs justify)",
+      "suggested_fix": "Print the Your turn answer to two figures (0.29%), or name the gap in a clause (\"between the minima of the two curves\").",
+      "confidence": "medium"
+    },
+    {
+      "id": "S7",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s252/src/ch25_02.tex",
+      "line": 352,
+      "quote": "the sum over all choices, by the multiplication rule of Section~\\ref{sec-ch04-spontaneous}, is the product of the sums",
+      "problem": "4.1's Math note is a counting rule (a choices times b choices gives ab pairs). It shows that the expanded product of the per-mode sums has one term for each choice of levels. It does not by itself say that the sum of the products equals the product of the sums. The missing step is expanding the product (the distributive law). The result is right, but the cited rule does not carry the step.",
+      "rule": "spec/style_guide.md §5 (name the rule an elementary step uses)",
+      "suggested_fix": "\"Multiplying out the product of the per-mode sums gives one term for each choice of levels (the counting rule of Section 4.1), each term being that choice's Boltzmann factor, so the sum over all choices is the product of the sums.\"",
+      "confidence": "medium"
+    }
+  ]
+}

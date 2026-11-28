@@ -1,0 +1,527 @@
+% Sección 12.2 Difusión en líquidos y reacciones limitadas por el encuentro (traducción al español, 2026-11-24; de book/src/ch12_02.tex, commit 0130b9a0).
+% Cada número llega por \val{s122-...} desde compute/ch12/ch12_02.py, con el punto decimal de la
+% fuente inglesa. Las expresiones largas se escriben como líneas alineadas para que se reacomoden
+% a 320 px.
+\section{Difusión en líquidos y reacciones limitadas por el encuentro}\label{sec-ch12-liquids}
+\keyidea{La difusión reparte las moléculas en una distancia que crece solo como la raíz cuadrada
+del tiempo; en un líquido, el arrastre viscoso frena esa expansión y pone un techo a la velocidad con
+que pueden encontrarse dos solutos.}
+Una capa delgada de oxígeno disuelto en agua en reposo se extiende unos
+\SI{\val{s122-lead-rms}}{\micro\metre} en un segundo, medidos como la raíz de la distancia cuadrática
+media que han recorrido sus moléculas a lo largo de una dirección. Para extenderse un centímetro, la misma
+capa necesita unas \val{s122-lead-1cm-h}~horas. El tiempo crece con el cuadrado de la distancia, y
+esta regla determina lo que la difusión puede hacer y lo que no puede hacer en una célula, en un
+estanque y en un tubo de ensayo. Se deduce de la primera ley de Fick de la
+sección~\ref{sec-ch12-gases} en cuanto nos preguntamos cómo cambia en el tiempo un perfil de
+concentración, y tiene una lectura sencilla como el camino aleatorio de moléculas individuales. En
+un líquido, la viscosidad fija el coeficiente de difusión de un soluto y, con él, la máxima
+velocidad con que pueden reaccionar dos solutos neutros de tamaño parecido.
+
+\subsection{Curvatura y cambio en el tiempo}
+
+En una solución cuya composición varía a lo largo de una dirección $x$, la primera ley de Fick
+(sección~\ref{sec-ch12-gases}) da el flujo de un soluto B en el sentido en que disminuye su
+concentración,
+\[
+  J_\mathrm{B}=-D\,\frac{\partial c_\mathrm{B}}{\partial x},
+\]
+escrita aquí con una derivada parcial porque la concentración depende ahora también del tiempo.
+
+\begin{mathnote}
+Una derivada parcial (sección~\ref{sec-ch02-dependence}) es la pendiente respecto de una variable
+mientras las demás se mantienen fijas. Aquí $\partial c_\mathrm{B}/\partial t$ es la velocidad de
+cambio en un lugar fijo, y $\partial c_\mathrm{B}/\partial x$ es la pendiente del perfil en un
+instante fijo. En termodinámica el subíndice importa, porque podrían mantenerse fijas varias
+variables; aquí $c_\mathrm{B}$ solo depende de $x$ y de $t$, de modo que la variable que se mantiene
+fija es la otra, y omitimos el subíndice. Una ecuación que relaciona derivadas de este tipo es una
+ecuación diferencial en derivadas parciales, y su solución no es un número, sino todo un perfil que
+cambia en el tiempo, fijado por el perfil inicial y por lo que ocurre en los extremos de la columna
+o del tubo que contiene el líquido.
+\end{mathnote}
+
+Un flujo no indica por sí solo cómo cambia la concentración en un lugar dado. Donde entra en una
+lámina delgada del líquido tanto B como sale de ella, la concentración en la lámina no cambia, por
+pronunciado que sea el gradiente. La concentración aumenta solo donde llega más B por una cara que
+el que sale por la otra, es decir, donde el propio flujo cambia a lo largo de $x$. Combinando este
+balance con la primera ley de Fick (deducción~\ref{der-ch12-dif-fick2}) se obtiene
+\begin{equation}
+  \frac{\partial c_\mathrm{B}}{\partial t}=D\,\frac{\partial^2 c_\mathrm{B}}{\partial x^2},
+  \label{eq-ch12-dif-fick2}
+\end{equation}
+donde $c_\mathrm{B}(x,t)$ es la concentración de B en la posición $x$ y en el instante $t$. Es la
+\term{segunda ley de Fick}, también llamada ecuación de difusión. Es válida para la difusión solo a
+lo largo de $x$, con un coeficiente de difusión que no depende ni de la concentración ni de la
+posición, y sin ninguna reacción que forme o consuma B.
+
+\begin{mathnote}
+La segunda derivada $\partial^2c_\mathrm{B}/\partial x^2$ es la pendiente de la pendiente. Mide cómo
+cambia la pendiente del perfil a lo largo de $x$ y, con ello, cómo se curva la gráfica, es decir, su
+curvatura. Donde el perfil se curva hacia arriba, como en el fondo de una depresión, la segunda
+derivada es positiva; donde se curva hacia abajo, como en la cima de un abultamiento, es negativa; y
+en un tramo recto es nula. Son los signos en un mínimo y en un máximo que la
+sección~\ref{sec-ch01-vdw} usó para la isoterma de van der Waals.
+\end{mathnote}
+
+Leída así, la ecuación~\ref{eq-ch12-dif-fick2} dice que la concentración cambia en el tiempo en
+proporción a la curvatura del perfil en el espacio. Un abultamiento se aplana, porque su
+concentración disminuye donde la curvatura es negativa, y una depresión se llena. Un perfil recto, a
+lo largo del cual la primera ley de Fick da el mismo flujo en todas partes, transporta B a ritmo
+constante desde el extremo alto hasta el extremo bajo sin cambiar en ningún punto, porque cada
+lámina cede exactamente lo que recibe. Es el único caso que la primera ley de Fick describe por
+completo; una diferencia de concentración que se iguala con el tiempo, como en el tubo de gas marcado
+de la sección~\ref{sec-ch12-gases}, necesita la ecuación~\ref{eq-ch12-dif-fick2}.
+
+La ecuación indica también, antes de resolverla, cómo depende de la distancia el tiempo de difusión.
+El coeficiente de difusión tiene unidades de $\mathrm{m^2\,s^{-1}}$, y la única manera de formar un
+tiempo con él y una distancia es dividir el cuadrado de la distancia entre $D$. Por eso un detalle
+del perfil el doble de ancho tarda el cuádruple en suavizarse, que es la ley del cuadrado del
+ejemplo inicial.
+
+\begin{derivation}{Del flujo al cambio en el tiempo}
+\label{der-ch12-dif-fick2}
+Suponemos difusión solo a lo largo de $x$, un coeficiente de difusión $D$ que no depende de la
+concentración ni de la posición y ninguna reacción que forme o consuma B.
+
+Consideremos una lámina delgada del líquido entre $x$ y $x+\Delta x$, de área $A$ perpendicular a
+$x$. Contiene la cantidad $c_\mathrm{B}A\,\Delta x$ de B. Como un flujo es una cantidad por unidad
+de área y de tiempo, B entra por la cara situada en $x$ con la velocidad $AJ_\mathrm{B}(x)$ y sale
+por la cara situada en $x+\Delta x$ con la velocidad $AJ_\mathrm{B}(x+\Delta x)$. No se forma ni se
+destruye B, de modo que la cantidad en la lámina cambia a una velocidad igual a la diferencia de ambas,
+\begin{eqchain*}
+  \frac{\partial(c_\mathrm{B}A\,\Delta x)}{\partial t}
+  &=AJ_\mathrm{B}(x)\eqbreak
+  &\quad-AJ_\mathrm{B}(x+\Delta x).
+\end{eqchain*}
+Al dividir ambos miembros entre la constante $A\,\Delta x$ se obtiene
+\[
+  \frac{\partial c_\mathrm{B}}{\partial t}
+  =-\frac{J_\mathrm{B}(x+\Delta x)-J_\mathrm{B}(x)}{\Delta x}.
+\]
+Cuando $\Delta x$ tiende a cero, el cociente de la derecha se convierte en la derivada
+$\partial J_\mathrm{B}/\partial x$, por la definición de la derivada como límite de un cociente de
+diferencias, y la concentración en la lámina pasa a ser la concentración en $x$. El resultado,
+\[
+  \frac{\partial c_\mathrm{B}}{\partial t}=-\frac{\partial J_\mathrm{B}}{\partial x},
+\]
+expresa la conservación de la materia en una dimensión y vale para cualquier flujo. Al introducir la
+primera ley de Fick, $J_\mathrm{B}=-D\,\partial c_\mathrm{B}/\partial x$, y sacar la constante $D$
+fuera de la derivada,
+\begin{eqchain*}
+  \frac{\partial c_\mathrm{B}}{\partial t}
+  &=-\frac{\partial}{\partial x}\left(-D\,\frac{\partial c_\mathrm{B}}{\partial x}\right)\eqbreak
+  &=D\,\frac{\partial^2 c_\mathrm{B}}{\partial x^2},
+\end{eqchain*}
+que es la ecuación~\ref{eq-ch12-dif-fick2}. Las unidades concuerdan. A la izquierda, una
+concentración por unidad de tiempo se expresa en $\mathrm{mol\,m^{-3}\,s^{-1}}$; a la derecha,
+$\mathrm{m^2\,s^{-1}}\times\mathrm{mol\,m^{-3}}/\mathrm{m^2}$ da lo mismo.
+\end{derivation}
+
+\subsection{Un perfil en forma de campana}
+
+Supongamos que en $t=0$ se coloca una capa delgada de B sobre el plano $x=0$ de una columna de
+líquido en reposo, lo bastante larga para que sus extremos no intervengan; por ejemplo, un poco de
+oxígeno disuelto liberado en toda la sección de un tubo de agua. Las moléculas se extienden hacia ambos
+lados, y la solución de la segunda ley de Fick para este estado inicial, escrita en relación con su
+propio valor central, es
+\begin{equation}
+  \frac{c_\mathrm{B}(x,t)}{c_\mathrm{B}(0,t)}=\exp\left(-\frac{x^2}{4Dt}\right).
+  \label{eq-ch12-dif-gauss}
+\end{equation}
+El propio valor central disminuye como $1/t^{1/2}$, porque la cantidad de B no cambia mientras el
+perfil se ensancha. Al sustituir el perfil completo en la ecuación~\ref{eq-ch12-dif-fick2} se
+comprueba que es una solución (\ref{chl-ch12-dif-gauss}).
+
+\begin{mathnote}
+La función $\exp(-x^2/(2w^2))$ es una gaussiana, una campana centrada en $x=0$ cuya anchura está fijada por
+$w$. En $x=\pm w$, ha bajado a $\mathrm{e}^{-1/2}$, aproximadamente el \val{s122-g1-pct}\,\% de su
+máximo, y en $\pm2w$, a $\mathrm{e}^{-2}$, aproximadamente el \val{s122-g2-pct}\,\%. La media de
+$x^2$ sobre la campana es $w^2$, de modo que $w$ es también la raíz de la distancia cuadrática media al
+centro.
+Al comparar los exponentes, la ecuación~\ref{eq-ch12-dif-gauss} resulta una gaussiana con $w^2=2Dt$.
+\end{mathnote}
+
+La anchura del perfil que se extiende es, en consecuencia,
+\[
+  x_\mathrm{rms}=(2Dt)^{1/2},
+\]
+la raíz del desplazamiento cuadrático medio de las moléculas a lo largo de $x$, y crece como la raíz
+cuadrada del tiempo. Si el tiempo se multiplica por diez, la anchura del perfil aumenta solo en un factor de
+$10^{1/2}$, aproximadamente \val{s122-f1-wratio}, como muestra la figura~\ref{fig-ch12-dif-gauss} para el oxígeno en agua.
+Entre \SI{\val{s122-f1-t1}}{\second} y \SI{\val{s122-f1-t3}}{\second}, la anchura crece de
+\SI{\val{s122-f1-w1}}{\micro\metre} a \SI{\val{s122-f1-w3}}{\micro\metre}, mientras que el máximo
+baja hasta \val{s122-f1-p3} veces su altura inicial.
+
+Los puntos de la figura~\ref{fig-ch12-dif-gauss} marcan también dónde cambia de signo la curvatura
+de cada campana, ya que la segunda derivada del perfil se anula en $x=\pm x_\mathrm{rms}$
+(\ref{chl-ch12-dif-gauss}). Entre los dos puntos, el perfil se curva hacia abajo y, por la
+ecuación~\ref{eq-ch12-dif-fick2}, la concentración disminuye allí. Fuera de ellos, el perfil se
+curva hacia arriba, y la concentración aumenta a medida que llegan moléculas del centro. Por eso la
+campana pierde altura en su parte central y la gana en sus flancos, y así es como se ensancha.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch12_02_gauss}{\val{s122-fig1-alt}}{\val{s122-fig1-long}}
+  \caption{Si el tiempo se multiplica por diez, la anchura de una capa que se difunde aumenta solo en un factor de
+  unos \val{s122-f1-wratio}, mientras su máximo baja. Las curvas dan la concentración del oxígeno
+  liberado como una capa delgada en $x=0$ en agua en reposo, relativa al máximo de la primera curva.
+  Corresponden a \SI{\val{s122-f1-t1}}{\second} (línea continua), \SI{\val{s122-f1-t2}}{\second}
+  (línea discontinua) y \SI{\val{s122-f1-t3}}{\second} (línea de trazo y punto). Se calculan con la
+  ecuación~\ref{eq-ch12-dif-gauss}, con un valor central que disminuye como $1/t^{1/2}$, para un
+  coeficiente de difusión de $\val{s122-DO2}\times10^{-9}\ \mathrm{m^2\,s^{-1}}$. Los puntos marcan
+  $x=\pm x_\mathrm{rms}$ en cada curva.}
+  \label{fig-ch12-dif-gauss}
+\end{figure}
+
+A veces se imagina que una capa que se difunde es un frente que avanza como una onda, sin nada más
+allá, pero el perfil no tiene ese borde, porque la gaussiana tiende a cero sin alcanzarlo
+nunca. A tres veces la anchura, $x=3x_\mathrm{rms}$, todavía conserva el \val{s122-g3-pct}\,\%
+de su valor máximo, de modo que siempre hay algunas moléculas muy por delante del grueso.
+
+\subsection{La distancia y la raíz cuadrada del tiempo}
+
+La raíz cuadrada del tiempo tiene un origen sencillo en el movimiento de las moléculas individuales.
+Una molécula en un líquido nunca está libre mucho tiempo, porque sus vecinas la empujan desde todos
+los lados, y su trayectoria cambia de dirección en casi cada paso. Modelamos este movimiento como un
+\term{camino aleatorio} (también caminata aleatoria o paseo aleatorio) en una dimensión. En cada
+intervalo de tiempo $\Delta t$, la molécula da un paso de longitud $l$ hacia delante o hacia atrás a
+lo largo de $x$, con igual probabilidad e independientemente de todos los pasos anteriores. Después
+de $N$ pasos (aquí $N$ cuenta pasos, no moléculas), su desplazamiento es la suma
+\[
+  x=s_1+s_2+\dots+s_N,
+\]
+donde cada $s_i$ vale $+l$ o $-l$.
+
+El desplazamiento promedio sobre muchas moléculas es cero, porque los pasos hacia delante y hacia
+atrás son igual de probables. El cuadrado del desplazamiento no lo es. Para dos pasos,
+\[
+  x^2=(s_1+s_2)^2=s_1^2+s_2^2+2s_1s_2,
+\]
+y del mismo modo el cuadrado de una suma de $N$ pasos da los $N$ cuadrados $s_i^2$, cada uno igual a
+$l^2$, más los términos cruzados $s_is_j$ con $i\neq j$. Un término cruzado vale $+l^2$ o $-l^2$ con
+igual probabilidad, de modo que el promedio de los términos cruzados es cero, y el
+\term{desplazamiento cuadrático medio}, escrito con corchetes angulares para el promedio sobre
+muchas moléculas, es
+\[
+  \langle x^2\rangle=Nl^2.
+\]
+
+La distancia típica al punto de partida, $\langle x^2\rangle^{1/2}=N^{1/2}l$, crece solo como la
+raíz cuadrada del número de pasos. Con $N=t/\Delta t$ pasos en el tiempo $t$,
+\begin{equation}
+  \langle x^2\rangle=\frac{l^2}{\Delta t}\,t=2Dt,
+  \label{eq-ch12-dif-msd}
+\end{equation}
+donde $D=l^2/(2\Delta t)$. El factor 2 se elige para que esta $D$ sea el coeficiente de difusión de
+las leyes de Fick, porque así la ecuación~\ref{eq-ch12-dif-msd} coincide con la anchura de la
+gaussiana, $x_\mathrm{rms}^2=2Dt$. La coincidencia no es casual, ya que la campana de la
+ecuación~\ref{eq-ch12-dif-gauss} es la distribución de los desplazamientos de muchos caminantes
+independientes que partieron juntos de $x=0$. El coeficiente de difusión reúne la longitud del paso
+y la duración del paso en un solo número medido. En tres dimensiones, los caminos independientes a
+lo largo de $x$, $y$ y $z$ se suman, y la distancia cuadrática media al punto de partida es
+$\langle r^2\rangle=\langle x^2\rangle+\langle y^2\rangle+\langle z^2\rangle$ ${}=6Dt$.
+
+Las propias moléculas del agua muestran lo lento que es el avance neto. Su coeficiente de
+autodifusión a \SI{\val{s122-c25}}{\degreeCelsius} es
+$\val{s122-Dw25}\times10^{-9}\ \mathrm{m^2\,s^{-1}}$, de modo que en un segundo una molécula de agua
+se desplaza $x_\mathrm{rms}=(2Dt)^{1/2}=\SI{\val{s122-w-rms}}{\micro\metre}$ a lo largo de una
+dirección dada. El coeficiente de autodifusión del nitrógeno gaseoso a \SI{\val{s122-gas-T}}{\kelvin}
+y \SI{\val{s122-gas-p}}{\bar} es aproximadamente \val{s122-gas-liq} veces el del agua
+(sección~\ref{sec-ch12-gases}). En un líquido, las moléculas tienen la misma distribución de
+velocidades que en un gas (sección~\ref{sec-ch01-speeds}), porque la distribución de velocidades de
+las moléculas clásicas solo depende de su masa y de la temperatura, no de las fuerzas entre ellas.
+En consecuencia, la ecuación~\ref{eq-ch01-spd-vmean} da para el agua una velocidad media de
+\SI{\val{s122-w-vmean}}{\metre\per\second} a \SI{\val{s122-T25r}}{\kelvin}. No asignamos al agua una
+longitud de paso. En un gas, el paso sería el camino libre medio de la
+sección~\ref{sec-ch01-speeds}, pero los empujones en un líquido no tienen un paso bien definido; el
+modelo solo necesita el cociente $l^2/\Delta t$, y la $D$ medida lo proporciona.
+
+\begin{misconception}
+\textit{Es tentador pensar que una molécula que se mueve a cientos de metros por segundo debe cruzar
+un centímetro de agua casi al instante.}
+La velocidad es real, pero la dirección cambia en casi cada paso, de modo que la molécula va y viene
+casi todo el tiempo. Su distancia al punto de partida no crece en proporción al tiempo, sino como la
+raíz cuadrada del tiempo, ecuación~\ref{eq-ch12-dif-msd}. Para el oxígeno en agua, con
+$D=\val{s122-DO2}\times10^{-9}\ \mathrm{m^2\,s^{-1}}$, el tiempo $t=x^2/(2D)$ es de unos
+\SI{\val{s122-o2-10um-ms}}{\milli\second} para cruzar los \SI{\val{s122-cell-um}}{\micro\metre} del
+tamaño de una célula, de unas \val{s122-o2-1cm-h}~horas para cruzar un centímetro y de unos
+\val{s122-o2-1m-yr}~años para cruzar un metro. En el primero de estos tiempos, una molécula de
+oxígeno, con una velocidad media de \SI{\val{s122-o2-vmean}}{\metre\per\second}, recorre una
+trayectoria de unos \SI{\val{s122-o2-path}}{\metre} de longitud, unas $10^{\val{s122-o2-path-e}}$
+veces la distancia que avanza. La difusión es, por tanto, rápida en distancias cortas e inútil en
+distancias largas.
+\end{misconception}
+
+\begin{example}{¿Cuánto tarda un neurotransmisor en cruzar una sinapsis?}
+\label{ex-ch12-dif-synapse}
+En una sinapsis química, una neurona libera el neurotransmisor glutamato en un espacio estrecho, la
+hendidura sináptica, y las moléculas se difunden hasta los receptores de la membrana de la célula
+siguiente. Las micrografías electrónicas dan alturas de la hendidura de entre \val{s122-ex-hlo} y
+\SI{\val{s122-ex-hhi}}{\nano\metre}, y dentro de la hendidura el glutamato se difunde con
+$D=\SI{\val{s122-ex-Dc-um}}{\micro\metre\squared\per\milli\second}$. Estime el tiempo que necesita
+una molécula de glutamato para cruzar una hendidura de \SI{\val{s122-ex-h}}{\nano\metre} de altura,
+el centro del intervalo medido, y los tiempos para los dos extremos del intervalo.
+
+\step{Método} Estimamos el tiempo en que la raíz del desplazamiento cuadrático medio a lo largo del eje que
+cruza la hendidura es igual a la altura de la hendidura. Por la ecuación~\ref{eq-ch12-dif-msd}, con
+$x$ igual a la altura, este tiempo es $t=x^2/(2D)$; un tiempo de llegada exacto dependería también de
+si las membranas absorben las moléculas o las reflejan.
+
+\step{Resolución} Primero hay que convertir el coeficiente de difusión a unidades del SI. Como
+$\SI{1}{\micro\metre\squared}=10^{-12}\ \mathrm{m^2}$ y
+$\SI{1}{\milli\second}=10^{-3}\ \mathrm{s}$, resulta
+$D=\val{s122-ex-Dc-m}\times10^{\val{s122-ex-Dc-e}}\ \mathrm{m^2\,s^{-1}}$. Con
+$x=\SI{\val{s122-ex-h}}{\nano\metre}$,
+$x^2=\val{s122-ex-x2-m}\times10^{\val{s122-ex-x2-e}}\ \mathrm{m^2}$, y
+\begin{eqchain*}
+  t=\frac{x^2}{2D}
+  &=\frac{\val{s122-ex-x2-m}\times10^{\val{s122-ex-x2-e}}\ \mathrm{m^2}}
+         {\val{s122-ex-2D-m}\times10^{\val{s122-ex-2D-e}}\ \mathrm{m^2\,s^{-1}}}\eqbreak
+  &=\val{s122-ex-t-m}\times10^{\val{s122-ex-t-e}}\ \mathrm{s},
+\end{eqchain*}
+es decir, \SI{\val{s122-ex-t-us}}{\micro\second}. Los mismos pasos dan
+\SI{\val{s122-ex-tlo-us}}{\micro\second} para \SI{\val{s122-ex-hlo}}{\nano\metre} y
+\SI{\val{s122-ex-thi-us}}{\micro\second} para \SI{\val{s122-ex-hhi}}{\nano\metre}. Como el tiempo
+crece con el cuadrado de la altura, el tiempo más largo es \val{s122-ex-tratio} veces el más corto,
+mientras que las alturas difieren solo en un factor de \val{s122-ex-hratio}.
+
+\vspace{4pt}
+\step{Ahora usted} En solución libre a \SI{\val{s122-c37g}}{\degreeCelsius}, el glutamato se difunde
+con $D\approx\SI{\val{s122-ex-Df-um}}{\micro\metre\squared\per\milli\second}$, un valor que es
+unas \val{s122-ex-ratio} veces el de dentro de la hendidura. ¿Cuánto tardaría en cruzar
+\SI{\val{s122-ex-h}}{\nano\metre}? [Resultado: $t=\SI{\val{s122-ex-tf-us}}{\micro\second}$]
+\end{example}
+
+La difusión lleva, por tanto, un neurotransmisor a través de la hendidura en menos de un
+microsegundo.
+
+\subsection{Cómo frena la viscosidad a una molécula}
+
+Una molécula que se difunde en un líquido recibe empujones al azar por el movimiento térmico y la
+frena el arrastre del líquido que la rodea. Una esfera de radio $r_\mathrm{A}$ que se mueve con
+velocidad $v$ en un líquido de viscosidad $\eta$ sufre una fuerza de arrastre igual a
+$6\pi\eta r_\mathrm{A}$ multiplicado por $v$, siempre que el líquido se adhiera a su superficie. Al
+equilibrar el empuje aleatorio del movimiento térmico, cuya intensidad está fijada por $k_\mathrm{B}T$, con este
+arrastre se obtiene la \term{relación de Stokes-Einstein} (también ecuación de Stokes-Einstein),
+\begin{equation}
+  D=\frac{k_\mathrm{B}T}{6\pi\eta r_\mathrm{A}},
+  \label{eq-ch12-dif-se}
+\end{equation}
+que damos sin deducción. La relación vincula la difusión con la fricción. Una fuerza constante
+arrastra la esfera a través del líquido con una velocidad de deriva igual a la fuerza dividida entre
+$6\pi\eta r_\mathrm{A}$, de modo que $1/(6\pi\eta r_\mathrm{A})$ mide la facilidad con que se mueve
+la esfera. El mismo líquido que se opone a un tirón constante proporciona también los golpes
+aleatorios del movimiento térmico, y el coeficiente de difusión es esta facilidad de movimiento
+multiplicada por la energía térmica $k_\mathrm{B}T$.
+
+El radio que se obtiene con esta relación a partir de un coeficiente de difusión medido es el
+\term{radio hidrodinámico} de la molécula. La relación trata el líquido como un fluido continuo
+alrededor de la esfera, de modo que supone una esfera mucho mayor que las moléculas del solvente.
+Dice que una molécula se difunde más deprisa en un líquido más caliente o menos viscoso, y más
+despacio cuanto más grande es. La dependencia del tamaño es débil, porque $D$ disminuye solo como
+$1/r_\mathrm{A}$; una molécula con ocho veces el volumen de otra tiene un coeficiente de difusión igual a la mitad.
+
+La propia agua pone a prueba la relación en su límite, porque sus moléculas no son mayores que sus
+vecinas. Con el coeficiente de autodifusión a \SI{\val{s122-c25}}{\degreeCelsius} y la viscosidad a
+\SI{\val{s122-T25r}}{\kelvin}, $\eta=\SI{\val{s122-eta25}}{\milli\pascal\second}$, la
+ecuación~\ref{eq-ch12-dif-se} da
+$r_\mathrm{A}=k_\mathrm{B}T/(6\pi\eta D)=\SI{\val{s122-se-rw}}{\nano\metre}$, donde A es ahora una
+molécula de agua. Un litro de agua líquida contiene \SI{\val{s122-se-rho}}{\mole}, es decir,
+$\val{s122-se-rho}\,N_\mathrm{A}$ moléculas, de modo que a cada molécula le corresponde una parte
+$V$ del volumen, \SI{\val{s122-se-vmol}}{\nano\metre\cubed}, el volumen de una esfera de radio
+$(3V/(4\pi))^{1/3}=\SI{\val{s122-se-rvol}}{\nano\metre}$. Ese volumen incluye los huecos entre las
+moléculas, de modo que una molécula de agua es algo menor que \SI{\val{s122-se-rvol}}{\nano\metre},
+pero no tan pequeña como el radio de Stokes-Einstein.
+
+Si el líquido se desliza a lo largo de la superficie en lugar de adherirse a ella, el factor $6\pi$
+pasa a ser $4\pi$, y el radio resulta \SI{\val{s122-se-rw-slip}}{\nano\metre}, más o menos el tamaño
+de la molécula. La forma con deslizamiento se ajusta, por tanto, mejor al agua que la forma con
+adherencia, que supone una esfera mucho mayor que sus vecinas. Para las proteínas, muchas veces
+mayores que las moléculas de agua, la forma con adherencia es la manera habitual de asignar un
+tamaño a partir de un coeficiente de difusión medido (\ref{prc-ch12-dif-gfp}).
+
+Al calentar un líquido, su viscosidad cambia en el sentido opuesto a la de un gas. Un gas se
+vuelve más viscoso al calentarse (sección~\ref{sec-ch12-gases}), mientras que la viscosidad del
+agua líquida baja al calentarla: a \SI{\val{s122-v-Tlo}}{\kelvin} vale
+\SI{\val{s122-v-etalo}}{\milli\pascal\second}, y a \SI{\val{s122-v-Thi}}{\kelvin} vale solo
+\SI{\val{s122-v-etahi}}{\milli\pascal\second}, de modo que se divide entre \val{s122-v-ratio}. En un gas, las moléculas transportan el momento a lo largo de un camino libre, y
+las moléculas más rápidas lo transportan con más eficacia. En un líquido no hay camino libre; una
+molécula solo avanza cuando se abre paso entre sus vecinas, y probablemente esos movimientos se
+vuelven más frecuentes a medida que el líquido se calienta. Por eso el coeficiente de difusión de un
+soluto aumenta de forma pronunciada con la temperatura, a través tanto de la $T$ como de la $\eta$
+de la ecuación~\ref{eq-ch12-dif-se}.
+
+La autodifusión medida del agua muestra lo bien que se cumple esta dependencia de la temperatura,
+aunque el radio resultó demasiado pequeño. Entre \SI{\val{s122-c25}}{\degreeCelsius} y
+\SI{\val{s122-c30}}{\degreeCelsius}, $D$ aumenta de $\val{s122-Dw25}\times10^{-9}$ a
+$\val{s122-Dw30}\times10^{-9}\ \mathrm{m^2\,s^{-1}}$, en un factor de \val{s122-se-meas}. A radio
+constante, la ecuación~\ref{eq-ch12-dif-se} predice $D\propto T/\eta$. El cociente de las
+temperaturas termodinámicas aporta un factor de \val{s122-se-Tr}, y el cociente de las viscosidades,
+interpolado linealmente en $\ln\eta$ entre los valores tabulados, un factor de \val{s122-se-er}.
+Juntos predicen \val{s122-se-pred}, en buena concordancia con el valor medido, \val{s122-se-meas}, y
+casi todo el aumento procede de la viscosidad.
+
+\subsection{Cuando el encuentro es la etapa lenta}
+
+Una reacción que tiene éxito en casi todos los encuentros está limitada por la velocidad con que sus
+reactivos se difunden uno hacia el otro (sección~\ref{sec-ch11-collisions}), y las leyes de Fick
+permiten calcular ese límite. Imaginemos una molécula B que reacciona con toda molécula A que la
+toca. Las moléculas A se difunden hacia ella desde una solución de concentración $[\mathrm{A}]$, y
+las que llegan a la distancia de contacto, $d_\mathrm{AB}=r_\mathrm{A}+r_\mathrm{B}$, se consumen.
+La concentración de A cerca de B baja, por tanto, y se establece un flujo estacionario de A hacia B.
+La primera ley de Fick, aplicada alrededor de una esfera en tres dimensiones, da este flujo total
+hacia la esfera de contacto como $4\pi d_\mathrm{AB}D_\mathrm{AB}[\mathrm{A}]$, una cantidad de A
+por unidad de tiempo, no por unidad de área como una densidad de flujo.
+
+En lugar de deducir este resultado, lo esbozamos. En el estado estacionario, la misma cantidad de A
+debe cruzar cada segundo cada capa esférica alrededor de B. El área de una capa crece como el
+cuadrado de su radio, de modo que el gradiente debe debilitarse como el inverso del cuadrado de la
+distancia a B. Una estimación aproximada da ya la forma del resultado. Cerca de B, la concentración
+sube de cero a aproximadamente $[\mathrm{A}]$ en una distancia comparable a $d_\mathrm{AB}$, de modo
+que el flujo es aproximadamente el área $4\pi d_\mathrm{AB}^2$ multiplicada por $D_\mathrm{AB}$ y
+por el gradiente $[\mathrm{A}]/d_\mathrm{AB}$, es decir, $4\pi d_\mathrm{AB}D_\mathrm{AB}[\mathrm{A}]$.
+Al sumar el cambio de concentración desde el contacto hasta una gran distancia se ve que esta
+estimación es exacta. El flujo hacia un blanco mayor crece, por tanto, en proporción a su radio, no a su
+área.
+
+La distancia de contacto es el diámetro del par de la sección~\ref{sec-ch11-collisions}, escrito con
+radios. Como B también se difunde, lo que cuenta es el movimiento relativo de ambas, y su
+coeficiente de difusión es $D_\mathrm{AB}=D_\mathrm{A}+D_\mathrm{B}$. Los dos coeficientes se suman
+porque la separación entre dos caminantes independientes cumple
+$\langle(x_\mathrm{A}-x_\mathrm{B})^2\rangle$
+${}=\langle x_\mathrm{A}^2\rangle+\langle x_\mathrm{B}^2\rangle$
+${}=2(D_\mathrm{A}+D_\mathrm{B})t$, ya que el promedio del término cruzado es cero, como en el camino
+aleatorio.
+
+Al multiplicar el flujo total hacia una molécula B por el número de moléculas B por unidad de volumen,
+$N_\mathrm{A}[\mathrm{B}]$, se obtiene la velocidad de los encuentros,
+$4\pi d_\mathrm{AB}D_\mathrm{AB}N_\mathrm{A}[\mathrm{A}][\mathrm{B}]$, una cantidad por unidad de
+volumen y de tiempo. La constante de velocidad de los encuentros es, en consecuencia,
+\begin{equation}
+  k_\mathrm{d}=4\pi d_\mathrm{AB}D_\mathrm{AB}N_\mathrm{A},
+  \label{eq-ch12-dif-smol}
+\end{equation}
+en $\mathrm{m^3\,mol^{-1}\,s^{-1}}$ cuando $d_\mathrm{AB}$ está en metros y $D_\mathrm{AB}$ en
+$\mathrm{m^2\,s^{-1}}$. Es la \term{constante de velocidad controlada por difusión}, y una reacción
+cuya velocidad, $k_\mathrm{d}[\mathrm{A}][\mathrm{B}]$, está fijada por ella es una
+\term{reacción limitada por el encuentro}, el caso que la sección~\ref{sec-ch11-collisions} llamó
+control por difusión.
+
+Para dos moléculas del mismo radio, $r_\mathrm{B}=r_\mathrm{A}$, la relación de Stokes-Einstein da a
+cada una el coeficiente de difusión $k_\mathrm{B}T/(6\pi\eta r_\mathrm{A})$, de modo que
+$D_\mathrm{AB}=2k_\mathrm{B}T/(6\pi\eta r_\mathrm{A})$ ${}=k_\mathrm{B}T/(3\pi\eta r_\mathrm{A})$, y
+la distancia de contacto es $d_\mathrm{AB}=2r_\mathrm{A}$. Al introducir ambas expresiones en la
+ecuación~\ref{eq-ch12-dif-smol},
+\begin{align}
+  k_\mathrm{d}&=4\pi\times2r_\mathrm{A}\times\frac{k_\mathrm{B}N_\mathrm{A}T}{3\pi\eta r_\mathrm{A}}\notag\\
+  &=\frac{8k_\mathrm{B}N_\mathrm{A}T}{3\eta}\notag\\
+  &=\frac{8RT}{3\eta},
+  \label{eq-ch12-dif-kd}
+\end{align}
+porque $\pi$ y $r_\mathrm{A}$ se simplifican y $k_\mathrm{B}N_\mathrm{A}=R$. El radio ha desaparecido.
+Una molécula mayor se difunde más despacio, pero ofrece un blanco mayor, y los dos efectos se
+compensan exactamente, de modo que solo quedan la temperatura y la viscosidad del solvente.
+
+En agua a \SI{\val{s122-c25}}{\degreeCelsius}, con $RT=\SI{\val{s122-kd-RT}}{\joule\per\mole}$ y
+$\eta=\val{s122-eta25-4}\times10^{-4}\ \mathrm{Pa\,s}$,
+\begin{eqchain*}
+  k_\mathrm{d}&=\frac{8\times\SI{\val{s122-kd-RT}}{\joule\per\mole}}
+                 {3\times\val{s122-eta25-4}\times10^{-4}\ \mathrm{Pa\,s}}\eqbreak
+  &=\val{s122-kd-m3-m}\times10^{\val{s122-kd-m3-e}}\ \mathrm{m^3\,mol^{-1}\,s^{-1}},
+\end{eqchain*}
+ya que un pascal segundo es un $\mathrm{J\,m^{-3}\,s}$. Multiplicado por
+$10^3\ \mathrm{L\,m^{-3}}$, el resultado es
+$k_\mathrm{d}=\val{s122-kd25-m}\times10^{\val{s122-kd25-e}}\ \mathrm{L\,mol^{-1}\,s^{-1}}$, el techo
+citado en la sección~\ref{sec-ch11-collisions}. Una reacción entre moléculas neutras de tamaño
+parecido que no tiene ninguna barrera está limitada entonces no por su química, sino por la velocidad
+con que sus reactivos se encuentran. A \SI{\val{s122-c37}}{\degreeCelsius}
+(\SI{\val{s122-T37}}{\kelvin}), el agua es menos viscosa, y $k_\mathrm{d}$ es mayor
+(\ref{prc-ch12-dif-body}).
+
+El techo se entiende mejor si se convierte en el tiempo de espera entre encuentros. En una solución
+con $[\mathrm{A}]=\SI{\val{s122-kd-A}}{\milli\mole\per\litre}$, una molécula B se encuentra con
+moléculas A con la frecuencia
+$k_\mathrm{d}[\mathrm{A}]=\val{s122-kd-kA-m}\times10^{\val{s122-kd-kA-e}}\ \mathrm{s^{-1}}$, la
+constante de velocidad de pseudoprimer orden de la sección~\ref{sec-ch10-rates} con A en exceso. Si
+todos los encuentros reaccionan, una molécula B sobrevive durante $1/(k_\mathrm{d}[\mathrm{A}])$, en
+promedio unos \SI{\val{s122-kd-tau-us}}{\micro\second}, antes de encontrarse con su primera A.
+
+Dos constantes de velocidad medidas, una por encima del techo y otra por debajo, muestran lo que
+significa. La recombinación $\mathrm{H^+}+\mathrm{OH^-}\rightarrow\mathrm{H_2O}$, con
+$k=\val{s122-hoh-m}\times10^{\val{s122-hoh-e}}\ \mathrm{L\,mol^{-1}\,s^{-1}}$ a
+\SI{\val{s122-c25}}{\degreeCelsius} (sección~\ref{sec-ch10-sequence}), es más rápida que el techo: su
+constante es \val{s122-hoh-ratio} veces $k_\mathrm{d}$. La explicación aceptada tiene dos partes.
+Las cargas opuestas se atraen ya antes del contacto, y los dos iones se mueven en el agua más deprisa
+de lo que permite la difusión ordinaria, porque los protones pasan a lo largo de cadenas de moléculas
+de agua unidas por enlaces de hidrógeno. La enzima anhidrasa carbónica~II, en cambio, tiene un
+cociente
+$k_\mathrm{cat}/K_\mathrm{M}=\val{s122-ca-m}\times10^{\val{s122-ca-e}}\ \mathrm{L\,mol^{-1}\,s^{-1}}$
+(sección~\ref{sec-ch11-catalysis}), aproximadamente $k_\mathrm{d}$ dividida entre
+\val{s122-ca-ratio}. Solo
+una pequeña parte de la superficie de la enzima, su sitio activo, conduce a la reacción, lo que
+probablemente desperdicia la mayoría de los encuentros.
+
+El resultado sencillo $8RT/(3\eta)$ se basa en la forma con adherencia de la relación de
+Stokes-Einstein y tiene sus propios límites; la forma con deslizamiento, que se ajusta mejor al
+agua, lo aumentaría en un factor de \val{s122-kd-slip}. Los reactivos de tamaño distinto se
+encuentran más deprisa (\ref{chl-ch12-dif-unequal}). Las cargas aumentan la velocidad de los
+encuentros cuando se atraen, como en el caso de $\mathrm{H^+}$ y $\mathrm{OH^-}$, y la reducen
+cuando se repelen.
+
+\subsection{Difusión dentro de una célula}
+
+La ley del cuadrado marca el ritmo de la vida dentro de una célula. La proteína verde fluorescente
+(GFP, del inglés \en{green fluorescent protein}), una proteína de unos \val{s122-gfp-kda}~kDa que
+emite luz verde y se usa para marcar otras proteínas en células vivas, se difunde en solución salina
+con $D=\val{s122-DGFP}\times10^{-11}\ \mathrm{m^2\,s^{-1}}$
+(\SI{\val{s122-DGFP-um}}{\micro\metre\squared\per\second}). El valor se obtuvo blanqueando con un
+láser la fluorescencia de una pequeña zona y midiendo con qué velocidad volvían a entrar por difusión
+las moléculas no blanqueadas, un uso directo de la expansión que describe la segunda ley de Fick.
+Para cruzar una célula de \SI{\val{s122-cell-um}}{\micro\metre} de anchura, un tamaño que elegimos
+como típico, la GFP necesita $t=x^2/(2D)$, unos \SI{\val{s122-gfp-tw}}{\second}.
+
+En el citoplasma de células en cultivo, la misma medición dio una difusión más lenta en un factor de
+\val{s122-cyto}, de modo que $D\approx\val{s122-gfp-Dcyt}\times10^{-11}\ \mathrm{m^2\,s^{-1}}$ y el
+cruce dura unos \SI{\val{s122-gfp-tc}}{\second}. Ese factor se midió en un solo tipo de célula, con
+la GFP como sonda, y otras células y otras proteínas pueden diferir. El oxígeno, una molécula mucho
+más pequeña, se difunde en agua con un coeficiente de difusión \val{s122-o2-gfp} veces el de la
+GFP y, como mostró el
+recuadro “Idea errónea frecuente”, cruza la misma distancia en decenas de milisegundos.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch12_02_times}{\val{s122-fig2-alt}}{\val{s122-fig2-long}}
+  \caption{El tiempo de difusión crece con el cuadrado de la distancia, de modo que cruzar una
+  sinapsis lleva menos de un microsegundo, cruzar una célula entre milisegundos y segundos, y cruzar
+  un centímetro, horas. La gráfica da el tiempo $t=x^2/(2D)$, calculado a partir de coeficientes de
+  difusión medidos. La línea continua corresponde al glutamato en la hendidura sináptica, con un
+  círculo en la altura de la hendidura, \SI{\val{s122-ex-h}}{\nano\metre}. La línea discontinua
+  corresponde al oxígeno en agua a \SI{\val{s122-c25}}{\degreeCelsius}, con cuadrados en
+  \SI{\val{s122-cell-um}}{\micro\metre} y en \SI{\val{s122-cm}}{\centi\metre}. La línea de trazo y
+  punto corresponde a la GFP en el citoplasma, con un triángulo en
+  \SI{\val{s122-cell-um}}{\micro\metre}. Su coeficiente es el valor en solución salina dividido entre
+  \val{s122-cyto}. Las líneas punteadas marcan \SI{\val{s122-f2-guide}}{\micro\second},
+  \SI{\val{s122-f2-guide}}{\second}, \SI{\val{s122-f2-guide}}{\hour} y un año.}
+  \label{fig-ch12-dif-times}
+\end{figure}
+
+Estos tiempos quedan en una misma escala en la figura~\ref{fig-ch12-dif-times}, junto con el cruce
+de la hendidura sináptica. Como todas las rectas tienen pendiente 2 en ejes logarítmicos, multiplicar
+la distancia por diez multiplica el tiempo por cien, sea cual sea la molécula. Una célula puede
+confiar en la difusión para mover moléculas en su interior, a lo largo de micrómetros, en tiempos de
+milisegundos a segundos. A lo largo de milímetros no puede, y los organismos más grandes mueven sus
+moléculas, en cambio, mediante un flujo.
+
+\begin{practice}{Por qué el oxígeno necesita el torrente sanguíneo}
+La mayoría de las células de un animal consumen oxígeno, y la difusión, por sí sola, lo aporta
+deprisa únicamente a distancias cortas. Usamos el coeficiente de difusión del oxígeno en agua,
+$\val{s122-DO2}\times10^{-9}\ \mathrm{m^2\,s^{-1}}$; los valores en los tejidos son distintos y no
+se usan aquí. Para dos distancias elegidas como ilustración, $t=x^2/(2D)$ da unos
+\SI{\val{s122-ip-100um-s}}{\second} para recorrer \SI{\val{s122-ip-x1-um}}{\micro\metre} y unos
+\val{s122-ip-1mm-min}~minutos para recorrer \SI{\val{s122-ip-x2-mm}}{\milli\metre}. Las células del
+camino también consumen parte del oxígeno, de modo que llega menos a una célula lejana. Un
+organismo pequeño, de solo unas pocas capas de células de espesor, puede vivir de la difusión desde
+su superficie. En un animal grande, en cambio, la mayoría de las células deben estar cerca de un
+capilar, y la difusión solo cubre este último tramo. En las largas distancias desde los pulmones
+hasta los capilares, la sangre transporta el oxígeno mediante un flujo, un transporte cuyo tiempo
+crece solo en proporción a la distancia y no con su cuadrado.
+\end{practice}

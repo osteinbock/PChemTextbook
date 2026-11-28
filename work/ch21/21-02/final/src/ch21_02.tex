@@ -1,0 +1,425 @@
+% Section 21.2 Representations and character tables (Chapters 21-22 wave, writer draft
+% 2026-11-15). Every number comes from compute/ch21/ch21_02.py through \val{s212-...}; the two
+% character tables are generated and checked there. Matrix entries 0 and +-1 of the operations
+% are typed: they restate the effect of each operation (x -> -x and so on), which the script
+% asserts for the same matrices. The header cells of the two character tables are set as text
+% (italic letters, Unicode sigma, \textsubscript), not math: a header cell that holds only math
+% fails axe's empty-table-header rule (no text node), 2026-11-15.
+\section{Representations and character tables}\label{sec-ch21-characters}
+\keyidea{Each symmetry operation acts on orbitals or displacements as a matrix; the traces of
+those matrices, the characters, sort everything a molecule has into a few symmetry species listed
+in the character table.}
+Section~\ref{sec-ch20-hybrids} named water's valence orbitals $1\mathrm{b}_1$, $3\mathrm{a}_1$,
+$1\mathrm{b}_2$ and $2\mathrm{a}_1$. These names come from the rows of a table with
+\val{s212-c2v-h-word} columns, one for each symmetry operation of the molecule
+(Section~\ref{sec-ch21-pointgroups}). Each row records how something behaves under the
+\val{s212-c2v-h-word} operations, with $\val{s212-c2v-a1-e}$ where it is left unchanged and
+$\val{s212-c2v-b1-c2}$ where its sign is reversed. Every orbital of water falls into one of
+\val{s212-c2v-nclass-word} such rows, and any other function of the coordinates, or displacement of
+its atoms, is a sum of pieces that do.
+
+The HOMO $1\mathrm{b}_1$, for instance, belongs to the row $\mathrm{B}_1$ because of its shape. The
+half turn $C_2$ reverses it, and so does reflection through the plane of the molecule. The identity
+and the reflection through the perpendicular plane leave it as it was. The table that lists such
+rows follows from the operations alone.
+
+Behind the table lies the fact that each symmetry operation turns a set of orbitals or
+displacements into combinations of the same set. A matrix records how it does so. The sum of the
+diagonal entries of that matrix, one number per operation, is all that the labels need. These
+numbers, the characters, sort every function into a few kinds called symmetry species, or into a
+sum of them. The
+character table of a group lists its species once and for all. A single formula then finds the
+species in any set of functions, and for the three 2p orbitals of oxygen it returns the letters of
+the names in Section~\ref{sec-ch20-hybrids}.
+
+\subsection{Operations as matrices}
+
+We begin with the three 2p orbitals of oxygen, each of which is a radial function times $x$, $y$ or
+$z$ (Eq.~\ref{eq-ch17-orb-real}). An operation accordingly changes each orbital exactly as it
+changes the coordinate. Section~\ref{sec-ch21-pointgroups} placed the $C_2$ axis of water along
+$z$ and the molecule in the $yz$ plane, so that $x$ stands perpendicular to the molecule. The
+mirror plane $\sigma_\mathrm{v}(xz)$ is then perpendicular to the molecule, and
+$\sigma_\mathrm{v}'(yz)$ is the molecular plane itself. Note that some books put the molecule in
+the $xz$ plane instead, which exchanges the labels $\mathrm{b}_1$ and $\mathrm{b}_2$; this book
+follows the choice that gives the labels of Section~\ref{sec-ch20-hybrids} and of the program Psi4
+(Section~\ref{sec-ch20-hartreefock}).
+
+Figure~\ref{fig-ch21-chr-porbitals} shows what each operation does to the three orbitals. The half
+turn $C_2$ carries the positive lobe of $\mathrm{p}_y$ to the left, where the negative lobe was.
+It also carries the front lobe of $\mathrm{p}_x$ to the back, so both orbitals reverse their sign.
+The orbital $\mathrm{p}_z$ lies along the axis and stays as it was. The plane
+$\sigma_\mathrm{v}(xz)$ swaps the two lobes of $\mathrm{p}_y$ and leaves the other two orbitals
+alone, and the molecular plane does the same to $\mathrm{p}_x$. No operation turns one of these
+orbitals into another, so each is either kept or reversed.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch21_02_porbitals}{\val{s212-fig-alt}}{\val{s212-fig-long}}
+  \caption{Each operation of water either keeps each of oxygen's 2p orbitals or reverses its sign.
+  Schematic, not to scale. The page is the molecular plane, $yz$, with the $C_2$ axis dotted and
+  $x$ pointing out of the page; shaded lobes are positive. Each cell gives the factor by which the
+  operation at the head of its column multiplies the orbital of its row, and each column is the
+  diagonal of that operation's matrix.}
+  \label{fig-ch21-chr-porbitals}
+\end{figure}
+
+A matrix records these effects in a form that still works when an operation mixes orbitals. A p
+orbital that points along a unit vector with the components $a_x$, $a_y$ and $a_z$ is
+$a_x\mathrm{p}_x+a_y\mathrm{p}_y+a_z\mathrm{p}_z$ (Section~\ref{sec-ch20-hybrids}). An operation
+moves its lobes as it would move an arrow. The half turn, for example, sends the components to
+$-a_x$, $-a_y$ and $a_z$. A $3\times3$ matrix produces them from the column of the old components,
+with each row multiplied into the column as in Section~\ref{sec-ch20-huckel},
+\begin{align*}
+  &\begin{pmatrix}-a_x\\ -a_y\\ a_z\end{pmatrix}\\
+  &\quad=\begin{pmatrix}-1&0&0\\ 0&-1&0\\ 0&0&1\end{pmatrix}
+  \begin{pmatrix}a_x\\ a_y\\ a_z\end{pmatrix}.
+\end{align*}
+
+The square matrix in this equation is the \term{matrix representative} $\vect{D}(C_2)$ of the
+operation. The functions it acts on, here
+$\mathrm{p}_x$, $\mathrm{p}_y$ and $\mathrm{p}_z$, are the \term{basis}. The diagonal of
+$\vect{D}(C_2)$ holds the $C_2$ column of Figure~\ref{fig-ch21-chr-porbitals}, and the same is
+true of the other three operations. The matrix of the identity has ones on its diagonal, and each
+reflection has a single $-1$ there, in the place of the orbital it reverses. All four matrices are
+diagonal, because no operation mixes the three orbitals.
+
+Two operations in a row correspond to the product of their matrices. A reflection through
+$\sigma_\mathrm{v}(xz)$ followed by the half turn has the same effect as the reflection through the
+molecular plane alone, $C_2\sigma_\mathrm{v}(xz)=\sigma_\mathrm{v}'(yz)$
+(Section~\ref{sec-ch21-pointgroups}). The matrices multiply in the same way,
+\begin{align*}
+  &\vect{D}(C_2)\,\vect{D}(\sigma_\mathrm{v}(xz))\\
+  &=\begin{pmatrix}-1&0&0\\ 0&-1&0\\ 0&0&1\end{pmatrix}
+    \begin{pmatrix}1&0&0\\ 0&-1&0\\ 0&0&1\end{pmatrix}\\
+  &=\begin{pmatrix}-1&0&0\\ 0&1&0\\ 0&0&1\end{pmatrix}
+    =\vect{D}(\sigma_\mathrm{v}'(yz)).
+\end{align*}
+
+\begin{mathnote}
+To multiply two square matrices, we take each column of the right-hand one in turn and multiply the
+left-hand matrix into it (Section~\ref{sec-ch20-huckel}). The entry in row $j$ and column $k$ of
+the product is then row $j$ of the left matrix times column $k$ of the right one, entry by entry,
+summed. The right-hand matrix acts first, as the right-hand operation does in a product of
+operations. For diagonal matrices, such as water's, the rule reduces to multiplying matching
+diagonal entries, and the order makes no difference; in general it does, as ammonia's matrices show
+(\ref{prc-ch21-chr-product}).
+\end{mathnote}
+
+A set of matrices, one for each operation of a group, that multiply exactly as the operations do is
+a \term{representation} of the group. The three 2p orbitals of oxygen give a representation of
+$C_{2\mathrm{v}}$ that we call $\Gamma_{2\mathrm{p}}$. Nothing in the definition requires the
+matrices to be diagonal. Another basis, or a molecule whose operations carry one function into
+another, gives matrices with entries off the diagonal. These carry the same information in a less
+tidy form.
+
+\subsection{Keeping only the trace}
+
+A matrix of nine entries says more than we need to sort orbitals. The sum of its diagonal entries,
+from the top left to the bottom right, is its trace, and the trace is enough. The trace of a matrix representative is the \term{character} of the
+operation in that representation,
+\begin{equation}
+  \chi(R)=\sum_k D_{kk}(R),
+  \label{eq-ch21-chr-trace}
+\end{equation}
+where $R$ stands for any operation of the group and $D_{kk}(R)$ is the $k$th entry on the diagonal
+of its matrix. Adding down the columns of Figure~\ref{fig-ch21-chr-porbitals}, we find the
+characters of $\Gamma_{2\mathrm{p}}$. They are $\val{s212-g2p-e}$ for $E$, $\val{s212-g2p-c2}$ for
+$C_2$, and $\val{s212-g2p-sxz}$ for each of the two planes. The character of the identity is
+always the number of functions in the basis, since the matrix of $E$ has ones along its diagonal.
+
+\begin{mathnote}
+The trace of a square matrix does not change when the basis is replaced by another one made from
+it. Such a change multiplies the matrix $\vect{D}$ by a matrix $\vect{M}$ on one side and by its
+inverse $\vect{M}^{-1}$ on the other; the inverse undoes what $\vect{M}$ does, so that
+$\vect{M}\vect{M}^{-1}$ is the unit matrix $\mathbf{1}$ of Section~\ref{sec-ch20-huckel}. The trace of a product $\vect{P}\vect{Q}$ equals that of
+$\vect{Q}\vect{P}$, so the trace of $\vect{M}^{-1}(\vect{D}\vect{M})$ equals that of
+$\vect{D}\vect{M}\vect{M}^{-1}=\vect{D}$.
+\end{mathnote}
+
+A second basis for oxygen's orbitals shows the rule at work. We keep $\mathrm{p}_x$ and replace
+$\mathrm{p}_y$ and $\mathrm{p}_z$ by two p orbitals that point along the two O--H bonds. The half
+turn now swaps the two bond orbitals, and its matrix,
+\[
+  \vect{D}'(C_2)=\begin{pmatrix}-1&0&0\\ 0&0&1\\ 0&1&0\end{pmatrix},
+\]
+is no longer diagonal. Its trace, however, is still $\val{s212-alt-c2-tr}$. Accordingly, one
+number per operation describes the representation whichever basis we choose. This is why the characters,
+and not the matrices, are what a character table collects.
+
+Operations that belong together in a group share their characters as well. Ammonia, of point group
+$C_{3\mathrm{v}}$, has three vertical mirror planes, one through each N--H bond. Turning the
+molecule by a third of a revolution carries each plane onto the next, so the three reflections are
+the same operation seen from axes turned by $C_3$. Operations that turn into one another when the
+axes are relabeled by another operation of the group form a \term{class}, and all members of a
+class have the same character in any representation. In $C_{3\mathrm{v}}$ the three reflections
+form one class, and the rotations by \SI{\val{s212-qe-ang}}{\degree} and
+\SI{\val{s212-sv2-ang}}{\degree} form another, because a reflection reverses the sense of a
+rotation. In $C_{2\mathrm{v}}$, by contrast, every operation is a class of its own.
+
+The rotation $C_3$ is also the first operation we meet that turns one function into a combination
+of two. Turning a point by the angle $\theta$ about the $z$ axis moves it from $(x,\ y)$ to
+$(x\cos\theta-y\sin\theta,\ x\sin\theta+y\cos\theta)$ and leaves its height $z$ alone. A sketch of
+the unit circle checks the formula, because the point $(1,\ 0)$ moves to
+$(\cos\theta,\ \sin\theta)$ and the point $(0,\ 1)$ to $(-\sin\theta,\ \cos\theta)$, and any other
+point is a sum of multiples of these two. Each new
+coordinate depends on both old ones, so the matrix of the rotation has entries off its diagonal.
+
+\begin{quick}
+The rotation $C_3$ of ammonia turns every point by \SI{\val{s212-qe-ang}}{\degree} about the $z$
+axis. With $\cos\SI{\val{s212-qe-ang}}{\degree}=\val{s212-qe-cos}$ and
+$\sin\SI{\val{s212-qe-ang}}{\degree}=\val{s212-qe-sin}$, its matrix acting on the column $(x,y,z)$ is
+\[
+  \vect{D}(C_3)=\begin{pmatrix}\val{s212-qe-cos}&-\val{s212-qe-sin}&0\\
+    \val{s212-qe-sin}&\val{s212-qe-cos}&0\\ 0&0&1\end{pmatrix},
+\]
+and its character is $\chi(C_3)=\val{s212-qe-cos}+(\val{s212-qe-cos})+1$
+${}=\val{s212-qe-trace}$.
+\end{quick}
+
+\subsection{Reading a character table}
+
+The diagonal matrices of $\Gamma_{2\mathrm{p}}$ fall apart into three $1\times1$ pieces, one per
+orbital, and each piece is a representation of its own. The orbital $\mathrm{p}_x$ alone, for example,
+has the characters $\val{s212-c2v-b1-e}$, $\val{s212-c2v-b1-c2}$, $\val{s212-c2v-b1-sxz}$ and
+$\val{s212-c2v-b1-syz}$, the first row of Figure~\ref{fig-ch21-chr-porbitals}. A representation
+that no change of basis can split into smaller ones is an \term{irreducible representation}. One
+that can be split, like $\Gamma_{2\mathrm{p}}$, is a \term{reducible representation}. Each
+irreducible representation of a group is a \term{symmetry species}, and the
+\term{character table} of the group lists the characters of all its species, one row each.
+Tables~\ref{tab-ch21-chr-c2v} and~\ref{tab-ch21-chr-c3v} are the tables of $C_{2\mathrm{v}}$ and
+$C_{3\mathrm{v}}$, the point groups of water and ammonia.
+
+\begin{table}[!tb]
+  \centering
+  \caption{Water's symmetry allows \val{s212-c2v-nclass-word} symmetry species, and every function
+  of $x$, $y$ and $z$ is one of them or a sum of them. Character table of $C_{2\mathrm{v}}$, with
+  $z$ along the $C_2$ axis and the molecule in the $yz$ plane, generated from the matrices of the
+  \val{s212-c2v-h-word} operations and checked for orthogonality; the last column lists linear
+  functions and rotations of each species, and the note lists quadratic functions.}
+  \label{tab-ch21-chr-c2v}
+  \tablefont
+  \begin{tabular}{@{}lrrrrl@{}}
+    \toprule
+    \textit{C}\textsubscript{2v} & \textit{E} & \textit{C}\textsubscript{2}
+      & \textit{σ}\textsubscript{v}(\textit{xz}) & \textit{σ}$'_\mathrm{v}$(\textit{yz})
+      & Linear, rotations\\
+    \midrule
+    $\mathrm{A}_1$ & $\val{s212-c2v-a1-e}$ & $\val{s212-c2v-a1-c2}$ & $\val{s212-c2v-a1-sxz}$
+      & $\val{s212-c2v-a1-syz}$ & \val{s212-c2v-a1-lin}\\
+    $\mathrm{A}_2$ & $\val{s212-c2v-a2-e}$ & $\val{s212-c2v-a2-c2}$ & $\val{s212-c2v-a2-sxz}$
+      & $\val{s212-c2v-a2-syz}$ & \val{s212-c2v-a2-lin}\\
+    $\mathrm{B}_1$ & $\val{s212-c2v-b1-e}$ & $\val{s212-c2v-b1-c2}$ & $\val{s212-c2v-b1-sxz}$
+      & $\val{s212-c2v-b1-syz}$ & \val{s212-c2v-b1-lin}\\
+    $\mathrm{B}_2$ & $\val{s212-c2v-b2-e}$ & $\val{s212-c2v-b2-c2}$ & $\val{s212-c2v-b2-sxz}$
+      & $\val{s212-c2v-b2-syz}$ & \val{s212-c2v-b2-lin}\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{Quadratic functions: $\mathrm{A}_1$, \val{s212-c2v-a1-quad}; $\mathrm{A}_2$,
+  \val{s212-c2v-a2-quad}; $\mathrm{B}_1$, \val{s212-c2v-b1-quad}; $\mathrm{B}_2$,
+  \val{s212-c2v-b2-quad}.}
+\end{table}
+
+\begin{table}[!tb]
+  \centering
+  \caption{Ammonia's symmetry has two one-dimensional species and one two-dimensional species, E,
+  which holds pairs such as $(x,\ y)$ that its rotations mix. Character table of
+  $C_{3\mathrm{v}}$, with $z$ along the $C_3$ axis, generated from the matrices of the
+  \val{s212-c3v-h-word} operations and checked for orthogonality; the number before an operation
+  is the number of operations in its class, and the note lists quadratic functions.}
+  \label{tab-ch21-chr-c3v}
+  \tablefont
+  \begin{tabular}{@{}lrrrl@{}}
+    \toprule
+    \textit{C}\textsubscript{3v} & \textit{E} & \val{s212-c3v-n-c3}\textit{C}\textsubscript{3}
+      & \val{s212-c3v-n-sv}\textit{σ}\textsubscript{v} & Linear, rotations\\
+    \midrule
+    $\mathrm{A}_1$ & $\val{s212-c3v-a1-e}$ & $\val{s212-c3v-a1-c3}$ & $\val{s212-c3v-a1-sv}$
+      & \val{s212-c3v-a1-lin}\\
+    $\mathrm{A}_2$ & $\val{s212-c3v-a2-e}$ & $\val{s212-c3v-a2-c3}$ & $\val{s212-c3v-a2-sv}$
+      & \val{s212-c3v-a2-lin}\\
+    $\mathrm{E}$ & $\val{s212-c3v-e-e}$ & $\val{s212-c3v-e-c3}$ & $\val{s212-c3v-e-sv}$
+      & \val{s212-c3v-e-lin}\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{Quadratic functions: $\mathrm{A}_1$, \val{s212-c3v-a1-quad}; $\mathrm{E}$,
+  \val{s212-c3v-e-quad}; none in $\mathrm{A}_2$.}
+\end{table}
+
+A row of the table is read from left to right, one operation at a time. The row $\mathrm{B}_2$ of
+Table~\ref{tab-ch21-chr-c2v}, for instance, describes anything that keeps its sign under $E$ and
+under the molecular plane but reverses it under the half turn and under $\sigma_\mathrm{v}(xz)$.
+The orbital $\mathrm{p}_y$ behaves in just this way, which is why $y$ stands in that row.
+
+The labels follow rules that chemists use for every group. A one-dimensional species is A if it is
+symmetric under the principal rotation, the $C_n$ with the largest $n$, and B if it is
+antisymmetric there, with the character $\val{s212-c2v-b1-c2}$. The half-turn rule of
+Section~\ref{sec-ch20-hybrids} is thus the $C_2$ column of Table~\ref{tab-ch21-chr-c2v}. The
+subscript 1 or 2 says the same about a twofold axis perpendicular to the principal axis or, in
+groups without one such as $C_{2\mathrm{v}}$ and $C_{3\mathrm{v}}$, about a vertical mirror plane,
+$\sigma_\mathrm{v}(xz)$ in $C_{2\mathrm{v}}$. A two-dimensional species is called E, and a three-dimensional one T, which
+occurs in groups of high symmetry such as methane's $T_\mathrm{d}$
+(Section~\ref{sec-ch21-pointgroups}). The dimension of a species is its character under $E$, the
+first column of the table.
+
+Groups with an inversion center or a horizontal mirror plane need two further marks, which our two
+tables do not use. In a group with an inversion center, a subscript g or u
+marks a species as symmetric or antisymmetric under $i$. These are the labels of
+Section~\ref{sec-ch19-diatomics}, and benzene's group $D_{6\mathrm{h}}$ has, for example, the species
+$\mathrm{A}_{1\mathrm{g}}$. In a group with a horizontal mirror plane $\sigma_\mathrm{h}$ but no
+inversion center, a prime marks a species as symmetric under $\sigma_\mathrm{h}$ and a double prime
+as antisymmetric. When the plane of a planar molecule is such a $\sigma_\mathrm{h}$, perpendicular
+to the principal axis or the molecule's only symmetry element besides $E$, its in-plane orbitals
+are of the first kind (such as $\mathrm{a}'$) and its out-of-plane orbitals of the second
+($\mathrm{a}''$). Water's plane contains its $C_2$ axis and so is a $\sigma_\mathrm{v}$, which is
+why Table~\ref{tab-ch21-chr-c2v} has no primes. Capital letters name species and representations, while lowercase letters
+name single orbitals, as in $1\mathrm{b}_1$.
+
+The species E of $C_{3\mathrm{v}}$ shows why some functions must come in pairs. The first column
+of the matrix in the Quick example says that $C_3$ turns $\mathrm{p}_x$ into
+$\val{s212-qe-cos}\,\mathrm{p}_x+\val{s212-qe-sin}\,\mathrm{p}_y$. A rotation by a third of a turn
+always points a p orbital of the $xy$ plane in a new direction. No choice of basis can therefore
+keep one such orbital apart from its partner. The pair $(x,\ y)$ forms one species of dimension
+two, and its character under $C_3$, $\val{s212-c3v-e-c3}$, is the sum of the first two diagonal
+entries of $\vect{D}(C_3)$. Water has no operation that mixes $x$ and $y$, so there the two fall
+into different species, $\mathrm{B}_1$ and $\mathrm{B}_2$.
+
+The two orbitals or vibrations that form one E pair also share one energy, in any molecule of the
+group. An operation that leaves the molecule unchanged
+cannot change the energy of the functions it mixes. The two members of an E pair are hence
+degenerate in the sense of Section~\ref{sec-ch15-tunneling}, and here symmetry alone requires it.
+The same holds for the three functions of a T species.
+
+The first row of every table, with every character equal to $\val{s212-c2v-a1-e}$, is the
+\term{totally symmetric species}, $\mathrm{A}_1$ in both tables. Everything that no operation
+changes belongs to it, such as the oxygen 2s orbital of water or the orbital $\mathrm{p}_z$. The
+last column of a table and the note under it name functions of each species, beginning with $z$
+in this row.
+
+The coordinates $x$, $y$ and $z$ give the species
+of a p orbital or of a displacement along that axis. The rotations $R_x$, $R_y$ and $R_z$ give the
+species of a turn about each axis. A mirror plane that contains the axis reverses such a turn,
+because the mirror image of a clockwise turn is counterclockwise. The quadratic functions, products
+of two coordinates, give the species of the d orbitals, whose angular parts are such products
+(Section~\ref{sec-ch17-orbitals}).
+
+The rows of a character table obey rules that serve as a check on any table. We multiply two different
+rows character by character, count each class as often as it has operations, and add the products.
+The sum is zero, so the rows are orthogonal in the sense of Section~\ref{sec-ch14-operators}. The
+same sum for one row with itself gives the order of the group, $h$, which is $\val{s212-c2v-h}$
+for $C_{2\mathrm{v}}$ and $\val{s212-c3v-h}$ for $C_{3\mathrm{v}}$. A group also has as many species as
+classes, $\val{s212-c2v-nclass}$ in water's group and $\val{s212-c3v-nclass}$ in ammonia's
+(\ref{chl-ch21-chr-classes}).
+
+\begin{misconception}
+\textit{Some students read the label \textup{E} in a character table as the energy $E$, or as the identity
+operation $E$ at the head of the first column.} The two letters are set differently and mean
+different things. The upright E at the start of a row names a two-dimensional species, while the
+italic $E$ at the head of a column is the identity operation. No energy appears in a character
+table at all. A species label tells not how much energy a function has but rather how the function
+behaves under the operations of the group. The E row of $C_{3\mathrm{v}}$ holds the pair
+$(x,\ y)$ whether the pair describes two orbitals of nitrogen or two motions of hydrogen atoms.
+\end{misconception}
+
+\subsection{Taking a representation apart}
+
+A reducible representation is a sum of species, and the orthogonality of the rows tells how often
+each species occurs in it. The number of times that species $\Gamma_i$ occurs is
+\begin{equation}
+  n(\Gamma_i)=\frac{1}{h}\sum_R\chi(R)\,\chi_i(R),
+  \label{eq-ch21-chr-reduce}
+\end{equation}
+where $\chi(R)$ is the character of the operation $R$ in the representation that we take apart.
+The character of $R$ in the species $\Gamma_i$ is $\chi_i(R)$, and the sum runs over every
+operation of the group. Operations of one class share their characters, so we may instead add each
+class once and multiply its term by the number of operations in it. The class of ammonia's
+\val{s212-c3v-n-sv-word} reflections then counts \val{s212-c3v-n-sv-word} times.
+
+This \term{reduction formula} works for the same reason that orthogonal functions can be told apart
+(Eq.~\ref{eq-ch14-ope-orth}). The characters of
+a reducible representation are a sum of rows of the table. Multiplying them by one row and adding
+leaves $h$ for each time that row occurs, while every other row gives zero.
+
+For water's 2p orbitals we take the characters of $\Gamma_{2\mathrm{p}}$ and the rows of
+Table~\ref{tab-ch21-chr-c2v},
+\begin{align*}
+  n(\mathrm{A}_1)&=\frac{1}{\val{s212-c2v-h}}\bigl[\val{s212-g2p-e}\cdot\val{s212-c2v-a1-e}
+    +(\val{s212-g2p-c2})\cdot\val{s212-c2v-a1-c2}\\*
+  &\qquad+\val{s212-g2p-sxz}\cdot\val{s212-c2v-a1-sxz}
+    +\val{s212-g2p-syz}\cdot\val{s212-c2v-a1-syz}\bigr]\\*
+  &=\frac{\val{s212-n2p-a1-sum}}{\val{s212-c2v-h}}=\val{s212-n2p-a1},\\
+  n(\mathrm{A}_2)&=\frac{1}{\val{s212-c2v-h}}\bigl[\val{s212-g2p-e}\cdot\val{s212-c2v-a2-e}
+    +(\val{s212-g2p-c2})\cdot\val{s212-c2v-a2-c2}\\*
+  &\qquad+\val{s212-g2p-sxz}\cdot(\val{s212-c2v-a2-sxz})
+    +\val{s212-g2p-syz}\cdot(\val{s212-c2v-a2-syz})\bigr]\\*
+  &=\val{s212-n2p-a2}.
+\end{align*}
+The same sums give $n(\mathrm{B}_1)=\val{s212-n2p-b1}$ and $n(\mathrm{B}_2)=\val{s212-n2p-b2}$, so
+that $\Gamma_{2\mathrm{p}}=\mathrm{A}_1+\mathrm{B}_1+\mathrm{B}_2$. The orbital $\mathrm{p}_z$
+belongs to $\mathrm{A}_1$, the out-of-plane $\mathrm{p}_x$ to $\mathrm{B}_1$ and the in-plane
+$\mathrm{p}_y$ to $\mathrm{B}_2$.
+
+These species are the letters of the names in Table~\ref{tab-ch20-hyb-pes}. Water's HOMO is the
+oxygen 2p orbital perpendicular to the molecular plane, which is $\mathrm{p}_x$, so it is a
+$\mathrm{b}_1$ orbital. It is also the first orbital of that species counted from the lowest, so its
+name is $1\mathrm{b}_1$. The orbital $3\mathrm{a}_1$ is the third of species $\mathrm{a}_1$, after the
+oxygen 1s core $1\mathrm{a}_1$ and the mostly 2s orbital $2\mathrm{a}_1$, and its 2p part is
+$\mathrm{p}_z$. The bonding orbital $1\mathrm{b}_2$ is built on the in-plane $\mathrm{p}_y$. The
+orbitals of the Psi4 run in Section~\ref{sec-ch20-hartreefock} carry the same labels, because the
+program classifies them by the same table.
+
+A basis that the operations never mix, like this one, can be reduced by inspection, since each of
+its functions is already a row of the table (Figure~\ref{fig-ch21-chr-porbitals}). The formula is
+needed for bases whose functions the operations carry into one another, such as the three N--H
+bonds of ammonia.
+
+\begin{example}{Into which species do the three N--H stretches of ammonia fall?}
+\label{ex-ch21-chr-ammonia}
+Each N--H bond of ammonia can lengthen along its own direction. Take as a basis one stretch vector
+along each bond, pointing from the nitrogen atom to its hydrogen atom. Find the characters of this
+representation in $C_{3\mathrm{v}}$ and reduce it with Table~\ref{tab-ch21-chr-c3v}.
+
+\step{Method} Each operation carries each bond, and its stretch vector, onto a bond. Its matrix
+therefore has a single 1 in each column and zeros elsewhere. A vector that stays in place puts its
+1 on the diagonal. A vector moved to another bond puts its 1 off the diagonal and adds nothing to
+the trace. The character is hence the number of vectors that stay in place. The reduction formula,
+with each class weighted by its number of operations, then gives the species.
+
+\step{Answer} The identity leaves all three vectors in place, so $\chi(E)=\val{s212-gnh-e}$. A
+rotation $C_3$ moves every bond to the next, so $\chi(C_3)=\val{s212-gnh-c3}$. Each reflection
+$\sigma_\mathrm{v}$ contains one bond, which stays, and swaps the other two, so
+$\chi(\sigma_\mathrm{v})=\val{s212-gnh-sv}$. With $h=\val{s212-c3v-h}$ and classes of
+$\val{s212-c3v-n-e}$, $\val{s212-c3v-n-c3}$ and $\val{s212-c3v-n-sv}$ operations,
+\begin{align*}
+  n(\mathrm{A}_1)&=\frac{1}{\val{s212-c3v-h}}\bigl[\val{s212-c3v-n-e}\cdot\val{s212-gnh-e}\cdot\val{s212-c3v-a1-e}\\*
+  &\qquad+\val{s212-c3v-n-c3}\cdot\val{s212-gnh-c3}\cdot\val{s212-c3v-a1-c3}
+    +\val{s212-c3v-n-sv}\cdot\val{s212-gnh-sv}\cdot\val{s212-c3v-a1-sv}\bigr]\\*
+  &=\frac{\val{s212-nnh-a1-sum}}{\val{s212-c3v-h}}=\val{s212-nnh-a1},\\
+  n(\mathrm{A}_2)&=\frac{1}{\val{s212-c3v-h}}\bigl[\val{s212-c3v-n-e}\cdot\val{s212-gnh-e}\cdot\val{s212-c3v-a2-e}\\*
+  &\qquad+\val{s212-c3v-n-c3}\cdot\val{s212-gnh-c3}\cdot\val{s212-c3v-a2-c3}
+    +\val{s212-c3v-n-sv}\cdot\val{s212-gnh-sv}\cdot(\val{s212-c3v-a2-sv})\bigr]\\*
+  &=\val{s212-nnh-a2},\\
+  n(\mathrm{E})&=\frac{1}{\val{s212-c3v-h}}\bigl[\val{s212-c3v-n-e}\cdot\val{s212-gnh-e}\cdot\val{s212-c3v-e-e}\\*
+  &\qquad+\val{s212-c3v-n-c3}\cdot\val{s212-gnh-c3}\cdot(\val{s212-c3v-e-c3})
+    +\val{s212-c3v-n-sv}\cdot\val{s212-gnh-sv}\cdot\val{s212-c3v-e-sv}\bigr]\\*
+  &=\frac{\val{s212-nnh-e-sum}}{\val{s212-c3v-h}}=\val{s212-nnh-e}.
+\end{align*}
+
+Accordingly, the three stretches form $\Gamma_\mathrm{NH}=\mathrm{A}_1+\mathrm{E}$, and the
+dimensions add up as they must, $\val{s212-c3v-a1-e}+\val{s212-c3v-e-e}=\val{s212-gnh-e}$. The
+$\mathrm{A}_1$ part is the motion in which all three bonds lengthen together, which no operation
+changes. The other two motions form a pair that the rotations mix, and like every E pair they share
+one energy.
+
+\step{Your turn} Find the characters of nitrogen's three 2p orbitals in ammonia, using the Quick
+example for $C_3$ and the plane that contains the $x$ axis for $\sigma_\mathrm{v}$. Reduce the
+representation, and say why the result must agree with that of the stretches. [Answer:
+$\chi=\val{s212-yt-e}$, $\val{s212-yt-c3}$, $\val{s212-yt-sv}$; $\mathrm{A}_1+\mathrm{E}$, with
+$\mathrm{p}_z$ in $\mathrm{A}_1$ and the pair $(\mathrm{p}_x,\ \mathrm{p}_y)$ in E; the characters
+are those of the stretches, so the species are too]
+\end{example}
+
+Ammonia's result reaches beyond its bonds to every set of three functions, one on each hydrogen
+atom, that the mirror plane through its own atom leaves unchanged. The hydrogen 1s orbitals of the molecule, for example, lie at the ends of the same
+three bonds, and the operations move them exactly as they move the stretch vectors. They give the
+same characters and so the same species, $\mathrm{A}_1+\mathrm{E}$. The character table thus sorts
+orbitals and motions alike before any energy has been calculated.

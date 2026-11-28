@@ -1,0 +1,82 @@
+{
+  "checker": "build",
+  "section": "6.4",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_build.md": "2cf99a0fbd52ef4a26dfc5bc5f3631ad508a1efefb6b6c853db49883a0d13233",
+    "work/ch06/06-04/packet.md": "23c37af1e2b37bb4a8780f60d6ac9e3a9fb6233f552ff7a0c93b00aae010c4a9"
+  },
+  "build_summary": {
+    "build_figures": "exit 0; ch06_04_capillary PDF + SVG (11 text elements, text kept as text); ch06_04_nucleation PDF, SVG, CSV written",
+    "build_print": "exit 0; book_print.log has no undefined references, no Overfull boxes, no errors; veraPDF: PASS sandboxes\\s64\\book_print.pdf ua2",
+    "build_html": "exit 0; LaTeXML 'Conversion complete: No obvious problems' (only the usual imagesize warnings); postprocess: Ch6.S4.html h1: 1, box titles: 4, leftovers: 0",
+    "axe": "audit_all.js with FILTER /^(Ch6\\.S4|Ch6|Ch6\\.Sx\\d+|Chx\\d+(\\.Sx\\d+)?|idx)\\.html$/: 12 pages, 48 runs (320 px and 1000 px, details closed and open), violations [], overflow []",
+    "other_checks": "Ch6.S4.html at 320 px with all details open: scrollWidth 320 = innerWidth; the only element wider than its box is the CSV data table, inside its own scroll container (by design). Both images have alt text (115 and 141 characters); long descriptions present; CSV link resolves (html/ch06_04_nucleation.csv). Table 6.1 has a thead with three th cells. gamma and theta are MathML mi elements, A_s is msub with upright s. Equation links (Eq. 6.1-6.4, Table 6.1, Figures 6.1-6.2, Derivation 6.1) resolve. Solution links to exercises show the known book-wide nested-title pattern (same as Chapter 2), not a new form."
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s64/figures/src/ch06_04_capillary.tex",
+      "line": 23,
+      "quote": "\\begin{tikzpicture}[x=1cm,y=1cm,font=\\footnotesize,color=slate,",
+      "problem": "The capillary schematic is 267.8 pt wide and \\figimage scales it to the 246.6 pt column (factor 0.921), so its \\footnotesize labels (7.97 pt in the figure PDF: theta, r, h, 'glass tube', 'water', 'mercury') print at 7.3 pt, below the 8-9 pt minimum at final size. Measured with PyMuPDF on figures/ch06_04_capillary.pdf; the nucleation plot is fine (8.8 pt after scaling).",
+      "rule": "figures_and_accessibility.md §3 (Fonts: 8-9 pt at final size)",
+      "suggested_fix": "Use font=\\small for the labels (about 8.3 pt after scaling), or narrow the drawing (for example a smaller gap between the panels) so that it is printed at no less than 100% of its size.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s64/figures/src/ch06_04_capillary.tex",
+      "line": 40,
+      "quote": "\\draw[garnet,line width=0.6pt] (1.4,2.32) arc[start angle=270,end angle=305,radius=0.18];",
+      "problem": "In panel (a) the contact-angle arc has a 0.18 cm radius over 35 degrees, a stroke about 1 mm long that hugs the tube wall; in the rendered PDF (page 78 of book_print.pdf) and in the SVG at 375 px it is barely visible, so the theta label below it seems to name the water column rather than an angle. Panel (b) reads clearly.",
+      "rule": "figures_and_accessibility.md §4 (schematics must be clear; render and look)",
+      "suggested_fix": "Enlarge the arc in panel (a), for example radius 0.3 with the theta label moved to about (1.52, 2.05), and keep the arc in panel (b) at the same radius for consistency.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s64/compute/ch06/ch06_04.py",
+      "line": 355,
+      "quote": "f\"{T:.0f} K, from {YMIN:.0f} to {YMAX:.0f}. The dashed surface term rises as the square of \"",
+      "problem": "The long description of Figure 6.2 reaches the reader as 'from -200 to 300' with an ASCII hyphen-minus (seen in compute/out/ch06_04.tex and in the HTML details element), not a true minus sign.",
+      "rule": "figures_and_accessibility.md §5 (alt text and long descriptions are literal text; write Unicode minus); formatting.md §7 (negative values use a true minus sign)",
+      "suggested_fix": "Write the lower limit with U+2212, for example f\"from \\u2212{-YMIN:.0f} to {YMAX:.0f}\".",
+      "confidence": "high"
+    },
+    {
+      "id": "B4",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s64/compute/ch06/ch06_04.py",
+      "line": 338,
+      "quote": "w.writerow([\"Radius/nm\", \"Surface term/(kB T)\", \"Bulk term at p/p* = 2/(kB T)\",",
+      "problem": "The CSV headers, which become the header row of the HTML data table, read 'Bulk term at p/p* = 2/(kB T)' and 'Sum at p/p* = 4/(kB T)', which parse as p/p* equal to 2 divided by kB T; a screen reader announces them that way.",
+      "rule": "figures_and_accessibility.md §5 (data table of the plotted values); formatting.md §8 (quantity-calculus headings)",
+      "suggested_fix": "Put the unit first and the condition after it, for example \"Bulk term/(kB T), p/p* = 2\", \"Sum/(kB T), p/p* = 2\", \"Sum/(kB T), p/p* = 4\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "B5",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s64/compute/ch06/ch06_04.py",
+      "line": 320,
+      "quote": "PS = r\"$p/p^{\\!*}$\"",
+      "problem": "Arial's asterisk already sits at superscript height, so as a mathtext superscript it climbs well above the p and leaves a visible gap before '= 2' in the three curve labels ('p/p *  = 2' in the rendered PDF and SVG).",
+      "rule": "figures_and_accessibility.md §3 (look at the rendered image)",
+      "suggested_fix": "Set the asterisk on the baseline, for example PS = r\"$p/p$*\", and check the render.",
+      "confidence": "low"
+    }
+  ]
+}

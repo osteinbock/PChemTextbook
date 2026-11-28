@@ -1,0 +1,153 @@
+{
+  "checker": "numbers",
+  "section": "22.3",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "ce643c2e2a1f3d7fb138af2f83e542e657ff2ce9bf6ff0e6479558d3bc666009",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d",
+    "work/prompts/writer_part4_2026-11-15.md": "040b27882461ce4ed95f93b27db9a87db369a9d8e99287474ef47876502d2ff1",
+    "work/prompts/part4_checks/22.3_numbers.md": "1612b239227ae4cd034ce7e173adebea4fe22067310b43a6b32b2da98d2320c4"
+  },
+  "summary": "Script rerun on a scratch copy (sandbox compute/registry.py, registry/data.json, ch22_03.py): 204 values, all asserts pass, compute/out/ch22_03.tex and both figure CSVs byte-identical to the sandbox. Every \\val key exists; no hand-typed values (only mass numbers, equation coefficients and counts). Registry additions: species.HBr.dHf_0_g_cccbdb = -28.44 +/- 0.16 and species.Br.dHf_0_g_cccbdb = 117.93 +/- 0.12 kJ/mol both confirmed on the CCCBDB pages today (Release 22, Hfg(0K), reference CODATA; 298.15 K values -36.29 and 111.87 also match the notes); the sandbox registry differs from book/registry/data.json by exactly these 20 leaves, nothing changed or removed. D_0(HBr) = 362.41 kJ/mol = 3.756 eV, as finding N5 says. Registry-check findings: N1 handled correctly (area from v + 1/2 = 0, 19471 cm-1 reproduced; text prints 19,470 and 2.7 percent from printed b and x0); N5 used; N2-N4, N6, N7 do not touch 22.3. Shared values print as Chapters 0-20 do: nu_e(HCl) 2990.9463 (15.3), D_e(HF) 591.1 (Example 19.1), D_0(HCl) 427.8 and D_0(Cl2) 239.3 (19.4), nuclide masses 1.00783, 2.01410, 34.96885 (15.3, 16.3), 298 K; exceptions flagged below. All Answer lines match their solutions. Independent recomputation of the Example, Your turn, Table 22.1, turning points, Morse depths, Birge-Sponer numbers, both long descriptions and all eight items agrees, except as flagged.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "error",
+      "file": "sandboxes/s223/src/ch22_03.tex",
+      "line": 306,
+      "quote": "HF & \\val{s223-tab-hf-we} & \\val{s223-tab-hf-xe} & \\val{s223-tab-hf-F} & \\val{s223-tab-hf-O} (prints 3958.56 and 7737.36); tablenote: \"computed from the measured vibrational constants, including the small cubic and, for HCl, quartic terms\"",
+      "problem": "The registry stores only the table row of HF; the WebBook (Huber-Herzberg) puts HF's higher terms in note 10 to omega_e x_e: +0.90(v+1/2)^3 - 0.0110(v+1/2)^4 - 0.00067(v+1/2)^5, v <= 9 (read on the page today). With them the fundamental is 3961.42 and the first overtone 7750.82 cm-1, so Table 22.1 prints HF's band centers 2.86 and 13.46 cm-1 too low at 0.01 cm-1 precision, while the tablenote says the cubic terms are included.",
+      "rule": "agents/checker_numbers.md (registry value against its source); CLAUDE.md rule 1",
+      "suggested_fix": "Either store note 10's terms (with source) in the registry entry and use them in G2() for HF, or say in the tablenote that the HF and CO bands use only omega_e and omega_e x_e (and accept that they are not the measured band centers).",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s223/src/ch22_03.tex",
+      "line": 276,
+      "quote": "Carbon monoxide, $^{12}\\mathrm{C}^{16}\\mathrm{O}$, has its fundamental and first overtone at \\SI{\\val{s223-yt-F}}{\\per\\centi\\metre} and \\SI{\\val{s223-yt-O}}{\\per\\centi\\metre}",
+      "problem": "CO's 2143.24 and 4259.90 cm-1 (also Table 22.1, P22.1) are two-term values. The WebBook's note 76 to CO's omega_e x_e gives +0.010511(v+1/2)^3 + 5.74e-5(v+1/2)^4 + ..., which the registry did not store; with them the bands are 2143.27 and 4260.06 cm-1. The text states the bands as facts at 0.01 cm-1, and the tablenote's 'including the small cubic ... terms' is not true for CO. The writer note's 'no y_e stored' is a registry gap, not an absence in the source.",
+      "rule": "agents/checker_numbers.md; packet chapter-wide rule (measured or computed: say which)",
+      "suggested_fix": "Add note 76's terms to the registry and compute CO's bands with them (the Your turn then recovers 2169.75 and 13.24 cm-1, like HCl's example), or say 'computed from its two leading constants' in the Your turn and the tablenote.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s223/src/ch22_03.tex",
+      "line": 229,
+      "quote": "Eq.~\\ref{eq-ch22-vib-anh} places the first overtone at $\\tilde{G}(2)-\\tilde{G}(0)=2\\tilde{\\nu}_\\mathrm{e}(1-3x_\\mathrm{e})$ ... For HCl they lie at \\SI{\\val{s223-hcl-O}}{...} ... and at \\SI{\\val{s223-hcl-O2}}{...}; hot band $\\tilde{\\nu}_\\mathrm{e}(1-4x_\\mathrm{e})$, at \\SI{\\val{s223-hcl-hot}}{...}",
+      "problem": "The printed results do not follow from the printed formulas and inputs: with nu_e = 2990.9463 and x_e nu_e = 52.8186 cm-1, Eq. 22.3 gives 5664.98, 8339.02 and 2779.67 cm-1, not the printed 5667.98, 8346.78 and 2782.01 (which include omega_e y_e and omega_e z_e). Likewise the fundamental 'below the harmonic wavenumber by 2x_e nu_e' (lines 117-119, 175-176): 2 x 52.8186 = 105.64, but the printed gap is 104.97 cm-1. Only the Worked example and the tablenote say the further terms are included.",
+      "rule": "spec/style_guide.md §4; checker brief (printed results follow from printed inputs)",
+      "suggested_fix": "Add one clause where the HCl band values first appear (line 117 or 231) that they are computed with the further small terms of the fitted constants, so Eq. 22.3 reproduces them to within a few reciprocal centimeters; or print the two-term values in the overtone and hot-band paragraph.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s223/src/ch22_03.tex",
+      "line": 42,
+      "quote": "The harmonic wavenumber of $\\mathrm{H^{35}Cl}$ is $\\tilde{\\nu}_\\mathrm{e}=\\SI{\\val{s223-hcl-we}}{\\per\\centi\\metre}$, and the molecule absorbs strongly near this value, at about \\SI{\\val{s223-hcl-F-um}}{\\micro\\metre}",
+      "problem": "3.465 µm is 1/2885.98 cm-1, the fundamental, not 1/2990.9463 cm-1 (3.343 µm); a reader converting the printed wavenumber gets a different wavelength, and 'about' with four figures reads oddly.",
+      "rule": "checker brief (printed results follow from printed inputs)",
+      "suggested_fix": "Say 'absorbs strongly a little below this value, near 3.47 µm' or give the band position it belongs to; or print sig(...,2) 'about 3.5 µm'.",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "units",
+      "severity": "should-fix",
+      "file": "sandboxes/s223/src/ch22_03.tex",
+      "line": 377,
+      "quote": "${}=\\val{s223-cl-area}\\ \\mathrm{cm^{-1}}$ (also ch22_03_solutions.tex line 60, \\val{s223-p5-Dm-cm}, and line 85, \\val{s223-c1-area})",
+      "problem": "These three keys carry a thousands comma (19,470; 38,796; 28,330) and are set in math mode, where the comma is punctuation and adds a thin space: the print PDF reads '19, 470 cm-1', '38, 796 cm-1' and '28, 330 cm-1' (pdftotext of book_print.pdf). si_comma_check.py does not catch this because it only looks inside \\SI and \\num.",
+      "rule": "spec/formatting.md §7; packet chapter-wide rule on comma keys",
+      "suggested_fix": "Write the comma as {,} in the script's comma() output for these keys, or move the \\val and its unit out of math (\\val{key}~$\\mathrm{cm^{-1}}$).",
+      "confidence": "high"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s223/src/ch22_03_solutions.tex",
+      "line": 52,
+      "quote": "${}-(\\SI{-\\val{s223-p5-HBr}}{\\kilo\\joule\\per\\mole})=\\SI{\\val{s223-p5-D0}}{\\kilo\\joule\\per\\mole}$ (362.41; also the Answer line)",
+      "problem": "Dissociation energies print to 0.1 kJ/mol in Chapter 22 (packet chapter-wide rule, as Chapter 19 and 19.4 print 427.8 and 239.3); D_0(HBr) prints as 362.41. The 0.01 is not needed for the chain: 362.4 + 15.71 still gives 378.1.",
+      "rule": "packet §2 chapter-wide rules (units); spec/formatting.md §7",
+      "suggested_fix": "Print s223-p5-D0 with dec(D0_hbr, 1) = 362.4 and compute D_e from it (378.1 unchanged).",
+      "confidence": "high"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s223/src/ch22_03_solutions.tex",
+      "line": 24,
+      "quote": "so the exponent is $\\val{s223-hcl-F}/\\val{s223-kT}=\\val{s223-p3-x298}$ and $N_1/N_0=\\mathrm{e}^{-\\val{s223-p3-x298}}=\\val{s223-p3-r298-m}\\times10^{\\val{s223-p3-r298-e}}$",
+      "problem": "The printed exponent 13.94 gives e^-13.94 = 8.83e-7, i.e. 8.8 x 10^-7, but the solution (and Answer line, and the text at line 242) prints 8.9 x 10^-7, which the script computes from the unrounded exponent 13.935.",
+      "rule": "checker brief (printed results follow from printed inputs)",
+      "suggested_fix": "Print the exponent to three decimals (13.935), which gives 8.9 x 10^-7 from the printed value.",
+      "confidence": "high"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s223/src/ch22_03_solutions.tex",
+      "line": 56,
+      "quote": "With $hcN_\\mathrm{A}=\\val{s223-p5-hcNA}\\ \\mathrm{J\\,mol^{-1}\\,cm}$ (11.9627)",
+      "problem": "19.1 and 20.4 print this conversion as 11.963 (s191-hcNA, s204-hcna); 22.3 prints 11.9627. A shared value should print the same way, and the extra digit is not needed (1313.2 x 11.963 = 15.71).",
+      "rule": "checker brief (shared values print as earlier chapters print them); writer_part4 (constants at four figures)",
+      "suggested_fix": "dec(KJ_CM * 1000, 3) = 11.963.",
+      "confidence": "high"
+    },
+    {
+      "id": "N9",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s223/src/ch22_03.tex",
+      "line": 213,
+      "quote": "Adding the zero-point energy, \\SI{\\val{s223-hcl-E0-kJ}}{\\kilo\\joule\\per\\mole}",
+      "problem": "17.7 kJ/mol is the anharmonic G(0) of HCl (1482.30 cm-1); Table 15.3 prints HCl's zero-point energy as 17.89 kJ/mol (harmonic). A reader comparing sees two values for 'the zero-point energy' with no word on which.",
+      "rule": "checker brief (shared values print as earlier chapters print them)",
+      "suggested_fix": "Say 'the zero-point energy from all the vibrational constants' (as 19.1 words it), which 15.3 already says is about 1 percent below the harmonic value.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N10",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s223/src/ch22_03.tex",
+      "line": 8,
+      "quote": "together \\val{s223-air-sum}\\% (Table~\\ref{tab-ch01-ide-air})",
+      "problem": "Section 1.1 prints the same sum as 99.0% (s11-air-no-pct) next to the same table; 22.3 prints 99.03% (also line 91). The mole fractions 78.08 and 20.95 percent match Table 1.1's 0.7808 and 0.2095.",
+      "rule": "checker brief (shared values print as earlier chapters print them)",
+      "suggested_fix": "Print 99.0% as 1.1 does, or leave 99.03 if the editor prefers the sum of the printed values.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N11",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s223/src/ch22_03_solutions.tex",
+      "line": 90,
+      "quote": "Answer: \\SI{\\val{s223-c1-area-kJ}}{\\kilo\\joule\\per\\mole}, \\val{s223-c1-over}\\% too high.",
+      "problem": "C22 (chl-ch22-vib-six) part (b) asks for D_0 'in reciprocal centimeters and in kilojoules per mole'; the Answer line, which is all the print book will carry, gives only the kJ/mol value (the solution has 28,330 cm-1).",
+      "rule": "spec/formatting.md §10 (answers only in print)",
+      "suggested_fix": "Answer: 28,330 cm-1 (338.9 kJ/mol), 42% too high.",
+      "confidence": "medium"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "checker": "build",
+  "section": "1.1",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "f4f9cc230ec55510a25be4941ad36ca0acdb0c62fbcdf52f90bac1056961cf81",
+    "spec/style_guide.md": "db4f4ae36a09c17ba14e892d9197079d46d05f334bd395b15a91e782a5f0d396",
+    "spec/formatting.md": "006a8a4968794bdffbe0e966f376123f807ae0300829a23365e72a6803da90df",
+    "spec/notation.md": "9ceeb7b8f877c03f3a2c5215f470220325a59c0164554cac176612fe30753337",
+    "spec/figures_and_accessibility.md": "c18dccfb66ff54adb4b1b6a59642974c128fbd1accced0657a11b57a22ec88d2",
+    "work/ch01/01-01/packet.md": "93664fc4b545918694ca38432da10c57914880aa0edcfdc00bb658976159e0e2",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_build.md": "2cf99a0fbd52ef4a26dfc5bc5f3631ad508a1efefb6b6c853db49883a0d13233",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s11/compute/ch01/ch01_01.py",
+      "line": 345,
+      "quote": "ax.text(fig_th[-1] + 22, icpt + slope * (fig_th[-1] + 15), f\"{p:.0f} bar\", ...)",
+      "problem": "The direct labels sit on the extension of each line, so the line ends almost touch the labels: in the 300 dpi render of ch01_01_charles.pdf and the SVG rendered in Edge, the solid line meets the \"2\" of \"2 bar\" and the dash-dot line meets the \"6\" of \"6 bar\" with well under 1 pt of gap. Nothing overlaps yet, but the labels read as if crossed by the lines.",
+      "rule": "figures_and_accessibility.md §3 (labels must not overlap curves)",
+      "suggested_fix": "Shorten the line extension (fig_th[-1] + 15) or move the label start further right (for example + 30), then render again.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s11/compute/ch01/ch01_01.py",
+      "line": 338,
+      "quote": "ax.axhline(0, color=SLATEB, lw=0.6)",
+      "problem": "The zero-volume reference line is drawn solid; the spec asks for reference lines (zero, ideal-gas limit) in #565554, thin and dotted. The 0 K line next to it is dotted, so the figure mixes two styles for reference lines.",
+      "rule": "figures_and_accessibility.md §3 (reference lines thin and dotted)",
+      "suggested_fix": "ax.axhline(0, color=SLATEB, lw=0.6, ls=(0, (1.2, 1.6))), or drop it, since y = 0 is close to the bottom axis.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s11/src/ch01_01.tex",
+      "line": 189,
+      "quote": "At \\SI{\\val{s11-qe-T1}}{\\kelvin}, with\n$R=\\SI{\\val{s11-R-lbar}}{\\litre\\bar\\per\\kelvin\\per\\mole}$, the product $RT$ is",
+      "problem": "Print only: the first Quick example sets its opening line with very wide gaps (\"At    273.15 K,    with    R    =\"), because the unbreakable inline value of R does not fit the narrow box. book_print.log: \"Underfull \\hbox (badness 10000) in paragraph at lines 188--195\". The paragraph on the gas constant shows the same effect more mildly (\"Underfull \\hbox (badness 2359) in paragraph at lines 148--158\", the stretched \"R =\" at a line end on PDF page 4). The HTML edition is unaffected.",
+      "rule": "formatting.md §11 (page design, print edition)",
+      "suggested_fix": "Reorder the Quick example so the value of R does not open the box, for example \"With R = … L bar K⁻¹ mol⁻¹ and T = 273.15 K, the product RT is …\", or move the R value into the sentence after RT; recheck the log.",
+      "confidence": "medium"
+    }
+  ]
+}

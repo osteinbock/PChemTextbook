@@ -1,0 +1,116 @@
+{
+  "checker": "numbers",
+  "section": "17.2",
+  "status": "complete (2026-11-15). compute/ch17/ch17_02.py rerun on a copy (scratch folder numchk_s172_x7q, python -I, registry and registry.py copied): compute/out/ch17_02.tex and both CSVs byte-identical to the sandbox; all script asserts pass. Every printed number traced to a \\val key; no hand-typed data values (typed integers are counts, formula coefficients and exact consequences of n^2, 2l + 1, n - l - 1). Registry keys used (constants a_0, R_inf, h, c, e, k_B, m_e, m_p; materials.rydberg_atoms.*, escherichia_coli.cell_length_bionumbers, visible_light.wavelength_range_nasa) match their stored sources and the registry note's derivations (0.529, 1.06, 4.76, 13.2, 53.9 um; 1.34e-5 eV; 26.6 and 25.5 MHz). None of the twelve findings of work/ch17/flags_registry.json concerns a key the script reads; the script docstring and the writer note say so, correctly. Printed results reproduce from printed inputs (Quick example, Example 17.1, Your turn, In practice, P17.2-P17.6, C17.1, C17.3). Boundary surfaces checked independently on fine spherical grids: 1s 2.661 a0, 2p reach 9.13 a0 (483 pm), 3dz2 19.05 a0 along z. Shared values: k_BT at 298 K 25.7 meV and a0 = 52.9 pm in the text match 14.4, 16.1 and 17.1; 52.92 pm appears only in P17.3's solution, stated as four figures (13.4 prints 52.92 pm in a practice item). si_comma_check: 0 hits. Split inline chains (Quick example, P17.2, P17.4, P17.5, P17.6, C17.3 solutions) keep every factor in book_print.pdf (built after the last source edit).",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d",
+    "work/ch17/17-02/packet.md": "cb4435443fb89c99872d27f60325766b3d8d2559d1c1521bab5f3b04f6414b4c"
+  },
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s172/compute/ch17/ch17_02.py",
+      "line": 526,
+      "quote": "four lobes between the axes, positive where x and y have the same sign and negative where they differ, reaching about 15 Bohr radii, with the two nodal planes x = 0 and y = 0",
+      "problem": "The 15 is the largest x coordinate of the 3d_xy contour (ext_info takes max |U|), not the distance the lobes reach from the nucleus. The lobes point along the diagonals and reach 18.2 a0 from the nucleus (independent check: 90% threshold 0.00378, diagonal reach 18.20 a0, max x 15.39 a0). The 2p_x sentence of the same long description uses 'reaching about 9.1 Bohr radii from the nucleus' as a distance along the lobe axis, so a reader takes 15 the same way.",
+      "rule": "agents/checker_numbers.md (printed values match what they describe)",
+      "suggested_fix": "Compute the 3d_xy reach as the maximum of sqrt(U^2 + V^2) inside the contour (about 18 Bohr radii), or say 'extending about 15 Bohr radii along each axis'.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s172/src/ch17_02.tex",
+      "line": 91,
+      "quote": "The reduced mass of Section~\\ref{sec-ch17-hydrogen} stretches the orbitals of hydrogen by only \\val{s172-mu-pct}\\%",
+      "problem": "Prints 0.05% (m_e/m_p = 0.0545%, one figure). Section 17.1 prints the same reduced-mass correction of hydrogen as 0.054% (s171-muH-pct, m_e/(m_e + m_p) = 0.0544%), twice. A student who reads both sections sees two values for one correction in one chapter.",
+      "rule": "brief: values shared with Chapters 0-16 and 17.1 print the same way",
+      "suggested_fix": "sig(100 * ME / MP, 2) in the script, so the text prints 0.054%.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s172/src/ch17_02_solutions.tex",
+      "line": 55,
+      "quote": "against $(4/\\pi)^{1/2}=\\val{s172-c1-vratio}$ for the speeds of Section~\\ref{sec-ch01-speeds}",
+      "problem": "Prints 1.13; Section 1.2 prints the same ratio v_mean/v_mp as 1.128 (s12-ratio-mean, in v_mp : v_mean : v_rms = 1 : 1.128 : 1.225). The solution cites that section for the value.",
+      "rule": "brief: values shared with Chapters 0-16 print the same way",
+      "suggested_fix": "sig(math.sqrt(4 / math.pi), 4) for s172-c1-vratio, printing 1.128.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s172/src/ch17_02.tex",
+      "line": 347,
+      "quote": "A cell of the bacterium \\textit{Escherichia coli} is \\val{s172-ecoli-lo}--\\SI{\\val{s172-ecoli-hi}}{\\micro\\metre} long",
+      "problem": "States a range measured for one strain under one growth condition (registry conditions: E. coli B in exponential phase on glycerol and glucose) flat, to three figures, as the length of the species; the registry note says to use it as an order of magnitude and the packet suggests 'about two micrometers long'. (Fine as the given range in P17.5.)",
+      "rule": "registry note on materials.escherichia_coli.cell_length_bionumbers; packet §5",
+      "suggested_fix": "'A cell of E. coli is about 2 um long' (from the stored range through the script), keeping the full range for P17.5.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s172/src/ch17_02.tex",
+      "line": 16,
+      "quote": "a hydrogen atom is \\SI{\\val{s172-ryd-d-um}}{\\micro\\metre} across, half the length of a bacterium",
+      "problem": "1.06 um divided by the stored 1.94-2.72 um is 0.39-0.55, so 'half' is the upper end; the subsection says 'roughly half' and the lead should not be firmer than the data.",
+      "rule": "style_guide.md §4 (claims carry their numbers; hedge to the data)",
+      "suggested_fix": "'about half the length of a bacterium'.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s172/compute/ch17/ch17_02.py",
+      "line": 230,
+      "quote": "val.add(\"s172-ip-band\", \"26\")                                      # the observed band, MHz",
+      "problem": "The observed band (and s172-ip-dn = '4') is a sourced value typed into the script rather than read from the registry; it agrees with the entry's conditions ('near 26 MHz', 'Delta n = 4'), but those live only in a text field.",
+      "rule": "CLAUDE.md hard rule 1 (data values come from registry/data.json)",
+      "suggested_fix": "Store the band and Delta n as fields of materials.rydberg_atoms.interstellar_carbon_stepkin (or derive the band from the computed 25.5-26.6 MHz) and read them in the script.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "units",
+      "severity": "suggestion",
+      "file": "sandboxes/s172/src/ch17_02.tex",
+      "line": 114,
+      "quote": "$P(a_0)\\,\\mathrm{d}r=\\val{s172-p1s-peak}\\times\\val{s172-qe-ratio-d}$ ${}=\\val{s172-qe-shell}$",
+      "problem": "P(a0) has units of inverse length (as the text stresses two paragraphs earlier), but it is written as the bare number 0.541, which is P(a0)a0; dr likewise appears as 0.0189 instead of 0.0189 a0. The product is right; the factors are not dimensionally labeled.",
+      "rule": "agents/checker_numbers.md (units in every numerical result)",
+      "suggested_fix": "$P(a_0)\\,\\mathrm{d}r=(0.541/a_0)\\times(0.0189\\,a_0)$ ${}=0.0102$, through the same keys.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s172/src/ch17_02.tex",
+      "line": 312,
+      "quote": "For 1s it gives $\\langle r\\rangle=\\val{s172-rm-1s}\\,a_0/Z$",
+      "problem": "The exact 3/2 prints as 1.50 here (and 13.5, 12.5, 10.5 for n = 3), but as 1.5 in C17.1's solution (s172-c1-ratio) and as 3a0/2Z in P17.3. One exact number in two forms in one section.",
+      "rule": "formatting.md §7 (consistent precision)",
+      "suggested_fix": "Print the exact mean radii without implied precision (1.5, 13.5, 12.5, 10.5) or write 3a0/2Z.",
+      "confidence": "low"
+    }
+  ]
+}

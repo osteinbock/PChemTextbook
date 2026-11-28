@@ -1,0 +1,447 @@
+% Sección 21.2 Representaciones y tablas de caracteres (traducción al español, 2026-11-24; de book/src/ch21_02.tex, commit 0130b9a0).
+% Cada número llega por \val{s212-...} desde compute/ch21/ch21_02.py; las dos tablas de caracteres se
+% generan y comprueban allí. Los elementos 0 y +-1 de las matrices de las operaciones se escriben a
+% mano, como en el inglés: repiten el efecto de cada operación (x -> -x, etc.), que el script
+% comprueba para las mismas matrices. Las celdas de cabecera de las dos tablas de caracteres se
+% escriben como texto (letras en cursiva, sigma Unicode, \textsubscript), no como matemáticas: una
+% celda de cabecera que solo contiene matemáticas falla la regla de axe de cabecera vacía.
+\section{Representaciones y tablas de caracteres}\label{sec-ch21-characters}
+\keyidea{Cada operación de simetría actúa sobre los orbitales o los desplazamientos como una
+matriz; las trazas de esas matrices, los caracteres, clasifican todo lo que tiene una molécula en
+unas pocas especies de simetría, que recoge la tabla de caracteres.}
+La sección~\ref{sec-ch20-hybrids} llamó $1\mathrm{b}_1$, $3\mathrm{a}_1$, $1\mathrm{b}_2$ y
+$2\mathrm{a}_1$ a los orbitales de valencia del agua. Estos nombres proceden de las filas de una
+tabla con \val{s212-c2v-h-word} columnas, una por cada operación de simetría de la molécula
+(sección~\ref{sec-ch21-pointgroups}). Cada fila registra cómo se comporta algo bajo las
+\val{s212-c2v-h-word} operaciones, con $\val{s212-c2v-a1-e}$ donde queda sin cambios y
+$\val{s212-c2v-b1-c2}$ donde su signo se invierte. Todo orbital del agua pertenece a una de
+\val{s212-c2v-nclass-word} filas de este tipo, y cualquier otra función de las coordenadas, o
+cualquier desplazamiento de sus átomos, es una suma de partes que pertenecen a ellas.
+
+El orbital $1\mathrm{b}_1$, el HOMO (el orbital molecular ocupado de mayor energía), pertenece, por
+ejemplo, a la fila $\mathrm{B}_1$ por su forma. La media vuelta $C_2$ lo invierte, y también la reflexión en el
+plano de la molécula. La identidad y la reflexión en el plano perpendicular lo dejan como estaba. La
+tabla que recoge estas filas se deduce solo de las operaciones.
+
+Detrás de la tabla está el hecho de que cada operación de simetría convierte un conjunto de
+orbitales o de desplazamientos en combinaciones del mismo conjunto. Una matriz registra cómo lo
+hace. La suma de los elementos diagonales de esa matriz, un número por operación, es todo lo que
+necesitan las etiquetas. Estos números, los caracteres, clasifican cada función en unos pocos tipos
+llamados especies de simetría, o en una suma de ellos. La
+tabla de caracteres de un grupo enumera sus especies de una vez por todas. Una sola fórmula
+encuentra entonces las especies presentes en cualquier conjunto de funciones y, para los tres
+orbitales 2p del oxígeno, da las letras de los nombres de los orbitales del agua.
+
+\subsection{Las operaciones como matrices}
+
+Empezamos por los tres orbitales 2p del oxígeno, cada uno de los cuales es una función radial
+multiplicada por $x$, $y$ o $z$ (ec.~\ref{eq-ch17-orb-real}). Por eso, una operación cambia cada
+orbital exactamente como cambia la coordenada. La sección~\ref{sec-ch21-pointgroups} colocó el eje
+$C_2$ del agua a lo largo de $z$ y la molécula en el plano $yz$, de modo que $x$ es perpendicular a
+la molécula. El plano de simetría $\sigma_\mathrm{v}(xz)$ es entonces perpendicular a la molécula, y
+$\sigma_\mathrm{v}'(yz)$ es el propio plano molecular. Conviene notar que algunos libros colocan la
+molécula en el plano $xz$, lo que intercambia las etiquetas $\mathrm{b}_1$ y $\mathrm{b}_2$; este
+libro sigue la elección que da las etiquetas de la sección~\ref{sec-ch20-hybrids} y del programa
+Psi4 (sección~\ref{sec-ch20-hartreefock}).
+
+La figura~\ref{fig-ch21-chr-porbitals} muestra lo que cada operación hace con los tres orbitales.
+La media vuelta $C_2$ lleva el lóbulo positivo de $\mathrm{p}_y$ hacia la izquierda, donde estaba el
+lóbulo negativo. También lleva el lóbulo delantero de $\mathrm{p}_x$ hacia atrás, por lo que ambos
+orbitales invierten su signo. El orbital $\mathrm{p}_z$ está a lo largo del eje y queda como estaba.
+El plano $\sigma_\mathrm{v}(xz)$ intercambia los dos lóbulos de $\mathrm{p}_y$ y deja sin cambios
+los otros dos orbitales, y el plano molecular hace lo mismo con $\mathrm{p}_x$. Ninguna operación
+convierte uno de estos orbitales en otro, así que cada uno se conserva o se invierte.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch21_02_porbitals}{\val{s212-fig-alt}}{\val{s212-fig-long}}
+  \caption{Cada operación del agua conserva cada uno de los orbitales 2p del oxígeno o invierte su
+  signo. Esquema, no está a escala. La página es el plano molecular, $yz$, con el eje $C_2$ punteado y
+  $x$ saliendo de la página. Los lóbulos sombreados son positivos. Cada casilla da el factor por el que
+  la operación de la cabecera de su columna multiplica el orbital de su fila. Cada columna es la
+  diagonal de la matriz de esa operación.}
+  \label{fig-ch21-chr-porbitals}
+\end{figure}
+
+Una matriz registra estos efectos de una forma que sigue funcionando cuando una operación mezcla
+orbitales. Un orbital p que apunta a lo largo de un vector unitario de componentes $a_x$, $a_y$ y
+$a_z$ es $a_x\mathrm{p}_x+a_y\mathrm{p}_y+a_z\mathrm{p}_z$ (sección~\ref{sec-ch20-hybrids}). Una
+operación mueve sus lóbulos como movería una flecha. La media vuelta, por ejemplo, lleva las
+componentes a $-a_x$, $-a_y$ y $a_z$. Una matriz de $3\times3$ las obtiene a partir de la columna
+de las componentes antiguas, multiplicando cada fila por la columna como en la
+sección~\ref{sec-ch20-huckel},
+\begin{align*}
+  &\begin{pmatrix}-a_x\\ -a_y\\ a_z\end{pmatrix}\\
+  &\quad=\begin{pmatrix}-1&0&0\\ 0&-1&0\\ 0&0&1\end{pmatrix}
+  \begin{pmatrix}a_x\\ a_y\\ a_z\end{pmatrix}.
+\end{align*}
+
+La matriz cuadrada de esta ecuación, $\vect{D}(C_2)$, es la \term{matriz representativa} (también matriz de la
+representación) de la operación. Las funciones sobre las que actúa, aquí
+$\mathrm{p}_x$, $\mathrm{p}_y$ y $\mathrm{p}_z$, forman la \term{base}. La diagonal de
+$\vect{D}(C_2)$ contiene la columna $C_2$ de la figura~\ref{fig-ch21-chr-porbitals}, y lo mismo
+ocurre con las otras tres operaciones. La matriz de la identidad tiene unos en su diagonal, y cada
+reflexión tiene allí un único $-1$, en el lugar del orbital que invierte. Las cuatro matrices son
+diagonales, porque ninguna operación mezcla los tres orbitales.
+
+Dos operaciones seguidas corresponden al producto de sus matrices. Una reflexión en
+$\sigma_\mathrm{v}(xz)$ seguida de la media vuelta tiene el mismo efecto que la reflexión en el
+plano molecular sola: $C_2\sigma_\mathrm{v}(xz)=\sigma_\mathrm{v}'(yz)$
+(tabla~\ref{tab-ch21-pgr-c2v}). Las matrices se multiplican del mismo modo,
+\begin{align*}
+  &\vect{D}(C_2)\,\vect{D}(\sigma_\mathrm{v}(xz))\\
+  &=\begin{pmatrix}-1&0&0\\ 0&-1&0\\ 0&0&1\end{pmatrix}
+    \begin{pmatrix}1&0&0\\ 0&-1&0\\ 0&0&1\end{pmatrix}\\
+  &=\begin{pmatrix}-1&0&0\\ 0&1&0\\ 0&0&1\end{pmatrix}
+    =\vect{D}(\sigma_\mathrm{v}'(yz)).
+\end{align*}
+
+\begin{mathnote}
+Para multiplicar dos matrices cuadradas, tomamos por turno cada columna de la de la derecha y
+multiplicamos por ella la matriz de la izquierda (sección~\ref{sec-ch20-huckel}). El elemento de la
+fila $j$ y la columna $k$ del producto es entonces la suma de los productos, elemento a elemento, de
+la fila $j$ de la matriz izquierda por la columna $k$ de la derecha. La matriz de la derecha actúa
+primero, como lo hace la operación de la derecha en un producto de operaciones. Para matrices
+diagonales, como las del agua, la regla se reduce a multiplicar los elementos diagonales
+correspondientes, y el orden no importa; en general sí importa, como muestran las matrices del
+amoníaco (\ref{prc-ch21-chr-product}).
+\end{mathnote}
+
+Un conjunto de matrices, una por cada operación de un grupo, que se multiplican exactamente como lo
+hacen las operaciones es una \term{representación} del grupo. Los tres orbitales 2p del oxígeno dan
+una representación de $C_{2\mathrm{v}}$ que llamamos $\Gamma_{2\mathrm{p}}$. Nada en la definición
+exige que las matrices sean diagonales. Otra base, o una molécula cuyas operaciones conviertan una
+función en otra, da matrices con elementos fuera de la diagonal. Estas contienen la misma
+información en una forma menos ordenada.
+
+\subsection{Basta con la traza}
+
+Una matriz de nueve elementos dice más de lo que necesitamos para clasificar orbitales. La suma de
+sus elementos diagonales, desde el de arriba a la izquierda hasta el de abajo a la derecha, es su
+traza, y la traza basta. La traza de una matriz representativa es el \term{carácter} de la
+operación en esa representación,
+\begin{equation}
+  \chi(R)=\sum_k D_{kk}(R),
+  \label{eq-ch21-chr-trace}
+\end{equation}
+donde $R$ representa cualquier operación del grupo y $D_{kk}(R)$ es el $k$-ésimo elemento de la
+diagonal de su matriz. Sumando los elementos de cada columna de la figura~\ref{fig-ch21-chr-porbitals}, hallamos los
+caracteres de $\Gamma_{2\mathrm{p}}$. Son $\val{s212-g2p-e}$ para $E$, $\val{s212-g2p-c2}$ para
+$C_2$ y $\val{s212-g2p-sxz}$ para cada uno de los dos planos. El carácter de la identidad es siempre
+el número de funciones de la base, ya que la matriz de $E$ tiene unos a lo largo de su diagonal.
+
+\begin{mathnote}
+La traza de una matriz cuadrada no cambia cuando la base se sustituye por otra formada a partir de
+ella. Un cambio así multiplica la matriz $\vect{D}$ por una matriz $\vect{M}$ por un lado y por su
+inversa $\vect{M}^{-1}$ por el otro; la inversa deshace lo que hace $\vect{M}$, de modo que
+$\vect{M}\vect{M}^{-1}$ es la matriz unidad $\mathbf{1}$. La traza de un producto
+$\vect{P}\vect{Q}$ es igual a la de $\vect{Q}\vect{P}$, por lo que la traza de
+$\vect{M}^{-1}(\vect{D}\vect{M})$ es igual a la de $\vect{D}\vect{M}\vect{M}^{-1}=\vect{D}$.
+\end{mathnote}
+
+Una segunda base para los orbitales del oxígeno muestra la regla en acción. Conservamos
+$\mathrm{p}_x$ y sustituimos $\mathrm{p}_y$ y $\mathrm{p}_z$ por dos orbitales p que apuntan a lo
+largo de los dos enlaces O--H. La media vuelta intercambia ahora estos dos orbitales dirigidos
+según los enlaces, y su matriz,
+\[
+  \vect{D}'(C_2)=\begin{pmatrix}-1&0&0\\ 0&0&1\\ 0&1&0\end{pmatrix},
+\]
+ya no es diagonal. Su traza, sin embargo, sigue siendo $\val{s212-alt-c2-tr}$. Así, un número por
+operación describe la representación, sea cual sea la base que elijamos. Por eso una tabla de
+caracteres recoge los caracteres, y no las matrices.
+
+Las operaciones que van juntas en un grupo comparten también sus caracteres. El amoníaco, de grupo
+puntual $C_{3\mathrm{v}}$, tiene tres planos de simetría verticales, uno por cada enlace N--H. Girar
+la molécula un tercio de vuelta lleva cada plano al siguiente, de modo que las tres reflexiones son
+la misma operación vista desde ejes girados por $C_3$. Las operaciones que se transforman unas en
+otras cuando los ejes se reetiquetan mediante otra operación del grupo forman una \term{clase}, y
+todos los miembros de una clase tienen el mismo carácter en cualquier representación. En
+$C_{3\mathrm{v}}$, las tres reflexiones forman una clase, y las rotaciones de
+\SI{\val{s212-qe-ang}}{\degree} y de \SI{\val{s212-sv2-ang}}{\degree} forman otra, porque una
+reflexión invierte el sentido de una rotación. En $C_{2\mathrm{v}}$, en cambio, cada operación es
+una clase por sí sola.
+
+La rotación $C_3$ es también la primera operación que encontramos que convierte una función en una
+combinación de dos. Girar un punto un ángulo $\theta$ alrededor del eje $z$ lo lleva de $(x,\ y)$ a
+$(x\cos\theta-y\sin\theta,\ x\sin\theta+y\cos\theta)$ y deja sin cambios su altura $z$. Un esquema
+de la circunferencia unidad permite comprobar la fórmula, porque el punto $(1,\ 0)$ pasa a
+$(\cos\theta,\ \sin\theta)$, y el punto $(0,\ 1)$, a $(-\sin\theta,\ \cos\theta)$. Como $(x,\ y)$
+es $x(1,\ 0)+y(0,\ 1)$, pasa a $x$ veces la primera imagen más $y$ veces la segunda. Cada nueva
+coordenada depende de las dos antiguas, por lo que la matriz de la rotación tiene elementos fuera de
+su diagonal.
+
+\begin{quick}
+La rotación $C_3$ del amoníaco gira cada punto \SI{\val{s212-qe-ang}}{\degree} alrededor del eje
+$z$. Con $\cos\SI{\val{s212-qe-ang}}{\degree}=\val{s212-qe-cos}$ y
+$\sin\SI{\val{s212-qe-ang}}{\degree}=\val{s212-qe-sin}$, su matriz, que actúa sobre la columna
+$(x,y,z)$, es
+\[
+  \vect{D}(C_3)=\begin{pmatrix}\val{s212-qe-cos}&-\val{s212-qe-sin}&0\\
+    \val{s212-qe-sin}&\val{s212-qe-cos}&0\\ 0&0&1\end{pmatrix},
+\]
+y su carácter es $\chi(C_3)=\val{s212-qe-cos}+(\val{s212-qe-cos})+1$
+${}=\val{s212-qe-trace}$.
+\end{quick}
+
+\subsection{Cómo se lee una tabla de caracteres}
+
+Las matrices diagonales de $\Gamma_{2\mathrm{p}}$ se descomponen en tres bloques de $1\times1$, uno por
+orbital, y cada bloque es por sí mismo una representación. El orbital $\mathrm{p}_x$ por sí solo,
+por ejemplo, tiene los caracteres $\val{s212-c2v-b1-e}$, $\val{s212-c2v-b1-c2}$,
+$\val{s212-c2v-b1-sxz}$ y $\val{s212-c2v-b1-syz}$, la primera fila de la
+figura~\ref{fig-ch21-chr-porbitals}. Una representación que ningún cambio de base puede dividir en
+otras más pequeñas es una \term{representación irreducible}. Una que sí puede dividirse, como
+$\Gamma_{2\mathrm{p}}$, es una \term{representación reducible}. Cada representación irreducible de
+un grupo es una \term{especie de simetría}, y la \term{tabla de caracteres} del grupo enumera los
+caracteres de todas sus especies, una fila para cada una. Las tablas~\ref{tab-ch21-chr-c2v}
+y~\ref{tab-ch21-chr-c3v} son las tablas de $C_{2\mathrm{v}}$ y de $C_{3\mathrm{v}}$, los grupos
+puntuales del agua y del amoníaco.
+
+\begin{table}[!tb]
+  \centering
+  \caption{La simetría del agua admite \val{s212-c2v-nclass-word} especies de simetría, y toda función
+  de $x$, $y$ y $z$ es una de ellas o una suma de ellas. Es la tabla de caracteres de $C_{2\mathrm{v}}$,
+  con $z$ a lo largo del eje $C_2$ y la molécula en el plano $yz$. Se generó a partir de las matrices de
+  las \val{s212-c2v-h-word} operaciones, y su ortogonalidad se comprobó. La última columna enumera las
+  funciones lineales y las rotaciones de cada especie, y la nota, las funciones cuadráticas.}
+  \label{tab-ch21-chr-c2v}
+  \tablefont
+  \tablerowheaders
+  \begin{tabular}{@{}lrrrrl@{}}
+    \toprule
+    \textit{C}\textsubscript{2v} & \textit{E} & \textit{C}\textsubscript{2}
+      & \textit{σ}\textsubscript{v}(\textit{xz}) & \textit{σ}$'_\mathrm{v}$(\textit{yz})
+      & Lineales, rotaciones\\
+    \midrule
+    $\mathrm{A}_1$ & $\val{s212-c2v-a1-e}$ & $\val{s212-c2v-a1-c2}$ & $\val{s212-c2v-a1-sxz}$
+      & $\val{s212-c2v-a1-syz}$ & \val{s212-c2v-a1-lin}\\
+    $\mathrm{A}_2$ & $\val{s212-c2v-a2-e}$ & $\val{s212-c2v-a2-c2}$ & $\val{s212-c2v-a2-sxz}$
+      & $\val{s212-c2v-a2-syz}$ & \val{s212-c2v-a2-lin}\\
+    $\mathrm{B}_1$ & $\val{s212-c2v-b1-e}$ & $\val{s212-c2v-b1-c2}$ & $\val{s212-c2v-b1-sxz}$
+      & $\val{s212-c2v-b1-syz}$ & \val{s212-c2v-b1-lin}\\
+    $\mathrm{B}_2$ & $\val{s212-c2v-b2-e}$ & $\val{s212-c2v-b2-c2}$ & $\val{s212-c2v-b2-sxz}$
+      & $\val{s212-c2v-b2-syz}$ & \val{s212-c2v-b2-lin}\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{Funciones cuadráticas: $\mathrm{A}_1$, \val{s212-c2v-a1-quad}; $\mathrm{A}_2$,
+  \val{s212-c2v-a2-quad}; $\mathrm{B}_1$, \val{s212-c2v-b1-quad}; $\mathrm{B}_2$,
+  \val{s212-c2v-b2-quad}.}
+\end{table}
+
+\begin{table}[!tb]
+  \centering
+  \caption{La simetría del amoníaco tiene dos especies unidimensionales y una bidimensional, E, que
+  contiene pares como $(x,\ y)$ que sus rotaciones mezclan. Es la tabla de caracteres de
+  $C_{3\mathrm{v}}$, con $z$ a lo largo del eje $C_3$. Se generó a partir de las matrices de las
+  \val{s212-c3v-h-word} operaciones, y su ortogonalidad se comprobó. El número que precede a una
+  operación es el número de operaciones de su clase, y la nota enumera las funciones cuadráticas.}
+  \label{tab-ch21-chr-c3v}
+  \tablefont
+  \tablerowheaders
+  \begin{tabular}{@{}lrrrl@{}}
+    \toprule
+    \textit{C}\textsubscript{3v} & \textit{E} & 2\textit{C}\textsubscript{3}
+      & 3\textit{σ}\textsubscript{v} & Lineales, rotaciones\\
+    \midrule
+    $\mathrm{A}_1$ & $\val{s212-c3v-a1-e}$ & $\val{s212-c3v-a1-c3}$ & $\val{s212-c3v-a1-sv}$
+      & \val{s212-c3v-a1-lin}\\
+    $\mathrm{A}_2$ & $\val{s212-c3v-a2-e}$ & $\val{s212-c3v-a2-c3}$ & $\val{s212-c3v-a2-sv}$
+      & \val{s212-c3v-a2-lin}\\
+    $\mathrm{E}$ & $\val{s212-c3v-e-e}$ & $\val{s212-c3v-e-c3}$ & $\val{s212-c3v-e-sv}$
+      & \val{s212-c3v-e-lin}\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{Funciones cuadráticas: $\mathrm{A}_1$, \val{s212-c3v-a1-quad}; $\mathrm{E}$,
+  \val{s212-c3v-e-quad}; ninguna en $\mathrm{A}_2$.}
+\end{table}
+
+Una fila de la tabla se lee de izquierda a derecha, una operación cada vez. La fila $\mathrm{B}_2$
+de la tabla~\ref{tab-ch21-chr-c2v}, por ejemplo, describe cualquier cosa que conserve su signo bajo
+$E$ y bajo el plano molecular, pero lo invierta bajo la media vuelta y bajo
+$\sigma_\mathrm{v}(xz)$. El orbital $\mathrm{p}_y$ se comporta exactamente así, y por eso $y$
+figura en esa fila.
+
+Las etiquetas siguen reglas que los químicos usan para todos los grupos. Una especie unidimensional
+es A si es simétrica respecto de la rotación principal, la $C_n$ de mayor $n$, y B si es
+antisimétrica respecto de ella, con el carácter $\val{s212-c2v-b1-c2}$. La regla de la media vuelta
+de la sección~\ref{sec-ch20-hybrids} es así la columna $C_2$ de la tabla~\ref{tab-ch21-chr-c2v}. El
+subíndice 1 o 2 indica que una especie es simétrica o antisimétrica respecto de un eje de orden dos
+perpendicular al eje principal o, en los grupos que no tienen ninguno, como $C_{2\mathrm{v}}$ y
+$C_{3\mathrm{v}}$, respecto de un plano de simetría vertical:
+$\sigma_\mathrm{v}(xz)$ en $C_{2\mathrm{v}}$. Una especie bidimensional se llama E, y una
+tridimensional, T; esta aparece en grupos de alta simetría, como el $T_\mathrm{d}$ del metano
+(sección~\ref{sec-ch21-pointgroups}). La dimensión de una especie es su carácter bajo $E$, la
+primera columna de la tabla.
+
+Los grupos con un centro de inversión o un plano de simetría horizontal necesitan dos marcas más,
+que nuestras dos tablas no usan. En un grupo con centro de inversión, un subíndice g o u
+indica que una especie es simétrica o antisimétrica respecto de la inversión. Son las etiquetas de
+la sección~\ref{sec-ch19-diatomics}, y el grupo del benceno, $D_{6\mathrm{h}}$, tiene, por ejemplo,
+la especie $\mathrm{A}_{1\mathrm{g}}$. En un grupo con un plano horizontal $\sigma_\mathrm{h}$ pero
+sin centro de inversión, una prima indica que una especie es simétrica respecto de
+$\sigma_\mathrm{h}$, y una doble prima, que es antisimétrica. Cuando el plano de una molécula plana
+es un $\sigma_\mathrm{h}$ de este tipo, sea porque es perpendicular al eje principal, sea porque es el único elemento de simetría
+de la molécula además de $E$, sus orbitales en el plano son del primer tipo (como $\mathrm{a}'$) y
+sus orbitales fuera del plano, del segundo ($\mathrm{a}''$). El plano del agua contiene su eje $C_2$
+y es, por tanto, un $\sigma_\mathrm{v}$, y por eso la tabla~\ref{tab-ch21-chr-c2v} no tiene primas.
+Las letras mayúsculas nombran especies y representaciones, mientras que las minúsculas nombran
+orbitales individuales, como en $1\mathrm{b}_1$.
+
+La especie E de $C_{3\mathrm{v}}$ muestra por qué algunas funciones tienen que ir en pares. La
+primera columna de la matriz del “Ejemplo breve” dice que $C_3$ convierte $\mathrm{p}_x$ en
+$\val{s212-qe-cos}\,\mathrm{p}_x+\val{s212-qe-sin}\,\mathrm{p}_y$. Una rotación de un tercio de
+vuelta siempre orienta un orbital p del plano $xy$ en una dirección nueva. Por eso, ninguna elección
+de base puede mantener uno de esos orbitales separado de su compañero. El par $(x,\ y)$ forma una
+sola especie de dimensión dos, y su carácter bajo $C_3$, $\val{s212-c3v-e-c3}$, es la suma de los
+dos primeros elementos diagonales de $\vect{D}(C_3)$. El agua no tiene ninguna operación que mezcle
+$x$ e $y$, así que allí ambas coordenadas pertenecen a especies distintas, $\mathrm{B}_1$ y
+$\mathrm{B}_2$.
+
+Los dos orbitales o las dos vibraciones que forman un par E comparten también una misma energía,
+en cualquier molécula del grupo. Una operación que deja la molécula sin cambios no puede cambiar la
+energía de las funciones que mezcla. Los dos miembros de un par E son, por tanto, degenerados en el
+sentido de la sección~\ref{sec-ch15-tunneling}, y aquí lo exige la simetría por sí sola. Lo mismo
+vale para las tres funciones de una especie T.
+
+La primera fila de toda tabla, con todos los caracteres iguales a $\val{s212-c2v-a1-e}$, es la
+\term{especie totalmente simétrica}, $\mathrm{A}_1$ en ambas tablas. A ella pertenece todo lo que
+ninguna operación cambia, como el orbital 2s del oxígeno del agua o el orbital $\mathrm{p}_z$. La
+última columna de una tabla y la nota que la acompaña nombran funciones de cada especie, empezando
+por $z$ en esta fila.
+
+Las coordenadas $x$, $y$ y $z$ dan la especie de un orbital p o de un desplazamiento a lo largo de
+ese eje. Las rotaciones $R_x$, $R_y$ y $R_z$ dan la especie de un giro alrededor de cada eje. Un
+plano de simetría que contiene el eje invierte ese giro, porque la imagen especular de un giro en
+sentido horario es un giro en sentido antihorario. Las funciones cuadráticas, productos de dos
+coordenadas, dan las especies de los orbitales d, cuyas partes angulares son productos de ese tipo
+(sección~\ref{sec-ch17-orbitals}).
+
+Las tablas de caracteres de este libro tienen entradas reales, y sus filas cumplen reglas que sirven
+para comprobar cada tabla. Multiplicamos dos filas distintas
+carácter a carácter, contamos cada clase tantas veces como operaciones tiene y sumamos los
+productos. La suma es cero, de modo que las filas son ortogonales en el sentido de la
+sección~\ref{sec-ch14-operators}. La misma suma para una fila consigo misma da el orden del grupo,
+$h$, que es $\val{s212-c2v-h}$ para $C_{2\mathrm{v}}$ y $\val{s212-c3v-h}$ para
+$C_{3\mathrm{v}}$. Un grupo tiene además tantas especies como clases: $\val{s212-c2v-nclass}$ en el
+grupo del agua y $\val{s212-c3v-nclass}$ en el del amoníaco (\ref{chl-ch21-chr-classes}).
+
+\begin{misconception}
+\textit{Algunos estudiantes leen la etiqueta \textup{E} de una tabla de caracteres como la energía
+$E$, o como la operación identidad $E$ de la cabecera de la primera columna.} Las dos letras se
+escriben de forma distinta y significan cosas distintas. La E recta al principio de una fila nombra
+una especie bidimensional, mientras que la $E$ cursiva en la cabecera de una columna es la operación
+identidad. En una tabla de caracteres no aparece ninguna energía. Una etiqueta de especie no dice
+cuánta energía tiene una función, sino cómo se comporta la función bajo las operaciones del grupo.
+La fila E de $C_{3\mathrm{v}}$ contiene el par $(x,\ y)$, tanto si el par describe dos orbitales del
+nitrógeno como si describe dos movimientos de átomos de hidrógeno.
+\end{misconception}
+
+\subsection{Descomposición de una representación}
+
+Una representación reducible es una suma de especies, y la ortogonalidad de las filas dice cuántas
+veces aparece en ella cada especie. El número de veces que aparece la especie $\Gamma_i$ es
+\begin{equation}
+  n(\Gamma_i)=\frac{1}{h}\sum_R\chi(R)\,\chi_i(R),
+  \label{eq-ch21-chr-reduce}
+\end{equation}
+donde $\chi(R)$ es el carácter de la operación $R$ en la representación que descomponemos.
+El carácter de $R$ en la especie $\Gamma_i$ es $\chi_i(R)$, y la suma recorre todas las operaciones
+del grupo. Las operaciones de una misma clase comparten sus caracteres, por lo que podemos sumar
+cada clase una sola vez y multiplicar su término por el número de operaciones que contiene. La
+clase de las \val{s212-c3v-n-sv-word} reflexiones del amoníaco cuenta entonces
+\val{s212-c3v-n-sv-word} veces.
+
+Esta \term{fórmula de reducción} funciona por la misma razón por la que pueden distinguirse las
+funciones ortogonales (ec.~\ref{eq-ch14-ope-orth}). Los caracteres de
+una representación reducible son una suma de filas de la tabla. Al multiplicarlos por una fila y
+sumar, queda $h$ por cada vez que aparece esa fila, mientras que cualquier otra fila da cero.
+
+Para los orbitales 2p del agua, tomamos los caracteres de $\Gamma_{2\mathrm{p}}$ y las filas de la
+tabla~\ref{tab-ch21-chr-c2v},
+\begin{align*}
+  n(\mathrm{A}_1)&=\frac{1}{\val{s212-c2v-h}}\bigl[\val{s212-g2p-e}\cdot\val{s212-c2v-a1-e}
+    +(\val{s212-g2p-c2})\cdot\val{s212-c2v-a1-c2}\\*
+  &\qquad+\val{s212-g2p-sxz}\cdot\val{s212-c2v-a1-sxz}
+    +\val{s212-g2p-syz}\cdot\val{s212-c2v-a1-syz}\bigr]\\*
+  &=\frac{\val{s212-n2p-a1-sum}}{\val{s212-c2v-h}}=\val{s212-n2p-a1},\\
+  n(\mathrm{A}_2)&=\frac{1}{\val{s212-c2v-h}}\bigl[\val{s212-g2p-e}\cdot\val{s212-c2v-a2-e}
+    +(\val{s212-g2p-c2})\cdot\val{s212-c2v-a2-c2}\\*
+  &\qquad+\val{s212-g2p-sxz}\cdot(\val{s212-c2v-a2-sxz})
+    +\val{s212-g2p-syz}\cdot(\val{s212-c2v-a2-syz})\bigr]\\*
+  &=\val{s212-n2p-a2}.
+\end{align*}
+Las mismas sumas dan $n(\mathrm{B}_1)=\val{s212-n2p-b1}$ y $n(\mathrm{B}_2)=\val{s212-n2p-b2}$, de
+modo que $\Gamma_{2\mathrm{p}}=\mathrm{A}_1+\mathrm{B}_1+\mathrm{B}_2$. El orbital $\mathrm{p}_z$
+pertenece a $\mathrm{A}_1$; el $\mathrm{p}_x$, perpendicular al plano, a $\mathrm{B}_1$, y el
+$\mathrm{p}_y$, contenido en el plano, a $\mathrm{B}_2$.
+
+Estas especies son las letras de los nombres de la tabla~\ref{tab-ch20-hyb-pes}. El HOMO del agua es
+el orbital 2p del oxígeno perpendicular al plano molecular, que es $\mathrm{p}_x$, de modo que es un
+orbital $\mathrm{b}_1$. Es también el primer orbital de esa especie contando desde el más bajo, así
+que su nombre es $1\mathrm{b}_1$. El orbital $3\mathrm{a}_1$ es el tercero de especie
+$\mathrm{a}_1$, después del orbital 1s interno del oxígeno, $1\mathrm{a}_1$, y del orbital
+$2\mathrm{a}_1$, sobre todo 2s, y su parte 2p es $\mathrm{p}_z$. El orbital enlazante
+$1\mathrm{b}_2$ se construye sobre el $\mathrm{p}_y$ contenido en el plano. Los orbitales del
+cálculo con Psi4 de la sección~\ref{sec-ch20-hartreefock} llevan las mismas etiquetas, porque el
+programa los clasifica con la misma tabla.
+
+Una base que las operaciones nunca mezclan, como esta, puede reducirse por inspección, ya que cada
+una de sus funciones es ya una fila de la tabla (figura~\ref{fig-ch21-chr-porbitals}). La fórmula es
+necesaria para las bases en las que las operaciones llevan unas funciones sobre otras, como los tres
+enlaces N--H del amoníaco.
+
+\begin{example}{¿En qué especies se reparten los tres estiramientos N--H del amoníaco?}
+\label{ex-ch21-chr-ammonia}
+Cada enlace N--H del amoníaco puede alargarse a lo largo de su propia dirección. Tome como base un
+vector de estiramiento a lo largo de cada enlace, que apunta del átomo de nitrógeno a su átomo de
+hidrógeno. Halle los caracteres de esta representación en $C_{3\mathrm{v}}$ y redúzcala con la
+tabla~\ref{tab-ch21-chr-c3v}.
+
+\step{Método} Cada operación lleva cada enlace, y su vector de estiramiento, sobre un enlace. Su
+matriz tiene, por tanto, un único 1 en cada columna y ceros en el resto. Un vector que queda en su
+sitio pone su 1 en la diagonal. Un vector llevado a otro enlace pone su 1 fuera de la diagonal y no
+añade nada a la traza. El carácter es, por tanto, el número de vectores que quedan en su sitio. La
+fórmula de reducción, con cada clase ponderada por su número de operaciones, da después las
+especies.
+
+\step{Resolución} La identidad deja los tres vectores en su sitio, así que
+$\chi(E)=\val{s212-gnh-e}$. Una rotación $C_3$ lleva cada enlace al siguiente, así que
+$\chi(C_3)=\val{s212-gnh-c3}$. Cada reflexión $\sigma_\mathrm{v}$ contiene un enlace, que se queda
+en su sitio, e intercambia los otros dos, así que $\chi(\sigma_\mathrm{v})=\val{s212-gnh-sv}$. Con
+$h=\val{s212-c3v-h}$ y clases de $\val{s212-c3v-n-e}$, $\val{s212-c3v-n-c3}$ y
+$\val{s212-c3v-n-sv}$ operaciones,
+\begin{align*}
+  n(\mathrm{A}_1)&=\frac{1}{\val{s212-c3v-h}}\bigl[\val{s212-c3v-n-e}\cdot\val{s212-gnh-e}\cdot\val{s212-c3v-a1-e}\\*
+  &\qquad+\val{s212-c3v-n-c3}\cdot\val{s212-gnh-c3}\cdot\val{s212-c3v-a1-c3}
+    +\val{s212-c3v-n-sv}\cdot\val{s212-gnh-sv}\cdot\val{s212-c3v-a1-sv}\bigr]\\*
+  &=\frac{\val{s212-nnh-a1-sum}}{\val{s212-c3v-h}}=\val{s212-nnh-a1},\\
+  n(\mathrm{A}_2)&=\frac{1}{\val{s212-c3v-h}}\bigl[\val{s212-c3v-n-e}\cdot\val{s212-gnh-e}\cdot\val{s212-c3v-a2-e}\\*
+  &\qquad+\val{s212-c3v-n-c3}\cdot\val{s212-gnh-c3}\cdot\val{s212-c3v-a2-c3}
+    +\val{s212-c3v-n-sv}\cdot\val{s212-gnh-sv}\cdot(\val{s212-c3v-a2-sv})\bigr]\\*
+  &=\val{s212-nnh-a2},\\
+  n(\mathrm{E})&=\frac{1}{\val{s212-c3v-h}}\bigl[\val{s212-c3v-n-e}\cdot\val{s212-gnh-e}\cdot\val{s212-c3v-e-e}\\*
+  &\qquad+\val{s212-c3v-n-c3}\cdot\val{s212-gnh-c3}\cdot(\val{s212-c3v-e-c3})
+    +\val{s212-c3v-n-sv}\cdot\val{s212-gnh-sv}\cdot\val{s212-c3v-e-sv}\bigr]\\*
+  &=\frac{\val{s212-nnh-e-sum}}{\val{s212-c3v-h}}=\val{s212-nnh-e}.
+\end{align*}
+
+Por lo tanto, los tres estiramientos forman $\Gamma_\mathrm{NH}=\mathrm{A}_1+\mathrm{E}$, y las
+dimensiones suman, como deben, $\val{s212-c3v-a1-e}+\val{s212-c3v-e-e}=\val{s212-gnh-e}$. La parte
+$\mathrm{A}_1$ es el movimiento en el que los tres enlaces se alargan a la vez, que ninguna operación
+cambia. Los otros dos movimientos forman un par que las rotaciones mezclan y, como todo par E,
+comparten una misma energía.
+
+\step{Ahora usted} Halle los caracteres de los tres orbitales 2p del nitrógeno en el amoníaco,
+usando el “Ejemplo breve” para $C_3$ y, para $\sigma_\mathrm{v}$, el plano que contiene el eje $x$.
+Reduzca la representación y explique por qué el resultado tiene que coincidir con el de los
+estiramientos. [Resultado:
+$\chi=\val{s212-yt-e}$, $\val{s212-yt-c3}$, $\val{s212-yt-sv}$; $\mathrm{A}_1+\mathrm{E}$, con
+$\mathrm{p}_z$ en $\mathrm{A}_1$ y el par $(\mathrm{p}_x,\ \mathrm{p}_y)$ en E; los caracteres
+son los de los estiramientos, y por eso también lo son las especies]
+\end{example}
+
+El resultado del amoníaco va más allá de sus enlaces y vale para todo conjunto de tres funciones,
+una en cada átomo de hidrógeno, siempre que cada función quede sin cambios bajo la reflexión en el
+plano de simetría que pasa por su propio átomo. Los orbitales 1s de los hidrógenos de la molécula, por ejemplo, están en los extremos de
+los mismos tres enlaces, y las operaciones los mueven exactamente como mueven los vectores de
+estiramiento. Dan los mismos caracteres y, por tanto, las mismas especies, $\mathrm{A}_1+\mathrm{E}$.

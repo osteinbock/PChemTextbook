@@ -1,0 +1,693 @@
+%=====================================================================
+%  opchem-print.sty: the book's look for the tagged print edition (LuaLaTeX).
+%  Used with \documentclass[10pt,twocolumn,letterpaper,openany]{book}.
+%  The HTML edition maps the same semantic commands in opchemhtml.sty.ltxml.
+%
+%  With tagging on, the kernel implements \part and \chapter with heading templates,
+%  so they are styled through \EditInstance (never \@makechapterhead or titlesec).
+%=====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{opchem-print}[2026/11/11 Open physical chemistry textbook, print]
+
+% MathML tags: one <mn> for a decimal number. luamml 0.9.3 tags every decimal point as an operator
+% (<mn>286</mn><mo>.</mo><mn>0</mn>); opchem_mathml_decimal.lua joins them (2026-11-26, from the Chinese
+% pilot). It must run before luamml.sty loads at \begin{document}; the printed page does not change.
+\directlua{dofile(kpse.find_file("opchem_mathml_decimal.lua", "lua") or kpse.find_file("opchem_mathml_decimal.lua", "tex"))}
+
+\RequirePackage{amsmath}
+\allowdisplaybreaks[1]% a tall align may break between lines when it must (2026-11-12)
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,
+  BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,Scale=0.92,UprightFont=*-regular,
+  BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmathfont{texgyretermes-math.otf}
+% D30 (OS [069], decided 2026-11-21): only the Greek nu comes from STIX Two Math, whose nu has
+% the Greek curl; Termes's reads as an italic v. U+1D708 is the math italic nu that \nu gives,
+% U+03BD the upright one; every other glyph stays TeX Gyre Termes Math.
+\setmathfont{STIXTwoMath-Regular.otf}[range={"03BD,"1D708}]
+\RequirePackage[american]{babel}
+\RequirePackage[letterpaper,top=0.75in,bottom=0.75in,inner=0.75in,outer=0.65in,
+            columnsep=0.25in,headsep=0.2in,footskip=0.3in]{geometry}
+\RequirePackage{graphicx}
+\RequirePackage{xcolor}
+\definecolor{garnet}{HTML}{782F40}
+\definecolor{gold}{HTML}{CEB888}
+\definecolor{goldB}{HTML}{E7DCC4}
+\definecolor{goldC}{HTML}{F3EDE1}
+\definecolor{slate}{HTML}{2C2A29}
+\definecolor{slateB}{HTML}{565554}
+\definecolor{offwhite}{HTML}{F4F4F4}
+\RequirePackage{fancyhdr}
+\RequirePackage{booktabs}
+% Header rows tagged TH book-wide (2026-11-15): in a tabular that opens with \toprule, the rows
+% above the first \midrule are its header rows. \toprule and \midrule note the row count (their
+% \noalign groups are local, so the count is global and saved per table, nested tables included);
+% when the table is finalized, the tagging code's header-rows list is filled from it, unless the
+% table set table/header-rows itself (the constants page). Tables without a \toprule ... \midrule
+% pair (layout tabulars, minipages) keep TD cells.
+\ExplSyntaxOn
+\int_new:N \g__opchem_hdr_int
+\int_gset:Nn \g__opchem_hdr_int { -1 }
+\tl_new:N \l__opchem_hdr_saved_tl
+\tl_set:Nn \l__opchem_hdr_saved_tl { -1 }
+\cs_new_eq:NN \__opchem_tbl_init_orig: \tbl_init_cell_data_for_table:
+\cs_gset_protected:Npn \tbl_init_cell_data_for_table:
+  {
+    \__opchem_tbl_init_orig:
+    \tl_set:Ne \l__opchem_hdr_saved_tl { \int_use:N \g__opchem_hdr_int }
+    \int_gset:Nn \g__opchem_hdr_int { -1 }
+  }
+\cs_new_eq:NN \__opchem_tbl_restore_orig: \tbl_restore_outer_cell_data:
+\cs_gset_protected:Npn \tbl_restore_outer_cell_data:
+  {
+    \__opchem_tbl_restore_orig:
+    \int_gset:Nn \g__opchem_hdr_int { \l__opchem_hdr_saved_tl }
+  }
+\cs_new_eq:NN \__opchem_tbl_set_header_rows_orig: \__tbl_set_header_rows:
+\cs_gset_protected:Npn \__tbl_set_header_rows:
+  {
+    \bool_lazy_and:nnT
+      { \int_compare_p:nNn { \g__opchem_hdr_int } > { 0 } }
+      { \clist_if_empty_p:N \l__tbl_header_rows_clist }
+      {
+        \int_step_inline:nn { \g__opchem_hdr_int }
+          { \clist_put_right:Nn \l__tbl_header_rows_clist {##1} }
+      }
+    \__opchem_tbl_set_header_rows_orig:
+  }
+% (row 1 is current at \toprule: the preamble's \cr has already counted one row)
+\cs_new_protected:Npn \__opchem_hdr_top:
+  {
+    \bool_lazy_and:nnT
+      { \int_compare_p:nNn { \g__opchem_hdr_int } = { -1 } }
+      { \int_compare_p:nNn { \g__tbl_row_int } = { 1 } }
+      { \int_gzero:N \g__opchem_hdr_int }
+  }
+\cs_new_protected:Npn \__opchem_hdr_mid:
+  {
+    \bool_lazy_and:nnT
+      { \int_compare_p:nNn { \g__opchem_hdr_int } = { 0 } }
+      { \int_compare_p:nNn { \g__tbl_row_int } > { 1 } }
+      { \int_gset:Nn \g__opchem_hdr_int { \g__tbl_row_int - 1 } }
+  }
+\cs_new_eq:NN \__opchem_toprule_orig: \toprule
+\cs_new_eq:NN \__opchem_midrule_orig: \midrule
+\cs_gset:Npn \toprule { \noalign { \__opchem_hdr_top: } \__opchem_toprule_orig: }
+\cs_gset:Npn \midrule { \noalign { \__opchem_hdr_mid: } \__opchem_midrule_orig: }
+\ExplSyntaxOff
+\RequirePackage[per-mode=power,inter-unit-product=\,]{siunitx}
+% thousands grouped with a comma, as formatting.md §7 asks (86,400; 12,400); decimals ungrouped
+\sisetup{group-separator={,},group-digits=integer}
+% \opchemthsep: the thousands comma of a computed value used in math (\val, below); siunitx skips
+% it when such a value reaches \SI or \num in math (2026-11-15)
+\protected\def\opchemthsep{\mathord{,}}
+\sisetup{input-ignore={\,\opchemthsep}}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{microtype}
+\RequirePackage{makeidx}
+\makeindex
+\RequirePackage{url}
+\RequirePackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=garnet,urlcolor=garnet,pdfdisplaydoctitle=true}
+% Tag tree (2026-11-21). PC-363: each figure and table is tagged where its environment stands in
+% the source, beside the text that uses it, not collected after the index. PC-002: semester and
+% part titles are real headings (H1), one level above the chapter titles (H2), as formatting.md
+% section 1 asks; sections, subsections and so on follow one level lower (H3, H4, ...).
+\tagpdfsetup{float/here,title=H1}
+
+\makeatletter
+%---------------------------------------------------------------------
+%  Numbering: two levels per chapter, also for Chapter 0 (0.1, not 1)
+%---------------------------------------------------------------------
+\renewcommand{\theequation}{\thechapter.\arabic{equation}}
+\renewcommand{\thefigure}{\thechapter.\arabic{figure}}
+\renewcommand{\thetable}{\thechapter.\arabic{table}}
+\setcounter{secnumdepth}{1}
+\setcounter{tocdepth}{1}
+\renewcommand\fnum@figure{\textsf{\textbf{\color{garnet}\figurename~\thefigure}}}
+\renewcommand\fnum@table{\textsf{\textbf{\color{garnet}\tablename~\thetable}}}
+% Caption text at \small (9 pt), like boxes and tables (OS, 2026-11-13). The tagging code
+% defines \@makecaption at begin document and offers this hook inside the caption's group,
+% so the Caption structure is untouched (no caption package, no redefinition).
+\AddToHook{cmd/@makecaption/before}{\small}
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-14pt plus -3pt minus -2pt}{5pt}{\sffamily\bfseries\large\color{garnet}\raggedright\hyphenpenalty 10000\relax}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-11pt plus -3pt minus -2pt}{3pt}{\sffamily\bfseries\normalsize\color{garnet}\raggedright\hyphenpenalty 10000\relax}}
+% (headings never hyphenate and stay ragged right; editor of 4.1, 2026-11-12)
+
+%---------------------------------------------------------------------
+%  Chapter heading: a real tagged heading (H level 0) drawn as the garnet band.
+%  Number in gold, title in white, centered on the number's height.
+%---------------------------------------------------------------------
+\tcbset{opchemband/.style={enhanced,colback=garnet,colframe=garnet,arc=0pt,boxrule=0pt,
+  left=10pt,right=10pt,top=6pt,bottom=6pt,borderline south={3pt}{0pt}{gold},
+  before skip=0pt,after skip=1pt}}
+\DeclareInstance{headformat}{opchem-band}{hang}
+  {heading-indent=0pt, separator-a=, separator-b=\hspace{12pt}}
+\newcommand\opchem@chaptitle[1]{%
+  \sbox0{\fontsize{30}{30}\selectfont\bfseries 0}\sbox2{\fontsize{22}{26}\selectfont X}%
+  % a title too long for one line wraps inside the band (Chapters 19 and 20 ran past its
+  % edge; build checks of 19.4 and 20.1, 2026-11-15); the room left is the band minus the
+  % number and the 12 pt separator
+  \sbox4{\fontsize{30}{30}\selectfont\bfseries\thechapter}%
+  \sbox6{#1}%
+  \ifdim\wd6>\dimexpr\linewidth-\wd4-12pt\relax
+    \raisebox{\dimexpr(\ht0-\ht2)/2\relax}{\parbox[t]{\dimexpr\linewidth-\wd4-12pt\relax}{\raggedright#1}}%
+  \else
+    \raisebox{\dimexpr(\ht0-\ht2)/2\relax}{#1}%
+  \fi}
+\EditInstance{heading}{chapter}{
+  , placement = normal
+  , column-spanning = false
+  , before-vspace = 0pt
+  , after-vspace = 0pt
+  , after-penalty-vspace = \maxdimen
+  , text =
+  , heading-decls = \sffamily\raggedright\parindent0pt
+  , number-decls = \color{gold}\fontsize{30}{30}\selectfont\bfseries
+  , title-decls = \color{white}\fontsize{22}{26}\selectfont
+  , title-format = \opchem@chaptitle{#1}\par
+  , heading-format = \opchem@band{#1}
+  , headformat-instance = opchem-band
+}
+% The band is drawn with nested \colorbox (garnet on a 3 pt gold edge). A tcolorbox here
+% leaves untagged content in the chapter's Sect and fails PDF/UA-2 (tested 2026-11-11).
+\newcommand\opchem@band[1]{{\setlength\fboxsep{0pt}%
+  \colorbox{gold}{\vbox{\setlength\fboxsep{7pt}%
+    \colorbox{garnet}{\parbox{\dimexpr\linewidth-14pt\relax}{#1}}\vskip3pt}}}%
+  \par\vspace{1pt}}
+\newcommand{\openerfield}[1]{\textsf{\textbf{\color{garnet}#1}}\enspace}
+% \chapteropener{number}{title}{why it matters}{before you start}
+\newcommand{\chapteropener}[4]{%
+  \clearpage
+  \setcounter{chapter}{\numexpr#1-1\relax}%
+  \gdef\opchem@summary{}%
+  \twocolumn[{%
+    \chapter{#2}%
+    \begin{tcolorbox}[enhanced,colback=goldC,boxrule=0pt,arc=0pt,
+      left=8pt,right=8pt,top=4pt,bottom=4pt,fontupper=\small,
+      borderline west={1.5pt}{0pt}{gold},before skip=0pt,after skip=8pt]
+    \openerfield{Why it matters}#3\par\smallskip
+    % the generated list is set ragged right: justified, its few long items left very wide gaps
+    % (22.1 B6, 2026-11-15)
+    {\raggedright\openerfield{Sections}\opchem@sectionlist{\thechapter}\par}\smallskip
+    \openerfield{Before you start}#4
+    \end{tcolorbox}\vspace{12pt}}]% (more room before the text, OS 2026-11-11)
+  \markboth{\thechapter\quad #2}{\thechapter\quad #2}%
+  \thispagestyle{opener}}
+% unnumbered chapters (Contents, Solutions, Index): the same band, no number
+% PC-002 (2026-11-21): every unnumbered chapter of the front and back matter (Preface, Changing
+% this book, Data, Solutions, Image credits, Index) gets a contents line and a bookmark.
+% Its bookmark sits at the outline's top level (-2, the semester level), so the back matter is
+% not filed under the last part. \opchemcontentsline does the same for a starred chapter set by
+% hand (About the authors, Physical constants).
+\newcommand{\opchemcontentsline}[1]{\phantomsection
+  {\def\toclevel@chapter{-2}\addcontentsline{toc}{chapter}{#1}}}
+\newcommand{\opchemchapterstar}[1]{\clearpage\twocolumn[{\chapter*{#1}%
+  \opchemcontentsline{#1}\vspace{8pt}}]%
+  \markboth{#1}{#1}\thispagestyle{opener}}
+
+%---------------------------------------------------------------------
+%  Semester and part pages: white page, a full-height color strip on the outer edge
+%  (a thumb tab when the printed book is flipped through; about 4% ink), a short accent
+%  bar and a large flush-left title. Semester: garnet strip and bar; part: gold.
+%  The strip is a page-background artifact; the bar is drawn with \colorbox inside the
+%  heading (tcolorbox there fails PDF/UA-2).
+%---------------------------------------------------------------------
+\def\opchem@accent{garnet}
+\newcommand\opchem@dividerbar[1]{%
+  {\setlength\fboxsep{0pt}\colorbox{\opchem@accent}{\rule{0pt}{5pt}\hspace{0.9in}}}%
+  \par\vspace{16pt}#1}
+\EditInstance{heading}{part}{
+  , placement = normal
+  , placement-start-code = \relax
+  , placement-end-code = \relax
+  , before-vspace = 0pt
+  , after-vspace = 20pt
+  , text = \partname
+  , heading-decls = \sffamily\raggedright\parindent0pt\color{garnet}
+  , text-decls = \Large\bfseries
+  , number-decls = \Large\bfseries
+  , title-decls = \fontsize{40}{44}\selectfont\bfseries
+  , heading-format = \opchem@dividerbar{#1}
+  , headformat-instance = part
+}
+\DeclareInstance{headformat}{part}{display}
+  {heading-indent=0pt, separator-a=\nobreakspace, separator-b=\par\nobreak\vspace{6pt}}
+\newcommand\opchem@edgestrip[1]{%
+  \AddToHookNext{shipout/background}{%
+    \ifodd\value{page}\put(\dimexpr\paperwidth-0.35in\relax,0)%
+      {\color{#1}\rule[-\paperheight]{0.35in}{\paperheight}}%
+    \else\put(0,0){\color{#1}\rule[-\paperheight]{0.35in}{\paperheight}}\fi}}
+\newenvironment{opchem@dividerlist}
+  {\par\raggedright\sffamily\large\color{slate}%
+   \def\\{\par\vspace{5pt}}}
+  {\par}
+% \semester{1}{Chapter 0 Foundations\\ Part I Thermodynamics (Chapters 1--9)\\ ...}
+\newcommand{\semester}[2]{%
+  \clearpage\onecolumn\opchem@edgestrip{garnet}\thispagestyle{empty}%
+  \def\opchem@accent{garnet}%
+  \vspace*{0.26\textheight}%
+  \part*{Semester #1}%
+  \addtocontents{toc}{\protect\opchemtocsemestersize}%
+  % PC-002 (2026-11-21): the semester's bookmark one level above the parts (-2), so the PDF
+  % outline nests each semester's parts and chapters under it; the contents line is unchanged
+  {\def\toclevel@part{-2}\addcontentsline{toc}{part}{Semester #1}}%
+  \addtocontents{toc}{\protect\opchemtocpartsize}%
+  \begin{opchem@dividerlist}#2\end{opchem@dividerlist}%
+  \clearpage\twocolumn}
+% \opchempart{Thermodynamics}{Chapters 1--9}
+\newcommand{\opchempart}[2]{%
+  \clearpage\onecolumn\opchem@edgestrip{gold}\thispagestyle{empty}%
+  \def\opchem@accent{gold}%
+  \vspace*{0.26\textheight}%
+  \part{#1}%
+  \begin{opchem@dividerlist}#2\end{opchem@dividerlist}%
+  \clearpage\twocolumn}
+
+%---------------------------------------------------------------------
+%  Running heads
+%---------------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\sffamily\small\color{garnet}\textbf{\thepage}}
+\fancyhead[RE,LO]{\sffamily\small\color{garnet}\leftmark}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\headrule}{\color{gold}\hrule height\headrulewidth}
+\fancypagestyle{opener}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+  \fancyfoot[LE,RO]{\sffamily\small\color{garnet}\textbf{\thepage}}}
+\renewcommand{\chaptermark}[1]{}
+
+%---------------------------------------------------------------------
+%  Section list for each chapter opener: every numbered \section writes
+%  \opchemsecentry{chapter}{number}{title} to the .aux; read back on the next run.
+%---------------------------------------------------------------------
+\newcommand{\opchemsecentry}[3]{%
+  \@ifundefined{opchem@seclist@#1}{\global\@namedef{opchem@seclist@#1}{}}{}%
+  \expandafter\g@addto@macro\csname opchem@seclist@#1\endcsname{\opchem@secitem{#2}{#3}}}
+\newcommand{\opchem@secitem}[2]{%
+  \opchem@secsep#1\enspace#2\gdef\opchem@secsep{\enspace\textperiodcentered\enspace}}
+\newcommand{\opchem@sectionlist}[1]{%
+  \gdef\opchem@secsep{}\@ifundefined{opchem@seclist@#1}{(run LaTeX again)}%
+    {\@nameuse{opchem@seclist@#1}}}
+\renewcommand{\sectionmark}[1]{%
+  \protected@write\@auxout{}{\string\opchemsecentry{\thechapter}{\thesection}{#1}}}
+
+%---------------------------------------------------------------------
+%  Key idea and chapter summary
+%---------------------------------------------------------------------
+\def\opchem@summary{}
+\newcommand{\keyidea}[1]{%
+  \par\noindent{\small\textsf{\textbf{\color{garnet}Key idea}}}\enspace\textit{#1}\par
+  \smallskip\g@addto@macro\opchem@summary{\item #1}\@afterindentfalse\@afterheading}
+\newcommand{\chaptersummary}{%
+  \section*{Chapter summary}\begin{itemize}\opchem@summary\end{itemize}}
+
+%---------------------------------------------------------------------
+%  Practice and challenges (chapter end) and solutions (back matter)
+%  (renamed from Exercises and Problems, E/P labels, by OS, 2026-11-12; \practiceitem, not
+%  \practice, because the In practice box is the environment practice)
+%---------------------------------------------------------------------
+\newcounter{practiceitem}[chapter]
+\renewcommand{\thepracticeitem}{P\thechapter.\arabic{practiceitem}}
+\newcommand{\practiceheading}{\section*{Practice and challenges}}
+% Group heading at \normalsize (OS 2026-11-22: "Section ?.?" seemed smaller than the P labels;
+% both were \small, 8.3 pt, but the gray heading read smaller than the garnet labels)
+\newcommand{\practicegroup}[1]{\par\addvspace{6pt}\noindent
+  \textsf{\textbf{\normalsize\color{slateB}Section~\ref{#1}}}\par\nobreak\vspace{2pt}}
+% Practice and challenge items (revised 2026-11-11 after OS's comment on the item layout):
+% a little space between items, the label in a hanging column so the text lines up beside it,
+% and the label at the size of the other run-in labels (Key idea, Math).
+\newlength{\opchem@pclabelwd}
+\setlength{\opchem@pclabelwd}{2.4em}
+% Label column (OS [015], PC-030; 2026-11-21): the fixed 2.4 em was narrower than a six-character
+% label (P10.13, C22.14), which touched its text. The column is now as wide as the widest label
+% the chapter can have (P or C, chapter number, two-digit item number) plus a 0.45 em gap, so
+% every label clears its text, the text of all items of a chapter lines up, and short chapter
+% numbers keep a compact column. Measured with tagging suspended (a measuring box is never shipped).
+\newcommand{\opchem@setpclabelwd}{{\SuspendTagging{pclabel}%
+  \sbox0{\textsf{\textbf{\small P\thechapter.88}}}\sbox2{\textsf{\textbf{\small C\thechapter.88}}}%
+  \ResumeTagging{pclabel}%
+  \global\opchem@pclabelwd\ifdim\wd0>\wd2 \wd0\else\wd2\fi
+  \global\advance\opchem@pclabelwd 0.45em}}
+% The counter step and the \label go inside the item's first line: a \label between paragraphs is
+% a write node, which makes the glue after it a legal break, so a group heading ("Section 24.3")
+% could stand alone at a column foot (24.3 B1, 2026-11-15).
+% PC-225 (2026-11-21): the item's label links forward to its solution (\solution sets the target
+% sol-<label>); the solution's label links back to the item, as before.
+% \opchem@pcitem{counter}{label}{text}
+\newcommand{\opchem@pcitem}[3]{\par\addvspace{4pt plus 1pt}\noindent
+  \opchem@setpclabelwd
+  \hangindent\opchem@pclabelwd\hangafter1
+  \makebox[\opchem@pclabelwd][l]{\refstepcounter{#1}\label{#2}%
+    \textsf{\textbf{\small\color{garnet}\opchem@pclink{#2}{\csname the#1\endcsname}}}}#3\par}
+\newcommand{\opchem@pclink}[2]{\ifcsname opchem@hassol@#1\endcsname\hyperlink{sol-#1}{#2}\else#2\fi}
+% (a solution announces itself in the .aux, so that a prompt links only where a solution exists)
+\newcommand{\opchemhassolution}[1]{\global\@namedef{opchem@hassol@#1}{}}
+\newcommand{\practiceitem}[2]{\par\opchem@pcitem{practiceitem}{#1}{#2}}
+% challenges (C2.1, ...): multi-step items, listed after a section's practice items
+\newcounter{challengeitem}[chapter]
+\renewcommand{\thechallengeitem}{C\thechapter.\arabic{challengeitem}}
+\newcommand{\challengeitem}[2]{\par\opchem@pcitem{challengeitem}{#1}{#2}}
+\newcommand{\solutionschapter}[1]{\section*{Chapter #1}}
+\newcommand{\solution}[2]{\par\noindent
+  \protected@write\@auxout{}{\string\opchemhassolution{#1}}%
+  \MakeLinkTarget*{sol-#1}%
+  \textsf{\textbf{\color{garnet}\ref{#1}}}\enspace #2\par\smallskip}
+
+%---------------------------------------------------------------------
+%  Inline semantics, figures, tables
+%---------------------------------------------------------------------
+\newcommand{\Vm}{V_\mathrm{m}}
+% \vect: vectors bold italic (spec/notation.md), $\vect{r}$, $\vect{\mu}$; Unicode math bold italic
+% in print and in the HTML MathML; never type the Unicode letters by hand (2026-11-14)
+\newcommand{\vect}[1]{\symbfit{#1}}
+\newcommand{\dbar}{\text{đ}}% inexact differential, math mode: $\dbar q$ (OS, 2026-11-12)
+% \opchemterm: the term's look without an index entry, for a term whose index entry is written
+% by hand (\opchemterm{x}\index{x!sub}); the HTML binding has the same command (2026-11-12)
+\newcommand{\opchemterm}[1]{\textbf{\color{garnet}#1}}
+% \term[sort key]{term}: the optional key sorts the index entry, \term[g-value]{$g$-value} writes
+% \index{g-value@$g$-value}, so it files under G, not among the symbols (24.3 B4, 2026-11-15)
+\newcommand{\term}[2][]{\opchemterm{#2}%
+  \if\relax\detokenize{#1}\relax\index{#2}\else\index{#1@#2}\fi}
+% Worked-example steps; "Your turn" always gets a little space above it (OS, 2026-11-11)
+\def\opchem@yourturn{Your turn}
+\newcommand{\step}[1]{\def\opchem@steparg{#1}%
+  \ifx\opchem@steparg\opchem@yourturn\par\addvspace{6pt}\fi
+  \textsf{\textbf{\color{garnet}#1}}\enspace}
+\newcommand{\tablefont}{\small}% serif, like the body text
+% A table whose first column names its rows (a species, a nucleus, a process) says so with
+% \tablerowheaders after \tablefont: the first cell of each row is tagged TH (scope Row) in the PDF,
+% as postprocess_html.py makes it th scope="row" in the HTML (PC-224, 2026-11-22). Local to the
+% table float.
+\newcommand{\tablerowheaders}{\tagpdfsetup{table/header-columns={1}}}
+\newcommand{\tablenote}[1]{\par\smallskip\raggedright\footnotesize #1}
+\newcommand{\figimage}[3]{\includegraphics[width=\columnwidth,alt={#2 #3}]{#1.pdf}}
+% \figimagewide{file}{alt}{long description}: for figure*, the image at its natural width, at most
+% the text width (21.1's flow chart; 2026-11-15); the HTML edition lets it use the full page width
+\newlength{\opchem@figw}
+\newcommand{\figimagewide}[3]{{\SuspendTagging{figimagewide}%
+  \sbox0{\includegraphics[artifact]{#1.pdf}}\ResumeTagging{figimagewide}%
+  \setlength{\opchem@figw}{\ifdim\wd0>\textwidth\textwidth\else\wd0\fi}%
+  \includegraphics[width=\opchem@figw,alt={#2 #3}]{#1.pdf}}}
+% Historical photographs and engravings (raster, figures/thirdparty): file with extension,
+% short alt text, long description (OS rule on historical images, 2026-11-12)
+% optional first argument: width as a fraction of the column (OS, 2026-11-13: Leiden photo at 0.8)
+\newcommand{\figphoto}[4][1]{\includegraphics[width=#1\columnwidth,alt={#3 #4}]{#2}}
+\graphicspath{{figures/}{figures/thirdparty/}}
+
+%---------------------------------------------------------------------
+%  Computed values: compute/out/*.tex holds \opchemsetval{key}{value}; the text uses
+%  \val{key}. An unknown key stops the build (never a silent blank).
+%---------------------------------------------------------------------
+% A value that is a plain number with thousands commas (27,000; -1,234.5) also gets a math form,
+% opchemvalm@key, with each comma as \opchemthsep, an ordinary comma: in math TeX sets a bare
+% comma as punctuation, so $\val{key}$ printed "27, 000" and MathML split it in two numbers
+% (2026-11-15). \val uses the math form in math mode only; text, alt text and \SI in text get the
+% stored value unchanged.
+\ExplSyntaxOn
+\cs_new_protected:Npn \opchemsetval #1#2
+  {
+    \cs_gset_nopar:cpn { opchemval@#1 } {#2}
+    \tl_if_in:nnT {#2} {,}
+      {
+        \regex_match:nnT { \A [\-−]? \d{1,3} (,\d{3})+ (\.\d+)? \Z } {#2}
+          {
+            \tl_set:Nn \l_tmpa_tl {#2}
+            \regex_replace_all:nnN { , } { \c{opchemthsep} } \l_tmpa_tl
+            \cs_gset_nopar:cpx { opchemvalm@#1 } { \exp_not:V \l_tmpa_tl }
+          }
+      }
+  }
+\ExplSyntaxOff
+\NewDocumentCommand{\opchemmissingval}{m}{\PackageError{opchem}{Unknown computed value '#1'}
+  {Run the compute scripts (build_figures.ps1) or fix the key.}}
+\newcommand{\val}[1]{\ifcsname opchemval@#1\endcsname
+  \csname opchemval\ifmmode\ifcsname opchemvalm@#1\endcsname m\fi\fi @#1\endcsname
+  \else\opchemmissingval{#1}\fi}
+
+%---------------------------------------------------------------------
+%  Isotopes (PC-335; one macro book-wide, OS 2026-11-15; built 2026-11-21): \isotope{35}{Cl}
+%  is the element with its mass number as a prescript, in text or math: \isotope{13}{C} NMR,
+%  $\mathrm{H}\isotope{35}{Cl}$, $\isotope{16}{O}_2$, $\isotope{12}{C}\isotope{16}{O}$. Print: one
+%  math group, {}^{A}\mathrm{X}, whose MathML opchem-isotope.lua rewrites as <mmultiscripts>
+%  (the mass number a prescript of the element, as LaTeXML writes it in the HTML edition).
+%---------------------------------------------------------------------
+\ExplSyntaxOn
+\cs_new_protected:Npn \__opchem_isotope:nn #1#2 { { {}^{#1} \mathrm{#2} } }
+\cs_new_protected:Npn \__opchem_isotope_mml:nn #1#2
+  { \__luamml_flattened_mathgroup_begin: {}^{#1} \mathrm{#2} \__opchem_isotope_end: }
+\AddToHook{begindocument}
+  {
+    \bool_lazy_and:nnT { \sys_if_engine_luatex_p: } { \cs_if_exist_p:N \luamml_annotate:en }
+      {
+        \lua_now:n { require('opchem-isotope') }
+        % D49 (2026-11-21): (a+b)^2, [NO]_0^2, |psi|^2 tagged with the script on the whole
+        % delimited base, not on the closing delimiter; the print is unchanged (opchem-mathgroup.lua)
+        \lua_now:n { require('opchem-mathgroup') }
+        \cs_gset_eq:NN \__opchem_isotope:nn \__opchem_isotope_mml:nn
+      }
+  }
+\NewDocumentCommand \isotope { m m } { \ensuremath { \__opchem_isotope:nn {#1} {#2} } }
+\ExplSyntaxOff
+
+%---------------------------------------------------------------------
+%  Scientific notation kept whole (PC-738, pass 13; 2026-11-21): TeX may break inline math after
+%  a binary operator, and "4.037 \times" ended a page with 10^{22} on the next. No line or page
+%  break after \times, anywhere (also inside siunitx's exponent product); breaks after + and -
+%  are untouched. A penalty is invisible to the MathML (luamml ignores it).
+%---------------------------------------------------------------------
+\AddToHook{begindocument/end}{\NewCommandCopy\opchem@times\times
+  \protected\def\times{\opchem@times\nobreak}}
+
+%---------------------------------------------------------------------
+%  A relation chain broken for narrow screens only (pass 15; OS [067], [092], [101], [140];
+%  2026-11-22). The body of eqchain (one number) or eqchain* (none) is written as align rows:
+%  & marks the alignment point and \eqbreak the line break that the HTML edition needs to reflow
+%  at 320 px (WCAG 1.4.10). Print sets the chain on one line, as equation or equation*: the body
+%  is collected and "&\qquad", "&\quad", "&" and \eqbreak are removed, so the equation,
+%  its number, its label and its MathML are those of a one-line equation. The HTML edition
+%  (book_html.tex) sets the same body as align or align*, broken at each \eqbreak. Used only
+%  where the joined line fits the print column (tools/v2_eqjoin_scan.py measures it); a chain
+%  whose lines are separate steps stays an align.
+%---------------------------------------------------------------------
+\ExplSyntaxOn
+\tl_new:N \l__opchem_eqchain_tl
+\cs_new_protected:Npn \__opchem_eqchain:nn #1#2
+  {
+    \tl_set:Nn \l__opchem_eqchain_tl {#2}
+    \tl_remove_all:Nn \l__opchem_eqchain_tl { & \qquad }
+    \tl_remove_all:Nn \l__opchem_eqchain_tl { & \quad }
+    \tl_remove_all:Nn \l__opchem_eqchain_tl { & }
+    \tl_remove_all:Nn \l__opchem_eqchain_tl { \eqbreak }
+    \tl_put_left:Nn \l__opchem_eqchain_tl { \begin{#1} }
+    \tl_put_right:Nn \l__opchem_eqchain_tl { \end{#1} }
+    \tl_use:N \l__opchem_eqchain_tl
+  }
+\NewDocumentEnvironment { eqchain } { +b } { \__opchem_eqchain:nn { equation } {#1} } { }
+\NewDocumentEnvironment { eqchain* } { +b } { \__opchem_eqchain:nn { equation* } {#1} } { }
+\ExplSyntaxOff
+\newcommand{\eqbreak}{}
+
+%---------------------------------------------------------------------
+%  Try it (web edition only): print shows a short pointer; the static equivalent is the
+%  figure next to it.
+%---------------------------------------------------------------------
+\newcommand{\tryit}[2]{%
+  \begin{tcolorbox}[base,colback=white,borderline west={1.5pt}{0pt}{garnet,dashed},
+    title={Try it in the web edition},attach title to upper={\quad}]#2\end{tcolorbox}}
+
+%---------------------------------------------------------------------
+%  Image credits (back matter, generated from registry/images.json)
+%---------------------------------------------------------------------
+\newcommand{\imagecredit}[2]{\par\noindent\textsf{\textbf{\small\color{garnet}#1}}\enspace
+  {\small #2}\par\smallskip}
+
+%---------------------------------------------------------------------
+%  Boxes; numbered ones count through the chapter
+%---------------------------------------------------------------------
+\newcounter{derivation}[chapter]
+\renewcommand{\thederivation}{\thechapter.\arabic{derivation}}
+\newcounter{example}[chapter]
+\renewcommand{\theexample}{\thechapter.\arabic{example}}
+\tcbset{base/.style={enhanced,boxrule=0pt,arc=0pt,left=6pt,right=6pt,
+  top=4pt,bottom=4pt,before skip=13pt plus 2pt,after skip=13pt plus 2pt,
+  fonttitle=\sffamily\bfseries\small,fontupper=\small,coltitle=garnet,
+  detach title,before upper={\ifx\tcbtitletext\@empty\else
+    \begingroup\opchem@titletag\tcbtitle\opchem@titlepar\endgroup
+    \nobreak\smallskip\clubpenalty=10000\opchem@boxlabel\fi}}}
+% (the line above is tcolorbox's "attach title to upper" written out, so that the title paragraph
+%  can be tagged: PC-863, 2026-11-22: a box title is a heading in the tagged PDF, as in the HTML,
+%  one level below a subsection heading. The role is set in a group that holds the whole title
+%  paragraph, so the box's own paragraphs keep their tags. Quick examples, with a run-in title,
+%  keep theirs as text.)
+\ExplSyntaxOn
+\cs_new_protected:Npn \opchem@titletag
+  {
+    \AssignStructureRole{para/textblock}{H5}
+    \bool_set_true:N \l__tag_para_flattened_bool
+  }
+\ExplSyntaxOff
+% (\nobreak and \clubpenalty: a breakable box never leaves its title alone, or with a single
+%  line, at the foot of a column; if two lines do not fit, the box starts in the next
+%  column, 2026-11-12)
+% A title of two lines never splits (\opchem@titlepar ends the title paragraph with breaks
+% between its lines forbidden, then restores the penalties), and a \label right after the title,
+% as in \begin{example}{...}\label{ex-...}, no longer makes the next glue a legal break: inside a
+% box a \label between paragraphs is followed by \nobreak (24.3, 2026-11-15).
+\def\opchem@titlepar{\edef\opchem@restorepen{\interlinepenalty\the\interlinepenalty
+    \widowpenalty\the\widowpenalty\relax}%
+  \interlinepenalty\@M\clubpenalty\@M\widowpenalty\@M\par\opchem@restorepen}
+\def\opchem@boxlabel{\let\opchem@origlabel\label
+  \def\label##1{\opchem@origlabel{##1}\ifvmode\nobreak\fi}}
+% Derivations, worked examples, misconceptions, In practice, A look back and Math notes may
+% break across columns and pages: an unbreakable box taller than the space left jumps ahead,
+% and \raggedbottom leaves the hole (OS, Section 2.2 review, 2026-11-11; Chapter 6 build,
+% 2026-11-12). Quick examples stay whole: they are short (at most 100 pt, 15% of the text
+% height, in Chapters 1-6); misconceptions reach 244 pt (36%), so they break too.
+% Box titles (D22, OS [016]/[017], 2026-11-21): the box type, a colon and the title, "Example 2.1:
+% Work in an isothermal expansion", "In practice: ...". The words of the label, the number, the
+% colon and the first word of the title are joined by no-break spaces, so neither the label nor
+% the colon can end a line alone. An empty title prints the label without a colon.
+\newcommand{\opchem@titlesep}[1]{\if\relax\detokenize{#1}\relax\else:\nobreakspace#1\fi}
+% PC-432 (2026-11-21): the link target of a numbered box sits at its title, not at the start of
+% the box, which may break before the title moves to the next column or page; the counter steps
+% without a target in code=, and \MakeLinkTarget at the title makes the target that \label uses.
+\newtcolorbox{derivation}[1]{base,breakable,colback=offwhite,
+  borderline west={1.2pt}{0pt}{slateB},
+  code={\LinkTargetOff\refstepcounter{derivation}\LinkTargetOn},
+  title={\MakeLinkTarget{derivation}Derivation~\thederivation\opchem@titlesep{#1}}}
+\newtcolorbox{example}[1]{base,breakable,colback=goldC,
+  borderline north={0.8pt}{0pt}{garnet},borderline south={0.8pt}{0pt}{garnet},
+  code={\LinkTargetOff\refstepcounter{example}\LinkTargetOn},
+  title={\MakeLinkTarget{example}Example~\theexample\opchem@titlesep{#1}}}
+% (numbered boxes step their counter with code=, never before upper=: that key would replace
+%  "attach title to upper" and silently drop the title; found in the figure test 2026-11-11)
+\newtcolorbox{quick}{base,colback=white,borderline west={1.5pt}{0pt}{gold},
+  title={Quick example},attach title to upper={\quad}}
+\newtcolorbox{misconception}{base,breakable,colback=white,
+  borderline west={2pt}{0pt}{garnet},title={Common misconception}}
+% In practice: a real application with a number attached (OS, 2026-11-12)
+\newtcolorbox{practice}[1]{base,breakable,colback=goldC,borderline west={2pt}{0pt}{garnet},
+  title={In~practice\opchem@titlesep{#1}}}
+\newtcolorbox{lookback}[1]{base,breakable,colback=white,
+  borderline north={0.8pt}{0pt}{gold},borderline south={0.8pt}{0pt}{gold},
+  title={A~look~back\opchem@titlesep{#1}}}
+% portrait or facsimile inside "A look back": alt text required, no figure number
+\newcommand{\lookbackimage}[2]{\par\smallskip{\centering
+  \includegraphics[width=0.38\linewidth,alt={#2}]{#1}\par}\smallskip}
+\newtcolorbox{mathnote}{enhanced,breakable,frame hidden,colback=white,opacityback=0,boxrule=0pt,
+  arc=0pt,borderline west={0.8pt}{0pt}{gold},left=6pt,right=0pt,top=1pt,bottom=1pt,
+  before skip=5pt,after skip=5pt,
+  before upper={\clubpenalty=10000\widowpenalty=10000% at least two lines on each side of a break
+    \textsf{\textbf{\small\color{garnet}Math}}\enspace}}
+
+%---------------------------------------------------------------------
+%  Contents and index
+%---------------------------------------------------------------------
+% Contents in one column (a two-column contents list looks half empty)
+% (PC-002, 2026-11-21: the contents page has a bookmark at the outline's top level, no line of its own)
+\renewcommand\tableofcontents{\clearpage\onecolumn\chapter*{\contentsname}%
+  \pdfbookmark[-2]{\contentsname}{opchem-contents}\vspace{8pt}%
+  \markboth{\contentsname}{\contentsname}\thispagestyle{opener}%
+  {\hypersetup{linkcolor=black}\@starttoc{toc}}}% entries in black, not garnet (OS 2026-11-11)
+% Semester, part and chapter lines in garnet (proposal for OS, 2026-11-13). Semester and part
+% lines (both \l@part) are set in the heading sans (Heros) bold; a part line prints its word
+% in full, "Part I  Thermodynamics". Chapter lines keep the serif bold. Section lines are
+% unchanged. These are the tagging code's own \l@part and \l@chapter for the book class
+% (latex-lab-toc) with the font, color and \numberline changed; every hook stays in place.
+% Semester lines one size step above part lines (OS, 2026-11-13): \semester writes these two
+% switches into the .toc around its entry.
+\newcommand*\opchemtocpartsize{\global\let\opchem@toclinesize\large}
+\newcommand*\opchemtocsemestersize{\global\let\opchem@toclinesize\Large}
+\opchemtocpartsize
+% A semester or part line stays on the page of the line that follows it (its part line or its
+% first chapter line): \l@part sets this switch, and the next \l@part or \l@chapter then puts
+% \nobreak before its space instead of the break penalty (OS 2026-11-22: "Part V Statistical
+% mechanics" ended p. viii of the release candidate, its chapters on p. ix).
+\newif\ifopchem@tocafterpart
+\renewcommand*\l@part[2]{%
+  \ifnum \c@tocdepth >-2\relax
+    \ifopchem@tocafterpart
+      \nobreak\vskip 2.25em \@plus\p@
+    \else
+      \addpenalty{-\@highpenalty}%
+      \addvspace{2.25em \@plus\p@}%
+    \fi
+    \global\opchem@tocafterparttrue
+    \setlength\@tempdima{3em}%
+    \begingroup
+      \parindent \z@ \rightskip \@pnumwidth
+      \parfillskip -\@pnumwidth
+      \hypersetup{linkcolor=garnet}%
+      \def\numberline##1{%
+        \UseHookWithArguments{contentsline/number/before}{1}{##1}%
+        \partname~##1%
+        \UseHookWithArguments{contentsline/number/after}{1}{##1}\enspace}%
+      {\leavevmode\color{garnet}%
+       \sffamily\opchem@toclinesize \bfseries
+       \UseHookWithArguments{contentsline/text/before}{4}
+         {\toclevel@part}{#1}{#2}{\@contentsline@destination}%
+       \csname contentsline@text@-1@format\endcsname{#1}%
+       \UseHookWithArguments{contentsline/text/after}{4}
+         {\toclevel@part}{#1}{#2}{\@contentsline@destination}%
+       \hfil
+       \hb@xt@\@pnumwidth{\hss
+       \UseHookWithArguments{contentsline/page/before}{4}
+         {\toclevel@part}{#1}{#2}{\@contentsline@destination}%
+       #2%
+       \UseHookWithArguments{contentsline/page/after}{4}
+         {\toclevel@part}{#1}{#2}{\@contentsline@destination}%
+                          \kern-\p@\kern\p@}}\par
+       \nobreak
+    \endgroup
+  \fi}
+\renewcommand*\l@chapter[2]{%
+  \ifnum \c@tocdepth >\m@ne
+    \ifopchem@tocafterpart\nobreak\else\addpenalty{-\@highpenalty}\fi
+    \global\opchem@tocafterpartfalse
+    \vskip 1.0em \@plus\p@
+    \setlength\@tempdima{1.5em}%
+    \begingroup
+      \parindent \z@ \rightskip \@pnumwidth
+      \parfillskip -\@pnumwidth
+      \hypersetup{linkcolor=garnet}%
+      \leavevmode\color{garnet}\bfseries
+      \advance\leftskip\@tempdima
+      \hskip -\leftskip
+      \UseHookWithArguments{contentsline/text/before}{4}
+       {\toclevel@chapter}{#1}{#2}{\@contentsline@destination}%
+      \csname contentsline@text@0@format\endcsname{#1}%
+      \UseHookWithArguments{contentsline/text/after}{4}
+       {\toclevel@chapter}{#1}{#2}{\@contentsline@destination}%
+      \nobreak\hfil
+      \nobreak\hb@xt@\@pnumwidth{\hss
+      \UseHookWithArguments{contentsline/page/before}{4}
+       {\toclevel@chapter}{#1}{#2}{\@contentsline@destination}%
+      #2%
+      \UseHookWithArguments{contentsline/page/after}{4}
+       {\toclevel@chapter}{#1}{#2}{\@contentsline@destination}%
+                                \kern-\p@\kern\p@}\par
+      \penalty\@highpenalty
+    \endgroup
+  \fi}
+\renewenvironment{theindex}
+  {\opchemchapterstar{\indexname}\parindent\z@\parskip\z@\@plus.3\p@\relax
+   \columnseprule\z@\columnsep 35\p@\let\item\@idxitem\small}
+  {\clearpage}
+\makeatother
+
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{6pt}
+\setlength{\textfloatsep}{16pt plus 3pt minus 2pt}
+\setlength{\floatsep}{14pt plus 3pt minus 2pt}
+\setlength{\intextsep}{14pt plus 3pt minus 2pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\parindent}{1em}
+\raggedbottom
+\AtBeginDocument{\color{slate}}
+\endinput

@@ -1,0 +1,408 @@
+% Kapitel 22, Abschnitt 22.5 Normalschwingungen mehratomiger Moleküle (deutsche Übersetzung, 2026-11-22; aus book/src/ch22_05.tex, commit 976908b).
+% Jede Zahl kommt über \val{s225-...} aus compute/ch22/ch22_05.py; die Auslenkungsvektoren der
+% Abbildung 22.5-1 kommen aus compute/ch22/ch22_05_psi4.json.
+\section{Normalschwingungen mehratomiger Moleküle}\label{sec-ch22-normalmodes}
+\keyidea{Ein Molekül aus $N$ Atomen schwingt in $3N-6$ Normalschwingungen ($3N-5$, wenn es linear
+ist); ihre Symmetrie entscheidet, welche Infrarotlicht absorbieren und welche Raman-Licht streuen
+können, und sie erklärt, warum $\mathrm{CO_2}$ den Planeten erwärmt.}
+Kohlenstoffdioxid hat kein Dipolmoment, wie die Stickstoff- und Sauerstoffmoleküle, die im
+Infrarotspektrum aus Abschnitt~\ref{sec-ch22-vibration} stumm bleiben. Dennoch absorbiert das Gas
+stark bei \SI{\val{s225-co2-2}}{\per\centi\metre} und \SI{\val{s225-co2-3}}{\per\centi\metre}, und
+der Unterschied liegt in seinem dritten Atom. Ein zweiatomiges Molekül kann nur entlang seiner
+Bindung schwingen, und in $\mathrm{N_2}$ lässt diese Valenzschwingung das Molekül so symmetrisch wie
+zuvor; in keinem Augenblick hat es ein Dipolmoment. Kohlenstoffdioxid kann auf vier Arten schwingen,
+und drei davon bringen die Ladungen des Moleküls dabei aus dem Gleichgewicht: die beiden
+Deformationsschwingungen (in zueinander senkrechten Ebenen, bei derselben Wellenzahl) und eine
+Valenzschwingung, die das Kohlenstoffatom auf ein Sauerstoffatom zuschiebt. Ein Dipol entsteht und
+kehrt sich mit jeder halben Periode der Schwingung um, und nur ein schwingender Dipol erlaubt einem
+Molekül, ein Infrarotphoton zu absorbieren (Abschnitt~\ref{sec-ch22-light}).
+
+Die Überlegung, die den Fall des Kohlenstoffdioxids entscheidet, gilt für jedes Molekül. Ein Molekül
+aus $N$ Atomen schwingt in $3N-6$ unabhängigen Mustern, oder $3N-5$, wenn es linear ist, jedes mit
+seiner eigenen Frequenz. Ein Muster absorbiert Infrarotlicht, wenn es das Dipolmoment schwingen
+lässt, und streut Raman-Licht, wenn es die Polarisierbarkeit ändert. Über beides entscheidet
+seine Symmetrie. Manche Atomgruppen, etwa \mbox{O--H} und C=O, behalten von einem Molekül zum nächsten nahezu
+dieselbe Frequenz; daran erkennt man eine Verbindung an ihrem Infrarotspektrum. Die
+Deformationsschwingung des Kohlenstoffdioxids schließlich absorbiert nahe dem Maximum des
+Infrarotlichts, das die Erde abstrahlt, und dieses Zusammentreffen ist der spektroskopische Kern des
+Treibhauseffekts.
+
+\subsection{Zahl der Normalschwingungen}
+
+Um festzulegen, wo die Atome eines Moleküls sind, brauchen wir für jedes Atom drei Koordinaten. Ein
+Molekül aus $N$ Atomen hat dann $3N$ \opchemterm{Freiheitsgrade}\index{Freiheitsgrad!der
+Molekülbewegung}, die unabhängigen Koordinaten, aus deren Änderungen sich jede mögliche Bewegung
+zusammensetzt. Die Phasenregel aus Abschnitt~\ref{sec-ch07-binary} verwendet denselben Namen für
+etwas anderes: die intensiven Variablen, die sich unabhängig voneinander ändern lassen, ohne die Zahl
+der Phasen zu ändern. Wie Abschnitt~\ref{sec-ch21-selection} gezeigt hat, verschieben drei der $3N$
+das ganze Molekül, und drei drehen es; beides ändert keine Bindungslänge und keinen Winkel. Die
+übrigen sind die Normalschwingungen des Moleküls.
+
+\begin{mathnote}
+Ein lineares Molekül hat nur zwei Rotationen, die seine Atome bewegen, denn eine Drehung um seine
+eigene Achse bewegt keinen Kern. Seine $3N$ Freiheitsgrade umfassen dann drei Translationen, zwei
+Rotationen und $3N-5$ Schwingungen.
+\end{mathnote}
+
+Die Zahl der Schwingungen eines nichtlinearen Moleküls beträgt daher
+\begin{equation}
+  3N-6,
+  \label{eq-ch22-nor-count}
+\end{equation}
+die eines linearen Moleküls $3N-5$. Im harmonischen Bild aus Abschnitt~\ref{sec-ch15-oscillator}
+sind die Normalschwingungen unabhängig voneinander; jede hat also ihre eigene Niveauleiter. Jede
+Schwingung des Moleküls, wie unregelmäßig sie auch aussieht, ist eine Summe von Normalschwingungen, so
+wie ein Akkord eine Summe von Tönen ist. Wasser mit $N=\val{s225-N-h2o}$ und gewinkelter Gestalt hat
+$\val{s225-n-h2o}$ Normalschwingungen, die Zahl, die Abschnitt~\ref{sec-ch21-selection} aus der
+Symmetrie als $2\mathrm{A}_1+\mathrm{B}_2$ erhalten hat. Das lineare Kohlenstoffdioxidmolekül hat
+$\val{s225-n-co2}$, Methan $\val{s225-n-ch4}$ und Benzol, mit $\val{s225-N-c6h6}$ Atomen,
+$\val{s225-n-c6h6}$. Ein Spektrum zeigt nicht alle, weil die Symmetrie entscheidet, welche
+Normalschwingungen Licht absorbieren oder streuen können.
+
+\subsection{Die Normalschwingungen von Wasser und Kohlenstoffdioxid}
+
+Die drei Normalschwingungen des Wassers stehen in der linken Spalte von
+Abbildung~\ref{fig-ch22-nor-modes}. Gezeichnet sind die mit Psi4 auf dem
+Niveau B3LYP/$\mathord{\text{cc-pVTZ}}$ aus Abschnitt~\ref{sec-ch20-correlation} berechneten Auslenkungen der Atome. Bei
+der \term{symmetrischen Valenzschwingung} (auch Streckschwingung, engl. \engl{\textit{stretch}}) werden
+beide \mbox{O--H}-Bindungen zugleich länger, bei der Deformationsschwingung (auch Knickschwingung,
+engl. \engl{\textit{bend}}) öffnet und schließt sich der Winkel \mbox{H--O--H}, und bei der
+\term{antisymmetrischen Valenzschwingung} wird eine Bindung länger, während die andere kürzer wird.
+Wir behalten die Nummern der Spektroskopiker aus Abschnitt~\ref{sec-ch20-correlation} bei:
+$\tilde{\nu}_1$ für die symmetrische Valenzschwingung, $\tilde{\nu}_2$ für die
+Deformationsschwingung und $\tilde{\nu}_3$ für die antisymmetrische Valenzschwingung. Diese Indizes
+sind Bezeichnungen, keine Quantenzahlen, und sie ordnen die Schwingungen nicht nach der Wellenzahl.
+Die gemessenen Grundschwingungen der drei Normalschwingungen liegen bei
+\SI{\val{s225-h2o-1}}{\per\centi\metre}, \SI{\val{s225-h2o-2}}{\per\centi\metre} und
+\SI{\val{s225-h2o-3}}{\per\centi\metre}; es sind die Schwingungen, deren harmonische Wellenzahlen
+Abschnitt~\ref{sec-ch20-correlation} in den Tabellen~\ref{tab-ch20-cor-freq}
+und~\ref{tab-ch20-cor-run} berechnet hat. Ihre Symmetrietypen nach
+Abschnitt~\ref{sec-ch21-selection} sind $\mathrm{A}_1$, $\mathrm{A}_1$ und $\mathrm{B}_2$.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch22_05_modes}{\val{s225-fig1-alt}}{\val{s225-fig1-long}}
+  \caption{In einer Normalschwingung bewegen sich die Atome im Gleichtakt mit einer einzigen
+  Frequenz, und nur die Schwingungen, die das Dipolmoment ändern, absorbieren Infrarotlicht. Gezeigt
+  sind die Normalschwingungen von Wasser (links) und Kohlenstoffdioxid (rechts), eine Zeile für jede
+  Art der Bewegung. Die Pfeile zeigen Richtung und relative Größe der Auslenkung jedes Atoms,
+  berechnet mit Psi4 auf dem Niveau B3LYP/$\mathord{\text{cc-pVTZ}}$. Sie sind in einheitlichem
+  Maßstab gezeichnet. Nur die Pfeile am Sauerstoff des Wassers sind um den Faktor \val{s225-o-enl}
+  vergrößert. Die Auslenkungen lassen den Schwerpunkt fest. Bei den Valenzschwingungen des
+  Kohlenstoffdioxids sind die Pfeile über den Atomen gezeichnet. Jede Schwingung ist mit ihrer
+  Nummer, ihrer gemessenen Grundschwingung und den Spektren bezeichnet, in denen sie auftreten kann.
+  Die Deformationsschwingung des Kohlenstoffdioxids hat eine Partnerin derselben Wellenzahl, bei der
+  sich die Atome senkrecht zur Papierebene bewegen. Die symmetrische Valenzschwingung des
+  Kohlenstoffdioxids ist bei der Wellenzahl angegeben, die sie allein hätte, erschlossen aus zwei
+  Raman-Banden in ihrer Nähe.}
+  \label{fig-ch22-nor-modes}
+\end{figure}
+
+In den Schwingungen des Wassers bewegt sich jedes Atom, und in jeder Schwingung lassen die
+Auslenkungen den Schwerpunkt an seinem Ort, wie beim zweiatomigen Molekül aus
+Abschnitt~\ref{sec-ch15-oscillator}. In der Deformationsschwingung des Wassers bewegt sich das
+Sauerstoffatom nur \val{s225-bend-oh}-mal so weit wie jedes Wasserstoffatom, und in den beiden
+Valenzschwingungen nicht weiter. Die beiden Valenzschwingungen unterscheiden sich um
+\SI{\val{s225-h2o-split}}{\per\centi\metre}, obwohl die beiden Bindungen gleich sind. Die Bindungen
+schwingen nicht getrennt, sondern im Gleichtakt oder im Gegentakt, weil sie sich das Sauerstoffatom
+teilen und das Dehnen der einen an der anderen zieht; die beiden Kombinationen haben dann verschiedene
+Frequenzen.
+
+Kohlenstoffdioxid ist linear; es hat also $3N-5=\val{s225-n-co2}$ Normalschwingungen; die rechte
+Spalte von Abbildung~\ref{fig-ch22-nor-modes} zeigt sie. Bei der symmetrischen Valenzschwingung,
+$\tilde{\nu}_1$, bewegen sich die beiden Sauerstoffatome gemeinsam nach außen und innen, während das
+Kohlenstoffatom ruht. Bei der antisymmetrischen Valenzschwingung, $\tilde{\nu}_3$, bewegt sich das
+Kohlenstoffatom auf ein Sauerstoffatom zu und vom anderen weg. Es bewegt sich \val{s225-as-co}-mal so
+weit, wie sich jedes Sauerstoffatom in die Gegenrichtung bewegt. Dieses Verhältnis der doppelten
+Sauerstoffmasse zur Kohlenstoffmasse hält den Schwerpunkt fest.
+
+Bei der Deformationsschwingung, $\tilde{\nu}_2$, bewegt sich das Kohlenstoffatom von der Achse weg,
+während sich beide Sauerstoffatome in die Gegenrichtung bewegen. Das Molekül kann sich in zwei
+zueinander senkrechten Ebenen durch seine Achse biegen, und die beiden Deformationsschwingungen mit
+derselben Wellenzahl \SI{\val{s225-co2-2}}{\per\centi\metre} bilden ein entartetes Paar, das als zwei
+Normalschwingungen zählt. Ein Quant dieses weichen Paars beträgt bei \SI{\val{s225-T}}{\kelvin} nur
+das \val{s225-bend-x}-Fache von $k_\mathrm{B}T$; deshalb steigt die Wärmekapazität von
+Kohlenstoffdioxid mit der Temperatur (Abbildung~\ref{fig-ch02-cap-gases}), und sein
+Adiabatenexponent liegt unter dem Wert des einfachen Modells (Tabelle~\ref{tab-ch02-adi-gamma}).
+
+Die Inversion am Kohlenstoffatom, dem Inversionszentrum aus Abschnitt~\ref{sec-ch21-pointgroups},
+teilt diese Schwingungen in zwei Arten. Sie bringt jedes Atom auf die gegenüberliegende Seite des
+Zentrums und kehrt den Pfeil des Atoms um. Bei der symmetrischen Valenzschwingung kommt das Muster der
+Pfeile unverändert zurück; die Schwingung ist also g (die Bezeichnung aus
+Abschnitt~\ref{sec-ch19-diatomics} für ein Muster, das bei der Inversion gerade ist). Bei der
+Deformationsschwingung und der antisymmetrischen Valenzschwingung kommt jeder Pfeil umgekehrt zurück;
+diese Schwingungen sind also u.
+
+Dieselbe Symmetrie löst das Rätsel vom Anfang, weil sie entscheidet, ob eine Schwingung ein
+Dipolmoment erzeugen kann. Bei der symmetrischen Valenzschwingung behält das Molekül in jedem
+Augenblick sein Inversionszentrum; die Dipole der beiden C=O-Bindungen heben sich also auf, und diese
+Schwingung kann kein Infrarotlicht absorbieren. Die Deformationsschwingung und die antisymmetrische
+Valenzschwingung heben das Inversionszentrum auf, während sich die Atome bewegen, und lassen so den
+schwingenden Dipol vom Anfang entstehen; das ist das sich ändernde Dipolmoment der allgemeinen
+Auswahlregel aus Abschnitt~\ref{sec-ch22-vibration}, auf eine Schwingung nach der anderen angewandt.
+Wasser hat schon in Ruhe ein Dipolmoment. Seine symmetrische Valenzschwingung und seine
+Deformationsschwingung ändern den Betrag dieses Dipolmoments, und seine antisymmetrische
+Valenzschwingung kippt es; alle drei Schwingungen des Wassers absorbieren also.
+
+\subsection{IR- und Raman-Aktivität}
+
+Die Regeln aus Abschnitt~\ref{sec-ch21-selection} entscheiden anhand des Symmetrietyps einer
+Schwingung, ob sie in einem Spektrum erscheinen kann. Eine Grundschwingung ist im Infrarotspektrum
+erlaubt, wenn die zugehörige Normalschwingung zum Symmetrietyp einer der Koordinaten $x$, $y$ oder $z$ gehört, weil
+die Symmetrie dann zulässt, dass das Übergangsdipolmoment von null verschieden ist. Im Raman-Spektrum
+ist sie erlaubt, wenn die zugehörige Normalschwingung zum Symmetrietyp einer quadratischen Funktion wie $x^2$ oder
+$xy$ gehört, denn so transformiert die Polarisierbarkeit aus Abschnitt~\ref{sec-ch22-bands}. In der
+Punktgruppe des Wassers enthält jeder der Symmetrietypen $\mathrm{A}_1$ und $\mathrm{B}_2$ sowohl
+eine Koordinate als auch eine quadratische Funktion; alle drei Schwingungen des Wassers können also
+in beiden Spektren erscheinen.
+
+Ein Inversionszentrum hält die beiden Listen getrennt, weil die Inversion $x$, $y$ und $z$ in $-x$,
+$-y$ und $-z$ überführt. Die Koordinaten sind daher u, während ein Produkt zweier Koordinaten, etwa
+$xy$ oder $z^2$, sein Vorzeichen behält und g ist. Jede Schwingung eines Moleküls mit
+Inversionszentrum ist entweder g oder u. Sie kann demnach den Symmetrietyp einer Koordinate oder den
+einer quadratischen Funktion haben, aber nie beide. Das ist das \term{Alternativverbot} (engl.
+\engl{\textit{exclusion rule}} oder \engl{\textit{mutual exclusion}}): In einem Molekül mit Inversionszentrum kann
+keine Grundschwingung sowohl im Infrarot- als auch im Raman-Spektrum erscheinen. Kohlenstoffdioxid
+gehorcht ihm; seine symmetrische Valenzschwingung (g) erscheint nur im Raman-Spektrum, seine
+Deformationsschwingung und seine antisymmetrische Valenzschwingung (u) nur im Infrarotspektrum.
+
+Über Moleküle ohne Inversionszentrum sagt die Regel nichts. In ihnen kann eine Schwingung in beiden
+Spektren erscheinen, wie es alle drei Schwingungen des Wassers tun. Distickstoffmonoxid (Lachgas),
+$\mathrm{N_2O}$, ist linear wie Kohlenstoffdioxid, aber seine Atome liegen in der Reihenfolge
+\mbox{N--N--O}. Es hat kein Inversionszentrum, und alle seine Grundschwingungen erscheinen in beiden
+Spektren.
+
+Eine Schwingung kann auch in keinem der beiden Spektren erscheinen, selbst in einem Molekül mit
+Inversionszentrum. Die Torsionsschwingung des Ethens bei \SI{\val{s225-c2h4-twist}}{\per\centi\metre}
+ist u, hat aber den Symmetrietyp keiner Koordinate und ist daher in beiden Spektren stumm. Umgekehrt
+angewandt, prüft das Alternativverbot eine Struktur, denn eine Bande, die in beiden Spektren bei
+derselben Wellenzahl gefunden wird, schließt ein Inversionszentrum aus, sofern die Übereinstimmung
+nicht zufällig ist.
+
+Das Raman-Spektrum des Kohlenstoffdioxids bringt eine Komplikation mit sich: zwei Banden nahe der
+symmetrischen Valenzschwingung, wo eine erwartet wird. Man erklärt sie gewöhnlich damit, dass die
+Valenzschwingung nahe beim Doppelten der Wellenzahl der Deformationsschwingung
+($2\times\SI{\val{s225-co2-2}}{\per\centi\metre}=\SI{\val{s225-2bend}}{\per\centi\metre}$) liegt, sodass die
+beiden Bewegungen ihre Energie teilen können. Die \SI{\val{s225-co2-1}}{\per\centi\metre}, die für die
+Valenzschwingung angegeben werden, sind der Wert, der für sie allein erschlossen wurde.
+
+\subsection{Gruppenfrequenzen}
+
+In den Infrarotspektren organischer Verbindungen bleiben manche Banden von einem Molekül zum
+nächsten nahezu an ihrem Platz. Tabelle~\ref{tab-ch22-nor-groups} führt gemessene
+Valenzgrundschwingungen dreier Gruppen in kleinen Molekülen in der Gasphase auf. Die
+C=O-Valenzschwingung liegt in Formaldehyd bei \SI{\val{s225-t-co-ch2o}}{\per\centi\metre} und in
+Aceton bei \SI{\val{s225-t-co-ace}}{\per\centi\metre}, und die \mbox{O--H}-Valenzschwingungen liegen
+zwischen \val{s225-t-oh-lo} und \SI{\val{s225-t-oh-hi}}{\per\centi\metre}. In den Kohlenwasserstoffen
+Methan, Ethan und Ethen liegen die \mbox{C--H}-Valenzschwingungen zwischen \val{s225-t-ch-lo} und
+\SI{\val{s225-t-ch-hi}}{\per\centi\metre}, während eine \mbox{C--H}-Bindung an einem dreifach
+gebundenen Kohlenstoffatom, wie im Ethin, höher liegt, bei
+\val{s225-t-ch-c2h2-lo}--\SI{\val{s225-t-ch-c2h2-hi}}{\per\centi\metre}. Eine Bande, die auf diese
+Weise eine Atomgruppe kennzeichnet, ist eine \term{Gruppenfrequenz}. Sie erlaubt einer Chemikerin, die
+Gruppen einer unbekannten Verbindung an ihrem Spektrum zu erkennen, bevor sie ihre vollständige
+Struktur kennt.
+
+\begin{table}[!tb]
+  \centering
+  \caption{Die Valenzschwingungen derselben Gruppe bleiben von einem Molekül zum nächsten nahe bei
+  derselben Wellenzahl: C=O bei \val{s225-t-co-lo}--\SI{\val{s225-t-co-hi}}{\per\centi\metre},
+  \mbox{O--H} bei \val{s225-t-oh-lo}--\SI{\val{s225-t-oh-hi}}{\per\centi\metre} und \mbox{C--H} der
+  Kohlenwasserstoffe bei \val{s225-t-ch-lo}--\SI{\val{s225-t-ch-hi}}{\per\centi\metre}, höher nur an
+  einem dreifach gebundenen Kohlenstoffatom. Die Tabelle nennt gemessene Valenzgrundschwingungen von
+  Molekülen in der Gasphase.}
+  \label{tab-ch22-nor-groups}
+  \tablefont
+  \begin{tabular}{@{}llr@{}}
+    \toprule
+    Gruppe & Molekül & $\tilde{\nu}$/\si{\per\centi\metre}\\
+    \midrule
+    C=O & Formaldehyd & \val{s225-t-co-ch2o}\\
+    C=O & Aceton & \val{s225-t-co-ace}\\
+    \mbox{O--H} & Wasser & \val{s225-h2o-1}, \val{s225-h2o-3}\\
+    \mbox{O--H} & Methanol & \val{s225-t-oh-meoh}\\
+    \mbox{C--H} & Methan & \val{s225-t-ch-ch4-lo}--\val{s225-t-ch-ch4-hi}\\
+    \mbox{C--H} & Ethan & \val{s225-t-ch-c2h6-lo}--\val{s225-t-ch-c2h6-hi}\\
+    \mbox{C--H} & Ethen & \val{s225-t-ch-c2h4-lo}--\val{s225-t-ch-c2h4-hi}\\
+    \mbox{C--H} & Ethin & \val{s225-t-ch-c2h2-lo}--\val{s225-t-ch-c2h2-hi}\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{Hat ein Molekül mehrere Valenzschwingungen einer Gruppe, so sind die niedrigste und die
+  höchste angegeben; die beiden des Wassers sind seine symmetrische und seine antisymmetrische
+  Valenzschwingung, und der niedrigere Wert des Methans, \SI{\val{s225-t-ch-ch4-lo}}{\per\centi\metre},
+  ist seine $\mathrm{A}_1$-Valenzschwingung, die nur im Raman-Spektrum erlaubt ist
+  (Abschnitt~\ref{sec-ch21-selection}). In Flüssigkeiten senken und verbreitern Wasserstoffbrücken die
+  \mbox{O--H}-Bande.}
+\end{table}
+
+Zwei physikalische Gründe halten die Bande einer Gruppe an ihrem Platz, und beide kommen vom
+Oszillator aus Abschnitt~\ref{sec-ch15-oscillator}. Der erste ist die Masse. Ein Wasserstoffatom, das
+an ein schwereres Atom gebunden ist, führt fast die ganze Bewegung aus, wie in HCl. Nach
+Gl.~\ref{eq-ch15-osc-mu} beträgt die reduzierte Masse eines \mbox{O--H}-Paars $\val{s225-mu-oh}\ \mathrm{u}$,
+nur \val{s225-mu-oh-pct}\,\% unter der Masse $\val{s225-mh}\ \mathrm{u}$ des Wasserstoffatoms. Was
+auch immer das Sauerstoffatom sonst trägt, die \mbox{O--H}-Valenzschwingung bewegt dann nahezu
+dieselbe Masse an nahezu derselben Bindung, und nach Gl.~\ref{eq-ch15-osc-omega} behält sie nahezu
+dieselbe Frequenz. Die Valenzschwingungen des Wassers in Abbildung~\ref{fig-ch22-nor-modes} zeigen das
+unmittelbar, mit Pfeilen fast nur an den Wasserstoffatomen.
+
+Der zweite Grund, die Steifigkeit, hebt die C=O-Gruppe von ihren Nachbarn ab. Eine
+C=O-Doppelbindung ist weit steifer als die Einfachbindungen des Kohlenstoffgerüsts und schwingt daher
+weit oberhalb von ihnen. Die \mbox{C--C}-Valenzschwingungen des Acetons liegen bei \val{s225-skel-lo}
+und \SI{\val{s225-skel-hi}}{\per\centi\metre}, die \mbox{C--O}-Valenzschwingung des Methanols bei
+\SI{\val{s225-skel-meoh}}{\per\centi\metre}. Zwei Oszillatoren mit stark verschiedener Frequenz
+tauschen wenig Energie aus, ähnlich wie zwei verschieden lange Pendel, die an einer gemeinsamen
+Schnur hängen. Die C=O-Valenzschwingung bleibt daher überwiegend eine Bewegung des
+Carbonylkohlenstoff- und des Sauerstoffatoms.
+
+Der Ersatz von Wasserstoff durch Deuterium prüft das Massenargument, weil er die Masse des bewegten
+Atoms verdoppelt und die Bindung unverändert lässt. Da nach Gl.~\ref{eq-ch15-osc-omega} die Frequenz
+bei fester Kraftkonstante proportional zu $\mu^{-1/2}$ ist, senkt die reduzierte Masse von
+$\val{s225-mu-od}\ \mathrm{u}$ für \mbox{O--D} die Valenzschwingung um den Faktor
+$(\val{s225-mu-oh}/\val{s225-mu-od})^{1/2}=\val{s225-iso}$. Das liegt nahe am Wert
+$1/\sqrt{2}=\val{s225-inv-sqrt2}$ für ein Wasserstoffatom an einem unendlich schweren Partner. Die
+\mbox{O--H}-Bande des Methanols bei \SI{\val{s225-t-oh-meoh}}{\per\centi\metre} sollte daher in
+$\mathrm{CH_3OD}$ auf etwa \SI{\val{s225-meod-est}}{\per\centi\metre} rücken. Eine so große
+Verschiebung lässt keinen Zweifel, welche Bande zur \mbox{O--H}-Gruppe gehört
+(\ref{prc-ch22-nor-d2o} vergleicht Wasser mit schwerem Wasser).
+
+Die Banden, die an ihrem Platz bleiben, verschieben sich trotzdem ein wenig, weil benachbarte Gruppen
+die Bindungen geringfügig ändern, und die Verschiebungen tragen Information. Die C=O-Valenzschwingung
+des Formaldehyds, dessen Carbonylkohlenstoffatom zwei Wasserstoffatome trägt, liegt
+\SI{\val{s225-t-co-spread}}{\per\centi\metre} über der des Acetons, dessen Carbonylkohlenstoffatom
+zwei Methylgruppen trägt. Eine Gruppenfrequenz ist eher ein Bereich als eine einzelne Zahl, und dieser Bereich ist breiter,
+als die wenigen Moleküle der Tabelle~\ref{tab-ch22-nor-groups} zeigen; die Lage innerhalb des
+Bereichs gibt Hinweise auf die Nachbarn.
+
+\begin{example}{Die Banden der Ameisensäure}\label{ex-ch22-nor-assign}
+Ameisensäure, HCOOH, die einfachste Carbonsäure, hat als einzelnes Molekül in der Gasphase gemessene
+Grundschwingungen bei \val{s225-ex-b1}, \val{s225-ex-b2}, \val{s225-ex-b3}, \val{s225-ex-b4},
+\val{s225-ex-b5}, \val{s225-ex-b6}, \val{s225-ex-b7}, \val{s225-ex-b8} und
+\SI{\val{s225-ex-b9}}{\per\centi\metre}. Wie viele Grundschwingungen sollte sie haben, und welche
+dieser Banden gehören zu ihren \mbox{O--H}-, \mbox{C--H}- und C=O-Gruppen?
+
+\step{Vorgehen} Ameisensäure ist nicht linear und hat $\val{s225-ex-N}$ Atome; Gl.~\ref{eq-ch22-nor-count}
+liefert daher die Zahl der Normalschwingungen. Die höchsten Banden werden dann den nächstgelegenen
+Gruppenfrequenzen aus Tabelle~\ref{tab-ch22-nor-groups} zugeordnet; dabei sind die kleinen
+Verschiebungen durch benachbarte Gruppen zu berücksichtigen. Die vielen Banden bei niedrigen Wellenzahlen
+bleiben unzugeordnet.
+
+\step{Lösung} Mit $N=\val{s225-ex-N}$ Atomen ergibt Gl.~\ref{eq-ch22-nor-count} die Zahl
+$3N-6=\val{s225-ex-n}$ der Normalschwingungen, und alle $\val{s225-ex-n}$ Grundschwingungen erscheinen in
+der Liste. Die Bande bei \SI{\val{s225-ex-b1}}{\per\centi\metre} liegt
+\SI{\val{s225-ex-oh-d}}{\per\centi\metre} unter der \mbox{O--H}-Valenzschwingung des Methanols, weil
+in einer Säure die \mbox{O--H}-Gruppe neben einer C=O-Gruppe sitzt. Sie liegt
+\SI{\val{s225-ex-oh-gap}}{\per\centi\metre} über jeder \mbox{C--H}-Bande der Tabelle und kann daher nur
+die \mbox{O--H}-Valenzschwingung sein. Die Bande bei \SI{\val{s225-ex-b2}}{\per\centi\metre} liegt im
+Bereich der \mbox{C--H}-Valenzschwingungen der Kohlenwasserstoffe,
+\val{s225-t-ch-lo}--\SI{\val{s225-t-ch-hi}}{\per\centi\metre}. Die Bande bei
+\SI{\val{s225-ex-b3}}{\per\centi\metre} ist die C=O-Valenzschwingung; sie liegt
+\SI{\val{s225-ex-co-d1}}{\per\centi\metre} über der des Formaldehyds und
+\SI{\val{s225-ex-co-d2}}{\per\centi\metre} über der des Acetons. Diese drei Banden weisen eine
+\mbox{O--H}-, eine \mbox{C--H}- und eine C=O-Gruppe nach, wie es die Formel HCOOH verlangt. Die
+übrigen $\val{s225-ex-nlow}$ Banden, bei \SI{\val{s225-ex-lowmax}}{\per\centi\metre} und darunter,
+werden nicht Bindung für Bindung zugeordnet.
+
+Man könnte fragen, warum sich die niedrigen Banden nicht ebenso lesen lassen. Ihre Wellenzahlen
+liegen nahe beieinander und nahe bei denen der \mbox{C--O}-Einfachbindung und der
+Deformationsbewegungen. Diese Schwingungen mischen sich daher, und jede bewegt mehrere Atome zugleich.
+Das Muster gehört zum Molekül als Ganzem. Aus diesem Grund nennen Chemiker diesen Bereich niedriger
+Wellenzahlen den „Fingerprint-Bereich“ und vergleichen ihn mit dem Spektrum einer bekannten Probe,
+statt ihn Gruppe für Gruppe zu lesen.
+
+\step{Jetzt Sie} Cyanwasserstoff, HCN, hat Grundschwingungen bei \val{s225-yt-hcn-1},
+\val{s225-yt-hcn-2} und \SI{\val{s225-yt-hcn-3}}{\per\centi\metre}. Welche ist die
+\mbox{C--H}-Valenzschwingung, und zu welchem Eintrag der Tabelle~\ref{tab-ch22-nor-groups} passt sie?
+[\SI{\val{s225-yt-hcn-1}}{\per\centi\metre}, im Bereich
+\val{s225-t-ch-c2h2-lo}--\SI{\val{s225-t-ch-c2h2-hi}}{\per\centi\metre} des Ethins, dessen
+\mbox{C--H}-Bindungen ebenfalls an dreifach gebundenen Kohlenstoffatomen sitzen]
+\end{example}
+
+\begin{misconception}
+\textit{Man meint leicht, die C=O-Bande eines Ketons sei die Schwingung der C=O-Bindung allein,
+während der Rest des Moleküls stillsteht.} Eine Normalschwingung beschränkt sich selten auf eine
+Bindung. Die Atome um die Gruppe bewegen sich mehr oder weniger mit, wie die Pfeile in
+Abbildung~\ref{fig-ch22-nor-modes} selbst für die Valenzschwingungen des Wassers zeigen. Eine
+Gruppenfrequenz bleibt nicht deshalb an ihrem Platz, weil der Rest des Moleküls erstarrt ist, sondern
+weil die eigene Bewegung der Gruppe die Schwingung beherrscht, während sich ihre Nachbarn wenig
+bewegen. Teilen sich zwei Gruppen ähnlicher Frequenz ein Atom, so mischen sie sich stark, und ihre
+Banden verschieben sich weit. Die beiden C=O-Bindungen des Kohlenstoffdioxids liefern keine zwei Banden
+nahe den \SI{\val{s225-t-co-ace}}{\per\centi\metre} des Acetons, sondern die symmetrische und die
+antisymmetrische Valenzschwingung bei \val{s225-co2-1} und \SI{\val{s225-co2-3}}{\per\centi\metre}.
+\end{misconception}
+
+\subsection{Treibhausgase}
+
+Stickstoff, Sauerstoff und Argon machen fast die ganze trockene Luft aus
+(Tabelle~\ref{tab-ch01-ide-air}), und keines davon hat eine Schwingung, die Infrarotlicht absorbiert.
+Argon hat überhaupt keine Schwingung, und die einzige Valenzschwingung von $\mathrm{N_2}$ oder
+$\mathrm{O_2}$ lässt das Molekül ohne Dipolmoment (Abschnitt~\ref{sec-ch22-vibration}). Wasser,
+Kohlenstoffdioxid, Methan und Distickstoffmonoxid haben jeweils Schwingungen, die das Dipolmoment
+ändern, und jedes dieser Gase absorbiert in Teilen des Infrarots. Wasserdampf absorbiert unter
+anderem in der Bande seiner Deformationsschwingung bei \SI{\val{s225-h2o-2}}{\per\centi\metre};
+Methan, dessen Chemie in der Luft Thema der Abschnitte~\ref{sec-ch10-rates}
+und~\ref{sec-ch10-arrhenius} war, hat eigene Banden. Ein Gas, dessen Moleküle das Infrarotlicht
+absorbieren, das die Erde abstrahlt, ist ein \term{Treibhausgas}.
+
+Die Erdoberfläche mit einer mittleren Temperatur von \SI{\val{s225-Tsurf}}{\kelvin} strahlt nahezu
+wie ein schwarzer Körper. Ihre Emission pro Wellenzahleinheit hat ihr Maximum im Infraroten
+nahe \SI{\val{s225-pk-wn}}{\per\centi\metre}, also bei einer Wellenlänge von
+\SI{\val{s225-pk-wn-um}}{\micro\metre}. Das Plancksche Strahlungsgesetz aus
+Abschnitt~\ref{sec-ch13-photons} liefert dieses Maximum. Pro Wellenzahleinheit ist die von der Oberfläche
+abgestrahlte Leistung proportional zu
+\[
+  \frac{\tilde{\nu}^3}{\mathrm{e}^{hc\tilde{\nu}/k_\mathrm{B}T}-1},
+\]
+derselben Form wie das Gesetz pro Frequenzeinheit in jenem Abschnitt, weil $\nu=c\tilde{\nu}$ ist.
+Dieser Ausdruck ergibt die durchgezogene Kurve in Abbildung~\ref{fig-ch22-nor-earth}, und sein
+Maximum liegt dort, wo $hc\tilde{\nu}=\val{s225-x3}\,k_\mathrm{B}T$ ist, so wie das Maximum pro
+Frequenzeinheit bei $h\nu=\val{s225-x3}\,k_\mathrm{B}T$ liegt.
+
+Das Wiensche Verschiebungsgesetz, Gl.~\ref{eq-ch13-pho-wien}, legt das Maximum pro
+Wellenlängeneinheit dagegen auf \SI{\val{s225-wien-ump}}{\micro\metre} fest, weil die Lage des Maximums
+einer Verteilung davon abhängt, gegen welche Variable sie aufgetragen ist. Die Deformationsschwingung
+des Kohlenstoffdioxids bei \SI{\val{s225-co2-2}}{\per\centi\metre} oder
+\SI{\val{s225-bend-um}}{\micro\metre} liegt nahe am Maximum, wo die Oberfläche \val{s225-bend-frac}\,\%
+ihres Maximalwerts abstrahlt. Bei der antisymmetrischen Valenzschwingung
+(\SI{\val{s225-co2-3}}{\per\centi\metre}) strahlt die Oberfläche nur \val{s225-as-frac}\,\% ab.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch22_05_earth}{\val{s225-fig2-alt}}{\val{s225-fig2-long}}
+  \caption{Bei der Wellenzahl der Deformationsschwingung des Kohlenstoffdioxids strahlt ein
+  schwarzer Körper bei der Temperatur der hohen, kalten Luft ein Drittel so viel ab wie einer bei
+  der Temperatur der Erdoberfläche. Aufgetragen ist die abgestrahlte Leistung eines schwarzen
+  Körpers pro Flächeneinheit und pro Wellenzahleinheit, berechnet mit dem Planckschen
+  Strahlungsgesetz. Die durchgezogene Kurve gilt für \SI{\val{s225-Tsurf}}{\kelvin}, die mittlere
+  Temperatur der Erdoberfläche. Die gestrichelte gilt für \SI{\val{s225-Thigh}}{\kelvin}, die
+  Temperatur der US-Standardatmosphäre in \SI{\val{s225-htop}}{\kilo\metre} Höhe. Das ist ein
+  schematisches Modell, kein gemessenes Spektrum der Erde. Gepunktete Linien markieren die
+  gemessenen Wellenzahlen der Deformationsschwingung (Kreise auf den beiden Kurven) und der
+  antisymmetrischen Valenzschwingung.}
+  \label{fig-ch22-nor-earth}
+\end{figure}
+
+Nahe seiner Deformationsschwingung absorbiert Kohlenstoffdioxid so stark, dass das Infrarotlicht von
+der Oberfläche nicht direkt entweichen kann. Nach der üblichen Erklärung wird diese Strahlung auf
+ihrem Weg nach oben viele Male absorbiert und wieder emittiert. Was schließlich in den Weltraum
+entweicht, kommt dann aus großer Höhe in der Atmosphäre, wo nur noch wenig Luft darüber liegt, die es
+absorbieren könnte. Diese Luft ist kalt, weil sich Luft beim Aufsteigen ausdehnt und abkühlt
+(Abschnitt~\ref{sec-ch02-adiabatic}). In der US-Standardatmosphäre aus
+Abschnitt~\ref{sec-ch00-estimates} fällt die Temperatur in \SI{\val{s225-htop}}{\kilo\metre} Höhe auf
+\SI{\val{s225-Thigh}}{\kelvin}. Bei \SI{\val{s225-co2-2}}{\per\centi\metre} strahlt ein schwarzer
+Körper dieser Temperatur nur das \val{s225-ratio-bend}-Fache dessen ab, was einer bei
+\SI{\val{s225-Tsurf}}{\kelvin} abstrahlt (Abbildung~\ref{fig-ch22-nor-earth}). Demnach verlässt bei
+den Wellenzahlen, bei denen Kohlenstoffdioxid absorbiert, weniger Energie den Planeten, und die
+Oberfläche erwärmt sich, bis der übrige Teil des Spektrums die Differenz abführt.
+
+\begin{practice}{Der Treibhauseffekt in Zahlen}
+Die \val{s225-ip-nowp}~ppm Kohlenstoffdioxid, die Abschnitt~\ref{sec-ch22-vibration} für
+\val{s225-ip-year} angegeben hat, sind das \val{s225-ip-ratio}-Fache der \val{s225-ip-prep}~ppm von
+\val{s225-ip-preyear}, dem Bezugsjahr für die Luft vor der Industrialisierung. Die Wirkung des
+Anstiegs wird als effektiver Strahlungsantrieb angegeben; das ist die zusätzliche Leistung pro Quadratmeter,
+die der Planet zurückhält, bevor sich seine Oberfläche als Antwort darauf erwärmt hat. Für
+Kohlenstoffdioxid seit \val{s225-ip-preyear} beträgt der Antrieb
+\SI{\val{s225-ip-erf}}{\watt\per\square\metre}, etwa \val{s225-ip-share}\,\% der von der Erde im Mittel absorbierten
+\SI{\val{s225-ip-sun}}{\watt\per\square\metre} Sonnenlicht. Der
+Anteil scheint klein, doch er wirkt im Mittel auf jeden Quadratmeter des Planeten, bei Tag und bei
+Nacht, und der Planet nimmt so lange Energie auf, bis seine wärmere Oberfläche die zusätzliche
+Leistung wieder abstrahlt.
+\end{practice}

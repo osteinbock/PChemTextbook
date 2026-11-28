@@ -1,0 +1,22 @@
+- OS [085] (from ch14 lead): the phase clause belongs in ch13_01.tex; 14.1 keeps its own definition.
+- OS [089] (from ch14 lead): "Worked example" → `Example~\ref` mentions in Chapters 4, 5, 7, 16, 21 and 25.
+- PC-128 (from ch00 lead): sentence at ch01_04.tex:151–153.
+- PC-117 (from ch10 lead): "against 1/T" wording in the captions of Figures 6.7 (ch06_03) and 27.3 (ch27_02).
+- PC-119, PC-120, PC-688 (from ch11 lead): wording in ch27. PC-121: Key idea in ch10.
+- ch06 P6.13 "melting temperature" (from ch07 lead); ch08 y→x leftovers (from ch07 lead).
+- OS [158] pointer in the Chapter 2 letter (from ch01 lead); D34 sentence in the front matter.
+- Fig. 0.3 caption "slowly" (ch00, PC-139, from ch02 lead).
+- Serial-comma titles in outline/part0–part3 files (several leads).
+- PC-117 Fig. 6.7 caption "against 1/T" (ch06 merged before the ch10 lead's note): book-wide pass.
+- PC-752 index see-entries (from ch20 lead): SALC (ch21), FRET (ch23), DSC (ch03), NMR/FID/MRI (ch24).
+- PC-041 wording in ch19_03 (from ch20 lead, if the ch19 lead has not done it).
+- PC-499 beta-carotene band in ch22/ch23 (from ch20 lead).
+- Confirm in the full HTML audit: Table 20.3 mtext names at 320 px (ch20 lead says the merged CSS clears them).
+- PC-737 HTML header fix in postprocess_html.py (from ch23 lead).
+- B1 (ch23 build): CSS spacing for mechanism step labels in Chapters 10 and 23 (D27).
+- Eq. 23.9: two 320 px FAILs, unchanged from v1 (infra_log item 10).
+- opchem.css: equation-number column of 3em below 400 px (ch15 lead, tested; fixes Eq. 15.6 at 320 px, a v1 issue).
+- From ch15 lead: PC-045 in ch21_03; PC-157 in ch14 Example 14.3 and C25.5; PC-563 in ch17_01; PC-065 in §20.2.
+- D18 (ch15 lead): already done by the infrastructure (make_credits.py); confirm in the credits pages.
+- From ch25 lead: PC-647 in ch04_01; PC-403 paraphrases in ch13; PC-706 makeindex in build_print.ps1; outline/part5 decision 3 (D8).
+- From ch22 lead: Fig. 23.1 back-reference and provenance (OS [126]/D20, PC-350) in ch23; ch25_02.tex:58-59 (PC-389) and P25.12 (PC-297) in ch25.

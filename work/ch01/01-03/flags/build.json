@@ -1,0 +1,60 @@
+{
+  "checker": "build",
+  "section": "1.3",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "f4f9cc230ec55510a25be4941ad36ca0acdb0c62fbcdf52f90bac1056961cf81",
+    "spec/style_guide.md": "db4f4ae36a09c17ba14e892d9197079d46d05f334bd395b15a91e782a5f0d396",
+    "spec/formatting.md": "006a8a4968794bdffbe0e966f376123f807ae0300829a23365e72a6803da90df",
+    "spec/notation.md": "9ceeb7b8f877c03f3a2c5215f470220325a59c0164554cac176612fe30753337",
+    "spec/figures_and_accessibility.md": "c18dccfb66ff54adb4b1b6a59642974c128fbd1accced0657a11b57a22ec88d2",
+    "agents/checker_build.md": "2cf99a0fbd52ef4a26dfc5bc5f3631ad508a1efefb6b6c853db49883a0d13233"
+  },
+  "build_evidence": {
+    "build_figures": "exit 0; ch01_03_potential PDF + SVG (6 text elements); compute/ch01/ch01_03.py runs without error",
+    "build_print": "lualatex x3 + makeindex, no Overfull/undefined warnings; veraPDF: PASS book_print.pdf ua2",
+    "pdf_alt_text": "Figures 1.1-1.3 carry Alt = alt text + long description in the tag tree, \\val values expanded",
+    "build_html": "LaTeXML: Conversion complete: No obvious problems; postprocess: Ch1.S3.html h1: 1, box titles: 3, leftovers: 0",
+    "axe": "audit_all.js, FILTER /^(Ch1\\.S3|Ch1|Ch1\\.Sx\\d+|Chx\\d+(\\.Sx\\d+)?|idx)\\.html$/: {pages: 8, runs: 32, viol: [], overflow: []}",
+    "cross_references": "Derivation 1.1 and Example 1.1 in both editions; Eq. 1.1-1.4, Figure 1.1-1.3, Table 1.1, Sections 1.1, 1.2, 1.4 resolve in both; no ?? in HTML. The section text does not cite either box by number.",
+    "palette": "SVG strokes: #782f40 solid, #2e6da4 dash 7,2.8, #946a00 dash-dot 8.4,2.8,2.1,2.8, #1b3a5c dotted 1.68,2.24, reference #565554 dotted; b_t uses series 1-2; markers differ per series; ticks inward",
+    "headings": "h1 section, h2 subsections, h3 box titles (Derivation 1.1, Example 1.1, Common misconception); Table 1.1 has a th header row and row headers"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "style",
+      "severity": "should-fix",
+      "file": "sandboxes/s13/src/ch01_03.tex",
+      "line": 156,
+      "quote": "\\begin{tabular}{@{}lr@{}}",
+      "problem": "Outside my categories in part (table formatting). The B column of Table 1.1 is right-aligned, not aligned on the decimal point, and mixes precisions (11.8, 14.6, -4.48, -15.1, -42.1, -121), as seen in the rendered PDF page 4.",
+      "rule": "formatting.md §8 (numbers aligned on the decimal point; consistent precision within a column)",
+      "suggested_fix": "Align the column on the decimal point (for example an S column or a fixed number of decimals from the compute script) so the signs and decimal points line up.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s13/compute/ch01/ch01_03.py",
+      "quote": "T_B = 408 K",
+      "problem": "In Figure 1.3 (ch01_03_b_t.pdf and .svg) the short tick marking the argon Boyle temperature at 408 K runs down from the zero line right against the argon square marker at 400 K, so tick and marker touch at print size (zoomed render at 600 dpi).",
+      "rule": "figures_and_accessibility.md §3 (look at the rendered image; nothing overlaps)",
+      "suggested_fix": "Draw the argon tick upward from the zero line, or shorten it, so it clears the 400 K marker.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B3",
+      "category": "notation",
+      "severity": "should-fix",
+      "file": "sandboxes/s13/src/ch01_03_solutions.tex",
+      "line": 58,
+      "quote": "(c) $n=\\rho V=\\SI{\\val{s13-p2-nm}}{\\mole}$, and",
+      "problem": "Outside my categories. The symbol rho for amount density is not in notation.md and is not defined anywhere in the section, which elsewhere writes \"amount density\" in words.",
+      "rule": "CLAUDE.md hard rule 2; notation.md (agents use only listed symbols)",
+      "suggested_fix": "Write it in words, for example \"the amount is the amount density times the volume, n = ...\", or propose a symbol in notation.md §9.",
+      "confidence": "high"
+    }
+  ]
+}

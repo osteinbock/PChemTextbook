@@ -1,0 +1,121 @@
+{
+  "checker": "science",
+  "section": "15.1",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "65d0986ccb1a77c7dd8999b41d99dee633aab5881d597dca7c5fb96fbf9650bf",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch15/15-01/packet.md": "1111dfac461974f3f842acfa7e643ddd58a18903a40307b9a457ba008162210b",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "error",
+      "file": "sandboxes/s151/src/ch15_01.tex",
+      "line": 106,
+      "quote": "Both follow from the de Broglie relation. A shorter box or a lighter particle demands a larger momentum for the same wavelength, and kinetic energy grows as the square of momentum.",
+      "problem": "The 1/m scaling does not come from a larger momentum: by p = h/λ with λ = 2L/n, a lighter particle in the same box and state has the same momentum, and its energy is larger only because E = p²/2m divides by m. Also a shorter box does not keep 'the same wavelength'; it shortens the wavelength. A student would learn that a lighter particle carries more momentum in the same state.",
+      "rule": "checker_science.md (statements true as stated)",
+      "suggested_fix": "Only the 1/L² scaling follows from the de Broglie relation: a shorter box allows only shorter wavelengths and hence larger momenta, and kinetic energy grows as the square of momentum. The 1/m scaling comes from E = p²/2m, since the same momentum carries more kinetic energy on a lighter particle.",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "error",
+      "file": "sandboxes/s151/src/ch15_01.tex",
+      "line": 201,
+      "quote": "Its momenta are therefore spread around those two values, most likely near them but not only at them, and the spread is wider in a shorter box.",
+      "problem": "False for the ground state. The momentum distribution of ψ_n is proportional to [1 − (−1)^n cos(pL/ħ)]/(n²π² − p²L²/ħ²)²; for n = 1 it has a single maximum at p = 0, not near ±h/2L (checked numerically). For n = 2 the peaks sit near ±0.84 × 2h/2L, and only for larger n do they approach ±nh/2L. The paragraph is otherwise right (the momentum is not sharp; ⟨p⟩ = 0, ⟨p²⟩ = (nh/2L)²).",
+      "rule": "checker_science.md (statements true as stated)",
+      "suggested_fix": "Its momenta are therefore spread over a range of values rather than confined to these two, and the spread is wider in a shorter box. (Optionally: for large n the distribution peaks near ±nh/2L; for n = 1 its two halves merge into a single peak at zero.)",
+      "confidence": "high"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s151/src/ch15_01.tex",
+      "line": 275,
+      "quote": "It does not say that classical mechanics is wrong at small $n$,\nbut rather that the two theories agree wherever classical mechanics has been tested.",
+      "problem": "Misleading on both halves. Classical mechanics is wrong at small n (the zero-point energy and the hump of Figure 15.2a are the section's own evidence), and the reader may take the first clause to mean it might still hold there. The second clause is false as written: classical mechanics has been tested on atoms and molecules and failed there (Chapter 13). The principle says that quantum mechanics must agree with classical mechanics where classical mechanics works, in the limit of large quantum numbers.",
+      "rule": "checker_science.md (statements true as stated)",
+      "suggested_fix": "It does not make classical mechanics right at small n, where the two theories differ, but rather requires quantum mechanics to agree with classical mechanics wherever classical mechanics has been found to work.",
+      "confidence": "high"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s151/src/ch15_01.tex",
+      "line": 426,
+      "quote": "The same model fails for β-carotene, ... A box of \\val{s151-bc-N} bond lengths, \\SI{\\val{s151-bc-L}}{\\nano\\metre}, puts its absorption near \\val{s151-bc-lam}~nm",
+      "problem": "'The same model' was defined for the dyes as the conjugated path plus one bond length beyond each end atom. For β-carotene's 22-carbon path (21 bonds) that rule gives 23 bond lengths (about 1,480 nm by λ = λ0 L²/[d²(N + 1)]), whereas the text uses L = N d = 22 bond lengths, a half bond beyond each end. The two coincide for the cyanines only because there N = atoms + 1. The conclusion (a factor of about three) does not change, but a careful student who applies the stated rule gets a different number.",
+      "suggested_fix": "Say that the box is taken as L = N d, as for the dyes, or use 23 bond lengths; either way the message stands.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S5",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s151/src/ch15_01.tex",
+      "line": 300,
+      "quote": "Treating the π electrons in this way, each in its own level of\nEq.~\\ref{eq-ch15-box-energy}, is the \\term{free-electron model}.",
+      "problem": "'each in its own level' says one electron per level, which contradicts the filling rule stated three paragraphs later (two electrons per level) on which the HOMO and LUMO counts depend.",
+      "suggested_fix": "Treating the π electrons in this way, as occupants of the levels of Eq. 15.1, is the free-electron model.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s151/src/ch15_01.tex",
+      "line": 435,
+      "quote": "while for\nβ-carotene it would put the absorption deep in the infrared",
+      "problem": "1,350 nm is in the near infrared, not deep in it; 'deep' overstates the model's miss in a way a student could repeat.",
+      "suggested_fix": "would put the absorption in the near infrared",
+      "confidence": "medium"
+    },
+    {
+      "id": "S7",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s151/src/ch15_01.tex",
+      "line": 292,
+      "quote": "spreads a nitrogen\nmolecule in a flask over levels up to $n\\approx\\val{s151-n2-n-m}\\times10^{\\val{s151-n2-n-e}}$",
+      "problem": "The n computed from n²E₁ = ½k_BT is a typical (root-mean-square) quantum number, not an upper limit; thermal occupation extends well beyond it.",
+      "suggested_fix": "over levels around n ≈ 4.2 × 10⁸",
+      "confidence": "medium"
+    },
+    {
+      "id": "S8",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s151/src/ch15_01_solutions.tex",
+      "line": 87,
+      "quote": "Only near \\SI{\\val{s151-p7-T}}{\\kelvin} would its quantization matter.",
+      "problem": "Quantization matters at and below temperatures where k_BT is comparable to the first gap, 3E₁ (about 3.6 K here), not only near the 1.2 K at which k_BT = E₁; 'only near' suggests a narrow window.",
+      "suggested_fix": "Its quantization would matter only at a few kelvin and below, where k_BT approaches E₁ and the first gap.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S9",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s151/src/ch15_01.tex",
+      "line": 24,
+      "quote": "A free particle, one on which no force acts, can have any energy at all",
+      "problem": "With V = 0 the free particle's energy is any value from zero upward (14.1 says so), not any energy at all; 'at all' admits negative energies.",
+      "suggested_fix": "can have any energy from zero upward",
+      "confidence": "medium"
+    }
+  ]
+}

@@ -1,0 +1,408 @@
+% Capítulo 16, sección 16.3 Movimiento sobre una esfera y rotor rígido (traducción al español, 2026-11-24; de book/src/ch16_03.tex, commit 0130b9a0).
+% Cada número llega por \val{s163-...} desde compute/ch16/ch16_03.py.
+% Las expresiones largas se dividen en líneas, como en el inglés, para que se reajusten a 320 px.
+\section{Movimiento sobre una esfera y rotor rígido}\label{sec-ch16-rotor}
+\keyidea{Una partícula que se mueve libremente sobre una esfera tiene como funciones de onda los
+armónicos esféricos y las energías $l(l+1)\hbar^2/(2I)$; con $I=\mu r_\mathrm{e}^2$, los mismos
+niveles describen una molécula diatómica que gira como un cuerpo rígido.}
+Todo estudiante de química general ha dibujado los orbitales s, p y d como una esfera, un par de
+lóbulos y un trébol. Estas formas no son exclusivas del átomo de hidrógeno, ni siquiera de los
+electrones. Son las formas
+de las funciones de onda de cualquier partícula que se mueve libremente sobre la superficie de una
+esfera, y se deducen solo del momento angular. Una partícula así tiene las energías
+$l(l+1)\hbar^2/(2I)$, fijadas por el número cuántico $l$ de la sección~\ref{sec-ch16-angmom}. Cada
+energía la comparten $2l+1$ funciones de onda, los armónicos esféricos.
+
+Una molécula diatómica que gira es una partícula de este tipo, disfrazada. Vista desde su centro de
+masas, la dirección de su enlace recorre una esfera, y las mismas energías, con el momento de inercia
+de la molécula, dan sus niveles de rotación. En el monóxido de carbono, el primer escalón de esta
+escalera, calculado a partir de la longitud de enlace y de las masas de los dos átomos, coincide, con
+una diferencia de solo un \val{s163-ip-pct}\,\%, con la frecuencia medida en el laboratorio de una
+línea que los radiotelescopios reciben de nubes de gas de toda la Galaxia.
+
+\subsection{La posición de un punto sobre una esfera}
+
+Un punto de un anillo queda fijado por un solo ángulo, el ángulo $\varphi$ de la
+sección~\ref{sec-ch16-ring}. Un punto de una esfera necesita dos ángulos, y un punto cualquiera del
+espacio necesita un tercer número, su distancia al centro. Las \term{coordenadas esféricas} (también
+coordenadas polares esféricas) de la figura~\ref{fig-ch16-rot-coords} proporcionan estos tres
+números: la distancia $r$ al centro y los dos ángulos $\theta$ y $\varphi$.
+
+El ángulo polar $\theta$ se mide desde el semieje $z$ positivo; va de 0, en lo alto de la esfera, a
+$\pi$, en su parte inferior. El azimut $\varphi$ es el ángulo alrededor del eje $z$, medido en el
+plano $xy$ desde el semieje $x$ positivo, y va de 0 a $2\pi$, como en el anillo. Los textos de
+matemáticas intercambian a veces los nombres de los dos ángulos; en este libro, $\theta$ es siempre
+el ángulo polar, y $\varphi$, el azimut.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch16_03_coords}{\val{s163-fig1-alt}}{\val{s163-fig1-long}}
+  \caption{Tres números sitúan un punto en el espacio: su distancia $r$ al centro, el ángulo polar
+  $\theta$ desde el eje $z$ y el azimut $\varphi$ alrededor de ese eje. El azimut se mide en el plano
+  $xy$, desde el eje $x$ hasta la proyección discontinua del punto sobre ese plano. Esquema, sin
+  escala.}
+  \label{fig-ch16-rot-coords}
+\end{figure}
+
+Las coordenadas cartesianas se deducen de la figura~\ref{fig-ch16-rot-coords}, en la que el punto
+está a la altura $r\cos\theta$ sobre el plano $xy$. El pie de la línea discontinua que baja desde él
+está a la distancia $r\sin\theta$ del origen, en la dirección $\varphi$, de modo que
+\begin{align*}
+  x&=r\sin\theta\cos\varphi,\\
+  y&=r\sin\theta\sin\varphi,\\
+  z&=r\cos\theta.
+\end{align*}
+En una esfera de radio fijo, solo cambian $\theta$ y $\varphi$. Por eso estas coordenadas convienen
+a una partícula confinada en una esfera, igual que el ángulo único $\varphi$ convenía al anillo.
+
+\begin{mathnote}
+Cuando $r$, $\theta$ y $\varphi$ cambian en $\mathrm{d}r$, $\mathrm{d}\theta$ y
+$\mathrm{d}\varphi$, el punto se desplaza en tres direcciones perpendiculares: $\mathrm{d}r$ hacia
+fuera, $r\,\mathrm{d}\theta$ a lo largo de un meridiano y
+$r\sin\theta\,\mathrm{d}\varphi$ a lo largo de un paralelo, cuyo radio es $r\sin\theta$ (un arco es
+su radio por su ángulo, sección~\ref{sec-ch16-ring}). La pequeña región que barren estos cambios
+tiene aristas de estas tres longitudes, y tratarla como una caja pasa a ser exacto cuando los cambios
+tienden a cero. Su volumen,
+\[
+  r^2\sin\theta\,\mathrm{d}r\,\mathrm{d}\theta\,\mathrm{d}\varphi,
+\]
+es el \term{elemento de volumen} de las coordenadas esféricas, y en una esfera de radio unidad una
+pequeña porción tiene el área $\sin\theta\,\mathrm{d}\theta\,\mathrm{d}\varphi$, el elemento de área.
+Como la derivada de
+$-\cos\theta$ es $\sin\theta$, $\int_0^\pi\sin\theta\,\mathrm{d}\theta=[-\cos\theta]_0^\pi$
+${}=-\cos\pi+\cos0$ ${}=1+1=2$, y con el $2\pi$ de la integral sobre $\varphi$
+estas porciones suman $4\pi$, el área $4\pi v^2$ de la esfera de la
+sección~\ref{sec-ch01-speeds} con $v=1$. En consecuencia, las direcciones cercanas a los polos, donde
+$\sin\theta$ es pequeño, abarcan poca área.
+\end{mathnote}
+
+El elemento de área nos dice también cómo normalizar una función de onda que depende solo de los dos
+ángulos. Como $|\psi|^2$ es una densidad de probabilidad (sección~\ref{sec-ch14-born}), la
+probabilidad de encontrar una partícula sobre una esfera dentro de la pequeña porción que rodea a
+$(\theta,\varphi)$ es $|\psi|^2\sin\theta\,\mathrm{d}\theta\,\mathrm{d}\varphi$. Las probabilidades
+de todas las porciones suman 1, de modo que
+\[
+  \int_0^{2\pi}\int_0^\pi|\psi|^2\sin\theta\,\mathrm{d}\theta\,\mathrm{d}\varphi=1.
+\]
+El factor $\sin\theta$ pertenece a la porción, no a la función de onda. Por tanto, una función de onda
+que es la misma en todas las direcciones tiene $|\psi|^2=1/(4\pi)$.
+
+\subsection{Energías fijadas solo por \texorpdfstring{$l$}{l}}
+
+Consideremos una partícula de masa $m$ que se mantiene a una distancia fija $r$ de un centro, pero
+que, por lo demás, puede moverse libremente sobre la esfera: la \term{partícula en una esfera}. Su
+energía potencial es la misma en todos los puntos de la esfera, y la tomamos como cero. Su energía es
+entonces la energía cinética de su rotación, en la física clásica $E=L^2/(2I)$
+(sección~\ref{sec-ch16-ring}), donde $L$ es el módulo del momento angular e $I=mr^2$ el momento de
+inercia. La fórmula vale también en una esfera, porque el momento lineal es siempre perpendicular al
+radio, de modo que $L=rp$ en todo instante. El hamiltoniano cuántico se obtiene sustituyendo $L^2$ por
+su operador,
+\[
+  \hat{H}=\frac{\hat{L}^2}{2I}.
+\]
+
+Escrito en función de los dos ángulos, el operador del cuadrado del momento angular es
+\begin{eqchain}
+  \hat{L}^2&=-\frac{\hbar^2}{\sin\theta}\frac{\partial}{\partial\theta}
+    \Bigl(\sin\theta\frac{\partial}{\partial\theta}\Bigr)\eqbreak
+  &\quad-\frac{\hbar^2}{\sin^2\theta}\frac{\partial^2}{\partial\varphi^2}.
+  \label{eq-ch16-rot-l2}
+\end{eqchain}
+Damos esta forma sin deducirla; se obtiene de los operadores de las componentes de la
+sección~\ref{sec-ch16-angmom} mediante un uso largo pero directo de la regla de la cadena. El operador
+contiene segundas derivadas parciales respecto de ambos ángulos, como las que se calcularon en la “Nota
+de matemáticas” de la sección~\ref{sec-ch15-tunneling} y en la deducción~\ref{der-ch16-ang-comm}. No
+contiene ninguna respecto de $r$, porque el momento angular solo tiene que ver con direcciones. Su
+segundo término es $\hat{L}_z^2/\sin^2\theta$, el operador del anillo de la
+sección~\ref{sec-ch16-ring} para un paralelo, cuyo radio se reduce hacia los polos.
+
+Como $\hat{H}$ es $\hat{L}^2$ dividido entre una constante, las funciones propias de $\hat{L}^2$ son
+también funciones propias del hamiltoniano. Las que tienen además un valor bien definido de $L_z$ se
+llaman \term{armónicos esféricos}, $Y_l^{m_l}(\theta,\varphi)$, y son las funciones propias a las que corresponden los
+valores propios enunciados en la sección~\ref{sec-ch16-angmom}, $L^2=l(l+1)\hbar^2$ y
+$L_z=m_l\hbar$. Al dividir $l(l+1)\hbar^2$ entre $2I$ se obtienen las energías de la partícula en
+una esfera,
+\begin{equation}
+  E=l(l+1)\,\frac{\hbar^2}{2I},
+  \label{eq-ch16-rot-sphere}
+\end{equation}
+donde $l=0,1,2,\ldots$, y cada nivel contiene los $2l+1$ armónicos esféricos con
+$m_l=-l,-l+1,\ldots,+l$.
+
+Los dos números cuánticos provienen de dos condiciones que debe cumplir una función de onda aceptable
+(sección~\ref{sec-ch14-born}). Dar una vuelta alrededor del eje $z$ debe devolver la función de onda
+a su valor inicial, lo que hace de $m_l$ un número entero, como en el anillo. La función de onda debe
+además mantenerse finita en los dos polos, donde $\sin\theta$ se anula. Esta segunda condición admite
+solo números enteros $l$ no menores que $|m_l|$.
+
+Como la energía depende de $l$ pero no de $m_l$, el nivel con $l=1$ contiene tres estados de igual
+energía, y el nivel con $l=2$, cinco. La razón es que el número cuántico $m_l$ fija solo la
+componente $z$ del momento angular, es decir, su orientación respecto de un eje que elegimos
+nosotros mismos. En una esfera sin ningún campo aplicado, ninguna dirección es especial, así que
+inclinar el momento angular desde un cono del modelo vectorial de la sección~\ref{sec-ch16-angmom}
+hasta otro de la misma longitud no puede cambiar la energía. Como $(l+1)(l+2)-l(l+1)=2(l+1)$, las
+separaciones entre niveles vecinos, $E_{l+1}-E_l=(l+1)\hbar^2/I$, se ensanchan a medida que se sube
+por la escalera.
+
+El tamaño de todos estos escalones lo fija solo el momento de inercia, mediante el factor
+$\hbar^2/(2I)$. Para un electrón retenido sobre una esfera de radio
+\SI{\val{s163-sc-r}}{\pico\metre}, aproximadamente el tamaño de un átomo (un radio elegido a modo de
+ilustración), $\hbar^2/(2I)$ vale \SI{\val{s163-sc-u}}{\electronvolt}, y el primer escalón,
+$2\hbar^2/(2I)$, vale \SI{\val{s163-sc-step}}{\electronvolt}. Esa es la escala de las energías de los
+electrones en los átomos. El momento de inercia de una molécula de cloruro de hidrógeno es unas
+\val{s163-sc-ratio} veces el de este electrón, y su primer escalón es menor en la misma proporción,
+de unos pocos milielectronvoltios (ejemplo~\ref{ex-ch16-rot-hcl}).
+
+El nivel más bajo, con $l=0$, tiene energía cero, y su única función de onda es la misma en todas las
+direcciones. La partícula tiene entonces la misma probabilidad de encontrarse en cualquier punto de
+la esfera, y su momento angular es exactamente cero, de modo que, como en el anillo de la
+sección~\ref{sec-ch16-ring}, no hay energía del punto cero.
+
+Un valor propio puede comprobarse directamente con la ecuación~\ref{eq-ch16-rot-l2}. La función
+$\cos\theta$, que reaparece más adelante como armónico esférico, no depende de $\varphi$, así que solo
+actúa sobre ella el primer término del operador, y
+\begin{align*}
+  \hat{L}^2\cos\theta
+  &=-\frac{\hbar^2}{\sin\theta}\,\frac{\mathrm{d}}{\mathrm{d}\theta}
+    (-\sin^2\theta)\\
+  &=-\frac{\hbar^2}{\sin\theta}\,(-2\sin\theta\cos\theta)\\
+  &=2\hbar^2\cos\theta.
+\end{align*}
+La primera línea usa la derivada $\mathrm{d}(\cos\theta)/\mathrm{d}\theta$ ${}=-\sin\theta$, de modo
+que el producto $\sin\theta\,\mathrm{d}(\cos\theta)/\mathrm{d}\theta$ es igual a $-\sin^2\theta$, y
+la segunda usa la regla de la cadena, $\mathrm{d}(\sin^2\theta)/\mathrm{d}\theta=2\sin\theta\cos\theta$.
+El valor propio $2\hbar^2$ es $l(l+1)\hbar^2$ con $l=1$, y la ecuación~\ref{eq-ch16-rot-sphere} da a
+este estado la energía $\hbar^2/I$. La misma comprobación para $l=2$ es el objeto de
+\ref{chl-ch16-rot-ltwo}.
+
+\subsection{Las formas de los orbitales s, p y d}
+
+Los armónicos esféricos con $l$ hasta 2 tienen formas sencillas. Cada uno es una función de $\theta$
+multiplicada por la función normalizada del anillo, $\mathrm{e}^{\mathrm{i}m_l\varphi}/(2\pi)^{1/2}$,
+de la sección~\ref{sec-ch16-ring}, cuya constante $1/(2\pi)^{1/2}$ se combina a continuación con la
+constante del factor en $\theta$. Los que tienen $m_l=0$, junto con el par con $l=1$ y $m_l=\pm1$,
+son
+\begin{align}
+  Y_0^0&=\Bigl(\frac{1}{4\pi}\Bigr)^{1/2},\notag\\
+  Y_1^0&=\Bigl(\frac{3}{4\pi}\Bigr)^{1/2}\cos\theta,\notag\\
+  Y_1^{\pm1}&=\mp\Bigl(\frac{3}{8\pi}\Bigr)^{1/2}\sin\theta\,
+    \mathrm{e}^{\pm\mathrm{i}\varphi},\notag\\
+  Y_2^0&=\Bigl(\frac{5}{16\pi}\Bigr)^{1/2}\notag\\
+  &\quad\times(3\cos^2\theta-1).
+  \label{eq-ch16-rot-ylm}
+\end{align}
+Las constantes normalizan cada función sobre la esfera (\ref{prc-ch16-rot-norm}), y el signo delante
+de $Y_1^{\pm1}$ es un convenio que no cambia ninguna densidad de probabilidad. Como
+$|\mathrm{e}^{\mathrm{i}m_l\varphi}|^2=1$, la densidad $|Y_l^{m_l}|^2$ depende solo de $\theta$, y
+todas las formas son simétricas respecto del eje $z$. La figura~\ref{fig-ch16-rot-harmonics} muestra
+cada densidad en un plano que contiene el eje.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch16_03_harmonics}{\val{s163-fig2-alt}}{\val{s163-fig2-long}}
+  \caption{El número de lóbulos y de direcciones nodales crece con $l$, y un $|m_l|$ mayor aleja la
+  densidad del eje $z$. Los paneles muestran los armónicos esféricos al cuadrado, $|Y_l^{m_l}|^2$, para
+  $l=0$, 1 y 2, las formas s, p y d. Están dibujados en un plano que contiene el eje $z$ vertical, y la
+  distancia al centro es proporcional a la densidad en esa dirección. Cada panel está escalado a su
+  propio máximo, y las líneas discontinuas marcan direcciones de densidad nula. Todas las formas son
+  simétricas respecto de $z$. Las formas se calcularon a partir de los armónicos esféricos.}
+  \label{fig-ch16-rot-harmonics}
+\end{figure}
+
+Para $l=0$, la densidad es una esfera, la misma en todas las direcciones, como en un orbital s. La
+función $Y_1^0$, proporcional a $\cos\theta$, tiene dos lóbulos a lo largo de $+z$ y de $-z$ y se
+anula en todo el plano $xy$, donde $\theta=\pi/2$. Un plano así, que pasa por el centro y en el que la
+función de onda es cero, es un \term{nodo angular}, un nodo en el sentido de la
+sección~\ref{sec-ch15-box}, pero que depende de la dirección y no de la distancia. Las densidades de
+$Y_1^{+1}$ y de $Y_1^{-1}$, ambas proporcionales a $\sin^2\theta$, se anulan a lo largo del eje $z$ y
+son máximas en el plano $xy$. En tres dimensiones forman una rosquilla alrededor de $z$.
+
+Los dos lóbulos de $Y_1^0$ difieren además en el signo, positivo por encima del plano $xy$ y negativo
+por debajo, algo que los dibujos de la química general muestran a menudo con sombreado. La densidad es
+la misma para ambos signos, pero el signo determina el resultado siempre que se suman dos funciones
+de onda, como ocurre cuando se combinan orbitales.
+
+Con $l=2$, las formas ganan lóbulos y nodos, sobre todo para $m_l=0$. La función $Y_2^0$ es positiva
+cerca de los polos y negativa cerca del ecuador, así que su densidad tiene dos lóbulos a lo largo de
+$z$ y un collar más pequeño alrededor del centro, separados por dos conos nodales en los que
+$3\cos^2\theta=1$. Los conos se abren a \SI{\val{s163-cone-deg}}{\degree} y a
+\SI{\val{s163-cone2-deg}}{\degree} del semieje $z$ positivo. La densidad para $m_l=\pm1$,
+proporcional a $\sin^2\theta\cos^2\theta$, tiene cuatro lóbulos a \SI{\val{s163-lobe-deg}}{\degree}
+del eje en el plano de la figura~\ref{fig-ch16-rot-harmonics}; en tres dimensiones son dos conos huecos
+de densidad alrededor de $z$, uno por encima y otro por debajo del plano $xy$, y no los cuatro lóbulos
+separados de un trébol. La densidad para $m_l=\pm2$, proporcional a $\sin^4\theta$, es una rosquilla
+más aplanada que la de $l=1$. En general, $Y_l^{m_l}$ tiene
+$l-|m_l|$ nodos angulares, planos o conos que pasan por el centro, y una función con $m_l\neq0$ se
+anula también a lo largo del eje $z$.
+
+La tendencia con $m_l$ concuerda con el modelo vectorial de la sección~\ref{sec-ch16-angmom}. Cuando
+$|m_l|=l$, el momento angular apunta lo más cerca posible de la dirección $z$, y la partícula circula
+cerca del plano perpendicular a él, junto al ecuador de la esfera. Conviene notar que el ángulo del
+modelo vectorial da la dirección de $\vect{L}$, mientras que aquí $\theta$ da la posición de la
+partícula, así que a un ángulo de cono pequeño le corresponde una densidad cercana a $\theta=\pi/2$.
+Cuando $m_l=0$, el momento angular no tiene componente $z$. El movimiento lleva entonces la partícula
+a pasar por los polos, donde las densidades de $Y_1^0$ y de $Y_2^0$ son máximas.
+
+Los orbitales p$_x$ y p$_y$ de la química general, con sus lóbulos a lo largo de $x$ y de $y$, no son
+ellos mismos armónicos esféricos. Son sumas y diferencias de $Y_1^{+1}$ y $Y_1^{-1}$, con la misma
+energía pero sin un $L_z$ bien definido, y los patrones s, p y d reaparecen en la
+sección~\ref{sec-ch17-orbitals}, que los construye. Estos patrones son también las formas angulares
+de cualquier electrón cuya energía potencial dependa solo de su distancia a un centro.
+
+\subsection{Dos átomos en una varilla rígida}
+
+Una molécula diatómica gira alrededor de su centro de masas, que está sobre el enlace, más cerca del
+átomo más pesado. Llamamos $m_1$ y $m_2$ a las masas de los dos átomos, y $r_1$ y $r_2$ a sus
+distancias al centro de masas. El centro de masas equilibra los dos átomos, $m_1r_1=m_2r_2$, y las
+dos distancias suman la longitud de enlace en el equilibrio, $r_1+r_2=r_\mathrm{e}$. Al escribir
+$r_2=r_\mathrm{e}-r_1$ en esa igualdad se obtiene $m_1r_1=m_2(r_\mathrm{e}-r_1)$, así
+que $r_1(m_1+m_2)=m_2r_\mathrm{e}$, o sea, $r_1=m_2r_\mathrm{e}/(m_1+m_2)$; del mismo modo,
+$r_2=m_1r_\mathrm{e}/(m_1+m_2)$. Para dos masas, las contribuciones $mr^2$ al momento de inercia de la
+sección~\ref{sec-ch16-ring} se suman, de modo que
+\begin{align}
+  I&=m_1r_1^2+m_2r_2^2\notag\\
+  &=\frac{m_1m_2^2r_\mathrm{e}^2}{(m_1+m_2)^2}\notag\\
+  &\quad+\frac{m_2m_1^2r_\mathrm{e}^2}{(m_1+m_2)^2}\notag\\
+  &=\frac{m_1m_2(m_2+m_1)}{(m_1+m_2)^2}\,r_\mathrm{e}^2\notag\\
+  &=\mu r_\mathrm{e}^2,
+  \label{eq-ch16-rot-inertia}
+\end{align}
+donde la tercera línea saca el factor común $m_1m_2$, después se simplifica un factor $m_1+m_2$, y
+$\mu=m_1m_2/(m_1+m_2)$ es la masa reducida de la sección~\ref{sec-ch15-oscillator}.
+
+Por tanto, la molécula gira como una sola partícula de masa $\mu$ sobre una esfera de radio
+$r_\mathrm{e}$, la misma masa reducida que se movía como una sola partícula en la vibración de la
+sección~\ref{sec-ch15-oscillator}. Los ángulos $\theta$ y
+$\varphi$ dan la dirección del enlace, y el centro de masas se desplaza libremente por el espacio, una
+traslación que dejamos de lado.
+
+Una partícula en una esfera con $I=\mu r_\mathrm{e}^2$ es el \term{rotor rígido}. En una molécula, el
+número cuántico $l$ se escribe $J$, el \term{número cuántico rotacional}, y $m_l$ se escribe $m_J$.
+Los niveles de rotación son
+\begin{equation}
+  E_J=J(J+1)\,\frac{\hbar^2}{2I},
+  \label{eq-ch16-rot-rotor}
+\end{equation}
+donde $J=0,1,2,\ldots$, y cada nivel tiene una degeneración de $2J+1$. El escalón de un nivel al
+siguiente es $E_{J+1}-E_J=(J+1)\hbar^2/I$, y el primer escalón es $E_1-E_0=\hbar^2/I$. En relación con
+la energía ya almacenada, el escalón disminuye como $2/J$, así que, en lo alto de su escalera, el rotor
+se acerca al límite clásico de la sección~\ref{sec-ch16-ring}; hasta qué altura de esa escalera llegan
+el CO y el HCl a temperatura ambiente lo estudia \ref{chl-ch16-rot-classical}.
+
+Las funciones de onda del rotor son los armónicos esféricos $Y_J^{m_J}(\theta,\varphi)$ de la
+dirección del enlace, y el cuadrado de su módulo da la densidad de probabilidad de esa dirección, por
+unidad de área de la esfera. En el nivel más bajo, todas las direcciones son igualmente probables.
+Así, una molécula con $J=0$ no tiene una orientación definida, a diferencia de una varilla clásica en
+reposo, que apunta hacia algún lado. En el estado con $J=1$ y $m_J=0$, la densidad es máxima a lo
+largo de $\pm z$, como en los dos lóbulos de la figura~\ref{fig-ch16-rot-harmonics}.
+
+El modelo supone un enlace que ni se estira al girar la molécula ni vibra mientras gira. Además,
+sitúa la masa de cada átomo en un punto del enlace, lo cual es casi cierto, porque casi toda la masa
+de un átomo está en su núcleo. El modelo trata la rotación por separado de la vibración de la
+sección~\ref{sec-ch15-oscillator}. Es un buen primer modelo, y su pequeño fallo aparece en el
+recuadro “En la práctica” del final de esta sección.
+
+\begin{example}{La energía del primer escalón de rotación del HCl}
+\label{ex-ch16-rot-hcl}
+Una molécula de cloruro de hidrógeno, $\mathrm{H^{35}Cl}$, tiene la longitud de enlace en el
+equilibrio $r_\mathrm{e}=\SI{\val{s163-ex-re}}{\pico\metre}$. Tratando la molécula como un rotor
+rígido, calcule la energía necesaria para llevarla de $J=0$ a $J=1$, como frecuencia $E/h$, en
+milielectronvoltios por molécula y en joules por mol, y compárela con $k_\mathrm{B}T$ a
+\SI{\val{s163-T}}{\kelvin}.
+
+\step{Método} La masa reducida se obtiene de las masas de los dos átomos
+(sección~\ref{sec-ch15-oscillator}); el momento de inercia, de la ecuación~\ref{eq-ch16-rot-inertia},
+y el escalón, de la ecuación~\ref{eq-ch16-rot-rotor}, $E_1-E_0=2\hbar^2/(2I)=\hbar^2/I$.
+
+\step{Resolución} Con las masas atómicas relativas \val{s163-ex-mh} para $\isotope{1}{H}$ y
+\val{s163-ex-mcl} para $\isotope{35}{Cl}$, el producto de las masas dividido entre su suma,
+$\val{s163-ex-mh}\times\val{s163-ex-mcl}/\val{s163-ex-msum}$, da la masa reducida
+$\mu=\val{s163-ex-muu}\ \mathrm{u}$. Con
+$1\ \mathrm{u}=\val{s163-mu-m}\times10^{\val{s163-mu-e}}\ \mathrm{kg}$, esta es
+$\mu=\val{s163-ex-mukg-m}\times10^{\val{s163-ex-mukg-e}}\ \mathrm{kg}$, y el momento de inercia es
+\begin{align*}
+  I&=\mu r_\mathrm{e}^2\\
+  &=\val{s163-ex-mukg-m}\times10^{\val{s163-ex-mukg-e}}\ \mathrm{kg}\\
+  &\quad\times\val{s163-ex-re2-m}\times10^{\val{s163-ex-re2-e}}\ \mathrm{m^2}\\
+  &=\val{s163-ex-I-m}\times10^{\val{s163-ex-I-e}}\ \mathrm{kg\,m^2}.
+\end{align*}
+Las masas y la longitud de enlace llevan aquí más cifras que en la
+sección~\ref{sec-ch15-oscillator}, para poder dar el escalón con cuatro cifras significativas, y
+$\hbar$ lleva cinco, como en el “Ejemplo breve” de la sección~\ref{sec-ch16-ring}.
+
+El primer escalón, $E_1-E_0=\hbar^2/I$, es
+\begin{eqchain*}
+  &\frac{(\val{s163-hbar-m}\times10^{\val{s163-hbar-e}}\ \mathrm{J\,s})^2}
+         {\val{s163-ex-I-m}\times10^{\val{s163-ex-I-e}}\ \mathrm{kg\,m^2}}\eqbreak
+  &\quad=\val{s163-ex-dE-m}\times10^{\val{s163-ex-dE-e}}\ \mathrm{J},
+\end{eqchain*}
+ya que un joule es un $\mathrm{kg\,m^2\,s^{-2}}$. Dividido entre
+$h=\val{s163-h-m}\times10^{\val{s163-h-e}}\ \mathrm{J\,s}$, da la frecuencia
+\SI{\val{s163-ex-ghz}}{\giga\hertz}, y dividido entre
+$\val{s163-e-m}\times10^{\val{s163-e-e}}\ \mathrm{J}$ por electronvoltio, da
+\SI{\val{s163-ex-mev}}{\milli\electronvolt}. Multiplicado por
+$N_\mathrm{A}=\val{s163-na-m}\times10^{\val{s163-na-e}}\ \mathrm{mol^{-1}}$, da
+\SI{\val{s163-ex-jmol}}{\joule\per\mole}. A \SI{\val{s163-T}}{\kelvin},
+$k_\mathrm{B}T=\val{s163-kT-m}\times10^{\val{s163-kT-e}}\ \mathrm{J}$, así que el escalón es solo
+$\val{s163-ex-ratio}\,k_\mathrm{B}T$. Por eso, a temperatura ambiente, los choques llevan el HCl a
+través de muchos niveles de rotación, a diferencia de lo que ocurre con los niveles vibracionales de
+la sección~\ref{sec-ch15-oscillator}. Esta es la razón de que la rotación ya contribuya por completo
+a las capacidades caloríficas de la sección~\ref{sec-ch02-heatcap}.
+
+\vspace{4pt}
+\step{Ahora usted} El cloruro de deuterio, $\mathrm{D^{35}Cl}$, tiene la misma longitud de enlace que
+el $\mathrm{H^{35}Cl}$. Los electrones que mantienen unidos los átomos ven las mismas cargas
+nucleares, así que la curva de energía potencial es la misma para ambos, como halla la
+sección~\ref{sec-ch15-oscillator} para el $\mathrm{H_2}$ y el $\mathrm{D_2}$. Con la masa reducida
+$\mu=\val{s163-yt-muu}\ \mathrm{u}$, el valor hallado para su vibración en \ref{prc-ch15-osc-isotope},
+halle el primer escalón de rotación del DCl como frecuencia. [Resultado:
+\SI{\val{s163-yt-ghz}}{\giga\hertz}, o sea, \SI{\val{s163-yt-mev}}{\milli\electronvolt}; la masa
+reducida aumenta en un factor de \val{s163-yt-muratio}, así que el escalón se reduce casi a la mitad.]
+\end{example}
+
+El escalón de rotación del HCl es unas \val{s163-ex-hclco} veces el del monóxido de carbono, que
+calcula el recuadro “En la práctica” de más abajo. El enlace del CO es más corto, lo que por sí solo
+multiplicaría su momento de inercia por \val{s163-ex-reratio}, pero su masa reducida es
+\val{s163-ex-muratio} veces la del HCl. Una masa reducida es cercana a la masa del átomo más ligero
+siempre que el otro átomo sea mucho más pesado (sección~\ref{sec-ch15-oscillator}). Por eso el ligero
+átomo de hidrógeno fija el momento de inercia del HCl y hace que los escalones de su escalera de rotación sean grandes,
+mientras que dos átomos más pesados dan niveles más próximos.
+
+\begin{misconception}
+\textit{Es frecuente esperar, por analogía con el oscilador de la
+sección~\ref{sec-ch15-oscillator}, que los niveles de rotación de una molécula también estén
+igualmente espaciados.} No lo están, porque la energía del rotor crece como $J(J+1)$,
+aproximadamente como el cuadrado del número cuántico, mientras que la energía del oscilador crece en
+escalones iguales.
+En consecuencia, los escalones del rotor crecen en proporción a $J+1$. Para el HCl, los tres primeros
+escalones son \val{s163-mc-step1}, \val{s163-mc-step2} y \SI{\val{s163-mc-step3}}{\milli\electronvolt},
+en la proporción 1\,:\,2\,:\,3.
+\end{misconception}
+
+\begin{practice}{Una rotación molecular observada a través de la Galaxia}
+El monóxido de carbono, $\isotope{12}{C}\isotope{16}{O}$, tiene las masas atómicas relativas
+\val{s163-ip-mc} y \val{s163-ip-mo} y la longitud de enlace
+$r_\mathrm{e}=\SI{\val{s163-ip-re}}{\pico\metre}$. Su masa reducida es
+$\val{s163-ip-muu}\ \mathrm{u}$, o sea,
+$\val{s163-ip-mukg-m}\times10^{\val{s163-ip-mukg-e}}\ \mathrm{kg}$, y su momento de inercia es
+$I=\val{s163-ip-I-m}\times10^{\val{s163-ip-I-e}}\ \mathrm{kg\,m^2}$. El rotor rígido sitúa el escalón
+de $J=0$ a $J=1$ en la frecuencia
+$(E_1-E_0)/h=\hbar^2/(hI)$ ${}=h/(4\pi^2I)$ ${}=\SI{\val{s163-ip-ghz}}{\giga\hertz}$, que corresponde
+a una longitud de onda de \SI{\val{s163-ip-lamcalc}}{\milli\metre}. El escalón es de solo
+\SI{\val{s163-ip-mev}}{\milli\electronvolt}, aproximadamente $\val{s163-ip-kt}\,k_\mathrm{B}T$ a
+\SI{\val{s163-T}}{\kelvin}, así que los choques pueden llevar el CO a $J=1$ incluso en un gas mucho
+más frío que un gas a temperatura ambiente. Una molécula que vuelve de $J=1$ a $J=0$ emite un
+fotón de esta energía (sección~\ref{sec-ch13-photons}).
+
+La línea medida en el laboratorio está en \SI{\val{s163-ip-nu}}{\giga\hertz}, que corresponde a una
+longitud de onda de \SI{\val{s163-ip-lam}}{\milli\metre}. Por tanto, el rotor rígido sitúa la línea
+en una frecuencia un \val{s163-ip-pct}\,\% más alta que la medida. La razón es que $r_\mathrm{e}$ es
+la longitud de enlace en el fondo del pozo de potencial, obtenida extrapolando hasta ese punto los
+espectros rotacionales de varios estados vibracionales, mientras que la línea medida corresponde a la
+molécula en su estado vibracional más bajo. Como un pozo real es más blando del lado del estiramiento
+(sección~\ref{sec-ch15-oscillator}), ese estado explora un enlace medio algo más largo, y un enlace
+más largo da un momento de inercia mayor y un escalón menor. En \val{s163-ip-month} de
+\val{s163-ip-year}, Wilson, Jefferts y Penzias informaron, a partir de esta línea, de la presencia de
+monóxido de carbono en la nebulosa de Orión. El gas frío que hay entre las estrellas apenas emite luz
+visible, así que una línea de la rotación molecular es una de las pocas maneras de ver ese gas.
+\end{practice}

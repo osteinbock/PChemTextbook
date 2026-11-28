@@ -1,0 +1,90 @@
+{
+  "checker": "build",
+  "section": "15.3",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch15/15-03/packet.md": "c7eb6d2ab8c85ee87def06349a7ee9dc763ab511ee952507e0e609baeef09ae9",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "build",
+      "severity": "should-fix",
+      "file": "sandboxes/s153/src/ch15_03.tex",
+      "line": 202,
+      "quote": "\\begin{derivation}{Checking the lowest state}\n\\label{der-ch15-osc-ground}\nWe assume the parabolic potential",
+      "problem": "In book_print.pdf (built 22:29) the Derivation 15.1 box breaks right after its title: the title strip sits alone at the foot of the right column of printed page 6, and the box body starts at the top of page 7. formatting.md §5 says a broken box never leaves its title alone. The style's guard (\\nobreak\\smallskip\\clubpenalty=10000 in 'attach title to upper') probably fails because the \\label on its own line is a write node in vertical mode, and the \\parskip glue after it becomes a legal breakpoint. Example 15.1 shows the same fault (B2). column_gaps.py reports 0 columns over 10% for pages 5-12, so the tool misses this case. The page layout will shift once 15.1 and 15.2 are merged, but the fault can come back wherever the box lands.",
+      "rule": "formatting.md §5 (a broken box never leaves its title alone or with a single line)",
+      "suggested_fix": "Move the label into the first sentence of the box, '\\begin{derivation}{Checking the lowest state}We assume\\label{der-ch15-osc-ground} the parabolic potential ...' (or right after \\begin{derivation}{...} on the same line as the text), then rebuild and check page 6. If moving the label does not cure it, the fix belongs in opchem-print.sty (editor-in-chief's decision).",
+      "confidence": "medium"
+    },
+    {
+      "id": "B2",
+      "category": "build",
+      "severity": "should-fix",
+      "file": "sandboxes/s153/src/ch15_03.tex",
+      "line": 388,
+      "quote": "\\begin{example}{How stiff is the bond in HCl, and how far does it stretch at absolute zero?}\n\\label{ex-ch15-osc-hcl}",
+      "problem": "The same fault as B1: the two-line title strip of Example 15.1 sits alone at the foot of the right column of printed page 8 (below the 'Molecules that never stop vibrating' paragraph), and the problem statement starts at the top of page 9. The likely cause is the same \\label on its own line.",
+      "rule": "formatting.md §5",
+      "suggested_fix": "Start the example's text on the label's line: '\\label{ex-ch15-osc-hcl}The harmonic wavenumber of ...' (no line break between the label and the first word), then rebuild and check.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s153/compute/ch15/ch15_03.py",
+      "quote": "(b) panel label of ch15_03_classical",
+      "problem": "In Figure 15.2(b), print and SVG, the bold '(b)' label touches the inward tick mark at 0.4 on the y axis, and its right side runs into the dotted turning-point line and the steep blue dashed classical curve at y = -5.57. figures_and_accessibility.md §3: labels must not overlap curves, each other or the axes. Panel (a)'s label is clear.",
+      "rule": "figures_and_accessibility.md §3 (look at the rendered image; no overlapping labels)",
+      "suggested_fix": "Raise the panel's y limit (for example to 0.45) or place '(b)' slightly lower and inside the shaded region, clear of the tick; render again and look.",
+      "confidence": "high"
+    },
+    {
+      "id": "B4",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s153/compute/ch15/ch15_03.py",
+      "line": 479,
+      "quote": "axb.plot(yb, psi(V_BIG, yb) ** 2, color=GARNET, lw=0.9)",
+      "problem": "The v = 15 quantum density in Figure 15.2(b) is drawn at 0.9 pt, below the 1.2-1.6 pt for data lines. The 'forbidden' labels in panel (a) are 7 pt (lines 471-472), below the 8-9 pt the spec asks for at final size (the figure is 3.0 in wide, so it prints at about 7.5 pt). The thin line is understandable for 16 dense peaks.",
+      "rule": "figures_and_accessibility.md §3 (line widths 1.2-1.6 pt for data; fonts 8-9 pt)",
+      "suggested_fix": "Use lw=1.2 for the v = 15 curve if the peaks still separate, and fontsize 8 for 'forbidden'.",
+      "confidence": "high"
+    },
+    {
+      "id": "B5",
+      "category": "notation",
+      "severity": "suggestion",
+      "file": "sandboxes/s153/compute/ch15/ch15_03.py",
+      "line": 410,
+      "quote": "f\"v = {v}\"",
+      "problem": "In both figures the vibrational quantum number in the labels 'v = 0' ... 'v = 4', 'quantum, v = 0' and 'quantum, v = 15' is set upright (ArialMT), while the axis labels in the same figures set y and E in italic (Arial-ItalicMT). Quantity symbols are italic, and the caption prints v in italic.",
+      "rule": "formatting.md §6 / notation.md §1 (quantity symbols italic)",
+      "suggested_fix": "Set the v in italic, as the axis labels already do (a mathtext $v$ with the Arial italic font set in rcParams, or a separate italic text run).",
+      "confidence": "medium"
+    },
+    {
+      "id": "B6",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s153/figures/ch15_03_classical.csv",
+      "quote": "-0.6,0.3936,0.3979,0.0043,0.0575\n-0.3,0.5156,0.3337,0.1134,0.0573\n-0.0,0.5642,0.3183,0.0000,0.0572",
+      "problem": "The figure's data table (HTML 'Long description and data', and the CSV download) samples |ψ15|² every 0.3 in y. Its 16 peaks are about 0.7 apart, so the table jumps between near-zero and mid values and does not show the rise of the peaks toward the turning points (about 0.26 there in the plot) that the long description and the text describe. A reader who uses the table instead of the image gets a misleading curve. The y column also prints '-0.0'.",
+      "rule": "figures_and_accessibility.md §1 and §5 (the CSV of the plotted data stands in for the figure)",
+      "suggested_fix": "Write |ψ15|² at a finer step (for example 0.05 in y for panel b, perhaps in a separate CSV), or list the peak positions and heights, and print 0.0 for the center row.",
+      "confidence": "medium"
+    }
+  ]
+}

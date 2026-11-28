@@ -1,0 +1,126 @@
+{
+  "checker": "numbers",
+  "section": "23.3",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "ce643c2e2a1f3d7fb138af2f83e542e657ff2ce9bf6ff0e6479558d3bc666009",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/ch23/23-03/packet.md": "fcdd04cc28b6f3884bf43e51e875896588cab7fdffc1faa806ae4b3c0a650131"
+  },
+  "summary": "Script rerun on a scratch copy (python -I): compute/out/ch23_03.tex and figures/ch23_03_inversion.csv byte-identical to the sandbox; every assert passes. Every \\val key used in ch23_03.tex, _practice.tex and _solutions.tex is defined; no hand-typed data values (only level labels, powers of ten, exact fractions, ln 100 and step numbers). Every registry value used was compared with sandbox registry/data.json (ruby 6943 angstrom, Ne line and levels, Hg 2536.517 angstrom, IUPAC O3 sigma 1.143e-17 and yields 0.90/0.10, k0 5.6e-34 n -2.6, O+O3 8.0e-15 and E/R 2060, Dobson unit derived 2.687e16, 300 DU, O dHf0 246.84, O and O3 dHf298, rhodopsin 0.65/5%/40600, dry-air O2 0.209476, history entries) and agrees. Every chain recomputed by hand from the printed inputs reproduces the printed result (Worked example, Your turn 26 s, In practice, P23.1-P23.7, C23.1, C23.2 Euler steps 0.835/0.688/0.559/0.448 and 353 s). Every Answer: line matches its solution. Values shared with Chapters 0-20 print as those chapters print them (632.8 nm and 4.74e14 Hz as 13.1; 493.7 kJ/mol as 19.3; 0.1196 J m/mol as 0.1; 249.2 and 142.7 as 3.2/5.1; 347.8 and 253.5 as 3.2) except the mercury line and k_B T (flags N1, N4). Registry-check findings: N5 (angstrom) handled by converting to nm in the script; N1-N4, N6-N8 do not touch this section; the registry note's cautions (one O3 cross-section per calculation, the derived Dobson unit, the ruby entry without a numeric T) are all followed. The writer added no registry values.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s233/src/ch23_03.tex",
+      "line": 243,
+      "quote": "A low-pressure mercury lamp sends \\SI{\\val{s233-ex-P}}{\\milli\\watt} of its \\SI{\\val{s233-hg-nm}}{\\nano\\metre} line (Section~\\ref{sec-ch18-terms})",
+      "problem": "The Worked example prints the mercury line as 253.7 nm and cites Section 18.4, which prints the same line as 253.65 nm in air (and 253.73 nm in vacuum; s184-hg-air, s184-hg-vac). A value shared with an earlier chapter should print as that chapter prints it. The 253.7 nm is right where it names the wavelength of the IUPAC cross-section (In practice, P23.6), but here it is the lamp line of 18.4.",
+      "rule": "checker brief: values shared with Chapters 0-20 print the same way",
+      "suggested_fix": "In the Worked example print the lamp line as 18.4 does (253.65 nm, from the same key and rounding) and use it in the photon chain; the printed amount of photons stays 4.24e-8 mol and every later number is unchanged. Keep 253.7 nm for the cross-section's wavelength in the In practice box and P23.6.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s233/src/ch23_03.tex",
+      "line": 348,
+      "quote": "At \\SI{\\val{s233-rh-nm}}{\\nano\\metre}, where a mole of photons carries \\SI{\\val{s233-rh-kJ}}{\\kilo\\joule\\per\\mole}",
+      "problem": "Prints 239.2 kJ/mol, four figures, from an input of 500 nm, which counts as three significant figures (formatting.md section 7). The fourth figure is also wrong: with unrounded constants N_A h c/(500 nm) = 239.25 kJ/mol, which the Chapter 23 registry note gives as 239.3; the 239.2 comes only from the four-figure 0.1196 J m/mol. The same value is printed in P23.5 and its solution and Answer line.",
+      "rule": "checker_numbers.md: results not more precise than their inputs",
+      "suggested_fix": "Print s233-rh-kJ to three figures, 239 kJ/mol (sig(..., 3)); the comparison 94% of 253.5 kJ/mol is unchanged.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s233/compute/ch23/ch23_03.py",
+      "line": 240,
+      "quote": "f\"first few microseconds: {sig(n1_100, 2)} at 100 microseconds and {sig(n1_ss, 2)} at the end. \"",
+      "problem": "The long description of Figure 23.2 says the lower level is 0.00091 'at the end', but the plotted curve and the CSV table shown with it end at 0.000904 (500 microseconds), which rounds to 0.00090; 0.00091 is the steady-state value the curve has not yet reached. Likewise 'levels off at 0.091' for the upper level, whose last table row is 0.0904. The axis range '0.00001 to 0.5' is typed into the f-string rather than taken from the set_ylim values.",
+      "rule": "figures_and_accessibility.md section 5 (long description gives the values a sighted reader takes from the figure); hard rule 1",
+      "suggested_fix": "Print the values at t = T_END from rows[-1] (0.090 and 0.00090), or say 'approaches 0.091' and 'approaches 0.00091'; take the axis limits from the same variables passed to set_ylim.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s233/src/ch23_03.tex",
+      "line": 39,
+      "quote": "$k_\\mathrm{B}T$ is only \\SI{\\val{s233-kT-ev}}{\\electronvolt} at \\SI{\\val{s233-Troom}}{\\kelvin}",
+      "problem": "Prints k_B T at 298 K as 0.02568 eV; Sections 13.3, 19.3 and 20.1 print the same quantity as 0.0257 eV. The extra figure is needed here, because the exponent 69.55 multiplies any rounding error (0.0257 would give 6.6e-31 instead of 6.2e-31), but the Part IV rule asks that more digits inside a chain be said where it happens.",
+      "rule": "writer_part4_2026-11-15.md (constants at four figures, more digits only inside a chain that needs them, said where it happens); values shared with earlier chapters",
+      "suggested_fix": "Add a clause such as 'to four figures, because the exponent is large', or leave as is if the editor judges the difference self-evident.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s233/src/ch23_03.tex",
+      "line": 339,
+      "quote": "A mole of such photons carries \\SI{\\val{s233-hg-kJ}}{\\kilo\\joule\\per\\mole}",
+      "problem": "471.4 kJ/mol carries a fourth figure set by the rounded constant 0.1196 J m/mol, which this box does not print: with unrounded constants and 253.7 nm the value is 471.5 kJ/mol (471.6 with 18.4's 253.65 nm). The comparison with 347.8 kJ/mol needs only three figures.",
+      "rule": "checker_numbers.md: significant figures",
+      "suggested_fix": "Print s233-hg-kJ to three figures (471 kJ/mol), or compute it from the unrounded constants.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s233/src/ch23_03_practice.tex",
+      "line": 14,
+      "quote": "\\practiceitem{prc-ch23-las-ozone}{The standard enthalpies of formation at \\SI{\\val{s233-Troom}}{\\kelvin} are",
+      "problem": "The standard enthalpies of formation are tabulated at 298.15 K, and Section 3.2 prints them so (s32-T = 298.15); this item reuses the room temperature key s233-Troom (298 K) chosen for the Boltzmann ratio. The solution repeats it ('enthalpies at 298 K').",
+      "rule": "formatting.md section 7 (298.15 K where the exact standard temperature is meant)",
+      "suggested_fix": "Use a key that prints 298.15 K for the formation enthalpies in P23.3 and its solution.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "units",
+      "severity": "suggestion",
+      "file": "sandboxes/s233/src/ch23_03.tex",
+      "line": 269,
+      "quote": "${}=(\\val{s233-o3-eps-m}\\times10^{\\val{s233-o3-eps-e}})(\\val{s233-ex-c-m}\\times10^{\\val{s233-ex-c-e}})(\\val{s233-ex-l})$",
+      "problem": "The absorbance chain drops the units of epsilon, concentration and path (L mol-1 cm-1, mol L-1, cm), so the student cannot see them cancel; every other chain in the example keeps its units. The same in C23.2's solution (A_0, line 115-116).",
+      "rule": "checker_numbers.md: units and dimensions in every numerical result",
+      "suggested_fix": "Write the units in the chain, as in the photon count above it.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s233/src/ch23_03_practice.tex",
+      "line": 8,
+      "quote": "At what temperature would the upper level hold \\val{s233-p1-ratio} of the lower level's population?",
+      "problem": "The target ratio prints as 0.01 (one significant figure) while the answer is given to three (4.50e3 K); P23.6 writes its target as 1.00% for the same reason.",
+      "rule": "formatting.md section 7 (significant figures follow from the inputs)",
+      "suggested_fix": "Print the ratio as 0.0100.",
+      "confidence": "low"
+    },
+    {
+      "id": "N9",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s233/compute/ch23/ch23_03.py",
+      "line": 81,
+      "quote": "def r1(x):\n    return round(x + 0.0, 1)",
+      "problem": "Several printed values are rounded with a local round() or with f-string formats (.1f, .2f, .0f) instead of the shared sig() of compute/registry.py, which rounds half up; Python rounds half to even. No printed value here falls on a half, so nothing changes now. The comment at line 123 says 6.8e-31 while the script prints 6.2e-31 (the printed value is correct).",
+      "rule": "packet section 2 (rounding with the shared sig())",
+      "suggested_fix": "Use sig() for the rounding (keeping 3.2's rule for the bond enthalpies), and correct the stale comment.",
+      "confidence": "medium"
+    }
+  ]
+}

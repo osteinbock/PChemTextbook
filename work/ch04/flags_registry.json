@@ -1,0 +1,125 @@
+{
+  "checker": "numbers",
+  "section": "registry ch04",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8",
+    "spec/formatting.md": "13178699cb3dcd9c",
+    "agents/README.md": "6b4a2f7b0c226f13",
+    "agents/checker_numbers.md": "8c4424b43e9d5a13",
+    "agents/flag_schema.json": "68668c2407e70d56"
+  },
+  "summary": "FINAL (2026-11-12). All 98 Chapter 4 entries (113 counting the 15 new _name lines) were checked against their sources, which were downloaded on 2026-11-12. CODATA Key Values: 35 S° entries, every value and uncertainty matches. NIST-JANAF: 14 tables, every stored point matches (N2 9 rows, Cu 6 rows, the rest single values). WebBook fluid data (Ar, He, H2, CH4 saturation rows; the 20-row water isobar; Cp at the triple point; the condenser saturation T): every digit matches. WebBook condensed-phase and gas S° (benzene, methanol, ethanol, n-octane, glucose, sucrose, benzoic acid, n-heptane, cyclohexane, cyclohexene), the 10 Majer and Svoboda dvapH and T values, the 298 K dvapH of acetic and formic acid, and the Cu and heptane molar masses all match. IAPWS R10-06 Table 2, Eq. (3) and Table 6 (h, s, cp at both points): match, confirmed on the page image. Douglas et al. 1954 Table 5 (p. 149): all 64 rows (38 crystal, 26 liquid; T, Csat, H - E0, S) re-read from the page image at high zoom and all match, including both ends, the extrapolated 182.562 K rows and 298.16 K; Eq. (3), the triple point 182.56 ± 0.01 K and dHfus 14,022 ± 14 J/mol also match. USGS Bulletin 2131 p. 268, calcite: S° 91.71 matches on the page image (heat-capacity table 91.7 ± 0.2). NETL Rev. 4a Exhibit 4-62 (p. 461), Exhibit 4-14 (p. 378) and Section 4.3.4 (p. 466): match. EIA Table 8.1 (2025 row), the EIA FAQ (3,412 Btu) and the Fraunhofer WP Monitor page: match. Derivations re-run in a scratch script (python -I): the n-heptane third-law sum (327.93 with Debye below 20 K and the trapezoid rule, 327.99 with table S(20 K) and Simpson, 328.25 with the T^3 law, against 327.98), the Debye fit (reproduces the 5 to 20 K rows of Cp, S and H), every Trouton ratio, the fusion entropies, water and N2 heating (Shomate integral 36.560), copper, the ice numbers, all 14 reaction entropies, the Carnot limit and 63% ratio, and the fleet efficiencies all reproduce. The one exception is the supercooled-water example (N1).",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "error",
+      "file": "work/ch04/registry_values.md",
+      "line": 44,
+      "quote": "at 263.15 K, dS_sys = -20.563, heat released 6390.0 J/mol, dS_surr = +24.283, dS_tot = +3.719 J K-1 mol-1; at 253.15 K, -19.081, 6772.5, +26.753, +7.671.",
+      "problem": "The heat released by freezing supercooled water has the wrong sign on the heat-capacity correction. Along the stated path the system's enthalpy change is -dfusH(Tt) + (Cp,l - Cp,s)(Tt - T), so the heat released is 6007.1 - 38.249 x 10.01 = 5624.2 J/mol at 263.15 K, not 6007.1 + 382.9 = 6390.0. dS_sys reproduces (-20.563, -19.081); the heat, dS_surr and dS_tot do not.",
+      "suggested_fix": "Recomputed from the registry values (cp_liquid_triple_point, ice_R10_check_values, molar_mass): at 263.15 K heat released 5624.2 J/mol, dS_surr = +21.373, dS_tot = +0.810 J K-1 mol-1; at 253.15 K 5241.8 J/mol, +20.706, +1.625. The section's compute script must produce these; a writer must not copy the numbers in the notes.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "units",
+      "severity": "should-fix",
+      "file": "book/registry/data.json",
+      "line": 3400,
+      "quote": "\"main_steam_pressure\": { \"value\": 24.1, \"unit\": \"MPa\", \"conditions\": \"steam entering the high-pressure turbine (supercritical)\"",
+      "problem": "NETL gives this pressure as a gauge pressure: Exhibit 4-62 heads the row 'MPa/°C/°C (psig/°F/°F)', and Exhibit 4-14 reads 'Main Pressure, MPa (psig) 24.1 (3,500)'. 24.1 MPa is 3,500 psig converted, so the entry's conditions should say gauge, or a writer may print it as an absolute pressure.",
+      "suggested_fix": "Add to conditions: 'gauge pressure (NETL lists it with 3,500 psig)'. If an absolute value is needed, the compute script adds the atmospheric pressure and says so.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "work/ch04/registry_values.md",
+      "line": 124,
+      "quote": "Supercritical coal plant: Th = 593 + 273.15 = 866.15 K, Tc = 311.537 K (condensing steam), Carnot\n  limit 1 - Tc/Th = 0.6403",
+      "problem": "For the writer of 4.3: the source gives 593 °C to the degree, so by formatting.md §7 the converted temperature is 866 K and the Carnot limit has three significant figures (0.640, that is 64.0%); the notes carry four or more. The 311.53655 K condenser temperature also derives from a pressure given to three figures (50.8 mmHg).",
+      "rule": "formatting.md §7 (a converted temperature keeps the decimal places of its input; significant figures follow from the inputs)",
+      "suggested_fix": "The compute script rounds Th to 866 K for printing and the Carnot limit and the 63% ratio to the precision of the inputs.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "work/ch04/registry_values.md",
+      "line": 235,
+      "quote": "Alkane combustion entropies therefore cannot be computed yet.",
+      "problem": "Too strong: the registry now holds S° of liquid n-heptane and n-octane and methane gas, so standard combustion entropies of these alkanes (to CO2(g) and H2O(l)) can be computed now; only those of gaseous ethane, propane and n-butane are missing. (Check run: n-octane(l) -585.77, n-heptane(l) -528.56 J K-1 mol-1, the heptane one using its 298.16 K value; given here only to show the data suffice, not for the text.)",
+      "suggested_fix": "Writers who need an alkane combustion entropy can use liquid n-octane or n-heptane, or methane.",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "line": 2744,
+      "quote": "species.C12H22O11.S_298_s 392.40 (Putnam and Boerio-Goates, 1993); species.C2H5OH.S_298_l 159.86 (Haida, Suga, et al., 1977); species.CH3OH.S_298_l 127.19 (Carlson and Westrum, 1971)",
+      "problem": "These are modern calorimetric values and good choices, but many textbooks and older tables print the older values that the WebBook also lists: sucrose 360.2 (Parks, Huffman, et al., 1933, which extrapolates below 90 K), ethanol 160.7 and methanol 126.8 (Kelley, 1929). For sucrose the gap is 32 J K-1 mol-1, enough to change a reaction entropy a student checks against another book.",
+      "suggested_fix": "Keep the registry values. If sucrose appears in an example or exercise, the text or a table note can say the value rests on modern measurements down to a few kelvin (the entry's note already records the old one). No change needed for ethanol and methanol.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "work/ch04/registry_values.md",
+      "line": 222,
+      "quote": "**Calorimetric entropy of CO** (Clayton and Giauque, J. Am. Chem. Soc. 54, 2610 (1932), DOI\n  10.1021/ja01346a004): behind the ACS paywall",
+      "problem": "Open routes the registry agent did not list, for the calorimetric (third-law) entropies of CO and ice: (a) K. K. Kelley and E. G. King, 'Entropies of the elements and inorganic compounds', U.S. Bureau of Mines Bulletin 592 (1961), and K. K. Kelley, U.S. Bureau of Mines Bulletin 477 (1950): US government works (public domain) that tabulate third-law entropies from the calorimetric literature, with notes on residual entropy; scanned copies are usually in full view on HathiTrust and the Internet Archive. (b) JANAF's text for CO (table C-093) and H2O cite the data behind their values. Neither has been checked for the specific numbers. Also note for later: those 1930s values are for 1 atm, and CODATA's S°(CO, g) = 197.660 is for 1 bar; the two differ by R ln(1.01325/1) = 0.109 J K-1 mol-1 for a gas, which the compute script should apply (or state) before taking a difference.",
+      "suggested_fix": "Search HathiTrust for USBM Bulletins 592 and 477 and read the CO and H2O rows from the page image; record the bulletin, page and the 1 atm basis. Failing that, an editor with library access reads the two JACS papers.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "work/ch04/registry_values.md",
+      "line": 230,
+      "quote": "**S° of ethane, propane, n-butane, benzene, methanol (gases) and tristearin:** the WebBook gives no\n  S°gas for them.",
+      "problem": "Confirmed: the WebBook gas-phase pages for ethane, propane, n-butane, benzene, methanol and ethanol list only Cp,gas, no S°gas. For benzene, methanol (and ethanol) a fully open route exists from data already of the registry's kind: S°(g, 298.15 K) = S°(l) + dvapH°(298.15 K)/298.15 K + R ln(p_sat/p°), with S°(l) in the registry, dvapH° at 298.15 K from Majer and Svoboda on the WebBook (as stored for acetic and formic acid) and p_sat from the WebBook's Antoine parameters; the gas-imperfection correction is small at these pressures, and the script should say it is neglected. For ethane, propane and n-butane the Chao, Wilhoit and Hall (1973) JPCRD reprint the agent names remains the source.",
+      "suggested_fix": "If 4.4 needs these, add the 298 K dvapH° and Antoine entries and let the compute script derive S°(g), labeled as derived.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "work/ch04/registry_values.md",
+      "line": 236,
+      "quote": "**Refrigerator COP:** no documented open source found; **missing**.",
+      "problem": "Candidate open sources that state both a coefficient of performance and its temperatures: (a) the US Department of Energy's technical support documents for the residential refrigerator efficiency standards (public domain; regulations.gov and energy.gov), which tabulate compressor efficiency (EER, Btu/Wh, convertible to COP by the 3,412 Btu/kWh factor already in the registry) at the stated ASHRAE rating evaporating and condensing temperatures; (b) the ENERGY STAR specification for air-source heat pumps, whose cold-climate criterion is a COP at a stated outdoor temperature; (c) the WP Monitor project's final report (linked from wp-monitor.de; the project page shows a figure of brine supply and return temperatures), which may give the source and sink temperatures the registry lacks for a Carnot comparison. None was opened in this check.",
+      "suggested_fix": "Registry agent: try (a) for the refrigerator and (c) for the heat-pump temperatures; record the rating temperatures with the COP.",
+      "confidence": "low"
+    },
+    {
+      "id": "N9",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "line": 3452,
+      "quote": "\"unit\": \"Btu kWh-1 (fuel heat input per kilowatthour of net electricity)\"",
+      "problem": "Confirmed against the EIA FAQ ('Btu per net kWh generated'). The open question in the notes (higher or lower heating value) is not answered on Table 8.1 or the FAQ page; EIA's Electric Power Annual technical notes or the Form EIA-923 instructions should say. Until then a text comparing the fleet efficiencies with NETL's HHV efficiency should not claim the same basis.",
+      "suggested_fix": "Registry agent: check the Electric Power Annual technical notes and add the basis to conditions, with the page cited.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N10",
+      "category": "units",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "line": 1845,
+      "quote": "gives 30.7524 at 353.21878 K kJ/mol at its normal boiling point",
+      "problem": "The unit is misplaced (after the temperature), here and in species.CH3OH.dHvap (line 2577: 'gives 35.2805 at 337.63238 K kJ/mol'). The values themselves match species.C6H6.saturation_enthalpies and species.CH3OH.saturation_enthalpies.",
+      "suggested_fix": "'gives 30.7524 kJ/mol at its normal boiling point, 353.21878 K' (and the same for methanol).",
+      "confidence": "high"
+    }
+  ]
+}

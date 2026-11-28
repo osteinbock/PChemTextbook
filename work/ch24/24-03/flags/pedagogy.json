@@ -1,0 +1,141 @@
+{
+  "checker": "pedagogy",
+  "section": "24.3",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "ce643c2e2a1f3d7fb138af2f83e542e657ff2ce9bf6ff0e6479558d3bc666009",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch24/24-03/packet.md": "7cae15dbaab56c5ba467039c1a19495541b8e59973f5e129bb8135d2e124d64c",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_pedagogy.md": "695aa8c44e54e4d991bcc4b785f2895fb8867b1252109384eb818068a5b65ba0",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d",
+    "work/prompts/writer_part4_2026-11-15.md": "040b27882461ce4ed95f93b27db9a87db369a9d8e99287474ef47876502d2ff1"
+  },
+  "summary": "Storyline clear on the first printed page (PDF p. 12: entry with the two stored T1 values, then the pulse, signal, recovery and EPR named). Anatomy fine: Key idea 31 words, lead, five subsections in the packet's order, three boxes (Example, misconception, In practice) plus one Math note, never two of a type adjacent, misconception and In practice separated by a paragraph. Length 2985 words (band 2560-3840); every item of the outline's scope is present and proportioned. The Fourier transform is taught in the packet's four steps, citing 13.1, 14.3's Figure 14.5, 22.1 and 14.1 without re-teaching. Backward citations checked as delivered: 17.3 (E = -mu_z B, Eq. 17.16), 16.2 (cones), 14.1 (eq-ch14-sch-euler), 10.3 (eq-ch10-seq-relax, eq-ch10-seq-tmax), 18.1 (Math note on a zero derivative), 24.1 draft (precession, Larmor rule, sign of gamma), 24.2 draft (n + 1 rule, Pascal's triangle; its pointer to 24.3 is delivered), 23.2 draft (competing rate constants add), 22.1 (lifetime broadening in its packet and note). Only forward pointer: 'a time constant that the next subsection explains' (within the section, delivered). All 10 solutions end with an Answer line and their arithmetic was spot-checked against compute/out.",
+  "flags": [
+    {
+      "id": "P1",
+      "category": "math-scaffold",
+      "severity": "should-fix",
+      "file": "sandboxes/s243/src/ch24_03.tex",
+      "line": 43,
+      "quote": "and $\\vect{M}$ precesses about $\\vect{B}_1$ alone. In the time $t_\\mathrm{p}$ it turns through the flip angle",
+      "problem": "The step from 'precesses about B1' to theta = gamma B1 tp is missing: the text never says that M turns about B1 at the angular frequency gamma B1, by the same rule omega = gamma B that gave the Larmor frequency in Section 24.1. A weak student sees Eq. 24.1 appear without a reason, and it is the relation every pulse calculation (text, P24.1) rests on.",
+      "rule": "style_guide.md §5 (derivations show every step); checker_pedagogy.md (no elementary step skipped)",
+      "suggested_fix": "\"... and $\\vect{M}$ precesses about $\\vect{B}_1$ alone, at the angular frequency $\\gamma B_1$ that the rule of Section~\\ref{sec-ch24-nuclear}, $\\omega=\\gamma B$, gives for any field. In the time $t_\\mathrm{p}$ it turns through the flip angle\"",
+      "confidence": "high"
+    },
+    {
+      "id": "P2",
+      "category": "math-scaffold",
+      "severity": "should-fix",
+      "file": "sandboxes/s243/src/ch24_03.tex",
+      "line": 183,
+      "quote": "Taking the logarithm of Eq.~\\ref{eq-ch24-pul-t1} rearranged for the gap gives $\\ln[M_0-M_z(t)]$ ${}=\\ln[M_0-M_z(0)]-t/T_1$",
+      "problem": "This is Chapter 24's first logarithm of an exponential, and the Math note names neither rule it uses (ln of a product is a sum of logarithms; ln e^x = x). It also takes the logarithm of a magnetization, which Section 0.1's misconception box says has no meaning without dividing by a reference. And the 'gap' here (M0 - Mz) is not the 'gap' of Example 24.1's Method, (1 - Mz/M0)/2, which is the gap as a fraction of its starting value 2M0; a student reading both meets two different quantities under one name.",
+      "rule": "formatting.md §5a (Math note names the technique at first use in each chapter); style_guide.md §5; Section 0.1 misconception on logarithms",
+      "suggested_fix": "Math note: \"Rearranged, Eq. 24.4 gives the gap as a fraction of its starting value, $[M_0-M_z(t)]/[M_0-M_z(0)]=\\mathrm{e}^{-t/T_1}$, and because $\\ln\\mathrm{e}^{x}=x$ its logarithm is $-t/T_1$, so on a semi-log plot ... slope $-1/T_1$.\" Example Method: \"so the gap as a fraction of its starting value $2M_0$, $(1-M_z/M_0)/2$, equals ...\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "P3",
+      "category": "math-scaffold",
+      "severity": "should-fix",
+      "file": "sandboxes/s243/src/ch24_03.tex",
+      "line": 318,
+      "quote": "in one field it resonates at $g\\mu_\\mathrm{B}/\\hbar\\gamma=\\val{s243-epr-ratio}$ times the proton frequency",
+      "problem": "The ratio appears without the division that gives it, and hbar enters from nowhere (Eq. 24.7 has h, the Larmor frequency has 2 pi). A student cannot check the 658, which carries the subsection's main point (why EPR runs at microwave frequencies).",
+      "rule": "style_guide.md §5 and §5a (never skip 'obvious' algebra)",
+      "suggested_fix": "\"Dividing $\\nu=g\\mu_\\mathrm{B}B/h$ by the proton's $\\nu_\\mathrm{L}=\\gamma B/2\\pi$, the field cancels, and with $h=2\\pi\\hbar$ the ratio is $g\\mu_\\mathrm{B}/\\hbar\\gamma=\\val{s243-epr-ratio}$: in one field the electron resonates at \\val{s243-epr-ratio} times the proton frequency.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "P4",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s243/src/ch24_03_practice.tex",
+      "line": 36,
+      "quote": "A nitroxide spin label couples its unpaired electron to one $^{14}$N nucleus, with $I=1$. How many EPR lines does it show, with what relative intensities and what spacing?",
+      "problem": "P24.7(a) asks for exactly what the text prints (ch24_03.tex line 358: 'so the spectrum has three lines of equal intensity'), so it tests reading, not the idea of 2I + 1 orientations.",
+      "rule": "brief: Practice items do not ask for what the text prints; style_guide.md §12",
+      "suggested_fix": "Make (a) a case the text does not print, for example a spin label made with 15N (I = 1/2, from Section 24.1's table of nuclei) in place of 14N, or a nitroxide whose electron also couples to one proton with a smaller constant (three doublets, or six lines 1:1:1:1:1:1); keep (b).",
+      "confidence": "high"
+    },
+    {
+      "id": "P5",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s243/src/ch24_03_practice.tex",
+      "line": 26,
+      "quote": "In a $T_2$-weighted image the magnetization recovers fully between pulses, and the signal is read \\SI{\\val{s243-p5-t}}{\\milli\\second} after each 90° pulse.",
+      "problem": "P24.5 repeats the text's T2-weighted calculation (lines 264-268, same three tissues, same equation) with 120 ms in place of 100 ms, and the ranking it asks for (fluid, then gray, then white) is printed there. Meanwhile one idea of the section is not practiced at all: relaxation rates add, the contrast agent and its relaxivity (In practice box).",
+      "rule": "brief: Practice items train the section's ideas and do not ask for what the text prints; checker_pedagogy.md (the set covers the section's content)",
+      "suggested_fix": "Replace P24.5 with a contrast-agent item, for example: what concentration of gadoterate (stored relaxivity at 3 T) halves the T1 of white matter, or by how much it shortens the T1 of cerebrospinal fluid at the box's concentration, and which tissue's contrast changes more. Or keep a T2-weighted item but ask a new question (the reading time at which gray and white matter differ most, a Challenge-like twist).",
+      "confidence": "medium"
+    },
+    {
+      "id": "P6",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s243/src/ch24_03_practice.tex",
+      "line": 9,
+      "quote": "Estimate the full width at half height, in hertz, of the NMR line of the protons of cerebrospinal fluid",
+      "problem": "Five of the seven Practice items (P24.1-P24.5) and C24.2 are set in brain tissue or a scanner; the packet asks for varied contexts (materials, biochemistry, radicals in combustion and the atmosphere). The pulse and relaxation items could as well be set in a spectrometer.",
+      "rule": "style_guide.md §12 (vary contexts); packet §10",
+      "suggested_fix": "Set one or two of P24.1-P24.3 in a laboratory spectrometer (for example P24.3 with the stored T1 of pure, oxygen-free water, 4.5 s, asking how long to wait between scans), and give P24.6 a radical from combustion or the atmosphere.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P7",
+      "category": "math-scaffold",
+      "severity": "suggestion",
+      "file": "sandboxes/s243/src/ch24_03.tex",
+      "line": 305,
+      "quote": "the states $m_s=\\pm\\tfrac{1}{2}$ differ in energy by $|g_\\mathrm{e}|\\mu_\\mathrm{B}B$",
+      "problem": "The subtraction that gives the gap, and why the absolute value appears, is left to the reader; with a negative g_e this is exactly where a weak student loses the sign.",
+      "rule": "style_guide.md §5a",
+      "suggested_fix": "\"... differ in energy by $E(+\\tfrac{1}{2})-E(-\\tfrac{1}{2})=-g_\\mathrm{e}\\mu_\\mathrm{B}B=|g_\\mathrm{e}|\\mu_\\mathrm{B}B$, positive because $g_\\mathrm{e}$ is negative\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "P8",
+      "category": "math-scaffold",
+      "severity": "suggestion",
+      "file": "sandboxes/s243/src/ch24_03.tex",
+      "line": 252,
+      "quote": "shifts the frequency of water protons by \\SI{\\val{s243-grad-cm}}{\\kilo\\hertz} per centimeter",
+      "problem": "The number follows from Eq. 24.6 but the product (gamma/2pi times the gradient times 1 cm, with the mT-to-T and m-to-cm conversions) is not shown, unlike every other number in the section.",
+      "rule": "style_guide.md §5a",
+      "suggested_fix": "Add the chain inline: $\\val{s243-gam2pi}~\\mathrm{MHz\\,T^{-1}}\\times\\SI{\\val{s243-grad}}{\\milli\\tesla\\per\\metre}\\times\\SI{0.01}{\\metre}$ (the 0.01 through a \\val key), or say 'by Eq. 24.6 with x = 1 cm'.",
+      "confidence": "low"
+    },
+    {
+      "id": "P9",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s243/src/ch24_03.tex",
+      "line": 260,
+      "quote": "each pulse finds $M_z=M_0(1-\\mathrm{e}^{-t/T_1})$ regrown since the last one",
+      "problem": "The formula holds only if each pulse is a 90° pulse that leaves Mz = 0 (the Mz(0) = 0 case of Eq. 24.4); the text does not say so, and t now means the repetition interval rather than the time after a pulse.",
+      "rule": "style_guide.md §4 (state an approximation's condition)",
+      "suggested_fix": "\"If 90° pulses repeat every 500 ms, faster than full recovery, each leaves $M_z=0$, and the next finds $M_z=M_0(1-\\mathrm{e}^{-t/T_1})$ regrown, with $t$ the interval, ...\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "P10",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s243/src/ch24_03.tex",
+      "line": 198,
+      "quote": "A 180° pulse applied some time after the 90° pulse reverses the fanning out caused by such fixed differences and brings the moments back into step after the same time again",
+      "problem": "Why a 180° pulse undoes the fanning out is not said; a student meets a new term (spin echo) and a claim without the picture that makes it plausible.",
+      "rule": "style_guide.md §5 (physical picture first)",
+      "suggested_fix": "One clause: \"... turns the fan over, so that the moments that had run ahead now trail behind and, still precessing faster, catch up after the same time again, a spin echo ...\"",
+      "confidence": "low"
+    }
+  ]
+}

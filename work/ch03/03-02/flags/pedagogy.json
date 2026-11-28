@@ -1,0 +1,150 @@
+{
+  "checker": "pedagogy",
+  "section": "3.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "c242c0a5c0e9f09982d0f3472698ebb381ab8918e61cfdbc6fc9609693a0289e",
+    "spec/style_guide.md": "f509b7da681d6e27c1fabf72bbe6b6095e60e4c6435c8eeda2dd7735cb86a0ea",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_pedagogy.md": "2871d506c3a429b4b9163113ddbc6ba42c6b6e51bd9198a2568a3344499c72d1",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/ch03/03-02/packet.md": "cca78a78fdd1e70743bfbb3de5301d4006b73c33ab6654d40404b0b4b96363ab"
+  },
+  "flags": [
+    {
+      "id": "P1",
+      "category": "math-scaffold",
+      "severity": "should-fix",
+      "file": "sandboxes/s32/src/ch03_02.tex",
+      "line": 226,
+      "quote": "The energy a fuel delivers per gram is its standard enthalpy of combustion divided by its molar mass.",
+      "problem": "Δ_cH°/M is negative (−5470.2/114.2285 = −47.9 kJ/g), but the text defines the energy delivered as Δ_cH°/M and then prints +47.9 kJ g⁻¹ with no word on the sign. Figure 3.2's axis correctly uses −Δ_cH°/M, so text and figure disagree. A student who follows the arithmetic gets a minus sign the book does not explain. The same silent sign switch recurs in the Worked example (Method: \"the heat per metric ton is ... times Δ_rH°\", then \"releases ... 91.5 kJ/mol = 2.86 GJ\"), in the E4 solution (uses 5643.4 for the given −5643.4) and in the benzene paragraph (\"would release ... −356.4 kJ/mol\").",
+      "rule": "style_guide.md §5a (never skip obvious algebra); §5 (every step shown)",
+      "suggested_fix": "Line 226: \"... is the negative of its standard enthalpy of combustion divided by its molar mass, −Δ_cH°/M\". In the Worked example, Method: \"the heat released per metric ton is n times −Δ_rH°\". In the benzene sentence, use either \"release 356.4 kJ/mol\" or \"Δ_rH° would be −356.4 kJ/mol\", not both.",
+      "confidence": "high"
+    },
+    {
+      "id": "P2",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s32/src/ch03_02.tex",
+      "line": 195,
+      "quote": "so the heat per metric ton is the amount of methanol in one metric ton, \\SI{\\val{s32-ton}}{\\gram}, times $\\Delta_\\mathrm{r}H^\\circ$.",
+      "problem": "As printed (\"the amount of methanol in one metric ton, 1 × 10⁶ g, times Δ_rH°\"), the sentence reads as if the amount equals a mass in grams. That blurs the amount–mass distinction Chapter 1 builds, and it skips the division by M that the Answer then performs. The step also silently uses ν(CH3OH) = 1: Δ_rH° is per mole of reaction, and multiplying by moles of methanol works only because one mole of reaction makes one mole of methanol.",
+      "rule": "style_guide.md §5a; formatting.md §5 (Worked example: Method states the method)",
+      "suggested_fix": "\"... so the heat per metric ton is the amount of methanol in 10⁶ g, n = m/M, times −Δ_rH°; one mole of reaction makes one mole of methanol.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "P3",
+      "category": "math-scaffold",
+      "severity": "should-fix",
+      "file": "sandboxes/s32/src/ch03_02.tex",
+      "line": 325,
+      "quote": "and subtracting the increment leaves four C--H bonds, \\SI{\\val{s32-4CH}}{\\kilo\\joule\\per\\mole}. ... The same bookkeeping assigns ethylene's double bond \\SI{\\val{s32-b-CdC}}{\\kilo\\joule\\per\\mole}",
+      "problem": "The two key bookkeeping steps are told rather than shown. (6 C–H + 1 C–C) − (2 C–H + 1 C–C) = 4 C–H is the algebra that makes the method work, and a student who misses it loses the thread. For C=C, the text never prints ethylene's atomization enthalpy (2252.9 kJ/mol, computed in the script) or says that four alkane C–H bonds are subtracted from it, so the student cannot reproduce 601.3 kJ/mol. That value is then used in the Quick example and in P2.",
+      "rule": "style_guide.md §5a (never skip obvious algebra); §5 (derivations show every step)",
+      "suggested_fix": "Add one line of algebra for the ethane step, and a clause for ethylene: \"ethylene's atomization enthalpy, 2252.9 kJ/mol (from the table), minus four C–H bonds of the alkanes, leaves 601.3 kJ/mol for the C=C bond\" (values through \\val).",
+      "confidence": "high"
+    },
+    {
+      "id": "P4",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s32/src/ch03_02.tex",
+      "line": 396,
+      "quote": "Methane burned to liquid water releases \\SI{\\val{s32-liq-2}}{\\kilo\\joule\\per\\mole} more than the gas-phase count of bonds suggests, because the two moles of water vapor also condense. With the C--H value of the alkanes, the count of bonds gives \\SI{\\val{s32-liq-gas}}{\\kilo\\joule\\per\\mole}",
+      "problem": "\"The gas-phase count of bonds\" refers to two different counts in consecutive sentences. The 88.0 kJ/mol holds only against the exact count of the misconception box (−802.2 kJ/mol). Against the mean-bond count of the next sentence (−814.2 kJ/mol), which is the one the reader has in hand, the liquid-water value (−890.2) is 76.0 kJ/mol more, not 88.0. A student who checks the arithmetic finds a contradiction.",
+      "rule": "style_guide.md §5 (what the equation means, a number); formatting.md §4",
+      "suggested_fix": "\"Methane burned to liquid water releases 88.0 kJ/mol more than burned to water vapor, because the two moles of water also condense.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "P5",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s32/src/ch03_02.tex",
+      "line": 9,
+      "quote": "These numbers do not require one experiment for each fuel but rather come from a single short table",
+      "problem": "Glucose, quoted in the lead's first sentence, and octane, ethanol and tristearin are in the table only because their combustion enthalpies were measured (table note; line 181: \"many tabulated values were themselves obtained from measured enthalpies of combustion\"). For those fuels the lead's \"not X but rather Y\" is undercut by the section itself, and a careful student or instructor will notice. The real gain from the table is that a short list of compounds gives the enthalpy of every reaction among them, including reactions never run in a calorimeter.",
+      "rule": "voice_textbook.md §1.3 (not X but rather Y only against a real misconception); §1.10",
+      "suggested_fix": "Reword the contrast so that it rests on reactions rather than fuels, for example: \"These numbers, and the enthalpy of any reaction among the compounds listed, come from a single short table ...\" (no hedge needed).",
+      "confidence": "medium"
+    },
+    {
+      "id": "P6",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s32/src/ch03_02.tex",
+      "line": 179,
+      "quote": "is in good agreement with the measured \\SI{\\val{s32-ch4-meas}}{\\kilo\\joule\\per\\mole}; ... so such agreement tests the consistency of the table more than it tests the method.",
+      "problem": "Eq. 3.1 follows exactly from the state-function property (the Derivation proves it). Framing a measured comparison as a partial test \"of the method\" suggests to the student that Eq. 3.1 is approximate. That blurs the contrast the section later depends on: the exact sum (Eq. 3.1) against the approximate bond count (Eq. 3.2).",
+      "rule": "style_guide.md §9 spirit (text must not imply a wrong idea); §4 (hedge approximations, not exact results)",
+      "suggested_fix": "\"... the difference of 0.06% comes from the different evaluations behind the two numbers, because Eq. 3.1 itself is exact.\" Then drop the last clause, or keep only the point about consistency.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P7",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s32/src/ch03_02.tex",
+      "line": 268,
+      "quote": "A compound that lies above its elements breaks this pattern in the other direction. ... because the enthalpy it holds above graphite and hydrogen comes out in the flame as well.",
+      "problem": "\"In the other direction\" has no first direction: nothing earlier breaks the pattern. Also, \"the enthalpy it holds ... comes out in the flame\" sits a page before the misconception box, which tells the student that the flame's energy comes \"not from the bonds of methane but rather from the strong bonds of carbon dioxide and water\". Read side by side, the two statements can look contradictory. Line 280, \"a gram of fat stores 2.6 times the energy\", leans toward the \"fuels store energy\" picture that the box corrects.",
+      "rule": "style_guide.md §9 (text must never imply a listed misconception); packet §10",
+      "suggested_fix": "\"Acetylene lies above its elements and breaks this pattern: it releases 520 kJ per mole of O2, against 446 kJ for ethane, because it starts higher in enthalpy.\" Line 280: \"so a gram of fat releases 2.6 times as much as a gram of sugar\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "P8",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s32/src/ch03_02.tex",
+      "line": 385,
+      "quote": "Bond enthalpies fail badly where the bonds of a molecule do not act as independent units, and benzene is the classic case. Adding hydrogen to gaseous benzene gives cyclohexane",
+      "problem": "The paragraph shows the failure through hydrogenation enthalpies from the table and never applies Eq. 3.2 to benzene. The student has to infer that a bond count with three C=C and three C–C bonds would be off by about 150 kJ/mol. (P2 finds 200.6 kJ/mol, but that is an exercise.) The 3 H2 of the hydrogenation is never written, so the reader cannot see that the comparison is with three cyclohexene hydrogenations.",
+      "rule": "packet §10 (limits given as numbers: a case where the estimate fails badly)",
+      "suggested_fix": "Write the reaction, C6H6(g) + 3 H2(g) → C6H12(g), and end with one clause tying it to Eq. 3.2: \"a bond count that treats benzene as three C=C and three C–C bonds therefore misses by about this much.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "P9",
+      "category": "math-scaffold",
+      "severity": "suggestion",
+      "file": "sandboxes/s32/src/ch03_02.tex",
+      "line": 210,
+      "quote": "$\\SI{\\val{s32-ex-n}}{\\mole}\\times\\SI{\\val{s32-ex-dHmag}}{\\kilo\\joule\\per\\mole}$ ${}=\\SI{\\val{s32-ex-q}}{\\giga\\joule}$",
+      "problem": "kJ becomes GJ without the factor (2.856 × 10⁶ kJ = 2.86 GJ), and GJ per day becomes MW without the step GJ/s = 10⁹ J s⁻¹ = 10³ MW. For a reader who loses track of prefixes, this is the step that goes wrong. The E7 solution does the same with kJ to MJ.",
+      "rule": "style_guide.md §5a (never skip obvious algebra)",
+      "suggested_fix": "Insert the intermediate value in kJ and the conversion once, for example \"= 2.856 × 10⁶ kJ = 2.86 GJ\", and \"2.86 × 10³ GJ/86400 s = 0.0331 GJ s⁻¹ = 33.1 MW\" (values through \\val).",
+      "confidence": "medium"
+    },
+    {
+      "id": "P10",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s32/src/ch03_02_exercises.tex",
+      "line": 4,
+      "quote": "\\exgroup{sec-ch03-formation}",
+      "problem": "The set covers the sum, rearranging it, energy per gram, bond dissociation, atomization and mean bond enthalpies, heating values and benzene well. Two parts of the scope are not practiced: the heat a reactor must remove (half of the chapter's promise, met only in the Worked example and its Your turn) and the phase correction of a bond estimate for a liquid product.",
+      "rule": "checker_pedagogy.md (the set covers the section's content); packet §1 chapter idea",
+      "suggested_fix": "Turn one exercise or a part of P1 into a heat-per-metric-ton question for another product the registry supports. Alternatively, add a part to E5 or P2 that moves a bond estimate to a liquid with Δ_vapH.",
+      "confidence": "low"
+    },
+    {
+      "id": "P11",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s32/src/ch03_02.tex",
+      "line": 4,
+      "quote": "The enthalpy of any reaction follows from the standard enthalpies of formation of its reactants and products",
+      "problem": "The Key idea feeds the chapter summary, but it drops \"standard\". The sum gives the standard reaction enthalpy at the table's temperature, not the enthalpy change of any reaction under any conditions; Section 3.3 handles other temperatures.",
+      "rule": "formatting.md §4 (Key idea, the single thing to remember)",
+      "suggested_fix": "\"The standard enthalpy of any reaction follows from ...\" (still under 30 words).",
+      "confidence": "low"
+    }
+  ]
+}

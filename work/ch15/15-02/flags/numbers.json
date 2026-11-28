@@ -1,0 +1,141 @@
+{
+  "checker": "numbers",
+  "section": "15.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec\\voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec\\style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec\\formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec\\notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec\\figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents\\README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents\\checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents\\flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work\\prompts\\checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d",
+    "work\\ch15\\15-02\\packet.md": "6c259a02ece9cfa0910be9e1fee18ef2a62ac6b790c7c02cd98bd50175e7e3d8"
+  },
+  "registry_findings_handled": "N2: handled correctly. The wild type's 81 at 30 degC is compared with the double mutant's steady-state 729 at 30 degC. The mutant's kcat 0.021 s-1 is printed with 30 degC, which footnote b of the paper supports. The values 537, the mutant's Ea and the row's T_C 35 are never read or printed. N3: 'at IBM' appears with no hedge. N8: 'hydrogen tunneling' is used throughout, and 'proton tunneling' does not appear. N7: no effect. N1, N4, N5 and N6: not used here.",
+  "checked_ok": "Script rerun on a copy (python -I, scratch folder): compute/out/ch15_02.tex and both CSVs are byte-identical to the sandbox. All 211 \\val keys used exist, and 21 keys are unused. The script uses the shared sig(). An independent script reproduced: hbar^2/2m_e 0.0381 eV nm^2 (printed the same as 14.1); kappa 5.12, 11.5 and 10.2 nm^-1; factors 10, 7.7 and 3.2; fraction 0.0060, 3.6e-5 and 1.0e-10; Table 15.1 (all 16 values); split 0.52; cube levels; CdSe 92 and 0.013 eV; Figure 15.1 (lambda 0.87 nm, |t| 0.39, T 0.15, prefactor max 4); m_H/m_e 1837 and 42.9; 1.41; 23 pm; SLO 8.8 kJ/mol, RT 2.52 and 3.5; corral unit 1.97 meV, 11.4 meV, lambda_F 2.97 nm, 4.8 wavelengths, 1.5 nm and 51 standing waves; P15 corral 11.4/60.0/148/274/439/643 meV, five below 450; Ag 4.48, 25.9, 65.8 meV and ratio 2.3; every practice and challenge solution (P6 1058 K, 0.112, 1.12, 6014 K, 0.634, 1.89; C KIE 0.414, 4.394, 10.6, 2.5e-5, 6.592, 15.9, 1.50; C cube 13.83, 13.30, 12.43). si_comma_check: 0 hits. R 8.314 and 4.184 print as in Chapters 0-14. Hand-typed numbers in the text are limited to the date 'March 16' (asserted in the script; ch01_02 and 13.4 type dates the same way), quantum-number integers and their integer arithmetic (4+4/4, 9+4+1), 7x7 and (111) labels, 1 kcal, and the 10^3 J/kJ factor.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s152/src/ch15_02.tex",
+      "line": 362,
+      "quote": "\\kappa&=(\\val{s152-phi5-sq}\\ \\mathrm{nm^{-2}})^{1/2}\\\\ &=\\val{s152-kap5}\\ \\mathrm{nm^{-1}}  (prints: kappa = (131 nm^-2)^(1/2) = 11.5 nm^-1)",
+      "problem": "The printed result does not follow from the printed input: (131)^(1/2) = 11.45, which rounds to 11.4, not 11.5. The script takes the root of the unrounded 131.23. The 4 eV line is fine (105 -> 10.2).",
+      "rule": "packet §2 (printed results follow from printed inputs)",
+      "suggested_fix": "Print s152-phi5-sq to four figures (131.2; root 11.45 -> 11.5), so that 11.5, 2.30 and the factor 10 stay as they are.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s152/src/ch15_02_solutions.tex",
+      "line": 53,
+      "quote": "${}=\\val{s152-p6-inv-m}\\times10^{-4}\\ \\mathrm{K^{-1}}$",
+      "problem": "The exponent -4 is typed by hand; only the mantissa (1.054) comes from the script (s152-p6-inv-m = inv*1e4). If the temperatures change, the exponent will not change with them.",
+      "rule": "CLAUDE.md hard rule 1; packet §2 (mantissa and exponent as two keys)",
+      "suggested_fix": "Write the value with add_sci('s152-p6-inv', inv, 4) and print \\val{s152-p6-inv-m}\\times10^{\\val{s152-p6-inv-e}}.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s152/src/ch15_02_solutions.tex",
+      "line": 25,
+      "quote": "$hc=\\val{s152-hc}\\ \\mathrm{eV\\,nm}$  (prints 1240)",
+      "problem": "Section 13.2 prints the same constant as hc = 1239.8 eV nm (s132-hc-eVnm, in its practice item and solutions). This section prints 1240, and the trailing zero leaves its precision unclear.",
+      "rule": "brief: shared values print the same way as Chapters 13-14; formatting.md §7",
+      "suggested_fix": "Use sig(HC, 5), which gives 1239.8. The answers stay the same: 1239.8/2.4 = 516.6 -> 520 nm and 1239.8/2.07 = 598.9 -> 600 nm.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s152/compute/ch15/ch15_02.py",
+      "line": 559,
+      "quote": "f\"The horizontal axis shows the position from {XL:.0f} to ...\"  (prints: from -2 to 2.3 nanometers)",
+      "problem": "Outside my categories (accessibility), on a number: the long description of Figure 15.1 prints the negative value with an ASCII hyphen-minus. Long descriptions must use the Unicode minus. Figure 15.2's description already does (−7.13).",
+      "rule": "figures_and_accessibility.md §5; formatting.md §7 (true minus sign)",
+      "suggested_fix": "Write f\"{XL:.0f}\".replace('-', '\\u2212') (or format it as Figure 2 does).",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s152/compute/ch15/ch15_02.py",
+      "line": 612,
+      "quote": "\"... concentric rings of high density, about 1.5 nanometers apart.\"; s152-fig3-alt \"ring of 12 iron atoms\"; s152-fig3-long \"Twelve bright, round bumps\", \"in 2020; it is not the 48-atom IBM corral of 1993\"",
+      "problem": "These alt-text and long-description strings contain numbers typed into literals instead of taken from computed or registry variables. Figure 15.2's alt text gives 1.5 nm by hand, although the script computes the spacing (s152-f2-spacing, s152-cr-half). The photograph's strings type 12, Twelve, 48, 1993 and 2020. All of them agree with the data today, but none would follow a change.",
+      "rule": "figures_and_accessibility.md §5 (numbers in long descriptions come from the compute script); CLAUDE.md hard rule 1",
+      "suggested_fix": "Interpolate the values: the computed half-wavelength or spacing, AGR['adatoms'], N_FE and HIST['quantum-corral-ibm-1993']['year']. Rewrite the s152-fig3 strings anyway once the two-panel image (N10) is placed.",
+      "confidence": "high"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s152/compute/ch15/ch15_02.py",
+      "line": 317,
+      "quote": "val.add(\"s152-slo-c\", \"30\"); val.add(\"s152-slo-T\", \"303\"); val.add(\"s152-cr-T\", \"4\"); val.add(\"s152-cr-year\", \"1993\"); val.add(\"s152-ag-year\", \"2020\"); val.add(\"s152-yek-T\", \"4.2\"); val.add(\"s152-cube-1\", \"3\"); val.add(\"s152-cube-2\", \"6\"); val.add(\"s152-five\", \"5\")",
+      "problem": "The script types values that it could read from the registry or from its own computation. WT['T_C'] (30), HIST['quantum-corral-ibm-1993']['year'], cube_levels[0:2] and the square's e_sq are available as variables. The 4 K, 4.2 K and 2020 exist only inside registry strings, and unlike March 16, 1981 and the 1993 Bawendi year they are typed without an assert. Every value matches the registry today.",
+      "rule": "CLAUDE.md hard rule 1",
+      "suggested_fix": "Read the numeric fields: slo-c from WT['T_C'], slo-T as round(T_C + 273.15), cr-year from the history entry, cube-1, cube-2 and five from cube_levels and table_rows. Add asserts that '4 K', '4.2 K' and '(2020)' appear in the registry strings they come from.",
+      "confidence": "high"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s152/src/ch15_02.tex",
+      "line": 408,
+      "quote": "A fraction of $10^{\\val{s152-hd-h-e}}$ for hydrogen, for example, becomes $\\val{s152-hd-d-m}\\times10^{\\val{s152-hd-d-e}}$ for deuterium.  (prints 5.9 × 10^-5)",
+      "problem": "With the exponent rounded to 1.41, (10^-3)^1.41 = 5.9 × 10^-5. The unrounded ratio 1.4137 gives 5.7 × 10^-5. The second figure therefore depends on the rounding of 1.41, so two figures are not justified.",
+      "rule": "formatting.md §7 (significant figures follow from the inputs)",
+      "suggested_fix": "Print 'about 6 × 10^-5' (sig 1), or raise the fraction to the power s152-rd4 = 1.414, which gives 5.7 × 10^-5.",
+      "confidence": "high"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s152/src/ch15_02_solutions.tex",
+      "line": 46,
+      "quote": "$\\SI{\\val{s152-p5-d}}{\\nano\\metre}/\\val{s152-rh}=\\SI{\\val{s152-p5-dh}}{\\pico\\metre}$  (prints 1.0 nm/42.9 = 23.3 pm)",
+      "problem": "Several results carry more figures than their inputs. (1) P15 mass (c) gives 23.3 pm from a 2-figure width (1.0 nm), and the text gives the same ratio as 23 pm. (2) The text gives 2κd = 23.0 for a gap of 'about 1 nm' (line 384). (3) The dots solution gives 1.8 + 0.27 = 2.07 eV, although 1.8 has one decimal (line 23). (4) The Quick example (line 189) turns the stored 'about 3 eV' into a 1.2 eV confinement energy and gives 410 nm for 3 eV (low confidence on (4): the Quick example says 'suppose').",
+      "rule": "role file (results not more precise than inputs); formatting.md §7",
+      "suggested_fix": "(1) Use sig(..., 2) -> 23 pm. (2) Print 23. (3) Print 2.1 eV (then 1239.8/2.1 = 590 nm), or state 1.80 eV as the bulk gap in the item. (4) Leave as is, or say 'about 1 eV'.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N9",
+      "category": "units",
+      "severity": "suggestion",
+      "file": "sandboxes/s152/src/ch15_02_solutions.tex",
+      "line": 50,
+      "quote": "(a)~$\\val{s152-slo-ea-kcal}\\times\\SI{\\val{s152-slo-cal}}{\\kilo\\joule\\per\\mole}$ ${}=\\SI{\\val{s152-p6-kcal-step}}{\\kilo\\joule\\per\\mole}$",
+      "problem": "The units do not balance as printed: 2.1 × 4.184 kJ mol^-1. The conversion factor is 4.184 kJ per kcal, and it multiplies 2.1 kcal mol^-1.",
+      "rule": "role file (units and dimensions in every numerical result)",
+      "suggested_fix": "$\\val{s152-slo-ea-kcal}\\ \\mathrm{kcal\\,mol^{-1}}\\times\\val{s152-slo-cal}\\ \\mathrm{kJ\\,kcal^{-1}}$ = 8.79 kJ mol^-1.",
+      "confidence": "high"
+    },
+    {
+      "id": "N10",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s152/registry/data.json",
+      "line": 10373,
+      "quote": "materials.quantum_corral_ag111: circular_corral_li_2020 {radius 4.5 nm, adatoms 12, T 4.7 K}, ag111_surface_state_li_2020 {E0 -65 meV, m_eff 0.42}; no elliptical-corral entry",
+      "problem": "The photograph the editor will place shows panels a and e of Li et al. (2020). Keys exist for panel a only. In the registry: circular_corral_li_2020.radius, adatoms and T. In the script: s152-ag-r0 = 4.5, s152-ag-n = 12, s152-ag-T = 4.7, s152-ag-meff and s152-ag-year = 2020 (typed, N6). For contrast, s152-cr-n = 48 and s152-cr-year = 1993 are available. Panel e's semi-major axis of 6.8 nm and eccentricity of 0.5 are in neither the registry nor the script. I checked them against the source (Europe PMC full-text XML, PMC7075878): the Fig. 1 caption reads 'e Topography of an EQC (a = 6.8 nm and e = 0.5)', and the Results say 'the semi-major axis a = 6.8 nm and the eccentricity e = 0.5'. Neither the caption nor the Results gives the number of Fe adatoms in that ellipse or a bias for the topographs. images.json has no Li 2020 entry yet, and s152-fig3-alt and s152-fig3-long describe panel a only.",
+      "rule": "CLAUDE.md hard rule 1 (caption sizes from registry or script)",
+      "suggested_fix": "Add materials.quantum_corral_ag111.elliptical_corral_li_2020 with value {semi_major_axis: 6.8, eccentricity: 0.5} and unit {nm, 1}, and give it the source string of circular_corral_li_2020 with the locator 'Fig. 1e caption; Results'. Add s152-ag-ell-a (6.8, sig 2) and s152-ag-ell-e (0.5) to the script, and keep the caption free of an adatom count for the ellipse. Rewrite s152-fig3-alt and s152-fig3-long for two panels.",
+      "confidence": "high"
+    }
+  ]
+}

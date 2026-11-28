@@ -1,0 +1,27 @@
+{
+  "checker": "numbers",
+  "section": "3",
+  "rule_hashes": {
+    "work/v2/prompts/checkers.md": "4210bccad23f3099e835cfb08e96574dad7c8f3e0da508fe9189f5e94482fc31",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05ea895c4a9f28b9b6c352079a2ba70cecf7224e4d1c921854",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "spec/formatting.md": "cac7f46d71128147999ee9be698ff968e8bcbb2cd57bd2ce297b814ad2c87421",
+    "work/v2/decisions.md": "40f8f05a103397d01f4e4d3bcbf10295989ead1bf4958fc8abf44a21016cc767"
+  },
+  "notes": "Scripts ch03_01-03 rerun in a scratch copy of the sandbox: compute/out/ch03_0[123].tex, the figure CSVs and figures/src/ch03_01_values.tex are byte-identical to the sandbox. Regression (compare.py): 36 differences, 0 untraced. Every changed key matches the changelog list; all other keys identical to v1. 29 item-solution pairs match (22 practice, 7 challenges); no hard-coded item numbers; removed key s33-ed-area-pct is no longer referenced. Checked by hand: P3.19 chain 28.5 uW x 60.0 s = 1.71 mJ/K, /30.0 nmol = 57.0 kJ K-1 mol-1, x 7.1 K = 404.7 -> 400 (2 s.f.); long description 62 (solid, at 336 K) and 57 (above dashed, peak_g max 56.97 at 335.4 K) consistent with the model; C3.5 -35,750 - 60.7 = -35,810.7 -> -35,810 consistent; s33-T0-room 298, s32-M-h2-prose 2.02, s31-year-plimsoll 1876 (registry entry with source, identical in book/registry), s32-ex-plant 1000.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "error",
+      "file": "sandboxes/v2c03/src/ch03_03.tex",
+      "line": 137,
+      "quote": "Hence $\\Delta_\\mathrm{c}H=\\SI{-\\val{s33-ex-dcU}}{\\kilo\\joule\\per\\mole}$ ${}-\\SI{\\val{s33-ex-corr}}{\\kilo\\joule\\per\\mole}$ ${}=\\SI{-\\val{s33-ex-dcH}}{\\kilo\\joule\\per\\mole}$ (prints -1365 kJ/mol - 2.48 kJ/mol = -1368 kJ/mol)",
+      "problem": "The PC-031/D24 change to compute/ch03/ch03_03.py:144 makes the printed Example 3.3 chain wrong: the printed inputs give -1365 - 2.48 = -1367.48, which rounds to -1367, not -1368. -1368 comes from the unrounded Delta_c U (-1365.44), which the text never shows. v1 printed -1367, consistent with its printed inputs. The change creates the defect D24 was meant to remove (a printed result that disagrees with its own printed inputs). The changelog (row PC-031, D24, ch03_03.py:143) and the letter (work/v2/letter/ch03.md:46-47) both claim the opposite: 'which the printed inputs reproduce (-1365 - 2.48)'.",
+      "rule": "formatting.md §7 (D24: round once; Method lines and solutions keep the full justified precision); common.md rule 2 (no regressions)",
+      "suggested_fix": "Keep the unrounded addition in the script and print Delta_c U in the Answer with one guard digit (s33-ex-dcU = 1365.4, as s33-ex-neth already carries one), so the chain reads -1365.4 - 2.48 = -1367.9 = -1368 kJ/mol. Otherwise revert to v1 (-1367). Then correct the changelog row and the letter entry.",
+      "confidence": "high"
+    }
+  ]
+}

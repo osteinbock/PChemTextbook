@@ -1,0 +1,103 @@
+{
+  "checker": "numbers",
+  "section": "14.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "65d0986ccb1a77c7dd8999b41d99dee633aab5881d597dca7c5fb96fbf9650bf",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch14/14-02/packet.md": "e1262e2f6580c14d5aa8c41dfd6f6e636bb2cbd43facee8d1c6336bfce430a9f",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s142/src/ch14_02.tex",
+      "line": 9,
+      "quote": "detected at a rate of about \\val{s142-ds-rate} per second ... Only after about \\val{s142-ds-hours} hours",
+      "problem": "These are values that Section 13.4 also prints, and the two sections print them differently. The script spells them as words (\"about one per second\", \"about two hours\"), while 13.4 prints digits from the same registry entry (\"about 1 electron per second\", \"about 2 hours\", s134-ds-rate and s134-ds-hours). The brief asks that values shared with Chapter 13 print the same way.",
+      "rule": "checker brief (shared values print as the earlier chapter prints them); style_guide.md §7",
+      "suggested_fix": "Agree on one form for both sections. The simplest is to print digits in 14.2 as 13.4 does: val.add(\"s142-ds-rate\", str(DS[\"detection_rate_Hz\"])) and the same for hours, with \"about 1 electron per second\". Otherwise the editor changes 13.4 to words.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s142/src/ch14_02.tex",
+      "line": 334,
+      "quote": "\\begin{lookback}{Brussels, 1927}",
+      "problem": "The year in the A look back title is typed by hand. Everywhere else in the section the same year comes from the registry through \\val{s142-sol-year}. It is correct (history.solvay-conference-1927), but it bypasses the script.",
+      "rule": "CLAUDE.md hard rule 1; agents/checker_numbers.md",
+      "suggested_fix": "Use \\begin{lookback}{Brussels, \\val{s142-sol-year}} if the title survives both builds (box titles are h3 headings in HTML and tagged headings in print; test it). Otherwise use a title without the year (\"Brussels and the meaning of the odds\" or similar), since the box text already gives the date.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N3",
+      "category": "units",
+      "severity": "should-fix",
+      "file": "sandboxes/s142/src/ch14_02.tex",
+      "line": 328,
+      "quote": "often \\val{s142-p1-frac} percent (\\ref{prc-ch14-bor-areas})",
+      "problem": "A number with a percentage is written as a word here and at ch14_02_practice.tex line 8 (\"holds \\val{s142-p1-frac} percent of the probability\") and at ch14_02_solutions.tex line 8 (\"reaches \\val{s142-p1-frac} percent\"). formatting.md §7 calls for the sign. The same section writes 14\\% and 4.6\\% elsewhere, and Chapters 0–12 use the sign throughout (56 uses, no \"N percent\").",
+      "rule": "spec/formatting.md §7 (percent written with the sign and no space)",
+      "suggested_fix": "Write \\val{s142-p1-frac}\\% in all three places.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s142/src/ch14_02.tex",
+      "line": 203,
+      "quote": "[Answer: \\val{s142-ex-P0s}]",
+      "problem": "The Your turn answer 0.341 is half of the unrounded 0.6827. A student uses the symmetry and halves the printed 0.683, which gives 0.3415, or 0.342 when rounded half up. So the printed answer does not follow from the printed input, and the student may think they made an error. The writer note flags this.",
+      "rule": "checker brief (printed results follow from printed inputs); spec/formatting.md §7",
+      "suggested_fix": "Print the answer to two figures (0.34), or keep 0.341 and print P(−σ ≤ x ≤ σ) in the Answer step to four figures (0.6827) so that halving it gives 0.341.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s142/src/ch14_02_solutions.tex",
+      "line": 9,
+      "quote": "$\\val{s142-p1-z90}\\sigma=\\SI{\\val{s142-p1-x90}}{\\nano\\metre}$; the region is about \\SI{\\val{s142-p1-w90}}{\\nano\\metre} wide",
+      "problem": "The printed half-width is 0.16 nm and the printed full width is 0.33 nm. A reader who doubles 0.16 nm gets 0.32 nm. Both values are correct roundings of 0.164 and 0.329, but the second does not follow from the first as printed.",
+      "rule": "checker brief (printed results follow from printed inputs)",
+      "suggested_fix": "Compute the width from the printed half-width (2 × 0.16 = 0.32 nm). Alternatively, print the half-width to three figures (0.164 nm, from 1.64σ with σ = 0.10 nm) and the width as 0.33 nm.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s142/compute/ch14/ch14_02.py",
+      "line": 322,
+      "quote": "from −0.4 to 0.4 nanometers ... from 0 to 4.6 ... at ±0.4 nanometers ... from −1.05 to 1.15 ... dying out beyond about ±0.3 nanometers",
+      "problem": "The axis ranges in both long descriptions are typed as literals in the f-strings rather than taken from XMAX and the ylim values the plot uses. They match the figures now, but they will drift if a limit changes. The \"±0.3 nanometers\" is a reading by eye: the envelope there is still about 0.1 of its peak (exp(−9/4)), and oscillations stay visible to about ±0.35 nm.",
+      "rule": "CLAUDE.md hard rule 1 (figure data computed by the script); figures_and_accessibility.md §5",
+      "suggested_fix": "Format the ranges from XMAX and the ylim constants. Compute the \"dying out\" position from the envelope, for example where exp(−x²/4σ²) falls below 0.05 (about 0.35 nm), or drop the number.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s142/compute/ch14/ch14_02.py",
+      "line": 15,
+      "quote": "Registry-check findings (work/ch13/flags_registry.json, 12 findings): none concerns the keys read here. N2 (Bach et al. ...) is respected",
+      "problem": "Registry finding N2 concerns materials.double_slit_electrons.parameters_bach2013, which this script reads, so \"none concerns the keys read here\" is not accurate. The handling is correct: only the 1 Hz detection rate and the 2 h build-up are printed, with no spacing between electrons. The writer note (Registry section) has the same wording.",
+      "rule": "checker brief (how the script handles the registry-check findings)",
+      "suggested_fix": "Reword the docstring and the note: \"Only N2 concerns a key read here (the double-slit entry); it is respected by ...\".",
+      "confidence": "high"
+    }
+  ]
+}

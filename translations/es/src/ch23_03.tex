@@ -1,0 +1,405 @@
+% Capítulo 23, sección 23.3 Láseres y fotoquímica (traducción al español, 2026-11-24; de book/src/ch23_03.tex, commit 0130b9a0).
+% Cada número llega por \val{s233-...} desde compute/ch23/ch23_03.py.
+\section{Láseres y fotoquímica}\label{sec-ch23-lasers}
+
+\keyidea{Un láser amplifica la luz solo donde el nivel superior está más poblado que el inferior,
+una inversión que se logra con un bombeo a través de tres o cuatro niveles; un rendimiento cuántico
+cuenta las moléculas transformadas por fotón absorbido.}
+
+El \val{s233-ruby-date}, en los \en{Hughes Research Laboratories} de Malibú (California), Theodore
+Maiman y sus colaboradores C.~K. Asawa e I.~J. D'Haenens dispararon una lámpara de destello
+helicoidal que rodeaba una barra de rubí sintético. Los iones cromo del cristal emitieron un pulso de
+luz roja coherente a \SI{\val{s233-ruby-nm}}{\nano\metre}, superpuesto a su resplandor rojo
+ordinario, y el primer láser había funcionado. Su línea roja termina en el nivel fundamental del ion
+cromo, el nivel que contiene todos los iones antes del destello. Para que la barra amplificara la
+luz en lugar de absorberla, el destello tenía que sacar de ese nivel aproximadamente la mitad de
+todos los iones a la vez.
+
+La luz se amplifica al atravesar un medio solo cuando la emisión estimulada añade fotones más deprisa de lo
+que la absorción los elimina. Eso exige más moléculas en el nivel superior de una transición que en
+el inferior. El equilibrio térmico nunca proporciona esta población, de modo que debe crearla un
+bombeo, y la dificultad depende de cuántos niveles use el esquema. Los mismos fotones absorbidos
+pueden, en cambio, romper un enlace o retorcer una molécula, y un rendimiento cuántico cuenta lo que
+logra cada fotón, desde la capa de ozono hasta la retina.
+
+\subsection{Invertir una población}
+
+La emisión estimulada (sección~\ref{sec-ch22-light}) es el proceso en el que se basa un láser. Un
+fotón cuya energía coincide con una transición provoca un segundo fotón con la misma energía,
+dirección y fase cuando pasa junto a una molécula del nivel superior, mientras que una molécula del
+nivel inferior lo absorbe. Para dos niveles de igual degeneración, cada molécula del nivel superior
+añade fotones a un haz tan a menudo como cada molécula del nivel inferior los quita.
+Por eso el haz gana fotones en proporción a la población superior y los pierde en proporción a la
+inferior. En una muestra ordinaria predomina el nivel inferior, y la luz se atenúa con la distancia, como describe la
+ley de Lambert-Beer de la sección~\ref{sec-ch22-light}. Con más moléculas en el nivel superior, es
+decir, con una \term{inversión de población}, la misma ley funciona al revés, y la intensidad de la luz aumenta en un
+factor fijo en cada centímetro que recorre. Esta amplificación de luz por emisión estimulada de
+radiación da nombre al láser (en inglés, \en{\textit{light amplification by stimulated emission of
+radiation}}).
+
+Las poblaciones de Boltzmann de la sección~\ref{sec-ch22-light} excluyen una inversión en el
+equilibrio, porque dan para el cociente entre la población superior y la inferior el valor
+$\exp(-\Delta E/(k_\mathrm{B}T))$, que es menor que uno a cualquier temperatura. Para la línea roja
+del rubí, con fotones de \SI{\val{s233-ruby-ev}}{\electronvolt}, $k_\mathrm{B}T$ vale solo
+\SI{\val{s233-kT-ev}}{\electronvolt} a \SI{\val{s233-Troom}}{\kelvin}, escrito aquí con cuatro
+cifras porque el exponente grande amplifica cualquier redondeo. El cociente es entonces
+$\mathrm{e}^{-\val{s233-ruby-x}}=\val{s233-ruby-ratio-m}\times10^{\val{s233-ruby-ratio-e}}$, de
+modo que el nivel superior está, en la práctica, vacío. Por tanto, la inversión necesita
+\term{bombeo}, un aporte de energía que llena el nivel superior más deprisa de lo que este se vacía.
+Los láseres se bombean con luz, con una descarga eléctrica o con una corriente eléctrica.
+
+El bombeo más sencillo sería luz intensa en la propia transición láser, y las ecuaciones
+diferenciales de velocidad muestran por qué falla. Sean $N_0$ y $N_1$ los números de moléculas por
+unidad de volumen en el nivel inferior y en el superior. La luz de bombeo saca moléculas del nivel 0
+con la velocidad $k_\mathrm{p}N_0$, donde la constante de velocidad de bombeo $k_\mathrm{p}$ (p, del inglés \en{\textit{pump}}) es
+proporcional a la intensidad de la luz de bombeo. La misma luz estimula la emisión desde el nivel 1
+con la velocidad $k_\mathrm{p}N_1$, mientras que la emisión espontánea y las colisiones vacían el
+nivel 1 con la velocidad $k_{10}N_1$. En conjunto,
+\[
+  \frac{\mathrm{d}N_1}{\mathrm{d}t}=k_\mathrm{p}N_0-k_\mathrm{p}N_1-k_{10}N_1 .
+\]
+
+\begin{mathnote}
+Cuando el bombeo lleva un tiempo funcionando, cada población es constante, y, por tanto, su derivada
+es cero. Hacer $\mathrm{d}N_1/\mathrm{d}t=0$ convierte la ecuación diferencial en una ecuación
+algebraica que da directamente el cociente de las poblaciones, como hizo el estado estacionario de
+la ecuación~\ref{eq-ch10-mec-ss} con un intermedio de reacción.
+\end{mathnote}
+
+Con $\mathrm{d}N_1/\mathrm{d}t=0$, encontramos que la ganancia $k_\mathrm{p}N_0$ es igual a la
+pérdida $(k_\mathrm{p}+k_{10})N_1$, de modo que
+\[
+  \frac{N_1}{N_0}=\frac{k_\mathrm{p}}{k_\mathrm{p}+k_{10}} .
+\]
+El denominador siempre es mayor que el numerador, y el cociente se mantiene por debajo de uno para
+cualquier intensidad de bombeo. Un bombeo débil, $k_\mathrm{p}\ll k_{10}$, deja el cociente cerca de
+$k_\mathrm{p}/k_{10}$, un número pequeño. En el límite $k_\mathrm{p}\gg k_{10}$, el cociente tiende
+a uno: los dos niveles están, como mucho, igual de llenos, porque el bombeo devuelve por emisión
+estimulada tanto como toma. Por eso un láser necesita al menos tres niveles, un par para el bombeo y
+otro para la luz que amplifica.
+
+\subsection{Láseres de tres y de cuatro niveles}
+
+El rubí, el láser de \val{s233-ruby-year}, es un \term{láser de tres niveles}
+(figura~\ref{fig-ch23-las-schemes}a). Su lámpara de destello lleva los iones cromo del
+$\mathrm{Al_2O_3{:}Cr^{3+}}$, óxido de aluminio dopado con cromo(III), del nivel fundamental a las
+anchas bandas de absorción que dan al rubí su color (sección~\ref{sec-ch23-transitions}). Desde
+estas bandas, los iones caen en poco tiempo, sin
+emitir luz, a un nivel que vive mucho más, un \term{nivel metaestable}. La línea roja va de este
+nivel al nivel fundamental. La luz de bombeo sigue estimulando la emisión desde las bandas,
+pero las bandas se vacían tan deprisa que apenas encuentra allí iones a los que hacer bajar. Su color
+tampoco coincide con el de la línea roja, así que no puede vaciar el nivel metaestable, y el
+límite de dos niveles deja de ser válido.
+
+El precio es que el nivel láser
+inferior es el propio nivel fundamental. La inversión empieza solo cuando aproximadamente la mitad de
+todos los iones cromo está en el nivel metaestable. El destello debe elevarlos más deprisa de lo que
+decaen, y por eso un láser de rubí necesita un destello intenso y funciona por pulsos.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch23_03_schemes}{Dos esquemas de niveles: un láser de tres niveles termina en el nivel fundamental, muy poblado; uno de cuatro, en un nivel que se vacía enseguida.}{Dos diagramas esquemáticos de niveles de energía, con la energía hacia arriba, no a escala. El bombeo es una flecha continua fina con punta abierta; una etapa rápida, una flecha ondulada rotulada rápida, y la transición láser, una flecha recta gruesa rotulada láser, lenta. Panel (a), un láser de tres niveles: nivel 0, el nivel fundamental, que es también el nivel láser inferior; nivel 1, el nivel láser superior; nivel 2, una banda de bombeo sombreada. El bombeo sube de 0 a la banda, una etapa rápida baja de la banda a 1, y la flecha láser baja de 1 a 0. Panel (b), un láser de cuatro niveles: nivel 0, el nivel fundamental; nivel 1, el nivel láser inferior; nivel 2, el nivel láser superior; nivel 3, una banda de bombeo sombreada. El bombeo sube de 0 a la banda, unas etapas rápidas bajan de la banda a 2 y de 1 a 0, y la flecha láser baja de 2 a 1.}
+  \caption{Un láser de cuatro niveles termina en un nivel que se vacía enseguida, de modo que la
+  inversión se consigue con facilidad, mientras que un láser de tres niveles termina en el nivel
+  fundamental, muy poblado. (a) Esquema de tres niveles, como en el rubí. (b) Esquema de cuatro niveles,
+  como en el láser de helio-neón. Las flechas finas con punta abierta marcan el bombeo, y las flechas
+  onduladas, etapas rápidas que no aportan luz láser. Las flechas rectas gruesas son la transición
+  láser. Está rotulada lenta porque el nivel láser superior decae lentamente por sí solo y por eso puede
+  llenarse. Las energías son esquemáticas, no están a escala.}
+  \label{fig-ch23-las-schemes}
+\end{figure}
+
+Un \term{láser de cuatro niveles} evita ese precio porque su transición termina en un nivel que está
+por encima del nivel fundamental y que se vacía con rapidez (figura~\ref{fig-ch23-las-schemes}b).
+Numeramos los niveles hacia arriba: 0 es el nivel fundamental; 1, el nivel láser inferior; 2, el
+nivel láser superior, y 3, la banda de bombeo. Antes de que se acumule la luz láser, cuatro etapas de
+primer orden conectan los niveles. El bombeo llena la banda con la velocidad $k_\mathrm{p}N_0$, la
+banda se vacía en el nivel 2, el nivel 2 decae al nivel 1 y el nivel 1 se vacía hacia el
+nivel fundamental,
+\begin{align}
+  \frac{\mathrm{d}N_3}{\mathrm{d}t}&=k_\mathrm{p}N_0-k_{32}N_3,\notag\\
+  \frac{\mathrm{d}N_2}{\mathrm{d}t}&=k_{32}N_3-k_{21}N_2,\notag\\
+  \frac{\mathrm{d}N_1}{\mathrm{d}t}&=k_{21}N_2-k_{10}N_1,
+  \label{eq-ch23-las-rate}
+\end{align}
+con $N_0=N-N_1-N_2-N_3$ para un total $N$. En el estado estacionario, la última ecuación por sí sola
+da
+\begin{equation}
+  \frac{N_1}{N_2}=\frac{k_{21}}{k_{10}} .
+  \label{eq-ch23-las-ss}
+\end{equation}
+
+Cuando el nivel láser inferior se vacía más deprisa de lo que decae el superior,
+$k_{10}\gg k_{21}$, el nivel inferior contiene solo una pequeña fracción de la población del nivel
+superior. Conviene notar que esto se cumple haga lo que haga el bombeo, y por eso incluso un
+bombeo débil invierte el par. Las dos primeras ecuaciones dan el tamaño de la inversión. En el
+estado estacionario, cada nivel transmite lo que recibe,
+$k_{21}N_2=k_{32}N_3=k_\mathrm{p}N_0$, con lo que $N_2=k_\mathrm{p}N_0/k_{21}$. El nivel superior
+se llena en proporción a su propio tiempo de vida, $1/k_{21}$, y un nivel superior metaestable
+permite que un bombeo moderado cree una población grande.
+
+Una vez encendido el bombeo, las poblaciones evolucionan como muestra la
+figura~\ref{fig-ch23-las-inversion}. Con un nivel superior que vive
+\SI{\val{s233-f2-tau21}}{\micro\second} y un nivel inferior cuya constante de velocidad de vaciado
+es $\val{s233-f2-kratio}$ veces la de decaimiento del superior, el nivel superior alcanza el
+\val{s233-f2-pct}\,\% de su población final al cabo de unos \SI{\val{s233-f2-t95}}{\micro\second}.
+En ningún momento contiene el nivel inferior más de $k_{21}/k_{10}=\val{s233-f2-ratio}$ veces la
+población del nivel superior, el cociente al que tiende a medida que los niveles se llenan, de modo
+que la inversión existe desde los primeros microsegundos y no hace más que crecer. Es el ascenso y
+la estabilización del intermedio de la sección~\ref{sec-ch10-sequence}, con una fuente que nunca se
+agota.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch23_03_inversion}{\val{s233-fig2-alt}}{\val{s233-fig2-long}}
+  \caption{El nivel láser superior de un láser de cuatro niveles se llena en unos pocos de sus tiempos
+  de vida, mientras que el nivel láser inferior tiende a la población del nivel superior dividida por
+  \val{s233-f2-kratio}, de modo que la población está invertida en todo momento. Las curvas son las
+  fracciones de todos los átomos en el nivel láser superior, $N_2/N$ (continua), y en el nivel láser
+  inferior, $N_1/N$ (discontinua). Se representan en función del tiempo transcurrido desde que se
+  enciende el bombeo, en un eje vertical logarítmico. Se calcularon con la
+  ecuación~\ref{eq-ch23-las-rate} por el método de Euler (ec.~\ref{eq-ch10-seq-euler}) en pasos de
+  \SI{\val{s233-f2-dt}}{\micro\second}. Las constantes de velocidad se eligieron para mostrar el
+  comportamiento y no son las de un láser concreto. Son
+  $k_\mathrm{p}=\val{s233-f2-kp-m}\times10^{\val{s233-f2-kp-e}}\ \mathrm{s^{-1}}$,
+  $k_{32}=k_{10}=\val{s233-f2-k32-m}\times10^{\val{s233-f2-k32-e}}\ \mathrm{s^{-1}}$ y
+  $k_{21}=\val{s233-f2-k21-m}\times10^{\val{s233-f2-k21-e}}\ \mathrm{s^{-1}}$. La línea punteada marca
+  el tiempo de vida del nivel superior, $t=1/k_{21}$.}
+  \label{fig-ch23-las-inversion}
+\end{figure}
+
+El láser de helio-neón, cuya línea roja a \SI{\val{s233-hene-nm}}{\nano\metre} apareció en la
+sección~\ref{sec-ch13-waves}, es un láser de cuatro niveles. Su línea conecta dos niveles excitados
+del átomo de neón, situados \SI{\val{s233-hene-up-ev}}{\electronvolt} y
+\SI{\val{s233-hene-lo-ev}}{\electronvolt} por encima del nivel fundamental. Una descarga eléctrica
+llena el nivel superior con ayuda de átomos de helio, que se excitan por colisiones con electrones y
+ceden su energía al neón. El nivel inferior se vacía rápidamente por emisión espontánea hacia niveles
+situados por debajo de él. Muchos láseres de estado sólido, entre ellos los basados en iones
+neodimio en un cristal, siguen el mismo esquema de cuatro niveles.
+
+En la cavidad lineal habitual, dos espejos situados en los extremos del medio hacen pasar la luz por el medio muchas
+veces. Los fotones que viajan a lo largo del eje se copian una y otra vez en cada paso, mientras que
+los que viajan en otras direcciones pronto salen. Un espejo deja salir una pequeña parte de la luz,
+y esa parte es el haz. La emisión láser empieza cuando la ganancia en un recorrido de ida y vuelta
+supera las pérdidas en los espejos y en el medio.
+
+\begin{misconception}
+\textit{Una lectura frecuente de “amplificación de luz” es que un láser crea luz de la nada, o que
+emite en forma de luz más energía de la que recibe.} La energía de cada fotón láser la aporta el bombeo. En el
+láser de helio-neón, cada fotón rojo necesita un átomo de neón elevado al nivel láser superior,
+\SI{\val{s233-hene-up-ev}}{\electronvolt} por encima del nivel fundamental, y se lleva solo
+\SI{\val{s233-hene-ph-ev}}{\electronvolt}. Así, como máximo, el \val{s233-hene-frac}\,\% de la
+energía aportada al átomo sale en el haz. El resto sale como otra luz y como calor mientras el átomo
+vuelve del nivel láser inferior al nivel fundamental, y la descarga desperdicia más por el camino.
+Amplificación no significa más energía de la que aporta el bombeo, sino más fotones en un solo haz,
+con una sola dirección y un solo color.
+\end{misconception}
+
+\subsection{Lo que distingue a la luz láser}
+
+Como cada fotón estimulado copia la fase y la dirección del fotón que lo provocó, la luz de un láser
+es \term{luz coherente}. Sus ondas se mantienen en fase a lo ancho del haz y a lo largo de él. Se
+suman como lo hacen las ondas que interfieren, y el haz se ensancha poco
+al propagarse. Los átomos de una lámpara, en cambio, emiten de forma independiente, en instantes
+aleatorios y en todas las direcciones, y sus ondas no guardan ninguna relación fija entre sí.
+
+La luz láser es también \term{luz monocromática}, y cada línea que emite es mucho más estrecha
+que una línea espectral ordinaria. Los espejos refuerzan solo las ondas para las que cabe entre ellos
+un número entero de medias longitudes de onda, las ondas estacionarias de la
+ecuación~\ref{eq-ch13-wav-standing} con la distancia entre los espejos en lugar de la longitud de la
+cuerda. Las frecuencias permitidas, $c/\lambda$, son entonces múltiplos enteros de $c$ dividida por
+el doble de esa distancia, y dos frecuencias vecinas difieren en ese mismo valor. Para espejos
+separados \SI{\val{s233-cav-L}}{\centi\metre}, una longitud que elegimos, esa separación entre
+frecuencias es de $\val{s233-cav-dnu-m}\times10^{\val{s233-cav-dnu-e}}\ \mathrm{Hz}$. La línea roja
+de helio-neón, a $\val{s233-hene-nu-m}\times10^{\val{s233-hene-nu-e}}\ \mathrm{Hz}$, tiene por efecto
+Doppler una anchura de unos
+$\val{s233-hene-dop-m}\times10^{\val{s233-hene-dop-e}}\ \mathrm{Hz}$ a
+\SI{\val{s233-Troom}}{\kelvin}, que nuestro programa calcula con la fórmula de la
+sección~\ref{sec-ch22-light}. Esa anchura es \val{s233-cav-modes} veces la separación, por lo que
+solo las dos o tres frecuencias permitidas cercanas al centro de la línea, donde la ganancia es
+mayor, pueden dar emisión láser. La anchura de cada componente es mucho menor que la separación
+entre componentes, y una cavidad más corta o un filtro deja solo una. Un haz estrecho de un solo color que se
+mantiene estrecho a lo largo de una gran distancia es lo que un lector de códigos de barras hace
+pasar sobre las franjas de una etiqueta. Los lectores de los supermercados, introducidos en
+\val{s233-barcode-year}, fueron el primer contacto del público con un láser práctico.
+
+Un láser puede, además, entregar su energía en pulsos cortos. Para pulsos de nanosegundos, un
+interruptor situado entre los espejos bloquea la luz mientras el bombeo llena un nivel superior de
+vida larga. Cuando el interruptor se abre, la inversión acumulada sale en un único pulso intenso.
+Estos pulsos sirven hoy como destello en la fotólisis de destello. Pulsos de algunas decenas de
+femtosegundos, producidos con otra técnica, siguen a una molécula mientras se fragmenta. Los tiempos
+de vida de los estados excitados de la sección~\ref{sec-ch23-fluorescence} se miden del mismo modo,
+con un pulso corto que excita la muestra y un detector que registra la emisión mientras decae.
+
+\subsection{Reacciones impulsadas por la luz}
+
+Una \term{reacción fotoquímica} empieza cuando una molécula absorbe un fotón cuya energía puede
+romper uno de sus enlaces o llevarla por encima de una barrera que no podría superar solo con el
+movimiento térmico. La luz violeta del ejemplo~\ref{ex-ch00-uni-photon} no podía romper el enlace de
+una molécula de hidrógeno. Los fotones ultravioleta pueden romper muchos enlaces, y los visibles
+todavía pueden retorcer una molécula y llevarla de una forma a otra. Saber si un fotón puede
+impulsar una reacción es solo la primera pregunta; la segunda es cuántas moléculas transforma cada
+fotón absorbido.
+
+El rendimiento cuántico de la sección~\ref{sec-ch23-fluorescence} cuenta sucesos por fotón
+absorbido, que en el caso de la fluorescencia son fotones emitidos. En una reacción, los sucesos son
+moléculas transformadas, y el rendimiento cuántico de una reacción, $\Phi$, es
+\begin{equation}
+  \Phi=\frac{n}{n_\mathrm{ph}} ,
+  \label{eq-ch23-las-yield}
+\end{equation}
+donde $n$ es la cantidad de reactivo consumido o de producto formado, y $n_\mathrm{ph}$ (ph, del inglés \en{\textit{photon}}), la cantidad de fotones absorbidos, ambas en moles. Una fuente de potencia $P$ que ilumina durante un
+tiempo $t$ entrega la energía $Pt$, y cada mol de fotones de longitud de onda $\lambda$ lleva
+$N_\mathrm{A}hc/\lambda$ (ec.~\ref{eq-ch00-uni-photon}), de modo que la fuente entrega la cantidad
+$Pt\lambda/(N_\mathrm{A}hc)$ de fotones. De ellos, la muestra absorbe la fracción $1-10^{-A}$, donde
+$A$ es su absorbancia (sección~\ref{sec-ch22-light}). Un \term{rendimiento cuántico primario} cuenta
+solo los productos de la primera etapa tras la absorción, como los fragmentos de la molécula que
+absorbió el fotón.
+
+El rendimiento nos dice qué hace después la molécula excitada. Cuando tiene otras formas de perder su
+energía, por emisión o por conversión interna (sección~\ref{sec-ch23-fluorescence}), cada vía se
+lleva una fracción proporcional a su constante de velocidad, y $\Phi<1$. Sin embargo, un rendimiento
+menor que uno no implica necesariamente que se desperdicien fotones, porque una molécula excitada
+también puede fragmentarse de más de una manera. El ozono que absorbe luz entre \val{s233-phi-lo} y
+\SI{\val{s233-phi-hi}}{\nano\metre} se disocia en $\mathrm{O_2}$ y un átomo de oxígeno en su estado
+excitado ${}^{1}\mathrm{D}$ (sección~\ref{sec-ch18-terms}) con $\Phi=\val{s233-phi1d}$, y en
+productos en el estado fundamental con $\Phi=\val{s233-phi3p}$, así que todo fotón absorbido
+rompe igualmente una molécula.
+
+Un rendimiento muy superior a uno aparece cuando la primera etapa inicia una
+cadena (sección~\ref{sec-ch10-mechanisms}). En una mezcla de hidrógeno y cloro, un fotón disocia una
+molécula de $\mathrm{Cl_2}$, y los átomos de cloro sostienen una cadena como la del hidrógeno y el
+bromo. Se forman entonces muchas moléculas de HCl por cada fotón absorbido. Un rendimiento así no
+significa que el fotón aporte más energía de la que tiene; la cadena avanza cuesta abajo con la
+propia energía de la reacción, y el fotón solo la pone en marcha.
+
+\begin{example}{Átomos de oxígeno excitados con una lámpara de mercurio}
+\label{ex-ch23-las-yield}
+Una lámpara de mercurio de baja presión envía \SI{\val{s233-ex-P}}{\milli\watt} de su línea de
+\SI{\val{s233-hg-air}}{\nano\metre} (sección~\ref{sec-ch18-terms}) a través de una cubeta de paso
+óptico $L=\SI{\val{s233-ex-l}}{\centi\metre}$ que contiene ozono en oxígeno con
+$[\mathrm{O_3}]=\val{s233-ex-c-m}\times10^{\val{s233-ex-c-e}}\ \mathrm{mol\,L^{-1}}$, valores que
+elegimos nosotros. A esta longitud de onda, el ozono tiene el coeficiente de absorción molar
+$\varepsilon=\val{s233-o3-eps-m}\times10^{\val{s233-o3-eps-e}}\ \mathrm{L\,mol^{-1}\,cm^{-1}}$,
+calculado por nuestro programa a partir de datos de absorción medidos, y el rendimiento cuántico
+primario de átomos de O excitados es \val{s233-phi1d}. ¿Cuántos átomos de oxígeno excitados produce
+la lámpara en \SI{\val{s233-ex-t}}{\second}, si la absorbancia se mantiene constante durante todo
+ese tiempo?
+
+\step{Método} Hallamos la cantidad de fotones a partir de la energía entregada, la fracción absorbida
+a partir de la absorbancia y los átomos con la ecuación~\ref{eq-ch23-las-yield}. Solo cuentan los
+fotones absorbidos, porque un fotón que sale de la cubeta no ha cambiado nada en ella.
+
+\step{Resolución} En \SI{\val{s233-ex-t}}{\second}, la lámpara entrega
+$Pt=(\val{s233-ex-P}\times10^{-3}\ \mathrm{W})(\val{s233-ex-t}\ \mathrm{s})$
+${}=\SI{\val{s233-ex-energy}}{\milli\joule}$, y con
+$N_\mathrm{A}hc=\SI{\val{s233-nahc}}{\joule\metre\per\mole}$ la cantidad de fotones que llega a
+la cubeta es
+\begin{align*}
+  \frac{Pt\lambda}{N_\mathrm{A}hc}
+    &= (\val{s233-ex-energy}\times10^{-3}\ \mathrm{J})\\
+    &\quad\times(\val{s233-hg-air}\times10^{-9}\ \mathrm{m})\\
+    &\quad /(\SI{\val{s233-nahc}}{\joule\metre\per\mole})\\
+    &= \val{s233-ex-nph-m}\times10^{\val{s233-ex-nph-e}}\ \mathrm{mol}.
+\end{align*}
+La absorbancia de la muestra es $A=\varepsilon[\mathrm{O_3}]L$
+${}=(\val{s233-o3-eps-m}\times10^{\val{s233-o3-eps-e}}\ \mathrm{L\,mol^{-1}\,cm^{-1}})$
+${}\times(\val{s233-ex-c-m}\times10^{\val{s233-ex-c-e}}\ \mathrm{mol\,L^{-1}})$
+${}\times(\val{s233-ex-l}\ \mathrm{cm})$ ${}=\val{s233-ex-A}$, de modo que la cubeta transmite la
+fracción $10^{-\val{s233-ex-A}}=\val{s233-ex-T10}$ de la luz
+y absorbe la fracción $1-\val{s233-ex-T10}=\val{s233-ex-fabs}$. La cantidad absorbida es
+$n_\mathrm{ph}=\val{s233-ex-fabs}\times\val{s233-ex-nph-m}\times10^{\val{s233-ex-nph-e}}\ \mathrm{mol}$
+${}=\val{s233-ex-nabs-m}\times10^{\val{s233-ex-nabs-e}}\ \mathrm{mol}$, y la
+ecuación~\ref{eq-ch23-las-yield} da
+$n(\mathrm{O})=\Phi n_\mathrm{ph}=\val{s233-phi1d}\times\val{s233-ex-nabs-m}\times10^{\val{s233-ex-nabs-e}}\ \mathrm{mol}$
+${}=\val{s233-ex-n1d-m}\times10^{\val{s233-ex-n1d-e}}\ \mathrm{mol}$, es decir,
+$\val{s233-ex-atoms-m}\times10^{\val{s233-ex-atoms-e}}$ átomos excitados. Como los dos rendimientos
+del ozono suman uno, se disocian $\val{s233-ex-nabs-m}\times10^{\val{s233-ex-nabs-e}}$ mol de
+moléculas de ozono, una por fotón absorbido. Cuánto disminuye realmente el ozono de la cubeta depende
+de lo que hagan después los átomos liberados, el tema del ciclo que se estudia más adelante.
+
+\step{Ahora usted} ¿Cuánto tiempo debe funcionar la lámpara, con la misma potencia y la misma
+absorbancia, para producir $\val{s233-yt-n-m}\times10^{\val{s233-yt-n-e}}$ mol de átomos excitados?
+[Resultado: \SI{\val{s233-yt-t}}{\second}]
+\end{example}
+
+Los laboratorios suelen contar los fotones por vía química en lugar de con un medidor de potencia.
+Un \term{actinómetro químico}, una solución cuya fotoquímica tiene un rendimiento cuántico bien
+conocido, se irradia en lugar de la muestra, y el producto que forma da $n_\mathrm{ph}$ mediante la
+ecuación~\ref{eq-ch23-las-yield} leída al revés. La muestra recibe después la misma luz durante el
+mismo tiempo. Cuando ambas soluciones absorben prácticamente toda la luz, la cantidad del producto
+propio de la muestra, dividida por ese $n_\mathrm{ph}$, es su rendimiento cuántico. El método no
+requiere conocer la potencia de la lámpara y compensa el efecto de la geometría de la cubeta, porque el actinómetro
+recibe la luz exactamente igual que la muestra.
+
+\subsection{Ozono y visión}
+
+En lo alto de la atmósfera, la luz solar forma y destruye ozono mediante cuatro etapas, el
+\term{ciclo de Chapman},
+\begin{align*}
+  &\mathrm{O_2}+h\nu\rightarrow2\,\mathrm{O}&&\text{(1)}\\
+  &\mathrm{O}+\mathrm{O_2}+\mathrm{M}\rightarrow\mathrm{O_3}+\mathrm{M}&&\text{(2)}\\
+  &\mathrm{O_3}+h\nu\rightarrow\mathrm{O_2}+\mathrm{O}&&\text{(3)}\\
+  &\mathrm{O}+\mathrm{O_3}\rightarrow2\,\mathrm{O_2}&&\text{(4)}
+\end{align*}
+donde $h\nu$, la abreviatura habitual en una ecuación química, representa un fotón absorbido, y M es
+un tercer cuerpo (sección~\ref{sec-ch10-mechanisms}). La etapa 1 necesita como mínimo la energía de
+disociación del $\mathrm{O_2}$, $D_0=\SI{\val{s233-d0-o2}}{\kilo\joule\per\mole}$
+(sección~\ref{sec-ch19-diatomics}), que un mol de fotones aporta solo a longitudes de onda de hasta
+$\lambda=N_\mathrm{A}hc/D_0=\SI{\val{s233-lam-o2}}{\nano\metre}$, en pleno ultravioleta. Este límite
+procede solo de la energía; no dice nada sobre la intensidad con que absorbe allí el $\mathrm{O_2}$,
+intensidad que determina cuánta luz usa realmente la etapa. La luz solar de longitudes de onda tan cortas se
+absorbe en lo alto de la atmósfera y no llega al aire de las capas bajas, por lo que el ciclo
+transcurre a gran altura, en la estratosfera.
+
+Las etapas 2 y 3 hacen pasar entonces los átomos de oxígeno de O a $\mathrm{O_3}$ y viceversa. El
+ozono retiene su tercer átomo con mucha menos fuerza que el $\mathrm{O_2}$ su segundo átomo, de modo
+que la etapa 3 podría usar fotones de longitud de onda mucho mayor (\ref{prc-ch23-las-ozone}). Usa
+sobre todo el ultravioleta que deja pasar el $\mathrm{O_2}$, donde el ozono absorbe con más
+intensidad (el recuadro “En la práctica” que sigue). Cada vuelta
+de las etapas 2 y 3 convierte la energía de un fotón absorbido en calor y deja el ozono como estaba.
+
+La etapa 4, con
+$k=\val{s233-k4-m}\times10^{\val{s233-k4-e}}\ \kcm$ a
+\SI{\val{s233-k4-T}}{\kelvin}, elimina a la vez un átomo de oxígeno y una molécula de ozono, mientras
+que la etapa 1 produce dos átomos de oxígeno. La cantidad de ozono se estabiliza donde las etapas 1
+y 4 transcurren con la misma velocidad, un estado estacionario en el sentido de la
+sección~\ref{sec-ch10-mechanisms}. Así, la luz solar aporta la energía libre de Gibbs que requiere la
+formación del ozono a partir del oxígeno (sección~\ref{sec-ch05-gibbs}). La cadena del cloro de la
+sección~\ref{sec-ch10-mechanisms} añade una segunda vía para la reacción neta de la etapa 4.
+
+\begin{practice}{Lo que deja pasar la capa de ozono}
+Promediado sobre todo el globo, el ozono situado sobre cada centímetro cuadrado de la superficie
+terrestre equivale a \val{s233-col-du} unidades Dobson, con una unidad Dobson igual a
+$\val{s233-du-m}\times10^{\val{s233-du-e}}$ moléculas por $\mathrm{cm^2}$, es decir,
+$\val{s233-col-N-m}\times10^{\val{s233-col-N-e}}$ moléculas por $\mathrm{cm^2}$ en total. Cerca del
+máximo de la banda ultravioleta más intensa del ozono, en la línea de mercurio de
+\SI{\val{s233-hg-air}}{\nano\metre} del ejemplo~\ref{ex-ch23-las-yield}, cada molécula tiene la
+sección eficaz de absorción medida
+$\sigma=\val{s233-o3-sigma-m}\times10^{\val{s233-o3-sigma-e}}\ \mathrm{cm^2}$, el área que bloquea.
+El producto de ambos valores es \val{s233-col-sN}, de modo que, según la ley de Lambert-Beer en su
+forma con logaritmo natural, la capa deja pasar la fracción
+$\mathrm{e}^{-\val{s233-col-sN}}=\val{s233-col-T-m}\times10^{\val{s233-col-T-e}}$, en la práctica
+nada. Un mol de estos fotones lleva \SI{\val{s233-hg-kJ}}{\kilo\joule\per\mole}, más que la entalpía
+del enlace C--C, de \SI{\val{s233-b-CC}}{\kilo\joule\per\mole} (sección~\ref{sec-ch03-formation}),
+suficiente para romper enlaces de las moléculas de las células vivas, si llegaran a ellas.
+\end{practice}
+
+La visión también empieza con una etapa fotoquímica, en los bastones de la retina. Allí, el pigmento
+rodopsina contiene una molécula de retinal cuya cadena está doblada en un doble enlace, la forma
+11-\textit{cis}. La absorción de un solo fotón retuerce este enlace y endereza la cadena, que pasa a
+la forma todo-\textit{trans}: es una \term{fotoisomerización}. El cambio de forma inicia la señal
+nerviosa a través de etapas que quedan fuera del alcance de este libro. A
+\SI{\val{s233-rh-nm}}{\nano\metre}, donde un mol de fotones lleva
+\SI{\val{s233-rh-kJ}}{\kilo\joule\per\mole}, el rendimiento cuántico medido de la isomerización es
+\val{s233-rh-phi}.
+
+El rendimiento apenas depende del color de la luz absorbida. Es el mismo de \val{s233-rh-lo} a
+\SI{\val{s233-rh-nm}}{\nano\metre} y solo un \val{s233-rh-drop}\,\% menor con luz de
+\SI{\val{s233-rh-red}}{\nano\metre}, donde un fotón lleva menos energía. La torsión no espera a que
+la molécula excitada se relaje, como hace la emisión según la regla de Kasha
+(sección~\ref{sec-ch23-fluorescence}), sino que se completa en unos
+\SI{\val{s233-rh-fs}}{\femto\second}, mientras la molécula aún conserva la energía vibracional
+adicional que aportó el fotón. La pequeña disminución en el lado rojo, donde esa energía adicional es
+menor, es probablemente un indicio de ello. En este intervalo, por tanto, un fotón absorbido cambia
+la forma de una molécula de pigmento en más de la mitad de los casos.

@@ -1,0 +1,66 @@
+{
+  "checker": "numbers",
+  "section": "24 (version 2 edit, sandbox sandboxes/v2c24)",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "05672ad60e3a7705ffdcfc4f38324076048aed66c4989a512f2f097447c54ba2",
+    "spec/formatting.md": "cac7f46d71128147999ee9be698ff968e8bcbb2cd57bd2ce297b814ad2c87421",
+    "spec/notation.md": "9dbec84246290b168810166024f03ca155f2a5ee6de2186585ce7f37759c146a",
+    "spec/figures_and_accessibility.md": "f0953a02d23e0c7aa88ec031aa548494f85091e37971942430fe509aeb4982cb",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "work/v2/prompts/checkers.md": "4210bccad23f3099e835cfb08e96574dad7c8f3e0da508fe9189f5e94482fc31",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05ea895c4a9f28b9b6c352079a2ba70cecf7224e4d1c921854",
+    "work/v2/decisions.md": "874794a355cf865b76eceb97b4adb52d38e10b275c2a0e48c22bdde6d037f087"
+  },
+  "summary": "Scripts ch24_01-03 rerun in a scratch copy (sandbox compute + registry): exit 0, compute/out/ch24_0{1,2,3}.tex and all five ch24 CSVs byte-identical to the sandbox. Regression compare.py: 74 differences, 0 untraced. Independent recomputation from the registry constants confirms every changed value: RT(298 K) 2.4777 -> 2.48 kJ/mol, RT/gap 15,514 -> 15,500 and 1/x consistent at 298 K; P24.3(b) h nu 8.4636e-26 J -> 8.464, 0.050969 -> 0.05097 J/mol, RT 2577.48 -> 2577.5, x 1.9775e-5 -> 1.977 (printed chain 0.05097/2577.5 also gives 1.977); C24.1(c) y = sqrt(0.03) = 0.173205, tanh 0.171494, shortfall 0.9881% -> 0.988 (printed values give 0.9878 -> 0.988), T 0.1385 K -> 0.139; Example 24.3 signals regenerate from T1 = 1206 ms, ln 0.847 = -0.16605, ln 0.313 = -1.16155, difference 0.99550, T1 1205.43 ms (printed route 1205.42), null 835.54 ms (printed route 835.52) -> 836; 90 degree pulse 1.5708/1.338e5 = 11.7 us; Fig. 24.2 CSV changes only the OH row (1.32 -> 2.60), alt text and long description match the CSV (quartet 3.694-3.746, triplet 1.233-1.268, 7 Hz/400 MHz); SDBS mean (2.607 + 2.599)/2 = 2.603 -> 2.60; DEET 56550/(8.314 x 298) = 22.82 unchanged. Every new number in the changed text comes through \\val; new conceptual items carry no numbers beyond \\val{s242-ratio-2}; item/solution pairs complete (regression: none missing); no hand-typed item numbers. Three suggestion-level and one should-fix flag.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "work/v2/letter/ch24.md",
+      "quote": "(no entry for PC-031 or D24)",
+      "problem": "The chapter letter has no entry for the PC-031/D24 precision changes, although they change printed results that OS has seen in v1: Example 24.3 T1 1.20 s -> 1.21 s and null point 832 -> 836 ms; P24.3(b) 8.461 -> 8.464 x 10^-26 J and 0.05095 -> 0.05097 J/mol; C24.1(c) 0.987% -> 0.988%; RT 2.479 kJ/mol at 298.15 K -> 2.48 kJ/mol at 298 K in 24.1. The changelog records them (rows for PC-031/D24), but the letters of Chapters 3 and 5 give D24/PC-031 their own entry.",
+      "rule": "work/v2/prompts/common.md rule 2 (no unexplained change); process_diary_v2.md (letter for OS's inspection)",
+      "suggested_fix": "Add one D24/PC-031 entry listing the printed values that changed (old -> new) and the reason (rounded once from unrounded values; guard digits shown).",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c24/compute/ch24/ch24_03.py",
+      "line": 185,
+      "quote": "val.add(\"s243-f2-tmax\", \"60\")             # ms shown",
+      "problem": "The key s243-f2-tmax is newly printed in the Figure 24.5 caption (PC-880), but it is a typed string, not derived from TSHOW = 0.060 (line 446) that sets the plotted window and the long description's 60 ms. The two agree today; a change to TSHOW would leave the caption wrong.",
+      "rule": "CLAUDE.md hard rule 1",
+      "suggested_fix": "Move TSHOW up and write val.add(\"s243-f2-tmax\", f\"{TSHOW * 1e3:.0f}\"); likewise s243-ex-ln2 could be f\"{math.log(2):.5f}\" (line 247).",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c24/compute/ch24/ch24_02.py",
+      "line": 306,
+      "quote": "# RT at 298 K is formed from R and T in the text, so that Chapter 24 prints only Section 0.1's\n# RT = 2.479 kJ/mol at 298.15 K (chapter flag C6)",
+      "problem": "Stale comment: after D24, Section 24.1 prints RT = 2.48 kJ/mol at 298 K, not Section 0.1's 2.479 kJ/mol at 298.15 K. The same stale statement precedes the v2 block in ch24_01.py:203. No printed value is affected.",
+      "rule": "CLAUDE.md hard rule 1 (scripts document where numbers come from)",
+      "suggested_fix": "Update both comments to the D24 state (RT 2.48 kJ/mol at 298 K in 24.1; 24.2 forms RT from R and 298 K).",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c24/src/ch24_02.tex",
+      "line": 11,
+      "quote": "The methyl signal, at a chemical shift of \\val{s242-eth-ch3}~ppm, ... the methylene signal, at \\val{s242-eth-ch2}~ppm, ... The hydroxyl proton, at \\val{s242-eth-oh}~ppm",
+      "problem": "The opening and Figure 24.2 now mix two sources: CH3 1.25 and CH2 3.72 ppm from Fulmer (trace ethanol) and OH 2.60 ppm from SDBS No. 1300, whose own CH3 and CH2 lines lie at 1.23 and 3.69 ppm (registry note). The registry entry records this and the CH shifts barely depend on concentration, so the text is not wrong; noted so the editor can confirm the mix is intended rather than take all three from SDBS.",
+      "rule": "style_guide.md section 4 (values from the registry with their stated precision)",
+      "suggested_fix": "None needed if intended; otherwise state in the registry note that the mix is deliberate (it already says the CH3 and CH2 shifts stay Fulmer's).",
+      "confidence": "medium"
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "checker": "numbers",
+  "section": "11.1",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "9b4823455bad91361fc3bab40c412b58abb43dcc8744c58555dee52d883d775b",
+    "spec/style_guide.md": "6c8bcb0a880608112b28147c5a1e78ad3d42060c66567d5a4b66a15dc6a70a27",
+    "spec/formatting.md": "2bb274a1b49b95100d543a16ac8ee086bfd874bef49ded00aa14b669575bb67c",
+    "spec/notation.md": "3a38d1cbad8a2259a85cbc2f08f80b94759bda09c3cd07f0bc1f03677d43461c",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "a75fd9395ac28cca76b24aefa0a4ae8e730de72a960cde6ce156f7f285fd94b2"
+  },
+  "checked": "Reran compute/ch11/ch11_01.py on a scratch copy (with SB's registry.py and data.json): compute/out/ch11_01.tex and both CSV files are identical to SB's. Every number in ch11_01.tex, _practice.tex and _solutions.tex, the captions, alt text and long descriptions comes through \\val (the only hand-typed digits are pure coefficients, exponents of unit conversions such as 10^-3 g to kg, '1 kcal' and the subscript labels of C11.2's solution). Every printed chain was recomputed by hand from its printed inputs; all close except the points flagged. The script imports the shared sig() from compute/registry.py (rnd/sci/add are thin wrappers around it). Registry: the sandbox data.json differs from book/registry/data.json only by the new species.F entry (plus Chapter 10 entries merged into book after the sandbox was cut). species.F.molar_mass = 18.998, uncertainty 0.001, matches the CIAAW 'Abridged Standard Atomic Weights 2024' page (row F, '18.998 +/- 0.001', fetched 2026-11-13); O 15.999 also matches. Registry-check flags: N7 handled (the Quick example's half-life names the measured k; practice half-lives name the Eyring k), N8 handled (anhydrocellobiitol and glucose unused), N9 handled ('estimates' for F and OH, nothing said about H). Shared values checked against earlier chapters: RT = 2478 J/mol and 2.48 kJ/mol, v_mean(N2, 298 K) = 474.6 m/s, v_rel = 671.2 m/s, M(N2) = 28.0134, M(H2) = 2.01588, H-H 436.0 kJ/mol, 4.184 match; exceptions flagged (N5, N8, N9). Formation and reaction enthalpies and Gibbs energies print to 0.1 kJ/mol (Delta-double-dagger quantities and the H-H bond enthalpy too).",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s111/src/ch11_01.tex",
+      "line": 477,
+      "quote": "so $\\Delta^\\ddagger G/RT=\\val{s111-q-x}$ and $k=...\\times\\mathrm{e}^{-\\val{s111-q-x}}$ ${}=\\val{s111-q-k-m}\\times10^{\\val{s111-q-k-e}}$ (prints 53.0 and 6.0 x 10^-11 s^-1)",
+      "problem": "The Eyring chains divide a four-figure Gibbs energy by RT rounded to three figures (2.48 kJ/mol) and round the exponent to three figures; for an exponent near 53 that shifts k by several percent. With the book's R at 298 K, 131.4/2.4777 = 53.03 and k = 5.8 x 10^-11 s^-1, not 6.0; trehalose (P11.4) gives 62.65 and 3.8 x 10^-15 s^-1, not 4.0 (half-life 5.7 x 10^6 years, not 5.4); C11.2 then gives about 380 and 62 years, not 370 and 60. A student who computes directly gets different printed answers.",
+      "rule": "checker_numbers.md (significant figures; results follow from inputs); formatting.md §7",
+      "suggested_fix": "In the script, compute the Eyring exponents from unrounded RT (or print RT = 2.478 kJ/mol, as the Worked example prints 2478 J/mol) and print Delta-double-dagger G/RT to four figures (53.03, 62.65); let s111-q-k, s111-p4-x/-ex/-k/-th-*, s111-c2-th25 and -th37 follow. The packet's 6.0 x 10^-11 was computed at 298.15 K; at the section's 298 K the value is 5.8.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s111/src/ch11_01_solutions.tex",
+      "line": 54,
+      "quote": "contributes $\\val{s111-p5-dHd}/\\val{s111-RT}=+\\val{s111-p5-lnH}$ ... The sum, ... $=\\val{s111-p5-ln}$, gives the predicted ratio ... (19.2, -11.5, 7.70, 2.2 x 10^3, 'in good agreement' with the measured 2.2 x 10^3)",
+      "problem": "Same root as N1: with RT = 2.48 the two log terms come out 19.2 and -11.5, but 47.7/2.4777 = 19.25 and 28.4/2.4777 = 11.46, so the sum is 7.79 and the predicted ratio 2.4 x 10^3 (enthalpy factor 2.3 x 10^8, entropy factor 1.1 x 10^-5). The exact match with the measured 2.2 x 10^3 is a rounding artifact; '7.70' also claims a hundredths place that the one-decimal terms do not carry.",
+      "rule": "checker_numbers.md (significant figures)",
+      "suggested_fix": "Compute s111-p5-lnH, -lnS and -ln from unrounded RT and print the logs to two decimals (19.25, -11.46, 7.79), giving 2.4 x 10^3; 'in good agreement' with 2.2 x 10^3 still holds.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s111/src/ch11_01_solutions.tex",
+      "line": 40,
+      "quote": "(b) The measured ... is somewhat smaller, as for sucrose, a difference within the rounding of the source's values to $\\val{s111-q-kcalstep}\\ \\mathrm{kcal\\,mol^{-1}}$.",
+      "problem": "As printed, Eyring and measured k differ by 21% (4.0 against 3.3) and 20% for sucrose in the Quick example (6.0 against 5), more than the 18% that the Quick example says a full 0.1 kcal/mol step changes k; rounding to 0.1 kcal/mol leaves at most half a step, 9%. For trehalose, whose measured k has two figures, the Gibbs energy that reproduces 3.3 x 10^-15 s^-1 at 298 K is 37.19 kcal/mol, 0.09 above the printed 37.1, beyond the 0.05 that rounding allows. After the N1 fix the gaps are 15-16%, within one step but still not within the rounding.",
+      "rule": "checker_numbers.md (printed results follow from printed inputs)",
+      "suggested_fix": "After N1, state the comparison as a number (for example 'about 15% larger, the effect of about 0.1 kcal/mol in the Gibbs energy of activation') instead of 'within the rounding'; same in the Quick example sentence at line 480.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s111/src/ch11_01.tex",
+      "line": 102,
+      "quote": "the ratio $E_\\mathrm{min}/RT$ is $\\val{s111-EoR-oh}/\\val{s111-T}$ ${}=\\val{s111-Emin-oh-RT}$, and the fraction is $\\val{s111-f298-m}\\times10^{\\val{s111-f298-e}}$ (prints 5.96 and 2.59 x 10^-3)",
+      "problem": "exp(-5.96) = 2.58 x 10^-3; the printed 2.59 x 10^-3 comes from the unrounded 5.956. The same pair is printed in the solution of P11.2 (solutions line 19-20).",
+      "rule": "checker_numbers.md; packet §2 (printed results follow from printed inputs)",
+      "suggested_fix": "Print E_min/RT to four figures, 5.956 (1775 K has four), so that the downstream values (21%, 390, 8.3, 4.6, 1.80 x 10^-2) stay as they are.",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s111/src/ch11_01.tex",
+      "line": 207,
+      "quote": "the hard-sphere diameters of Table~\\ref{tab-ch01-spd-collisions} ... (for nitrogen \\SI{\\val{s111-dN2-lj}}{\\nano\\metre} against \\SI{\\val{s111-dN2-hs}}{\\nano\\metre})",
+      "problem": "The sentence cites Table 1.x for nitrogen's hard-sphere diameter and prints 0.3702 nm, but that table (and the Section 1.2 text) prints 0.370 nm (s12-tab-n2t-d, s12-n2-d-nm). A shared value should print as the earlier chapter prints it.",
+      "rule": "checker_common_v4.md (values shared with earlier chapters print as those chapters print them)",
+      "suggested_fix": "Round s111-dN2-hs to three figures (0.370 nm), as compute/ch01/ch01_02.py does.",
+      "confidence": "high"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s111/src/ch11_01.tex",
+      "line": 483,
+      "quote": "The measured $k$ gives the half-life $t_{1/2}=\\ln2/k$, about \\val{s111-q-thalf-yr} years. (440)",
+      "problem": "The measured k is printed with one figure (5 x 10^-11 s^-1), so the half-life justified by the printed input is 4 x 10^2 years; 440 (the paper's own figure) carries two. The same holds for the measured fructose/sucrose ratio in the solution of P11.5, 1.1 x 10^-7/(5 x 10^-11) printed as 2.2 x 10^3 (solutions line 63-64).",
+      "rule": "checker_numbers.md (results not more precise than their inputs)",
+      "suggested_fix": "Print 'about 400 years' and '2 x 10^3' from one-figure k, or keep 440 with a clause that it is the source's figure; the editor decides.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s111/src/ch11_01.tex",
+      "line": 474,
+      "quote": "$\\Delta^\\ddagger S=\\SI{\\val{s111-q-dS}}{\\joule\\per\\kelvin\\per\\mole}$ (converted from kcal) (prints -57.6)",
+      "problem": "Delta-double-dagger S = -57.6 J K^-1 mol^-1 (three figures) comes from T Delta-double-dagger S = -4.1 kcal/mol (two figures; +/-0.05 kcal is +/-0.7 J K^-1 mol^-1). P11.4(c)'s -71.5 from -5.1 kcal/mol is the same case. The Gibbs energy and enthalpy rows follow the 0.1 kJ/mol rule; the entropy has no such rule.",
+      "rule": "checker_numbers.md (significant figures)",
+      "suggested_fix": "Either print -58 and -72 J K^-1 mol^-1, or keep three figures so that T Delta S = -17.2 kJ/mol closes the chain and accept the extra digit as a carried figure; low priority.",
+      "confidence": "low"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s111/src/ch11_01.tex",
+      "line": 214,
+      "quote": "\\SI{\\val{s111-w-MF}}{\\gram\\per\\mole} and \\SI{\\val{s111-w-MCH4}}{\\gram\\per\\mole} (prints 16.043 for methane)",
+      "problem": "Methane's molar mass prints as 16.043 g/mol, a third form beside Chapter 3's 16.0425 (s31-ch4-M, s32-M-ch4) and Chapter 1's 16.04. The reduced mass 8.698 g/mol is the same with 16.0425.",
+      "rule": "checker_common_v4.md (shared values print as earlier chapters print them)",
+      "suggested_fix": "Print 16.0425 g/mol as Chapter 3 does.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N9",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s111/src/ch11_01.tex",
+      "line": 297,
+      "quote": "while the measured rate constant at \\SI{\\val{s111-T}}{\\kelvin} is $\\val{s111-k-oh-m}\\times10^{\\val{s111-k-oh-e}}$ (6.3 x 10^-15, JPL)",
+      "problem": "Section 10.1 (practice item on rate-constant units) prints the evaluated rate constant of OH + CH4 at 298 K as 6.4 x 10^-15 cm3 molecule^-1 s^-1 (IUPAC). A reader meets two values for the same constant without being told why. The order-of-magnitude argument is unchanged (both are about 10^-14).",
+      "rule": "checker_common_v4.md (shared values print as earlier chapters print them); packet §5 (one source per table)",
+      "suggested_fix": "Either name the source here in a clause ('in the evaluation used for Table 11.1') or use 10.1's evaluated value in this order-of-magnitude sentence, which is outside the table.",
+      "confidence": "low"
+    },
+    {
+      "id": "N10",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s111/src/ch11_01.tex",
+      "line": 318,
+      "quote": "& $A$/($10^{\\val{s111-est-Ae}}\\ \\mathrm{cm^3\\,molecule^{-1}\\,s^{-1}}$) ... \\val{s111-tab-fch4-A} ... \\val{s111-tab-ohch4-A} (1.6, 1.4, 0.0245)",
+      "problem": "The A column mixes one and four decimal places (1.6, 1.4, 0.0245), against formatting.md §8's consistent precision within a column. The column heads take their power of ten from s111-est-Ae, the exponent of the one-figure OH + CH4 estimate in Math note 2, so the table scale silently depends on an unrelated key.",
+      "rule": "formatting.md §8",
+      "suggested_fix": "Accept the mixed decimals as the price of one power of ten (they keep each source's figures), or give the OH row in its own notation; write a dedicated key such as s111-tab-pow for the heading power.",
+      "confidence": "low"
+    }
+  ]
+}

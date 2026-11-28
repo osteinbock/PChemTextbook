@@ -1,0 +1,122 @@
+# LaTeXML binding: the book's semantic commands mapped to HTML elements with CSS classes.
+# Print definitions of the same commands live in opchem-print.sty.
+package LaTeXML::Package::Pool;
+use strict;
+use warnings;
+use LaTeXML::Package;
+
+# The book's named colors, as in opchem-print.sty (the front matter uses garnet and gold; 2026-11-14)
+RequirePackage('xcolor');
+RawTeX('\definecolor{garnet}{HTML}{782F40}\definecolor{gold}{HTML}{CEB888}\definecolor{slate}{HTML}{2C2A29}');
+DefMacro('\Vm', 'V_\mathrm{m}');DefConstructor('\opchemterm{}', "<ltx:text class='term'>#1</ltx:text>");
+DefMacro('\vect{}', '\boldsymbol{#1}');  # bold italic vectors; MathML gets U+1D482... (2026-11-14)
+# \term[sort key]{term}: the optional key sorts the index entry (\index{key@term}), as in print
+# (24.3 B4, 2026-11-15); without it, \index{term} as before
+DefMacro('\term[]{}', sub {
+    my ($gullet, $key, $term) = @_;
+    my @idx = (defined $key && ToString($key) ne '')
+      ? ($key->unlist, T_OTHER('@'), $term->unlist) : ($term->unlist);
+    return Tokens(T_CS('\opchemterm'), T_BEGIN, $term->unlist, T_END,
+                  T_CS('\index'), T_BEGIN, @idx, T_END); });
+# Computed values: a plain number with thousands commas (27,000; -1,234.5) gets a math form
+# \opchemvalm@key with \opchemthsep for each comma; \val in book_html.tex uses it in math only
+# (2026-11-15). Called by \opchemsetval in book_html.tex.
+DefPrimitive('\opchemmathcommas{}{}', sub {
+    my ($stomach, $key, $value) = @_;
+    my $v = ToString($value);
+    if ($v =~ /^[-\x{2212}]?\d{1,3}(?:,\d{3})+(?:\.\d+)?$/) {
+      $v =~ s/,/\\opchemthsep /g;
+      DefMacroI(T_CS('\opchemvalm@' . ToString($key)), undef, Tokenize($v), scope => 'global'); }
+    return; });
+DefConstructor('\step{}', "<ltx:text class='step'>#1</ltx:text> ");
+DefMacro('\tablefont', '');
+DefMacro('\tablerowheaders', '');   # PC-224: print tagging only; postprocess_html.py makes the HTML row headers
+DefConstructor('\tablenote{}', "<ltx:p class='tablenote'>#1</ltx:p>");
+# Figure: image with short alt text, then a marker holding the long description;
+# postprocess_html.py turns the marker into <details> and adds the data table from <file>.csv.
+DefMacro('\figimage{}{}{}', '\includegraphics[alt={#2}]{#1.svg}\opchemfigdetails{#1}{#3}');
+# Historical raster image (figures/thirdparty, file with extension): alt text, then the long
+# description in a <details> (no data table; 2026-11-12)
+DefMacro('\figphoto[]{}{}{}', '\includegraphics[alt={#3}]{#2}\opchemfigdetails{#2}{#4}');
+DefConstructor('\opchemfigdetails Semiverbatim {}',
+  "<ltx:p class='figdetails csv-#1'>#2</ltx:p>");
+# Wide figure (figure*): as \figimage, marked figwide so that postprocess_html.py lets the image use
+# the full page width and scroll sideways on a phone (2026-11-15)
+DefMacro('\figimagewide{}{}{}', '\includegraphics[alt={#2}]{#1.svg}\opchemfigdetailswide{#1}{#3}');
+DefConstructor('\opchemfigdetailswide Semiverbatim {}',
+  "<ltx:p class='figdetails figwide csv-#1'>#2</ltx:p>");
+DefConstructor('\openerfield{}', "<ltx:text class='openerlabel'>#1</ltx:text> ");
+
+# Chapter opener: a real chapter heading, then the opener panel. The section list is
+# inserted by postprocess_html.py (it needs the split pages' file names).
+DefMacro('\chapteropener{}{}{}{}',
+  '\setcounter{chapter}{\numexpr#1-1\relax}\chapter{#2}'
+    . '\begin{opchemopener}\openerfield{Why it matters.}#3\par'
+    . '\openerfield{Before you start.}#4\end{opchemopener}');
+DefEnvironment('{opchemopener}', "<ltx:theorem class='opener'>#body</ltx:theorem>");
+
+# Key idea under a section heading; MATH note in the flow of the text (no title, no box look)
+DefConstructor('\opchemkeyidea{}',
+  "<ltx:p class='keyidea'><ltx:text class='keyidea-label'>Key idea</ltx:text> #1</ltx:p>");
+DefEnvironment('{opchemmathnote}', "<ltx:theorem class='mathnote'>#body</ltx:theorem>");
+DefConstructor('\opchemmathlabel{}', "<ltx:text class='mathlabel'>#1</ltx:text> ");
+
+# Boxes: class and visible title (numbered titles are built in book_html.tex)
+DefEnvironment('{opchembox}{}{}',
+  "<ltx:theorem class='box #1'><ltx:title>#2</ltx:title>#body</ltx:theorem>");
+# Numbered boxes carry their own id and number, so a \label inside them points to the box
+# and \ref prints the box number, not the section's (fixed 2026-11-11, wave 1; before, the
+# counters were stepped in book_html.tex and LaTeXML attached the label to the section).
+# The counters and \thederivation, \theexample are defined in book_html.tex.
+# Box titles (D22, OS [016]/[017], 2026-11-21): "Example 2.1: Title", with no-break spaces after
+# "Example" and after the colon, as in print; an empty title prints "Derivation 9.1" alone.
+my $NBSP = UTF(0xA0);    # a no-break space as a character string (a bare "\x{A0}" reached the XML as a byte)
+DefEnvironment('{derivation}{}',
+  "<ltx:theorem class='box derivation' xml:id='#id'>#tags"
+  . "<ltx:title>Derivation$NBSP#number#sep#1</ltx:title>#body</ltx:theorem>",
+  properties => sub { my ($stomach, $title) = @_;
+    my %p = RefStepCounter('derivation');
+    $p{number} = Digest(T_CS('\thederivation'));
+    $p{sep} = (ToString($title) =~ /\S/) ? ":$NBSP" : '';
+    return %p; });
+DefEnvironment('{example}{}',
+  "<ltx:theorem class='box example' xml:id='#id'>#tags"
+  . "<ltx:title>Example$NBSP#number#sep#1</ltx:title>#body</ltx:theorem>",
+  properties => sub { my ($stomach, $title) = @_;
+    my %p = RefStepCounter('example');
+    $p{number} = Digest(T_CS('\theexample'));
+    $p{sep} = (ToString($title) =~ /\S/) ? ":$NBSP" : '';
+    return %p; });
+# Isotopes (PC-335; OS decision 2026-11-15; 2026-11-21): \isotope{35}{Cl}, in text or math, is one
+# math group {}^{35}\mathrm{Cl}; LaTeXML writes it as <mmultiscripts> with the mass number as a
+# prescript of the element, also right after another symbol (H\isotope{35}{Cl}), where the old
+# source H^{35}Cl put the 35 on the H. Same markup as print (opchem-print.sty).
+DefMacro('\isotope{}{}', '\ensuremath{{{}^{#1}\mathrm{#2}}}');
+
+# Try it (web edition): a marker that postprocess_html.py replaces with the widget
+# (slider, live readout, plot) and its script tryit/<name>.js
+DefConstructor('\tryit Semiverbatim {}',
+  "<ltx:p class='tryit-marker tryit-#1'>#2</ltx:p>");
+
+# Semester and part pages: the list under the heading
+DefConstructor('\opchemdividerlist{}', "<ltx:p class='dividerlist'>#1</ltx:p>");
+DefConstructor('\opchemnum{}', "<ltx:text class='itemnum'>#1</ltx:text> ");
+
+# Practice and challenge items (renamed from exercises and problems by OS, 2026-11-12): each
+# is its own block with id = its label (so a solution's \hyperlink{label} lands on the item, on
+# its own page) and carries the label and number (so \ref{label} prints P5.3 or C4.2). Before
+# (2026-11-12), \hypertarget{label}{} in book_html.tex was attached by LaTeXML to the enclosing
+# "Section N.S" heading, and \ref printed "LABEL:...".
+# Usage (book_html.tex): \begin{opchempcitem}{practiceitem}{label}...
+DefEnvironment('{opchempcitem}{} Semiverbatim',
+  "<ltx:theorem class='pcitem' xml:id='#id' labels='#labels'>#tags"
+  . "<ltx:text class='itemnum'>#number</ltx:text> #body</ltx:theorem>",
+  properties => sub { my ($stomach, $ctr, $label) = @_;
+    $ctr = ToString($ctr); $label = ToString($label);
+    my %p = RefStepCounter($ctr);
+    $p{number} = Digest(T_CS('\the' . $ctr));
+    $p{id}     = CleanID($label);
+    $p{labels} = CleanLabel($label);
+    return %p; });
+
+1;

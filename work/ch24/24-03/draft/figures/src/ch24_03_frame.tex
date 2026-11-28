@@ -1,0 +1,54 @@
+% A 90-degree pulse in the rotating frame (Section 24.3). Schematic, not to scale.
+% Oblique view: z up the page (along the static field B0), y' to the right, x' toward the reader
+% (drawn down and to the left). B1 lies along x'. M starts along z (dashed) and turns about x'
+% through 90 degrees into the x'y' plane, ending along +y' (for a nucleus with positive gamma,
+% the torque gamma M x B1 points along +y' when M is along z and B1 along x').
+% The pale disk is the x'y' plane, across the field.
+\documentclass[border=3pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,
+  ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{unicode-math}
+\setmathfont{FiraMath-Regular.otf}% sans math, letters from the label font (OS 2026-11-11)
+\setmathfont[range=it/{latin,Latin}]{texgyreheros-italic.otf}
+\setmathfont[range=up/{latin,Latin,num}]{texgyreheros-regular.otf}
+\setmathfont[range=bfit/{latin,Latin}]{texgyreheros-bolditalic.otf}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{garnet}{HTML}{782F40}
+\definecolor{steel}{HTML}{2E6DA4}
+\definecolor{navy}{HTML}{1B3A5C}
+\definecolor{slate}{HTML}{2C2A29}
+\definecolor{slateB}{HTML}{565554}
+\definecolor{goldB}{HTML}{E7DCC4}
+\begin{document}
+\begin{tikzpicture}[x={(-0.62cm,-0.50cm)},y={(1.45cm,0cm)},z={(0cm,1.45cm)},
+  font=\footnotesize,color=slate,
+  vec/.style={line width=1.2pt,-{Stealth[length=6pt,width=4.5pt]}},
+  axis/.style={line width=0.6pt,-{Stealth[length=4pt,width=3pt]}}]
+  % the x'y' plane, across the field: a pale disk
+  \fill[goldB] plot[domain=0:360,samples=73,smooth] ({1.15*cos(\x)},{1.15*sin(\x)},0);
+  % axes
+  \draw[axis] (0,0,0) -- (0,0,1.55) node[anchor=south] {$z$};
+  \draw[axis] (0,0,0) -- (0,1.55,0) node[anchor=west] {$y'$};
+  \draw[axis] (0,0,0) -- (1.75,0,0) node[anchor=north east] {$x'$};
+  \draw[slateB,line width=0.5pt,dash pattern=on 1.5pt off 1.5pt] (0,0,0) -- (0,-1.15,0);
+  \draw[slateB,line width=0.5pt,dash pattern=on 1.5pt off 1.5pt] (0,0,0) -- (-1.0,0,0);
+  % the static field B0 along z, drawn beside the axis
+  \draw[vec,navy] (0,-1.55,0.15) -- (0,-1.55,1.35);
+  \node[navy,anchor=east,align=right] at (0,-1.6,0.75) {$\symbfit{B}_0$\\static\\field};
+  % the radio-frequency field B1 along x'
+  \draw[vec,steel] (0,0,0) -- (1.2,0,0);
+  \node[steel,anchor=north] at (1.22,0.12,-0.06) {$\symbfit{B}_1$};
+  % M before the pulse, along z (dashed)
+  \draw[vec,garnet,dash pattern=on 3pt off 1.5pt] (0,0,0) -- (0,0,1.05);
+  \node[garnet,anchor=east,align=right] at (0,-0.06,0.95) {$\symbfit{M}$ before\\the pulse};
+  % M after a 90-degree pulse, along y'
+  \draw[vec,garnet] (0,0,0) -- (0,1.05,0);
+  \node[garnet,anchor=north,align=center] at (0,1.0,-0.12) {$\symbfit{M}$ after a\\90° pulse};
+  % its path: a quarter turn about x', in the y'z plane
+  \draw[garnet,line width=0.7pt,-{Stealth[length=4.5pt,width=3.5pt]}]
+    plot[domain=12:80,samples=30,smooth] (0,{0.78*sin(\x)},{0.78*cos(\x)});
+  \node[garnet,anchor=south west] at (0,0.62,0.66) {$\theta=90$°};
+\end{tikzpicture}
+\end{document}

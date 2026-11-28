@@ -1,0 +1,162 @@
+{
+  "checker": "pedagogy",
+  "section": "9.1",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "d2174e417d4fda4ae27a0181d2e28e58897ea70e9a827413be073af691437cef",
+    "spec/style_guide.md": "5de0824fb225ab24c7a430177c46df3275fe62be668f564905353d7d51457f61",
+    "spec/formatting.md": "e1e9905d9a69cc37661e5561c6bf25ce3bdb004b621992a6f6440ad0926a08e0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_pedagogy.md": "2871d506c3a429b4b9163113ddbc6ba42c6b6e51bd9198a2568a3344499c72d1",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v3.md": "1034fe954e71b8889de0aaa4bbbf73929d6bad05ac2751522826b94e85ecf7a3"
+  },
+  "flags": [
+    {
+      "id": "P1",
+      "category": "math-scaffold",
+      "severity": "should-fix",
+      "file": "sandboxes/s91/src/ch09_01.tex",
+      "line": 174,
+      "quote": "held at zero current by an outside voltage so that it works reversibly. [...] Let the reaction advance by a small amount $\\Delta\\xi$ [...] and the charge that passes is $zF\\Delta\\xi$.",
+      "problem": "The derivation holds the cell at zero current and in the next breath passes a charge zFΔξ through the wire; a careful student stops at the contradiction. The main text (lines 144-147) already has the resolution (an outside voltage a hair below E lets the reaction creep forward), but the derivation's assumption does not use it.",
+      "rule": "style_guide.md §5 (state the assumptions before the first line; derivations show every step)",
+      "suggested_fix": "State the assumption as an outside voltage that differs from E only infinitesimally, so that the reaction advances slowly and reversibly by Δξ while the current stays vanishingly small.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P2",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s91/src/ch09_01.tex",
+      "line": 180,
+      "quote": "The cell, with its right electrode at the potential $E$ against its left, delivers the work $zFE\\,\\Delta\\xi$ to the outside circuit.",
+      "problem": "This is the sign step of the derivation, and it is asserted rather than shown: nothing says why the cell delivers work rather than receives it. The same gap sits at lines 103-104 ('a positive E means that the reaction runs as written ... Electrons then flow through the wire from left to right'), where the link from 'right electrode more positive' to 'reduction at the right' is never given. Students who know W = qΔV with q > 0 for a test charge routinely get this sign backward.",
+      "rule": "checker_pedagogy.md (steps a student cannot skip); style_guide.md §5a",
+      "suggested_fix": "One clause in each place: electrons carry negative charge, so they move through the wire toward the electrode at the higher potential and lose energy on the way, as a mass falls downhill; with E > 0 they therefore reach the right electrode, where they reduce, and the cell does work on the circuit.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P3",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s91/src/ch09_01.tex",
+      "line": 92,
+      "quote": "A \\term{cell diagram} writes the whole cell in one line, from the left electrode through the solutions to the right electrode.",
+      "problem": "Every electrode in the electrode-types subsection is written with its metal first (Pt(s)|H2(g)|H+(aq), Ag(s)|AgCl(s)|Cl-(aq)), but E9.1 and P9.3 put the chlorine and silver chloride electrodes on the right in mirror order (Cl-(aq)|Cl2(g)|Pt(s), |AgCl(s)|Ag(s)). The rule that each electrode's metal terminal stands at the outer end of the diagram is never stated, so a student can read the given diagrams but cannot write one for a gas or salt electrode on the right.",
+      "rule": "checker_pedagogy.md (nothing used before it is introduced); orchestrator brief (cell notation taught so a student can write it)",
+      "suggested_fix": "Add one sentence to the cell-diagram paragraph: the metal that connects to the wire stands at each outer end, so an electrode on the right is written in reverse order, as Cu2+(aq)|Cu(s) in the Daniell cell.",
+      "confidence": "high"
+    },
+    {
+      "id": "P4",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s91/src/ch09_01_exercises.tex",
+      "line": 57,
+      "quote": "A zinc electrode and a silver--silver chloride electrode dip into one solution of zinc chloride, $\\mathrm{Zn(s)}\\,|\\,\\mathrm{ZnCl_2(aq)}$ $|\\,\\mathrm{AgCl(s)}\\,|\\,\\mathrm{Ag(s)}$.",
+      "problem": "No exercise, problem or Your turn asks the student to write a cell diagram; every diagram is given (E9.1, E9.2, P9.3, the Worked example). Writing the notation is half of what the section teaches about it, and the packet's suggested problem asked for the diagram from a stated pair of electrodes.",
+      "rule": "checker_pedagogy.md (the set covers the section's content); packet §10 (problems)",
+      "suggested_fix": "In P9.3 describe the cell in words and ask for the diagram in part (a); or add 'write its cell diagram' to the Your turn of Example 9.1 (the copper-silver cell).",
+      "confidence": "high"
+    },
+    {
+      "id": "P5",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s91/src/ch09_01.tex",
+      "line": 166,
+      "quote": "As a check of the units, a volt is a joule per coulomb, so $\\mathrm{C\\,mol^{-1}}\\times\\mathrm{V}=\\mathrm{J\\,mol^{-1}}$, the unit of a reaction Gibbs energy.",
+      "problem": "The unit check is made twice, here and again at the end of Derivation 9.1 (lines 193-195, 'As a check of the dimensions ... C V mol^-1 = J mol^-1, the unit of ΔrG'), a few lines apart.",
+      "rule": "voice_textbook.md §6 item 5 (saying a thing twice)",
+      "suggested_fix": "Keep the check at the end of the derivation (where the packet placed it) and move 'a volt is a joule per coulomb' into it; in the main text keep only the number, 1 V with z = 1 corresponds to 96.5 kJ/mol.",
+      "confidence": "high"
+    },
+    {
+      "id": "P6",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s91/src/ch09_01.tex",
+      "line": 207,
+      "quote": "A cell potential of about a volt is many times this, and a reaction with such a potential lies far on the side of its products.",
+      "problem": "Outside my categories, but it misleads a student: E is the potential at the composition the cell holds (the text says so at line 200), so a large E says that this composition is far from equilibrium, not where the equilibrium lies; that is a statement about E°, which is defined only five lines later. The sentence invites the student to read an equilibrium position from any voltage reading.",
+      "rule": "style_guide.md §4 (state an approximation's condition); packet §2 (E depends on composition)",
+      "suggested_fix": "Either 'a reaction with such a potential is far from equilibrium at that composition', or move the sentence after E° is defined and say 'a standard cell potential of about a volt'.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P7",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s91/src/ch09_01.tex",
+      "line": 11,
+      "quote": "The Gibbs energy that the reaction gives up leaves as heat.",
+      "problem": "The heat released in the beaker is -ΔrH° (218.3 kJ/mol), as the Worked example says at line 273 ('releases its whole reaction enthalpy as heat') and P9.1 asks the student to find. The lead's wording points the student to -ΔrG° instead, and P9.1 turns on exactly that difference.",
+      "rule": "style_guide.md §9 spirit (the text must not plant a wrong idea that an exercise then tests)",
+      "suggested_fix": "'The energy that the reaction gives up leaves as heat, and the work it could have done is lost.'",
+      "confidence": "medium"
+    },
+    {
+      "id": "P8",
+      "category": "math-scaffold",
+      "severity": "suggestion",
+      "file": "sandboxes/s91/src/ch09_01.tex",
+      "line": 258,
+      "quote": "Then $T\\Delta_\\mathrm{r}S^\\circ=-\\SI{\\val{s91-dn-TS}}{\\kilo\\joule\\per\\mole}$ and $\\Delta_\\mathrm{r}G^\\circ=-\\SI{\\val{s91-dn-H}}{\\kilo\\joule\\per\\mole}+\\SI{\\val{s91-dn-TS}}{\\kilo\\joule\\per\\mole}$",
+      "problem": "The Worked example never writes ΔrG° = ΔrH° - TΔrS° (the Method says only 'combine the two'), silently turns -(-6.1) into +6.1, and converts J to kJ in TΔrS° without saying so. Each is small, but together they are the 'obvious' algebra the reader of style_guide.md §5a loses the thread on.",
+      "rule": "style_guide.md §5a (never skip obvious algebra)",
+      "suggested_fix": "Write ΔrG° = ΔrH° - TΔrS° = -218.3 kJ/mol - (-6.1 kJ/mol), and show T ΔrS° as 298.15 K × (-20.3 J/K/mol) = -6.1 kJ/mol.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P9",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s91/src/ch09_01.tex",
+      "line": 305,
+      "quote": "the electrical work done on the cell must be at least that $\\Delta_\\mathrm{r}G$. The least voltage that can drive an electrolysis is hence $\\Delta_\\mathrm{r}G/zF$ for the reaction being driven.",
+      "problem": "The step from work to voltage skips the line that turns the derivation around: in electrolysis the work done on the cell is +zF times the applied voltage per mole of reaction. Students who just learned w = -zFE may stumble on the sign change.",
+      "rule": "checker_pedagogy.md (steps a student cannot skip)",
+      "suggested_fix": "Insert one clause: 'the source does work zF times its voltage on the cell per mole of reaction, so that voltage must be at least ΔrG/zF'.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P10",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s91/src/ch09_01.tex",
+      "line": 320,
+      "quote": "A given charge passed through the circuit therefore advances the reaction by that charge divided by $zF$, and twice the charge gives twice the product.",
+      "problem": "The text never says that a current times a time is a charge (1 C = 1 A s), which E9.3 needs; only its solution supplies it. The packet asked for this clause in the text (§4, Units).",
+      "rule": "packet §4 (units clause); checker_pedagogy.md (prerequisites)",
+      "suggested_fix": "Add 'a current of one ampere carries one coulomb per second' to this paragraph.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P11",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s91/src/ch09_01.tex",
+      "line": 55,
+      "quote": "In a cell, oxidation and reduction take place at different electrodes, so the electrons of the reaction must pass through the external wire.",
+      "problem": "The figure shows electron arrows running through a high-resistance voltmeter, while the text stresses that the voltmeter draws almost no current and that E is measured at zero current. A student may wonder whether current flows or not.",
+      "rule": "style_guide.md §11 (caption must make sense on its own)",
+      "suggested_fix": "One caption clause: the arrows show the directions in which electrons and ions move when the cell delivers a current; the voltmeter itself draws almost none.",
+      "confidence": "low"
+    },
+    {
+      "id": "P12",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s91/src/ch09_01_exercises.tex",
+      "line": 39,
+      "quote": "Calculate it at body temperature, \\SI{\\val{s91-e6-Tc}}{\\celsius} (\\SI{\\val{s91-e6-T}}{\\kelvin}), and at \\SI{\\val{s91-T}}{\\kelvin}",
+      "problem": "The value at 298.15 K (25.7 mV) is printed in the text (line 207), so half of E9.6 copies an answer the student has just read.",
+      "rule": "style_guide.md §12 (exercises test an idea)",
+      "suggested_fix": "Drop the 298.15 K part and let the last question use the text's value.",
+      "confidence": "low"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "checker": "build",
+  "section": "2.1",
+  "scope": "Version 2 sample edit of Section 2.1 in sandboxes/v2c02 (short book, Chapter 2), against git show v1.0:book/src/ch02_01.tex; changelog work/v2/changelog/ch02_s1.md. Build checker, Opus 5.5 (claude-opus-5-5), 2026-11-21. Only src/ch02_01.tex differs from v1 among section files (book_body.tex and solutions.tex differ by the short-book setup); figures ch02_01_paths.pdf/.svg, ch02_01_signs.svg and compute/out/ch02_01.tex are byte-identical to v1.0.",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06",
+    "spec/voice_textbook.md": "b3ccdfd48e042615",
+    "spec/style_guide.md": "05672ad60e3a7705",
+    "spec/formatting.md": "94488c05ffde74d7",
+    "spec/notation.md": "9dbec84246290b16",
+    "spec/figures_and_accessibility.md": "f0953a02d23e0c7a",
+    "agents/checker_build.md": "366e13353647409f",
+    "agents/flag_schema.json": "68668c2407e70d56",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05",
+    "work/v2/prompts/checkers.md": "4210bccad23f3099",
+    "work/v2/decisions.md": "bb3cd19b67eccede"
+  },
+  "checks": {
+    "print_build": "build_print.ps1 ran to completion (5 min 36 s): 61 pages; no undefined references; no overfull or underfull box inside Section 2.1 (log from ./src/ch02_01.tex to ./src/ch02_02.tex); only warnings are the pre-existing duplicate destinations page.1 and page.2 (front matter). Section 2.1 on PDF pp. 13-15 (printed 3-5), Section 2.2 starts on p. 15, Fig. 2.3 is Figure 2.3 (aux label fig-ch02-sys-paths = 2.3, page 5).",
+    "verapdf_ua2": "PASS sandboxes\\v2c02\\book_print.pdf ua2",
+    "column_gaps": "python -I tools/column_gaps.py sandboxes/v2c02/book_print.pdf --pages 3-5: '0 column(s) with a gap over 10% of the text height' (whole PDF: also 0)",
+    "html_build": "build_html.ps1 ran to completion (3 min 21 s): LaTeXML 'Conversion complete: No obvious problems'; postprocess 'Ch2.S1.html h1: 1 box titles: 3 leftovers: 0', 'Ch2.Sx1.html h1: 1 box titles: 0 leftovers: 0'. All eleven changed passages found in Ch2.S1.html; the new Key idea ('depends only on the initial and final states') in the summary Ch2.Sx1.html. Only other output: 8 'No image processing module found for image sizing' warnings, as in earlier builds.",
+    "axe": "axe-core 4.14.0 in headless Chrome (tools/axe/headless_axe.mjs with a copy of audit_all.js limited to Ch2.S1.html and Ch2.Sx1.html, axe loaded from tools/axe/), tags wcag2a, wcag2aa, wcag21a, wcag21aa, best-practice; widths 320 and 1000 px; details closed and open (4 details on Ch2.S1, 1 on Ch2.Sx1): 8 runs, 0 violations, no page wider than 320 px. One 'incomplete' (color-contrast, 6 nodes: operator glyphs in the Math note inline math #SSx3.p5.m1, m4) on Ch2.S1 in every run; the same 8 runs on v1 (book/html) give the identical result, and the Math note is unchanged text, so no flag.",
+    "reflow_320_tool": "python -I tools/v2_reflow_check.py sandboxes/v2c02/html Ch2.S1 Ch2.Sx1: 'SUMMARY: 2 pages checked in 1 s (0 missing, 0 errors); 0 with page-level overflow; FAIL 0, OVERHANG 0, OK-SCROLL 0' (v1 book/html: identical summary).",
+    "reflow_320_per_element": "Own script (headless Chrome, 320 x 640, scale 1, details closed and open) listing every display equation, table, figure, image and details element: Ch2.S1 has 12 (Figures 2.1-2.3 with img and long-description details, Eq. 2.1 table.ltx_equation, nav details); every one scrollWidth <= clientWidth (298/298; Eq. 2.1 math 205 px in a 294 px row) and right edge <= container content edge (309.2 px). No data tables on either page (all three figures are a schematic or a photo, no CSV). A wider pass over all 158 math, p, div.ltx_para and li elements on Ch2.S1 and 41 on Ch2.Sx1: none past its container; document scrollWidth 320 in both states.",
+    "fig_2_3": "Caption changed; figure, alt text and long description unchanged (compute/out/ch02_01.tex identical to v1.0). Alt text (133 characters, one sentence, says what kind of figure and its message): 'Two ways to give water the same 5.00 kJ, by stirring in an insulated flask and by heating on a hot plate; both end in the same state.' Long description (about 95 words, literal Unicode, values through \\val): panels, labels and values; it does not contradict the new caption clause on friction (the drawing shows no friction, and the caption, not the description, explains it). Print: the figure's /Alt in the tagged PDF is the alt text followed by the long description (struct object 3504). HTML: img alt identical; 'Long description' details after the caption; new caption text present. Schematic, so no CSV. Rendered page 5 looked at: caption sits under the figure, no overlap."
+  },
+  "flags": [],
+  "notes_for_editor": [
+    "Box titles still print 'Example 2.1 Heat or work, depending on the boundary' without the colon of formatting.md §5 (OS, 2026-11-21), in print and HTML. This is the book-level macro change owned by the infrastructure sandbox, not a Section 2.1 change, so it is not flagged here."
+  ]
+}

@@ -1,0 +1,574 @@
+% Sección 11.3 Reacciones oscilantes (traducción al español, 2026-11-24; de book/src/ch11_03.tex, commit 0130b9a0).
+% Cada número llega por \val{s113-...} desde compute/ch11/ch11_03.py. La notación científica va
+% agrupada entre llaves, {m\times10^{e}}, para que la versión impresa nunca corte una línea después
+% del signo por.
+\section{Reacciones oscilantes}\label{sec-ch11-oscillations}
+\keyidea{Las concentraciones de los intermedios pueden oscilar mientras la reacción global avanza
+cuesta abajo en energía libre de Gibbs, cuando una etapa autocatalítica y una retroalimentación
+negativa retardada actúan lejos del equilibrio.}
+Un vial agitado con la reacción de Belousov-Zhabotinsky pasa del rojo al azul y vuelve al rojo una
+y otra vez con un ritmo regular. A primera vista, una \term{reacción oscilante} así parece desafiar
+la termodinámica, ya que una mezcla que vuelve al mismo color parece volver al mismo estado. En
+realidad, los reactivos se consumen sin cesar, y solo unos pocos intermedios, presentes en
+cantidades diminutas, aumentan y disminuyen. Dos rasgos cinéticos los hacen oscilar: una etapa cuyo
+producto acelera su propia formación y un proceso más lento que vuelve a eliminar ese producto.
+Unos modelos sencillos con estos dos rasgos muestran lo que necesita un buen oscilador químico, y
+el mecanismo de la reacción de Belousov-Zhabotinsky muestra cómo los iones bromuro encienden y
+apagan uno real.
+
+\subsection{Un reloj que avanza cuesta abajo}
+
+La segunda ley fija el sentido de todo proceso espontáneo mediante una única magnitud del sistema
+entero. En un proceso espontáneo, la entropía total del sistema y el entorno aumenta
+(ecuación~\ref{eq-ch04-spo-tot}). En un recipiente cerrado mantenido a temperatura y presión
+constantes, esto se convierte en el enunciado de que la energía libre de Gibbs $G$ de toda la
+mezcla solo puede disminuir (sección~\ref{sec-ch05-gibbs}). Una mezcla reaccionante desciende, por
+tanto, en $G$ hasta alcanzar el mínimo, donde está en equilibrio (sección~\ref{sec-ch08-constant}).
+En la reacción de Belousov-Zhabotinsky, el cambio global, en el que el bromato oxida y broma el
+ácido malónico, avanza en un solo sentido de principio a fin. Lo que oscila no es este cambio
+global, sino las concentraciones de unos pocos intermedios, y la segunda ley restringe la $G$ de
+toda la mezcla, no la concentración de cada especie.
+
+Aunque la segunda ley permite estas oscilaciones, no las exige, y cerca del equilibrio no se
+producen. Una mezcla cercana al equilibrio se relaja hacia él de forma suave, como lo hace la
+exponencial única de la sección~\ref{sec-ch10-sequence}. La teoría de las redes de reacciones
+demuestra que esto vale en general para mezclas lo bastante cercanas al equilibrio, siempre que
+cada etapa sea reversible y en el equilibrio avance con la misma velocidad en los dos sentidos, como
+hacen las etapas elementales. Las oscilaciones necesitan, por tanto, una mezcla mantenida
+\term{lejos del equilibrio}, en la que las velocidades directas de las etapas principales superan
+con mucho a las inversas.
+
+Hay dos maneras de mantener una mezcla lejos del equilibrio. Un sistema abierto
+(sección~\ref{sec-ch02-systems}) nunca se agota si se bombean reactivos frescos a un recipiente
+agitado mientras la mezcla rebosa al mismo ritmo. Un reactor de flujo de este tipo puede oscilar
+mientras dure la alimentación. Un sistema cerrado puede hacer lo mismo durante un tiempo si sus
+reactivos están en un exceso tan grande que cada ciclo consume solo una pequeña parte de ellos.
+Entonces la mezcla oscila durante muchos ciclos mientras deriva hacia el equilibrio, y al final se
+detiene, porque su $G$ sigue disminuyendo hasta que la mezcla alcanza el equilibrio, donde no puede
+haber oscilaciones. La receta que se describe más adelante en esta sección es un sistema cerrado de este tipo.
+
+\begin{misconception}
+\textit{Una interpretación frecuente de los cambios de color es que la reacción avanza
+alternativamente hacia delante y hacia atrás, de modo que la mitad del tiempo tendría que subir
+cuesta arriba en energía libre de Gibbs.} La reacción no se invierte; lo que ocurre es que, durante
+una parte de cada ciclo, sus intermedios se forman más deprisa de lo que se consumen, y durante el
+resto se consumen más deprisa de lo que se forman. En la reacción de Belousov-Zhabotinsky, el
+bromuro se consume y se libera de nuevo en cada ciclo, y su concentración oscila a uno y otro lado
+de un valor cercano a \SI{\val{s113-crit-umol}}{\micro\mole\per\litre}
+(ejemplo~\ref{ex-ch11-osc-crit}). En la receta de ese ejemplo, el bromato parte de
+\SI{\val{s113-bro3-M}}{\mole\per\litre}, aproximadamente
+${\val{s113-ratio-bro3-m}\times10^{\val{s113-ratio-bro3-e}}}$ veces esa concentración, y se consume
+todo el tiempo. Cuando el color vuelve al rojo, la mezcla no ha regresado, por tanto, al punto de
+partida, porque contiene menos bromato y menos ácido malónico que un ciclo antes.
+
+Tampoco hay ninguna etapa que avance cuesta arriba, como muestra la relación entre las constantes
+de velocidad y las constantes de equilibrio. Para una etapa elemental
+$\mathrm{A}\rightleftharpoons\mathrm{B}$ en una solución diluida, la velocidad directa es
+$v_\mathrm{dir}=\kdir[\mathrm{A}]$ y la inversa es $v_\mathrm{inv}=\kinv[\mathrm{B}]$. Con
+$K=\kdir/\kinv$ (sección~\ref{sec-ch10-sequence}) y $Q=[\mathrm{B}]/[\mathrm{A}]$, el cociente
+$Q/K$ es $\kinv[\mathrm{B}]/(\kdir[\mathrm{A}])$ ${}=v_\mathrm{inv}/v_\mathrm{dir}$. Introducido en
+$\Delta_\mathrm{r}G=RT\ln(Q/K)$ (sección~\ref{sec-ch08-constant}), este cociente da
+$\Delta_\mathrm{r}G=RT\ln(v_\mathrm{inv}/v_\mathrm{dir})$. Una etapa con más especies en
+cualquiera de los dos lados da el mismo resultado. Una etapa que avanza netamente en sentido
+directo tiene $v_\mathrm{inv}<v_\mathrm{dir}$, y el logaritmo de un cociente menor que 1 es
+negativo, así que su $\Delta_\mathrm{r}G$ es negativo, por mucho que los intermedios aumenten y
+disminuyan.
+\end{misconception}
+
+\subsection{Un producto que se multiplica}
+
+El primero de los dos rasgos cinéticos es la \term{autocatálisis}, en la que un producto acelera su
+propia formación. La etapa autocatalítica más sencilla convierte un reactivo A en el producto X con
+la ayuda del propio X,
+\[
+  \mathrm{A}+\mathrm{X}\longrightarrow2\,\mathrm{X},\qquad v=k[\mathrm{A}][\mathrm{X}],
+\]
+de modo que cada suceso consume un X y devuelve dos. Con $[\mathrm{A}]$ constante, la ecuación diferencial de
+velocidad $\mathrm{d}[\mathrm{X}]/\mathrm{d}t=k[\mathrm{A}][\mathrm{X}]$ es el decaimiento de
+primer orden de la sección~\ref{sec-ch10-time} con el signo del miembro derecho cambiado. Su
+solución es $[\mathrm{X}]=[\mathrm{X}]_0\,\mathrm{e}^{k[\mathrm{A}]t}$, y la cantidad de X se
+duplica en cada intervalo de tiempo $\ln2/(k[\mathrm{A}])$, mientras $[\mathrm{A}]$ se mantiene
+casi constante. Ese intervalo es el tiempo en el que $\mathrm{e}^{k[\mathrm{A}]t}=2$, que se
+obtiene tomando logaritmos naturales en ambos miembros. Un catalizador
+(sección~\ref{sec-ch11-catalysis}) sale de la reacción sin cambios, mientras que un autocatalizador
+es un producto que se multiplica. Por eso, la autocatálisis difiere de las reacciones en cadena de
+la sección~\ref{sec-ch10-mechanisms}, en las que cada portador que se consume da exactamente un portador nuevo, y los portadores solo se
+multiplican donde la cadena se ramifica.
+
+La autocatálisis es un ejemplo de \term{retroalimentación positiva} (también realimentación
+positiva), en la que un cambio en una concentración provoca un cambio adicional en el mismo
+sentido. La retroalimentación positiva por sí sola produce un estallido, no un ciclo. El
+autocatalizador crece hasta que se agota su reactivo, y la reacción termina. Un ciclo necesita
+también una \term{retroalimentación negativa} (también realimentación negativa), un proceso que
+elimina el autocatalizador o bloquea su producción, y la retroalimentación negativa debe actuar con
+retraso. Si actuara de inmediato, mantendría el autocatalizador en un nivel estacionario. Al actuar
+tarde, deja que el autocatalizador sobrepase ese nivel y después lo suprime durante demasiado
+tiempo, y así el sistema oscila a uno y otro lado de ese nivel.
+
+Una ducha en la que el agua caliente llega solo unos segundos después de girar el grifo se comporta
+de la misma manera. Quien está debajo gira el grifo hacia el agua caliente, no nota nada y lo gira
+más; cuando llega el agua caliente, está demasiado caliente, y la corrección hacia el agua fría se
+pasa a su vez. Es el retraso, no la corrección en sí, lo que hace oscilar la temperatura.
+
+En la reacción de Belousov-Zhabotinsky, el autocatalizador es el ácido bromoso, $\mathrm{HBrO_2}$,
+y los iones bromuro inhiben su producción. La retroalimentación negativa retardada procede de la
+forma oxidada del catalizador metálico, que libera de nuevo bromuro en una reacción más lenta con
+el ácido orgánico. Antes de pasar a ese mecanismo, dos modelos muestran qué tipos de ciclo pueden
+producir la autocatálisis y la retroalimentación.
+
+\subsection{Ciclos que recuerdan su punto de partida}
+
+Un modelo clásico de las oscilaciones químicas, el \term{modelo de Lotka-Volterra}, tiene tres
+etapas,
+\begin{align*}
+  &\mathrm{A}+\mathrm{X}\longrightarrow2\,\mathrm{X} &&\text{(1)}\\
+  &\mathrm{X}+\mathrm{Y}\longrightarrow2\,\mathrm{Y} &&\text{(2)}\\
+  &\mathrm{Y}\longrightarrow\mathrm{P} &&\text{(3)}
+\end{align*}
+donde $k_1$, $k_2$ y $k_3$ son las constantes de velocidad de las etapas de este modelo. El
+reactivo A se suministra de modo que $[\mathrm{A}]$ permanezca constante, X e Y son intermedios, y
+P es el producto final. Los dos intermedios son autocatalíticos, X en la primera etapa e Y en la
+segunda, e Y crece a costa de X. Cada etapa del modelo se toma como elemental, por lo que su ley
+de velocidad se deduce de su ecuación (sección~\ref{sec-ch10-mechanisms}), y las ecuaciones diferenciales de
+velocidad de los intermedios son
+\begin{align}
+  \frac{\mathrm{d}[\mathrm{X}]}{\mathrm{d}t}&=k_1[\mathrm{A}][\mathrm{X}]\nonumber\\
+  &\quad-k_2[\mathrm{X}][\mathrm{Y}],\nonumber\\
+  \frac{\mathrm{d}[\mathrm{Y}]}{\mathrm{d}t}&=k_2[\mathrm{X}][\mathrm{Y}]-k_3[\mathrm{Y}].
+  \label{eq-ch11-osc-lv}
+\end{align}
+Las mismas ecuaciones describen una población de presas y una población de depredadores que se
+alimentan de ellas (liebres y linces, por ejemplo), y son más conocidas en la biología de
+poblaciones que en la química.
+
+Al igualar a cero las dos velocidades se obtiene el estado estacionario, en el que ninguno de los
+dos intermedios cambia en absoluto; a diferencia de la aproximación del estado estacionario de la
+sección~\ref{sec-ch10-mechanisms}, aquí no se desprecia nada. Al dividir la primera ecuación entre
+$[\mathrm{X}]$ y la segunda entre $[\mathrm{Y}]$ queda $k_1[\mathrm{A}]=k_2[\mathrm{Y}]$ y
+$k_2[\mathrm{X}]=k_3$, de modo que el estado estacionario está en $[\mathrm{X}]=k_3/k_2$ y
+$[\mathrm{Y}]=k_1[\mathrm{A}]/k_2$. Una mezcla que parte de cualquier otro punto con ambas
+concentraciones positivas recorre ciclos alrededor de este punto. Para los cálculos de esta
+sección elegimos $k_1=k_2=k_3=\val{s113-lv-k}$ y $[\mathrm{A}]=\val{s113-lv-a}$, en unidades de
+tiempo y de concentración que dejamos sin especificar. Todas las concentraciones son entonces
+\emph{escaladas} y no llevan unidad, y el estado estacionario está en
+$[\mathrm{X}]=\val{s113-lv-xss}$, $[\mathrm{Y}]=\val{s113-lv-yss}$.
+
+\begin{mathnote}
+Una gráfica de una concentración en función de otra, aquí $[\mathrm{Y}]$ en función de
+$[\mathrm{X}]$, es un \term{plano de fases}. Cada punto es un estado de la mezcla, y a medida que
+pasa el tiempo el estado se desplaza a lo largo de una curva, una trayectoria, cuyo sentido indican
+las flechas. Un punto que no se mueve es un estado estacionario, una curva que se cierra sobre sí
+misma es un ciclo que se repite indefinidamente, y una curva en espiral es una aproximación a un
+estado estacionario o a un ciclo cerrado.
+\end{mathnote}
+
+Los ciclos del modelo de Lotka-Volterra pueden dibujarse sin resolver paso a paso la
+ecuación~\ref{eq-ch11-osc-lv}, porque la magnitud
+\begin{eqchain*}
+  &k_2[\mathrm{X}]-k_3\ln[\mathrm{X}]\eqbreak
+  &\quad+k_2[\mathrm{Y}]-k_1[\mathrm{A}]\ln[\mathrm{Y}]
+\end{eqchain*}
+conserva su valor a lo largo de toda solución (\ref{chl-ch11-osc-lvconst} lo demuestra derivando).
+La magnitud tiene su valor mínimo en el estado estacionario y crece en todas las direcciones a
+partir de él, así que, como las curvas de nivel alrededor del fondo de un cuenco, las curvas en las
+que es constante son lazos cerrados alrededor de ese punto. Cada trayectoria es, por tanto, una
+curva cerrada en la que esta magnitud es constante. Tres puntos de partida sobre la recta
+$[\mathrm{Y}]=\val{s113-lv-y0}$, en $[\mathrm{X}]=\val{s113-lv-x1}$, \val{s113-lv-x2} y
+\val{s113-lv-x3}, dan tres ciclos anidados (figura~\ref{fig-ch11-osc-cycles}a). El más interno
+tarda \val{s113-lv-per1} unidades de tiempo en dar una vuelta, y el más externo,
+\val{s113-lv-per3}, con lo que incluso el período depende del punto de partida de la mezcla.
+
+Si recorremos una vez el lazo más interno de la figura~\ref{fig-ch11-osc-cycles}a, vemos cómo los
+dos intermedios se turnan. En su círculo vacío, a la derecha, X abunda, así que la segunda
+etapa produce Y más deprisa de lo que la tercera lo elimina, y el estado se desplaza hacia arriba.
+Cerca de lo alto, Y es lo bastante alto para que la segunda etapa consuma X más deprisa de lo que
+lo produce la primera, y el estado se desplaza hacia la izquierda. A la izquierda, con X escaso, Y
+decae mediante la tercera etapa y el estado baja, hasta que abajo X, que ya no se consume, vuelve a
+crecer y lleva el estado hacia la derecha. El lazo se recorre, por tanto, en sentido antihorario, y
+$[\mathrm{Y}]$ alcanza su máximo en lo alto del lazo, un cuarto de vuelta después de que
+$[\mathrm{X}]$ alcance el suyo en el borde derecho.
+
+Esta imagen pone también al descubierto el defecto del modelo, porque cada punto de partida
+distinto del estado estacionario está en un ciclo propio. La amplitud y el período dependen del
+punto de partida de la mezcla, y no solo de las constantes de velocidad. Una perturbación, como una
+pequeña adición de X, lleva la mezcla a un ciclo vecino, y allí se queda; nada la hace volver. Un
+modelo de un oscilador químico real debe, en cambio, recuperar la misma amplitud y el mismo período
+después de una perturbación, y el modelo de Lotka-Volterra no puede hacerlo.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch11_03_cycles}{\val{s113-f1-alt}}{\val{s113-f1-long}}
+  \caption{En el modelo de Lotka-Volterra, cada punto de partida distinto del estado estacionario
+  conserva su propio ciclo; en el Brusselator, todos los puntos de partida distintos de su estado
+  estacionario terminan en el mismo ciclo. Los planos de fases se calculan con los modelos y los
+  parámetros indicados en el texto, en unidades escaladas. (a) Los ciclos de Lotka-Volterra pasan
+  por tres puntos de partida (círculos vacíos) y se dibujan como curvas de valor constante de la
+  magnitud conservada. (b) El panel muestra el Brusselator con $[\mathrm{A}]=\val{s113-bA}$ y
+  $[\mathrm{B}]=\val{s113-bB}$. Una trayectoria que parte del interior (línea continua) y otra que
+  parte del exterior (línea discontinua) se incorporan ambas al ciclo límite (línea punteada). Las
+  flechas indican el sentido del tiempo; los círculos rellenos marcan los estados estacionarios.}
+  \label{fig-ch11-osc-cycles}
+\end{figure}
+
+\subsection{Un ciclo que olvida}
+
+Un modelo que vuelve al mismo ciclo desde cualquier punto de partida distinto del propio estado
+estacionario es el \term{Brusselator}, con cuatro etapas,
+\begin{align*}
+  &\mathrm{A}\longrightarrow\mathrm{X} &&\text{(1)}\\
+  &2\,\mathrm{X}+\mathrm{Y}\longrightarrow3\,\mathrm{X} &&\text{(2)}\\
+  &\mathrm{B}+\mathrm{X}\longrightarrow\mathrm{Y}+\mathrm{D} &&\text{(3)}\\
+  &\mathrm{X}\longrightarrow\mathrm{E} &&\text{(4)}
+\end{align*}
+donde $k_1$ a $k_4$ son las constantes de velocidad de las etapas de este modelo. Los reactivos A y
+B se mantienen a concentraciones constantes, X e Y son intermedios, y D y E son productos. La
+segunda etapa es la autocatalítica, en la que dos X y un Y forman tres X. El Brusselator se
+construyó para mostrar cómo surgen las oscilaciones, no se tomó de ninguna reacción real, y se
+juzga por lo que muestra y no por si sus etapas podrían ocurrir tal como están escritas.
+
+Si tomamos cada etapa del modelo como elemental, escribimos su ley de velocidad a partir de su
+ecuación. La etapa autocatalítica forma tres X a partir de dos, una ganancia neta de un X por cada
+Y que consume, así que su velocidad $k_2[\mathrm{X}]^2[\mathrm{Y}]$ aparece en las dos ecuaciones
+diferenciales de velocidad con signos opuestos, y la tercera etapa convierte un X en un Y,
+\begin{align*}
+  \frac{\mathrm{d}[\mathrm{X}]}{\mathrm{d}t}&=k_1[\mathrm{A}]+k_2[\mathrm{X}]^2[\mathrm{Y}]\\
+  &\quad-k_3[\mathrm{B}][\mathrm{X}]-k_4[\mathrm{X}],\\
+  \frac{\mathrm{d}[\mathrm{Y}]}{\mathrm{d}t}&=k_3[\mathrm{B}][\mathrm{X}]-k_2[\mathrm{X}]^2[\mathrm{Y}].
+\end{align*}
+Dos elecciones de unidad permiten igualar a 1 dos de las constantes. Si medimos el tiempo en
+unidades de $1/k_4$ y las concentraciones en unidades de $(k_4/k_2)^{1/2}$, $k_4$ y $k_2$ pasan a
+valer 1, y las otras dos constantes se trasladan a las concentraciones de los reservorios. Para
+verlo, escribimos cada concentración como la unidad de concentración multiplicada por su valor
+escalado y dividimos las dos ecuaciones diferenciales de velocidad entre $k_4$ y entre esa unidad. El término
+autocatalítico contiene la unidad tres veces, y su coeficiente se convierte en
+$k_2(k_4/k_2)^{3/2}/[k_4(k_4/k_2)^{1/2}]=1$; el término $k_4[\mathrm{X}]$ se convierte del mismo
+modo en la $[\mathrm{X}]$ escalada. La $[\mathrm{A}]$ escalada representa $k_1[\mathrm{A}]/k_4$,
+medida en la nueva unidad de concentración, y la $[\mathrm{B}]$ escalada, el número puro
+$k_3[\mathrm{B}]/k_4$. Las ecuaciones diferenciales de velocidad quedan entonces
+\begin{align}
+  \frac{\mathrm{d}[\mathrm{X}]}{\mathrm{d}t}&=[\mathrm{A}]-([\mathrm{B}]+1)[\mathrm{X}]\nonumber\\
+  &\quad+[\mathrm{X}]^2[\mathrm{Y}],\nonumber\\
+  \frac{\mathrm{d}[\mathrm{Y}]}{\mathrm{d}t}&=[\mathrm{B}][\mathrm{X}]-[\mathrm{X}]^2[\mathrm{Y}],
+  \label{eq-ch11-osc-bru}
+\end{align}
+en las que también el tiempo $t$ está en unidades escaladas. El término $[\mathrm{A}]$ aporta X, el
+término $[\mathrm{X}]^2[\mathrm{Y}]$ es la autocatálisis, y los términos $[\mathrm{B}][\mathrm{X}]$
+y $[\mathrm{X}]$ eliminan X, el primero convirtiéndolo en Y.
+
+El estado estacionario se obtiene como en el modelo de Lotka-Volterra, igualando a cero las dos
+velocidades. La segunda ecuación se anula cuando $[\mathrm{X}]^2[\mathrm{Y}]=[\mathrm{B}][\mathrm{X}]$,
+y al introducir esta condición en la primera queda $[\mathrm{A}]-[\mathrm{X}]=0$. Al dividir la
+primera condición entre $[\mathrm{X}]$ se obtiene $[\mathrm{X}][\mathrm{Y}]=[\mathrm{B}]$. El
+estado estacionario está, por tanto, en $[\mathrm{X}]=[\mathrm{A}]$ y
+$[\mathrm{Y}]=[\mathrm{B}]/[\mathrm{A}]$. Un análisis de estabilidad que queda fuera del alcance de
+este libro muestra que este estado da paso a oscilaciones cuando
+\[
+  [\mathrm{B}]>1+[\mathrm{A}]^2.
+\]
+Tomamos $[\mathrm{A}]=\val{s113-bA}$, con lo que el umbral es $[\mathrm{B}]=\val{s113-bthr}$, y
+comparamos $[\mathrm{B}]=\val{s113-bB}$, por encima del umbral, con $[\mathrm{B}]=\val{s113-bBlow}$,
+por debajo.
+
+El término $[\mathrm{X}]^2[\mathrm{Y}]$ hace no lineal la ecuación~\ref{eq-ch11-osc-bru}, porque una
+velocidad depende de un producto de concentraciones y no de cada concentración elevada a la primera
+potencia, y ninguna fórmula la resuelve. Las exponenciales de prueba de la
+sección~\ref{sec-ch10-sequence} fallan aquí, porque el producto $[\mathrm{X}]^2[\mathrm{Y}]$
+convierte una suma de exponenciales en exponenciales nuevas, cada una de las cuales exige otro
+término más. Por eso integramos las ecuaciones numéricamente.
+
+\begin{mathnote}
+El método de Euler de la sección~\ref{sec-ch10-sequence} se aplica a cualquier conjunto de
+ecuaciones diferenciales de velocidad. En un paso corto $\Delta t$, cada concentración cambia en su velocidad,
+evaluada con los valores del comienzo del paso, multiplicada por $\Delta t$. Un resultado numérico
+es fiable solo si no depende del paso. Lo comprobamos reduciendo $\Delta t$ a la mitad y
+verificando que el período y la forma del ciclo no cambian.
+\end{mathnote}
+
+Escrito para el Brusselator, el paso de Euler a partir de los valores $[\mathrm{X}]_n$ y
+$[\mathrm{Y}]_n$ obtenidos tras $n$ pasos es
+\begin{align}
+  [\mathrm{X}]_{n+1}&=[\mathrm{X}]_n+\Delta t\,[\mathrm{A}]\nonumber\\
+  &\quad-\Delta t\,([\mathrm{B}]+1)[\mathrm{X}]_n\nonumber\\
+  &\quad+\Delta t\,[\mathrm{X}]_n^2[\mathrm{Y}]_n,\nonumber\\
+  [\mathrm{Y}]_{n+1}&=[\mathrm{Y}]_n+\Delta t\,[\mathrm{B}][\mathrm{X}]_n\nonumber\\
+  &\quad-\Delta t\,[\mathrm{X}]_n^2[\mathrm{Y}]_n.
+  \label{eq-ch11-osc-euler}
+\end{align}
+Partimos de $[\mathrm{X}]_0=\val{s113-x0}$ y $[\mathrm{Y}]_0=\val{s113-y0}$, con
+$[\mathrm{B}]=\val{s113-bB}$ y $\Delta t=\val{s113-dt}$. Al principio, la velocidad de X es
+$\val{s113-bA}-\val{s113-eu-term-b1}+\val{s113-eu-term-x2y}=\val{s113-eu-fx0-txt}$ y la de Y es
+$\val{s113-eu-term-bx}-\val{s113-eu-term-x2y}=\val{s113-eu-fy0-txt}$. El primer paso da entonces
+$[\mathrm{X}]_1=\val{s113-x0}+\val{s113-dt}\times(\val{s113-eu-fx0-txt})=\val{s113-eu-x1-txt}$ y
+$[\mathrm{Y}]_1=\val{s113-y0}+\val{s113-dt}\times\val{s113-eu-fy0-txt}=\val{s113-eu-y1-txt}$. La
+tabla~\ref{tab-ch11-osc-euler} continúa los pasos. Al cabo de cuatro de ellos, la solución precisa
+tiene $[\mathrm{X}]=\val{s113-eu-xacc4}$ e $[\mathrm{Y}]=\val{s113-eu-yacc4}$, de modo que el valor
+de Euler de $[\mathrm{X}]$ ya difiere de ella en la tercera cifra decimal.
+
+\begin{table}[!tb]
+  \centering
+  \caption{Cada paso de Euler desplaza las concentraciones del Brusselator en sus velocidades
+  multiplicadas por el paso. La tabla da los primeros pasos de la ecuación~\ref{eq-ch11-osc-euler}
+  con $[\mathrm{A}]=\val{s113-bA}$, $[\mathrm{B}]=\val{s113-bB}$ y $\Delta t=\val{s113-dt}$, en
+  unidades escaladas. Las velocidades se evalúan con los valores de la misma fila.}
+  \label{tab-ch11-osc-euler}
+  \tablefont
+  \begin{tabular}{@{}rrrrrr@{}}
+    \toprule
+    Paso $n$ & Tiempo $t_n$ & X, $[\mathrm{X}]_n$ & Y, $[\mathrm{Y}]_n$ & $\mathrm{d}[\mathrm{X}]/\mathrm{d}t$ & $\mathrm{d}[\mathrm{Y}]/\mathrm{d}t$\\
+    \midrule
+    0 & \val{s113-eu-t0} & \val{s113-eu-x0} & \val{s113-eu-y0} & $\val{s113-eu-fx0}$ & \val{s113-eu-fy0}\\
+    1 & \val{s113-eu-t1} & \val{s113-eu-x1} & \val{s113-eu-y1} & $\val{s113-eu-fx1}$ & \val{s113-eu-fy1}\\
+    2 & \val{s113-eu-t2} & \val{s113-eu-x2} & \val{s113-eu-y2} & $\val{s113-eu-fx2}$ & \val{s113-eu-fy2}\\
+    3 & \val{s113-eu-t3} & \val{s113-eu-x3} & \val{s113-eu-y3} & $\val{s113-eu-fx3}$ & \val{s113-eu-fy3}\\
+    4 & \val{s113-eu-t4} & \val{s113-eu-x4} & \val{s113-eu-y4} & $\val{s113-eu-fx4}$ & \val{s113-eu-fy4}\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Un programa de cálculo continúa durante miles de pasos, unos \val{s113-steps-per-round} por ciclo
+(figura~\ref{fig-ch11-osc-euler}a). El punto de partida está cerca del ciclo, así que
+$[\mathrm{X}]$ cae de inmediato y después se mantiene baja durante la mayor parte de cada ciclo,
+mientras $[\mathrm{Y}]$ se acumula. Cuando $[\mathrm{Y}]$ es lo bastante alta, la autocatálisis
+toma el control, y $[\mathrm{X}]$ se dispara hasta aproximadamente \val{s113-xmax-e1} y consume el
+Y acumulado, tras lo cual el patrón se repite cada \val{s113-per-e1} unidades de tiempo. Reducir el
+paso a la mitad, $\Delta t=\val{s113-dt2}$, cambia el período solo un \val{s113-per-half-pct}\,\%,
+hasta \val{s113-per-e2}, y el máximo de $[\mathrm{X}]$ hasta \val{s113-xmax-e2}. La solución precisa
+tiene el período \val{s113-per-acc} y el máximo \val{s113-xmax-acc}, así que pasos de
+\val{s113-dt} son lo bastante cortos para mostrar la forma del ciclo, y el error restante se reduce
+con el paso. Por debajo del umbral, con $[\mathrm{B}]=\val{s113-bBlow}$, el mismo punto de partida
+da unas pocas oscilaciones cada vez más pequeñas, y la mezcla se estabiliza en su estado
+estacionario (figura~\ref{fig-ch11-osc-euler}b).
+
+El paso debe ser corto en comparación con la parte más rápida del ciclo, aquí el pico, y no solo
+con su período, como mostró la sección~\ref{sec-ch10-sequence} para la escala de tiempo más corta
+de la secuencia $\mathrm{A}\rightarrow\mathrm{B}\rightarrow\mathrm{C}$. El pico de $[\mathrm{X}]$
+se mantiene por encima de \val{s113-spike-x} solo durante aproximadamente \val{s113-spike-dur}
+unidad de tiempo, así que pasos de \val{s113-dt} sitúan en él unos \val{s113-spike-steps} puntos.
+Pasos comparables al pico lo saltarían en unas pocas zancadas y situarían mal el cambio brusco que
+fija el período.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch11_03_euler}{\val{s113-f2-alt}}{\val{s113-f2-long}}
+  \caption{Por encima del umbral, el Brusselator se repite con un período fijo, y los pasos de Euler
+  de \val{s113-dt} lo reproducen. Las curvas son las concentraciones escaladas de X (línea
+  continua) e Y (línea discontinua) en función del tiempo escalado. Se calculan con el modelo con
+  $[\mathrm{A}]=\val{s113-bA}$ mediante pasos de Euler de $\Delta t=\val{s113-dt}$, a partir de
+  $[\mathrm{X}]=\val{s113-x0}$, $[\mathrm{Y}]=\val{s113-y0}$. (a) Con $[\mathrm{B}]=\val{s113-bB}$,
+  los puntos son una solución precisa, cuyo período de \val{s113-per-acc} es un
+  \val{s113-per-diff-pct}\,\% más corto que el del resultado de Euler. (b) Con
+  $[\mathrm{B}]=\val{s113-bBlow}$, las oscilaciones se amortiguan hacia el estado estacionario.}
+  \label{fig-ch11-osc-euler}
+\end{figure}
+
+El plano de fases muestra qué distingue a este ciclo (figura~\ref{fig-ch11-osc-cycles}b). Una
+trayectoria que parte cerca del estado estacionario, en $[\mathrm{X}]=\val{s113-f1-inx}$ e
+$[\mathrm{Y}]=\val{s113-f1-iny}$, se aleja en espiral. Otra que parte muy afuera, en
+$[\mathrm{X}]=\val{s113-f1-outx}$ e $[\mathrm{Y}]=\val{s113-f1-outy}$, se desplaza hacia dentro, y
+en una sola vuelta las dos recorren la misma curva cerrada. Una trayectoria cerrada de este tipo,
+sin ninguna otra curva cerrada a su lado y en torno a la cual se enrollan las trayectorias vecinas,
+es un \term{ciclo límite}. Su tamaño y su período los fijan $[\mathrm{A}]$ y $[\mathrm{B}]$, no el
+punto de partida de la mezcla, y una mezcla perturbada vuelve a él. Esta es la propiedad que le
+falta al modelo de Lotka-Volterra y que necesita un modelo de un oscilador químico.
+
+La forma del lazo vuelve a contar la evolución temporal de la figura~\ref{fig-ch11-osc-euler}a. A lo
+largo de su borde izquierdo, donde $[\mathrm{X}]$ se mantiene baja, el estado sube lentamente a
+medida que Y se acumula. Cerca de lo alto se activa la autocatálisis, y el estado recorre deprisa,
+hacia abajo, el largo borde diagonal mientras X crece a costa de Y. A lo largo del borde inferior,
+X, al que Y ya no alimenta, vuelve a bajar, y empieza la siguiente subida lenta. El mecanismo de la
+reacción de Belousov-Zhabotinsky, más abajo, tiene la misma secuencia temporal, una fase lenta en
+la que se consume bromuro seguida de un cambio brusco autocatalítico, aunque en él el bromuro
+bloquea la autocatálisis, mientras que en el modelo Y la alimenta.
+
+\subsection{La reacción de Belousov-Zhabotinsky}
+
+El oscilador químico mejor estudiado es la \term{reacción de Belousov-Zhabotinsky}, en la que el
+bromato oxida un ácido orgánico en medio fuertemente ácido por acción de un catalizador de iones
+metálicos. Una receta típica mezcla bromato de sodio, un poco de bromuro de sodio y ácido malónico,
+$\mathrm{CH_2(COOH)_2}$, en ácido sulfúrico, y añade el catalizador al final. La ferroína, un
+complejo de hierro, es un catalizador habitual que hace visible el ciclo, porque la ferroína es roja
+y su forma oxidada, la ferriína, es azul. Sin embargo, la ferroína no es un simple indicador, sino
+que participa en la reacción; el mecanismo que sigue está escrito para iones cerio, el catalizador
+de la receta clásica, y la ferroína actúa del mismo modo. El bromato de sodio es un oxidante fuerte
+y la mezcla libera bromo, así que la reacción debe hacerse en una campana de extracción, con
+protección ocular.
+
+Algunas soluciones agitadas de Belousov-Zhabotinsky experimentan cambios de color periódicos, con
+períodos de oscilación que van de segundos a minutos. Si no se agita, una mezcla cambia de color de
+un lugar a otro además de en el tiempo. La agitación mantiene en todo el vial una misma composición,
+así que la mezcla agitada cambia de color en todas partes a la vez. El período depende de la
+temperatura, porque todas las constantes de velocidad del mecanismo cambian con ella
+(sección~\ref{sec-ch10-arrhenius}). Como sus reactivos se consumen lentamente, un sistema cerrado de
+este tipo termina por dejar de oscilar.
+
+\subsection{El bromuro como interruptor del reloj}
+
+El mecanismo que explica estas oscilaciones se conoce como \term{mecanismo FKN}. Lo damos a grandes
+rasgos, con sus etapas inorgánicas numeradas de R1 a R6 y la química orgánica resumida en palabras
+(tabla~\ref{tab-ch11-osc-fkn}). Su especie central es el $\mathrm{HBrO_2}$. Aparte de su
+desproporción (R4), cuya velocidad crece con el cuadrado de su concentración y que, por tanto, solo
+importa cuando el $\mathrm{HBrO_2}$ abunda, tiene dos destinos posibles. Reacciona o bien con el
+bromuro en la etapa R2, que lo elimina, o bien con el bromato en la etapa R5, que inicia su
+producción autocatalítica. El bromuro decide entre los dos, y el mecanismo se divide en tres
+procesos.
+
+\begin{table*}[!tb]
+  \centering
+  \caption{El bromuro decide cuál de dos rutas sigue el $\mathrm{HBrO_2}$. El esquema resume a
+  grandes rasgos el mecanismo FKN. Muestra sus etapas inorgánicas R1 a R6 y la química orgánica del
+  proceso C, resumida como una etapa neta sin constante de velocidad.}
+  \label{tab-ch11-osc-fkn}
+  \tablefont
+  \begin{tabular}{@{}llp{0.38\textwidth}p{0.3\textwidth}@{}}
+    \toprule
+    Proceso & Etapa & Reacción & Qué hace\\
+    \midrule
+    A & R3 & $\mathrm{Br^-}$ ${}+\mathrm{BrO_3^-}$ ${}+2\,\mathrm{H^+}$ ${}\rightleftharpoons\mathrm{HOBr}$ ${}+\mathrm{HBrO_2}$
+      & el bromuro reduce el bromato\\
+    A & R2 & $\mathrm{Br^-}$ ${}+\mathrm{HBrO_2}$ ${}+\mathrm{H^+}$ ${}\rightleftharpoons2\,\mathrm{HOBr}$
+      & el bromuro elimina el $\mathrm{HBrO_2}$\\
+    A & R1 & $\mathrm{Br^-}$ ${}+\mathrm{HOBr}$ ${}+\mathrm{H^+}$ ${}\rightleftharpoons\mathrm{Br_2}$ ${}+\mathrm{H_2O}$
+      & se forma bromo (que después broma el ácido malónico)\\
+    B & R5 & $\mathrm{HBrO_2}$ ${}+\mathrm{BrO_3^-}$ ${}+\mathrm{H^+}$ ${}\rightleftharpoons\mathrm{Br_2O_4}$ ${}+\mathrm{H_2O}$
+      & el $\mathrm{HBrO_2}$ reacciona con el bromato\\
+    B & R5a & $\mathrm{Br_2O_4}$ ${}\rightleftharpoons2\,\mathrm{BrO_2^{\bullet}}$
+      & se forman dos radicales\\
+    B & R6 & $\mathrm{Ce(III)}$ ${}+\mathrm{BrO_2^{\bullet}}$ ${}+\mathrm{H^+}$ ${}\rightleftharpoons\mathrm{Ce(IV)}$ ${}+\mathrm{HBrO_2}$
+      & cada radical oxida el catalizador y se convierte en $\mathrm{HBrO_2}$\\
+    B & R4 & $2\,\mathrm{HBrO_2}$ ${}\rightleftharpoons\mathrm{HOBr}$ ${}+\mathrm{BrO_3^-}$ ${}+\mathrm{H^+}$
+      & limita el crecimiento del $\mathrm{HBrO_2}$\\
+    C & neta & $\mathrm{Ce(IV)}+{}$ácidos malónico y bromomalónico $\longrightarrow\mathrm{Ce(III)}$ ${}+\mathrm{Br^-}+{}$productos
+      & el bromuro reaparece; el catalizador se reduce\\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+Primero, mientras abunda el bromuro, actúa el proceso A, en el que el bromuro reduce el bromato
+(R3) y elimina de inmediato el $\mathrm{HBrO_2}$ así formado (R2). El ácido hipobromoso de ambas
+etapas forma bromo con más bromuro todavía (R1), y el bromo broma el ácido malónico. El efecto neto
+es que el bromuro se consume mientras el $\mathrm{HBrO_2}$ sigue siendo escaso.
+
+Después, una vez que el bromuro ha caído por debajo de un valor crítico, R5 se impone a R2, y el
+proceso B toma el control. Cada $\mathrm{HBrO_2}$ que reacciona con el bromato da
+$\mathrm{Br_2O_4}$, que se escinde en dos radicales $\mathrm{BrO_2^{\bullet}}$ (R5a). Cada radical
+oxida el Ce(III) a Ce(IV), o la ferroína a ferriína en una receta con ferroína, mientras se
+convierte en $\mathrm{HBrO_2}$ (R6). Así, un $\mathrm{HBrO_2}$ da dos, lo que constituye la
+autocatálisis (\ref{prc-ch11-osc-net} suma las etapas), y el catalizador se oxida de golpe mientras
+el color se vuelve azul. Conviene notar que el propio bromato no oxida el catalizador; lo hace el
+radical $\mathrm{BrO_2^{\bullet}}$. El crecimiento del $\mathrm{HBrO_2}$ está limitado por su
+desproporción (R4), y el $\mathrm{HBrO_2}$ creciente consume además el bromuro restante a través de
+R2.
+
+Por último, en el proceso C, el catalizador oxidado oxida el ácido malónico y el ácido
+bromomalónico, y la reacción con el ácido bromomalónico libera bromuro. Esta química orgánica
+implica muchas especies, y la etapa neta de la tabla las representa a todas. A medida que el
+catalizador vuelve a su forma reducida, el color vuelve al rojo, y cuando el bromuro sube por
+encima del valor crítico, el proceso A vuelve a tomar el control. El proceso C es la
+retroalimentación negativa retardada, porque el bromuro reaparece solo después de que el
+catalizador oxidado se haya acumulado y haya reaccionado. El mismo mecanismo explica también el
+retraso antes del primer cambio de color, ya que el proceso A debe consumir primero el bromuro
+añadido con la receta.
+
+\begin{example}{Concentración de bromuro a la que cambia el reloj}
+\label{ex-ch11-osc-crit}
+Una receta con ferroína para una capa fina contiene bromato a \SI{\val{s113-bro3-M}}{\mole\per\litre},
+y las constantes de velocidad actuales de las dos etapas que compiten por el $\mathrm{HBrO_2}$ son
+$k_\mathrm{R2}={\val{s113-kr2-m}\times10^{\val{s113-kr2-e}}}\ \mathrm{L^2\,mol^{-2}\,s^{-1}}$ para
+R2 y $k_\mathrm{R5}=\val{s113-kr5}\ \mathrm{L^2\,mol^{-2}\,s^{-1}}$ para R5, ambas escritas con el
+$\mathrm{H^+}$ como reactivo. Halle la concentración de bromuro a la que las dos etapas son
+igual de rápidas, y compárela con el bromuro añadido al principio,
+\SI{\val{s113-br}}{\milli\mole\per\litre}.
+
+\step{Método} Las leyes de velocidad de R2 y R5 en el mecanismo son de primer orden en cada especie
+de su lado izquierdo, incluido el $\mathrm{H^+}$. Son las leyes de velocidad ajustadas a los datos
+cinéticos, no leídas en las ecuaciones como en una etapa elemental. Iguale las dos velocidades y
+despeje $[\mathrm{Br^-}]$.
+
+\step{Resolución} Las velocidades de R2 y R5 son
+$k_\mathrm{R2}[\mathrm{Br^-}][\mathrm{HBrO_2}][\mathrm{H^+}]$ y
+$k_\mathrm{R5}[\mathrm{BrO_3^-}][\mathrm{HBrO_2}][\mathrm{H^+}]$. Son iguales cuando
+$k_\mathrm{R2}[\mathrm{Br^-}]=k_\mathrm{R5}[\mathrm{BrO_3^-}]$, porque los factores
+$[\mathrm{HBrO_2}]$ y $[\mathrm{H^+}]$ aparecen una vez en cada velocidad y se cancelan. Esto define
+la \term{concentración crítica de bromuro},
+\begin{equation}
+  [\mathrm{Br^-}]_\mathrm{crit}=\frac{k_\mathrm{R5}[\mathrm{BrO_3^-}]}{k_\mathrm{R2}}.
+  \label{eq-ch11-osc-crit}
+\end{equation}
+Con $[\mathrm{BrO_3^-}]=\SI{\val{s113-bro3-M}}{\mole\per\litre}$, el numerador es
+$k_\mathrm{R5}[\mathrm{BrO_3^-}]=\val{s113-ex-num}\ \mathrm{L\,mol^{-1}\,s^{-1}}$, y
+\begin{eqchain*}
+  [\mathrm{Br^-}]_\mathrm{crit}&=\frac{\val{s113-ex-num}\ \mathrm{L\,mol^{-1}\,s^{-1}}}
+  {{\val{s113-kr2-m}\times10^{\val{s113-kr2-e}}}\ \mathrm{L^2\,mol^{-2}\,s^{-1}}}\eqbreak
+  &={\val{s113-crit-m}\times10^{\val{s113-crit-e}}}\ \mathrm{mol\,L^{-1}},
+\end{eqchain*}
+con la única cifra significativa de $k_\mathrm{R2}$. Las unidades se reducen a
+$\mathrm{mol\,L^{-1}}$, como exige una concentración.
+
+El bromuro añadido al principio, \SI{\val{s113-br}}{\milli\mole\per\litre}, es aproximadamente
+${\val{s113-ratio-br-m}\times10^{\val{s113-ratio-br-e}}}$ veces esa concentración, por lo que el
+proceso A debe consumir casi todo antes de la primera oscilación. La igualdad de las velocidades
+marca un cambio brusco y no un desplazamiento gradual, porque cada suceso R5, seguido de R5a y de
+dos R6, convierte un $\mathrm{HBrO_2}$ en dos, mientras que cada suceso R2 elimina uno. Por debajo
+de $[\mathrm{Br^-}]_\mathrm{crit}$, donde R5 es la más rápida, el $\mathrm{HBrO_2}$ se multiplica,
+por tanto; por encima, donde R2 es la más rápida, se extingue y la autocatálisis queda suprimida.
+El resultado compara dos velocidades que compiten y no necesita ninguna suposición de estado
+estacionario.
+
+\medskip
+\step{Ahora usted} ¿Cuánto vale $[\mathrm{Br^-}]_\mathrm{crit}$ en una receta con la mitad de
+bromato? [Resultado: ${\val{s113-yt-crit-m}\times10^{\val{s113-yt-crit-e}}}\ \mathrm{mol\,L^{-1}}$]
+\end{example}
+
+El mecanismo FKN completo tiene más especies y etapas de las que pueden seguirse a mano. Lo esencial
+se conserva en el \term{Oregonator}, un modelo reducido con tres variables, el $\mathrm{HBrO_2}$,
+el bromuro y el catalizador oxidado. En él, el bromato y el ácido orgánico se mantienen constantes,
+y el proceso C se agrupa en una sola etapa con un factor ajustable para el bromuro que libera. En el
+lenguaje de los modelos anteriores, el $\mathrm{HBrO_2}$ desempeña el papel del autocatalizador X,
+el bromuro es el inhibidor que lo elimina, y el catalizador oxidado lleva la retroalimentación
+retardada. Integrado numéricamente, el Oregonator reproduce las oscilaciones y el cambio brusco a la
+concentración crítica de bromuro. Es un modelo del mecanismo, construido para captar ese cambio
+brusco, y no el mecanismo mismo.
+
+\subsection{Ondas en una capa fina}
+
+En una capa fina sin agitar de la misma mezcla (figura~\ref{fig-ch11-osc-dish}), la oxidación no se
+produce en todas partes a la vez. Empieza en unos pocos puntos y se extiende hacia fuera como un
+frente azul, porque el autocatalizador formado en una región se difunde a la siguiente, donde
+vuelve a desencadenar la autocatálisis. Los frentes que parten una y otra vez de un mismo punto
+forman anillos concéntricos, un \term{patrón de diana} (también ondas concéntricas). Un frente roto
+se enrolla en cada extremo libre formando una \term{onda espiral} que gira y que sigue emitiendo
+frentes nuevos alrededor de su centro, y por eso un frente roto da un par de espirales que giran
+en sentidos opuestos. Detrás de cada frente, el medio necesita tiempo para recuperarse, a medida que
+vuelve el bromuro y se reduce el catalizador, antes de que pueda pasar el frente siguiente. Por eso,
+dos frentes que se encuentran se aniquilan en lugar de atravesarse, a diferencia de las ondas en el
+agua.
+
+\begin{figure}[!tb]
+  \centering
+  \figphoto{bz_dish_steinbock_lab_2026.jpg}{Placa de Petri con la reacción de Belousov-Zhabotinsky:
+  anillos pálidos que se extienden como patrones de diana concéntricos en una solución de color rojo
+  anaranjado.}{Una placa de Petri redonda de vidrio fotografiada desde arriba sobre un fondo blanco,
+  llena con una capa fina de líquido de color rojo anaranjado. Unas bandas pálidas, de un blanco
+  azulado, recorren la capa formando anillos. Cerca del centro, varios anillos concéntricos rodean
+  una pequeña fuente, como una diana. Otros conjuntos más amplios de anillos curvos proceden de
+  fuentes situadas cerca del borde superior y abajo a la derecha, y donde se encuentran dos sistemas
+  de anillos, las bandas se unen a lo largo de costuras nítidas en lugar de cruzarse. Abajo a la
+  izquierda, una zona amplia no tiene bandas, y un pequeño disco pálido cerca del borde inferior
+  marca un frente que acaba de empezar. Pequeñas burbujas de aire salpican la capa, y las letras en
+  relieve de la placa, “\en{PYREX USA}” y “\en{BOTTOM}”, se ven invertidas a lo largo de la parte
+  inferior del borde.}
+  \caption{En una capa fina sin agitar de la reacción de Belousov-Zhabotinsky, los frentes de
+  oxidación se extienden desde unos pocos centros como anillos concéntricos. Las bandas pálidas son
+  frentes en los que la ferroína se ha oxidado a ferriína azul; el fondo rojo es la ferroína
+  reducida. Los frentes que se encuentran se aniquilan, y por eso los sistemas de anillos se unen
+  a lo largo de costuras nítidas. La receta lleva ácido sulfúrico
+  \SI{\val{s113-dish-h2so4}}{\mole\per\litre}, bromato de sodio
+  \SI{\val{s113-dish-bro3}}{\mole\per\litre}, bromuro de sodio
+  \SI{\val{s113-dish-br}}{\milli\mole\per\litre}, ácido malónico
+  \SI{\val{s113-dish-ma}}{\mole\per\litre} y ferroína
+  \SI{\val{s113-dish-ferroin}}{\milli\mole\per\litre} (concentraciones iniciales). Se usan
+  \SI{\val{s113-dish-vol}}{\milli\litre} en una placa de \SI{\val{s113-dish-diam}}{\centi\metre} de
+  diámetro.}
+  \label{fig-ch11-osc-dish}
+\end{figure}
+

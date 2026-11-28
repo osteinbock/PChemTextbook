@@ -1,0 +1,103 @@
+{
+  "checker": "build",
+  "section": "17.1",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "checks_run": {
+    "print_freshness": "book_print.pdf 2026-11-14 22:34 is newer than every section input (ch17_01*.tex 22:21 and earlier, compute/out/ch17_01.tex and figures 21:56); only the style files (23:08, \\vect macro) are newer, which needs no rebuild. Not rebuilt.",
+    "verapdf": "PASS ...\\b171_book_print.pdf ua2 (veraPDF 1.30.4, copy of SB\\book_print.pdf)",
+    "print_log": "no undefined references; no overfull box from the section (the two overfull boxes are the ch19/ch20 opener stubs); two underfull lines in the section (badness 1762, 4048), harmless",
+    "column_gaps": "python -I tools/column_gaps.py sandboxes/s171/book_print.pdf --pages 13-18: 0 column(s) with a gap over 10% of the text height",
+    "box_titles": "Derivation 17.1 (p. 8, right column), Common misconception (p. 9 foot, continues to p. 10 with eight lines on p. 9) and Example 17.1 (top of p. 11) all start with body text under the title; no title alone at a column foot",
+    "si_comma_check": "python -I tools/si_comma_check.py sandboxes/s171: 0 hit(s)",
+    "vectors": "no \\boldsymbol, \\mathbf, \\bm, \\vect or Unicode mathematical bold letters in ch17_01.tex, _practice.tex, _solutions.tex, compute script or compute/out (the section uses no vectors)",
+    "html_build": "build_html.ps1 rerun 2026-11-15 after the T1 fontenc change: Conversion complete: No obvious problems; Ch17.S1.html h1: 1, box titles: 3, leftovers: 0",
+    "html_text_chars": "Ch17.S1.html, Ch17.html, Ch17.Sx1/Sx2.html, the solutions and index pages: 0 em dashes, 0 inverted marks, 0 curly double quotes, 0 stray | < > \" in text outside math; both alt texts free of them (146 and 154 characters)",
+    "split_equations": "every align line split for 320 px (Hamiltonian, Eq. 17.2, the Derivation's two splits, E_h, Example 17.1's two splits) checked in the HTML alttext against the source: every factor kept",
+    "table": "Table 17.1 has a marked header row with text in every header cell, row headers per line, numeric cells class num and right-aligned",
+    "axe": "audit_all.js, FILTER /^(Ch17\\.S1|Ch17|Ch17\\.Sx\\d+|Chx\\d+(\\.Sx\\d+)?|idx)\\.html$/: 19 pages, 76 runs, 0 violations; overflow at 320 px only Chx1.html (known front-matter page, ignored)",
+    "figures": "both figures inspected in PDF (300-900 dpi) and SVG (headless Edge); fonts Arial TrueType embedded, text kept as text in SVG; palette and dash patterns follow figures_and_accessibility.md section 3; CSVs present and shown in the HTML details with long descriptions"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s171/compute/ch17/ch17_01.py",
+      "line": 389,
+      "quote": "ax.text(3.15, -9.3, r\"$l$ = 0 (Coulomb term)\", color=GARNET, ha=\"left\", va=\"center\")",
+      "problem": "In Figure 17.1 (PDF and SVG) the label \"l = 0 (Coulomb term)\" starts against the solid garnet curve (the italic l nearly touches it) and sits on the bottom axis, where the inward ticks at 3, 6 and 9 run into the letters and the closing parenthesis. Rendered at 900 dpi the gaps are a fraction of a point.",
+      "rule": "figures_and_accessibility.md section 3 (labels must not overlap curves, each other or the axes)",
+      "suggested_fix": "Move the label up and right, for example to the open area near r = 9-10 a0, V = -4 to -5 eV just under the solid curve, or raise it clear of the ticks (y about -8.6) and start it at x about 3.5.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s171/compute/ch17/ch17_01.py",
+      "line": 474,
+      "quote": "bx.text(lim[1] - 4, 0.5, \"Lyman\", color=GARNET, ha=\"right\", va=\"center\")\nbx.text(lim[2] - 4, 0.5, \"Balmer\", color=BLUE, ha=\"right\", va=\"center\")",
+      "problem": "In Figure 17.2(b) the labels \"Lyman\" and \"Balmer\" end against the first line of their clusters (the series limits at 91.2 and 364.7 nm); at print size the gap is about 0.2-0.4 pt, so the n of \"Lyman\" and the r of \"Balmer\" read as touching the lines (PDF and SVG).",
+      "rule": "figures_and_accessibility.md section 3 (labels must not overlap curves)",
+      "suggested_fix": "Increase the offset from 4 nm to about 12-15 nm (lim[1] - 14, lim[2] - 14).",
+      "confidence": "medium"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s171/compute/ch17/ch17_01.py",
+      "line": 443,
+      "quote": "ax.text(0.82, 0.18, r\"$n$ = 5, 6, … ∞\", ha=\"left\", va=\"bottom\")",
+      "problem": "In Figure 17.2(a) the label \"n = 4\" stands beside the middle of the three closely spaced top lines (n = 5) rather than the lowest (n = 4), and \"n = 5, 6, … ∞\" stands beside the dotted zero line, so a reader can take the dotted line for n = 5 and the n = 5 line for n = 4.",
+      "rule": "figures_and_accessibility.md section 3 (look at the rendered image; labels next to what they name)",
+      "suggested_fix": "Align \"n = 4\" with its line (LAB_DY[4] = 0 or slightly negative), label the group \"n = 5, 6, …\" next to the two lines above it, and label the dotted line separately (\"n = ∞\" or \"ionization limit\").",
+      "confidence": "medium"
+    },
+    {
+      "id": "B4",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s171/compute/ch17/ch17_01.py",
+      "line": 404,
+      "quote": "w.writerow([\"r/a0\", \"V_eff, l = 0 (Coulomb term)/eV\", \"V_eff, l = 1/eV\", \"V_eff, l = 2/eV\",",
+      "problem": "The CSV headers become the header row of the HTML data table under Figure 17.1, where \"V_eff\" prints and is read aloud with a literal underscore; 78 of the 79 CSVs in book/figures avoid underscores in headers.",
+      "rule": "figures_and_accessibility.md section 5 (long description and data table as literal text)",
+      "suggested_fix": "Use plain headers such as \"Effective potential, l = 0 (Coulomb term)/eV\", \"Effective potential, l = 1/eV\", and \"Distance r/a0\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "B5",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s171/compute/out/ch17_01.tex",
+      "line": 157,
+      "quote": "the vertical axis the effective potential in electronvolts, from −10 to 6; ... The solid curve for l = 0 is the Coulomb term alone: it is −27.2 electronvolts at one Bohr radius",
+      "problem": "The long description of Figure 17.1 gives a value of the l = 0 curve (−27.2 eV at one Bohr radius) that lies outside the plotted range it has just stated, without saying so; a nonvisual reader cannot tell that the curve leaves the bottom of the plot at about 2.7 Bohr radii.",
+      "rule": "figures_and_accessibility.md section 5 (long description: what a sighted reader takes from the figure)",
+      "suggested_fix": "Say that the solid curve enters the plot from below at about 2.7 Bohr radii (script value) and mention the −27.2 eV at one Bohr radius as below the plotted range, or drop it.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B6",
+      "category": "style",
+      "severity": "suggestion",
+      "file": "sandboxes/s171/src/ch17_01.tex",
+      "line": 326,
+      "quote": "and the first \\val{s171-f2-nvis} of them lie in the visible range",
+      "problem": "Outside my categories: prints \"the first 7 of them\" in the text and in the long description of Figure 17.2; numbers one to nine without a unit are spelled out. Because the count comes from the script, the fix belongs there.",
+      "rule": "style_guide.md section 7 (spell out one to nine)",
+      "suggested_fix": "Have the script also write the count as a word (for example a key s171-f2-nvis-word = \"seven\") and use it in the text and the long description.",
+      "confidence": "medium"
+    }
+  ]
+}

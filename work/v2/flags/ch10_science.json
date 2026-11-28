@@ -1,0 +1,43 @@
+{
+  "checker": "science",
+  "section": "Chapter 10 (version 2 diff, sandbox sandboxes/v2c10)",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06",
+    "spec/voice_textbook.md": "b3ccdfd48e042615",
+    "spec/style_guide.md": "05672ad60e3a7705",
+    "spec/formatting.md": "cac7f46d71128147",
+    "spec/notation.md": "9dbec84246290b16",
+    "spec/figures_and_accessibility.md": "f0953a02d23e0c7a",
+    "agents/checker_science.md": "7fd4ff72a944d016",
+    "work/v2/prompts/checkers.md": "4210bccad23f3099",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05",
+    "work/v2/decisions.md": "874794a355cf865b"
+  },
+  "notes": "Read in full: CLAUDE.md, the five rule files, process_diary_v2.md, decisions.md, checkers.md, common.md, checker_science.md, flag_schema.json, the Chapter 10 changelog, triage and letter. Diffed all 17 ch10 source files and the five compute scripts against v1.0. Reran ch10_01..05.py in a scratch copy (python -I): all five compute/out files identical to the sandbox's. Re-derived independently: C10.14(c) induction integral k[t-(1-e^-st)/s] (0.0299% product, 0.0900% in A*, 0.120% fall); C10.4 exact/pseudo ratio ln(2-r)/((1-r)ln2) and 40.52 s; P10.11 52 s; C10.6(c) 8.62-7.45 h; P10.22(b) slope -1.70615, m x1 -4.948, ln A -26.957, Ea 14.2 kJ/mol; Example 10.4 Your turn 1741 K and 1.2%; Mo-99 three-figure prose (ln 11.0/0.105 h-1 = 22.8 h); C10.13(c) log10(1.0836) = 0.035 and the four IUPAC reliabilities 0.2, 0.3, 0.10, 0.2 in the registry; np.polyfit w = k/u gives weights (k/u)^2, the inverse variance of ln k (PC-812 wording correct); van 't Hoff in solution gives Ea,f - Ea,r = DrH (PC-727); HBr high-[HBr] limit; C10.9 true-error ratios 2.64, 2.22, 2.08 (PC-241 wording correct); zero-order half-lives halve (PC-115); both D47 conceptual answers; Fig. 10.7 rendered (both marker sets visible) and the Fig. 10.9 CSV error-bar ends match the plotted asymmetric bars. No sign, derivation or limiting-case error found in the changes; no untraced change found.",
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c10/src/ch10_03.tex",
+      "line": 384,
+      "quote": "at a nearly fixed ratio,\n$k_1/(k_2-k_1)=\\val{s103-ratio-inf}$ times the fraction of decays that feed it",
+      "problem": "The PC-668 fix appends \"times the fraction\" after an equation, so the line reads as k1/(k2 - k1) = 0.100 x (fraction), which is false: k1/(k2 - k1) is 0.100 itself, and the ratio [B]/[A] is 0.100 times the fraction. A student reading the math piece literally learns a wrong equation.",
+      "rule": "agents/checker_science.md (true as stated)",
+      "suggested_fix": "\"at a nearly fixed ratio, the fraction of decays that feed it times $k_1/(k_2-k_1)=\\val{s103-ratio-inf}$, and the two curves ...\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c10/src/ch10_05_solutions.tex",
+      "line": 151,
+      "quote": "Their largest disagreement, \\val{s105-as-diff}\\%, is\n\\val{s105-as-dlog} in $\\log_{10}k$",
+      "problem": "The 8.4% disagreement is between two values of the equilibrium constant K_c (from the high- and low-pressure limits), so 0.035 is a difference in log10 K_c, not in log10 k. The comparison with the reliabilities of log10 k is still valid (each log K_c carries at least the larger of its two limits' uncertainties), so the conclusion stands.",
+      "rule": "agents/checker_science.md (true as stated)",
+      "suggested_fix": "\"is \\val{s105-as-dlog} in $\\log_{10}K_\\mathrm{c}$, well within the reliability that the evaluation states for the four limits ..., $\\pm0.1$ to $\\pm0.3$ in $\\log_{10}k$.\"",
+      "confidence": "high"
+    }
+  ]
+}

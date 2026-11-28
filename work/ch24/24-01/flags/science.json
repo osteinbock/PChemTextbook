@@ -1,0 +1,98 @@
+{
+  "checker": "science",
+  "section": "24.1",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "ce643c2e2a1f3d7fb138af2f83e542e657ff2ce9bf6ff0e6479558d3bc666009",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch24/24-01/packet.md": "ce297ba38b7d726f1e5a086954aa1cd0b5db15f153308585bf2412b3c022cf92",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d",
+    "work/prompts/writer_part4_2026-11-15.md": "040b27882461ce4ed95f93b27db9a87db369a9d8e99287474ef47876502d2ff1"
+  },
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s241/src/ch24_01.tex",
+      "line": 284,
+      "quote": "The approximation of the Math note holds as long as $x$ stays well below 1; in the \\SI{\\val{s241-B}}{\\tesla} magnet its error reaches \\val{s241-c1-pct}\\% only at \\SI{\\val{s241-c1-T}}{\\kelvin} (\\ref{chl-ch24-nuc-exact}).",
+      "problem": "The 55.4 mK is where the combined result x/2 (Eq. 24.5) falls 1% short of tanh(x/2), as C24.1 computes. The Math note's approximation alone, e^{-x} ~ 1 - x in N_alpha - N_beta ~ N_alpha x, has a relative error of about x/2 and reaches 1% already at x = 0.02, about 0.96 K at 9.40 T; its first-order error is cancelled by the second approximation N_alpha ~ N/2 (the exact result differs from x/2 only by x^2/12). A student checking 'its error' against the Math note gets a temperature 17 times higher.",
+      "suggested_fix": "Make Eq. 24.5 the subject: \"Eq.~\\ref{eq-ch24-nuc-excess} holds as long as $x$ stays well below 1; in the 9.40 T magnet its error reaches 1% only at 0.0554 K (C24.1).\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s241/src/ch24_01.tex",
+      "line": 139,
+      "quote": "A photon carries one unit of angular momentum, so a single photon changes $m_I$ by one, $\\Delta m_I=\\pm1$, as in the selection rule of Section~\\ref{sec-ch17-spin}.",
+      "problem": "One unit of angular momentum allows a change of at most one, including zero; 17.3 says exactly this (\"can change by one or stay the same\") and removes the zero with parity, which does not apply to an NMR (magnetic-dipole) transition. Here Delta m_I = 0 is excluded for a different reason: m_I alone labels the levels, so no change in m_I means no transition. Also 17.3's rule concerns l, not a component quantum number. As written the inference does not follow, and a student comparing with 17.3 sees a contradiction.",
+      "suggested_fix": "\"A photon carries one unit of angular momentum, so a single photon can change $m_I$ by at most one; since $m_I$ alone labels the levels, a transition needs $\\Delta m_I=\\pm1$.\" Drop or soften \"as in the selection rule of Section 17.3\" (for example \"by the argument of Section 17.3\").",
+      "confidence": "medium"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s241/src/ch24_01.tex",
+      "line": 90,
+      "quote": "The electrons of a molecule shift each frequency by a few parts per million (Section~\\ref{sec-ch24-shifts}).",
+      "problem": "The table's frequencies are those of bare nuclei (IAEA bare-nucleus moments, CODATA bare gamma_p). The electrons shift them by more than a few ppm: the registry's own water shielding for the proton is 25.67 ppm (constants.gamma_p_shielded, work/ch23/registry_values.md), and 13C, 19F and 31P shieldings and shift ranges run to hundreds of ppm, enough to change the fourth figure of the 19F entry. 'A few ppm' describes the spread of 1H chemical shifts, not the shift from the tabulated value of every nucleus.",
+      "suggested_fix": "\"The electrons of a molecule shift each frequency slightly, by parts per million to a few hundred parts per million depending on the nucleus (Section 24.2).\" or simply \"shift each frequency slightly (Section 24.2).\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s241/src/ch24_01.tex",
+      "line": 240,
+      "quote": "Bloch's group detected the precession itself, in Purcell's later words ``the precession of the magnetic nuclei in a drop of water.''",
+      "problem": "The registry does not support this as a quotation. history.first-nmr-signals-1946 holds the wording only in its free-text note, not in statement or exact_wording (exact_wording holds only the prize motivation), and the same note says the papers were not read, 'so the samples and institutions are not stated here'. The sentence nonetheless implies that Bloch's 1946 sample was water. The words do appear to be real (a web search places them in the opening of Purcell's Nobel lecture, December 11, 1952; nobelprize.org refused a direct fetch, so I could not read the page), but there Purcell says that Bloch 'has told you how one can detect' the precession, i.e. he refers to Bloch's lecture of the same day, not reporting what the 1946 group measured. The book's rule (style_guide.md §10; figures_and_accessibility.md §1a) requires historical statements next to a look back to carry a checked source in the history entry.",
+      "rule": "style_guide.md §10; figures_and_accessibility.md §1a",
+      "suggested_fix": "Either drop the quotation clause (\"Bloch's group detected the precession itself.\"), or have the registry agent read the lecture, record the full opening sentence in exact_wording with the lecture as a source, and attribute it accurately, for example \"Purcell later opened his Nobel lecture by recalling how one can detect 'the precession of the magnetic nuclei in a drop of water.'\" and do not imply the 1946 sample unless the registry states it.",
+      "confidence": "high"
+    },
+    {
+      "id": "S5",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s241/src/ch24_01.tex",
+      "line": 41,
+      "quote": "which suggests that protons and neutrons pair their spins much as two electrons do in one orbital.",
+      "problem": "Read literally, this says a proton pairs with a neutron; in even-even nuclei protons pair with protons and neutrons with neutrons. A student who reads it as proton-neutron pairing finds the deuteron (one of each, I = 1 in the same paragraph) a counterexample.",
+      "suggested_fix": "\"which suggests that protons pair their spins with protons, and neutrons with neutrons, much as two electrons do in one orbital.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s241/src/ch24_01.tex",
+      "line": 352,
+      "quote": "Only the small surplus along the field survives, as a net moment of the whole sample along $\\vect{B}_0$, and this net moment is what an NMR instrument detects.",
+      "problem": "The coil does not detect a static moment along B0; it detects a precessing (transverse) moment once radio waves tip the net moment away from the field, or the energy absorbed in proportion to the excess. The net moment along the field is the source of the signal, not what is detected. The packet suggested this wording, so this is a suggestion only.",
+      "suggested_fix": "\"... and this net moment is the source of the signal that an NMR instrument detects.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S7",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s241/src/ch24_01.tex",
+      "line": 281,
+      "quote": "For green light of \\SI{\\val{s241-vis-nm}}{\\nano\\metre}, by contrast,",
+      "problem": "500 nm lies at the blue-green (cyan) boundary; 'green' usually means about 520-565 nm. The number is right.",
+      "suggested_fix": "\"For blue-green light of 500 nm\" or \"For visible light of 500 nm\".",
+      "confidence": "low"
+    }
+  ]
+}

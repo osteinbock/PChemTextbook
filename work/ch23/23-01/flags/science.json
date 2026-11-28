@@ -1,0 +1,184 @@
+{
+  "checker": "science",
+  "section": "23.1",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "ce643c2e2a1f3d7fb138af2f83e542e657ff2ce9bf6ff0e6479558d3bc666009",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb"
+  },
+  "notes": "Re-derived independently: Eq. fc00 (overlap of two equal-width displaced Gaussians, squared, exp(-mu omega dRe^2/2 hbar)); the Poisson progression of the Challenge (sum 1, peak at floor(s) = 25, 0.078); every Worked-example and solution chain (N2+ 0.408 -> 0.66; I2 25.9 -> 5.6e-12; A<-X 0.784 -> 0.46; I2 with B frequency 15.2 -> 2.5e-7, ratio 4.5e4; Ru(bpy)3 photon 4.395e-19 J, 2.74 eV, 264.7 kJ/mol); a separate Morse grid calculation for I2 B<-X (scratch s231sci_fc.py: v'peak 32, 0.0317, 528 nm, landing level 37, bound share 0.935, 0-0 at 635.9 nm); O2 energies 0.982 and 1.64 eV equal 19.3's printed keys. Term symbols of N2, O2 (three states), O2+ (2Pi_g), B2 (3Sigma_g-), C2 (3Pi_u) and every selection-rule verdict in the text and P/C items are right. O2 a <- X does break three electric-dipole rules (Delta S = 1, g -> g, Delta Lambda = 2); the packet's 'two' was the error, and b <- X also breaks three (spin, g -> g, Sigma- -> Sigma+). Citations into 14.2, 14.3, 15.1, 15.3, 16.1, 17.3, 18.4, 19.1, 19.2, 19.3, 20.1, 20.2, 0.1, 0.3 checked against the book source; 21.3 (draft) delivers 'forbidden bands still appear weakly'; 22.1's packet delivers collision broadening in a clause. Figures 1 and 2 rendered and compared with captions and long descriptions.",
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "error",
+      "file": "sandboxes/s231/src/ch23_01.tex",
+      "line": 191,
+      "quote": "The maximum lies a few levels below the level reached by the vertical line, because the largest lobe of each upper wavefunction lies just inside its turning point.",
+      "problem": "The stated reason predicts the opposite shift. A lobe that lies just inside (at larger R than) the inner turning point sits at R_e'' only for a level whose turning point lies at smaller R, that is higher on the wall, so the argument puts the maximum above v' = 37, not below it. In the Morse model the inner lobe of v' = 32 is at 270 pm and even v' = 40 has it at 268 pm, and the largest lobe of a Morse wavefunction is the outer one, not the inner one. The real cause of the downward shift is that the inner wall steepens toward short R (and the levels crowd), so the half of the ground-state bell at short R is spread over more levels than the half at long R; a reflection estimate gives v' = 31, close to the computed 32.",
+      "rule": "checker_science.md: every physical statement true as stated",
+      "suggested_fix": "Delete the because-clause, or replace it: \"The maximum lies a few levels below the level reached by the vertical line, because the inner wall grows steeper toward short distances, so the part of the ground-state bell at shorter R spreads its share over many more levels than the part at longer R.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "error",
+      "file": "sandboxes/s231/src/ch23_01.tex",
+      "line": 116,
+      "quote": "A vibration that moves the central atom off center destroys the inversion symmetry, so that a g state acquires a little u character and the forbidden transition borrows some intensity. ... Benzene's weakest band (Section~\\ref{sec-ch16-ring}) is forbidden by the symmetry of the ring and owes its molar absorption coefficient of only $\\val{s231-tab-bz-eps}\\ \\mathrm{L\\,mol^{-1}\\,cm^{-1}}$ to such vibrations.",
+      "problem": "Benzene's 255 nm band (1B2u <- 1A1g) is not a g -> g band: it already goes g -> u and is forbidden only because B2u is not the species of x, y or z in D6h. It gains intensity from an e2g ring vibration, which is gerade and keeps the center of inversion. Benzene has no central atom, so 'such vibrations' (ones that move a central atom off center and remove the inversion center) teaches the wrong mechanism for the book's one vibronic example.",
+      "rule": "checker_science.md: every statement true as stated",
+      "suggested_fix": "State the general mechanism first and the inversion case as one instance: \"A vibration of the right symmetry distorts the molecule so that the forbidden state takes on a little of the character of an allowed one, and the transition borrows some intensity; in a complex with a center of inversion, a vibration that moves the central atom off center lets a g state acquire a little u character.\" Then keep benzene with \"to vibrations that distort the ring\".",
+      "confidence": "high"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s231/src/ch23_01.tex",
+      "line": 76,
+      "quote": "The ground state is X, and excited states with its multiplicity are A, B, C, \\ldots{} in order of energy. States of the other multiplicity are a, b, c, \\ldots{} in the same way.",
+      "problem": "Stated as a rule, this is contradicted two pages later by the section's own main example: iodine's B state is a triplet (the text says so at line 113-114) above a singlet X, yet it carries a capital letter. In heavy molecules spin is not a good quantum number and the letters are historical; the letters are also not always in energy order. A student applying the rule will read 'B <- X' of I2 as a same-multiplicity band.",
+      "suggested_fix": "\"... are usually A, B, C, ... roughly in order of energy ... The letters are historical, and in heavy molecules such as iodine, whose B state is a triplet, they do not follow this pattern.\" (or one clause at line 113: \"despite its capital letter\").",
+      "confidence": "high"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s231/src/ch23_01.tex",
+      "line": 309,
+      "quote": "The two orbitals overlap strongly, the transition dipole is large, and these bands are the strongest in Table~\\ref{tab-ch23-ele-chromo}",
+      "problem": "A pi and a pi* orbital of the same molecule are orthogonal, so their overlap integral is zero; the Math note two pages earlier has just taught that orthogonal functions have zero overlap and that a squared overlap sets intensity. What makes the transition dipole large is that both orbitals occupy the same region of space along the chain, so the product of the two orbitals, weighted by position, is large. The same wording recurs for n -> pi* (line 319, 'overlaps it little'), where the two orbitals are also orthogonal in any case.",
+      "suggested_fix": "\"The two orbitals occupy the same atoms, so the electron's charge shifts along the whole chain and the transition dipole is large\"; for n -> pi*: \"lies in the nodal plane of the pi* orbital, so the two share little space and the transition dipole is small\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "S5",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s231/src/ch23_01.tex",
+      "line": 310,
+      "quote": "the transition dipole is large, and these bands are the strongest in Table~\\ref{tab-ch23-ele-chromo}",
+      "problem": "Table 1 also lists benzene's symmetry-forbidden pi -> pi* band at 210 L mol-1 cm-1, one of the weakest rows. 'These bands' (all pi -> pi* bands) are not the strongest; only the allowed ones are.",
+      "suggested_fix": "\"... and allowed pi -> pi* bands are the strongest in Table ...\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s231/src/ch23_01_solutions.tex",
+      "line": 112,
+      "quote": "Its upper well has its own, lower frequency, and its levels crowd together toward the top, so more levels fit below the energy that the vertical transition reaches, and the maximum moves to a higher $v'$.",
+      "problem": "A lower upper-state frequency alone moves the maximum down, not up: in the harmonic model the vertical energy above the upper minimum is (1/2) mu omega'^2 (Delta R_e)^2 and the number of levels below it is s = mu omega' (Delta R_e)^2/2 hbar, proportional to omega'. P23 (prc-ch23-ele-i2b) itself gives s = 15.2 with the B frequency, so a student who reads both will find the explanation contradicted. What moves the Morse maximum up is the steep inner Morse wall, which puts the vertical landing 3600 cm-1 above the B minimum (a parabola with B's frequency gives 1900 cm-1), together with the crowding of the levels.",
+      "suggested_fix": "\"The inner wall of the Morse curve rises more steeply than a parabola with the B state's frequency, so the vertical transition lands higher, and the Morse levels crowd together toward the top, so more levels lie below the landing energy and the maximum moves to a higher v'.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S7",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s231/src/ch23_01_practice.tex",
+      "line": 43,
+      "quote": "$\\psi''=(a/\\pi)^{1/4}\\mathrm{e}^{-ax^2/2}$ and $\\psi'=(a/\\pi)^{1/4}\\mathrm{e}^{-a(x-d)^2/2}$, with $a=\\mu\\omega/\\hbar$ as in Eq.~\\ref{eq-ch15-osc-psi0}",
+      "problem": "Section 15.3 already defines a constant a for this Gaussian, a = mu omega/2 hbar with psi = e^{-a x^2} (Derivation 15.x, lines 205-259 of ch15_03.tex); Eq. 15.x itself contains no a. Here the same letter is mu omega/hbar, twice 15.3's value, and 'as in Eq.' invites the student to use 15.3's a, which halves the exponent of Eq. fc00. The same mu omega/hbar is also printed in the Worked example and the solution of P (i2b).",
+      "suggested_fix": "Use 15.3's convention, psi'' = (2a/pi)^{1/4} e^{-a x^2} with a = mu omega/2 hbar, so that the result is e^{-a d^2}; or keep the forms and write \"with a = mu omega/hbar (twice the constant a of Derivation 15.x)\".",
+      "confidence": "high"
+    },
+    {
+      "id": "S8",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s231/src/ch23_01.tex",
+      "line": 148,
+      "quote": "Computed from stored spectroscopic constants with curves of the Morse form.",
+      "problem": "A Morse curve built from omega_e and omega_e x_e alone has the depth omega_e^2/4 omega_e x_e, which for iodine's X state is 2.32 eV, while the registry's formation enthalpies give D_0 = 148.8 kJ/mol = 1.54 eV. Panel (a) therefore draws the X curve still rising past 2.1 eV at 480 pm, about half again too deep, and the two curves approach each other at large R far more than they do (the B limit lies 0.94 eV above the X limit). The region near the two minima, which carries the figure's message, is fine; the caption gives no warning that the rest is not.",
+      "suggested_fix": "Cut panel (a) at about 380 pm, or add to the caption: \"The Morse form reproduces the levels near the bottom of each well, not the depth of the wells.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S9",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s231/src/ch23_01.tex",
+      "line": 184,
+      "quote": "If the upper curve is displaced, the ground state's bell overlaps many upper levels at once. The band then spreads into a \\term{vibrational progression}, ... whose strongest member lies well above the 0--0 line.",
+      "problem": "Any displacement is not enough: N2+ in the Worked example is displaced by 4.2 pm and its strongest line is still the 0-0 line (0.66). The statement needs 'far' (a displacement large compared with the width of the ground-state bell).",
+      "suggested_fix": "\"If the upper curve is displaced by more than the width of the ground state's bell, ...\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S10",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s231/src/ch23_01.tex",
+      "line": 87,
+      "quote": "For a diatomic molecule the result is four rules, each the molecular form of a rule we already know.",
+      "problem": "The fourth rule (Sigma+ <-> Sigma+, Sigma- <-> Sigma-) has no atomic counterpart in Chapters 17-18; the sentence claims it does.",
+      "suggested_fix": "\"... four rules, three of them the molecular forms of rules we already know.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S11",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s231/src/ch23_01.tex",
+      "line": 97,
+      "quote": "For a molecule or complex ion with a center of inversion, the parity rule carries a name of its own, the \\term{Laporte rule}",
+      "problem": "Laporte stated the rule for atomic spectra (1924); it is the parity rule itself, which 17.3 taught without the name, not a molecular special case. The sentence implies the name belongs only to centrosymmetric molecules. Chemists do use it mostly there, so this is a matter of precision.",
+      "suggested_fix": "\"The parity rule is also called the \\term{Laporte rule}; for a molecule or complex ion with a center of inversion it forbids ...\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S12",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s231/src/ch23_01.tex",
+      "line": 253,
+      "quote": "the Morse calculation of Figure~\\ref{fig-ch23-ele-fc}, with each state's own constants, gives \\val{s231-fc-n-num} for $\\mathrm{N_2^+}$",
+      "problem": "Figure 1 shows iodine only; the N2+ Morse value comes from the same method in the script, not from the figure.",
+      "suggested_fix": "\"the Morse calculation behind Figure ..., repeated for N2+ with each state's own constants, gives ...\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S13",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s231/src/ch23_01.tex",
+      "line": 193,
+      "quote": "The strongest line falls at \\SI{\\val{s231-fc-lampeak}}{\\nano\\metre}",
+      "problem": "All factors are from v'' = 0, but iodine's vibrational step (214.5 cm-1) is close to k_B T at room temperature (15.3 says so): the population of v'' = 1 is 0.36 of that of v'' = 0 at 298 K, so iodine vapor's measured band also carries strong hot bands. The text is right as a model statement; a clause would stop a student reading 528 nm as the measured maximum of iodine vapor.",
+      "suggested_fix": "\"The strongest line from v'' = 0 falls at ...\" (and optionally a clause that at room temperature many molecules start from v'' = 1 and 2).",
+      "confidence": "medium"
+    },
+    {
+      "id": "S14",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s231/src/ch23_01_practice.tex",
+      "line": 37,
+      "quote": "(a) Use Eq.~\\ref{eq-ch18-ter-count} to count the microstates.",
+      "problem": "Eq. 18.x is written for an atomic subshell, W = [2(2l+1)]!/(N![2(2l+1)-N]!); with l = 1 it gives 6 places, not the 4 spin-orbitals of a pi pair. The solution silently uses 4. The answer (6 microstates) is right, but the student needs to be told to replace 2(2l+1) by the number of spin-orbitals.",
+      "suggested_fix": "\"Use Eq. ... with the number of spin-orbitals of the pi pair in place of 2(2l+1) to count the microstates.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S15",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s231/src/ch23_01.tex",
+      "line": 344,
+      "quote": "two broad d--d bands absorb in the blue near $\\val{s231-ruby-y-cm}\\ \\mathrm{cm^{-1}}$ (\\SI{\\val{s231-ruby-y-nm}}{\\nano\\metre})",
+      "problem": "400 nm is the violet edge of the visible (Figure 2 shades the visible from 400 nm on and the text calls 451 nm blue); the source's 'blue' is loose for a band centered at 400 nm.",
+      "suggested_fix": "\"in the violet and blue near ...\"",
+      "confidence": "low"
+    }
+  ]
+}

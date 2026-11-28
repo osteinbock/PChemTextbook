@@ -1,0 +1,138 @@
+{
+  "checker": "pedagogy",
+  "section": "2.3",
+  "rule_hashes": {
+    "CLAUDE.md": "a4f068873f53dea5",
+    "spec/voice_textbook.md": "f4f9cc230ec55510",
+    "spec/style_guide.md": "9be3d7834d76b6b1",
+    "spec/formatting.md": "b48ded90719714c4",
+    "spec/notation.md": "ed6e97041d499a08",
+    "spec/figures_and_accessibility.md": "2eb7eabf8b5cb67f",
+    "agents/README.md": "0908e7554b566b9d",
+    "agents/checker_pedagogy.md": "ff3de01df52ee92d",
+    "agents/flag_schema.json": "a51b3932c182f81b",
+    "outline/part1_thermodynamics.md": "92de8049e8d4a0dd"
+  },
+  "flags": [
+    {
+      "id": "P1",
+      "category": "science",
+      "severity": "error",
+      "file": "design_samples/book_test_s23/src/ch02_03.tex",
+      "line": 34,
+      "quote": "at constant pressure and without other work it equals $\\Delta U$",
+      "problem": "Outside my categories: the paragraph is about heat in a rigid vessel (Eq. cap-qv), and q equals Delta U at constant volume, not constant pressure. As written it contradicts Eq. cap-qp a page later and teaches the wrong condition.",
+      "rule": "agents/README.md (sure errors outside own categories)",
+      "suggested_fix": "at constant volume and without other work it equals $\\Delta U$",
+      "confidence": "high"
+    },
+    {
+      "id": "P2",
+      "category": "science",
+      "severity": "error",
+      "file": "design_samples/book_test_s23/src/ch02_03.tex",
+      "line": 317,
+      "quote": "$\\Delta H=nC_{V,\\mathrm{m}}\\Delta T$",
+      "problem": "Outside my categories: the Method of Example ex-ch02-cap-co2 tells the student to estimate Delta H with C_V,m, but Delta H at constant pressure needs C_p,m, and the Answer (line 333) correctly uses $nC_{p,\\mathrm{m}}\\Delta T$. The Method and Answer disagree, and the Method states a wrong relation.",
+      "rule": "formatting.md §5 (Worked example: Method, Answer)",
+      "suggested_fix": "$\\Delta H=nC_{p,\\mathrm{m}}\\Delta T$",
+      "confidence": "high"
+    },
+    {
+      "id": "P3",
+      "category": "accessibility",
+      "severity": "error",
+      "file": "design_samples/book_test_s23/compute/out/ch02_03.tex",
+      "line": 156,
+      "quote": "nitrogen stays flat, argon rises slightly and carbon dioxide rises by 46 percent",
+      "problem": "Outside my categories: the alt text of Figure fig-ch02-cap-gases swaps argon and nitrogen. Argon is flat at 5/2 R and nitrogen rises slightly (12%), as the text (line 205-207) and the long description on line 157 say; a screen-reader user gets the opposite message.",
+      "rule": "figures_and_accessibility.md §5",
+      "suggested_fix": "In compute/ch02/ch02_03.py: \"argon stays flat, nitrogen rises slightly and carbon dioxide rises by 46 percent\" (the 46 through the computed value).",
+      "confidence": "high"
+    },
+    {
+      "id": "P4",
+      "category": "math-scaffold",
+      "severity": "should-fix",
+      "file": "design_samples/book_test_s23/src/ch02_03.tex",
+      "line": 289,
+      "quote": "Because $T=(\\SI{\\val{s23-tref}}{\\kelvin})\\,\\tau$, a step $\\mathrm{d}T$ equals",
+      "problem": "The step from the integral over T (Eq. cap-dh-int) to Eq. cap-dh-poly changes the variable to tau, changes the limits to tau_i and tau_f, and divides both sides by 1000 K, all in one sentence with no intermediate line. This substitution is the hardest step in the section for a reader who has forgotten calculus, and tau_i, tau_f are never defined (first given numerically on line 319).",
+      "rule": "style_guide.md §5a (never skip obvious algebra); checker_pedagogy.md (no elementary step skipped)",
+      "suggested_fix": "Add one display before Eq. cap-dh-poly: $\\Delta H_\\mathrm{m}=(\\SI{\\val{s23-tref}}{\\kelvin})\\int_{\\tau_\\mathrm{i}}^{\\tau_\\mathrm{f}}(c_0+c_1\\tau+c_2\\tau^2+c_3\\tau^3+c_{-2}\\tau^{-2})\\,\\mathrm{d}\\tau$, with $\\tau_\\mathrm{i}=T_\\mathrm{i}/(\\SI{\\val{s23-tref}}{\\kelvin})$ and likewise for f, then say that dividing by 1000 K gives Eq. cap-dh-poly.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P5",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "design_samples/book_test_s23/src/ch02_03_solutions.tex",
+      "line": 59,
+      "quote": "only $\\Delta U=q+w=\\SI{\\val{s23-p2-dU}}{\\joule}$ remains",
+      "problem": "The sentence gives the work as the positive 143 J done by the gas and then writes q+w=357 J. With q=500 J, a student who plugs in the stated 143 J gets 643 J; the sign of w (work on the system, here -143 J) is left implicit, against the sign convention that Sections 2.1 and 2.2 stress.",
+      "rule": "notation.md §1 (w is work done on the system); checker_pedagogy.md",
+      "suggested_fix": "so $w=-nR\\Delta T=-\\SI{\\val{s23-p2-w}}{\\joule}$ and only $\\Delta U=q+w=\\SI{\\val{s23-p2-dU}}{\\joule}$ remains",
+      "confidence": "high"
+    },
+    {
+      "id": "P6",
+      "category": "math-scaffold",
+      "severity": "suggestion",
+      "file": "design_samples/book_test_s23/src/ch02_03.tex",
+      "line": 324,
+      "quote": "\\val{s23-co2-c0}\\times\\val{s23-ex-d1} &= \\val{s23-ex-t0},",
+      "problem": "The factors 0.700, 0.910, 0.973 and 0.9919 appear in the Answer without saying that they are tau_f - tau_i, tau_f^2 - tau_i^2, tau_f^3 - tau_i^3 and tau_f^4 - tau_i^4. The student must reverse-engineer them, which is the kind of skipped algebra the reader of §5a loses the thread on.",
+      "rule": "style_guide.md §5a",
+      "suggested_fix": "Before the five lines, add: the differences of the powers are $\\tau_\\mathrm{f}-\\tau_\\mathrm{i}=\\val{s23-ex-d1}$, $\\tau_\\mathrm{f}^2-\\tau_\\mathrm{i}^2=\\val{s23-ex-d2}$, $\\tau_\\mathrm{f}^3-\\tau_\\mathrm{i}^3=\\val{s23-ex-d3}$, and $\\tau_\\mathrm{f}^4-\\tau_\\mathrm{i}^4=\\val{s23-ex-d4}$.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P7",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "design_samples/book_test_s23/src/ch02_03.tex",
+      "line": 4,
+      "quote": "Heat supplied at constant volume changes the internal energy, heat supplied at constant",
+      "problem": "The Key idea (which also feeds the chapter summary) says heat at constant pressure \"changes the enthalpy\", which reads as if it did not also change U. The point of the section is that the heat equals the change in U or H.",
+      "rule": "formatting.md §4 (Key idea: the single thing to remember)",
+      "suggested_fix": "Heat supplied at constant volume equals the change in internal energy, heat supplied at constant pressure equals the change in enthalpy $H=U+pV$, and ...",
+      "confidence": "medium"
+    },
+    {
+      "id": "P8",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "design_samples/book_test_s23/src/ch02_03.tex",
+      "line": 218,
+      "quote": "computed from polynomials fitted to tabulated data",
+      "problem": "The caption sends the reader to Table tab-ch02-cap-coeffs for all three curves, but the table has no argon column, so a student looking up the argon curve finds nothing.",
+      "rule": "style_guide.md §11 (a caption must make sense without the surrounding text)",
+      "suggested_fix": "Say that the argon curve is constant at its tabulated value (or 5/2 R), and the nitrogen and carbon dioxide curves come from Eq. cap-poly and the table.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P9",
+      "category": "us-english",
+      "severity": "should-fix",
+      "file": "design_samples/book_test_s23/src/ch02_03.tex",
+      "line": 36,
+      "quote": "characterises",
+      "problem": "Outside my categories: British spelling.",
+      "rule": "style_guide.md §7, §7a; CLAUDE.md rule 9",
+      "suggested_fix": "characterizes",
+      "confidence": "high"
+    },
+    {
+      "id": "P10",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "design_samples/book_test_s23/src/ch02_03.tex",
+      "line": 247,
+      "quote": "Coefficient & N$_2$ & N$_2$ & CO$_2$\\\\",
+      "problem": "Two columns share the header N2 and are told apart only by the range row below the header, yet the Your turn (line 341) and E5 refer to \"the first set of coefficients for nitrogen\". A column header that names the range would make the reference unambiguous, also for screen-reader users who hear only the header.",
+      "rule": "formatting.md §8 (marked header row)",
+      "suggested_fix": "Headers such as \"N$_2$, 100–500 K\", \"N$_2$, 500–2000 K\" (ranges through \\val), and refer to \"the nitrogen set for 100–500 K\".",
+      "confidence": "low"
+    }
+  ]
+}

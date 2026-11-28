@@ -1,0 +1,100 @@
+{
+  "checker": "numbers",
+  "section": "16.1",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "summary": "Script rerun on a copy (python -I, scratch folder): compute/out/ch16_01.tex reproduced byte for byte; every \\val key used is defined (unused: s161-E0, E1, E3, s161-c). Every printed chain was recomputed by hand: Quick example (I 1.778e-50 kg m2, 3.128e-19 J, 1.952 eV, kBT 25.7 meV, ratio 76), box ground 0.488 eV, Example 16.1 (5.86 eV, 9.38e-19 J, 212 nm), next excitation 7.81 eV / 159 nm, table (6.97, 6.07, 4.87 eV computed from 254.8 nm), differences 0.21 and 0.99 eV, P16.1-P16.7 and C16.1-C16.3. No hand-typed values other than counts, except F4. Registry: no additions; the three C6H6 keys and h, c, e, m_e, m_p, k_B agree with their sources (James et al. 2019 and PhotochemCAD verified by the Chapter 15-16 registry check; CCCBDB benzene rCC 1.397 A (1966Herzberg) checked on the live page today, which the Chapter 0 registry check could not do). Registry-check findings N1-N8: none touches 16.1; the writer says so in the note and the script docstring, correctly. Shared values: hc 1239.8 eV nm as in 13.2; kBT 25.7 meV at 298 K as in 14.4; m_e 9.109e-31 kg as in 13.4, 14.1, 15.1; 139.7 pm as in 15.1; m_p/m_e 1836 as in 14.1, 14.4; hbar 1.055e-34 J s in the text as in 13.2, 14.1, but 1.0546e-34 in the Quick example and solutions (F2, F3). si_comma_check: 0 hits.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "error",
+      "file": "sandboxes/s161/src/ch16_01_solutions.tex",
+      "line": 63,
+      "quote": "$\\omega=L/I$ ${}=(\\val{s161-p7-L-m}\\times10^{\\val{s161-p7-L-e}}\\ \\mathrm{J\\,s})$ ${}=\\val{s161-p7-w-m}\\times10^{\\val{s161-p7-w-e}}\\ \\mathrm{s^{-1}}$ ... $E=L^2/2I$ ${}=(\\val{s161-p7-L2-m}\\times10^{\\val{s161-p7-L2-e}}\\ \\mathrm{J^2\\,s^2})$ ${}=\\val{s161-p7-E-m}...$ ... $L/\\hbar=(\\val{s161-p7-L-m}\\times10^{\\val{s161-p7-L-e}})$ ${}=\\val{s161-p7-Lhbar}$",
+      "problem": "The P16.7 solution has lost every denominator. The PDF prints \"ω = L/I = (6.0 × 10−34 J s) = 2.0×10^12 s−1\", \"E = L²/2I = (3.6×10−67 J² s²) = 6.0×10−22 J\" and \"L/ħ = (6.0×10−34) = 5.7\". All three equalities are false as printed, and the units do not match. The values themselves are right (6.0e-34/3.0e-46 = 2.0e12, 3.6e-67/6.0e-46 = 6.0e-22, 6.0e-34/1.055e-34 = 5.7). The divisors were most likely dropped when the line was split for the 320 px reflow, which the writer note mentions.",
+      "rule": "checker_numbers.md (each solution answers its item with the same numbers); formatting.md §10",
+      "suggested_fix": "Restore the divisors as separate math pieces: after the L piece add ${}/(\\val{s161-p7-I-m}\\times10^{\\val{s161-p7-I-e}}\\ \\mathrm{kg\\,m^2})$; after the L² piece add ${}/(2\\times\\val{s161-p7-I-m}\\times10^{\\val{s161-p7-I-e}}\\ \\mathrm{kg\\,m^2})$; after the L/ħ numerator add ${}/(\\val{s161-hbar4-m}\\times10^{\\val{s161-hbar4-e}})$ (either hbar key gives 5.7).",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s161/src/ch16_01_solutions.tex",
+      "line": 5,
+      "quote": "$I=m_\\mathrm{e}r^2=\\val{s161-p1-I-m}\\times10^{\\val{s161-p1-I-e}}\\ \\mathrm{kg\\,m^2}$, and the energy unit is $\\hbar^2/2I=\\SI{\\val{s161-p1-u}}{\\electronvolt}$",
+      "problem": "The solution prints I = 3.64×10^-50 kg m² (three figures) and then ħ²/2I = 0.952 eV. From the printed I, (1.0546e-34)²/(2 × 3.64e-50) = 1.528e-19 J = 0.954 eV (0.954 also with 1.055e-34), so the printed result does not follow from the printed input. The script computes p1-u from the unrounded I and has no assert for this step, unlike the Quick example's chain.",
+      "rule": "packet §2 (printed results follow from printed inputs); formatting.md §7",
+      "suggested_fix": "Print I to four figures (add_sci(\"s161-p1-I\", ..., 4) gives 3.644e-50, from which 1.0546e-34 gives 0.952 eV), and add the assert. Alternatively, scale from benzene: 1.952 eV × (139.7/200)² = 0.952 eV.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s161/src/ch16_01.tex",
+      "line": 367,
+      "quote": "[Answer: $L_z=\\pm2\\hbar$ ${}=\\pm\\val{s161-lzLUMO-m}\\times10^{\\val{s161-lzLUMO-e}}\\ \\mathrm{J\\,s}$]",
+      "problem": "The Your-turn answer is ±2.109×10^-34 J s, which follows from the Quick example's ħ = 1.0546×10^-34. But the nearest printed ħ, the statement after Eq. 16.6 (line 223), is 1.055×10^-34 J s, and 2 × 1.055 = 2.110. A student who uses the value just printed gets a different last digit.",
+      "rule": "packet §2 (printed results follow from printed inputs)",
+      "suggested_fix": "Print the answer to three figures, ±2.11×10^-34 J s (add_sci(\"s161-lzLUMO\", 2 * hb_p, 3)), which both printed ħ values give.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s161/src/ch16_01_solutions.tex",
+      "line": 70,
+      "quote": "so the nearest allowed values are $5\\hbar$ and $6\\hbar$",
+      "problem": "The 5 and 6 are typed by hand. They derive from the computed L/ħ = 5.7 (floor and ceiling) and would go stale if the chosen L or I changed.",
+      "rule": "CLAUDE.md hard rule 1",
+      "suggested_fix": "Add s161-p7-lo = floor(P7_L/HBAR) and s161-p7-hi = lo + 1 in the script and print $\\val{s161-p7-lo}\\hbar$ and $\\val{s161-p7-hi}\\hbar$.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s161/src/ch16_01.tex",
+      "line": 90,
+      "quote": "$\\hbar^2/2I$ ${}=(\\val{s161-hbar-m}\\times10^{\\val{s161-hbar-e}}\\ \\mathrm{J\\,s})^2$ (prints 1.0546×10−34) ... line 223: $\\hbar=\\val{s161-hbar4-m}\\times10^{\\val{s161-hbar4-e}}\\ \\mathrm{J\\,s}$ (prints 1.055×10−34)",
+      "problem": "The section prints ħ two ways. It uses 1.0546×10^-34 J s in the Quick example and in the P16.3 solution, and 1.055×10^-34 J s in the text, the latter as in 13.2, 14.1, 15.2 and 15.3. The five-figure value is needed for the four-figure chain (1.055 would give 3.130e-19 J and 1.954 eV, not 3.128e-19 J and 1.952 eV), and 14.3 and 14.4 do the same. The text never says why the extra figure appears.",
+      "rule": "brief: shared values print as in 13.2 and 14.1; formatting.md §7 (more digits only where a calculation needs them, and the text says so)",
+      "suggested_fix": "Keep 1.0546 where the chain needs it, and add three or four words in the Quick example (\"with ħ to five figures\"); or leave as is and let the chapter reader settle one Part III convention.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s161/src/ch16_01.tex",
+      "line": 406,
+      "quote": "ring model & computed & \\val{s161-lam} & \\val{s161-dE}\\\\",
+      "problem": "In Table 16.1 the λ/nm column prints 178.0, 204.2 and 254.8, then 212 for the model row. Precision is inconsistent within the column. The E/eV column is consistent (two decimals).",
+      "rule": "formatting.md §8 (consistent precision within a column)",
+      "suggested_fix": "Either accept it, since the computed row is justified only to three figures and the table note could say so in a clause (\"the model value to three figures\"), or set the row apart with a midrule.",
+      "confidence": "low"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "quote": "species.C6H6.bond_length_CC_cccbdb: 1.397 angstrom, CCCBDB 'Listing of experimental geometry data' for C6H6, row 'rCC', reference 1966Herzberg",
+      "problem": "This entry was never source-checked. The Chapter 0 registry check could not open CCCBDB (HTTP 500 on 2026-11-13), and the Chapter 15-16 check lists it as existing without verifying it. I opened https://cccbdb.nist.gov/expgeom2x.asp?casno=71432&charge=0 today, and it lists rCC = 1.397 A with reference 1966Herzberg, so the value and locator are confirmed.",
+      "rule": "checker_numbers.md (check each registry value against its stated source)",
+      "suggested_fix": "Registry editor records the check (retrieved/checked 2026-11-14) so later sections need not repeat it.",
+      "confidence": "high"
+    }
+  ]
+}

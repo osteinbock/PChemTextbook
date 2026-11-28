@@ -1,0 +1,91 @@
+{
+  "checker": "build",
+  "section": "22.5",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "ce643c2e2a1f3d7fb138af2f83e542e657ff2ce9bf6ff0e6479558d3bc666009",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d",
+    "work/prompts/part4_checks/22.5_build.md": "7f7761a168aa19bd20234ae3cdc846a5077918c9159f96d7e3cc31102a3633f4"
+  },
+  "summary": "Checked the writer's final builds without rebuilding: book_print.pdf (12:33) and html/ (12:37) are newer than every section source, the compute output, the figures and the registry (latest source ch22_05_solutions.tex 12:30:21). veraPDF 1.30.4 --flavour ua2 on sandboxes/s225/book_print.pdf: PASS. Headless axe (tools/axe/audit_all.js, unfiltered, all 39 pages of the short book, 320 px and 1000 px, details open and closed): 156 runs, 0 violations, no page wider than 320 px; axe.min.js removed. column_gaps.py --pages 4-8: 0 columns over 10% (page 8 is the chapter's last page, not checked by the tool). si_comma_check.py sandboxes/s225: 0 hits. Print log: no overfull boxes or undefined references from the section; LaTeXML: only the usual image-size warnings. Both figures inspected in PDF (300-600 dpi) and SVG (headless Chrome): palette garnet solid / steel blue dashed, reference lines slate-gray dotted, ticks inward, Arial embedded as TrueType, no mathtext STIX glyphs. Alt texts 111 and 126 characters; long descriptions 149 and 131 words, literal Unicode, numbers from the script; both CSV tables present in HTML with marked header rows, in a focusable scroll container, with CSV links. Table 22.1 has a marked header row (thead, th scope col), three columns, numeric cells right-aligned in HTML, fits 320 px. MathML of 3N-6, the mode labels and the g/u labels reads correctly. Practice items and challenges have their own HTML ids; every solution links back and ends with an Answer: line (8 of 8).",
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s225/compute/ch22/ch22_05.py",
+      "line": 325,
+      "quote": "ax.text(200, 0.045, f\"air at {H_TOP:.0f} km,\\n{T_HIGH_P} K\", color=BLUE, ha=\"left\", va=\"center\")",
+      "problem": "In Figure 22.2 the dotted vertical line that marks the CO2 bend at 667 cm-1 runs through the label \"air at 11 km,\" (between \"k\" and \"m\"), in both the PDF and the SVG; the label also sits tight against the rising dashed curve. Seen in sandboxes/s225/figures/ch22_05_earth.pdf rendered at 600 dpi and in the SVG rendered by headless Chrome.",
+      "rule": "figures_and_accessibility.md §3 (labels must not overlap curves, each other or the axes)",
+      "suggested_fix": "Move the label clear of x = 667, for example to the right of the dashed curve's tail (about x = 900-1300, y = 0.1, where the solid curve is above 0.2), or end it before x = 600; render again and look.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s225/src/ch22_05_solutions.tex",
+      "line": 36,
+      "quote": "lie \\val{s225-p3-d1}\\% and \\val{s225-p3-d3}\\% off",
+      "problem": "The negative percentages of the P22.3 solution are set in text mode, so print and HTML show \"-0.3%\" and \"-1.9%\" with a hyphen-minus, not a true minus sign (also in the Answer: line, line 40). Confirmed in the print PDF (page 11) and in Chx4.Sx1.html.",
+      "rule": "formatting.md §7 (negative values use a true minus sign, in math mode, not a hyphen)",
+      "suggested_fix": "Write $\\val{s225-p3-d1}$\\% (math mode gives the minus), or let the script print the magnitudes and say \"0.3% and 1.9% below the measured values\" in words.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s225/compute/ch22/ch22_05.py",
+      "line": 354,
+      "quote": "lies below it everywhere and peaks at 426.",
+      "problem": "The long description of Figure 22.2 gives the surface curve's peak as \"0.43 at 565 reciprocal centimeters\" but the cold curve's as \"peaks at 426\" without a unit, so a screen-reader user cannot tell whether 426 is a wavenumber or a height on the vertical axis (whose range is 0 to 0.5).",
+      "rule": "figures_and_accessibility.md §5 (long description gives the key values a sighted reader would take)",
+      "suggested_fix": "\"peaks at 426 reciprocal centimeters\" (optionally with its height, 0.18).",
+      "confidence": "high"
+    },
+    {
+      "id": "B4",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s225/compute/ch22/ch22_05.py",
+      "line": 345,
+      "quote": "Graph of blackbody emission against wavenumber at 288 K and 217 K; the CO₂ bend at 667 cm⁻¹ lies near the peak of both curves.",
+      "problem": "The alt text's message is not the figure's message. The caption's finding is that at the bend the 217 K curve emits a third as much as the 288 K curve; the alt text instead says the bend lies near the peak of both curves, which holds for the 288 K curve (96% of its peak) but less for the 217 K curve (0.135 against a peak of about 0.18 at 426 cm-1, per the figure's CSV).",
+      "rule": "figures_and_accessibility.md §5 (alt text says what kind of figure it is and its message)",
+      "suggested_fix": "For example: \"Graph of blackbody emission against wavenumber: at the CO₂ bend, 667 cm⁻¹, a 217 K body emits a third as much as Earth's 288 K surface.\" (under 150 characters).",
+      "confidence": "medium"
+    },
+    {
+      "id": "B5",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s225/compute/ch22/ch22_05.py",
+      "line": 422,
+      "quote": "ax.text(xy[i][0], xy[i][1], a, ha=\"center\", va=\"center\", fontsize=6.5, zorder=3)",
+      "problem": "Figure 22.1 (the writer asked for human review of it): drawn to scale, water's oxygen arrows print as dots (0.07-0.10 of the H arrows), so the figure does not visibly show the oxygen moving, although the misconception box cites \"the arrows of Figure 22.1 ... even for water's stretches\" for every atom moving; in the antisymmetric stretch the right H's arrow covers its bond and its head touches the O circle. The CO2 axial arrows are drawn above the atoms, which the caption does not say. Separately, Figure 22.2 is saved 3.43 in wide (tight bbox) and scaled to the 3.25 in column, so its 8 pt labels print at about 7.6 pt (Figure 22.1's 6.5 pt labels print at about 8.1 pt, its subscripts at 5.7 pt).",
+      "rule": "figures_and_accessibility.md §3 (fonts 8-9 pt at final size; look at the rendered image) and §4 (schematics get a human editor's review)",
+      "suggested_fix": "Human review of Figure 22.1 as the writer requested; consider a caption clause that water's oxygen moves too little for its arrow to show (the long description already gives the ratios) and that CO2's arrows along the axis are drawn above the atoms. For Figure 22.2, reduce figsize so the saved width is about 3.25 in.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B6",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s225/src/ch22_05.tex",
+      "line": 226,
+      "quote": "Methanol's O--H band",
+      "problem": "In print (page 6, right column) the line breaks inside the group name after the en dash: \"Methanol's O–\" / \"H band\". The same can happen to any O--H, C--H or C=O written with -- in running text.",
+      "rule": "formatting.md §11 (print page design); typographic quality",
+      "suggested_fix": "Use O\\nobreakdash--H (or an unbreakable box) at this place, or leave it if the editor prefers a book-wide macro for group names.",
+      "confidence": "high"
+    }
+  ]
+}

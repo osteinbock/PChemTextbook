@@ -1,0 +1,76 @@
+{
+  "checker": "build",
+  "section": "8.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "d2174e417d4fda4ae27a0181d2e28e58897ea70e9a827413be073af691437cef",
+    "spec/style_guide.md": "5de0824fb225ab24c7a430177c46df3275fe62be668f564905353d7d51457f61",
+    "spec/formatting.md": "e1e9905d9a69cc37661e5561c6bf25ce3bdb004b621992a6f6440ad0926a08e0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a",
+    "work/prompts/checker_common_v2.md": "9e6dd51c85e253d51087055b43449a613a51938da3a5b1f75f394c82cfce3ed2",
+    "work/ch08/08-02/packet.md": "d4d1fb16870902761366fb34863f7e8cbc0952722dd295a54cf97a8e8d022418"
+  },
+  "build_summary": {
+    "figures": "build_figures.ps1 ran without error; ch08_02.py exit 0; ch08_02_ammonia.pdf/.svg/.csv regenerated 2026-11-12 21:14",
+    "print": "build_print.ps1: no undefined references, no Overfull boxes, no unknown \\val keys; four Underfull hbox warnings in the section's files (ch08_02.tex lines 317-325, ch08_02_exercises.tex line 56, ch08_02_solutions.tex line 61). veraPDF 1.30.4: PASS ...\\sandboxes\\s82\\book_print.pdf ua2",
+    "html": "build_html.ps1: 'Conversion complete: No obvious problems'; only image-size warnings (no Image::Magick); Ch8.S2.html has h1 1, box titles 3, leftovers 0; no '??' in the page",
+    "axe": "axe-core 4.14 via tools/axe/audit_all.js, FILTER /^(Ch8\\.S2|Ch8|Ch8\\.Sx\\d+|Chx\\d+(\\.Sx\\d+)?|idx)\\.html$/: 14 pages, 56 runs (320 and 1000 px, details closed and open), 0 violations, 0 pages overflowing at 320 px. Inside Ch8.S2 at 320 px only the figure's data table (413 px) is wider than the viewport, and it sits in its scroll container by design",
+    "column_gaps": "python -I tools/column_gaps.py book_print.pdf --pages 113-122: 0 columns with a gap over 10% (section on printed pages 115-118, exercises 118-119, solutions 138-139). Visual check of pages 115-119: no column ends far above the text block; the left column of page 117 ends about 4% short (ordinary ragged bottom), and Example 8.1 breaks across pages 117-118 as derivations and worked examples may. Page 119 (last page of Chapter 8, exercises in the left column only) is excluded by the tool and is not a jump",
+    "figure": "ch08_02_ammonia rendered from PDF and inspected; SVG checked in the browser: all labels are text, the degree sign in 'constant ΔrH°' renders as °, palette garnet points and steel-blue dashed (0,(5,2)) line, slate dotted reference lines, direct labels, no overlaps; alt text 137 characters"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s82/compute/ch08/ch08_02.py",
+      "line": 368,
+      "quote": "ln K passes through zero near {sig(T_zero, 2)} kelvin",
+      "problem": "The long description says ln K passes through zero near 460 kelvin, while the text prints the same crossing as 455 K (s82-a-Tzero, 'The tabulated points cross ln K = 0 near 455 K'). A screen-reader user gets a different number from the one in the paragraph that cites the figure.",
+      "rule": "figures_and_accessibility.md §5 (numbers in a long description come from the compute script, as in the text)",
+      "suggested_fix": "Use the printed key's value, sig(T_zero, 3), so the long description also says 455 kelvin.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s82/compute/ch08/ch08_02.py",
+      "line": 369,
+      "quote": "starts at the 298.15 kelvin point and runs above the points at high temperature",
+      "problem": "The dashed line is drawn over the whole axis (xl from 0.9 to 3.5), so in the rendered figure it continues past the 298.15 K point to the right edge; it passes through that point rather than starting there.",
+      "rule": "figures_and_accessibility.md §5 (long description describes each curve as drawn)",
+      "suggested_fix": "Write \"passes through the 298.15 kelvin point\" instead of \"starts at\".",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s82/compute/ch08/ch08_02.py",
+      "line": 326,
+      "quote": "ax.text(xr + 0.05, 11.5, \"converter,\\n700 K\", fontsize=7.5, ...)",
+      "problem": "The three in-plot labels (converter, tabulated, constant ΔrH°) are set at 7.5 pt in a 3.25 in figure that prints at column width, about 1:1, so they print below the 8-9 pt minimum; axis labels and ticks are at 8 pt.",
+      "rule": "figures_and_accessibility.md §3 (fonts 8-9 pt at final size)",
+      "suggested_fix": "Set the three ax.text labels to fontsize=8 and re-render to check placement.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B4",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s82/src/ch08_02_exercises.tex",
+      "line": 48,
+      "quote": "\\problem{exr-ch08-shf-kiln}{For $\\mathrm{CaCO_3(s)}\\rightleftharpoons\\mathrm{CaO(s)}+\\mathrm{CO_2(g)}$,",
+      "problem": "In print (page 119) the first line of P8.2 is set very loosely (\"For CaCO3(s)   ⇌   CaO(s)  +  CO2(g),  ΔrH°  =\"; Underfull hbox, badness 3449, reported at exercises line 56); the first line of E8.5 is similar. Cosmetic only, in the narrow hanging-indent exercise column.",
+      "rule": "formatting.md §11 (print page design)",
+      "suggested_fix": "Optional: reword the opening so the reaction is not the first thing in the item (for example \"The decomposition of limestone, CaCO3(s) ⇌ CaO(s) + CO2(g), has ...\"), which lets TeX break the line elsewhere; or leave it.",
+      "confidence": "low"
+    }
+  ]
+}

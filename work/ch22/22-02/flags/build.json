@@ -1,0 +1,74 @@
+{
+  "checker": "build",
+  "section": "22.2",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "ce643c2e2a1f3d7fb138af2f83e542e657ff2ce9bf6ff0e6479558d3bc666009",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s222/src/ch22_02_solutions.tex",
+      "line": 48,
+      "quote": "$4c\\tilde{D}(J+1)^3=4\\times\\SI{\\val{s222-d-co-mhz}}{\\mega\\hertz}\\times\\val{s222-p4-jcube}$ (value 27,000)",
+      "problem": "The key s222-p4-jcube carries a thousands comma and is used inside math mode, where TeX treats the comma as punctuation: print shows \"4 × 0.1835 MHz × 27, 000 = 19.8 GHz\" (book_print.pdf, Solutions page 11, P22.4), and the HTML MathML is <mn>27</mn><mo>,</mo><mn>000</mn>, which a screen reader reads as two numbers. si_comma_check.py does not catch it because the key is outside \\SI.",
+      "rule": "formatting.md §7 (commas for thousands in prose); packet §2 chapter-wide units rule (no \\val with a thousands comma in \\SI or \\num); figures_and_accessibility.md §7",
+      "suggested_fix": "Have the script write the math-mode value as 27{,}000 (a separate key), or print (J+1)^3 = 30^3 instead of the evaluated number.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "build",
+      "severity": "should-fix",
+      "file": "sandboxes/s222/src/ch22_02.tex",
+      "line": 209,
+      "quote": "\\begin{align*} I&=\\frac{h}{8\\pi^2c\\tilde{B}_0}\\\\ &=\\frac{\\val{s222-ex-h-m}...",
+      "problem": "In print, Example 22.1 breaks inside this display: the first row \"I = h/(8π²cB̃0)\" is the last line of page 5's right column, and the two rows with the numbers continue at the bottom of page 6's left column, below Figure 22.1. A reader meets a bare equals sign at the top of the continued box. The layout will move once 22.1 is written, so recheck then.",
+      "rule": "formatting.md §5 (a broken box never leaves its title alone or with a single line; breaks should not strand a fragment)",
+      "suggested_fix": "Forbid a break inside this align* (\\\\* between its rows, or \\allowdisplaybreaks off locally) so the whole display moves together; recheck after the chapter's other sections are in.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s222/compute/ch22/ch22_02.py",
+      "quote": "Figure 22.1(a), label \"J = 1 ← 0\" with its leader line",
+      "problem": "The leader line from the label \"J = 1 ← 0\" down to the first stick runs through the tops of the sticks for J = 2 ← 1 and 3 ← 2, in both ch22_02_co.pdf (rendered at 300 dpi) and ch22_02_co.svg (rendered in Chrome). A leader line that touches other data marks makes it unclear which stick it labels.",
+      "rule": "figures_and_accessibility.md §3 (labels must not overlap curves) and §4 (leader lines thin and straight, never crossing)",
+      "suggested_fix": "Put the label directly above the first stick with a short, nearly vertical leader, or move the label's anchor left so that the line stays clear of the second and third sticks; render both the PDF and the SVG and look again.",
+      "confidence": "high"
+    },
+    {
+      "id": "B4",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s222/compute/ch22/ch22_02.py",
+      "quote": "Frequency, ν/GHz (bottom axis); Wavenumber, ν̃/cm⁻¹ (top axis)",
+      "problem": "In upright Arial the Greek ν is drawn almost exactly like a Latin v, so the axis reads \"Frequency, v/GHz\" in print and SVG. In Chapter 22 v is the vibrational quantum number, so the misreading is a real one; the text sets ν in italic serif math.",
+      "rule": "figures_and_accessibility.md §3 (math in figures in the same font, labels readable)",
+      "suggested_fix": "Set the ν (and ν̃) in Arial Italic, as the book's other figures set quantity symbols, keeping plain Unicode rather than mathtext.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B5",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s222/compute/ch22/ch22_02.py",
+      "quote": "7.0 pt ArialMT 'J = 1 ← 0', 'from J = 7', 'J = 13 ← 12', '298 K', '300 K'",
+      "problem": "The in-panel labels are 7 pt in a 3.07 in wide figure that \\figimage scales to the 3.43 in column, about 7.8 pt at final size, slightly below the 8–9 pt the spec asks for. Tick and axis labels (8 pt, about 8.9 pt final) are fine.",
+      "rule": "figures_and_accessibility.md §3 (fonts 8–9 pt at final size)",
+      "suggested_fix": "Raise the annotation labels to 7.5–8 pt, or draw the figure at the column width.",
+      "confidence": "medium"
+    }
+  ]
+}

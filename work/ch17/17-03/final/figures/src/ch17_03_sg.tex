@@ -1,0 +1,86 @@
+% The Stern-Gerlach experiment, schematic (Section 17.3). Not to scale; no numbers (none are
+% stored for the 1922 apparatus). Top: side view of oven, slits, magnet and plate, with the beam
+% splitting in two. Bottom: the magnet seen along the beam (a sharp pole above a grooved one,
+% so the field changes strongly across the gap; the beam a flat ribbon under the sharp edge,
+% editor 2026-11-15) and what the plate shows: (a) the classical
+% expectation, a continuous band; (b) the observed two traces with nothing between them.
+\documentclass[border=3pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,
+  ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{unicode-math}
+\setmathfont{FiraMath-Regular.otf}% sans math, letters from the label font (OS 2026-11-11)
+\setmathfont[range=it/{latin,Latin}]{texgyreheros-italic.otf}
+\setmathfont[range=up/{latin,Latin,num}]{texgyreheros-regular.otf}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{garnet}{HTML}{782F40}
+\definecolor{steel}{HTML}{2E6DA4}
+\definecolor{slate}{HTML}{2C2A29}
+\definecolor{slateB}{HTML}{565554}
+\definecolor{iron}{HTML}{B9B5B1}
+\definecolor{ovenfill}{HTML}{E7DCC4}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,color=slate,
+  arr/.style={line width=0.6pt,-{Stealth[length=4pt,width=3.5pt]}},
+  beam/.style={garnet,line width=1.1pt}]
+  % ---------------- side view ----------------
+  % oven
+  \fill[ovenfill] (0,1.05) rectangle (1.0,1.95);
+  \draw[line width=0.7pt] (0,1.05) rectangle (1.0,1.95);
+  \node[anchor=north] at (0.5,1.0) {oven};
+  % two slits
+  \foreach \x in {1.55,2.15} {
+    \fill (\x-0.04,0.95) rectangle (\x+0.04,1.44);
+    \fill (\x-0.04,1.56) rectangle (\x+0.04,2.05);
+  }
+  \node[anchor=south] at (1.85,2.08) {slits};
+  % magnet pole pieces, seen from the side
+  \fill[iron] (2.7,1.66) rectangle (5.1,2.45);
+  \fill[iron] (2.7,0.55) rectangle (5.1,1.34);
+  \draw[line width=0.6pt] (2.7,1.66) rectangle (5.1,2.45) (2.7,0.55) rectangle (5.1,1.34);
+  \node at (3.9,2.06) {sharp pole};
+  \node at (3.9,0.94) {grooved pole};
+  \node[anchor=south] at (3.9,2.48) {magnet};
+  % beam: straight to the magnet, then two branches to the plate
+  \draw[beam] (1.0,1.5) -- (2.7,1.5);
+  \draw[beam] (2.7,1.5) .. controls (4.0,1.5) and (4.6,1.53) .. (5.1,1.58) -- (6.75,2.02);
+  \draw[beam] (2.7,1.5) .. controls (4.0,1.5) and (4.6,1.47) .. (5.1,1.42) -- (6.75,0.98);
+  % plate
+  \fill[slateB] (6.75,0.55) rectangle (6.9,2.45);
+  \node[anchor=north] at (6.82,0.52) {plate};
+  % axis: z upward, the beam along x
+  \draw[arr] (7.25,0.8) -- (7.25,1.5) node[anchor=south] {$z$};
+  % ---------------- bottom row ----------------
+  % magnet seen along the beam
+  \begin{scope}[shift={(0,-2.95)}]
+    \fill[iron] (0.15,2.35) -- (1.75,2.35) -- (1.75,1.85) -- (0.95,1.45) -- (0.15,1.85) -- cycle;
+    \draw[line width=0.6pt] (0.15,2.35) -- (1.75,2.35) -- (1.75,1.85) -- (0.95,1.45) -- (0.15,1.85) -- cycle;
+    \fill[iron] (0.15,0.15) -- (1.75,0.15) -- (1.75,0.95) -- (1.25,0.95) -- (1.25,0.75)
+      -- (0.65,0.75) -- (0.65,0.95) -- (0.15,0.95) -- cycle;
+    \draw[line width=0.6pt] (0.15,0.15) -- (1.75,0.15) -- (1.75,0.95) -- (1.25,0.95) -- (1.25,0.75)
+      -- (0.65,0.75) -- (0.65,0.95) -- (0.15,0.95) -- cycle;
+    % the beam end-on: a flat ribbon under the sharp edge, a little wider than the edge region
+    \fill[garnet] (0.45,1.14) rectangle (1.45,1.22);
+    \draw[arr] (2.0,0.85) -- (2.0,1.55) node[anchor=south] {$z$};
+    \node[anchor=north,align=center] at (0.95,0.1) {magnet seen\\along the beam};
+  \end{scope}
+  % (a) expected: a continuous band, widest at the middle
+  \begin{scope}[shift={(2.75,-2.95)}]
+    \draw[line width=0.5pt,fill=white] (0,0.35) rectangle (2.0,2.35);
+    % fill at about 3.7:1 against white, with a full-garnet outline (3:1 rule for graphics)
+    \filldraw[fill=garnet!65,draw=garnet,line width=0.6pt] (0.2,1.35) .. controls (0.75,2.05) and (1.25,2.05) .. (1.8,1.35)
+      .. controls (1.25,0.65) and (0.75,0.65) .. (0.2,1.35) -- cycle;
+    \node[anchor=south west,inner sep=1pt] at (0.02,2.37) {(a) expected};
+    \node[anchor=north,align=center] at (1.0,0.3) {a continuous\\band};
+  \end{scope}
+  % (b) observed: two traces, nothing in between
+  \begin{scope}[shift={(5.25,-2.95)}]
+    \draw[line width=0.5pt,fill=white] (0,0.35) rectangle (2.0,2.35);
+    \draw[garnet,line width=2pt] (0.2,1.35) .. controls (0.75,2.05) and (1.25,2.05) .. (1.8,1.35);
+    \draw[garnet,line width=2pt] (0.2,1.35) .. controls (0.75,0.65) and (1.25,0.65) .. (1.8,1.35);
+    \node[anchor=south west,inner sep=1pt] at (0.02,2.37) {(b) observed};
+    \node[anchor=north,align=center] at (1.0,0.3) {two separate\\traces};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,99 @@
+{
+  "checker": "science",
+  "section": "18.1",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "flags": [
+    {
+      "id": "S1",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s181/src/ch18_01.tex",
+      "line": 191,
+      "quote": "The trial function $\\mathrm{e}^{-r/a}$, with $a$ as the variational parameter, gives $E/E_\\mathrm{h}=\\tfrac{1}{2}(a_0/a)^2-a_0/a$. Find the best $a$ and its energy. [Answer: $a=a_0$ and $E=-E_\\mathrm{h}/2$, the exact result, because this family contains the true ground state.]",
+      "problem": "Checked as the orchestrator asked: the physics agrees with 17.1 (17.1 draft, lines 218-226, gives mean kinetic energy hbar^2/(2 mu a^2) and mean potential energy -Ze^2/(4 pi eps0 a) for e^{-r/a}, minimized at a = a0; with Z = 1 and mu = m_e this is exactly the E/Eh of this Your turn). But the Your turn repeats 17.1's 'compromise' minimization step for step, and 18.1 never says that 17.1 already did it. Within the derivation of the variation principle nothing contradicts 17.1.",
+      "rule": "checker_common_v4.md (storyline: flag material that reuses an earlier section's worked example); voice_textbook.md §6 item 5",
+      "suggested_fix": "Name 17.1's compromise as an earlier variational calculation in one clause (for example after 'Closing the gap needs a better family, such as the exponentials ...': 'the family whose minimum Section 17.1 found at a = a0'), and give the Your turn a new task from the Gaussian, for example the energy at twice the best exponent (from the script).",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s181/src/ch18_01.tex",
+      "line": 377,
+      "quote": "Perturbation theory needs a solved problem and a small extra term, and it gives no bound.",
+      "problem": "This contradicts lines 323-324 of the same section ('For the ground state this sum is a trial energy ..., so first order can only overestimate the ground-state energy'), which is correct, and which Section 18.2 (draft, line 160) uses for helium. First order for the ground state is a bound; second and higher orders, and first order for excited levels, are not (C18.3 shows second order falling below the exact energy).",
+      "rule": "checker_science.md (true as stated)",
+      "suggested_fix": "\"..., and beyond first order for the ground state it gives no bound.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s181/src/ch18_01.tex",
+      "line": 351,
+      "quote": "Small here means small compared with the spacing of the levels that the perturbation mixes; for $\\Delta V=\\val{s181-sl-dv}E_1$, $|H_{12}|$ is only \\val{s181-sl-gap} of $E_2-E_1$. When the tilt grows as large as that spacing, first order is no longer useful (\\ref{chl-ch18-app-tilt}).",
+      "problem": "The sentence first measures smallness by |H12| (0.1801 dV) against E2 - E1 = 3E1, then switches to the tilt dV itself. For a tilt equal to the spacing (dV = 3E1) first order is still good: my diagonalization (80 box functions) gives the exact ground level 2.4042E1 against first order 2.5000E1, 0.096E1 or 4.0% high, with the two-level second order (2.4027E1) recovering nearly all of the difference; at dV = 4E1 first order is 5.9% high. |H12| reaches the spacing only near dV = 17E1. The C18.3 solution (line 77-79 of ch18_01_solutions.tex: 'at dV = 10E1 the tilt exceeds the spacing, and first order fails') repeats the tilt-based criterion; at 10E1 the failure (18%) is real, but the stated reason is the wrong measure.",
+      "rule": "style_guide.md §4 (state an approximation's condition explicitly); checker_science.md",
+      "suggested_fix": "Keep one measure, |H12| against the spacing, e.g. \"When |H12| becomes a sizable fraction of that spacing, as for dV = 10E1 in C18.3 (0.60 of it, from the script), first order is no longer useful.\" In the C18.3 solution (b), say that at dV = 10E1 |H12| is 0.60 of the spacing.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s181/src/ch18_01.tex",
+      "line": 313,
+      "quote": "\\term{Perturbation theory} then gives each level as $E_n^{(0)}$ plus corrections of increasing order in $\\hat{H}^{(1)}$. The \\term{first-order correction} is the average of the perturbation over the unperturbed function,",
+      "problem": "Eq. 18.5 holds for a level that no other unperturbed level shares (nondegenerate). The section never states this condition, and line 378 says perturbation theory 'reaches every level', with the shift of levels in an applied electric field as the example; for a degenerate level (hydrogen n = 2 in a field) Eq. 18.5 with arbitrarily chosen unperturbed functions gives the wrong first-order shift. Every example in 18.1 (box, 1D oscillator, helium ground state in 18.2) is nondegenerate, so a clause suffices.",
+      "rule": "checker_science.md (an approximation must state its condition)",
+      "suggested_fix": "Add a clause after Eq. 18.5: \"for a level that no other unperturbed level shares, as every level of the box and the oscillator is\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "S5",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s181/src/ch18_01.tex",
+      "line": 249,
+      "quote": "The energy now depends on two variables, and at its minimum the slope against each of them, with the other held fixed, is zero",
+      "problem": "The secular equations are derived from the condition at the minimum, yet they return two roots, and the upper root E+ is the maximum of E over the coefficients, not a minimum. A student may wonder where the second root comes from. Nothing stated is wrong.",
+      "suggested_fix": "One clause after the two roots: \"the equations hold wherever both slopes vanish, at the lowest energy the combination can reach, E-, and at the highest, E+\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "S6",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s181/src/ch18_01.tex",
+      "line": 96,
+      "quote": "Applying $\\hat{H}$ term by term and using the eigenvalue equation gives $\\hat{H}\\psi_\\mathrm{trial}=\\sum_n c_nE_n\\psi_n$. Multiplying by $\\psi_\\mathrm{trial}^*=\\sum_m c_m^*\\psi_m^*$ and integrating gives a double sum of integrals",
+      "problem": "Outside my categories. Section 14.3 (final, lines 416-426, eq-ch14-ope-expect) already derives this double sum and its reduction to the sum of |c_n|^2 a_n in the same steps. The packet asked the Derivation to cite 14.3 and add only the inequality.",
+      "rule": "checker_common_v4.md (re-teaching an earlier chapter); voice_textbook.md §6 item 5",
+      "suggested_fix": "Cite Eq. 14.x (eq-ch14-ope-expect) for the numerator and the denominator (the denominator is the same result with the identity operator), then keep the weighted average and the inequality.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s181/src/ch18_01_solutions.tex",
+      "line": 47,
+      "quote": "$c_2/c_1=(E_--H_{11})/H_{12}$ ${}=(\\val{s181-p6-lo}-(\\val{s181-p6-h11}))/(\\val{s181-p6-h12})$ ${}=\\val{s181-p6-c21}$",
+      "problem": "Outside my categories. The ratio comes from the rounded root -1.27 eV, so the numerator -0.07 eV has one significant figure, yet the result prints as 0.28. The unrounded root (-1.2717 eV) gives 0.287, so a student who keeps the digits gets 0.29.",
+      "suggested_fix": "Print E- to three decimals in this step (-1.272 eV) or print the ratio as 0.29 from the unrounded root; or give c2/c1 to one figure (0.3).",
+      "confidence": "high"
+    }
+  ]
+}

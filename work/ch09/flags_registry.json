@@ -1,0 +1,109 @@
+{
+  "checker": "numbers",
+  "section": "registry ch09",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8",
+    "spec/formatting.md": "e1e9905d9a69cc37",
+    "agents/README.md": "6b4a2f7b0c226f13",
+    "agents/checker_numbers.md": "8c4424b43e9d5a13",
+    "agents/flag_schema.json": "68668c2407e70d56"
+  },
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "error",
+      "file": "book/registry/data.json",
+      "line": 6550,
+      "quote": "{\"couple\": \"Sn2+ / Sn (c)\", \"half_reaction\": \"Sn2+(aq) + 2e- -> Sn(s)\", \"z\": 2, \"E0\": -0.141, \"dE0dT\": 0.32, \"column\": \"acid\", \"page\": 13}",
+      "problem": "Bratsch Table 1, printed p. 13 (Tin), prints dE0/dT for Sn2+/Sn(c) as -0.32 mV/K, not +0.32. The minus sign is faint on the scan; I read it at 10x zoom, and it matches the row above (-0.094 -0.31) and the NBS entropies: dE/dT = [S(Sn) - S(Sn2+) - S(H2)]/2F = (51.6 + 17 - 130.7)/(2F), about -0.32 mV/K. The stored sign is wrong.",
+      "rule": "checker_numbers.md: each registry value checked against its stated source",
+      "suggested_fix": "\"dE0dT\": -0.32",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "book/registry/data.json",
+      "line": 6566,
+      "quote": "\"table_source\": \"Bratsch 1989 (one compilation for every standard potential in the book; based on the NBS tables, Wagman et al. 1982)\"",
+      "problem": "The 9.2 and 9.3 packets ask for one shared table that includes AgCl/Ag, AgBr/Ag (or AgI/Ag), PbSO4/Pb and PbO2/PbSO4. Bratsch does not list them (his table has H, O and at most one other element). AgCl/Ag (0.22235 V), calomel and the two lead-sulfate electrodes exist only as CODATA-derived numbers in derive texts, and AgBr/Ag is not available at all. Any chapter table with those couples will mix Bratsch (NBS-based, 1 atm) with CODATA (1 bar). The registry note admits the mix, but the table_source claim ('every standard potential in the book') is not true for the couples the packets need.",
+      "rule": "task brief: a table that mixes sources where one is needed; packets 9.2 and 9.3 §5 (one source)",
+      "suggested_fix": "Editor's decision, before writers build the table: either keep the table to Bratsch rows and give AgCl/Ag, calomel and the lead-sulfate electrodes in the text as values computed from CODATA formation data, or allow the mixed table with a content note under it saying those rows are computed from CODATA formation values (formatting.md §8 allows such notes). Reword table_source to 'every standard potential that Bratsch lists'.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "line": 6567,
+      "quote": "Converting to the book's 1 bar standard pressure lowers E0 by (RT/2F) ln(1.01325) = 0.17 mV for every couple measured against the SHE that has no gas of its own (M^z+/M, Fe3+/Fe2+), by 0.25 mV for O2/H2O and 0.34 mV for Cl2/Cl-",
+      "problem": "I re-derived the three stated shifts and they are right (0.169, 0.254 and 0.338 mV). The list is incomplete for the table's other gas couples: F2/F- also shifts by 0.34 mV, O2/OH- (basic) by 0.25 mV, and H2O/H2,OH- (basic) and H+/H2 by 0. A writer applying 'every couple ... 0.17 mV' to these rows would get them wrong. The shift is general: Delta E = -(Delta nu_gas/z)(RT/F) ln 1.01325, with Delta nu_gas the change in moles of gas in the reaction written against the SHE.",
+      "rule": "checker_numbers.md: conventions and conditions",
+      "suggested_fix": "Add: 'F2/F- 0.34 mV; O2/OH- 0.25 mV; H2O/H2,OH- and H+/H2 unchanged.'",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "units",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "line": 3845,
+      "quote": "m = 0.1: 0.28829 V; 1.0: 0.23530 V; 3.0: 0.20866 V; 3.5: 0.20456 V; saturated (4.803): 0.19563 V",
+      "problem": "These are molalities (mol kg-1). Commercial '3 M KCl' and '1 M KCl' fillings, the ones Metrohm names, are amount concentrations (mol L-1). 3 mol L-1 KCl is about 3.3 mol kg-1, so the m = 3.0 row is not the 3 M electrode. A writer who prints 0.2087 V as the potential of a 3 M KCl Ag/AgCl electrode would be mixing the two scales. The values themselves reproduce exactly.",
+      "rule": "formatting.md §7 (concentration in mol L-1); checker_numbers.md: units",
+      "suggested_fix": "Add to the derive text: 'molality scale; a 3 mol L-1 filling corresponds to about 3.3 mol kg-1 (needs a KCl solution density from a source if used)'.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "line": 6703,
+      "quote": "\"conditions\": \"membrane electrode assembly (single cell) operated at a cell voltage of 0.8 V, H2/air\"",
+      "problem": "The cited DOE page does not state the reactants, temperature or pressure for 'Performance @ 0.8 V'. It says only 'Measured using polarization curve protocol in Table P.6' (footnote f), and the 2015 status of 240 mA/cm2 comes from one report (footnote g: Kongkanand et al., GM, 2014 Annual Progress Report). 'H2/air' is not supported by the cited page. The values 240 and 300 mA cm-2, and the rated-power formula in footnote h (77.6 and 22.1), match the source.",
+      "rule": "checker_numbers.md: a source that does not support the value (conditions)",
+      "suggested_fix": "Replace 'H2/air' with 'polarization-curve protocol of DOE Table P.6 (footnote f); 2015 status from footnote g (Kongkanand et al., GM, 2014)', or cite Table P.6 for H2/air.",
+      "confidence": "high"
+    },
+    {
+      "id": "N6",
+      "category": "units",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "line": 6657,
+      "quote": "\"conditions\": \"LiCoO2 cathode, '~4 V' (approximate)\"",
+      "problem": "The entry does not say what the 4 V is measured against. In Manthiram's paper it is the cathode's potential against Li+/Li (lithium metal), not a cell voltage against graphite. The registry stores 3.6 V for an NMC/graphite cell next to it, so the missing reference could lead a writer to compare unlike quantities.",
+      "rule": "checker_numbers.md: conventions and conditions",
+      "suggested_fix": "conditions: \"LiCoO2 cathode, operating potential against Li+/Li, '~4 V' (approximate)\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "work/ch09/registry_values.md",
+      "line": 103,
+      "quote": "Fe + ½O2 + 2H+ → Fe2+ + H2O, E = 1.6691 V (acid); with O2/OH- (pH 14), 0.8411 V. Fe3+/Fe from the two iron rows: −0.0363 V.",
+      "problem": "The arithmetic reproduces, but Bratsch gives E(Fe2+/Fe) only as -0.44 V (two decimals), so these results carry at most two decimals: 1.67 V, 0.84 V and -0.04 V. Copied as worked here, they would print false precision.",
+      "rule": "formatting.md §7 (significant figures follow from the inputs)",
+      "suggested_fix": "In the note: 1.67 V, 0.84 V, -0.04 V (compute scripts round with sig() from the -0.44 V input).",
+      "confidence": "high"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "work/ch09/registry_values.md",
+      "line": 150,
+      "quote": "## Missing or uncertain",
+      "problem": "Several values the 9.1-9.3 packets list as likely needs are neither stored nor named under 'Missing': molar mass of Zn (9.1); data for the 9.1 In practice box (aluminum smelting or chlor-alkali); E(AgBr/Ag) or E(AgI/Ag) and the measured Ksp of AgBr or AgI; the Harned-cell E at several temperatures or measured E at stated HCl molalities; IUPAC standard-buffer pH at 25 and 37 degC; specific energies of lithium-ion and lead-acid batteries; AA alkaline and coin-cell ratings; anode-alloy charge per kg and the steel protection current density; membrane specific capacitance. No Goldman permeability ratios are stored, so only Nernst potentials can be computed for the neuron. Writers need to know these are absent.",
+      "rule": "packets 9.1-9.3 §5 (likely needs)",
+      "suggested_fix": "List them under 'Missing or uncertain' so writers do not plan on them.",
+      "confidence": "high"
+    }
+  ]
+}

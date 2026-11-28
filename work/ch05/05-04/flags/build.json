@@ -1,0 +1,53 @@
+{
+  "checker": "build",
+  "section": "5.4",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_build.md": "2cf99a0fbd52ef4a26dfc5bc5f3631ad508a1efefb6b6c853db49883a0d13233",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a",
+    "work/ch05/05-04/packet.md": "3b7fff9ecd57a039f3ec1c2e08ff233b43cc5d393665e1190a7dcb0e6ced8d54"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s54/compute/ch05/ch05_04.py",
+      "line": 291,
+      "quote": "ax.plot(pv, np.exp(Bprime(gas) * pv), color=color, lw=0.9, ls=(0, (4, 2)), zorder=2)",
+      "problem": "The three 'from B alone' lines share one dash pattern, no markers and no labels, so only color says which gas each belongs to. In a grayscale render of ch05_04_phi.pdf (300 dpi) nitrogen and methane are nearly the same gray; the nitrogen dashed line leaves its squares in the crowded region near phi = 1 and ends at 0.90 at 600 bar directly above the 'methane' label, so it reads as a methane line. The solid series are fine (markers and direct labels); the hydrogen and methane dashed lines are identifiable by proximity. The caption makes the same color-only pairing: 'Thin dashed lines of the same color show phi = exp(B'p)'.",
+      "rule": "figures_and_accessibility.md §3 (never color alone; one dash pattern per series) and §7 (color never carries meaning alone)",
+      "suggested_fix": "Label the nitrogen dashed line directly at its right end (for example 'nitrogen, from B' in the series color), or move the 'methane' label below the methane curve so it no longer sits under the nitrogen dashed line; a small open marker of the series shape at the end of each dashed line would also do. Then the caption can drop 'of the same color'.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "build",
+      "severity": "should-fix",
+      "file": "sandboxes/s54/book_html.tex",
+      "line": 65,
+      "quote": "\\newcommand{\\exercise}[2]{\\par\\refstepcounter{exercise}% ... \\hypertarget{#1}{}\\opchemnum{\\theexercise}#2\\par}",
+      "problem": "Outside the section's files (style file; the writer's reported \\ref break). In the HTML wrapper \\exercise and \\problem (lines 65-73) issue no \\label, only \\hypertarget and the opchemex@ macro, so \\ref{exr-...} has no target in LaTeXML and prints 'LABEL:exr-...'; print works because opchem-print.sty lines 222 and 227 do \\label{#1}. Worse, LaTeXML moves the empty \\hypertarget anchors too: all nine anchors of Section 5.4 sit inside the \\exgroup heading '<h2 ...>Section <a id=\"exr-ch05-fug-co2table\">...' in html/Ch5.Sx2.html, so the solution links (html/Chx1.Sx4.html: href=\"Ch5.Sx2.html#exr-ch05-fug-co2table\") land on the group heading, not on P5.3. Chapter 1 shows the same (Ch1.Sx2.html, exr-ch01-ide-*), so this is book-wide.",
+      "rule": "formatting.md §1 (exercises carry their own anchor in the HTML edition; solutions link to it)",
+      "suggested_fix": "For the orchestrator: give \\exercise and \\problem a constructor in opchemhtml.sty.ltxml that emits an element carrying the label and refnum on the item itself, so both \\ref and the solution links resolve to the exercise. The section's current wording ('as the last problem of this chapter shows', ch05_04.tex line 320) is correct in both editions and needs no change now.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s54/compute/ch05/ch05_04.py",
+      "line": 353,
+      "quote": "A thin dashed line of the same color for each gas shows the value from the second virial coefficient alone",
+      "problem": "The long description (152 words, at the 150-word limit) tells a screen-reader user about color, which carries nothing for that reader; the rest of the sentence already says which dashed line belongs to which gas.",
+      "rule": "figures_and_accessibility.md §5 (long description: curves and their trends)",
+      "suggested_fix": "\"A thin dashed line for each gas shows the value from the second virial coefficient alone\".",
+      "confidence": "medium"
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "checker": "science",
+  "section": "20.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch20/20-02/packet.md": "ab42c98999ddb8e191874e94c32772023841b9b8084d4782cf5aaeb04f8fcb6f",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "error",
+      "file": "src/ch20_02.tex",
+      "line": 326,
+      "quote": "if the box is $N+1$ bond lengths long and so reaches half a bond beyond each end carbon",
+      "problem": "The geometry is wrong. The chain from carbon 1 to carbon N spans N - 1 bond lengths, so a box of N + 1 bond lengths reaches one full bond length beyond each end carbon; the coefficients sin(nj pi/(N+1)) vanish at j = 0 and j = N + 1, the positions of fictitious atoms one bond beyond the ends. Half a bond at each end would give a box of N bond lengths and different standing waves. The writer note repeats the error. Section 15.1 (final) builds the same box, \"one bond length beyond each end\" (line 444 for beta-carotene, 23 bond lengths for 22 carbons).",
+      "suggested_fix": "\"... if the box is $N+1$ bond lengths long and so reaches one bond length beyond each end carbon, the box of Section~\\ref{sec-ch15-box}.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "src/ch20_02.tex",
+      "line": 338,
+      "quote": "With our choice of box length the box gap relative to ethene's is $3/(N+1)$ ... Section~\\ref{sec-ch15-box} may choose another length, which changes its numbers but not the trend.",
+      "problem": "Section 15.1 is now final and uses this same box for polyenes (N + 1 bond lengths for N carbons, one bond beyond each end). The hedge that 15.1 may choose another length is no longer true and reads as if the two sections disagree.",
+      "suggested_fix": "Say the box is 15.1's (\"With the box of Section 15.1, one bond length beyond each end carbon, the box gap relative to ethene's is 3/(N+1) ...\") and delete the last sentence.",
+      "confidence": "high"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "src/ch20_02.tex",
+      "line": 165,
+      "quote": "every method must find what Figure~\\ref{fig-ch20-huc-det} shows, the values of $x$ at which the determinant changes sign",
+      "problem": "Eigenvalues are the zeros of the determinant, not its sign changes. At a degenerate eigenvalue (benzene's pairs at x = +-1, cyclobutadiene's at x = 0, every ring's pairs) the determinant has a double root and touches zero without changing sign, so a sign-change search misses exactly the levels the section goes on to emphasize. The bisection sentence that follows is fine for butadiene's simple roots.",
+      "suggested_fix": "\"... the values of $x$ at which the determinant vanishes. For butadiene each zero is a sign change: at x = ...\" (and, if wanted, a clause that a degenerate pair touches zero without crossing).",
+      "confidence": "high"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "compute/ch20/ch20_02.py",
+      "line": 379,
+      "quote": "Between neighboring zeros the determinant changes sign.",
+      "problem": "In Figure 20.1's long description (s202-fig1-long): the determinant changes sign at each zero; between neighboring zeros it keeps one sign. A screen-reader user gets the wrong picture.",
+      "suggested_fix": "\"At each zero the determinant changes sign.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S5",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "src/ch20_02.tex",
+      "line": 159,
+      "quote": "The determinant of Eq.~\\ref{eq-ch20-huc-butadiene}, divided by $\\beta^4$, against the reduced energy",
+      "problem": "Eq. 20.3 displays the reduced determinant (entries -x and 1), which already equals x^4 - 3x^2 + 1. Dividing it by beta^4 again would be wrong; what is plotted is det(H - E1)/beta^4, which equals the determinant of Eq. 20.3.",
+      "suggested_fix": "\"The secular determinant det(H − E1) of butadiene, divided by β⁴ (the determinant of Eq. 20.3), against ...\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "figures/ch20_02_det.pdf",
+      "quote": "root label \"−1.618\" at x = −1.618",
+      "problem": "The label of the most antibonding root is placed against the left axis: its minus sign sits on the y-axis spine (checked at 200 dpi), so the label reads \"1.618\" or \"+1.618\" and the figure appears to show a bonding value on the antibonding side.",
+      "suggested_fix": "Place that label to the right of its circle, as for the inner roots, or widen the x range to about −2.4.",
+      "confidence": "high"
+    },
+    {
+      "id": "S7",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "src/ch20_02.tex",
+      "line": 198,
+      "quote": "Its source is the lowest orbital, which also bonds across the middle bond that a picture of two separate double bonds leaves without $\\pi$ bonding.",
+      "problem": "Half the story. The lowest orbital lies 0.618|beta| below an ethene pi level, but the second occupied orbital lies 0.382|beta| above one and is antibonding across the middle bond (coefficients 0.372 and -0.372 printed just above); the 0.472|beta| is the net of the two. Equivalently, the middle bond gains pi bond order 0.447 while the end bonds drop from 1 to 0.894.",
+      "suggested_fix": "\"It comes from π bonding across the middle bond, which the lowest orbital provides and the second orbital only partly cancels; a picture of two separate double bonds leaves that bond without π bonding.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S8",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "src/ch20_02.tex",
+      "line": 213,
+      "quote": "with $m=0,\\pm1,\\pm2,\\ldots$ up to $\\pm N/2$",
+      "problem": "For even N, m = +N/2 and -N/2 are the same orbital (they differ by N), so the stated range lists N + 1 values; for odd N it should end at +-(N-1)/2. The text itself then gives benzene a single m = 3 and later a \"single top level, m = N/2\". The solution to C20.x (solutions line 64) repeats the range right after saying \"only N values of m are distinct\", which contradicts it.",
+      "suggested_fix": "\"with N integer values of m, m = 0, ±1, ±2, …; for even N the series ends with the single level m = N/2.\" Same wording in the solution to chl-ch20-huc-ring (b).",
+      "confidence": "high"
+    },
+    {
+      "id": "S9",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "src/ch20_02.tex",
+      "line": 390,
+      "quote": "Long polyenes most likely keep their gap open because their bonds alternate between shorter and longer",
+      "problem": "Section 15.1 (final, lines 447-450) already gives bond alternation in beta-carotene as \"the accepted reason\" its gap stays open. The \"most likely\" here makes the book hedge on a point it states flat four chapters earlier, and the explanation is re-taught without the citation.",
+      "suggested_fix": "\"Long polyenes keep their gap open because their bonds alternate between shorter and longer (Section 15.1), which in the model would mean ...\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S10",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "src/ch20_02.tex",
+      "line": 331,
+      "quote": "is the \\term{lowest unoccupied molecular orbital} (LUMO)",
+      "problem": "Outside my categories: Section 15.1 (final, lines 334-335) already terms both HOMO and LUMO, with n = N/2 and N/2 + 1 for a chain. A second \\term makes a second index definition, and the HOMO is cited to 19.3 although 15.1 defined both in this very context.",
+      "suggested_fix": "\"The next level, n = N/2 + 1, is the LUMO (Section 15.1)\", plain text; keep \\term only for the HOMO–LUMO gap if 15.1 does not term it (it does not).",
+      "confidence": "high"
+    },
+    {
+      "id": "S11",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "src/ch20_02.tex",
+      "line": 20,
+      "quote": "With a single value of $\\beta$ the model reproduces benzene's extra stability",
+      "problem": "|beta| is fitted to benzene's stabilization in the Worked example, so \"reproduces\" claims a prediction that is really the fit, and the section later shows that one beta cannot serve both stability and spectra.",
+      "suggested_fix": "\"Fitted to benzene's extra stability, its single value of β explains why rings of six π electrons are special ...\" or \"accounts for\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "S12",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "src/ch20_02.tex",
+      "line": 387,
+      "quote": "An excitation changes the repulsion between the electrons in a way that a total energy does not, and the model has hidden that repulsion in its parameters.",
+      "problem": "Stated flat as the whole reason, but it is one of two. The thermochemical |beta| is also small because the measured stabilization is net of the sigma framework's change (benzene's equal bonds against alternating ones), which the Worked example explicitly ignores. An interpretation of this kind should be hedged or completed (style_guide.md §4).",
+      "suggested_fix": "\"... in its parameters; the thermochemical value also carries the σ-bond changes that the Worked example set aside.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S13",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "src/ch20_02.tex",
+      "line": 394,
+      "quote": "the $4n+2$ rule and the trends with size, not absolute energies",
+      "problem": "Two sentences earlier the uniform chain is said to close its gap too fast, so the trend with size is reliable only in direction, not in rate (C20.2 shows the 1/(N+1) law).",
+      "suggested_fix": "\"... and the direction of the trends with size ...\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S14",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "src/ch20_02.tex",
+      "line": 280,
+      "quote": "$4n+2$ electrons with $n$ the number of filled degenerate pairs ... A ring with $4n$ $\\pi$ electrons and such an open shell is called \\term{antiaromatic}",
+      "problem": "With n defined as the number of filled degenerate pairs, cyclobutadiene has n = 0 filled pairs but is a 4n ring with n = 1; the planar ring of eight has one filled pair but n = 2. The n of 4n is the number of occupied degenerate pairs (the last half full), not the defined one.",
+      "suggested_fix": "Define n for 4n separately (\"4n electrons, where the last of n occupied pairs is half full\") or state the antiaromatic count in words (4, 8, 12, … electrons).",
+      "confidence": "medium"
+    },
+    {
+      "id": "S15",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "src/ch20_02.tex",
+      "line": 122,
+      "quote": "Each bonded pair puts a 1 into the reduced determinant",
+      "problem": "Each bond puts a 1 in two places, row j column k and row k column j (ethene's one bond gives two 1s). A student building a matrix from this sentence would make it unsymmetric.",
+      "suggested_fix": "\"Each bonded pair j, k puts a 1 in row j, column k and in row k, column j\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S16",
+      "category": "notation",
+      "severity": "suggestion",
+      "file": "src/ch20_02.tex",
+      "line": 38,
+      "quote": "where $\\chi_j$ is the 2p orbital on carbon $j$",
+      "problem": "Outside my categories: Sections 19.1 and 19.2 write atomic orbitals as varphi_A, varphi_B, and the text says \"This is the LCAO of Section 19.2 with more atoms\". A new letter for the same object two sections later is avoidable; the writer note itself asks to check 19.2's symbol.",
+      "suggested_fix": "Use $\\varphi_j$ as 19.2 does (no clash within 20.2), or record chi_j in notation.md with the reason.",
+      "confidence": "medium"
+    }
+  ]
+}

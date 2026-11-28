@@ -1,0 +1,113 @@
+{
+  "checker": "science",
+  "section": "8.4",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "d2174e417d4fda4ae27a0181d2e28e58897ea70e9a827413be073af691437cef",
+    "spec/style_guide.md": "5de0824fb225ab24c7a430177c46df3275fe62be668f564905353d7d51457f61",
+    "spec/formatting.md": "e1e9905d9a69cc37661e5561c6bf25ce3bdb004b621992a6f6440ad0926a08e0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v3.md": "1034fe954e71b8889de0aaa4bbbf73929d6bad05ac2751522826b94e85ecf7a3",
+    "work/ch08/08-04/packet.md": "7e048d2fc936de063fc1186c9062035cdf1c0e3a0c1d3b9be8fb54b447072a41"
+  },
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s84/src/ch08_04.tex",
+      "line": 248,
+      "quote": "Every curve rises with pressure, steeply at first and then more slowly, as the reactants run low.",
+      "problem": "This describes the curves on a linear pressure scale (y grows in proportion to p at low pressure, then more slowly). The figure has a logarithmic pressure axis, and there the 700 K and 800 K curves start flat and steepen across the whole range shown, to 1000 bar. A student who compares the sentence with the figure sees the opposite of what it says.",
+      "rule": "agents/checker_science.md (figure against text); style_guide.md §11",
+      "suggested_fix": "Describe what the plot shows, for example \"Every curve rises with pressure; at low pressure the ammonia fraction grows in proportion to p, and at high pressure more slowly, as the reactants run low\", or drop \"steeply at first and then more slowly\".",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s84/src/ch08_04.tex",
+      "line": 406,
+      "quote": "The virial form neglects the higher terms, which matter at hundreds of bar, and the rule that each gas keeps its pure-gas coefficient ignores the forces between unlike molecules.",
+      "problem": "The limitations named are not the main one. At 700 K and 200 bar the largest error is the van der Waals estimate of B itself, which the paragraph does not mention: the reference equations of state (NIST WebBook isotherms at 700 K, the equations the registry already names under species.*.eos) give B of about +24 (N2), +17 (H2) and -22 (NH3) cm3 mol-1, against the text's +15, +22 and -35; the van der Waals values are off by 30 to 60 percent for every gas. The higher virial terms change ln phi by only a few percent at 200 bar. With the reference-EOS pure-gas coefficients (phi about 1.09, 1.06 and 0.93) and the same Lewis-Randall rule, K_phi is about 0.67 and y(NH3) about 0.33, against the text's 0.59 and 0.34, so the direction and rough size hold, but the stated reasons for the uncertainty are mostly the wrong ones. The same applies to the solution of P (fugacity), part (d).",
+      "rule": "style_guide.md §4 (state an approximation's condition; say what a model misses); voice_textbook.md §1.10",
+      "suggested_fix": "Minimal: name the van der Waals B as a rough estimate in this sentence (Section 1.4 already says the van der Waals equation does worst for the polar ammonia), and keep the virial truncation as a growing error at higher pressure. Better, if the editor wants it: add pure-gas fugacity coefficients at 700 K and 200 bar from the WebBook reference equations to the registry and use them, keeping the van der Waals estimate as the student's method in the problem.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s84/src/ch08_04.tex",
+      "line": 408,
+      "quote": "the rule that each gas keeps its pure-gas coefficient ignores the forces between unlike molecules",
+      "problem": "The Lewis-Randall rule does not ignore the forces between unlike molecules; it assumes they are the same as those between like molecules (each gas behaves as if surrounded by its own kind). Ammonia, a minority in a hydrogen-rich mixture, is surrounded mostly by weakly attracting hydrogen, so the rule overstates its attractions. The solution to the fugacity problem repeats the wording (\"ignores the attractions between unlike molecules, which grow with density\").",
+      "rule": "agents/checker_science.md (true as stated)",
+      "suggested_fix": "\"treats each gas as if it were surrounded only by its own kind, which overstates the attractions felt by the ammonia in a mixture rich in hydrogen\"; same change in ch08_04_solutions.tex line 65.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s84/src/ch08_04.tex",
+      "line": 9,
+      "quote": "yet at that temperature and \\SI{\\val{s84-p}}{\\bar} the equilibrium mixture is \\val{s84-y200pct}\\% ammonia",
+      "problem": "The 30 percent is the ideal-gas value, stated flat as a fact about the mixture; the section's own last subsection then says the real mixture holds about 34 percent (and the reference equations of state give about 33). A student meets two different answers to the same question without being told the first is the ideal-gas one. The In practice box's \"convert only 46% of the feed\" is the same ideal-gas value.",
+      "rule": "style_guide.md §4 (hedge models, state conditions)",
+      "suggested_fix": "\"... the equilibrium mixture, treated as a mixture of ideal gases, is 30% ammonia\" (or \"about 30%\"); in the box, \"for ideal gases\" after \"Even at equilibrium\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "S5",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s84/src/ch08_04.tex",
+      "line": 207,
+      "quote": "On it the reaction quotient $Q(\\xi)$ rises steadily from zero at the lower end, where a product is missing, to infinity at the upper end, where a reactant is.",
+      "problem": "True for ideal gases at constant T and p (d ln Q/d xi = sum nu_B^2/n_B - (Delta nu_g)^2/n >= 0, verified numerically for the 1:2 feed), but stated without that condition; for activities in general, monotonicity is not guaranteed.",
+      "rule": "style_guide.md §4 (an approximation states its condition)",
+      "suggested_fix": "\"For ideal gases the reaction quotient ...\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s84/src/ch08_04.tex",
+      "line": 322,
+      "quote": "The hydrogen that the shift adds enters the reforming quotient cubed, and together with the steam it uses, it raises that quotient more than the removal of carbon monoxide lowers it.",
+      "problem": "Correct at 1 bar (methane left 1.37% alone against 1.48% with the shift, recomputed), but it holds only near complete conversion: at 10 bar, the text's own second case, the shift lowers the reforming quotient and the methane left falls from 32.5% (reforming alone) to 31.4%. Read as a general statement it teaches the wrong rule.",
+      "rule": "agents/checker_science.md (true as stated)",
+      "suggested_fix": "Tie it to the case: \"At 1 bar, where almost all the methane has reacted, the hydrogen that the shift adds ...\"; optionally note that at 10 bar the shift pulls the reforming forward, as expected.",
+      "confidence": "high"
+    },
+    {
+      "id": "S7",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s84/src/ch08_04.tex",
+      "line": 330,
+      "quote": "The two reactions pull in opposite directions as conditions change. Reforming makes two extra moles of gas, so pressure works against it;",
+      "problem": "Only temperature pulls them in opposite directions; the shift has Delta nu_g = 0 and does not respond to pressure (as the text says earlier), so the topic sentence overstates for the first condition it discusses.",
+      "suggested_fix": "\"The two reactions respond differently as conditions change.\" or restrict the opposition to temperature.",
+      "confidence": "high"
+    },
+    {
+      "id": "S8",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s84/src/ch08_04_solutions.tex",
+      "line": 78,
+      "quote": "The fraction ionized is $K_\\mathrm{a}/(K_\\mathrm{a}+h)$, \\val{s84-p3-ion-pct}\\%; water's own ions supply the rest of the hydrogen ion",
+      "problem": "Literally right (water supplies h - a = [OH-] = 1.0e-8, about 1% of the hydrogen ion), but after \"95%\" a student reads \"the rest\" as 5%. In fact, at this molality water's ions hardly matter: without them the quadratic for the weak acid alone gives pH 6.02 as well. What breaks the approximation of part (a) is the assumption that little of the acid ionizes, not the neglect of water, so the problem does not show the simultaneous-equilibrium effect it was chosen for.",
+      "suggested_fix": "Say \"water's own ions add only about 1% to the hydrogen ion\"; or lower the molality (for example 1.0e-7 to 1.0e-8 mol kg-1) so that water's ions change the pH.",
+      "confidence": "high"
+    }
+  ]
+}

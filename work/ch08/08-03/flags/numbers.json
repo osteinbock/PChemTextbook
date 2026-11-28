@@ -1,0 +1,79 @@
+{
+  "checker": "numbers",
+  "section": "8.3",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "d2174e417d4fda4ae27a0181d2e28e58897ea70e9a827413be073af691437cef",
+    "spec/style_guide.md": "5de0824fb225ab24c7a430177c46df3275fe62be668f564905353d7d51457f61",
+    "spec/formatting.md": "e1e9905d9a69cc37661e5561c6bf25ce3bdb004b621992a6f6440ad0926a08e0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_numbers.md": "8c4424b43e9d5a13994bd40177ac9f124cceb39339e5df25a81149754eefcc6d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v3.md": "1034fe954e71b8889de0aaa4bbbf73929d6bad05ac2751522826b94e85ecf7a3",
+    "work/ch08/08-03/packet.md": "a486b43cc9bfd2dc4cdb8973b5ae2657340e436aba690228541b4252fa7df446"
+  },
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s83/src/ch08_03.tex",
+      "line": 160,
+      "quote": "${}=\\val{s83-wa-x-m}\\times10^{-\\val{s83-wa-x-e}}\\ \\mathrm{mol\\,L^{-1}}$ (prints 1.32 x 10^-3 from pH 2.88); same in ch08_03_solutions.tex line 31, s83-e3-x-m (1.32 x 10^-3 from pOH 2.88)",
+      "problem": "x = 10^-2.88 is printed to three significant figures, but a pH (or pOH) given to two decimals carries two significant figures of the concentration, which is the chapter's own rule (packet section 2: two decimals of a logarithm match two significant figures of the constant). The result is more precise than its printed input.",
+      "rule": "checker_numbers.md (results not more precise than their inputs); packet section 2 chapter rule",
+      "suggested_fix": "In ch08_03.py use mant_exp(wa_x, 2) and mant_exp(10 ** -fl(e3_pOH), 2), giving 1.3 x 10^-3 in both places; the ratios (1.3%) are unchanged.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s83/src/ch08_03.tex",
+      "line": 226,
+      "quote": "$\\val{s83-bl-alpha}\\times\\val{s83-bl-p}=\\SI{\\val{s83-bl-co2}}{\\milli\\mole\\per\\litre}$ (0.23 x 5.33 = 1.23)",
+      "problem": "The solubility coefficient enters as the source's rounded 0.23 (two significant figures), yet [CO2] is printed to three, 1.23; the three-figure value the source supports is 1.22 (0.0306 mmol L-1 mmHg-1 x 40 mmHg = 1.224, or 0.2295 x 5.33). The same applies to s83-bl-co2b (0.920 from 0.23 x 4.00; 0.918 from 0.2295) and carries into P2 (s83-p2-co2 6.23). No printed pH changes (7.40, 7.53, 7.30, 6.60 either way; checked).",
+      "rule": "checker_numbers.md (results not more precise than their inputs)",
+      "suggested_fix": "Either compute [CO2] from the three-figure coefficient (registry value 0.0306 per mmHg, or value_kPa recomputed as 0.0306 x 7.50062 = 0.2295, printed 0.230 with the text saying 0.230 mmol/L per kilopascal), giving 1.22 and 0.918; or keep 0.23 and print [CO2] as 1.2 mmol/L. The first keeps the ratio of about twenty (20.1).",
+      "confidence": "medium"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s83/src/ch08_03.tex",
+      "line": 81,
+      "quote": "The agreement is closer than the tables promise, because each formation enthalpy carries an uncertainty of \\SI{\\val{s83-ph-unc}}{\\kilo\\joule\\per\\mole}, and that alone is \\val{s83-ph-unc-pk} of a p$K_\\mathrm{a}$ unit.",
+      "problem": "The numbers are right (CODATA: H2PO4- -1302.6 +- 1.5, HPO4^2- -1299.0 +- 1.5; 1.5/5.708 = 0.26; computed 7.21 against Goldberg's 7.198), but the CODATA difference dH = 3.6 kJ/mol equals Goldberg's measured ionization enthalpy 3.6 exactly, which suggests that the CODATA ion values were fitted with the measured ionization data, as the registry note says for carbonate. The two uncertainties are then correlated, the uncertainty of the difference is much smaller than 1.5 kJ/mol, and the agreement is partly built in rather than surprisingly good. I could not open the CODATA book to confirm.",
+      "rule": "checker_numbers.md (values against their sources)",
+      "suggested_fix": "Science checker or editor to decide; if the dependence is real, call the comparison a consistency check in one clause, and keep the lesson that one pKa unit is only 5.708 kJ/mol.",
+      "confidence": "low"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s83/src/ch08_03.tex",
+      "line": 128,
+      "quote": "$\\Delta_\\mathrm{r}H^\\circ=-\\val{s83-w-Hoh}-(-\\val{s83-w-Hl})$ ${}=\\SI{\\val{s83-w-dH}}{\\kilo\\joule\\per\\mole}$ ... $\\Delta_\\mathrm{r}S^\\circ=-\\val{s83-w-Soh}-\\val{s83-w-Sl}$ (prints -230.015 - (-285.83) = 55.815 and -10.9 - 69.95 = -80.85)",
+      "problem": "The inputs are printed with fewer decimals than CODATA gives (-285.830 +- 0.040, -10.90 +- 0.20) because the script rounds them to 2 and 1 decimals (fx(-w_Hl, 2), fx(-w_Soh, 1)), so the results 55.815 and -80.85 appear to carry one more decimal than their printed inputs.",
+      "rule": "spec/style_guide.md section 4 (values from the registry with their stated precision)",
+      "suggested_fix": "Print s83-w-Hl with fx(-w_Hl, 3) (285.830) and s83-w-Soh with fx(-w_Soh, 2) (10.90).",
+      "confidence": "medium"
+    },
+    {
+      "id": "N5",
+      "category": "units",
+      "severity": "suggestion",
+      "file": "sandboxes/s83/compute/ch08/ch08_03.py",
+      "line": 449,
+      "quote": "ax.set_ylabel(\"Solubility of AgCl/(mol kg$^{-1}$)\")",
+      "problem": "The axis label divides a name by a unit without a quantity symbol, so it reads as 'AgCl/(mol kg-1)'; the rule is name, then symbol over unit (\"Pressure, p/bar\"), as the x-axis label of the same figure does.",
+      "rule": "spec/figures_and_accessibility.md section 3 (axis labels in quantity-calculus form with the name spelled out)",
+      "suggested_fix": "\"Solubility of AgCl, $b_\\mathrm{Ag^+}$/(mol kg$^{-1}$)\" (the Worked example writes the solubility as b_Ag+).",
+      "confidence": "medium"
+    }
+  ]
+}

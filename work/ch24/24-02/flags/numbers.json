@@ -1,0 +1,92 @@
+{
+  "checker": "numbers",
+  "section": "24.2",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "ce643c2e2a1f3d7fb138af2f83e542e657ff2ce9bf6ff0e6479558d3bc666009",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d",
+    "work/prompts/writer_part4_2026-11-15.md": "040b27882461ce4ed95f93b27db9a87db369a9d8e99287474ef47876502d2ff1"
+  },
+  "summary": "Script rerun on a copy (python -I, scratch folder n242_rerun): exit 0, every assert passes; compute/out/ch24_02.tex and both CSVs are byte-identical to the sandbox's, the SVGs differ only in matplotlib's random ids and date. Every printed number in the section, captions, alt text, long descriptions, Practice items, Challenges and solutions comes through \\val (or is a count, a defined factor such as 10^6, or a label); printed values in book_print.pdf pp. 12-18 match the keys. Registry values used (Fulmer ethanol, ethyl acetate, DMF and the CDCl3 shift table; Krishnan m-DEET; CODATA h, k_B, N_A, gamma_p, gamma_p_shielded) agree with the entries, and the writer added none. Every printed chain was recomputed from its printed inputs (Quick example, Table 1 differences, Math note count, DMF Delta-nu and k_c, m-DEET T Delta S, Delta G, RT, k_BT/h, exponent and k, the ninefold ratio, C24.2 ln ratio, 1/T1 - 1/T2, E_a, RT at 301 K, C24.1 line positions, intensities and span, all Practice-item arithmetic): all reproduce. Shared with earlier chapters and printed the same way: R = 8.314 J K-1 mol-1, RT = 2.478 kJ mol-1 and k_BT/h = 6.21e12 s-1 at 298 K (as 11.1 prints them); the Eyring form, E_a = Delta-H + RT and the two-temperature Arrhenius form match 11.1 and 10.4. Figures 1 and 2, their CSVs and long descriptions say they are computed. Registry-check findings: N4 handled correctly (k_c only for DMF, no coalescence temperature for DMF or DEET); N1 already corrected in the registry and the value is unaffected; the 'J = 7 Hz is an integer' note is handled by printing 7 Hz (see N2 for derived quantities). Every 'Answer:' line matches its solution.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s242/src/ch24_02_solutions.tex",
+      "line": 71,
+      "quote": "Two figures are all that the shift difference of \\val{s242-dmf-dd}~ppm supports.",
+      "problem": "The shift difference prints as 0.08 ppm, which has one significant figure (2.96 - 2.88, each to 0.01 ppm, so 0.08 +/- 0.01), not two. The sentence states a false precision rule to students. The script comment at compute/ch24/ch24_02.py line 234, '32 Hz (two figures: 0.08 ppm)', makes the same slip.",
+      "rule": "spec/formatting.md §7 (significant figures follow from the inputs); checker_numbers.md",
+      "suggested_fix": "Delete the sentence (the two-figure results then stand as elsewhere in the section), or replace it with 'The shift difference of 0.08 ppm has only one significant figure, so the second figure of these results is uncertain.' Correct the script comment.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s242/compute/ch24/ch24_02.py",
+      "line": 162,
+      "quote": "val.add(\"s242-q-Jppm-lo\", sig(J / NU0, 2))       # 0.018 ppm",
+      "problem": "Two inputs carry one significant figure: J = 7 Hz (stored as an integer; the registry's derive field says not to quote it to more digits) and the DMF shift difference 0.08 ppm. Quantities derived from them print with two figures: 0.018 and 0.0088 ppm (text), 0.12 and 0.012 ppm (P24.1), 32 Hz, 71 s-1 and 14 ms (text, Figure 2 caption), 24, 53 and 48 Hz (P24.5), and 28 Hz (Figure 1 long description). The writer note states this choice for J; it is the editor's call whether two figures with an uncertain second digit are acceptable here, since one figure (0.02 ppm, 30 Hz, 70 s-1) reads poorly.",
+      "rule": "spec/formatting.md §7; registry derive note on species.C2H5OH.h1_nmr_fulmer",
+      "suggested_fix": "Either keep two figures and let 'about' carry them where it already appears, or round to one figure where the result is a stand-alone value (for example 'about 0.02 ppm at 400 MHz but only 0.009 ppm at 800 MHz'). No change needed for the Delta-nu/J ratios, which already say 'about'.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N3",
+      "category": "units",
+      "severity": "should-fix",
+      "file": "sandboxes/s242/src/ch24_02_solutions.tex",
+      "line": 13,
+      "quote": "$\\SI{\\val{s242-J}}{\\hertz}/\\val{s242-nu-bench}=\\val{s242-p-Jppm-60}$~ppm",
+      "problem": "The equation reads '7 Hz/60 = 0.12 ppm': hertz on the left, ppm on the right. The words before it give the rule (J in hertz divided by the frequency in MHz), but the equation itself is dimensionally inconsistent, unlike the Quick example's '3.72 x 400 Hz = 1488 Hz', which balances.",
+      "rule": "checker_numbers.md (units and dimensions in every equation)",
+      "suggested_fix": "Write the dimensionless numbers, '$\\val{s242-J}/\\val{s242-nu-bench}=\\val{s242-p-Jppm-60}$, so $J$ is \\val{s242-p-Jppm-60}~ppm', or divide by the hertz per ppm: '\\SI{7}{Hz} divided by 60 Hz per ppm'.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s242/compute/ch24/ch24_02.py",
+      "line": 494,
+      "quote": "\"Computed first-order proton NMR spectrum of ethanol in CDCl3 at a 400 MHz spectrometer, with \" ... \"total area 2. The right panel \" ... \"total area 3, and the OH single line\"",
+      "problem": "The Figure 1 long description types 400 (the chosen spectrometer frequency) and the areas 2 and 3 as literals in the f-string instead of taking them from NU0 and NH, which the rest of the same string uses. The printed values are right now, but they would not follow a change of NU0, and the line positions in the same sentence would.",
+      "rule": "CLAUDE.md hard rule 1; spec/figures_and_accessibility.md §5 (numbers in a long description come from the compute script)",
+      "suggested_fix": "Use {NU0}, {NH['CH2']} and {NH['CH3']} in the f-string.",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s242/src/ch24_02.tex",
+      "line": 84,
+      "quote": "$\\val{s242-eth-ch2}\\times\\SI{\\val{s242-nu0}}{\\hertz}=\\SI{\\val{s242-q-lo}}{\\hertz}$",
+      "problem": "Shifts given to three figures produce four-figure hertz values: 1488 and 2976 Hz (Quick example), 2472, 1242 Hz (P24.1) and 1482 Hz (P24.4). The script rounds these to the whole hertz rather than to significant figures; the uncertainty of a shift quoted to 0.01 ppm is +/-2 Hz at 400 MHz, so the last digit is uncertain but not meaningless. Low priority; listed so the editor can decide once for the section.",
+      "rule": "spec/formatting.md §7 (significant figures follow from the inputs)",
+      "suggested_fix": "Leave as is (whole hertz, the convention of spectroscopists), or round with sig(x, 3) and print 1490 and 2980 Hz.",
+      "confidence": "low"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s242/src/ch24_02.tex",
+      "line": 41,
+      "quote": "The protons of liquid water at \\SI{\\val{s242-sigw-tc}}{\\degreeCelsius} have $\\sigma=\\val{s242-sigw-man}\\times10^{\\val{s242-sigw-exp}}$",
+      "problem": "The 25 degC and 'liquid water' come from the conditions of constants.gamma_p_shielded, whose note says 'the sample condition (H2O sphere, 25 degC) is the CODATA definition of the shielded proton; confirm on the CODATA 2022 paper if the text quotes it'. The text quotes it, and neither the writer note nor the registry records the confirmation. The statement is correct (CODATA's shielded proton is a spherical sample of pure H2O at 25 degC), so only the registry source is incomplete.",
+      "rule": "checker_numbers.md (each registry value the section uses against its stated source)",
+      "suggested_fix": "Registry agent: add to gamma_p_shielded's source the place where CODATA states the condition (the CODATA 2022 paper or the NIST value page's definition) and drop the 'confirm' note. No change to the text.",
+      "confidence": "medium"
+    }
+  ]
+}

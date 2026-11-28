@@ -1,0 +1,79 @@
+{
+  "checker": "science",
+  "section": "Chapter 8 (version 2, sandbox sandboxes/v2c08)",
+  "notes": "Re-derived every changed statement and solution: PC-022 (pH/pMg on the concentration scale at stated I in the IUBMB-IUPAC tables), PC-059 (net reforming = reaction 1 + 2, K1K2), PC-101 (limestone; H2 runs out only at xi1 = xi2 = 1 mol with n_H2 = 3, n_CO2 = 1), PC-103, PC-104, PC-105/D36 (complex model b_AgCl(aq) = beta1 Ksp, b_AgCl2- = beta2 Ksp b_Cl with gamma(AgCl2-) = gamma(Cl-); total/free = 30.4, pure-water total/NaCl total = 19.9; WATEQ4F log_k 3.27 and 5.27 as in the registry), PC-106, PC-235, PC-236 (x quotient = (K/K_phi)(p/p°)^2 at 300 bar), PC-238, PC-264, PC-347, PC-372, PC-397, PC-433, PC-570, PC-532, PC-666, PC-711, PC-719 (K = exp(-2 dGf/RT) from JANAF: 1.72e-3, 8.77e-5, 8.94e-6), PC-851, PC-895 (across-barrel darkening, microsecond relaxation, adiabatic warming), the y_B -> x_B pass (every derivation in the C8.1 and C8.3 solutions re-derived, unchanged in content), both D47 items, the D24 Math note (exp(0.1/2.479) = 1.041). All correct. Regression: 88 differences, 0 untraced. The flags below are all one kind: guard-digit (PC-031, D24) recomputations now give results that the printed intermediates in the same displayed step no longer reproduce.",
+  "flags": [
+    {
+      "id": "S1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "src/ch08_03.tex",
+      "line": 402,
+      "quote": "$\\val{s83-prime-ph}\\times\\val{s83-RTln10}=\\SI{\\val{s83-prime-7}}{\\kilo\\joule\\per\\mole}$",
+      "problem": "Prints 7 × 5.71 = 39.96 kJ/mol; the printed product is 39.97 (v1 printed 39.97). The same step is shown in the C8.6(b) solution (ch08_03_solutions.tex:104-105, s83-p1-d). A student checking the multiplication finds the book wrong in the last digit.",
+      "rule": "formatting.md §7 (rounded once; solutions keep the full justified precision)",
+      "suggested_fix": "Print RT ln 10 with a guard digit where the step is shown (5.708), or keep the result as 39.97 from the printed factor.",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "src/ch08_03_solutions.tex",
+      "line": 62,
+      "quote": "$\\val{s83-we-s0-m}\\times10^{-\\val{s83-we-s0-e}}\\ \\mathrm{mol\\,kg^{-1}}/\\val{s83-ws-ga}$ ${}=\\val{s83-ws-sa-m}\\times10^{-\\val{s83-ws-sa-e}}$",
+      "problem": "P8.17(a) now shows 1.3 × 10⁻⁵ / 0.913 = 1.5 × 10⁻⁵; the printed numbers give 1.4 × 10⁻⁵. The same mismatch appears in P8.18 (ch08_03_solutions.tex:84: −54.26 + 0.56 printed as −53.69, the printed terms give −53.70) and C8.7(b) (ch08_03_solutions.tex:120: 6.10 + log₁₀ 3.1 printed as 6.60, the printed terms give 6.59).",
+      "rule": "formatting.md §7",
+      "suggested_fix": "Where a solution displays the arithmetic, print the intermediate that feeds it with a guard digit (s0 1.34 × 10⁻⁵; ratio 3.15; 0.565), or compute the shown result from the printed intermediate as v1 did.",
+      "confidence": "high"
+    },
+    {
+      "id": "S3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "src/ch08_04_solutions.tex",
+      "line": 19,
+      "quote": "(c) $x^3=K/4=\\val{s84-e2-K4-mant}\\times10^{\\val{s84-e2-K4-exp}}$",
+      "problem": "P8.21(c) shows K = 3.6 × 10⁻¹² and then K/4 = 8.9 × 10⁻¹³; the printed K gives 9.0 × 10⁻¹³. In C8.10 (lines 94, 106, 109) a_H+ = 1.3 × 10⁻⁶ is printed with pH 5.88 (printed value gives 5.89), a_H+ = 1.6 × 10⁻⁷ with pH 6.79 (gives 6.80), and a_OH− = 6.2 × 10⁻⁸ (K_w/a_H+ from the printed values gives 6.3 × 10⁻⁸).",
+      "rule": "formatting.md §7",
+      "suggested_fix": "Print K and a_H+ with a guard digit where the next step uses them (3.56 × 10⁻¹², 1.32 × 10⁻⁶, 1.62 × 10⁻⁷), or derive the shown results from the printed values.",
+      "confidence": "high"
+    },
+    {
+      "id": "S4",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "src/ch08_01_solutions.tex",
+      "line": 23,
+      "quote": "$Q=\\val{s81-e2-x}^2/\\val{s81-e2-xa}=\\val{s81-e2-Q}$. With $\\ln Q=\\val{s81-e2-lnQ}$, $RT\\ln Q=\\SI{\\val{s81-RT}}{\\kilo\\joule\\per\\mole}\\times(\\val{s81-e2-lnQ})$ ${}=-\\SI{\\val{s81-e2-RTlnQ}}{\\kilo\\joule\\per\\mole}$",
+      "problem": "P8.2 shows Q = 0.0111, ln Q = −4.500 (ln 0.0111 = −4.501) and 2.479 × (−4.500) = −11.15 (the printed product is −11.16). P8.4(a) (line 47-48) shows ln K = −97.787/2.479 = −39.447; the printed quotient is −39.446. v1 was self-consistent at all three places.",
+      "rule": "formatting.md §7",
+      "suggested_fix": "Print Q as 0.01111 and RT as 2.4790 in these steps, or keep the v1 values that follow from the printed inputs.",
+      "confidence": "high"
+    },
+    {
+      "id": "S5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "src/ch08_02_solutions.tex",
+      "line": 35,
+      "quote": "$(\\val{s82-e4-ln})/(-\\val{s82-e4-d}\\times10^{\\val{s82-e4-d-exp}}\\ \\mathrm{K^{-1}})$ ${}=\\SI{\\val{s82-e4-slope}}{\\kelvin}$",
+      "problem": "P8.11(a) shows −1.904 / (−4.167 × 10⁻⁴ K⁻¹) = 4570 K; the printed quotient is 4569 K. Only the last digit is affected and Δ_rH° is unchanged, but it is the same kind of mismatch as S1-S4.",
+      "rule": "formatting.md §7",
+      "suggested_fix": "Print ln(K2/K1) as −1.9043, or keep 4569 K.",
+      "confidence": "high"
+    },
+    {
+      "id": "S6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "src/ch08_04_solutions.tex",
+      "line": 86,
+      "quote": "so the mole-fraction quotient itself is $(K/K_\\varphi)(p/p^\\circ)^2=\\val{s84-p2-Qx}$",
+      "problem": "17.1 has three figures but comes from the two-figure printed K/K_φ = 1.9 × 10⁻⁴ (the script feeds the printed value back, against formatting §7); the unrounded quotient is 17.2. The physics is right (PC-236).",
+      "rule": "formatting.md §7",
+      "suggested_fix": "Print 17, which matches the two-figure input.",
+      "confidence": "medium"
+    }
+  ]
+}

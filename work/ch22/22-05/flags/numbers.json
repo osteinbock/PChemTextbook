@@ -1,0 +1,90 @@
+{
+  "checker": "numbers",
+  "section": "22.5",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "ce643c2e2a1f3d7fb138af2f83e542e657ff2ce9bf6ff0e6479558d3bc666009",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d",
+    "work/prompts/writer_part4_2026-11-15.md": "040b27882461ce4ed95f93b27db9a87db369a9d8e99287474ef47876502d2ff1"
+  },
+  "summary": "Reran compute/ch22/ch22_05.py on a copy (scratch folder num225_rerun, with the sandbox registry and the Psi4 JSON): 151 values, compute/out/ch22_05.tex and both figure CSVs byte-identical to the sandbox. Every \\val key used in ch22_05.tex, _practice.tex and _solutions.tex is defined; the print PDF (12:33) is newer than the values file (12:17) and spot checks match. No hand-typed data value found (counts, the exponent 3, 2 x in the overtone, 1/sqrt 2 and the conventional 1500 edge aside). The script uses the shared sig(). Every printed derived result was recomputed from the printed inputs (kT/hc 207.1, 3.22, 0.040; 2.67 = 2 m_O/m_C; 565 cm-1, 17.7 um, 10.06 um, 14.99 um, 96% and 0.9%; 217 K and 0.33; 0.728, 2680; formic-acid differences 111, 24, 39; In practice 1.53, 2.37, 240, 0.99%; P3 2662, 2734, -0.3%, -1.9%; P5 11.4 um, 500 cm-1, 20.0 um; C1 11.74, 15.58, 0.021, 3.333, 27.0, 1.25e5, 43.7, 0.0094; C3 5016, 2508, 11.96, 30.0, 2.48, 12): all reproduce except F1. Registry: the writer's D2O addition (2671, 1178, 2788 cm-1) matches the CCCBDB page, which also prints the ZPE 3318.5 cm-1 (= half their sum) and the odd 1998Var:121 key for mode 3 (a fluorosulfonic-acid paper), as the writer says; the other inputs are the registry-checked CCCBDB, NASA, NOAA, U.S. Standard Atmosphere, nuclide and CODATA entries. Registry-check findings: CO2 mode numbers picked by description (nu1 1333, nu2 667, nu3 2349) with the hedged Raman sentence; acetone C-H rows not used; N2 handled (565 cm-1 per wavenumber, 10.06 um only per wavelength, bend at 96% of the peak, not on a flank); N4 handled (255.1 K computed, 254.0 K never printed); N6 handled (computed Figure 2, caption says schematic model, no band shape). Shared values print as earlier chapters print them: water 3657, 1595, 3756 (20.4), x = 2.821 and b = 2.898 mm K (13.2), 288 K (1.1, 10.4), RT 2.48 kJ/mol at 298 K (10.4). Figure 2 says it is computed; Figure 1 says its arrows are computed with Psi4 and its wavenumbers are measured. Every Answer line agrees with its solution.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s225/src/ch22_05.tex",
+      "line": 208,
+      "quote": "$\\val{s225-mu-oh}\\ \\mathrm{u}$, only \\val{s225-mu-oh-pct}\\% below the mass of the hydrogen atom, $\\val{s225-mh}\\ \\mathrm{u}$",
+      "problem": "The printed result does not follow from the printed inputs: (1.008 - 0.948)/1.008 = 5.95%, which rounds to 6.0%, but the text prints 5.9% (computed from the unrounded 0.94809 u). The O-H reduced mass is also printed to three figures while O-D (1.789 u) and the H mass (1.008 u) have four.",
+      "rule": "packet §2 (printed results follow from printed inputs); style_guide.md §4",
+      "suggested_fix": "Print mu_OH at four figures, 0.9481 u (sig(mu_oh, 4)); then (1.008 - 0.9481)/1.008 = 5.9% and sqrt(0.9481/1.789) = 0.728 still reproduce, and the P3 item and solution use the same value. Alternatively compute the percentage from the printed 0.948 and 1.008 (6.0%).",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "units",
+      "severity": "should-fix",
+      "file": "sandboxes/s225/src/ch22_05_solutions.tex",
+      "line": 36,
+      "quote": "the estimates lie \\val{s225-p3-d1}\\% and \\val{s225-p3-d3}\\% off",
+      "problem": "The negative values -0.3 and -1.9 are set in text mode, so both editions print a hyphen, not a minus sign (confirmed in book_print.pdf p. 17 and html/Chx4.Sx1.html: 'lie -0.3% and -1.9% off'); the same happens in the Answer line (line 40). A signed deviation with 'off' also reads as a double negative.",
+      "rule": "formatting.md §7 (negative values use a true minus sign, math mode)",
+      "suggested_fix": "Let the script write the magnitudes (0.3, 1.9) and say 'lie 0.3% and 1.9% below the measured values', in the solution and the Answer line; or set the signed values in math mode ($\\val{s225-p3-d1}\\%$).",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s225/src/ch22_05_solutions.tex",
+      "line": 6,
+      "quote": "so it has $3N-5=\\val{s225-p1-c2h2}$ modes. Two of them form the bends, each a degenerate pair, so the $\\val{s225-p1-c2h2}$ modes have \\val{s225-p1-f-c2h2} different wavenumbers.",
+      "problem": "The count in words does not give the printed numbers: if two of the 7 modes formed the bends, each a pair, the bends would need four modes. Acetylene has two bends, each a degenerate pair (four modes), so 7 modes give 5 wavenumbers.",
+      "rule": "checker_numbers.md (each solution answers its item with the same numbers)",
+      "suggested_fix": "\"Four of them form its two bends, each a degenerate pair, so the 7 modes have 5 different wavenumbers.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s225/src/ch22_05.tex",
+      "line": 245,
+      "quote": "The band at \\SI{\\val{s225-ex-b1}}{\\per\\centi\\metre} lies in the O--H region,",
+      "problem": "Table 22.x and its caption give the O-H range as 3657-3756 cm-1, so a student checking the Worked example against the table finds 3570 cm-1 87 cm-1 below it (and the C=O band, 1770 cm-1, 24 cm-1 above the table's 1731-1746). The text does give the differences from methanol and formaldehyde and says later that a group frequency is a range, but 'the O-H region' is not defined by any printed number.",
+      "suggested_fix": "Say that 3570 cm-1 lies just below the table's O-H values and far above every C-H band (or print the distance below 3657 from the script), so the assignment rests on printed numbers.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s225/compute/ch22/ch22_05.py",
+      "line": 230,
+      "quote": "FP = 1500                       # cm-1: conventional upper edge of the \"fingerprint\" region",
+      "problem": "The 1500 cm-1 edge is typed in the script and printed three times through \\val{s225-fp}. It is a convention rather than a measurement, and the writer note says so, but it has no registry entry or source; authors place the edge anywhere from about 1300 to 1500 cm-1.",
+      "rule": "CLAUDE.md hard rule 1",
+      "suggested_fix": "Keep the value but let the editor decide whether a convention needs a registry entry; the text already says 'about'.",
+      "confidence": "low"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s225/compute/ch22/ch22_05.py",
+      "line": 291,
+      "quote": "addv(\"s225-bend-frac\", 100 * f_bend, 2)                             # 98 percent of the peak",
+      "problem": "Stale comments: the value written is 96, not 98; s225-pk-wn-h (line 343) is 426, not 425. The printed values are right; only the comments mislead an editor reading the script.",
+      "suggested_fix": "Update the two comments (96 percent; 426 cm-1).",
+      "confidence": "high"
+    }
+  ]
+}

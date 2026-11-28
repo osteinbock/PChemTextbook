@@ -1,0 +1,35 @@
+{
+  "checker": "build",
+  "section": "13.4 (In practice box: Bragg's law and X-ray crystallography, Figure 13.12)",
+  "scope": "One change, commit 08266f5: the new In practice box in Section 13.4 and its TikZ Figure 13.12 (fig-ch13-mat-bragg, figures/src/ch13_04_bragg.tex, PDF and SVG, alt s134-fb-alt, long description s134-fb-long; schematic, no CSV). Short-book sandbox sandboxes/bragg13 (Chapter 13; print build done before this check, HTML built by this checker). Build checker, Opus 5.5 (claude-opus-5-5), 2026-11-22.",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06",
+    "spec/voice_textbook.md": "b3ccdfd48e042615",
+    "spec/style_guide.md": "05672ad60e3a7705",
+    "spec/formatting.md": "9bcd1d080273548a",
+    "spec/notation.md": "74ce08cede2b273e",
+    "spec/figures_and_accessibility.md": "bb9a252dd59c3db1",
+    "agents/checker_build.md": "366e13353647409f",
+    "agents/flag_schema.json": "68668c2407e70d56",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05",
+    "work/v2/prompts/checkers.md": "4210bccad23f3099",
+    "work/v2/decisions.md": "640c3bb7a701534b"
+  },
+  "checks": {
+    "sandbox_sync": "sandboxes/bragg13/src/ch13_04.tex, compute/out/ch13_04.tex and figures/ch13_04_bragg.svg identical to book/ (diff -q silent).",
+    "regression": "python -I work/v2/regression/compare.py work/v2/regression/v1 sandboxes/bragg13 --chapters 13 --changelog (8 changelogs incl. bragg.md): 'Differences: 176; untraced: 0'. New items: '[traced] figure added: fig-ch13-mat-bragg' and four '[traced] registry citation added' (history/xray-crystallography-bragg-dna-myoglobin, species/NaCl/lattice_constant_nbs1953, species/NaCl/molar_mass, species/NaCl/xrd_200_reflection_nbs1953).",
+    "verapdf": "Rerun on sandboxes/bragg13/book_print.pdf (71 pages): 'PASS ... book_print.pdf ua2'.",
+    "references": "No 'undefined' in book_print.log; no '??' in the pdftotext output. The log ends with 'LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.' (also in the pre-change baseline sandboxes/bragg13base and in sandboxes/os13c, so not caused by this change). A fourth LuaLaTeX pass in a scratch copy ended without the warning, its .aux identical to the third pass's, and the pdftotext output of pass 3 and pass 4 identical: no visible reference in the shipped PDF is stale. Figure 13.12 and the box on PDF pages 27-28 (printed 17-18); later figures renumbered to 13.13 and 13.14 in text and captions; index 'Bragg's law, 18' is the page of the \\term.",
+    "column_gaps": "python -I tools/column_gaps.py sandboxes/bragg13/book_print.pdf --pages 16-19, and the whole short book: '0 column(s) with a gap over 10% of the text height' (baseline the same).",
+    "figure_render": "figures/ch13_04_bragg.pdf rendered at 300 dpi and inspected: no overlapping labels; every label (incident wave, diffracted wave, direct beam, d, d sin θB twice, θB three times, 2θB) clear of lines and of each other. Palette: garnet #782F40 (extra path), steel blue #2E6DA4 (incident), slate #2C2A29, #565554 (planes, auxiliary lines), gold tint #E7DCC4 fill only. Incident and diffracted rays differ by direct labels and direction, not color alone. Caption ends 'Schematic, not to scale.'",
+    "contrast": "On white: slate 14.3, #565554 7.4, garnet 9.2, blue 5.5. Inside the gold-tint triangles: slate θB label 10.5, #565554 dotted lines and angle arc 5.5. All text >= 4.5:1, all graphics >= 3:1.",
+    "svg_text": "figures/ch13_04_bragg.svg (dvisvgm 3.6): 21 <text> elements, labels as real text with embedded WOFF2 fonts (θ as U+1D703); 'diffracted' carries the ff ligature U+FB00, as in three other book SVGs (ch02_01_paths, ch22_01_processes, ch24_03_frame); the SVG is an <img> with alt text, so the ligature reaches no reader.",
+    "alt_and_long_description": "HTML <img src='figures/ch13_04_bragg.svg' alt='Sketch of a wave reflected by two planes of atoms d apart at the angle θB; the lower ray travels 2d sin θB farther.'> (112 characters, literal Unicode, no TeX shortcuts). Figure id Ch13.F12; collapsible 'Long description' only, no CSV link (schematic, as figures_and_accessibility.md §5 says). The long description matches the rendered drawing element by element (three planes, d double arrow, incident and diffracted arrows, θB arcs at the top atom, dashed direct beam with 2θB arc, dotted perpendiculars and the A-B line, two shaded triangles, thick d sin θB legs); about 220 words, longer than the 50-150 words the rule sets for data figures, which this schematic is not.",
+    "html_build": "sandboxes/bragg13/build_html.ps1: 'Conversion complete: No obvious problems' (13 'imagesize' warnings, as in every build); postprocess 'Ch13.S4.html h1: 1 box titles: 5 leftovers: 0'. The 13.4 page is Ch13.S4.html.",
+    "axe": "axe-core 4.14 on Ch13.S4.html (HOW_TO_AUDIT.md script, served from localhost:8770): 4 runs (320 and 1000 px, details closed and open): '{\"runs\":4,\"viol\":[],\"overflow\":[]}'.",
+    "reflow_tool": "python -I tools/v2_reflow_check.py sandboxes/bragg13/html Ch13.S4.html: 'SUMMARY: 1 pages checked ... 0 with page-level overflow; FAIL 0, OVERHANG 0, OK-SCROLL 1' (the OK-SCROLL is the existing table #~SSx3, 358 px in a focusable 298 px scroll region, unchanged by this edit).",
+    "box_math_320px": "Measured in a 320 px iframe, box content edges 32-278 px: all 15 math elements of the box inside them, scrollWidth = clientWidth for each. Display nλ = 2d sin θB: 228 px (41-269). The inline chain splits at its relation signs into three pieces on separate lines: d = λ/(2 sin θB) 116 px (160-276), = 0.15406 nm/(2 × 0.2731) 197 px (32-229), = 0.282 nm 86 px (32-118). Widest other inline: 2θB = 31.7° and θB = 15.85°, 90 px each. Page scrollWidth 305 px at 320 px. Figure img 283 px wide, right edge 294 px.",
+    "not_flagged": "HTML renders \\SI{..}{\\degree} with an nbsp before the degree sign ('31.7 °'), print without; book-wide LaTeXML behavior, the same for the unchanged 50° of Example 13.4, so outside this change."
+  },
+  "flags": []
+}

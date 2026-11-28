@@ -1,0 +1,533 @@
+% Kapitel 14, Abschnitt 14.3 Operatoren und Messwerte (deutsche Übersetzung, 2026-11-22; aus book/src/ch14_03.tex, commit 976908b).
+% Jede Zahl kommt über \val{s143-...} aus compute/ch14/ch14_03.py; die deutsche Präambel setzt sie
+% mit Dezimalkomma. Die Erklärung des deutschen Worts „eigen“ entfällt (stil_de.md §3b).
+\section{Operatoren und Messwerte}\label{sec-ch14-operators}
+\keyidea{Zu jeder Observablen gehört ein Operator, dessen Eigenwerte die einzigen Werte sind, die eine
+Messung liefern kann; die Wellenfunktion, als Überlagerung der Eigenfunktionen geschrieben, legt die
+Wahrscheinlichkeit jedes Werts fest.}
+Das gelbe Licht einer Natriumdampf-Niederdrucklampe enthält Photonen zweier Energien,
+\SI{\val{s143-na-d2}}{\electronvolt} und \SI{\val{s143-na-d1}}{\electronvolt}, und nichts dazwischen
+(Abschnitt~\ref{sec-ch13-discrete}). Jedes Photon trägt die Energie fort, die ein Atom abgibt, wenn
+es von einem der beiden oberen Niveaus der D-Linien (3p) auf sein tiefstes Niveau (3s) fällt. Jede Messung dieser Energie am Licht liefert daher einen Eintrag aus
+einer kurzen, festen Liste. Die Liste gehört zum Atom, aber die Quantenmechanik sagt nur die
+Wahrscheinlichkeiten dafür voraus, welchen Eintrag ein bestimmtes Atom liefert.
+
+Die Theorie liefert die Liste und die Wahrscheinlichkeiten in zwei getrennten Schritten. Jede
+messbare Größe hat ihren eigenen Operator, eine Anweisung, die auf die Wellenfunktion wirkt. Der
+Operator allein legt die Liste der Werte fest, die eine Messung liefern kann. Die
+Wellenfunktion aus Abschnitt~\ref{sec-ch14-born} legt dann fest, wie oft jeder Wert auftritt, und
+aus diesen Wahrscheinlichkeiten folgt der Mittelwert vieler Messungen. Zusammen machen diese Regeln
+aus einer Wellenfunktion Zahlen, die ein Labor prüfen kann.
+
+\subsection{Operatoren als Rechenvorschriften}
+
+Eine Wahrscheinlichkeitsdichte enthält, wie Abschnitt~\ref{sec-ch14-born} gezeigt hat, nicht alles,
+was die Wellenfunktion enthält, und insbesondere kann sie uns nicht sagen, wie sich das Teilchen
+bewegt. Die beiden Wellen $\mathrm{e}^{\mathrm{i}kx}$ und $\mathrm{e}^{-\mathrm{i}kx}$ des freien
+Teilchens aus Abschnitt~\ref{sec-ch14-schrodinger} haben dieselbe Dichte, überall
+$\lvert\mathrm{e}^{\pm\mathrm{i}kx}\rvert^2=1$, und doch beschreiben sie Teilchen, die in
+entgegengesetzte Richtungen laufen. Um den Unterschied abzulesen, braucht die Theorie ein neues
+Werkzeug. Eine messbare Eigenschaft des Zustands eines Teilchens, etwa sein Ort, sein Impuls oder
+seine Energie, ist eine \term{Observable} (messbare Größe). Zu jeder Observablen gehört ein
+\term{Operator}, eine Regel, die aus einer Funktion eine andere macht. Masse und Ladung sind
+dagegen feste Parameter, die in den Operatoren vorkommen. Die Theorie befragt eine Wellenfunktion
+nach einer Observablen, indem sie den Operator dieser Observablen auf sie anwendet.
+
+\begin{mathnote}
+Ein Operator wirkt auf die Funktion, die rechts von ihm steht, und sein Hut unterscheidet ihn, wie in
+Abschnitt~\ref{sec-ch14-schrodinger}, von einer gewöhnlichen Größe. Die Ableitung
+$\mathrm{d}/\mathrm{d}x$ sagt „bilde die Steigung“; auf $x^2$ angewandt, liefert sie also $2x$,
+während $\hat{x}$ „multipliziere mit $x$“ sagt und $x^2$ in $x^3$ verwandelt. Der Hamilton-Operator
+$\hat{H}$ ist eine Vorschrift derselben Art, gebaut aus einer zweiten Ableitung und einer
+Multiplikation mit $V(x)$. Der Ausdruck $\hat{A}\psi$ ist das Ergebnis der Anwendung von $\hat{A}$
+auf $\psi$, kein Produkt zweier Zahlen.
+\end{mathnote}
+
+Einen allgemeinen Operator schreiben wir als $\hat{A}$ und die zugehörige Observable als $A$. Zum Ort
+gehört der \term{Ortsoperator} $\hat{x}$ aus dem Mathe-Hinweis, zur Energie der Hamilton-Operator
+$\hat{H}$ und zum Impuls ein Operator $\hat{p}$, den wir weiter unten konstruieren.
+
+Alle Operatoren der Quantenmechanik wirken gliedweise auf eine Summe, und ein konstanter Faktor geht
+unverändert durch sie hindurch:
+\begin{eqchain*}
+  &\hat{A}(c_m\psi_m+c_n\psi_n)\eqbreak
+  &\quad=c_m\hat{A}\psi_m+c_n\hat{A}\psi_n,
+\end{eqchain*}
+wobei $\psi_m$ und $\psi_n$ zwei beliebige Funktionen und $c_m$ und $c_n$ Konstanten sind, die
+komplex sein dürfen. Ein Operator mit dieser Eigenschaft ist ein \term{linearer Operator}. Das
+Ableiten ist linear, weil die Steigung einer Summe die Summe der Steigungen ist, das Quadrieren
+dagegen nicht, da sich $(\psi_m+\psi_n)^2$ von $\psi_m^2+\psi_n^2$ um den gemischten Term
+$2\psi_m\psi_n$ unterscheidet. Dank der Linearität kann ein Operator gliedweise auf eine Überlagerung
+(Abschnitt~\ref{sec-ch13-waves}) wirken.
+
+\subsection{Eigenfunktionen und Eigenwerte}
+
+Die meisten Funktionen ändern unter einem Operator ihre Form, so wie $x^2$ unter
+$\mathrm{d}/\mathrm{d}x$ zu $2x$ wurde. Einige wenige bleiben bis auf einen konstanten Faktor
+unverändert, und sie tragen die Physik. Eine solche Funktion erfüllt
+\begin{equation}
+  \hat{A}\psi_n=a_n\psi_n,
+  \label{eq-ch14-ope-eigen}
+\end{equation}
+die \term{Eigenwertgleichung} von $\hat{A}$. Eine Funktion $\psi_n$, die sie erfüllt, ist eine
+\term{Eigenfunktion} von $\hat{A}$, und die Konstante $a_n$ ist ihr \term{Eigenwert}. Der Index $n$
+zählt hier nur die Eigenfunktionen eines Operators ab ($\psi_1$, $\psi_2$ und so weiter); er ist noch
+keine Quantenzahl.
+
+\begin{mathnote}
+Um eine Funktion zu prüfen, wenden wir den Operator an und sehen nach, ob das Ergebnis ein konstantes
+Vielfaches der Funktion ist; diese Konstante ist der Eigenwert. Die Funktion $\mathrm{e}^{2x}$ besteht
+die Prüfung für $\mathrm{d}/\mathrm{d}x$, da ihre Steigung, $2\mathrm{e}^{2x}$, das Zweifache der
+Funktion ist. Die Funktion $x^2$ besteht sie nicht, da ihre Steigung $2x$ kein konstantes Vielfaches
+von $x^2$ ist; das Verhältnis $2x/x^2=2/x$ ändert sich längs $x$.
+\end{mathnote}
+
+Einer Eigenwertgleichung sind wir tatsächlich schon begegnet, denn die zeitunabhängige
+Schrödinger-Gleichung aus Abschnitt~\ref{sec-ch14-schrodinger}, $\hat{H}\psi=E\psi$, ist die
+Eigenwertgleichung des Hamilton-Operators. Auf einen stationären Zustand angewandt, liefert der
+Energieoperator ein konstantes Vielfaches derselben Funktion, und diese Konstante ist die Energie des
+Zustands. Wie Abschnitt~\ref{sec-ch14-schrodinger} gezeigt hat, füllen die Eigenwerte für ein freies
+Teilchen einen kontinuierlichen Bereich und bilden für ein gebundenes eine Liste, etwa die Niveaus,
+die sich im Licht der Natriumlampe zeigen. Die Eigenfunktionen $\mathrm{e}^{\pm\mathrm{i}kx}$, $\sin kx$ und
+$\cos kx$ des freien Teilchens lassen sich nicht über alle $x$ normieren. Wir behandeln sie
+durchweg wie Abschnitt~\ref{sec-ch14-born} die ebenen Wellen: als Idealisierungen, die über
+jede endliche Strecke zulässig sind. Schrödinger nahm die Vorstellung von Energieniveaus als
+Eigenwerten in den Titel seiner Aufsätze von \val{s141-year} auf: „Quantisierung als
+Eigenwertproblem“.
+
+Ein System, dessen Wellenfunktion eine Eigenfunktion von $\hat{A}$ ist, befindet sich in einem
+\term{Eigenzustand} der Observablen $A$; ein stationärer Zustand ist demnach ein Eigenzustand der
+Energie. Die Eigenwertgleichung ist über eine Regel der Quantenmechanik mit der Messung verbunden.
+Eine Messung von $A$ kann nur einen der Eigenwerte $a_n$ liefern, und an einem System im Eigenzustand
+$\psi_n$ liefert sie jedes Mal $a_n$. Wir sagen dann, dass $A$ in diesem Zustand einen scharfen Wert
+hat.
+
+\subsection{Impuls- und Energieoperator}
+
+Der Operator des Impulses folgt aus der De-Broglie-Beziehung für ein freies Teilchen, das sich in
+Richtung positiver $x$ bewegt; es wird durch $\mathrm{e}^{\mathrm{i}kx}$ beschrieben und hat den
+Impuls $p=\hbar k$ (Abschnitt~\ref{sec-ch13-matterwaves}). Der Impulsoperator muss daher das
+$\hbar k$-Fache von $\mathrm{e}^{\mathrm{i}kx}$ liefern. Das Ableiten leistet das beinahe, weil nach
+der Kettenregel (Abschnitt~\ref{sec-ch00-calculus}) die Steigung von $\mathrm{e}^{\mathrm{i}kx}$
+gleich $\mathrm{i}k\,\mathrm{e}^{\mathrm{i}kx}$ ist. Multiplikation mit $-\mathrm{i}\hbar$ macht aus
+dem Faktor $\mathrm{i}k$ den Ausdruck $-\mathrm{i}^2\hbar k=\hbar k$, und das ergibt den
+\term{Impulsoperator}
+\begin{equation}
+  \hat{p}=-\mathrm{i}\hbar\,\frac{\mathrm{d}}{\mathrm{d}x}.
+  \label{eq-ch14-ope-p}
+\end{equation}
+Auf $\mathrm{e}^{-\mathrm{i}kx}$ angewandt, liefert er $-\hbar k\,\mathrm{e}^{-\mathrm{i}kx}$ und damit
+den Impuls eines Teilchens, das sich in Richtung negativer $x$ bewegt. Beide laufenden Wellen aus
+Abschnitt~\ref{sec-ch14-schrodinger} sind also Eigenfunktionen des Impulses mit den scharfen Werten
+$+\hbar k$ und $-\hbar k$, und Gl.~\ref{eq-ch14-ope-p} unterscheidet sie, obwohl ihre Dichten gleich
+sind.
+
+Dieses Argument macht den Impulsoperator plausibel, statt ihn aus etwas Grundlegenderem herzuleiten.
+Der Operator ist Teil der Theorie, und er bewährt sich daran, dass er auch für jede andere
+Wellenfunktion richtige Vorhersagen liefert. In drei Dimensionen hat jede Richtung ihren eigenen
+Impulsoperator, $\hat{p}_x=-\mathrm{i}\hbar\,\partial/\partial x$ mit der partiellen Ableitung aus
+Abschnitt~\ref{sec-ch00-calculus}; für $y$ und $z$ gilt Entsprechendes.
+
+Eine stehende Welle wie $\sin kx$ ist dagegen keine Eigenfunktion des Impulsoperators; er verwandelt
+sie in
+\[
+  \hat{p}\sin kx=-\mathrm{i}\hbar k\cos kx,
+\]
+eine Funktion, die kein konstantes Vielfaches von $\sin kx$ ist. Ein Teilchen, das durch $\sin kx$
+beschrieben wird, hat also keinen einzelnen Impulswert, den jede Messung liefern würde, obwohl seine
+Energie scharf ist. Für ein freies Teilchen mit $V=0$ lautet der Hamilton-Operator
+\[
+  \hat{H}=-\frac{\hbar^2}{2m}\,\frac{\mathrm{d}^2}{\mathrm{d}x^2}=\frac{\hat{p}^2}{2m},
+\]
+wobei $\hat{p}^2$ bedeutet, dass $\hat{p}$ zweimal angewandt wird, sodass
+$\hat{p}^2=(-\mathrm{i}\hbar)^2\,\mathrm{d}^2/\mathrm{d}x^2=-\hbar^2\,\mathrm{d}^2/\mathrm{d}x^2$
+ist. Die zweite Ableitung von $\sin kx$ ist $-k^2\sin kx$, und es gilt
+\[
+  \hat{H}\sin kx=\frac{\hbar^2k^2}{2m}\sin kx,
+\]
+also die Energie $E=\hbar^2k^2/(2m)$, die Abschnitt~\ref{sec-ch14-schrodinger} für die laufenden
+Wellen gefunden hat. Eine Funktion kann Eigenfunktion eines Operators sein und eines anderen nicht;
+die stehende Welle hat eine scharfe Energie, aber keinen scharfen Impuls, während die laufende Welle
+beides hat.
+
+Auch die Reihenfolge, in der zwei Operatoren wirken, kann eine Rolle spielen. Auf $x^2$ angewandt,
+lässt das Produkt $\hat{x}\hat{p}$ zuerst $\hat{p}$ wirken und multipliziert dann mit $x$, was
+$\hat{x}\hat{p}\,x^2=x(-2\mathrm{i}\hbar x)=-2\mathrm{i}\hbar x^2$ ergibt. Die umgekehrte Reihenfolge
+multipliziert zuerst und leitet dann ab:
+$\hat{p}\hat{x}\,x^2=-\mathrm{i}\hbar\,\mathrm{d}(x^3)/\mathrm{d}x$
+${}=-3\mathrm{i}\hbar x^2$. Die beiden Ergebnisse unterscheiden sich, anders als beim Produkt zweier
+Zahlen, das nicht von ihrer Reihenfolge abhängt.
+
+\subsection{Reelle Messwerte und hermitesche Operatoren}
+
+Ein gemessener Ort, ein gemessener Impuls oder eine gemessene Energie ist eine reelle Zahl. Wenn die
+Eigenwerte eines Operators die möglichen Ergebnisse sind, muss der Operator jeder Observablen also
+reelle Eigenwerte haben, und der Impulsoperator zeigt, dass das nicht selbstverständlich ist. Die
+Ableitung $\mathrm{d}/\mathrm{d}x$ allein hat für $\mathrm{e}^{\mathrm{i}kx}$ den Eigenwert
+$\mathrm{i}k$, eine imaginäre Zahl, und erst der Faktor $-\mathrm{i}\hbar$ macht den Eigenwert von
+$\hat{p}$ reell. Reelle Eigenwerte sind garantiert, wenn der Operator $\hat{A}$ \term{hermitesch}
+ist, wenn also
+\begin{eqchain}
+  &\int_{-\infty}^{\infty}\psi_m^{*}\,(\hat{A}\psi_n)\,\mathrm{d}x\eqbreak
+  &\qquad=\int_{-\infty}^{\infty}(\hat{A}\psi_m)^{*}\,\psi_n\,\mathrm{d}x
+  \label{eq-ch14-ope-herm}
+\end{eqchain}
+für jedes Paar zulässiger Wellenfunktionen $\psi_m$ und $\psi_n$ gilt; die Indizes unterscheiden hier
+nur zwei Funktionen.
+
+In Worten: Der Operator darf auf jede der beiden Funktionen im Integral wirken, sofern wir sein
+Ergebnis komplex konjugieren, wenn er auf die linke wirkt. Eine Zahl, die gleich ihrer konjugiert
+komplexen ist, ist reell, und ein hermitescher Operator ist unter den Operatoren das Gegenstück zu
+einer solchen Zahl. Der Ortsoperator besteht diese Prüfung sofort, weil $x$ reell ist und beide
+Seiten zum Integral von $x\,\psi_m^{*}\psi_n$ werden. Auch der Impulsoperator besteht sie, obwohl der
+Beweis eine partielle Integration erfordert (\ref{chl-ch14-ope-hermitian}). Der Hamilton-Operator,
+aus $\hat{p}^2$ und der reellen Funktion $V(x)$ gebaut, erbt diese Eigenschaft. Aus der Bedingung für hermitesche Operatoren
+folgen zwei Aussagen, die wir in der folgenden Herleitung beweisen.
+
+\begin{derivation}{Reelle Eigenwerte, orthogonale Zustände}
+\label{der-ch14-ope-real}
+Wir nehmen an, dass $\hat{A}$ hermitesch ist, sodass Gl.~\ref{eq-ch14-ope-herm} für jedes Paar
+zulässiger Wellenfunktionen gilt, und dass $\psi_m$ und $\psi_n$ zulässige (normierbare)
+Eigenfunktionen von $\hat{A}$ sind, mit $\hat{A}\psi_m=a_m\psi_m$ und $\hat{A}\psi_n=a_n\psi_n$.
+
+Auf der linken Seite von Gl.~\ref{eq-ch14-ope-herm} setzen wir $\hat{A}\psi_n=a_n\psi_n$ ein, und
+die Konstante $a_n$ lässt sich aus dem Integral herausziehen:
+\begin{eqchain*}
+  &\int_{-\infty}^{\infty}\psi_m^{*}\,(\hat{A}\psi_n)\,\mathrm{d}x\eqbreak
+  &\qquad=a_n\int_{-\infty}^{\infty}\psi_m^{*}\psi_n\,\mathrm{d}x.
+\end{eqchain*}
+Auf der rechten Seite ist die konjugiert komplexe Zahl eines Produkts das Produkt der konjugiert
+komplexen Faktoren, weil die Konjugation das Vorzeichen jedes $\mathrm{i}$ umkehrt
+(Abschnitt~\ref{sec-ch14-schrodinger}); also ist $(\hat{A}\psi_m)^{*}=(a_m\psi_m)^{*}=a_m^{*}\psi_m^{*}$
+und
+\begin{eqchain*}
+  &\int_{-\infty}^{\infty}(\hat{A}\psi_m)^{*}\,\psi_n\,\mathrm{d}x\eqbreak
+  &\qquad=a_m^{*}\int_{-\infty}^{\infty}\psi_m^{*}\psi_n\,\mathrm{d}x.
+\end{eqchain*}
+Die Bedingung für hermitesche Operatoren setzt die beiden linken Seiten gleich, und Subtrahieren des
+einen Ergebnisses vom anderen ergibt
+\[
+  (a_n-a_m^{*})\int_{-\infty}^{\infty}\psi_m^{*}\psi_n\,\mathrm{d}x=0.
+\]
+
+Ein Produkt verschwindet nur, wenn einer seiner Faktoren verschwindet. Wir nehmen zuerst an, dass die
+beiden Funktionen gleich sind, $m=n$. Das Integral ist dann $\int\lvert\psi_n\rvert^2\,\mathrm{d}x$,
+und das ist positiv, weil $\lvert\psi_n\rvert^2$ nirgends negativ und $\psi_n$ nicht überall null
+ist. Der andere Faktor muss verschwinden, also ist $a_n=a_n^{*}$. Eine komplexe Zahl ist nur dann
+gleich ihrer konjugiert komplexen, wenn ihr Imaginärteil null ist; der Eigenwert $a_n$ ist also reell.
+
+Als Nächstes nehmen wir zwei Eigenfunktionen mit verschiedenen Eigenwerten $a_m\neq a_n$; diese
+Eigenwerte sind, wie wir nun wissen, reell. Dann ist $a_m^{*}=a_m$, und der erste Faktor, $a_n-a_m$, ist
+nicht null. Stattdessen muss das Integral verschwinden:
+\[
+  \int_{-\infty}^{\infty}\psi_m^{*}\psi_n\,\mathrm{d}x=0.
+\]
+Die Einheiten stimmen durchweg, da in jedem Term der Eigenwert die Einheit von $A$ trägt und das
+Integral eine reine Zahl ist, weil eine normierte Wellenfunktion in einer Dimension die Einheit
+$\mathrm{m^{-1/2}}$ hat.
+\end{derivation}
+
+Das erste Ergebnis der Herleitung beantwortet die Frage dieses Unterabschnitts: Ein Messwert ist
+reell, weil der Operator der Observablen hermitesch ist und die Eigenwerte eines hermiteschen
+Operators reell sind. Das zweite Ergebnis betrifft Paare von Eigenfunktionen. Zwei Eigenfunktionen
+eines hermiteschen Operators, die zu verschiedenen Eigenwerten $a_m\neq a_n$ gehören, sind
+\term{orthogonal}:
+\begin{equation}
+  \int_{-\infty}^{\infty}\psi_m^{*}\psi_n\,\mathrm{d}x=0.
+  \label{eq-ch14-ope-orth}
+\end{equation}
+
+\begin{mathnote}
+Über eine volle Umdrehung von $x$, von 0 bis $2\pi$, hat das Produkt von $\sin x$ und $\sin 2x$ zwei
+positive und zwei negative Bögen gleicher Fläche (Abbildung~\ref{fig-ch14-ope-orth}); sein Integral
+ist also null, und die beiden Funktionen sind orthogonal. Für reelle Funktionen wie diese ändert die
+komplexe Konjugation in Gl.~\ref{eq-ch14-ope-orth} nichts.
+\end{mathnote}
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch14_03_orth}{\val{s143-fig1-alt}}{\val{s143-fig1-long}}
+  \caption{Die positiven und negativen Flächen des Produkts zweier orthogonaler Funktionen heben
+  sich auf. (a) Gezeigt sind die Funktionen $\sin x$ (durchgezogen) und $\sin 2x$ (gestrichelt) über
+  eine volle Umdrehung des Winkels $x$. (b) Die durchgezogene Kurve ist ihr Produkt. Die Bögen
+  oberhalb der Achse sind hell, die unterhalb dunkler schattiert. Jeder Bogen ist mit seiner
+  numerisch berechneten Fläche beschriftet. Zwei Bögen mit $+\val{s143-f1-lobe}$ und zwei mit
+  $-\val{s143-f1-lobe}$ ergeben zusammen \val{s143-f1-total}.}
+  \label{fig-ch14-ope-orth}
+\end{figure}
+
+Eine Funktion ist nie zu sich selbst orthogonal, da das Integral von $\lvert\psi_n\rvert^2$ positiv
+ist. Ist jede Eigenfunktion zudem normiert, $\int\lvert\psi_n\rvert^2\,\mathrm{d}x=1$
+(Abschnitt~\ref{sec-ch14-born}), so ist der Satz von Funktionen \term{orthonormal}, und das Integral
+$\int\psi_m^{*}\psi_n\,\mathrm{d}x$ ist gleich 1 für $m=n$ und gleich 0 für zwei verschiedene
+Funktionen des Satzes. Eigenfunktionen, die einen Eigenwert gemeinsam haben, fallen nicht unter die
+Herleitung, lassen sich aber immer zu orthogonalen kombinieren, wie \ref{chl-ch14-ope-shared} für das
+freie Teilchen zeigt; wir nehmen daher an, dass die Eigenfunktionen jeder Observablen einen
+orthonormalen Satz bilden.
+
+Die Impulseigenfunktionen
+$\mathrm{e}^{\mathrm{i}kx}$ und $\mathrm{e}^{-\mathrm{i}kx}$ sind in einem etwas loseren Sinn
+orthogonal. Sie lassen sich nicht über alle $x$ normieren, aber das Produkt
+$\mathrm{e}^{-2\mathrm{i}kx}$ aus der konjugiert komplexen einen und der anderen schwingt wie das Produkt in
+Abbildung~\ref{fig-ch14-ope-orth}, und sein Integral über jede Strecke aus ganzen Wellenlängen ist
+null. Das Integral von $\psi_m^{*}\psi_n$ misst, wie stark die beiden Funktionen überlappen, und
+Gl.~\ref{eq-ch14-ope-orth} besagt, dass Zustände mit verschiedenen scharfen Werten einer Observablen
+das Überlappungsintegral null haben. Das gilt auch dann, wenn beide Funktionen im selben Bereich von
+null verschieden sind, wie die Sinusfunktionen in Abbildung~\ref{fig-ch14-ope-orth} zeigen.
+
+\subsection{Wahrscheinlichkeiten der Messergebnisse}
+
+Die Orthogonalität erlaubt es, eine Wellenfunktion in Teile zu zerlegen, die jeweils einen scharfen
+Wert haben. Für die Observablen dieses Buches lässt sich jede zulässige Wellenfunktion als
+Überlagerung (Abschnitt~\ref{sec-ch13-waves}) der Eigenfunktionen einer beliebigen Observablen
+schreiben,
+\begin{equation}
+  \psi=\sum_n c_n\psi_n,
+  \label{eq-ch14-ope-super}
+\end{equation}
+wobei die Summe über alle Eigenfunktionen von $\hat{A}$ läuft, so wie das $\Sigma$ in
+Abschnitt~\ref{sec-ch03-transitions} über die Stoffe läuft. Die Koeffizienten $c_n$ sind Konstanten,
+im Allgemeinen komplex. Wir geben diese Eigenschaft ohne Beweis an; sie ist der Grund, warum die
+Eigenwerte eine vollständige Liste der möglichen Ergebnisse bilden, denn von $\psi$ bleibt kein Teil
+übrig, der einen anderen Wert bräuchte.
+
+Die Koeffizienten der Überlagerung folgen aus der Orthogonalität. Wir multiplizieren beide Seiten von
+Gl.~\ref{eq-ch14-ope-super} mit $\psi_m^{*}$ und integrieren über alle $x$. Das Integral einer Summe
+ist die Summe der Integrale, und jede Konstante $c_n$ lässt sich aus ihrem Integral herausziehen,
+sodass
+\begin{align*}
+  &\int_{-\infty}^{\infty}\psi_m^{*}\psi\,\mathrm{d}x\\
+  &\quad=\sum_n c_n\int_{-\infty}^{\infty}\psi_m^{*}\psi_n\,\mathrm{d}x\\
+  &\quad=c_m.
+\end{align*}
+Im letzten Schritt entfernt die Orthonormalität jeden Term mit $n\neq m$, während der Term mit $n=m$
+genau $c_m$ liefert, weil sein Integral gleich 1 ist. Jeder Koeffizient $c_m=\int\psi_m^{*}\psi\,\mathrm{d}x$ ist also die Überlappung von
+$\psi$ mit einer Eigenfunktion, ein Maß dafür, wie viel von
+dieser Eigenfunktion der Zustand enthält.
+
+Eine Regel der Quantenmechanik verbindet diese Koeffizienten mit der Messung. Eine Messung von $A$ an
+einem System im Zustand $\psi$ liefert einen der Eigenwerte $a_n$, nie etwas anderes, und sie liefert
+$a_n$ mit der Wahrscheinlichkeit
+\begin{equation}
+  P_n=\lvert c_n\rvert^2.
+  \label{eq-ch14-ope-prob}
+\end{equation}
+Haben mehrere Eigenfunktionen einen Eigenwert gemeinsam, so ist die Wahrscheinlichkeit dieses Werts
+die Summe ihrer $\lvert c_n\rvert^2$. Diese Wahrscheinlichkeiten addieren sich zu 1, wenn $\psi$
+normiert ist. Wir setzen Gl.~\ref{eq-ch14-ope-super} zusammen mit ihrer konjugiert komplexen Form
+$\psi^{*}=\sum_mc_m^{*}\psi_m^{*}$ in die Normierungsbedingung aus Abschnitt~\ref{sec-ch14-born} ein.
+Ausmultiplizieren der beiden Summen und Herausziehen der Konstanten aus den Integralen wie zuvor
+ergibt
+\begin{align*}
+  1&=\int_{-\infty}^{\infty}\lvert\psi\rvert^2\,\mathrm{d}x\\
+  &=\sum_m\sum_nc_m^{*}c_n\int_{-\infty}^{\infty}\psi_m^{*}\psi_n\,\mathrm{d}x\\
+  &=\sum_n\lvert c_n\rvert^2,
+\end{align*}
+wobei die Orthonormalität nur die Terme mit $m=n$ übrig lässt und $c_n^{*}c_n=\lvert c_n\rvert^2$ ist.
+
+Ist $\psi$ selbst eine der Eigenfunktionen, so ist der zugehörige Koeffizient 1, alle anderen
+verschwinden, und die Messung liefert mit Sicherheit diesen Eigenwert, den scharfen Wert der vorigen
+Unterabschnitte. Abschnitt~\ref{sec-ch14-born} hat festgestellt, dass eine Messung ein Ergebnis liefert; die Regel
+aus Gl.~\ref{eq-ch14-ope-prob} macht daraus eine Vorschrift für die
+Wahrscheinlichkeiten. Sie wird nicht aus den früheren Regeln hergeleitet, sondern ist selbst eine
+Regel der Theorie, ein Postulat. Sie bewährt sich daran, dass die Anteile der Ergebnisse in vielen
+wiederholten Experimenten mit den Werten von $\lvert c_n\rvert^2$ übereinstimmen.
+
+Die Bornsche Deutung aus Abschnitt~\ref{sec-ch14-born} ist dieselbe Regel,
+angewandt auf den Ort. Die Eigenwerte von $\hat{x}$ bilden keine Liste getrennter Werte, sondern
+umfassen jeden Punkt längs $x$; die Summe über $n$ wird daher zu einem Integral über $x$. Der
+Koeffizient, der zum Punkt $x$ gehört, ist der Wert $\psi(x)$ selbst, und aus der Wahrscheinlichkeit
+$\lvert c_n\rvert^2$ eines Ergebnisses wird die Wahrscheinlichkeit
+$\lvert\psi(x)\rvert^2\,\mathrm{d}x$, das Teilchen zwischen $x$ und $x+\mathrm{d}x$ anzutreffen. Für
+die Energie hat ein gebundenes System dagegen eine Liste getrennter Eigenwerte, und die Regel ordnet
+jedem Eintrag eine Wahrscheinlichkeit zu, wie bei den beiden 3p-Niveaus und dem Grundniveau des
+Natriums.
+
+\begin{example}{Impulsmessung an einer in beide Richtungen laufenden Welle}
+\label{ex-ch14-ope-two}
+Ein Elektron mit einer kinetischen Energie von \SI{\val{s143-ex-E}}{\electronvolt}, einem für dieses
+Beispiel gewählten Wert, bewegt sich längs $x$ im Zustand
+$\psi\propto\val{s143-ex-a}\,\mathrm{e}^{\mathrm{i}kx}+\val{s143-ex-b}\,\mathrm{e}^{-\mathrm{i}kx}$.
+Welche Werte kann eine Messung seines Impulses liefern, mit welchen Wahrscheinlichkeiten, und wie
+groß ist ihr Mittelwert? Was liefert eine Messung seiner Energie?
+
+\step{Vorgehen} Die beiden Terme sind Eigenfunktionen von $\hat{p}$ mit den Eigenwerten $+\hbar k$
+und $-\hbar k$ (Gl.~\ref{eq-ch14-ope-p}); das sind also die einzigen möglichen Ergebnisse, und
+Gl.~\ref{eq-ch14-ope-prob} liefert ihre Wahrscheinlichkeiten. Die ebenen Wellen sind Idealisierungen;
+wir arbeiten daher auf einer langen Strecke der Länge $L$, die ganze Wellenlängen enthält. Dort sind
+die beiden Wellen orthogonal, und jede hat pro Längeneinheit dasselbe Gewicht
+$\lvert\mathrm{e}^{\pm\mathrm{i}kx}\rvert^2=1$. Das Integral von $\lvert\psi\rvert^2$ über die
+Strecke ist dann gleich
+$\val{s143-ex-a2}L+\val{s143-ex-b2}L=\val{s143-ex-sum}L$, weil die gemischten Terme das Integral
+null haben. Die Normierung multipliziert beide Koeffizienten mit demselben Faktor
+$(\val{s143-ex-sum}L)^{-1/2}$; das Verhältnis ihrer Quadrate legt also die Wahrscheinlichkeiten fest.
+Der Impuls $\hbar k$ folgt aus $E=\hbar^2k^2/(2m_\mathrm{e})$ (Abschnitt~\ref{sec-ch14-schrodinger})
+als $\hbar k=(2m_\mathrm{e}E)^{1/2}$.
+
+\step{Lösung} Die Wahrscheinlichkeiten sind
+$\val{s143-ex-a2}/\val{s143-ex-sum}=\val{s143-ex-Pp}$ für $+\hbar k$ und
+$\val{s143-ex-b2}/\val{s143-ex-sum}=\val{s143-ex-Pm}$ für $-\hbar k$, und sie addieren sich zu 1. Die
+kinetische Energie ist
+$E=\SI{\val{s143-ex-E}}{\electronvolt}\times\val{s143-e}\times10^{-19}\ \mathrm{J\,eV^{-1}}$
+${}=\val{s143-ex-EJ-m}\times10^{\val{s143-ex-EJ-e}}\ \mathrm{J}$, sodass
+\begin{align*}
+  2m_\mathrm{e}E&=2\times\val{s143-me}\times10^{-31}\ \mathrm{kg}\\
+  &\quad\times\val{s143-ex-EJ-m}\times10^{\val{s143-ex-EJ-e}}\ \mathrm{J}\\
+  &=\val{s143-ex-2mE-m}\times10^{\val{s143-ex-2mE-e}}\ \mathrm{kg^2\,m^2\,s^{-2}}.
+\end{align*}
+Die Quadratwurzel daraus ist
+$\hbar k=\val{s143-ex-p-m}\times10^{\val{s143-ex-p-e}}\ \mathrm{kg\,m\,s^{-1}}$, und mit
+$\hbar=\val{s143-hbar}\times10^{-34}\ \mathrm{J\,s}$ ist die Kreiswellenzahl
+$k=\hbar k/\hbar=\SI{\val{s143-ex-k}}{\per\nano\metre}$. Der Mittelwert gewichtet jedes Ergebnis mit
+seiner Wahrscheinlichkeit:
+\begin{align*}
+  \langle p\rangle&=\val{s143-ex-Pp}\,(+\hbar k)+\val{s143-ex-Pm}\,(-\hbar k)\\
+  &=-\val{s143-ex-pavg}\,\hbar k\\
+  &=-\val{s143-ex-pavgSI-m}\times10^{\val{s143-ex-pavgSI-e}}\ \mathrm{kg\,m\,s^{-1}}.
+\end{align*}
+
+Beide Terme haben dieselbe Energie $\hbar^2k^2/(2m_\mathrm{e})$, und das sind die
+\SI{\val{s143-ex-E}}{\electronvolt}, von denen wir ausgegangen sind. Der Zustand ist daher eine
+Eigenfunktion des Hamilton-Operators des freien Teilchens, und jede Energiemessung liefert
+\SI{\val{s143-ex-E}}{\electronvolt}: Beide Terme haben diesen Wert, und ihre Wahrscheinlichkeiten
+ergeben zusammen $\val{s143-ex-Pp}+\val{s143-ex-Pm}=1$. Hier liegt die Frage nahe, ob sich das Elektron
+nach links oder nach rechts bewegt. Vor einer Messung ordnet die Quantenmechanik ihm keine einzelne
+Richtung zu, weil der Zustand beide Bewegungen enthält. Jede Messung findet entweder $+\hbar k$ oder
+$-\hbar k$, und der Zustand legt nur die Wahrscheinlichkeiten \val{s143-ex-Pp} und
+\val{s143-ex-Pm} fest (Abbildung~\ref{fig-ch14-ope-outcomes}).
+
+\vspace{4pt}
+\step{Jetzt Sie} Das Gewicht des zweiten Terms wird von \val{s143-ex-b} auf $\val{s143-ex-b}\mathrm{i}$
+geändert. Wie groß sind jetzt die Wahrscheinlichkeiten der beiden Ergebnisse, und wie groß ist
+$\langle p\rangle$? [Ergebnis: unverändert \val{s143-ex-Pp} und \val{s143-ex-Pm}, mit
+$\langle p\rangle=-\val{s143-ex-pavg}\,\hbar k$, weil
+$\lvert\val{s143-ex-b}\mathrm{i}\rvert^2=\val{s143-ex-b2}$ ist.]
+\end{example}
+
+Dieselbe Überlegung klärt den Impuls der stehenden Welle $\sin kx$, die, wie wir gesehen haben,
+keinen scharfen Wert hat. Abschnitt~\ref{sec-ch14-schrodinger} hat sie als durch $2\mathrm{i}$ geteilte
+Differenz der beiden laufenden Wellen geschrieben; sie ist also eine Überlagerung der beiden
+Impulseigenfunktionen mit Koeffizienten gleichen Betrags. Eine Impulsmessung an einem Teilchen in
+diesem Zustand liefert demnach $+\hbar k$ oder $-\hbar k$, jeweils mit der Wahrscheinlichkeit
+\val{s143-ex-yt-P}, und der Mittelwert vieler solcher Messungen ist null. Ein Teilchen in der
+stehenden Welle ruht also nicht, sondern befindet sich in einer Überlagerung von Bewegungen in beide
+Richtungen zu gleichen Teilen.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch14_03_outcomes}{\val{s143-fig2-alt}}{\val{s143-fig2-long}}
+  \caption{Eine Impulsmessung liefert einen von zwei Werten, nie ihren Mittelwert. Gezeigt sind die
+  Wahrscheinlichkeiten der Ergebnisse $-\hbar k$ und $+\hbar k$ für das Elektron aus
+  Beispiel~\ref{ex-ch14-ope-two} im Zustand
+  $\psi\propto\val{s143-ex-a}\,\mathrm{e}^{\mathrm{i}kx}+\val{s143-ex-b}\,\mathrm{e}^{-\mathrm{i}kx}$.
+  Sie sind aus Gl.~\ref{eq-ch14-ope-prob} berechnet. Die gestrichelte Linie markiert den
+  Erwartungswert $\langle p\rangle=-\val{s143-ex-pavg}\,\hbar k$, der zwischen den beiden möglichen
+  Ergebnissen liegt.}
+  \label{fig-ch14-ope-outcomes}
+\end{figure}
+
+\subsection{Erwartungswerte}
+
+Wiederholen wir eine Messung von $A$ an vielen Systemen, die im selben Zustand $\psi$ präpariert
+sind, so streuen die Ergebnisse über die Eigenwerte, und jeder Eigenwert tritt in einem Anteil $P_n$
+der Messungen auf. Ihr Mittelwert ist der
+\term{Erwartungswert} von $A$,
+\begin{eqchain}
+  \langle A\rangle&=\int_{-\infty}^{\infty}\psi^{*}\hat{A}\psi\,\mathrm{d}x\eqbreak
+  &=\sum_n\lvert c_n\rvert^2a_n,
+  \label{eq-ch14-ope-expect}
+\end{eqchain}
+für ein normiertes $\psi$. Die Summe ist die vertraute Form eines Mittelwerts, in dem jedes mögliche
+Ergebnis mit seiner Wahrscheinlichkeit gewichtet ist, so wie Abschnitt~\ref{sec-ch01-speeds} jede
+Molekülgeschwindigkeit mit dem Anteil der Moleküle gewichtet hat, die diese Geschwindigkeit haben. Die spitzen Klammern
+bedeuten dasselbe wie dort und in Abschnitt~\ref{sec-ch12-liquids}; nur die Gewichte kommen jetzt aus
+$\psi$.
+
+Das Integral liefert dieselbe Zahl, ohne dass wir zuerst die Koeffizienten bestimmen müssen. Setzen
+wir die Überlagerung aus Gl.~\ref{eq-ch14-ope-super} ein, so wirkt der Operator wegen der Linearität
+auf jeden Term und liefert nach Gl.~\ref{eq-ch14-ope-eigen} den Ausdruck
+$\hat{A}\psi=\sum_nc_na_n\psi_n$. Multiplizieren wir mit $\psi^{*}=\sum_mc_m^{*}\psi_m^{*}$ und
+integrieren, so lässt die Orthonormalität wieder nur die Terme mit $m=n$ übrig:
+\begin{align*}
+  &\int_{-\infty}^{\infty}\psi^{*}\hat{A}\psi\,\mathrm{d}x\\
+  &\quad=\sum_m\sum_nc_m^{*}c_na_n\int_{-\infty}^{\infty}\psi_m^{*}\psi_n\,\mathrm{d}x\\
+  &\quad=\sum_n\lvert c_n\rvert^2a_n.
+\end{align*}
+Wichtig ist dabei die Reihenfolge im Integral, mit $\psi^{*}$ links vom Operator und $\psi$ rechts
+davon, sodass der Operator nur auf $\psi$ wirkt. Für einen Operator, der ableitet, wie $\hat{p}$,
+spielt die Reihenfolge eine Rolle. Weil $\hat{A}$ hermitesch ist, gilt Gl.~\ref{eq-ch14-ope-herm} mit
+$\psi$ an beiden Stellen. Ihre rechte Seite ist dann die konjugiert komplexe Zahl ihrer linken Seite,
+da die konjugiert komplexe Zahl eines Integrals gleich dem Integral der konjugiert komplexen Funktion
+ist, und die linke Seite ist $\langle A\rangle$. Also ist $\langle A\rangle$ gleich seiner eigenen
+konjugiert komplexen Zahl; der Mittelwert ist somit reell, wie es ein Mittelwert reeller Ergebnisse
+sein muss.
+
+Das Elektron aus Beispiel~\ref{ex-ch14-ope-two} zeigt, dass Integral und Summe übereinstimmen. Mit
+$\psi=N(\val{s143-ex-a}\,\mathrm{e}^{\mathrm{i}kx}+\val{s143-ex-b}\,\mathrm{e}^{-\mathrm{i}kx})$,
+wobei $N$ die Normierungskonstante aus Abschnitt~\ref{sec-ch14-born} ist, liefert der Impulsoperator
+den Ausdruck
+$\hat{p}\psi=N\hbar k(\val{s143-ex-a}\,\mathrm{e}^{\mathrm{i}kx}-\val{s143-ex-b}\,\mathrm{e}^{-\mathrm{i}kx})$,
+und Multiplizieren mit der konjugiert komplexen Funktion
+$\psi^{*}=N^{*}(\val{s143-ex-a}\,\mathrm{e}^{-\mathrm{i}kx}+\val{s143-ex-b}\,\mathrm{e}^{\mathrm{i}kx})$
+ergibt
+\begin{eqchain*}
+  \frac{\psi^{*}\hat{p}\psi}{\lvert N\rvert^2\hbar k}&=\val{s143-ex-a2}-\val{s143-ex-b2}\eqbreak
+  &\quad+\val{s143-ex-ab}\,\mathrm{e}^{2\mathrm{i}kx}-\val{s143-ex-ab}\,\mathrm{e}^{-2\mathrm{i}kx}.
+\end{eqchain*}
+Über eine Strecke der Länge $L$, die ganze Wellenlängen enthält, haben die beiden schwingenden Terme
+das Integral null, aus demselben Grund, aus dem $\mathrm{e}^{\mathrm{i}kx}$ und
+$\mathrm{e}^{-\mathrm{i}kx}$ orthogonal sind. Mit
+$\lvert N\rvert^2=1/(\val{s143-ex-sum}L)$ aus dem Vorgehen von Beispiel~\ref{ex-ch14-ope-two} bleibt
+$\langle p\rangle=-(\val{s143-ex-diff}/\val{s143-ex-sum})\,\hbar k$ ${}=-\val{s143-ex-pavg}\,\hbar k$,
+das Ergebnis der Summe.
+
+Für den Ort nimmt das Integral eine einfache Form an, weil $\hat{x}$ nur mit $x$ multipliziert und der
+Integrand zu $\psi^{*}x\psi=x\lvert\psi\rvert^2$ wird, sodass
+\[
+  \langle x\rangle=\int_{-\infty}^{\infty}x\,\lvert\psi\rvert^2\,\mathrm{d}x
+\]
+der mit der Wahrscheinlichkeitsdichte gewichtete Mittelwert von $x$ ist. Für die gaußförmige
+Wellenfunktion aus Abschnitt~\ref{sec-ch14-born} ist die Dichte
+$\lvert\psi\rvert^2=(2\pi\sigma^2)^{-1/2}\exp(-x^2/(2\sigma^2))$ symmetrisch um $x=0$; die Beiträge
+von $x$ und $-x$ heben sich also auf, und es ist $\langle x\rangle=0$.
+
+Der Erwartungswert von $x^2$, dessen Operator zweimal mit $x$ multipliziert, ist nicht null. Die
+Dichte ist die Glocke aus dem Mathe-Hinweis in Abschnitt~\ref{sec-ch12-liquids} mit $w=\sigma$, und
+der Mittelwert von $x^2$ über diese Glocke ist $w^2$; also ist $\langle x^2\rangle=\sigma^2$
+(\ref{prc-ch14-ope-gauss} berechnet das Integral). Ortsmessungen an vielen Teilchen in diesem Zustand
+streuen demnach mit einem quadratisch gemittelten Abstand $\sigma$ um die Mitte. Der Impuls desselben
+Zustands hat den Mittelwert null, wie bei jeder reellen Wellenfunktion (\ref{prc-ch14-ope-real}).
+
+\begin{misconception}
+\textit{Ein Erwartungswert wird oft als das wahrscheinlichste Ergebnis einer einzelnen Messung
+gelesen oder zumindest als ein mögliches.}
+Für das Elektron aus Beispiel~\ref{ex-ch14-ope-two} ist $\langle p\rangle=-\val{s143-ex-pavg}\,\hbar k$,
+und doch liefert jede Impulsmessung entweder $+\hbar k$ oder $-\hbar k$, und keine liefert
+$-\val{s143-ex-pavg}\,\hbar k$. Das wahrscheinlichste Einzelergebnis ist $-\hbar k$, mit der
+Wahrscheinlichkeit \val{s143-ex-Pm}. Der Erwartungswert ist nicht das Ergebnis irgendeiner einzelnen
+Messung, sondern der Mittelwert über viele, und er muss keiner der Eigenwerte sein. Nur in einem
+Eigenzustand von $\hat{A}$ fällt $\langle A\rangle$ mit dem Wert zusammen, den jede Messung liefert.
+Ebenso hat ein Natriumatom, das in einer Überlagerung seiner 3s- und 3p-Niveaus präpariert ist, einen
+Erwartungswert der Energie, bei dem es überhaupt kein Niveau hat (\ref{prc-ch14-ope-sodium}).
+\end{misconception}
+
+Der Mittelwert wird über viele gleich präparierte Systeme gebildet, nicht über wiederholte Messungen
+an einem System, weil eine Messung den Zustand ändert, den sie misst. Liefert eine Messung von $A$
+den Wert $a_n$, so bleibt das System im Eigenzustand $\psi_n$ zurück, und eine sofortige zweite
+Messung von $A$ liefert mit Sicherheit wieder $a_n$. Haben mehrere Eigenfunktionen den Eigenwert
+$a_n$ gemeinsam, so behält die Messung den Teil von $\psi$, der zu $a_n$ gehört, also die Summe ihrer
+Terme in Gl.~\ref{eq-ch14-ope-super}, und lässt das System wieder normiert in diesem Teil zurück. Das
+Elektron aus Beispiel~\ref{ex-ch14-ope-two}, das mit dem Impuls
+$+\hbar k$ angetroffen wird, ist danach allein durch $\mathrm{e}^{\mathrm{i}kx}$ beschrieben, und eine
+sofort anschließende zweite Impulsmessung ergibt wieder $+\hbar k$; die Wahrscheinlichkeit
+\val{s143-ex-Pm} für $-\hbar k$ gilt nicht mehr. An einem einzelnen Elektron wiederholt, würde die
+Messung nur immer wieder ihr erstes Ergebnis melden. In der Kopenhagener Deutung aus
+Abschnitt~\ref{sec-ch14-born} gehört diese plötzliche Änderung der Wellenfunktion, oft ihr „Kollaps“
+genannt, zu dem, was eine Messung ist.
+
+Dieselbe Regel sagt dem Labor, wie man einen Zustand mit scharfem Wert präpariert. Messen wir $A$ an
+vielen Systemen und behalten nur die, die $a_n$ geliefert haben, so hat jedes von ihnen den scharfen
+Wert $a_n$ und ist, wenn keine andere Eigenfunktion diesen Eigenwert teilt, in der bekannten
+Wellenfunktion $\psi_n$. Eine Messung einer anderen Observablen $B$ an diesen Systemen beginnt dann
+von vorn, mit der Liste möglicher Ergebnisse, die $\hat{B}$ liefert, und mit Wahrscheinlichkeiten, die
+der Zustand festlegt, den die erste Messung hinterlassen hat.

@@ -1,0 +1,99 @@
+{
+  "checker": "science",
+  "section": "16.1",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8",
+    "spec/voice_textbook.md": "b3ccdfd48e042615",
+    "spec/style_guide.md": "c48f883626382b81",
+    "spec/formatting.md": "8c8d3294f5bd2eb1",
+    "spec/notation.md": "4535883afcbe83ff",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2",
+    "agents/checker_science.md": "7fd4ff72a944d016",
+    "agents/flag_schema.json": "68668c2407e70d56",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc33",
+    "work/ch16/16-01/packet.md": "773b361dd4d18925"
+  },
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "error",
+      "file": "sandboxes/s161/src/ch16_01_solutions.tex",
+      "line": 63,
+      "quote": "$\\omega=L/I$ ${}=(\\val{s161-p7-L-m}\\times10^{\\val{s161-p7-L-e}}\\ \\mathrm{J\\,s})$ ${}=\\val{s161-p7-w-m}\\times10^{\\val{s161-p7-w-e}}\\ \\mathrm{s^{-1}}$ ... $E=L^2/2I$ ${}=(\\val{s161-p7-L2-m}\\times10^{\\val{s161-p7-L2-e}}\\ \\mathrm{J^2\\,s^2})$ ${}=\\val{s161-p7-E-m}...$ ... $L/\\hbar=(\\val{s161-p7-L-m}\\times10^{\\val{s161-p7-L-e}})$ ${}=\\val{s161-p7-Lhbar}$",
+      "problem": "All three steps of the P16.7 solution lost their denominators (probably when the inline math was split for the 320 px reflow), so the printed solution (checked in book_print.pdf, p. 16 of Solutions) reads ω = L/I = (6.0 × 10⁻³⁴ J s) = 2.0 × 10¹² s⁻¹, E = L²/2I = (3.6 × 10⁻⁶⁷ J² s²) = 6.0 × 10⁻²² J and L/ħ = (6.0 × 10⁻³⁴) = 5.7: false equalities with inconsistent units. The results themselves are right (2.0 × 10¹² s⁻¹, 3.2 × 10¹¹ turns per second, 6.0 × 10⁻²² J, 5.7).",
+      "rule": "formatting.md §10 (a solution shows the steps with every number from the script)",
+      "suggested_fix": "Restore the denominators as separate math pieces: ${}/(\\val{s161-p7-I-m}\\times10^{\\val{s161-p7-I-e}}\\ \\mathrm{kg\\,m^2})$ after the L in (a); ${}/(2\\times\\val{s161-p7-I-m}\\times10^{\\val{s161-p7-I-e}}\\ \\mathrm{kg\\,m^2})$ after L² in (b); ${}/(\\val{s161-hbar-m}\\times10^{\\val{s161-hbar-e}})$ after the L in (c).",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s161/src/ch16_01.tex",
+      "line": 427,
+      "quote": "For independent electrons all four cost the same energy, but the π~electrons repel one another, and the repulsion gives these combinations different energies. The accepted explanation of the spectrum is that the two one-unit changes stay together as the strong band, while the two three-unit changes split into the weaker and the weakest band. The model also ignores the hexagonal shape of the ring, whose six atoms make the potential energy along the ring rise and fall rather than stay flat.",
+      "problem": "The assignment is right (perimeter model: the ΔM = ±1 pair gives the strong ¹E1u band, the ΔM = ±3 pair gives ¹B1u and ¹B2u), but the text makes repulsion alone split the three-unit pair. On a circular ring that cannot happen: total L_z stays a good quantum number with repulsion, and the +3 and −3 states are mirror images with exactly equal energy. They split only because the ring is a hexagon, whose sixfold symmetry fixes L_z only up to multiples of 6 units and so couples +3 to −3; repulsion separates the one-unit from the three-unit states. A student who applies the section's own symmetry argument (+m_l and −m_l have the same energy) will find the paragraph contradicts it. Note also that the registry note backs only 'electron repulsion splits the HOMO–LUMO excitation into the three bands'; the one-unit/three-unit assignment has no registry source (the standard one is J. R. Platt, J. Chem. Phys. 17, 484 (1949)).",
+      "rule": "checker_science.md (true as stated); style_guide.md §10 (claims backed by a recorded source)",
+      "suggested_fix": "Join the last two sentences to the claim: \"...while the two three-unit changes, which the hexagonal shape of the ring couples to each other, split into the weaker and the weakest band. That shape, whose six atoms make the potential energy along the ring rise and fall rather than stay flat, is the other thing the model leaves out.\" Ask the registry agent to add the perimeter-model source for the assignment, or shrink the paragraph to the registry note's sentence.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s161/src/ch16_01.tex",
+      "line": 434,
+      "quote": "In a magnetic field perpendicular to the ring, a charge circulating in one sense and a charge circulating in the other no longer have the same energy. The paired states $+m_l$ and $-m_l$ therefore respond differently, and in the ring model their circulations no longer cancel.",
+      "problem": "The causal chain implies that the field's splitting of +m_l and −m_l produces the net circulation. In benzene every pair is full, so the splitting changes no occupation, and the oppositely circulating contributions of a filled pair would still cancel. The ring current of a closed-shell ring arises because the field adds the same circulation, in the sense that opposes the field, to every π electron, including the two with m_l = 0 (in the ring model each state's kinetic angular momentum m_lħ is shifted by the same amount). The Zeeman splitting is true but is not the cause.",
+      "rule": "checker_science.md (true as stated)",
+      "suggested_fix": "Keep the energy sentence, then replace \"The paired states ... therefore respond differently, and in the ring model their circulations no longer cancel.\" with \"The field also adds to every π electron, whatever its m_l, a circulation in one and the same sense, so that in the ring model the circulations of a filled pair no longer cancel.\" The next sentence (a ring current) then follows.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s161/src/ch16_01.tex",
+      "line": 176,
+      "quote": "The solid line is the real part of $\\mathrm{e}^{\\mathrm{i}m_l\\varphi}$, $\\cos m_l\\varphi$, drawn as a ripple on the ring (dotted) for $m_l=0$, 1, 2, and 3 at one instant; dots mark the nodes, where the line crosses the ring.",
+      "problem": "The figure presents the ring states e^{i m_l φ} of Eq. 16.4 and marks and labels \"2 nodes\", \"4 nodes\", \"6 nodes\" on them. These are zeros of the real part at one instant, which move around the ring; the state e^{i m_l φ} itself has no nodes, since its probability density is uniform (as the text says two pages later). A student reading Figure 16.1 learns that the ring eigenstates have 2|m_l| nodes, which is the property of the standing waves cos m_lφ, not of the running waves.",
+      "rule": "figures_and_accessibility.md §1 (figure, caption and text agree); checker_science.md (figure against caption)",
+      "suggested_fix": "Caption: \"...dots mark where the real part is zero, where the line crosses the ring. These zeros travel around the ring with time, and the probability density of e^{i m_l φ} is the same at every angle; they are fixed nodes only for the standing waves cos m_lφ of the same energy.\" Or present the figure as the standing waves cos m_lφ, which the text later says it shows.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S5",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s161/src/ch16_01.tex",
+      "line": 8,
+      "quote": "It can have one, two, or three units in either sense of rotation, or none at all.",
+      "problem": "Reads as if three units were the maximum; m_l has no upper limit.",
+      "suggested_fix": "\"It can have one, two, three, or more units in either sense of rotation, or none at all.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s161/src/ch16_01.tex",
+      "line": 22,
+      "quote": "the angle $\\varphi$ measured around the circle from a chosen direction",
+      "problem": "The later sign statements (L_z = m_lħ positive for counterclockwise rotation seen from the positive z axis; crests of e^{i m_l φ} move counterclockwise for positive m_l) hold only if φ increases counterclockwise seen from +z. The direction is never stated.",
+      "suggested_fix": "\"the angle φ measured counterclockwise around the circle, seen from above, from a chosen direction\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S7",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s161/src/ch16_01_solutions.tex",
+      "line": 111,
+      "quote": "In this model, each added pair of π~electrons moves the lowest absorption to longer wavelength by the same amount.",
+      "problem": "The derivation holds only for rings of 4n + 2 electrons, which step by four electrons (two pairs), not by one pair; adding one pair gives a 4n ring with a half-filled pair, outside the derivation.",
+      "suggested_fix": "\"In this model, each step from one such ring to the next, four more π electrons, moves the lowest absorption to longer wavelength by the same amount.\"",
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "checker": "numbers",
+  "section": "22.4",
+  "model": "claude-opus-5-5",
+  "date": "2026-11-15",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "ce643c2e2a1f3d7fb138af2f83e542e657ff2ce9bf6ff0e6479558d3bc666009",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch22/22-04/packet.md": "b835cfb2fc7366a2150020d34baeff3b602839d6d872ba7cb6301e4b273b24b4",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d",
+    "work/prompts/writer_part4_2026-11-15.md": "040b27882461ce4ed95f93b27db9a87db369a9d8e99287474ef47876502d2ff1"
+  },
+  "summary": "Script rerun on a copy (scratch n224_numbers_run): no errors, all asserts pass, compute/out/ch22_04.tex and both CSVs byte-identical to the sandbox. Every \\val key used in the section, practice, solutions, captions, alt text and long descriptions exists; no hand-typed values in the .tex files (scan of all digits outside \\val: only equation coefficients, quantum numbers and line labels). Every printed result recomputed from its printed inputs: all agree except P22.2 (flag N1). Registry addition materials.beehive_panel_pk2.raman_identification_retko checked against the article HTML (nature.com) and Crossref: panel PK2, 1882, ca. 13 x 35 x 1.5 cm, Slovene Ethnographic Museum; LabRAM HR800, 785 and 514 nm; panel placed directly under the x50 LWD objective; ultramarine 547 cm-1 at 785 nm (Fig. 4a, R11); blue segments R9-R12, R14; Prussian blue 281, 539, 2155 cm-1; Fig. 5 parameters 10 s, 2 accumulations, ~2 mW; CC BY 4.0; authors, volume 8, article 120, 2020 all match. Registry-check findings handled correctly: N7 (source now read in full and stored), N1-N6 concern other sections, the 'trip on' note on combination differences handled by using the lowest J and stating the distortion offset. Values shared with Part III print as there (mu 0.979593 u and 1.62665e-27 kg as 16.3; Cl abundances 75.76/24.24 as 16.3; hc/k_B 1.4388 as 13.2) except r_e (flag N2). Not checkable: agreement with 22.2's table (B0 of HCl), 22.3's printed fundamentals (HCl 2885.98, N2 2329.9, O2 1556.4) and 22.1's k_BT/hc (207.1 cm-1), because those sections are placeholders here; the script asserts each against the registry note's derivations.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "error",
+      "file": "sandboxes/s224/src/ch22_04_solutions.tex",
+      "line": 23,
+      "quote": "$x=\\val{s224-mu37}/\\val{s224-mu35}-1$ ${}=\\val{s224-p2-x-m}\\times10^{\\val{s224-p2-x-e}}$",
+      "problem": "Prints x = 0.981077/0.979593 - 1 = 1.516e-3, but those printed reduced masses give 1.5149e-3 (1.515e-3); the script takes x from the unrounded masses (1.51569e-3). The chain then changes: 1 - x/2 from the printed x is 0.9992425 (not 0.999242), and the part (b) shift 2885.98 x (1 - 0.999243) = 2.18 cm-1, not the printed 2.19 cm-1, so the Answer line (a) and (b) do not follow from the printed inputs.",
+      "rule": "packet §2 (printed results follow from printed inputs); checker_numbers.md",
+      "suggested_fix": "In the script compute x from the printed mu values (float(sig(MU37,6))/float(sig(MU35,6)) - 1), print it to five figures (1.5149e-3) so that 1 - x/2 = 0.999243 is unambiguous, and recompute s224-p2-rho and s224-p2-shift from those printed values (2.18 cm-1).",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s224/src/ch22_04.tex",
+      "line": 210,
+      "quote": "$r_\\mathrm{e}=\\SI{\\val{s224-re}}{\\pico\\metre}$ of Section~\\ref{sec-ch16-rotor}",
+      "problem": "Section 16.3 prints HCl's r_e as 127.4552 pm (s163-ex-re), not 127.46 pm; 127.46 pm is how Section 15.3 prints it (s153-ex-re). A reader looking up the cited value will not find 127.46 in 16.3. The same citation appears in C22.1 (ch22_04_practice.tex line 44) and its solution (ch22_04_solutions.tex lines 95-96).",
+      "rule": "brief: values shared with Chapters 0-20 print the same way",
+      "suggested_fix": "Cite Section~\\ref{sec-ch15-oscillator} for 127.46 pm in all three places (or print 16.3's 127.4552 pm if 16.3 must be the citation).",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s224/src/ch22_04_solutions.tex",
+      "line": 86,
+      "quote": "+\\frac{1}{2}\\times\\val{s224-ex-dB}\\ \\mathrm{cm^{-1}}$ ${}=\\val{s224-c1-be}\\ \\mathrm{cm^{-1}}$",
+      "problem": "B_e = 10.44 + 0.5 x 0.31 is printed as 10.595 cm-1, to 0.001 cm-1, from inputs known to 0.01 cm-1 (10.44 and 10.13); the result is more precise than its inputs. It reappears in the Answer line and is compared with the measured 10.59.",
+      "rule": "formatting.md §7 (significant figures follow from the inputs); checker_numbers.md",
+      "suggested_fix": "Round s224-c1-be with sig(..., 4) to 10.60 cm-1 (r_e stays 127.4 pm: 2.7993e-46/10.60 = 2.641e-47 kg m2 gives 127.4 pm); the agreement with 10.59 still holds.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s224/src/ch22_04.tex",
+      "line": 268,
+      "quote": "For a green laser at \\SI{\\val{s224-lam-g}}{\\nano\\metre}, a common choice whose wavenumber is \\val{s224-nu-g}~$\\mathrm{cm^{-1}}$",
+      "problem": "The laser wavelengths 532 nm (chosen) and 785 nm (source) carry three significant figures (formatting.md §7), yet the script prints their wavenumbers to five (18,797 and 12,739 cm-1) and the scattered lines to five figures and 0.1 nm: misconception (17,241 cm-1, 580.0 nm; 11,183 cm-1, 894.2 nm), P22.3 and its solution (16,467, 21,127, 10,409 cm-1; 607.3, 473.3, 960.7 nm), In practice (12,192 cm-1, 820.2 nm). 532 nm to three figures is 18,800 +/- 20 cm-1, so these results are more precise than the inputs justify.",
+      "rule": "formatting.md §7; checker_numbers.md (results not more precise than inputs)",
+      "suggested_fix": "Either state the two lasers as nominal values to be taken as exact (one clause, e.g. 532.0 nm and 785.0 nm, so that five-figure wavenumbers are justified), or round the derived wavenumbers and wavelengths to the figures the laser wavelength carries. The editor decides; the Raman shifts themselves are unaffected.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s224/src/ch22_04.tex",
+      "line": 196,
+      "quote": "The pairs with $J=2$ give $\\val{s224-ex-b0b}$ and $\\val{s224-ex-b1b}\\ \\mathrm{cm^{-1}}$, slightly lower,",
+      "problem": "The J = 2 values print as 10.43 and 10.13 cm-1; the second equals the J = 1 value of B1 (10.13), so the printed numbers show the drift only for B0 (unrounded 10.1280 against 10.1333).",
+      "suggested_fix": "Print the J = 1 and J = 2 constants to five figures in this sentence only (10.437, 10.433; 10.133, 10.128), saying that the extra figure shows the drift, or say 'B0 slightly lower'.",
+      "confidence": "high"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s224/src/ch22_04.tex",
+      "line": 72,
+      "quote": "while the P lines spread from $\\val{s224-sp-p}$ to $\\val{s224-sp-pfar}\\ \\mathrm{cm^{-1}}$ by $\\operatorname{P}(\\val{s224-jp})$",
+      "problem": "The R spacing 'by R(9)' is R(9) - R(8) (script line 200), but the P spacing 'by P(10)' is P(10) - P(11) (script line 201), the interval beyond P(10); the two far spacings are defined differently and the P one does not end at the named line.",
+      "suggested_fix": "Use P(9) - P(10) for s224-sp-pfar (or name P(11)), so that both spacings end at the line the text names.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s224/src/ch22_04.tex",
+      "line": 279,
+      "quote": "both $\\val{s224-mc-o2-shift}\\ \\mathrm{cm^{-1}}$ below the laser",
+      "problem": "The misconception prints O2's Raman shift as 1556 cm-1, while the same section prints it as 1556.4 cm-1 (line 346, s224-o2-fund) and P22.4 uses 1556.4; the difference comes from rounding the scattered wavenumbers to whole numbers first.",
+      "suggested_fix": "Write 'both shifted by the fundamental of O2, \\val{s224-o2-fund} cm-1' or keep 1556 but say 'about'.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s224/compute/ch22/ch22_04.py",
+      "line": 471,
+      "quote": "val.add(\"s224-c3-h-all\", \"4\")\nval.add(\"s224-c3-h-sym\", \"3\")\nval.add(\"s224-c3-h-anti\", \"1\")",
+      "problem": "The H2 spin-state counts of C22.3 (and s224-spin-h '1/2', line 459, asserted against the registry) are typed into the script, while the N2 counts are computed from the registry spin; CLAUDE.md rule 1 asks that answers be computed.",
+      "suggested_fix": "Compute them from nuclides.H-1.spin_parity_nubase2020 I_numeric with the same (2I+1)^2, (2I+1)(I+1), (2I+1)I formulas used for N-14.",
+      "confidence": "high"
+    },
+    {
+      "id": "N9",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s224/compute/ch22/ch22_04.py",
+      "line": 561,
+      "quote": "Panel a spans 2600 to 3120 ... Panel b enlarges 2836 to 2934",
+      "problem": "The axis ranges in Figure 1's long description are literals in the f-string, separate from the literals that set the axes (line 504); if the axes change, the description will not follow.",
+      "suggested_fix": "Define the two ranges once and use them in both set_xlim and the long description.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N10",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s224/registry/data.json",
+      "quote": "K. Retko, M. Kavcic, L. Legan, P. Ropret, B. Rogelj Skafar, Y. Gao, J. Gilchrist, M. Strlic and I. Kralj Cigic",
+      "problem": "Every fact in materials.beehive_panel_pk2.raman_identification_retko matches the article; only the author names lack their diacritics (Kavčič, Škafar, Strlič, Kralj Cigić, as Crossref lists them). The journal now appears as npj Heritage Science on nature.com; Crossref still has Heritage Science 8, 120 (2020), as stored.",
+      "suggested_fix": "Restore the diacritics in the source string when the entry is merged into the book registry.",
+      "confidence": "high"
+    }
+  ]
+}

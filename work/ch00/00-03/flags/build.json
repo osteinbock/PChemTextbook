@@ -1,0 +1,56 @@
+{
+  "checker": "build",
+  "section": "0.3",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "9b4823455bad91361fc3bab40c412b58abb43dcc8744c58555dee52d883d775b",
+    "spec/style_guide.md": "6c8bcb0a880608112b28147c5a1e78ad3d42060c66567d5a4b66a15dc6a70a27",
+    "spec/formatting.md": "2bb274a1b49b95100d543a16ac8ee086bfd874bef49ded00aa14b669575bb67c",
+    "spec/notation.md": "3a38d1cbad8a2259a85cbc2f08f80b94759bda09c3cd07f0bc1f03677d43461c",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch00/00-03/packet.md": "6daf2c6c0fc6cd81350215dee0812da23f76e16c221598f51408ee8bd531b113",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a",
+    "work/prompts/checker_common_v4.md": "a75fd9395ac28cca76b24aefa0a4ae8e730de72a960cde6ce156f7f285fd94b2"
+  },
+  "build_summary": "Checked the writer's final builds without rebuilding: book_print.pdf (15:24:59) and html/ (15:10:55) are newer than every section source (ch00_03.tex 13:49, _practice 14:37, _solutions 14:39, ch00_03.py 14:39). The figure files and compute/out were rewritten at 15:29 by another process (same byte sizes), after both builds. veraPDF 1.30.4 --flavour ua2 on sandboxes/s03/book_print.pdf: PASS. LaTeXML log: 'Conversion complete: No obvious problems'. No Overfull, Underfull or undefined-reference lines in the print log for ch00_03*. axe-core 4.14 via tools/axe/audit_all.js with FILTER /^(Ch0\\.S3|Ch0|Ch0\\.Sx\\d+|Chx\\d+(\\.Sx\\d+)?|idx)\\.html$/: {pages: 17, runs: 68, viol: [], overflow: []}. At 320 px with details open, no math, table, image or figure extends past the viewport on Ch0.S3, Ch0.Sx2 or Chx1.Sx1; the only inner scroll is the long-description data table (div.table-scroll 291/283, the intended focusable container). column_gaps.py on pages 4-7: '0 column(s) with a gap over 10% of the text height'. Numbering prints as chapter 0 in both editions (Eq. 0.1-0.5, Figure 0.1, Example 0.1, P0.1-P0.5, C0.1-C0.2). PDF figure /Alt holds the alt text and the long description; HTML img alt, long description and CSV table present; no leftover \\val, s03- keys, ?? or LaTeXML errors in Ch0.S3.html. MathML: approximately-equal and much-less-than signs present, e upright (mathvariant normal), f' and f'' as prime operators, degree sign as a unit.",
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s03/compute/ch00/ch00_03.py",
+      "line": 271,
+      "quote": "ax.text(2.55, P0 / 1e5 * math.exp(-2550 / H) + 0.025, \"exponential\", color=GARNET, ha=\"center\", va=\"bottom\")",
+      "problem": "In Figure 0.1 the curve label \"exponential\" touches the solid exponential curve. The label is centered at 2.55 km only 0.025 bar above the curve, but the curve falls across the label's width, so at its left end the \"e\" sits on the line and the \"p\" descender crosses it. Seen in a 12x crop of figures/ch00_03_pressure.pdf. In the SVG the gap between the line's edge and the bottom of the \"e\" is about 0.2 pt (getExtentOfChar against the path, 8 px font). The \"straight line\" and \"standard atmosphere\" labels and the leader lines are clear.",
+      "rule": "figures_and_accessibility.md §3 (labels must not overlap curves; look at the rendered image)",
+      "suggested_fix": "Raise the label (for example +0.045 bar instead of +0.025) or move it right (about x = 2.65) so its left end clears the curve. Then render again and look at both the PDF and the SVG.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s03/src/ch00_03.tex",
+      "line": 133,
+      "quote": "p=p_0\\,\\mathrm{e}^{-Mgh/RT}",
+      "problem": "LaTeXML parses a slash followed by a product as (numerator/first factor) times the rest, so the MathML does not say what the print says. In Ch0.S3.html the exponent of Eq. 0.1 is <mrow><mrow>M g h</mrow><mo>/</mo><mi>R</mi></mrow><mo>&#x2062;</mo><mi>T</mi>, that is (Mgh/R)·T, and h=(RT/Mg)\\ln(p_0/p) becomes ((RT)/M)·g. A screen reader that follows the tree reads T and g as multiplying. The same form occurs at ch00_03.tex lines 155 (x=-Mgh/RT), 162 (-p_0Mg/RT), 166-167 and 173 ((RT/Mg)), 220 (x=Mgh/RT); ch00_03_practice.tex line 35; ch00_03_solutions.tex lines 40, 52 and 59. The section already writes the parenthesized form RT/(Mg) at line 137 and practice line 28, and Part I writes pV/(RT).",
+      "rule": "packet.md §9 (\"Check that MathML reads ... the exponent -Mgh/RT sensibly\"); figures_and_accessibility.md §7 (math as accessible MathML)",
+      "suggested_fix": "Write Mgh/(RT) and RT/(Mg) (and p_0Mg/(RT)) throughout, as line 137 already does. In the display at line 158 \\frac{Mgh}{RT} is already correct.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s03/figures/ch00_03_pressure.csv",
+      "quote": "Altitude/km,\"Pressure, exponential/bar\",\"Pressure, straight line/bar\"",
+      "problem": "The CSV, which is the HTML data table, holds only the two lines on a 0.1 km grid. The two plotted markers are missing: the open circle (1.1 km, 0.876 bar) and the U.S. Standard Atmosphere square (1600 m, 0.835 bar). Their values appear only in the long description, so the table is not quite \"the plotted data\".",
+      "rule": "figures_and_accessibility.md §1 and §5 (CSV of the plotted data)",
+      "suggested_fix": "Add the two marker points to the CSV, for example as a third column \"Pressure, standard atmosphere/bar\" filled only at 1.6 km, or as two extra rows with a note column. Alternatively leave it as is, because the long description already gives both values.",
+      "confidence": "medium"
+    }
+  ]
+}

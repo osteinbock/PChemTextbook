@@ -1,0 +1,92 @@
+{
+  "checker": "numbers",
+  "section": "0.1",
+  "status": "Numbers check, 2026-11-13. Reran compute/ch00/ch00_01.py on a scratch copy of SB (python -I): exit 0, compute/out/ch00_01.tex and figures/ch00_01_energies.csv byte-identical to SB. All 196 \\val keys used in ch00_01.tex, _practice.tex and _solutions.tex are defined (10 defined keys unused). No hand-typed values in the three files (only exponents of 10 in rules, isotope labels, 1 kcal, 1 kJ, 1 min, 1 cm3). Recomputed every printed result independently, including the figure labels, CSV, long description, Quick example, Worked example, In practice box and all eight solutions: all agree with the printed inputs and with the exact constants. Exact defining constants print with all digits (Table 0.2, N_A mantissa/exponent keys). Registry: the writer added no values; the values used are identical in SB and book registries; the script uses only ethane bond lengths (registry flag status line), copies no British registry text (N5-N7), computes the 100 fs light path from c (30.0 um) instead of the release's 0.03 mm. Values shared with earlier chapters print as they do there (RT 2.479 kJ/mol; 218.0, 436.0, 463.5, 890.7, 2805.0 kJ/mol; glucose 180.1559 g/mol; 4.184; 96.485 kJ/mol matches Chapter 9's F = 96485). Enthalpies print to 0.1 kJ/mol (formatting.md 7). Print PDF text of pages 2-6 and 176-177 matches the values file.",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "9b4823455bad91361fc3bab40c412b58abb43dcc8744c58555dee52d883d775b",
+    "spec/style_guide.md": "6c8bcb0a880608112b28147c5a1e78ad3d42060c66567d5a4b66a15dc6a70a27",
+    "spec/formatting.md": "2bb274a1b49b95100d543a16ac8ee086bfd874bef49ded00aa14b669575bb67c",
+    "spec/notation.md": "3a38d1cbad8a2259a85cbc2f08f80b94759bda09c3cd07f0bc1f03677d43461c",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "a75fd9395ac28cca76b24aefa0a4ae8e730de72a960cde6ce156f7f285fd94b2",
+    "work/ch00/00-01/packet.md": "802be3f97638b1229066e9c086e1f718f84035944a20c6422b2ea0bbd60f1c8a"
+  },
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "error",
+      "file": "sandboxes/s01/src/ch00_01.tex",
+      "line": 56,
+      "quote": "Each SI prefix names a power of ten, and between milli and tera the exponents step by \\val{s01-pfx-step}.",
+      "problem": "The claim is false: in the table itself kilo (10^3) is followed by milli (10^-3), a step of 6, and the full list puts hecto, deca, deci and centi between kilo and milli, with steps of 1. The key s01-pfx-step is giga minus mega, a single difference that cannot test the claim.",
+      "rule": "checker_numbers.md (every number must be right); CLAUDE.md hard rule 1",
+      "suggested_fix": "\"... and from kilo upward and from milli downward the exponents step by \\val{s01-pfx-step}.\" In the script, assert that every pair of neighboring prefixes with |exponent| >= 3 differs by 3.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s01/src/ch00_01.tex",
+      "line": 195,
+      "quote": "an electronvolt (eV), the energy an electron gains across a potential difference of one volt, is exactly $\\val{s01-e-mant}\\times10^{\\val{s01-e-exp}}$~J per particle and \\SI{\\val{s01-ev-kJ}}{\\kilo\\joule\\per\\mole} per mole.",
+      "problem": "\"exactly\" governs both values, but 96.485 kJ/mol is rounded (sig(e N_A/1000, 5)). The exact value, the product of two exact constants, is 96.4853321233100184 kJ/mol. The packet says an exact conversion stays exact and the text says so where it matters.",
+      "rule": "packet §5 (exact constants and exact conversions); formatting.md §7",
+      "suggested_fix": "\"... is exactly 1.602176634e-19 J per particle, or 96.485 kJ mol^-1 to five figures\", or print the exact per-mole value from the script with Decimal (no sig()).",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s01/src/ch00_01_solutions.tex",
+      "line": 77,
+      "quote": "Multiplying \\val{s01-c2-kJ}~kJ by $(1\\ \\mathrm{kcal})/(\\SI{\\val{s01-kcal}}{\\kilo\\joule})$ ... (line 84) \\val{s01-c2-kJ}~kJ${}/(\\SI{\\val{s01-c2-dHc}}{\\kilo\\joule\\per\\mole})",
+      "problem": "\"6910 kJ\" is the three-figure 6.91 MJ written with a trailing zero, which the section itself says counts as significant (\"This book counts every digit of a value written with trailing zeros\"), so a student reads four figures. The numbers that follow (1.65e3 kcal, 2.46 mol, 443 g) are right.",
+      "rule": "formatting.md §7 (trailing zeros count); ch00_01.tex lines 38-40",
+      "suggested_fix": "Write $6.91\\times10^{3}$ kJ through mantissa and exponent keys from sci(), in math mode (as \\SI or inside the formula); that also clears the LaTeXML math-parse warning at line 84 that the writer note reports.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s01/src/ch00_01.tex",
+      "line": 359,
+      "quote": "so violet light supplies only \\val{s01-ex-frac}\\% of the energy the bond needs",
+      "problem": "72% is rounded to two figures (sig(..., 2)), but 315/436.0 = 0.7225 comes from three- and four-figure inputs, so the section's own rule (\"rounds each calculated result to the figures its least precise input justifies\") gives 72.2%. Not wrong, only less precise than the inputs justify.",
+      "rule": "formatting.md §7; style_guide.md §4",
+      "suggested_fix": "sig(100 * float(ex_kj) / D_HH, 3) -> 72.2%.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s01/src/ch00_01.tex",
+      "line": 160,
+      "quote": "It equals \\SI{\\val{s01-mol-g}}{\\gram\\per\\mole} within a relative $\\val{s01-mol-rel-mant}\\times10^{\\val{s01-mol-rel-exp}}$",
+      "problem": "The registry value 4.5e-10 is a relative standard uncertainty (SI Brochure p. 130, as stored in history.mole-1971-definition); \"within a relative 4.5e-10\" drops the quantity's name, unlike the kilogram's 10^-8 two paragraphs earlier, which is named.",
+      "rule": "checker_numbers.md (a number must match what its source supports)",
+      "suggested_fix": "\"within a relative standard uncertainty of 4.5 x 10^-10\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s01/compute/ch00/ch00_01.py",
+      "line": 352,
+      "quote": "val.add(\"s01-h-exp\", \"-34\") ... val.add(\"s01-c-exp\", \"8\") ... val.add(\"s01-sf-pa-c\", \"200,000\")",
+      "problem": "Script hygiene, no effect on the printed values (all correct): the exponents of h and c are typed rather than derived from the registry (mant_exp or floor(log10)), and 200,000 is typed and asserted later instead of computed with commas(). Ten keys are written but never used (s01-c-c, s01-c-dnu, s01-day-s, s01-sf-pa, s01-qe-ratio-mant, s01-qe-ratio-exp, s01-c1-ug-exp, s01-ch4, s01-fig-xmin, s01-fig-xmax).",
+      "rule": "CLAUDE.md hard rule 1",
+      "suggested_fix": "Derive the two exponents from H and C, set s01-sf-pa-c = commas(f\"{p_mc * P_STD:.0f}\"), and drop the unused keys.",
+      "confidence": "high"
+    }
+  ]
+}

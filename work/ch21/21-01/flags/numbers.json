@@ -1,0 +1,81 @@
+{
+  "checker": "numbers",
+  "section": "21.1",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "ce643c2e2a1f3d7fb138af2f83e542e657ff2ce9bf6ff0e6479558d3bc666009",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d",
+    "work/prompts/writer_part4_2026-11-15.md": "040b27882461ce4ed95f93b27db9a87db369a9d8e99287474ef47876502d2ff1",
+    "work/ch21/21-01/packet.md": "f73ca8f2260a9ae67d8d600c2d64d06a6b0084813a1174d0e3838b6ab0a224fc"
+  },
+  "summary": "Script rerun on a copy (scratch folder claude_n211_numbers_chk): runs, all assertions pass, and compute/out/ch21_01.tex and figures/src/ch21_01_values.tex are byte-identical to the sandbox's. All 75 \\val keys used in the section, practice and solutions exist; 11 defined keys are unused (harmless). Every count was checked by hand against group theory (orders 4, 6, 8, 12, 16, 24, 48, 120; C60 6/10/15/15 axes and planes, 12 pentagons, 20 hexagons; Td tally 1+8+3+6+6 = 24; C3v products of C21.1 by following H_a, H_b, H_c, consistent with the plane labels of Figure 1b) and the Table 21.1 products (row after column). Registry values used (SO2 1.633 D and 119.5 degrees, H2O 1.857 D, NH3 1.476 D, HCN 2.980 D, model geometries) match registry/data.json and print at the CCCBDB's 0.001 D; the writer added no registry value. None of these values is printed in Chapters 0-20, so no cross-chapter mismatch is possible. The registry check findings N1-N7 all concern Chapter 22; the script docstring says so correctly. No computed spectra. Every solution ends with an Answer line that agrees with its solution and answers the item as worded. The rendered PDF (built after the last source edit) shows the same values.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s211/src/ch21_01.tex",
+      "line": 71,
+      "quote": "water has one twofold axis and two mirror planes that meet in it, while ammonia has one threefold axis and three mirror planes",
+      "problem": "The alt text and long description of Figure 21.1 type the plane counts by hand (\"two mirror planes\", \"three mirror planes\", \"are the three vertical mirror planes\"), while the caption right below routes the same counts through \\val{s211-h2o-planes-w} and \\val{s211-nh3-planes-w}. The packet lists \"how many planes or axes a molecule has\" as script results, and a long description's numbers come through \\val (earlier chapters do this inside \\figimage, for example ch19_04). The values are correct; only the route is wrong. The caption's \"one twofold axis\" and \"one threefold axis\" are typed as well.",
+      "rule": "figures_and_accessibility.md §5 (numbers in a long description through \\val); packet §2 Numbers; CLAUDE.md rule 1",
+      "suggested_fix": "Use \\val{s211-h2o-planes-w} and \\val{s211-nh3-planes-w} in the alt text and long description, as the caption already does (a word key for the single axis is optional).",
+      "confidence": "medium"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s211/src/ch21_01_solutions.tex",
+      "line": 111,
+      "quote": "which gives \\val{s211-td-c3} rotations. A twofold axis bisects each pair of opposite H--C--H angles, giving \\val{s211-td-c2-w} half turns. ... that adds \\val{s211-td-s4} improper rotations. ... which gives \\val{s211-td-sd} reflections.",
+      "problem": "The C21.3 solution prints counts below ten as numerals in running prose (\"8 rotations\", \"6 improper rotations\", \"6 reflections\") next to \"three half turns\" as a word in the same paragraph. The script already writes the word keys s211-td-c3-w, s211-td-s4-w and s211-td-sd-w, which the solution does not use. The numerals belong only in the sum 1 + 8 + 3 + 6 + 6 = 24 (and may stay in the Answer line as a tally).",
+      "rule": "style_guide.md §7 (spell out one to nine in prose)",
+      "suggested_fix": "In the prose sentences use \\val{s211-td-c3-w}, \\val{s211-td-s4-w} and \\val{s211-td-sd-w}; keep the numeral keys in the displayed sum.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s211/src/ch21_01.tex",
+      "line": 320,
+      "quote": "so the group is $C_2$, of order \\val{s211-h-c2-w}",
+      "problem": "Orders below ten are printed two ways in the same section: \"of order two\" (hydrogen peroxide, here) but \"of order 8\" for allene twelve lines earlier (line 308, with s211-h-d2d-w defined and unused), \"of order 6\" for D3 (C21.2 solution) and \"of order 8\" for the 1,4 isomer (P21.6 solution).",
+      "rule": "style_guide.md §7",
+      "suggested_fix": "Pick one form for \"of order n\" and apply it throughout: words for one to nine (s211-h-d2d-w exists; add -w keys for s211-c2-h and s211-p6-h-para), or numerals throughout as values of h.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s211/src/ch21_01.tex",
+      "line": 261,
+      "quote": "boron and fluorine lying far apart in Table~\\ref{tab-ch19-pol-chi}, yet it has no dipole moment, while ammonia, with less polar bonds, has one",
+      "problem": "Table 19.4 prints B (4.289 eV) and F (10.412 eV), which backs \"far apart\", but its note says nitrogen is missing, so no number the book prints supports \"ammonia, with less polar bonds\". The comparison is true, but the reader is sent to a table that cannot show half of it.",
+      "rule": "style_guide.md §4 (a claim carries a number); checker brief: printed results follow from printed inputs",
+      "suggested_fix": "Let the claim rest on what the table shows (B and F far apart) and drop or soften the comparative \"with less polar bonds\", or say in a clause that nitrogen is not in the table.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s211/compute/ch21/ch21_01.py",
+      "line": 646,
+      "quote": "oz = Sym(bent(\"O1\", \"O\", 1.28, 116.8))",
+      "problem": "A few model geometries are typed measured-looking values rather than generic ones or registry values: ozone 1.28 angstrom and 116.8 degrees (its measured geometry), the H2O2 half-dihedral 56.0 (line 385), and HCN 1.06 and 1.16 angstrom (line 390) although the registry holds species.HCN.bond_length_CH_cccbdb and bond_length_CN_cccbdb. None is printed and none changes a result (only the symmetry is used), so this concerns the letter of rule 1 and the docstring's claim of idealized shapes, not any printed number.",
+      "rule": "CLAUDE.md rule 1",
+      "suggested_fix": "Read HCN's bond lengths from the registry and give ozone and H2O2 visibly generic values (for example 120 degrees with a distinct central atom; a 50-degree half-twist), or note in the docstring that these are rounded literature shapes used only for symmetry.",
+      "confidence": "low"
+    }
+  ]
+}

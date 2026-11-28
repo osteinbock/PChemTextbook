@@ -1,0 +1,59 @@
+{
+  "checker": "science",
+  "section": "14 (version 2, sandboxes/v2c14)",
+  "rule_hashes": {
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "work/v2/prompts/checkers.md": "4210bccad23f3099e835cfb08e96574dad7c8f3e0da508fe9189f5e94482fc31",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05ea895c4a9f28b9b6c352079a2ba70cecf7224e4d1c921854",
+    "spec/notation.md": "9dbec84246290b168810166024f03ca155f2a5ee6de2186585ce7f37759c146a"
+  },
+  "notes": "Every changed equation, statement and solution re-derived (Euler argument, 2pi/|omega| = h/|E|, crest speed omega/k = hbar k/2m for V = 0, |psi1+psi2|^2 cases, N = (2 pi sigma^2)^(-1/4), Example 14.2 N = 2.0 nm^-1/2, constant shift of V as a global phase, degenerate projection rule, P14.28 1.8% from hbar/(mL) and v_mean, C14.5 P(x>0), Fig. 14.4 envelope). Regression script: 60 differences, 0 untraced. Four flags (2 should-fix, 2 suggestion); nothing a student would learn wrongly at error level.",
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c14/src/ch14_01.tex",
+      "line": 318,
+      "quote": "Part of the wave is also reflected at the edge of the region, and Section~\\ref{sec-ch15-tunneling} matches the waves there.",
+      "problem": "Example 14.1 has E > V0 (a step the electron can enter). Section 15.2 (both v1 and the v2c15 sandbox) matches waves only at the faces of a wall with E < V0 (decaying exponential inside, tunneling); it never matches the waves at an edge like this one, so the forward reference promises something the reader will not find. The reflection statement itself is right (R = 1/9 here, since k inside is k/2).",
+      "rule": "checker_science.md (statement true as stated); common.md rule 2 (cross-references)",
+      "suggested_fix": "\"Part of the wave is also reflected at the edge of the region; Section~\\ref{sec-ch15-tunneling} shows how waves are matched at such an edge.\" or ask the ch15 group whether 15.2 will carry the E > V0 case.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c14/src/ch14_03.tex",
+      "line": 497,
+      "quote": "leaves each of them in a known wavefunction, $\\psi_n$ itself when no other eigenfunction shares the eigenvalue.",
+      "problem": "In the degenerate case the state after the measurement is the renormalized projection of each system's state before it, so it is known only if every system started in the same known state. The sentence is about preparing a state from 'many systems' of unspecified prior state, so 'a known wavefunction' now holds only in the nondegenerate case, which is what the PC-035 edit set out to qualify.",
+      "rule": "checker_science.md (true as stated, conditions stated)",
+      "suggested_fix": "\"leaves each of them with the sharp value $a_n$, and, when no other eigenfunction shares the eigenvalue, in the known wavefunction $\\psi_n$.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c14/src/ch14_01.tex",
+      "line": 237,
+      "quote": "its general solution for one value of $k$ holds two free constants, $A\\sin kx+B\\cos kx$",
+      "problem": "The general solution includes the complex waves e^{+-ikx} of the next paragraph only if A and B may be complex (e^{ikx} needs A = i, B = 1); the sentence, placed right after the complex exponentials are introduced, does not say so, and a student may read A and B as real.",
+      "suggested_fix": "\"two free constants, which may be complex, $A\\sin kx+B\\cos kx$\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c14/src/ch14_02_solutions.tex",
+      "line": 4,
+      "quote": "A wavefunction squeezed into a narrow region must stand tall to enclose that area",
+      "problem": "The area that is fixed at 1 is the area under the density |psi|^2, not under the wavefunction; the new D47 answer says the wavefunction encloses it.",
+      "suggested_fix": "\"A density squeezed into a narrow region must stand tall to enclose that area\"",
+      "confidence": "high"
+    }
+  ]
+}

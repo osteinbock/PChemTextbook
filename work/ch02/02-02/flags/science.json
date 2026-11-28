@@ -1,0 +1,185 @@
+{
+  "checker": "science",
+  "section": "2.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ecabea3a881ab6fd",
+    "spec/voice_textbook.md": "fec03f5e23eabbab",
+    "spec/style_guide.md": "4043b8b91f005e24",
+    "spec/formatting.md": "a5af4e4284eaffbf",
+    "spec/notation.md": "43ce6f2116fa8776",
+    "spec/figures_and_accessibility.md": "2eb7eabf8b5cb67f",
+    "agents/README.md": "b4d155234c3c8a21",
+    "agents/checker_science.md": "7fd4ff72a944d016",
+    "agents/flag_schema.json": "a51b3932c182f81b"
+  },
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "error",
+      "file": "design_samples/book_test/src/ch02_02.tex",
+      "line": 164,
+      "quote": "w &= -nRT\\,(\\ln V_\\mathrm{i}-\\ln V_\\mathrm{f})\\\\",
+      "problem": "Sign error in Derivation 2.1. The sentence just before says the integral is ln V_f - ln V_i, but the displayed line writes ln V_i - ln V_f; -nRT(ln V_i - ln V_f) equals +nRT ln(V_f/V_i), so the next line does not follow (checked with SymPy).",
+      "suggested_fix": "w &= -nRT\\,(\\ln V_\\mathrm{f}-\\ln V_\\mathrm{i})\\\\",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "units",
+      "severity": "error",
+      "file": "design_samples/book_test/src/ch02_02.tex",
+      "line": 60,
+      "quote": "${}=\\SI{\\val{w22-qe-dV}}{\\litre}$ ... ${}=\\SI{\\val{w22-qe-w-lbar}}{\\litre\\bar}$ ${}=\\SI{\\val{w22-qe-w}}{\\kilo\\joule}$",
+      "problem": "The quick example prints w = -0.496 L bar = -49.6 kJ. The script computes w22-qe-w in joules (w_const returns J): -0.496 L bar is -49.6 J, a factor of 1000 smaller than printed.",
+      "suggested_fix": "Use \\SI{\\val{w22-qe-w}}{\\joule}.",
+      "confidence": "high"
+    },
+    {
+      "id": "S3",
+      "category": "numbers",
+      "severity": "error",
+      "file": "design_samples/book_test/src/ch02_02.tex",
+      "line": 226,
+      "quote": "one step delivers 68\\% of the reversible work",
+      "problem": "Wrong and typed by hand. One step gives 1.239/1.717 = 72% of the reversible work (the script's w22-w1-pct is 72, as in the long description); 68 appears nowhere in the computation.",
+      "rule": "CLAUDE.md hard rule 1",
+      "suggested_fix": "one step delivers \\val{w22-w1-pct}\\% of the reversible work",
+      "confidence": "high"
+    },
+    {
+      "id": "S4",
+      "category": "accessibility",
+      "severity": "error",
+      "file": "design_samples/book_test/compute/ch02/ch02_02.py",
+      "line": 305,
+      "quote": "exceeds the work of a one-step ({sig(-w2 / 1e3)} kJ) and a two-step expansion \" f\"({sig(-w1 / 1e3)} kJ).",
+      "problem": "The alt text swaps the two irreversible paths: it reads \"one-step (1.45 kJ) and a two-step expansion (1.24 kJ)\" (compute/out/ch02_02.tex line 120). The one-step work is 1.24 kJ and the two-step work 1.45 kJ, as the figure, caption and text show; a screen-reader user would learn that one step delivers more work than two.",
+      "suggested_fix": "Swap w1 and w2 in the two f-strings.",
+      "confidence": "high"
+    },
+    {
+      "id": "S5",
+      "category": "science",
+      "severity": "error",
+      "file": "design_samples/book_test/src/ch02_02.tex",
+      "line": 122,
+      "quote": "real processes approach it whenever they run slowly compared with the time the\nsystem needs to return to equilibrium, with or without friction.",
+      "problem": "False. A slow (quasi-static) process with friction is still irreversible: friction dissipates work as heat, and reversing the driving variable infinitesimally does not reverse the process. Slowness is necessary but not sufficient; it also contradicts the frictionless piston assumed in line 17.",
+      "suggested_fix": "Replace \"with or without friction\" by \"and without friction\".",
+      "confidence": "high"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "design_samples/book_test/src/ch02_02.tex",
+      "line": 70,
+      "quote": "The same gas pushing against a heavily\nloaded piston, at the same starting pressure, does a great deal of work.",
+      "problem": "Misleading as stated. For an expansion that runs until the gas pressure equals the load, -w = nRT(1 - p_ex/p_i), which decreases as the load increases; a piston loaded close to the starting pressure barely moves and receives almost no work. The claim holds only for the same volume change (load not above the final gas pressure).",
+      "suggested_fix": "State the condition, for example \"The same gas pushing a loaded piston through the same change in volume does work p_ex Delta V\", or drop the sentence.",
+      "confidence": "high"
+    },
+    {
+      "id": "S7",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "design_samples/book_test/src/ch02_02.tex",
+      "line": 6,
+      "quote": "A gas that expands pushes back its surroundings and so transfers energy to them as work.",
+      "problem": "Stated as universal, this is the very idea the misconception box (line 67) calls wrong: a gas expanding into a vacuum pushes nothing back and does no work.",
+      "suggested_fix": "\"A gas that expands against an opposing pressure pushes back its surroundings ...\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S8",
+      "category": "notation",
+      "severity": "should-fix",
+      "file": "design_samples/book_test/src/ch02_02.tex",
+      "line": 233,
+      "quote": "$P_\\mathrm{ex}\\ge P$",
+      "problem": "Pressure is lowercase p everywhere else in the section and in notation.md §3; uppercase P is a different, undefined symbol here.",
+      "rule": "notation.md §3",
+      "suggested_fix": "$p_\\mathrm{ex}\\ge p$",
+      "confidence": "high"
+    },
+    {
+      "id": "S9",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "design_samples/book_test/src/ch02_02_exercises.tex",
+      "line": 33,
+      "quote": "(d) Calculate the fraction of the\nstored work that the one-step expansion recovers.",
+      "problem": "\"Stored work\" (also solutions lines 55 and 62: \"the air gives back all the stored work\", \"recovers ... of the stored work\") implies the gas contains the work. For an isothermal ideal gas Delta U = 0: the compression work leaves as heat to the surroundings, and the work recovered on expansion is drawn in as heat. This reinforces the misconception that work (or heat) is something a system contains (style_guide.md §9; packet §10).",
+      "rule": "style_guide.md §9",
+      "suggested_fix": "Phrase as \"the fraction of the compression work that the one-step expansion recovers\" and \"the air delivers as much work as the compression took\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "S10",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "design_samples/book_test/src/ch02_02.tex",
+      "line": 9,
+      "quote": "In one sudden step against a constant outside pressure it does\n\\SI{\\val{w22-w1-mag}}{\\kilo\\joule} of work.",
+      "problem": "The number 1.24 kJ follows only for an outside pressure equal to the final pressure (1.00 bar); any other constant pressure gives a different value, so the lead's claim is underdetermined.",
+      "suggested_fix": "\"against a constant outside pressure equal to its final pressure\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "S11",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "design_samples/book_test/src/ch02_02.tex",
+      "line": 81,
+      "quote": "Heat from the bath keeps its temperature\nat \\SI{\\val{w22-T}}{\\kelvin}.",
+      "problem": "During the sudden one-step expansion the gas is not in equilibrium and has no single temperature (lines 125-127 say so for the pressure); the bath only returns it to 298 K at the end, which is all that \"isothermal\" means for this irreversible path.",
+      "suggested_fix": "\"Heat from the bath brings it back to 298 K.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S12",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "design_samples/book_test/src/ch02_02.tex",
+      "line": 97,
+      "quote": "the whole shaded area under the isotherm is the work done on the\n  reversible path.",
+      "problem": "In a section built on the sign convention, \"work done on the reversible path\" reads as work done on the gas; the area is the work done by the gas, -w, as the first half of the sentence says for the dashed lines.",
+      "suggested_fix": "\"is the work done by the gas on the reversible path.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S13",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "design_samples/book_test/src/ch02_02.tex",
+      "line": 195,
+      "quote": "This is the whole shaded area under the isotherm.",
+      "problem": "\"This\" refers to w = -1.72 kJ, but the area is +1.72 kJ = -w (the Math note at line 37 says the area is -w).",
+      "suggested_fix": "\"Its magnitude, -w, is the whole shaded area under the isotherm.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S14",
+      "category": "math-scaffold",
+      "severity": "suggestion",
+      "file": "design_samples/book_test/src/ch02_02.tex",
+      "line": 169,
+      "quote": "Two rules follow from it: $\\ln(1/x)=-\\ln x$, and $\\ln x$ is positive for $x>1$, zero at\n$x=1$ and negative for $0<x<1$.",
+      "problem": "The sign rule does not follow from ln a - ln b = ln(a/b); it follows from ln 1 = 0 and ln x increasing (its derivative 1/x > 0). ln(1/x) = -ln x also needs ln 1 = 0.",
+      "suggested_fix": "\"With ln 1 = 0, it gives ln(1/x) = -ln x; and because ln x rises steadily (its derivative 1/x is positive), ln x is positive for x > 1 ...\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S15",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "design_samples/book_test/src/ch02_02.tex",
+      "line": 270,
+      "quote": "it is\nthe most an expanding gas can deliver and the least a compressor must supply.",
+      "problem": "True only for an isothermal change between the same two states; a gas heated while it expands can deliver more, and an adiabatic compression to the same final volume needs a different amount. The closing sentence drops the condition.",
+      "suggested_fix": "\"... the most an expanding gas can deliver, and the least a compressor must supply, at constant temperature between the same two states.\"",
+      "confidence": "medium"
+    }
+  ]
+}

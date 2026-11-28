@@ -1,0 +1,72 @@
+{
+  "checker": "build",
+  "section": "15.1",
+  "rule_hashes": {
+    "CLAUDE.md": "EA0805EDDD3ECAD8F23B5AEBCAA4F69F97E7DF991E2717A16AADA5FDC4ECCDA7",
+    "spec/voice_textbook.md": "B3CCDFD48E042615EEF2FAA222FBB4D0B6E6C8F1B4F92A747FA56370D7DC041D",
+    "spec/style_guide.md": "C48F883626382B81973FBA4DE4A6002372A11A9CE515AA7F87FE5E88E0A3BA37",
+    "spec/formatting.md": "8C8D3294F5BD2EB170F8ACF4DAEB7E68C73CFD4A1BBA267472C322FCA58B44ED",
+    "spec/notation.md": "4535883AFCBE83FF626007D39C864A941368CCBBF77B3EECB60E344259043E4D",
+    "spec/figures_and_accessibility.md": "4BB1E6F654D03FB2D1864D9CDAC101280EDAEBC4A5BBA06533EEC51B60EF408A",
+    "agents/checker_build.md": "366E13353647409FB8205D3693F4AC5AB1A1A3F316EB63458C995FF2C5334519"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "build",
+      "severity": "error",
+      "file": "sandboxes/s151/src/ch15_01.tex",
+      "line": 412,
+      "quote": "CH groups in the chain & π electrons, $N$ & $L$/nm & $\\lambda_\\mathrm{calc}$/nm & $\\lambda_\\mathrm{max}$/nm\\\\",
+      "problem": "Table 15.1 is wider than the column. book_print.log: \"Overfull \\hbox (16.38814pt too wide) in paragraph at lines 410--423\" (ch15_01.tex). On printed page 9 the rules and the last column (485.0, 582.0, 687.5) run through the gutter to x = 316.9 pt, and the bottom rule ends 1.7 pt from the label \"P15.2\" of the right column (x = 318.6 pt), so the two visibly touch. The writer note says the only overfull boxes come from the Chapter 19 and 20 stub openers; this one was missed.",
+      "rule": "formatting.md §8 (tables); figures_and_accessibility.md §3 (nothing overlaps)",
+      "suggested_fix": "Shorten the first header (for example \"CH groups\") so the table fits the 243 pt column, then rebuild and confirm the overfull warning is gone.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s151/compute/ch15/ch15_01.py",
+      "quote": "|ψ|²L",
+      "problem": "In Figure 15.2 both y-axis labels read \"|ψ|²L\", with no quantity name and no subscript n, although the caption and text write |ψn|². Figure 15.1 follows the rule (\"Energy, E/(h²/8mL²)\").",
+      "rule": "figures_and_accessibility.md §3 (axis labels in quantity-calculus form with the name spelled out)",
+      "suggested_fix": "Label the axis \"Probability density, |ψₙ|²L\" (or \"|ψₙ|²L\" with the name in a shared label), as in Figure 15.1.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s151/compute/ch15/ch15_01.py",
+      "quote": "(b) n = 20",
+      "problem": "Panel (b) of Figure 15.2 draws its curve in steel blue (palette series 2) as a solid line; the palette pairs steel blue with the dashed pattern. Nothing depends on color here (one labeled curve per panel), so this is about consistency only.",
+      "rule": "figures_and_accessibility.md §3 (colors in order, always with the matching dash pattern)",
+      "suggested_fix": "Draw both panels in garnet (series 1, solid), since each panel holds a single series.",
+      "confidence": "low"
+    },
+    {
+      "id": "B4",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s151/html/Ch15.S1.html",
+      "quote": "$\\hbar^2/8mL^2$; $E=\\hbar^2k^2/2m$; $E=\\hbar^2n^2\\pi^2/2mL^2$",
+      "problem": "LaTeXML parses an inline slash fraction as (numerator/first factor) times the remaining factors. The MathML for \\hbar^2/8mL^2 is <mrow><msup>ℏ 2</msup><mo>/</mo><mn>8</mn></mrow><mo>⁢</mo><mi>m</mi>⁢<msup>L 2</msup>, so a screen reader can read m and L² as multiplying rather than dividing. The display equations (mfrac) are correct. This affects every inline a/bc in the book, not only this section, so it is for the build maintainers rather than the section editor.",
+      "rule": "figures_and_accessibility.md §7 (math with assistive MathML)",
+      "suggested_fix": "Book-wide: either brace the denominator in inline math, $\\hbar^2/(8mL^2)$ (changes the printed look), or teach the LaTeXML binding to group the factors after a slash. No change needed in this section alone.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s151/src/ch15_01.tex",
+      "line": 350,
+      "quote": "${}=\\SI{\\val{s151-ex-L-pm}}{\\pico\\metre}$ (prints \"1397 pm\"); solution P15.4 prints \"1117.6 pm\"",
+      "problem": "Outside my categories: thousands separators are inconsistent in the section. \"1,836\" (proton/electron mass ratio) and \"1,350 nm\" (β-carotene) carry commas, while Example 15.1 prints \"1397 pm\" and the P15.4 solution \"1117.6 pm\". The formatting rule asks for commas for thousands in prose. These two go through \\SI, which cannot take a comma-grouped value (si_comma_check finds 0 hits because the stored values have no comma).",
+      "rule": "formatting.md §7 (commas for thousands in prose)",
+      "suggested_fix": "Store \"1,397\" and \"1,117.6\" and write \\val{key}~\\si{\\pico\\metre}, as done for \"1,350~nm\", or give the box lengths in nm (1.397 nm, 1.1176 nm), as Table 15.1 does.",
+      "confidence": "medium"
+    }
+  ]
+}

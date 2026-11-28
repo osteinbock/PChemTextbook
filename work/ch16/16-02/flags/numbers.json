@@ -1,0 +1,79 @@
+{
+  "checker": "numbers",
+  "section": "16.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d",
+    "work/ch16/16-02/packet.md": "d487983a966cb96fbeb1373215e66b961433e523846bb23afba5179dcb8b4b62"
+  },
+  "summary": "No errors. The compute script, rerun on a copy (python -I, scratch folder num162_rerun), reproduces compute/out/ch16_02.tex and figures/ch16_02_cones.csv byte for byte; every \\val key used in the section, practice items and solutions exists, and three keys are written but unused (s162-ex-len4 is used inside the long description string; s162-p6-tan and s162-qth are not printed). No hand-typed values: every digit outside \\val is an exponent, a power, a quantum number, a unit-vector component or an equation structure. Registry inputs: constants.h and constants.m_e, identical in SB and book registries; no registry value added. Shared values print as elsewhere: hbar 1.055 x 10^-34 J s as in 13.2, 14.1, 15.2, 15.3; m_e 9.109 x 10^-31 kg as in 13.4, 14.1, 14.3, 14.4, 15.1, 16.1. Chapters 0-12 print neither. Every printed result follows from printed inputs (checked by hand and by the script's asserts): 1.41 x 1.055 = 1.49; 5 x 0.9165 = 4.58 = 21^(1/2); 2.45 x 1.055 = 2.58; 3.46 x 1.055 = 3.65; 9.109 x 1.00 = 9.11; 2^(1/2) x 9.11 = 1.29; 1.29/1.055 = 1.22; 2 x 0.866 = 1.73; arccos of every printed four-figure cosine gives the printed angle; 1/0.03109 = 32.16; l = 33 gives 9.87 deg and l = 32 gives 10.02 deg; l = 100 gives 100.5, 0.5% and 5.7 deg. Units and dimensions: L in kg m^2 s^-1 = J s; the Derivation's J^2 s^2 check is right. Every solution answers its item as worded. Registry check (work/ch15/flags_registry.json, N1-N8): no finding touches h or m_e; the writer says so in the script docstring and the note, correctly. si_comma_check: 0 hits. Outside this section (for the chapter reader): within Chapter 16, hbar prints 1.0546 in 16.1 (and 14.3, 14.4) and 1.054572 in 16.3, m_e 9.10938 in 16.3; 16.2 follows 13.2 and 14.1.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s162/src/ch16_02.tex",
+      "line": 150,
+      "quote": "$\\cos\\theta=\\val{s162-qdot}/\\val{s162-qab}=\\val{s162-qcos}$, $\\sin\\theta=(1-\\val{s162-qcos2})^{1/2}$ ${}=\\val{s162-qsin}$",
+      "problem": "The Quick example prints cos theta = 0.400 and cos^2 theta = 0.160 (three figures) and then sin theta = 0.9165 (four figures), a result printed more precisely than its printed input. The values are exact (2/5, 4/25), so the four-figure sine is justified, but the trailing zeros say otherwise; the four figures are needed so that 5 x 0.9165 rounds to 4.58.",
+      "rule": "checker_numbers.md (results not more precise than inputs); formatting.md §7",
+      "suggested_fix": "Print the exact values 0.4 and 0.16 (val.add(\"s162-qcos\", \"0.4\"), \"0.16\") in compute/ch16/ch16_02.py; the sine and the check stay as they are.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s162/compute/ch16/ch16_02.py",
+      "line": 302,
+      "quote": "A dotted circle about the origin has the radius {EX_LEN4}, the length of the angular momentum for l = 2 in units of ħ.",
+      "problem": "The long description of Figure 16.2 gives the length as 2.449, while the Worked example on the same page prints 2.45 (s162-ex-len) for the same quantity; a screen-reader user meets two roundings of one number.",
+      "rule": "consistency of a value printed twice in one section",
+      "suggested_fix": "Use EX_LEN (2.45) in the long description, or write '6 to the power one half, about 2.45'.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s162/compute/ch16/ch16_02.py",
+      "line": 300,
+      "quote": "f\"The vertical axis is the component along the z axis in units of ħ, from −3 to 3, and the \" f\"horizontal axis the component perpendicular to it, from −3 to 4.",
+      "problem": "The axis ranges in the long description are typed into the string rather than taken from the plot. The rendered figure (checked) has tick labels −2 to 2 on both axes and a frame from −3.1 to 3.1 (vertical) and −3.1 to 4.25 (horizontal), so the typed ranges are approximations that would silently drift if the limits change.",
+      "rule": "figures_and_accessibility.md §5 (numbers in a long description come from the compute script); CLAUDE.md hard rule 1",
+      "suggested_fix": "Describe the tick range ('ticks from −2 to 2') or build the numbers from ax.get_xlim() and ax.get_ylim() in the f-string.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s162/compute/ch16/ch16_02.py",
+      "line": 197,
+      "quote": "val.add(\"s162-p4-x-m\", \"1.00\")                             # 1.00 x 10^-10 m\nval.add(\"s162-p4-x-e\", \"-10\")",
+      "problem": "The conversion of the chosen 100 pm to 1.00 x 10^-10 m (printed in the P16.4 solution) is typed into the script as strings instead of computed from X_PM. The printed value is right; only its derivation is by hand.",
+      "rule": "CLAUDE.md hard rule 1 (values computed by the section's script)",
+      "suggested_fix": "add_sci(\"s162-p4-x\", P4X, 3) (it writes the same 1.00 and -10; rename the existing s162-p4-x key for the pm value, for example s162-p4-x-pm).",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s162/compute/ch16/ch16_02.py",
+      "line": 66,
+      "quote": "return float(val.add(key, f\"{deg(x):.1f}\"))",
+      "problem": "Angles (angle1), the length 100.5 (s162-big-len) and the P16.7 angles 9.87 and 10.02 are rounded with Python f-strings rather than the shared sig(). Every printed value is the same either way (checked: no value sits on a rounding tie), so nothing printed changes; the comment on line 235 says 9.88 while the script prints 9.87 (9.87496 deg), a stale comment.",
+      "rule": "checker_common_v4.md numbers role note (the script uses the shared sig())",
+      "suggested_fix": "Optional: route the fixed-decimal values through sig() with the matching number of figures, and correct the comment to 9.87.",
+      "confidence": "high"
+    }
+  ]
+}

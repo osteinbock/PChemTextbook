@@ -1,0 +1,478 @@
+% Section 26.3 Equilibrium constants from partition functions (Part V wave, writer draft
+% 2026-11-15).
+% Every number comes from compute/ch26/ch26_03.py through \val{s263-...}.
+% Long inline expressions are split at relation signs so that they reflow at 320 px.
+\section{Equilibrium constants from partition functions}\label{sec-ch26-equilibrium}
+\keyidea{The equilibrium constant of a gas reaction is a ratio of standard molar partition
+functions times a Boltzmann factor of the change in lowest energies, so spectra and bond energies
+fix $K$ at every temperature.}
+Iodine vapor sealed in a quartz bulb and heated to \SI{\val{s263-en-T}}{\kelvin} at a pressure of
+\SI{\val{s263-p0}}{\bar} is no longer a gas of molecules. About \val{s263-en-x}\% of the
+$\mathrm{I_2}$ molecules have split into atoms, and that fraction can be computed from four
+numbers alone: the mass of an iodine atom, the vibrational wavenumber of the molecule,
+\SI{\val{s263-I-we}}{\per\centi\metre}, its rotational constant,
+\SI{\val{s263-I-Be}}{\per\centi\metre}, and its dissociation energy,
+\SI{\val{s263-dE0I-1}}{\kilo\joule\per\mole}. The tabulated equilibrium constant gives
+\val{s263-en-xtab}\%.
+
+Part~I measured equilibrium constants and tabulated Gibbs energies; both can instead be computed
+from the molecules. The Helmholtz energy turns out to be $-k_\mathrm{B}T$ times the logarithm of
+the canonical partition function, and the Gibbs energy follows from it. Inserted into
+$\Delta_\mathrm{r}G^\circ=-RT\ln K$, the Gibbs energies of the gases make $K$ a ratio of partition
+functions times a single Boltzmann factor of the difference in the lowest energies of products and
+reactants. The dissociation of iodine shows each part at work. An isotope exchange, which breaks
+no bond at all, then shows a reaction whose equilibrium constant is set mostly by counting
+states.
+
+\subsection{From the partition function to the Gibbs energy}
+
+Two results of this chapter, the internal energy and the entropy of a sample, combine into its
+Helmholtz energy. A sample at a fixed temperature has the internal energy $U=-(\partial\ln Q/\partial\beta)_V$ (Section~\ref{sec-ch26-canonical})
+and the entropy $S=U/T+k_\mathrm{B}\ln Q$ (Section~\ref{sec-ch26-entropy}), where $Q$ is its
+canonical partition function. Inserting the entropy into $A=U-TS$ (Eq.~\ref{eq-ch05-gib-a}), we
+find that the internal energy cancels,
+\begin{align}
+  A&=U-T\left(\frac{U}{T}+k_\mathrm{B}\ln Q\right)\notag\\
+  &=-k_\mathrm{B}T\ln Q.
+  \label{eq-ch26-equ-A}
+\end{align}
+Like $U$, this Helmholtz energy is measured from the energy of the sample's lowest state, because
+the partition function counts every state from there. The two limits of the equation show what it
+means. Near absolute zero only the lowest state is occupied, $Q$ approaches 1 for a single lowest
+state, and $A$ approaches the energy of that state, zero on this scale. As the temperature rises,
+$Q$ grows with the number of states within thermal reach, and every factor of $\mathrm{e}$ in $Q$
+lowers $A$ by another $k_\mathrm{B}T$. That is the $-TS$ of $A=U-TS$ written as a count of
+states.
+
+The fundamental equation $\mathrm{d}A=-S\,\mathrm{d}T-p\,\mathrm{d}V$
+(Eq.~\ref{eq-ch05-max-da}) gives the pressure as $p=-(\partial A/\partial V)_T$, a partial derivative with the
+temperature held fixed, as in Section~\ref{sec-ch26-canonical}. For $N$ independent, identical
+molecules $Q=q^N/N!$ (Section~\ref{sec-ch26-canonical}), so that $\ln Q=N\ln q-\ln N!$. Of the
+factors of $q$, only the translational one, $q_\mathrm{T}=V/\Lambda^3$
+(Section~\ref{sec-ch25-transrot}), depends on the volume. Its logarithm is $\ln V$ plus terms
+without $V$, and the derivative of $\ln V$ is $1/V$, so
+\[
+  p=k_\mathrm{B}T\left(\frac{\partial\ln Q}{\partial V}\right)_T
+  =\frac{Nk_\mathrm{B}T}{V}.
+\]
+This is the ideal gas law, recovered from the states of the molecules, and its units check, since
+joules per cubic meter are pascals. The walls feel only the
+translational states, whose number grows in proportion to the volume of the box. Rotation,
+vibration, and the electrons do not care how large the box is, so they add nothing to the
+pressure.
+
+The enthalpy and the Gibbs energy follow by adding $pV$. With $H=U+pV$
+(Eq.~\ref{eq-ch02-cap-h}) and $G=H-TS$, the Gibbs energy is $G=A+pV$, which for the gas is
+$-k_\mathrm{B}T\ln Q+Nk_\mathrm{B}T$. Stirling's approximation, $\ln N!=N\ln N-N$
+(Section~\ref{sec-ch26-canonical}), then gives
+\begin{align*}
+  G&=-k_\mathrm{B}T\,(N\ln q-N\ln N+N)\\
+  &\quad+Nk_\mathrm{B}T\\
+  &=-Nk_\mathrm{B}T\ln\frac{q}{N},
+\end{align*}
+because $\ln q-\ln N=\ln(q/N)$ and the two terms $Nk_\mathrm{B}T$ cancel. The Gibbs energy per
+molecule is accordingly $-k_\mathrm{B}T$ times the logarithm of $q/N$, the number of accessible
+states per molecule.
+
+\subsection{The standard molar Gibbs energy of a gas}
+
+The ratio $q/N$ depends on the amount of gas only through the volume per molecule,
+$V/N=k_\mathrm{B}T/p$, which enters the translational factor. At the standard pressure
+$p^\circ=\SI{\val{s263-p0}}{\bar}$ it is fixed by the temperature alone. We call $q$ divided by the
+amount of substance $n$, for the gas at $p^\circ$, the
+\term{standard molar partition function} $q_\mathrm{m}^\circ$. Since $N=nN_\mathrm{A}$, the
+number of states per molecule at the standard pressure is $q/N=q_\mathrm{m}^\circ/N_\mathrm{A}$,
+a pure number, and the Gibbs energy per mole of the gas at $p^\circ$ is
+\begin{equation}
+  G_\mathrm{m}^\circ(T)-H_\mathrm{m}^\circ(0)=-RT\ln\frac{q_\mathrm{m}^\circ}{N_\mathrm{A}},
+  \label{eq-ch26-equ-Gm}
+\end{equation}
+where $H_\mathrm{m}^\circ(0)$ is the molar enthalpy at absolute zero. It appears because $q$
+counts the states of each molecule from its lowest level, so the Gibbs energy it yields is
+measured from the energy of that level, the internal energy at $T=0$, which equals the
+enthalpy there since $pV=nRT$ vanishes. Only the translational factor of
+$q_\mathrm{m}^\circ$ depends on the choice of $p^\circ$.
+
+The lowest level of a molecule lies above the bottom of its potential well by the zero-point
+energy. The vibrational partition function of Section~\ref{sec-ch25-partition} left that energy out by
+counting vibrational states from $v=0$; it returns here, inside $H_\mathrm{m}^\circ(0)$, which is the energy
+of the lowest level, not of the bottom of the well.
+
+The standard molar Gibbs energy of Section~\ref{sec-ch05-gtp} now has a value,
+Eq.~\ref{eq-ch26-equ-Gm}. At another pressure the volume per molecule is $k_\mathrm{B}T/p$ instead of
+$k_\mathrm{B}T/p^\circ$, so $q/N$ is multiplied by $p^\circ/p$ and the molar Gibbs energy gains
+$-RT\ln(p^\circ/p)=RT\ln(p/p^\circ)$. That is the pressure term of Eq.~\ref{eq-ch05-gtp-ideal},
+which accordingly counts the translational states that a gas loses when it is squeezed.
+
+Tables of gas properties list the left side of Eq.~\ref{eq-ch26-equ-Gm} divided by $-T$, the
+Gibbs-energy function $-[G_\mathrm{m}^\circ(T)-H_\mathrm{m}^\circ(0)]/T$, which is
+$R\ln(q_\mathrm{m}^\circ/N_\mathrm{A})$. For carbon monoxide at
+\SI{\val{s263-co-Ta}}{\kelvin}, the factors per molecule at $p^\circ$ are
+$\val{s263-co-qT-m}\times10^{\val{s263-co-qT-e}}$ for translation, \val{s263-co-qR} for rotation, and
+\val{s263-co-qV} for vibration (Sections~\ref{sec-ch25-partition}
+and~\ref{sec-ch25-transrot}). Their product,
+$q_\mathrm{m}^\circ/N_\mathrm{A}=\val{s263-co-q-m}\times10^{\val{s263-co-q-e}}$, is the number of
+states within thermal reach of each molecule, nearly all of them translational. It places the
+standard molar Gibbs energy \SI{\val{s263-co-G}}{\kilo\joule\per\mole} below the energy of the
+lowest level and gives the function
+\SI{\val{s263-co-ca}}{\joule\per\kelvin\per\mole}. The JANAF tables refer their function to the
+enthalpy at \SI{\val{s263-co-Ta}}{\kelvin} instead and list \SI{\val{s263-co-gefa}}{\joule\per\kelvin\per\mole};
+subtracting $[H_\mathrm{m}^\circ(\SI{\val{s263-co-Ta}}{\kelvin})-H_\mathrm{m}^\circ(0)]/T$, with the tabulated
+\SI{\val{s263-co-HH}}{\kilo\joule\per\mole} in the numerator, converts it to
+\SI{\val{s263-co-ta}}{\joule\per\kelvin\per\mole}. At \SI{\val{s263-co-Tb}}{\kelvin} the computed
+and tabulated values are \SI{\val{s263-co-cb}}{\joule\per\kelvin\per\mole} and
+\SI{\val{s263-co-tb}}{\joule\per\kelvin\per\mole}. The differences, \val{s263-co-da} and
+\val{s263-co-db}~$\mathrm{J\,K^{-1}\,mol^{-1}}$, are what the rigid rotor and the harmonic
+oscillator leave out. With such a function for every gas and one enthalpy at absolute zero per
+species, the equilibrium constant of any gas reaction follows at any tabulated temperature.
+
+\subsection{The equilibrium constant as a ratio of partition functions}
+
+The standard reaction Gibbs energy is the sum of the standard molar Gibbs energies weighted by the
+stoichiometric numbers, $\Delta_\mathrm{r}G^\circ=\sum_\mathrm{B}\nu_\mathrm{B}G_\mathrm{m}^\circ(\mathrm{B})$,
+negative for reactants, as in Eq.~\ref{eq-ch05-gib-rg}. Writing each $G_\mathrm{m}^\circ$ by
+Eq.~\ref{eq-ch26-equ-Gm} as $H_\mathrm{m}^\circ(\mathrm{B},0)-RT\ln(q_\mathrm{B,m}^\circ/N_\mathrm{A})$
+splits the sum into two parts,
+\[
+  \Delta_\mathrm{r}G^\circ=\Delta E_0
+  -RT\sum_\mathrm{B}\nu_\mathrm{B}\ln\frac{q_\mathrm{B,m}^\circ}{N_\mathrm{A}},
+\]
+where $\Delta E_0=\sum_\mathrm{B}\nu_\mathrm{B}H_\mathrm{m}^\circ(\mathrm{B},0)$ is the difference in
+the molar energies of the lowest levels, products minus reactants, each measured from a common zero
+such as separated atoms at rest. It is the standard reaction enthalpy at absolute zero,
+$\Delta E_0=\Delta_\mathrm{r}H^\circ(0)$. Dividing by $-RT$ gives $\ln K$ (Eq.~\ref{eq-ch08-rgk-k}),
+and taking the exponential of both sides gives
+\begin{align}
+  K&=\prod_\mathrm{B}\left(\frac{q_\mathrm{B,m}^\circ}{N_\mathrm{A}}\right)^{\nu_\mathrm{B}}\notag\\
+  &\quad\times\mathrm{e}^{-\Delta E_0/RT}.
+  \label{eq-ch26-equ-K}
+\end{align}
+
+\begin{mathnote}
+The exponential turns a sum into a product, $\mathrm{e}^{a+b}=\mathrm{e}^{a}\mathrm{e}^{b}$, and
+$\nu\ln x=\ln x^{\nu}$, so $\exp(\sum_\mathrm{B}\nu_\mathrm{B}\ln x_\mathrm{B})$ is the product of the
+powers $x_\mathrm{B}^{\nu_\mathrm{B}}$. A negative $\nu_\mathrm{B}$ puts a reactant in the
+denominator, as in the reaction quotient (Section~\ref{sec-ch08-constant}). Because each
+$q$ is itself a product, $q_\mathrm{T}q_\mathrm{R}q_\mathrm{V}q_\mathrm{E}$
+(Section~\ref{sec-ch25-transrot}), and a power of a product is the product of the powers
+(Section~\ref{sec-ch08-shifting}), $K$ splits into one factor for each kind of motion.
+\end{mathnote}
+
+The Boltzmann factor stands apart from the partition functions because each species counts its
+states from its own lowest level, and those levels lie at different energies for products and
+reactants. In a dissociation they differ by a whole bond energy, in an isotope exchange only by
+zero-point energies.
+
+\begin{mathnote}
+Since $\mathrm{e}^{-(a-b)}=\mathrm{e}^{-a}/\mathrm{e}^{-b}$, moving the zero of energy by $b$
+multiplies every Boltzmann factor of a molecule by the same number $\mathrm{e}^{b/k_\mathrm{B}T}$,
+which cancels from any ratio of its populations. Products and reactants, however, have lowest
+levels at different energies, and their difference, $\Delta E_0$ per mole, survives as the one factor
+$\mathrm{e}^{-\Delta E_0/RT}$.
+\end{mathnote}
+
+Each factor $q_\mathrm{B,m}^\circ/N_\mathrm{A}$ in Eq.~\ref{eq-ch26-equ-K} is a number of states
+per molecule at the standard pressure, and the exponential is the price in energy of reaching the
+products' lowest level. The equilibrium constant balances the two. It is
+$\Delta_\mathrm{r}G^\circ=\Delta_\mathrm{r}H^\circ-T\Delta_\mathrm{r}S^\circ$
+(Section~\ref{sec-ch05-gibbs}) read as states against energy. As $T\to0$ the exponential of a
+reaction with $\Delta E_0>0$ falls faster than any power of $T$ in the partition functions can
+rise, and $K\to0$. At high temperature the exponential approaches 1, and the side with more states
+wins.
+
+The standard pressure enters $K$ only through the translational factors, each proportional to
+the volume per molecule, $k_\mathrm{B}T/p^\circ$. When a reaction changes the number of gas
+molecules, $K$ is accordingly proportional to $(1/p^\circ)^{\Delta\nu_\mathrm{g}}$, with
+$\Delta\nu_\mathrm{g}$ the sum of the stoichiometric numbers of the gases, and a different choice of
+standard pressure would give a different value. This is the dependence on the standard state that
+Section~\ref{sec-ch08-constant} found for the thermodynamic constant, now with a picture behind it.
+In a dissociation, $\Delta\nu_\mathrm{g}=+1$, and $K$ grows with the room that each extra particle
+has to move in. For the isotope exchange below, $\Delta\nu_\mathrm{g}=0$, and $p^\circ$ drops out.
+
+For a dissociation $\mathrm{A_2}\rightleftharpoons2\,\mathrm{A}$, the lowest level of the molecule
+lies below the separated atoms by the dissociation energy $D_0$ of
+Section~\ref{sec-ch19-pairbond}, so $\Delta E_0=N_\mathrm{A}D_0$. It is $D_0$, not the well depth
+$D_\mathrm{e}$, because the molecule's lowest level already carries the zero-point energy
+(Eq.~\ref{eq-ch19-pai-de}), and its partition function counts from that level. The value
+comes from enthalpies of formation at absolute zero, as in Section~\ref{sec-ch19-pairbond}.
+The same formula, applied to an activated complex, gives a rate constant in
+Section~\ref{sec-ch27-rates}.
+
+\subsection{Iodine falls apart}
+
+The dissociation $\mathrm{I_2(g)}\rightleftharpoons2\,\mathrm{I(g)}$ brings every factor of
+Eq.~\ref{eq-ch26-equ-K} into play. Each atom contributes translation and an electronic factor,
+because its ground level, ${}^2\mathrm{P}_{3/2}$, has $2J+1=4$ states, and the excited
+${}^2\mathrm{P}_{1/2}$ level, with 2 states, lies \SI{\val{s263-I-split}}{\per\centi\metre} higher
+(Section~\ref{sec-ch25-partition}). The molecule contributes translation, rotation with the
+symmetry number $\sigma=2$ (Section~\ref{sec-ch25-transrot}), and a vibration with a low
+characteristic temperature, as Section~\ref{sec-ch25-partition} found for $\mathrm{I_2}$. Its
+electronic ground state is single. With the stoichiometric numbers $+2$ and $-1$, the equilibrium
+constant is
+\begin{align*}
+  K&=\frac{(q_\mathrm{I,m}^\circ/N_\mathrm{A})^2}{q_\mathrm{I_2,m}^\circ/N_\mathrm{A}}\,
+  \mathrm{e}^{-\Delta E_0/RT}\\
+  &=\frac{q_\mathrm{T}(\mathrm{I})^2}{q_\mathrm{T}(\mathrm{I_2})}\,
+  \frac{q_\mathrm{E}(\mathrm{I})^2}{q_\mathrm{R}\,q_\mathrm{V}}\,
+  \mathrm{e}^{-\Delta E_0/RT},
+\end{align*}
+where each translational factor is taken per molecule at $p^\circ$,
+$q_\mathrm{T}=(k_\mathrm{B}T/p^\circ)/\Lambda^3$. We use the rigid rotor with $\tilde{B}_\mathrm{e}$
+and the harmonic oscillator with $\tilde{\nu}_\mathrm{e}$, so that
+$\Theta_\mathrm{R}=hc\tilde{B}_\mathrm{e}/k_\mathrm{B}$ and
+$\Theta_\mathrm{V}=hc\tilde{\nu}_\mathrm{e}/k_\mathrm{B}$, as throughout Part~V.
+
+\begin{example}{Iodine atoms in hot iodine vapor}
+\label{ex-ch26-equ-iodine}
+Compute $K$ for $\mathrm{I_2(g)}\rightleftharpoons2\,\mathrm{I(g)}$ at
+\SI{\val{s263-we-T}}{\kelvin} from molecular data, and find the fraction of the iodine that is
+dissociated at a total pressure of \SI{\val{s263-p0}}{\bar}. The data are
+$\tilde{\nu}_\mathrm{e}=\SI{\val{s263-I-we}}{\per\centi\metre}$ and
+$\tilde{B}_\mathrm{e}=\SI{\val{s263-I-Be}}{\per\centi\metre}$ for $\mathrm{I_2}$, the atom's
+excited level at \SI{\val{s263-I-split}}{\per\centi\metre}, and the enthalpies of formation at
+absolute zero, \SI{\val{s263-hfI}}{\kilo\joule\per\mole} for I(g) and
+\SI{\val{s263-hfI2}}{\kilo\joule\per\mole} for $\mathrm{I_2(g)}$.
+
+\step{Method} Evaluate the four factors and the Boltzmann factor, multiply, and find the fraction
+dissociated from $K$ and the pressure by the route of Section~\ref{sec-ch08-compositions}.
+
+\step{Answer} For an atom of mass \val{s263-we-mI}~u, $\Lambda=\SI{\val{s263-we-lam}}{\pico\metre}$
+and $k_\mathrm{B}T/p^\circ=\val{s263-we-kTp-m}\times10^{\val{s263-we-kTp-e}}\ \mathrm{m^3}$, so
+$q_\mathrm{T}(\mathrm{I})=\val{s263-we-qtI-m}\times10^{\val{s263-we-qtI-e}}$. The molecule has twice
+the mass, and $\Lambda^3$ is proportional to $m^{-3/2}$, so $q_\mathrm{T}(\mathrm{I_2})=2^{3/2}\,q_\mathrm{T}(\mathrm{I})$
+and the translational factor is
+$q_\mathrm{T}(\mathrm{I})/2^{3/2}=\val{s263-we-qtr-m}\times10^{\val{s263-we-qtr-e}}$. The atom's
+electronic factor is $4+2\,\mathrm{e}^{-hc\tilde{\nu}/k_\mathrm{B}T}=\val{s263-we-qE}$, since the
+upper level holds only \val{s263-we-pop}\% of the atoms. For the molecule,
+$\Theta_\mathrm{R}=\SI{\val{s263-hck}}{\kelvin\centi\metre}\times\SI{\val{s263-I-Be}}{\per\centi\metre}$
+${}=\SI{\val{s263-we-ThR}}{\kelvin}$, so $q_\mathrm{R}=T/2\Theta_\mathrm{R}=\val{s263-we-qR}$, and
+$\Theta_\mathrm{V}=\SI{\val{s263-we-ThV}}{\kelvin}$, so
+$q_\mathrm{V}=1/(1-\mathrm{e}^{-\Theta_\mathrm{V}/T})=\val{s263-we-qV}$. Together,
+\begin{align*}
+  &\frac{q_\mathrm{T}(\mathrm{I})^2}{q_\mathrm{T}(\mathrm{I_2})}\,
+  \frac{q_\mathrm{E}^2}{q_\mathrm{R}q_\mathrm{V}}\\
+  &\quad=\frac{\val{s263-we-qtr-m}\times10^{\val{s263-we-qtr-e}}\times\val{s263-we-qE}^2}
+  {\val{s263-we-qR}\times\val{s263-we-qV}}\\
+  &\quad=\val{s263-we-count-m}\times10^{\val{s263-we-count-e}}.
+\end{align*}
+The energy is $\Delta E_0=2\times\SI{\val{s263-hfI}}{\kilo\joule\per\mole}$ ${}-\SI{\val{s263-hfI2}}{\kilo\joule\per\mole}$
+${}=\SI{\val{s263-dE0I}}{\kilo\joule\per\mole}$, kept to \val{s263-dec}~$\mathrm{kJ\,mol^{-1}}$ because it
+sits in an exponent. With $RT=\SI{\val{s263-we-RT}}{\kilo\joule\per\mole}$,
+$\Delta E_0/RT=\val{s263-we-dERT}$ and
+$\mathrm{e}^{-\Delta E_0/RT}=\val{s263-we-bf-m}\times10^{\val{s263-we-bf-e}}$, so
+\[
+  K=\val{s263-we-K-m}\times10^{\val{s263-we-K-e}}.
+\]
+The tabulated value is $\val{s263-we-Ktab-m}\times10^{\val{s263-we-Ktab-e}}$, \val{s263-we-gap}\%
+lower. For the fraction dissociated $x$, the amounts $1-x$ of $\mathrm{I_2}$ and $2x$ of I give
+$K=4x^2/(1-x^2)\times p/p^\circ$, as for dinitrogen tetroxide in
+Section~\ref{sec-ch08-compositions}. At $p=p^\circ$ this is $(4+K)\,x^2=K$, or
+$\val{s263-we-c}\,x^2=\val{s263-we-K-m}\times10^{\val{s263-we-K-e}}$, so $x=\val{s263-we-x}$.
+Accordingly, \val{s263-we-xpct}\% of the iodine is dissociated, as the tabulated $K$ also gives.
+
+The counting factor is enormous because two free atoms have far more translational states than
+one molecule of the same total mass. The bond's energy cost, the factor
+$\val{s263-we-bf-m}\times10^{\val{s263-we-bf-e}}$, still wins at this temperature, but it shrinks
+rapidly as the temperature falls and relaxes rapidly as it rises.
+
+\vspace{4pt}
+\step{Your turn} Repeat the calculation at \SI{\val{s263-yt-T}}{\kelvin}. [Answer:
+$K=\val{s263-yt-K-m}\times10^{\val{s263-yt-K-e}}$, tabulated
+$\val{s263-yt-Ktab-m}\times10^{\val{s263-yt-Ktab-e}}$; \val{s263-yt-x}\% dissociated at
+\SI{\val{s263-p0}}{\bar}]
+\end{example}
+
+The numbers of the example also show where the dissociation sets in. At \SI{\val{s263-we-T}}{\kelvin} the
+logarithm of the counting factor is \val{s263-k1-lncount}, smaller than
+$\Delta E_0/RT=\val{s263-we-dERT}$, so $K$ is small. The count grows only as a power of $T$, while
+$\Delta E_0/RT$ falls as $1/T$, and the two meet, so that $K=1$, near
+\SI{\val{s263-k1-T}}{\kelvin}, where the tabulated constant also reaches 1. At that temperature the
+bond energy is still \val{s263-k1-ratio} times $RT$. A bond does not need thermal energies
+comparable to its strength to break; the states that the free atoms gain pay for most of it.
+
+The comparison of Figure~\ref{fig-ch26-equ-iodine} runs from \SI{\val{s263-f1-Tlo}}{\kelvin}, just
+above iodine's boiling point, to \SI{\val{s263-f1-Thi}}{\kelvin}. Over this range the equilibrium
+constant grows by \val{s263-f1-span} powers of ten, and the computed line stays within
+\val{s263-f1-devlo}\% of the tabulated values at the low end and within \val{s263-f1-devhi}\% at the
+high end. The gap grows with temperature because the harmonic oscillator is only an approximation for
+$\mathrm{I_2}$, whose vibrational levels crowd together toward the dissociation limit
+(Section~\ref{sec-ch22-vibration}) and fill in large numbers when the molecule is hot. Summing over
+those anharmonic levels instead lowers the computed $K$ by \val{s263-we-anh}\% at
+\SI{\val{s263-we-T}}{\kelvin}, about half of the gap there. The rest comes from smaller effects
+that the tables include, such as the change of the rotational constant with the vibrational level. The points lie close to a
+straight line, as Section~\ref{sec-ch08-shifting} would predict for a nearly constant reaction
+enthalpy; where that slope comes from in molecular terms is the subject of the last subsection.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch26_03_iodine}{\val{s263-f1-alt}}{\val{s263-f1-long}}
+  \caption{A vibrational wavenumber, a rotational constant, and a dissociation energy predict the
+  equilibrium constant of iodine's dissociation over \val{s263-f1-span} powers of ten. Natural
+  logarithm of $K$ for $\mathrm{I_2(g)}\rightleftharpoons2\,\mathrm{I(g)}$ at $p^\circ=\SI{\val{s263-p0}}{\bar}$
+  against $1000\ \mathrm{K}/T$, with the temperature on the top scale; solid line, computed from
+  partition functions with the rigid rotor and the harmonic oscillator; open circles, tabulated
+  (JANAF tables, from twice the formation constant of I(g) minus that of $\mathrm{I_2(g)}$, so that
+  changes of iodine's reference state cancel). The dotted line marks $K=1$.}
+  \label{fig-ch26-equ-iodine}
+\end{figure}
+
+\subsection{Isotopes trade places}
+
+In the exchange $\mathrm{H_2}+\mathrm{D_2}\rightleftharpoons2\,\mathrm{HD}$ no bond is broken, and
+all three molecules have the same electronic structure and the same potential-energy curve
+(Section~\ref{sec-ch19-pairbond}). Only the masses of the nuclei differ. The equilibrium
+constant is nonetheless far from 1. By Eq.~\ref{eq-ch26-equ-K} it splits into five factors, one
+for the symmetry numbers and four for the motions and the lowest levels:
+\begin{align*}
+  K&=\frac{\sigma(\mathrm{H_2})\,\sigma(\mathrm{D_2})}{\sigma(\mathrm{HD})^2}
+  \left(\frac{m_\mathrm{HD}^2}{m_\mathrm{H_2}m_\mathrm{D_2}}\right)^{3/2}\\
+  &\quad\times\frac{\tilde{B}_\mathrm{H_2}\tilde{B}_\mathrm{D_2}}{\tilde{B}_\mathrm{HD}^2}\\
+  &\quad\times\frac{q_\mathrm{V}(\mathrm{HD})^2}{q_\mathrm{V}(\mathrm{H_2})\,q_\mathrm{V}(\mathrm{D_2})}\,
+  \mathrm{e}^{-\Delta E_0/RT}.
+\end{align*}
+The symmetry numbers give $2\times2/1^2=4$, because the homonuclear molecules count only half of
+their rotational orientations as distinct (Section~\ref{sec-ch25-transrot}). The mass factor of
+translation comes from $\Lambda^3\propto m^{-3/2}$, and that of rotation from
+$q_\mathrm{R}=k_\mathrm{B}T/\sigma hc\tilde{B}$, with $\tilde{B}$ inversely proportional to the
+moment of inertia (Section~\ref{sec-ch16-rotor}). The electronic factors are all 1.
+
+At \SI{\val{s263-x-T}}{\kelvin}, the masses \val{s263-x-mH2}, \val{s263-x-mHD}, and
+\val{s263-x-mD2}~u make the translational factor \val{s263-x-ftr}. The rotational constants,
+\val{s263-x-B-H2}, \val{s263-x-B-HD}, and \val{s263-x-B-D2}~$\mathrm{cm^{-1}}$, make the rotational
+factor \val{s263-x-frot}. Hydrogen's widely spaced rotational levels and its ortho and para forms
+(Section~\ref{sec-ch25-transrot}) call for the full sums over levels, but at room temperature
+their effects nearly cancel in this ratio. The vibrations, with characteristic temperatures of
+thousands of kelvins, are all in $v=0$, and their factor is \val{s263-x-fv}.
+
+What remains of the equilibrium constant comes from the zero-point energies. Measured from the bottom of the common well, they are
+\val{s263-zpe-H2}, \val{s263-zpe-HD}, and \val{s263-zpe-D2}~$\mathrm{cm^{-1}}$ for $\mathrm{H_2}$,
+HD, and $\mathrm{D_2}$, and two HD lie higher than one $\mathrm{H_2}$ and one $\mathrm{D_2}$ by
+\[
+  \frac{\Delta E_0}{N_\mathrm{A}hc}=\SI{\val{s263-x-dE0}}{\per\centi\metre},
+\]
+or \SI{\val{s263-x-dE0kJ}}{\kilo\joule\per\mole}. The excess arises because $1/\mu$ for HD is the
+average of $1/\mu$ for $\mathrm{H_2}$ and $\mathrm{D_2}$ (Eq.~\ref{eq-ch15-osc-mu}), while the
+zero-point energy grows only as its square root, and the square root of an average exceeds the
+average of the square roots. It is a small difference of large numbers, \val{s263-x-zpepct}\% of
+the zero-point energy of $\mathrm{H_2}$, and the harmonic estimate,
+\SI{\val{s263-x-harm}}{\per\centi\metre}, already captures nearly all of it. With
+$hc\Delta E_0/N_\mathrm{A}k_\mathrm{B}T=\val{s263-x-arg}$, the Boltzmann factor is
+\val{s263-x-zf}, and
+\begin{align*}
+  K&=4\times\val{s263-x-ftr}\times\val{s263-x-frot}\\
+  &\quad\times\val{s263-x-fv}\times\val{s263-x-zf}\\
+  &=\val{s263-x-Kfac}.
+\end{align*}
+The full sums over rotational and vibrational levels give the same \val{s263-x-K}. Without a catalyst the exchange is too slow to reach equilibrium at room temperature, so the
+measurement used three mixtures equilibrated over platinum and analyzed at
+\SI{\val{s263-x-thm}}{\degreeCelsius} (\SI{\val{s263-x-Tm}}{\kelvin}) with a magnetic-sector mass
+spectrometer. The measured values lie between \val{s263-x-Kmlo} and \val{s263-x-Kmhi}, with a mean of
+\val{s263-x-Kmean}, in good agreement with the \val{s263-x-KTm} computed for that temperature.
+
+As the temperature rises, the zero-point term $-\Delta E_0/RT$ shrinks toward zero, and the
+vibrations begin to fill their excited levels. Their factor then falls below 1 and approaches the
+classical ratio $\tilde{\nu}_\mathrm{H_2}\tilde{\nu}_\mathrm{D_2}/\tilde{\nu}_\mathrm{HD}^2=\val{s263-x-fvcl}$.
+The three mass factors then multiply to
+$\val{s263-x-ftr}\times\val{s263-x-frot}\times\val{s263-x-fvcl}=\val{s263-x-prod}$, because
+classically the masses of the nuclei cannot change an equilibrium. The separate terms appear in
+Figure~\ref{fig-ch26-equ-exchange}. At room temperature the mass terms of translation and rotation remain,
+and the vibrational term is still zero, so they do not cancel. The zero-point term fades, and
+$K$ climbs to \val{s263-x-K1000} at \SI{\val{s263-x-T1000}}{\kelvin} and \val{s263-x-K3000} at
+\SI{\val{s263-x-T3000}}{\kelvin}. In the limit, $\Delta_\mathrm{r}G^\circ=-RT\ln4$ with no reaction enthalpy, so the exchange is
+driven by the count alone, $\Delta_\mathrm{r}S^\circ=R\ln4=\SI{\val{s263-x-Rln4}}{\joule\per\kelvin\per\mole}$.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch26_03_exchange}{\val{s263-f2-alt}}{\val{s263-f2-long}}
+  \caption{As the zero-point term fades with rising temperature, $\ln K$ of the exchange
+  $\mathrm{H_2}+\mathrm{D_2}\rightleftharpoons2\,\mathrm{HD}$ approaches $\ln4$, the value set by
+  the symmetry numbers. Contributions to $\ln K$, computed from the molecular constants with full
+  sums over rotational and vibrational levels, against temperature (logarithmic scale): dashed,
+  the mass terms of translation and rotation together; dash-dot, the vibrational term; dotted, the
+  zero-point term $-\Delta E_0/RT$; solid, $\ln K$, their sum with $\ln4$ (thin dotted line). The
+  open square is the measured value at \SI{\val{s263-x-Tm}}{\kelvin}, with a bar spanning the three
+  measurements.}
+  \label{fig-ch26-equ-exchange}
+\end{figure}
+
+\begin{quick}
+When $T$ is far above every $\Theta_\mathrm{V}$, the zero-point term $-\Delta E_0/RT$ approaches
+zero and the mass factors multiply to \val{s263-x-prod}, so only the symmetry numbers remain,
+$K\to\sigma(\mathrm{H_2})\,\sigma(\mathrm{D_2})/\sigma(\mathrm{HD})^2$ ${}=2\times2/1=4$, and
+$\ln K\to\ln4=\val{s263-x-ln4}$. At room temperature $K$ lies \val{s263-x-Kpct}\% below this
+limit.
+\end{quick}
+
+Cooling runs the same reasoning the other way, because the zero-point term grows as $1/T$. At \SI{\val{s263-x-T195}}{\kelvin}, the
+temperature of dry ice, the zero-point term is larger and $K$ falls to \val{s263-x-K195}, so a
+mixture of hydrogen and deuterium at equilibrium holds less HD the colder it is. The heavier
+isotope gathers in $\mathrm{D_2}$ and the lighter in $\mathrm{H_2}$, where the sum of the
+zero-point energies is lowest.
+
+\begin{misconception}
+\textit{A common reading of an isotope exchange such as
+$\mathrm{H_2}+\mathrm{D_2}\rightleftharpoons2\,\mathrm{HD}$ is that it must have $K=1$, because it
+breaks no bond and the bonds are the same on both sides.} An equilibrium constant counts states as
+well as energies. A molecule of HD has no symmetry number to divide by, so it has twice the
+rotational states of a homonuclear molecule with the same rotational constant, and two HD
+molecules carry a factor of 4 over $\mathrm{H_2}$ and $\mathrm{D_2}$. Pairing equal numbers of H and
+D atoms at random gives the same 4, since HD can form in two ways and each homonuclear
+molecule in one. The zero-point energies then tilt the balance below 4. At room temperature the
+computed $K$ is \val{s263-x-K}, and the measured mean is \val{s263-x-Kmean}.
+\end{misconception}
+
+\subsection{Why the equilibrium constant changes with temperature}
+
+The temperature dependence of $K$ also follows from Eq.~\ref{eq-ch26-equ-K}. Taking its logarithm
+and differentiating, we obtain
+\[
+  \frac{\mathrm{d}\ln K}{\mathrm{d}T}=\frac{\Delta E_0}{RT^2}
+  +\sum_\mathrm{B}\nu_\mathrm{B}\frac{\mathrm{d}\ln q_\mathrm{B,m}^\circ}{\mathrm{d}T},
+\]
+since $\mathrm{d}(1/T)/\mathrm{d}T=-1/T^2$ turns $-\Delta E_0/RT$ into $+\Delta E_0/RT^2$. The
+derivative $\mathrm{d}\ln q/\mathrm{d}T$ of a molecule's partition function is its mean thermal
+energy divided by $k_\mathrm{B}T^2$ (Section~\ref{sec-ch25-energy}). The standard molar partition
+function holds one more factor of $T$, through the volume $k_\mathrm{B}T/p^\circ$ in its
+translational part, and $\mathrm{d}\ln T/\mathrm{d}T=1/T$ (Section~\ref{sec-ch26-entropy}) adds
+$k_\mathrm{B}T$ per molecule, the $pV$ of the gas. Per mole, each derivative is accordingly
+$[H_\mathrm{m}^\circ(\mathrm{B},T)-H_\mathrm{m}^\circ(\mathrm{B},0)]/RT^2$, and since
+$\Delta E_0=\Delta_\mathrm{r}H^\circ(0)$, the sum is the reaction enthalpy at the temperature $T$,
+\begin{equation}
+  \frac{\mathrm{d}\ln K}{\mathrm{d}T}=\frac{\Delta_\mathrm{r}H^\circ(T)}{RT^2}.
+  \label{eq-ch26-equ-vth}
+\end{equation}
+This is the van 't Hoff equation of Section~\ref{sec-ch08-shifting}, Eq.~\ref{eq-ch08-shf-vth},
+now derived from the molecules. The reaction enthalpy in it is $\Delta E_0$ plus the difference in
+thermal energy and $pV$ between products and reactants.
+
+For iodine at \SI{\val{s263-we-T}}{\kelvin}, each atom carries $\frac{3}{2}RT$ of translation
+and $RT$ of $pV$, and its electronic energy is negligible. The molecule carries the same plus $RT$
+of rotation and a vibrational energy of
+$R\Theta_\mathrm{V}/(\mathrm{e}^{\Theta_\mathrm{V}/T}-1)=\SI{\val{s263-h-uv}}{\kilo\joule\per\mole}$,
+a little below the classical $RT=\SI{\val{s263-h-uvc}}{\kilo\joule\per\mole}$. The two atoms
+therefore bring $\frac{3}{2}RT=\SI{\val{s263-h-tr}}{\kilo\joule\per\mole}$ more than the molecule,
+minus its vibration, and
+$\Delta_\mathrm{r}H^\circ=\SI{\val{s263-dE0I}}{\kilo\joule\per\mole}$ ${}+\SI{\val{s263-h-tr}}{\kilo\joule\per\mole}$ ${}-\SI{\val{s263-h-uv}}{\kilo\joule\per\mole}$
+${}=\SI{\val{s263-h-dH}}{\kilo\joule\per\mole}$, against the tabulated
+\SI{\val{s263-h-dHtab}}{\kilo\joule\per\mole}. By Eq.~\ref{eq-ch26-equ-vth} the equilibrium constant
+of the dissociation grows by \val{s263-h-pct}\% per kelvin at this temperature, the steep rise of
+Figure~\ref{fig-ch26-equ-iodine}. For the isotope exchange the slope is small. Its reaction enthalpy at
+\SI{\val{s263-x-T}}{\kelvin}, \SI{\val{s263-x-dH}}{\kilo\joule\per\mole}, is nearly the
+\SI{\val{s263-x-dE0kJ}}{\kilo\joule\per\mole} of the zero-point energies, and $K$ rises by only
+\val{s263-x-pct}\% per kelvin. Small as it is, such a slope can be read.
+
+\begin{practice}{Isotopes as a thermometer}
+An isotope-exchange equilibrium constant differs from its symmetry-number value by a zero-point
+term that shrinks as the temperature rises, so the isotope ratios of an exchange record the
+temperature at which equilibrium was set. In \val{s263-ip-year}, Harold Urey predicted from
+thermodynamics that the oxygen-18 content of carbonate minerals must depend on the temperature at
+which they crystallize, and for about seven decades the ratio $^{18}\mathrm{O}/^{16}\mathrm{O}$
+of carbonates has been read as a record of past climates. In calcite that grew extremely slowly in
+two water-filled caves, close to equilibrium with its water, this ratio exceeds that of the water by
+about \val{s263-ip-enr} parts per thousand at \SI{\val{s263-ip-th}}{\degreeCelsius}
+(\SI{\val{s263-ip-T}}{\kelvin}). The measured excess falls by \val{s263-ip-slope} parts per
+thousand for every kelvin of warming, and over this range it follows a straight line in $1/T$, as
+the zero-point term of the HD exchange does. Most shells and other natural carbonates grow too fast
+to reach this equilibrium, so their calibrations differ, although they change with temperature at
+nearly the same rate.
+\end{practice}

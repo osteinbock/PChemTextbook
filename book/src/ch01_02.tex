@@ -1,0 +1,488 @@
+% Section 1.2 Molecular speeds and collisions (sprint wave 1, writer draft 2026-11-11).
+% Every number comes from compute/ch01/ch01_02.py through \val{s12-...}.
+% Revised 2026-11-13 (editor-in-chief's note 7): Waterston opening and close of the kinetic part;
+% sources in registry/data.json history, keys waterston-* and rayleigh-waterston-1892.
+\section{Molecular speeds and collisions}\label{sec-ch01-speeds}
+\keyidea{Temperature fixes the mean translational kinetic energy of gas molecules at
+$\frac{3}{2}k_\mathrm{B}T$ and with it a broad distribution of speeds; molecular size and number
+density set how far the molecules travel between collisions.}
+On December 11, 1845, the Royal Society of London received a paper by John James Waterston, a
+Scottish engineer who was then teaching naval cadets in Bombay. Waterston treated a gas as a swarm
+of elastic molecules in rapid motion, traced its pressure to their impacts on the walls, and took
+its temperature as a measure of their energy of motion. A referee found that ``the paper is
+nothing but nonsense, unfit even for reading before the Society,'' and the Society did not
+publish it. Waterston's picture was right nonetheless.
+
+Impacts of molecules on the walls account for the pressure of a gas, and comparing that pressure
+with the ideal gas law of Section~\ref{sec-ch01-ideal} shows that temperature measures the mean
+translational kinetic energy of the molecules. Together with the spread of molecular speeds, the
+same picture also gives the rate at which the molecules collide, and the numbers are striking. A
+nitrogen molecule in the air around us moves fast but gets almost nowhere. At
+\SI{\val{s12-T}}{\kelvin} and \SI{\val{s12-p}}{\bar}, its mean speed is
+\SI{\val{s12-n2-vmean}}{\metre\per\second}, yet it collides with another molecule about
+$\val{s12-n2-z-m}\times10^{\val{s12-n2-z-e}}$ times each second and covers only
+\SI{\val{s12-n2-lam-nm}}{\nano\metre}, some \val{s12-n2-lam-over-d} molecular diameters, between
+collisions.
+
+\subsection{Pressure from molecular impacts}
+
+A molecule that strikes a wall and bounces back pushes on it briefly, and the wall of a
+container receives a rapid succession of such pushes. Averaged over a patch of wall
+and over a short time, the pushes add up to a steady force, and the force per unit area is the
+pressure. Carrying out this average (Derivation~\ref{der-ch01-spd-pressure}) gives
+\begin{equation}
+  p=\frac{Nm\langle v^2\rangle}{3V},
+  \label{eq-ch01-spd-pressure}
+\end{equation}
+where $N$ is the number of molecules in the volume $V$, $m$ is the mass of one molecule, and
+$\langle v^2\rangle$ is the mean of the squared speed $v^2$ over all the molecules; angle
+brackets denote such an average.
+
+The average rests on the \term{kinetic model} of a gas, which makes four assumptions. First, the
+gas consists of molecules, each of mass $m$, in ceaseless random motion, with no preferred
+direction. Second, the molecules are small compared with the distances between them, so their
+own volume is negligible; at \SI{\val{s12-T}}{\kelvin} and \SI{\val{s12-p}}{\bar}, nitrogen
+molecules fill only \val{s12-n2-volfrac-pct}\% of the space their gas occupies. Third, the
+molecules exert no forces on one another except during collisions, which are brief. Fourth, every
+collision, with another molecule or with a wall, is elastic, so the total kinetic energy of the
+molecules is conserved. A gas that meets these assumptions is an ideal gas, and
+Section~\ref{sec-ch01-real} follows what happens when the second and third fail.
+
+\begin{derivation}{Pressure from molecular impacts}
+\label{der-ch01-spd-pressure}
+We assume the kinetic model and consider a flat patch of wall of area $A$, perpendicular to the
+$x$ axis, in a container of volume $V$ that holds $N$ molecules. The velocity component of a
+molecule along $x$ is $v_x$, positive toward the wall. We ignore collisions between molecules,
+because in a gas at equilibrium they exchange momentum and energy without changing the averages
+we need.
+
+A molecule that hits the wall with $v_x$ leaves it elastically with $-v_x$, so its momentum
+along $x$ changes from $mv_x$ to $-mv_x$. Momentum is conserved, so the wall receives
+$2mv_x$ from each impact. In a short time $\Delta t$, a molecule moving toward the wall reaches
+the patch if it starts within a distance $v_x\Delta t$ of it, that is, inside a slab of volume
+$Av_x\Delta t$. If every molecule moved toward the wall with the same $v_x$, the slab would
+contain $(N/V)Av_x\Delta t$ of them, and they would deliver the momentum
+\[
+  \frac{N}{V}Av_x\Delta t\times 2mv_x=2\,\frac{N}{V}\,mv_x^2A\Delta t.
+\]
+In an actual gas $v_x$ differs from molecule to molecule, and only half the molecules move toward
+the wall. Because there is no preferred direction, the mean of $v_x^2$ over that half equals
+its mean over all molecules, $\langle v_x^2\rangle$, and the momentum delivered is half the
+expression above with $v_x^2$ replaced by $\langle v_x^2\rangle$:
+\[
+  \frac{N}{V}\,m\langle v_x^2\rangle A\Delta t.
+\]
+By Newton's second law, the force on the patch is the momentum it receives per unit time, so
+we divide by $\Delta t$; the pressure is the force per unit area, so we divide by $A$:
+\[
+  p=\frac{N}{V}\,m\langle v_x^2\rangle.
+\]
+The squared speed is the sum of the squared components, $v^2=v_x^2+v_y^2+v_z^2$ (the
+Pythagorean theorem in three dimensions). The mean of a sum is the sum of the means, and with no
+preferred direction the three means are equal, so
+$\langle v^2\rangle=3\langle v_x^2\rangle$. Replacing $\langle v_x^2\rangle$ by
+$\langle v^2\rangle/3$ gives Eq.~\ref{eq-ch01-spd-pressure}. The dimensions check out, since
+$\mathrm{m^{-3}}\times\mathrm{kg}\times\mathrm{m^2\,s^{-2}}=\mathrm{kg\,m^{-1}\,s^{-2}}$, which
+is a newton per square meter, or a pascal.
+\end{derivation}
+
+According to Eq.~\ref{eq-ch01-spd-pressure}, the pressure has two ingredients, the number of
+molecules per unit volume, $N/V$, called the \term{number density}, and their mean squared speed. Doubling the number of molecules in the
+same volume doubles the number of impacts and with it the pressure.
+Doubling the speed of every molecule doubles both the momentum of each impact and the rate of
+impacts, so it multiplies the pressure by four, which is why the squared speed appears.
+
+\subsection{Temperature as molecular motion}
+
+The ideal gas law of Section~\ref{sec-ch01-ideal} gives the pressure in terms of temperature,
+and Eq.~\ref{eq-ch01-spd-pressure} gives it in terms of molecular motion. The amount of
+substance is $n=N/N_\mathrm{A}$ and the gas constant is $R=N_\mathrm{A}k_\mathrm{B}$
+(Section~\ref{sec-ch01-ideal}). Hence
+$nRT=Nk_\mathrm{B}T$, and equating $pV$ from the two equations gives
+$\frac{1}{3}Nm\langle v^2\rangle=Nk_\mathrm{B}T$. Dividing by $N$ and multiplying by
+$\frac{3}{2}$ yields the mean translational kinetic energy of one molecule,
+\begin{equation}
+  \tfrac{1}{2}m\langle v^2\rangle=\tfrac{3}{2}k_\mathrm{B}T.
+  \label{eq-ch01-spd-ke}
+\end{equation}
+Multiplied by $N_\mathrm{A}$, Eq.~\ref{eq-ch01-spd-ke} gives the translational kinetic energy
+per mole, $\frac{3}{2}RT$. At \SI{\val{s12-T}}{\kelvin}, this is
+\SI{\val{s12-ke-mol}}{\kilo\joule\per\mole}, or
+$\val{s12-ke-one-m}\times10^{\val{s12-ke-one-e}}$~\si{\joule} per molecule.
+
+Accordingly, the temperature of an ideal gas is a measure of the mean translational kinetic
+energy of its molecules, and of nothing else. Notice that the mass does not appear on the right of
+Eq.~\ref{eq-ch01-spd-ke}. Heavy molecules do not carry more kinetic energy at a given
+temperature but rather move more slowly, so that $\frac{1}{2}m\langle v^2\rangle$ comes out the
+same for a helium atom and a carbon dioxide molecule.
+
+Because the molecules of the kinetic model
+exert no forces on one another between collisions, no energy is stored in their interactions.
+The energy of an ideal gas is hence the energy of its molecular motion, and the temperature
+fixes it. For a monatomic gas such as argon, the translational energy, $\frac{3}{2}RT$ per mole,
+is all of it. Molecules of two or more atoms can also rotate and vibrate, and in an ideal gas the
+energy of those motions likewise depends on temperature alone.
+
+A typical molecular speed follows from Eq.~\ref{eq-ch01-spd-ke} as well, because the square
+root of $\langle v^2\rangle$, the \term{root-mean-square speed}, is itself a speed. Solving
+Eq.~\ref{eq-ch01-spd-ke} gives $\langle v^2\rangle=3k_\mathrm{B}T/m$, and multiplying the
+numerator and the denominator by $N_\mathrm{A}$, with $N_\mathrm{A}k_\mathrm{B}=R$ and
+$N_\mathrm{A}m=M$, the molar mass, turns this into $3RT/M$, so
+\begin{equation}
+  v_\mathrm{rms}=\langle v^2\rangle^{1/2}=\left(\frac{3RT}{M}\right)^{1/2}.
+  \label{eq-ch01-spd-vrms}
+\end{equation}
+The molar mass must be in kilograms per mole here, because a joule is a
+$\mathrm{kg\,m^2\,s^{-2}}$ and $RT/M$ then comes out in $\mathrm{m^2\,s^{-2}}$. For nitrogen,
+$M=\SI{\val{s12-n2-M-kg}}{\kilo\gram\per\mole}$, and at \SI{\val{s12-T}}{\kelvin},
+$RT=\SI{\val{s12-r}}{\joule\per\kelvin\per\mole}\times\SI{\val{s12-T}}{\kelvin}$
+${}=\SI{\val{s12-rt}}{\joule\per\mole}$, so
+$RT/M=\val{s12-rtm-m}\times10^{\val{s12-rtm-e}}\ \mathrm{m^2\,s^{-2}}$ and
+\begin{eqchain*}
+  v_\mathrm{rms}&=\left(3\times\val{s12-rtm-m}\times10^{\val{s12-rtm-e}}\ \mathrm{m^2\,s^{-2}}\right)^{1/2}\eqbreak
+  &=\SI{\val{s12-n2-vrms}}{\metre\per\second}.
+\end{eqchain*}
+According to Eq.~\ref{eq-ch01-spd-vrms}, molecular speeds grow with the square root of the
+temperature and fall with the square root of the molar mass. At a given pressure and temperature,
+the rate at which a gas leaks through a pinhole is proportional to the mean speed of its
+molecules, and the $1/M^{1/2}$ dependence
+is behind Graham's law of effusion from general chemistry.
+
+Waterston's rejected paper of 1845 already held the central message of
+Eq.~\ref{eq-ch01-spd-ke}. It stated that in a mixture of gases the mean squared speed of each kind
+of molecule is inversely proportional to its mass, so that light and heavy molecules carry the
+same mean kinetic energy. Waterston died in 1883 without
+seeing the paper printed. Lord Rayleigh, then secretary of the Royal Society, came upon a mention
+of it in an article of Waterston's on sound, found the manuscript in the Society's archives, and
+published it in the \emph{Philosophical Transactions} in 1892. In his introduction Rayleigh judged
+that the failure to publish it ``probably retarded the development of the subject by ten or
+fifteen years.'' He also noted where Waterston stopped short. Although Waterston knew that the
+molecules cannot all move at the same speed, he did not anticipate the distribution of their
+speeds that Maxwell later established.
+
+\subsection{How molecular speeds are distributed}
+
+Collisions exchange energy between molecules all the time, so their speeds are not equal but
+spread out. At any instant a few molecules are nearly at rest, most move at speeds near the
+values above, and a few move several times faster. We describe the spread by a distribution
+function $f(v)$, defined so that $f(v)\,\mathrm{d}v$ is the fraction of molecules with speeds
+between $v$ and $v+\mathrm{d}v$.
+
+\begin{mathnote}
+The integral $\int_{v_1}^{v_2}f(v)\,\mathrm{d}v$ adds up strips of width $\mathrm{d}v$ and
+height $f(v)$, so it is the area under the curve of $f(v)$ between the speeds $v_1$ and $v_2$.
+Each strip is the fraction of molecules in a narrow range of speeds, so the whole area is the
+fraction of molecules with speeds between $v_1$ and $v_2$. With $v_2=\infty$, the area is the
+whole tail beyond $v_1$, which stays finite because $f(v)$ falls to zero quickly. When no
+formula for an integral is at hand, adding up narrow strips numerically gives the area to any
+accuracy we need.
+\end{mathnote}
+
+\begin{mathnote}
+A distribution function such as $f(v)$ is a probability density, with units of inverse speed
+($\mathrm{s\,m^{-1}}$); only the product of $f(v)$ and a width of speed is a fraction. Because
+every molecule has some speed, all the fractions add up to 1, so
+$\int_0^\infty f(v)\,\mathrm{d}v=1$. An average weights each speed by the fraction of molecules
+that have it, $\langle v\rangle=\int_0^\infty vf(v)\,\mathrm{d}v$, in the same way that the mean
+score on an exam weights each score by the fraction of students who earned it.
+\end{mathnote}
+
+For an ideal gas at temperature $T$, the distribution of speeds is the
+\term{Maxwell--Boltzmann distribution},
+\begin{eqchain}
+  f(v)&=4\pi\left(\frac{M}{2\pi RT}\right)^{3/2}\eqbreak
+  &\quad\times v^2\exp\left(-\frac{Mv^2}{2RT}\right),
+  \label{eq-ch01-spd-mb}
+\end{eqchain}
+where $M$ is again the molar mass in kilograms per mole. We state it here without derivation
+and check below that it behaves as a distribution must.
+
+The distribution has two factors that depend on the speed, and each has a physical reading. The
+factor $v^2$ counts the velocities that share one speed, because a molecule can move at that
+speed in any direction. If
+every velocity is drawn as an arrow from one common point, the tips of all arrows of length $v$
+lie on a sphere of radius $v$, whose area, $4\pi v^2$, grows with the square of the speed. The exponential factor, in contrast,
+counts against fast molecules. The quantity $\frac{1}{2}Mv^2$ is the kinetic energy of a mole of
+molecules all moving at speed $v$, so the exponent compares that energy with $RT$. Collisions
+rarely hand one molecule a kinetic energy many times the typical share. The constant in front
+makes the total area equal to 1.
+
+\begin{mathnote}
+The exponential function $\exp(-x)=\mathrm{e}^{-x}$ equals 1 at $x=0$ and falls toward 0 as $x$
+grows, to \val{s12-exp1} at $x=1$ and \val{s12-exp4} at $x=4$. The exponent must be a pure
+number, and here it is, because $Mv^2/(2RT)$ has units of
+$\mathrm{kg\,mol^{-1}\,m^2\,s^{-2}}/(\mathrm{J\,mol^{-1}})$ and a joule is a
+$\mathrm{kg\,m^2\,s^{-2}}$. The exponential of a sum is a product,
+$\exp(x_1+x_2)=\exp x_1\exp x_2$, so the ratio of two exponentials is the exponential of the
+difference, $\exp x_1/\exp x_2=\exp(x_1-x_2)$.
+\end{mathnote}
+
+The two factors compete, and their product has a single peak (Figure~\ref{fig-ch01-spd-mb}).
+At low speeds the exponential is close to 1, and $f(v)$ rises from zero as $v^2$; at high speeds
+the exponential falls faster than $v^2$ grows, and $f(v)$ drops back to zero. The temperature
+enters only
+through the exponent and the constant in front. Raising $T$ shrinks the magnitude of the exponent at every speed,
+which moves the peak of nitrogen from \SI{\val{s12-vmp-cold}}{\metre\per\second} at
+\SI{\val{s12-T}}{\kelvin} to \SI{\val{s12-vmp-hot}}{\metre\per\second} at
+\SI{\val{s12-Thot}}{\kelvin}. The peak also becomes lower, because the curve broadens while its
+area stays 1. Notice that $M$ and $T$ appear in Eq.~\ref{eq-ch01-spd-mb} only as the ratio
+$M/T$. Helium at \SI{\val{s12-T}}{\kelvin} hence has the same distribution of speeds as nitrogen
+at \SI{\val{s12-n2-equiv-T}}{\kelvin}, where the ratio $M/T$ takes the same value.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch01_02_mb_speeds}{\val{s12-fig-alt}}{\val{s12-fig-long}}
+  \caption{Heating spreads the speeds of gas molecules and raises the fraction of fast molecules
+  steeply. Maxwell--Boltzmann distribution of speeds of nitrogen at \SI{\val{s12-T}}{\kelvin}
+  (solid) and \SI{\val{s12-Thot}}{\kelvin} (dashed), computed from
+  Eq.~\ref{eq-ch01-spd-mb}. The area under each curve to the right of the dotted line is the
+  fraction of molecules faster than \SI{\val{s12-vcut}}{\metre\per\second}: shaded for
+  \SI{\val{s12-Thot}}{\kelvin}, hatched for \SI{\val{s12-T}}{\kelvin}.}
+  \label{fig-ch01-spd-mb}
+\end{figure}
+
+In Figure~\ref{fig-ch01-spd-mb}, the area under the \SI{\val{s12-T}}{\kelvin} curve beyond
+\SI{\val{s12-vcut}}{\metre\per\second} is only \val{s12-fig-cold-pct}\% of the total, while at
+\SI{\val{s12-Thot}}{\kelvin} it is \val{s12-fig-hot-pct}\%. Accordingly, raising the temperature by a factor of \val{s12-T-ratio} multiplies the number of fast
+molecules by \val{s12-fig-ratio}, and processes that need fast molecules, such as reactions that
+occur only in energetic collisions, respond steeply to heating.
+
+\begin{misconception}
+\textit{It is tempting to picture the temperature of a gas as the speed of its molecules, as if
+every molecule in a warm gas moved faster than every molecule in a cold one.}
+Temperature belongs to the whole distribution of speeds, not to any one molecule; a single
+molecule has a speed but no temperature. The distributions of a cold and a hot gas overlap
+widely. In nitrogen at \SI{\val{s12-T}}{\kelvin}, \val{s12-mc-cold-faster-pct}\% of the
+molecules move faster than the mean speed at \SI{\val{s12-Thot}}{\kelvin},
+\SI{\val{s12-mc-vmean-hot}}{\metre\per\second}. Conversely, \val{s12-mc-hot-slower-pct}\% of
+the molecules at \SI{\val{s12-Thot}}{\kelvin} move more slowly than the mean speed at
+\SI{\val{s12-T}}{\kelvin}.
+\end{misconception}
+
+\subsection{Three measures of molecular speed}
+
+A distribution as broad as that of Figure~\ref{fig-ch01-spd-mb} has no single speed, and three
+typical speeds are in common use. The \term{most probable speed} $v_\mathrm{mp}$ is the speed at the
+peak, where the derivative of $f(v)$ is zero. Only the factor
+$v^2\exp(-Mv^2/(2RT))$ depends on $v$, and by the product rule, with the chain rule for the
+exponential, its derivative is
+\begin{eqchain*}
+  &\left(2v-\frac{Mv^3}{RT}\right)\exp\left(-\frac{Mv^2}{2RT}\right)\eqbreak
+  &\quad=2v\left(1-\frac{Mv^2}{2RT}\right)\exp\left(-\frac{Mv^2}{2RT}\right).
+\end{eqchain*}
+\begin{mathnote}
+At a peak of a smooth curve, the tangent is horizontal, so the derivative there is zero.
+The product rule says that the derivative of a product of two functions is the derivative of
+the first times the second, plus the first times the derivative of the second. The chain rule
+says that the derivative of the exponential of a function of $v$ is that same exponential times
+the derivative of the function. Here the function is $-Mv^2/(2RT)$, whose derivative is $-Mv/(RT)$,
+and the derivative of $v^2$ is $2v$.
+\end{mathnote}
+
+For $v>0$, the factor $2v$ is not zero and an exponential is never zero, so the derivative
+vanishes only where $Mv^2/(2RT)=1$; the exponent at the peak equals $-1$ and
+\begin{equation}
+  v_\mathrm{mp}=\left(\frac{2RT}{M}\right)^{1/2}.
+  \label{eq-ch01-spd-vmp}
+\end{equation}
+The \term{mean speed} is the average of the speed over the distribution of
+Eq.~\ref{eq-ch01-spd-mb}, $v_\mathrm{mean}=\langle v\rangle=\int_0^\infty vf(v)\,\mathrm{d}v$, and the integral gives
+\begin{equation}
+  v_\mathrm{mean}=\left(\frac{8RT}{\pi M}\right)^{1/2}.
+  \label{eq-ch01-spd-vmean}
+\end{equation}
+The same kind of integral of $v^2f(v)$ returns $\langle v^2\rangle=3RT/M$, the square of the
+root-mean-square speed of Eq.~\ref{eq-ch01-spd-vrms}. The distribution and the pressure argument
+thus agree, as they must, because both describe the same ideal gas. We do not evaluate these integrals here,
+because they need a technique beyond the scope of this section, but the Quick example below
+checks the results numerically.
+
+The three speeds stand in the fixed ratio
+$v_\mathrm{mp}:v_\mathrm{mean}:v_\mathrm{rms}=1:\val{s12-ratio-mean}:\val{s12-ratio-rms}$, and
+for nitrogen at \SI{\val{s12-T}}{\kelvin} they are \SI{\val{s12-n2-vmp}}{\metre\per\second},
+\SI{\val{s12-n2-vmean}}{\metre\per\second}, and \SI{\val{s12-n2-vrms}}{\metre\per\second}. The
+mean lies above the most probable speed because the long tail on the fast side pulls the average
+up, and the root-mean-square speed lies higher still because squaring gives the fast molecules
+even more weight. Which of the three to use depends on the question. The kinetic energy calls
+for $v_\mathrm{rms}$, while the rate of collisions in the next subsection calls for
+$v_\mathrm{mean}$. All three scale as $(T/M)^{1/2}$, so the mean speed of helium at
+\SI{\val{s12-T}}{\kelvin}, \SI{\val{s12-he-vmean}}{\metre\per\second}, exceeds that of carbon
+dioxide, \SI{\val{s12-co2-vmean}}{\metre\per\second}, by a factor of \val{s12-he-co2-ratio}.
+
+\begin{quick}
+To check Eqs.~\ref{eq-ch01-spd-vmean} and~\ref{eq-ch01-spd-vrms} without the integrals, we cut
+the area under the \SI{\val{s12-T}}{\kelvin} curve of nitrogen into \val{s12-qe-nstrips} strips
+\SI{\val{s12-qe-width}}{\metre\per\second} wide, from 0 to
+\SI{\val{s12-qe-top}}{\metre\per\second}, and sum them in a short program. Their total area is
+\val{s12-qe-area}. Weighting each strip by its speed gives
+\SI{\val{s12-qe-mean}}{\metre\per\second}, against \SI{\val{s12-qe-mean-formula}}{\metre\per\second}
+from Eq.~\ref{eq-ch01-spd-vmean}. Weighting by the squared speed and taking the square root
+gives \SI{\val{s12-qe-rms}}{\metre\per\second}, against
+\SI{\val{s12-qe-rms-formula}}{\metre\per\second} from Eq.~\ref{eq-ch01-spd-vrms}.
+\end{quick}
+
+\subsection{Collisions and the mean free path}
+
+For collisions the size of the molecules matters, and we now treat them as hard spheres of
+diameter $d$. Two such molecules do not interact until their centers come within the distance
+$d$ of each other, and then they bounce apart. Notice that this does not contradict the kinetic
+model, which neglects the volume of the molecules for the pressure but not their size for
+collisions. At ordinary pressures the molecules fill too little of the space to change the
+pressure, yet they are the only targets a moving molecule can hit.
+
+We follow one molecule through the gas and for the moment hold the others still while it moves
+past them at the speed $v_\mathrm{rel}$. It strikes every molecule whose center lies
+within $d$ of its path (Figure~\ref{fig-ch01-spd-cylinder}). In a time $\Delta t$, it
+sweeps out a cylinder of length $v_\mathrm{rel}\Delta t$ whose cross-sectional area,
+\begin{equation}
+  \sigma=\pi d^2,
+  \label{eq-ch01-spd-sigma}
+\end{equation}
+is the \term{collision cross-section}. With the number density $N/V$, the
+cylinder holds $(N/V)\sigma v_\mathrm{rel}\Delta t$ of them. Dividing by $\Delta t$ gives the
+number of collisions per unit time, the \term{collision frequency},
+\begin{equation}
+  z=\sigma v_\mathrm{rel}\frac{N}{V}.
+  \label{eq-ch01-spd-z-general}
+\end{equation}
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch01_02_cylinder}{Schematic of a moving hard-sphere molecule sweeping out a
+    cylinder of radius d: it collides with the molecules whose centers lie inside the
+    cylinder.}%
+    {Schematic, not to scale. A dark filled circle at the left end of a horizontal cylinder is
+    the moving molecule, with an arrow labeled v rel pointing along the axis. The cylinder has
+    radius d, marked by a dimension arrow on the left, and its length is marked v rel times
+    delta t below. The end face of the cylinder is labeled cross-section sigma equals pi d
+    squared. Two shaded circles have their centers inside the cylinder; one of them is labeled
+    center inside: collision. Three open circles have their centers outside the cylinder, two
+    above it and one below; one of them is labeled center outside: no collision.}
+  \caption{A hard-sphere molecule collides with every molecule whose center lies within one
+  diameter $d$ of its path. In the time $\Delta t$, it sweeps out a cylinder of cross-section
+  $\sigma=\pi d^2$ and length $v_\mathrm{rel}\Delta t$; the shaded molecules, with centers
+  inside, are struck, and the open ones are missed. Schematic, not to scale.}
+  \label{fig-ch01-spd-cylinder}
+\end{figure}
+
+In fact the other molecules move too, and the speed that matters is the speed at which two
+molecules approach each other. Two molecules moving head-on approach at the sum of their speeds,
+and one overtaking another approaches at their difference. For molecules of one gas, averaging
+over the speeds and directions of both molecules in the Maxwell--Boltzmann distribution gives the
+mean relative speed $v_\mathrm{rel}=\sqrt{2}\,v_\mathrm{mean}$. The factor $\sqrt{2}$ is
+plausible, because the Pythagorean theorem gives it for two molecules of equal speed that cross
+at right angles, midway between head-on and overtaking. With the ideal gas law in the form
+$N/V=p/(k_\mathrm{B}T)$, Eq.~\ref{eq-ch01-spd-z-general} becomes
+\begin{equation}
+  z=\frac{\sqrt{2}\,\sigma v_\mathrm{mean}\,p}{k_\mathrm{B}T}.
+  \label{eq-ch01-spd-z}
+\end{equation}
+Between collisions a molecule travels at $v_\mathrm{mean}$ on average for a time $1/z$, so the
+average distance it covers, the \term{mean free path}, is $\lambda=v_\mathrm{mean}/z$.
+Substituting Eq.~\ref{eq-ch01-spd-z}, the mean speed cancels, and
+\begin{equation}
+  \lambda=\frac{k_\mathrm{B}T}{\sqrt{2}\,\sigma p}.
+  \label{eq-ch01-spd-mfp}
+\end{equation}
+Both results hold for hard spheres in a single gas, with the mean relative speed above; a
+mixture of two gases needs the cross-section and relative speed of each pair of molecules.
+
+The collision diameters in Table~\ref{tab-ch01-spd-collisions} cannot be measured directly;
+they come from the measured viscosity of each gas, which depends on how far its molecules travel
+between collisions, converted to a diameter with the hard-sphere model. They hence depend on that model and serve for estimates. The table shows that at room temperature and
+\SI{\val{s12-p}}{\bar}, the mean free path is much longer than the molecules are wide, from
+about \val{s12-tab-lod-min} diameters for carbon dioxide to \val{s12-tab-lod-max} for helium.
+
+\begin{table}[!tb]
+  \centering
+  \caption{Gas molecules at room temperature and \SI{\val{s12-p}}{\bar} travel from about
+  \val{s12-tab-lod-min} to \val{s12-tab-lod-max} of their own diameters between collisions. Mean speeds and mean free paths at
+  \SI{\val{s12-T}}{\kelvin}, from Eqs.~\ref{eq-ch01-spd-vmean} and~\ref{eq-ch01-spd-mfp}.}
+  \label{tab-ch01-spd-collisions}
+  \tablefont
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    Gas & $M$/(\si{\gram\per\mole}) & $v_\mathrm{mean}$/(\si{\metre\per\second}) & $d$/nm
+      & $\lambda$/nm\\
+    \midrule
+    Helium & \val{s12-tab-he-M} & \val{s12-tab-he-vmean} & \val{s12-tab-he-d}
+      & \val{s12-tab-he-lam}\\
+    Nitrogen & \val{s12-tab-n2t-M} & \val{s12-tab-n2t-vmean} & \val{s12-tab-n2t-d}
+      & \val{s12-tab-n2t-lam}\\
+    Oxygen & \val{s12-tab-o2-M} & \val{s12-tab-o2-vmean} & \val{s12-tab-o2-d}
+      & \val{s12-tab-o2-lam}\\
+    Argon & \val{s12-tab-ar-M} & \val{s12-tab-ar-vmean} & \val{s12-tab-ar-d}
+      & \val{s12-tab-ar-lam}\\
+    Carbon dioxide & \val{s12-tab-co2-M} & \val{s12-tab-co2-vmean} & \val{s12-tab-co2-d}
+      & \val{s12-tab-co2-lam}\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{Collision diameters $d$ are derived from the measured viscosity at
+  \SI{\val{s12-tvisc}}{\kelvin} and \SI{\val{s12-p}}{\bar} with the hard-sphere model.}
+\end{table}
+
+\begin{example}{Collisions in nitrogen at room conditions}
+\label{ex-ch01-spd-n2}
+Calculate the mean speed, the collision frequency, and the mean free path of nitrogen molecules
+at \SI{\val{s12-T}}{\kelvin} and \SI{\val{s12-p}}{\bar}, taking the collision diameter as
+\SI{\val{s12-n2-d-nm}}{\nano\metre}.
+
+\step{Method} Find $v_\mathrm{mean}$ from Eq.~\ref{eq-ch01-spd-vmean}, the cross-section from
+Eq.~\ref{eq-ch01-spd-sigma}, and the number density from the ideal gas law,
+$N/V=p/(k_\mathrm{B}T)$. Then Eq.~\ref{eq-ch01-spd-z-general} gives $z$ with
+$v_\mathrm{rel}=\sqrt{2}\,v_\mathrm{mean}$, and $\lambda=v_\mathrm{mean}/z$. Work in SI units,
+with $M=\SI{\val{s12-n2-M-kg}}{\kilo\gram\per\mole}$ and
+$p=\val{s12-p-pa-m}\times10^{\val{s12-p-pa-e}}$~\si{\pascal}.
+
+\step{Answer} With $RT/M=\val{s12-rtm-m}\times10^{\val{s12-rtm-e}}\ \mathrm{m^2\,s^{-2}}$ from the
+calculation of $v_\mathrm{rms}$ above, Eq.~\ref{eq-ch01-spd-vmean} gives
+\begin{eqchain*}
+  v_\mathrm{mean}^2
+  &=\frac{8}{\pi}\times\val{s12-rtm-m}\times10^{\val{s12-rtm-e}}\ \mathrm{m^2\,s^{-2}}\eqbreak
+  &=\val{s12-n2-vmean-sq-m}\times10^{\val{s12-n2-vmean-sq-e}}\ \mathrm{m^2\,s^{-2}},
+\end{eqchain*}
+so $v_\mathrm{mean}=\SI{\val{s12-n2-vmean4}}{\metre\per\second}$
+(\SI{\val{s12-n2-vmean}}{\metre\per\second} to three figures) and $v_\mathrm{rel}=\sqrt{2}\times\SI{\val{s12-n2-vmean4}}{\metre\per\second}$
+${}=\SI{\val{s12-n2-vrel}}{\metre\per\second}$. The cross-section is
+$\sigma=\pi\times(\SI{\val{s12-n2-d-nm}}{\nano\metre})^2$
+${}=\SI{\val{s12-n2-sigma-nm2}}{\nano\metre\squared}$
+${}=\val{s12-n2-sigma-m2-m}\times10^{\val{s12-n2-sigma-m2-e}}$~\si{\metre\squared}, and the
+number density follows from
+$k_\mathrm{B}T=\val{s12-kb}\times10^{\val{s12-kb-sci-e}}\ \mathrm{J\,K^{-1}}\times\SI{\val{s12-T}}{\kelvin}$
+${}=\val{s12-p1-kt-m}\times10^{\val{s12-p1-kt-e}}\ \mathrm{J}$ as
+\begin{eqchain*}
+  \frac{N}{V}
+  &=\frac{\val{s12-p-pa-m}\times10^{\val{s12-p-pa-e}}\ \mathrm{Pa}}
+     {\val{s12-p1-kt-m}\times10^{\val{s12-p1-kt-e}}\ \mathrm{J}}\eqbreak
+  &=\val{s12-n2-nd-m}\times10^{\val{s12-n2-nd-e}}\ \mathrm{m^{-3}}.
+\end{eqchain*}
+The collision frequency is
+\begin{align*}
+  z&=\val{s12-n2-sigma-m2-m}\times10^{\val{s12-n2-sigma-m2-e}}\ \mathrm{m^2}\\
+   &\quad\times\SI{\val{s12-n2-vrel}}{\metre\per\second}\\
+   &\quad\times\val{s12-n2-nd-m}\times10^{\val{s12-n2-nd-e}}\ \mathrm{m^{-3}}\\
+   &=\val{s12-n2-z-m}\times10^{\val{s12-n2-z-e}}\ \mathrm{s^{-1}},
+\end{align*}
+and the mean free path is
+$\lambda=v_\mathrm{mean}/z$
+${}=\val{s12-n2-lam-m-m}\times10^{\val{s12-n2-lam-m-e}}$~\si{\metre}
+${}=\SI{\val{s12-n2-lam-nm}}{\nano\metre}$. Between two collisions a molecule travels
+about \val{s12-n2-lam-over-d} times its own diameter.
+
+\step{Your turn} Calculate the collision frequency and the mean free path of carbon dioxide at
+\SI{\val{s12-yt-T}}{\kelvin} and \SI{\val{s12-yt-p}}{\bar}, with the collision diameter of
+Table~\ref{tab-ch01-spd-collisions}. [Answer:
+$z=\val{s12-yt-z-m}\times10^{\val{s12-yt-z-e}}$~\si{\per\second},
+$\lambda=\SI{\val{s12-yt-lam-nm}}{\nano\metre}$]
+\end{example}
+
+Both the collision frequency and the mean free path follow the number density,
+$N/V=p/(k_\mathrm{B}T)$. At constant temperature the mean free path grows as $1/p$, and in a high-vacuum chamber
+pumped down to $\val{s12-vac-p-m}\times10^{\val{s12-vac-p-e}}$~\si{\bar}
+(\SI{\val{s12-vac-pa}}{\pascal}), the mean free path of nitrogen at \SI{\val{s12-T}}{\kelvin}
+reaches \SI{\val{s12-vac-lam-m}}{\metre}. A molecule there crosses the chamber from wall to wall
+without meeting another molecule, which is what lets a beam of atoms in such a chamber travel in
+a straight line. In a sealed rigid vessel, by contrast, heating leaves $N/V$ unchanged, so the
+mean free path stays the same while the collision frequency grows with $v_\mathrm{mean}$, as
+$T^{1/2}$. The molecules then meet more often not because their targets are closer but rather
+because they reach them sooner.

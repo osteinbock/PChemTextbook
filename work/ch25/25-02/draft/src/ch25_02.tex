@@ -1,0 +1,367 @@
+% Section 25.2 The molecular partition function (Part V wave, writer draft 2026-11-15, sandbox s252).
+% Every number comes from compute/ch25/ch25_02.py through \val{s252-...}.
+% Long displays are set as aligned lines so that they reflow at 320 px.
+\section{The molecular partition function}\label{sec-ch25-partition}
+\keyidea{The partition function $q$, the sum of a molecule's Boltzmann factors, is the number of
+states it effectively reaches; for widely spaced levels it is a short sum that grows from the ground
+degeneracy.}
+Every diatomic molecule has an endless ladder of vibrational levels, yet at room temperature it uses
+only the bottom rungs, and how many depends on the molecule. As Section~\ref{sec-ch15-oscillator}
+found, iodine is the one molecule of Table~\ref{tab-ch15-osc-molecules} whose vibrational step comes
+close to $k_\mathrm{B}T$. Counting the states that each molecule effectively uses turns that
+comparison into a single number per molecule. At \SI{\val{s252-Troom}}{\kelvin} the number is
+\val{s252-qe-n2-q} for nitrogen. All but about one in \val{s252-n2-one-in} nitrogen molecules sit in
+the lowest level, $v=0$, which is what the chapter's opening claimed for the air. For iodine the
+number is \val{s252-qe-i2-q}, about one and a half states. Only \val{s252-i2-v0-pct}\% of its
+molecules are in $v=0$, and the other \val{s252-i2-up-pct}\% are spread over the levels above.
+
+That number is the partition function, and this section shows what it counts. In
+Section~\ref{sec-ch25-boltzmann} we found that the populations of a molecule's states fall exponentially with their energy and that one
+sum over all states turns them into fractions. We give that sum its name and show that it grows from
+the degeneracy of the lowest level toward the total number of states as the temperature rises. We
+then evaluate it for the two motions whose levels lie far apart, the electrons of an atom or
+molecule and the vibration of a bond.
+
+\subsection{The sum that normalizes the populations}
+
+The fraction of molecules in a state is its Boltzmann factor divided by the sum of the Boltzmann
+factors of all states, and that sum is the partition function. In the Boltzmann distribution of
+Section~\ref{sec-ch25-boltzmann}, a state of energy $\varepsilon$ holds a population proportional to
+$\mathrm{e}^{-\beta\varepsilon}$, where $\beta=1/k_\mathrm{B}T$. Proportions become fractions once
+each factor is divided by the total, which runs over every state of the molecule, one term per
+state:
+\[
+  q=\sum_\text{states}\mathrm{e}^{-\beta\varepsilon}.
+\]
+This sum is the \term{partition function}, or in full the \term{molecular partition function},
+because it runs over the states of a single molecule. It is a pure number, since
+$\beta\varepsilon$ is an energy divided by an energy.
+
+States of equal energy contribute equal terms, so the sum is shorter when written over levels. A
+level $i$ made of $g_i$ states, its degeneracy (Section~\ref{sec-ch15-tunneling}), contributes
+$g_i$ identical terms, and
+\begin{align}
+  q&=\sum_{i=0}^{\infty}g_i\,\mathrm{e}^{-\beta\varepsilon_i}\notag\\
+  &=g_0\,\mathrm{e}^{-\beta\varepsilon_0}+g_1\,\mathrm{e}^{-\beta\varepsilon_1}+\cdots,
+  \label{eq-ch25-par-q}
+\end{align}
+where $\varepsilon_i$ is the energy of level $i$ and the levels are numbered upward from the lowest,
+$i=0$. Each level now holds the share
+\begin{equation}
+  \frac{N_i}{N}=\frac{g_i\,\mathrm{e}^{-\beta\varepsilon_i}}{q},
+  \label{eq-ch25-par-pop}
+\end{equation}
+where $N_i$ is the number of molecules in level $i$ and $N$ the number in all levels. The shares add
+up to 1, because the numerators summed over all levels are $q$ itself.
+
+Dividing Eq.~\ref{eq-ch25-par-pop} for level $i$ by the same equation for level $j$ cancels $q$ and
+returns the ratio of Section~\ref{sec-ch25-boltzmann},
+$(g_i/g_j)\,\mathrm{e}^{-\beta(\varepsilon_i-\varepsilon_j)}$, the form that Eq.~\ref{eq-ch22-lig-pop}
+used for the strengths of spectral lines. A ratio tells us how much more populated one level is than
+another, but not whether either of them holds most of the molecules. That answer needs the share of each
+level, and with it $q$, which is why a single number such as \val{s252-qe-n2-q} could stand for
+nitrogen's whole vibrational ladder in the opening paragraph.
+
+\subsection{How many states are within reach}
+
+The value of $q$ depends on where the zero of energy lies, and we place it at the lowest level, so
+that $\varepsilon_0=0$ and the first term of Eq.~\ref{eq-ch25-par-q} is simply $g_0$. Every other
+term is then a degeneracy times a Boltzmann factor smaller than 1. How much smaller depends on how
+the level's energy compares with $k_\mathrm{B}T$.
+
+\begin{mathnote}
+Writing $x=\varepsilon/k_\mathrm{B}T$ for the energy of a level in units of the thermal energy, its
+Boltzmann factor is $\mathrm{e}^{-x}$. For $x\gg1$ the
+factor is tiny, $\mathrm{e}^{-\val{s252-mn-xa}}=\val{s252-mn-ea-m}\times10^{\val{s252-mn-ea-e}}$, so a
+level \val{s252-mn-xa} times $k_\mathrm{B}T$ above the lowest adds almost nothing to $q$. For $x\ll1$,
+Eq.~\ref{eq-ch00-est-exp} with $-x$ in place of $x$ gives $\mathrm{e}^{-x}\approx1-x$, close to 1;
+$\mathrm{e}^{-\val{s252-mn-xb}}=\val{s252-mn-eb}$ against $1-x=\val{s252-mn-lb}$.
+\end{mathnote}
+
+With these two behaviors of the Boltzmann factor, the limits of $q$ at low and high temperature
+follow at once. As $T$ falls toward zero, $x$ grows without limit for
+every level above the lowest, all those terms vanish, and $q\to g_0$. A molecule with a single
+lowest state then has $q=1$, as there is only one state for it to be in. As $T$ grows without limit,
+$x$ falls toward zero for every level, each term approaches its degeneracy $g_i$, and $q$ approaches
+the total number of states. For an atom with two levels this total is finite, $g_0+g_1$. For a
+ladder of levels that never ends it is infinite, so $q$ keeps growing with the temperature. Between
+the two limits $q$ is never smaller than $g_0$, because no term is negative.
+
+The zero of energy is a choice, and moving it changes $q$ but no fraction. Shifting every energy by
+the same amount multiplies every term of Eq.~\ref{eq-ch25-par-q} by one common factor, which then
+cancels between the numerator and the denominator of Eq.~\ref{eq-ch25-par-pop}
+(\ref{prc-ch25-par-zero} works this out for iodine). Only with the zero at the lowest level, however,
+does $q$ start from $g_0$ and read as a count.
+
+Between the limits, the terms of $q$ sort themselves by how each level compares with
+$k_\mathrm{B}T$. Levels far below $k_\mathrm{B}T$ contribute almost their full degeneracy, levels far
+above it contribute almost nothing, and the few levels near $k_\mathrm{B}T$ contribute a part of their
+degeneracy. The partition function is accordingly the number of states that the molecule can
+effectively reach at temperature $T$.
+
+The word ``effectively'' in this reading has a precise meaning, which follows from the share of the
+lowest level. With the zero at the lowest level, Eq.~\ref{eq-ch25-par-pop} gives each lowest state the share $1/q$ of the
+molecules, so $q$ is the number of states that would hold all the molecules if every state were as
+well populated as a lowest one. Iodine's vibrational ladder at \SI{\val{s252-Troom}}{\kelvin}
+shows the bookkeeping. Its lowest level contributes 1, the next \val{s252-qe-i2-y}, the next
+\val{s252-rd-t2} and the one after \val{s252-rd-t3}. The first three terms already add up to
+\val{s252-rd-s3}, and all the rest together bring the total only to \val{s252-qe-i2-q}, the number
+of the opening paragraph.
+
+Where the levels are
+crowded together, as they are for the motion of a whole molecule through its container, a great
+many states lie within reach and $q$ is large (Section~\ref{sec-ch25-transrot}). Here we treat the
+opposite case, levels so widely spaced that the sum has only a few terms that matter. Then $q$ stays
+within a few units of $g_0$, and each term can be inspected on its own.
+
+\subsection{Two levels: the chlorine atom}
+
+A chlorine atom shows the simplest real case, two levels close enough together to share the atoms
+between them in a flame. Its ground configuration ends in $3\mathrm{p}^5$, one electron short of a
+filled subshell, and gives the term ${}^{2}\mathrm{P}$ (Section~\ref{sec-ch18-terms}). Spin--orbit
+coupling splits this term into two levels, ${}^{2}\mathrm{P}_{3/2}$ below and
+${}^{2}\mathrm{P}_{1/2}$ measured $\val{s252-cl-wn}\ \mathrm{cm^{-1}}$ above it. Here $J$ is the atom's total angular momentum
+quantum number of Section~\ref{sec-ch18-terms}, not the rotational quantum number of a molecule.
+Each level consists of $2J+1$ states, so the lower level has $g_0=\val{s252-cl-g0}$ and the upper
+$g_1=\val{s252-cl-g1}$.
+
+With only two levels, the sum of Eq.~\ref{eq-ch25-par-q} has just two terms, and the zero of energy at
+the lower level makes the first of them simply $g_0$. Measured from the lower level, the upper lies at $\Delta\varepsilon=hc\tilde\nu$, where $\tilde\nu$ is the wavenumber of the gap, and
+\begin{equation}
+  q_\mathrm{E}=g_0+g_1\,\mathrm{e}^{-\Delta\varepsilon/k_\mathrm{B}T}.
+  \label{eq-ch25-par-two}
+\end{equation}
+Because these are levels of the atom's electrons, this $q_\mathrm{E}$ is its \term{electronic
+partition function}. It climbs from \val{s252-cl-g0} at low temperature toward \val{s252-cl-gsum}
+(Figure~\ref{fig-ch25-par-two}a). Expressed as a temperature, the gap is
+$\Delta\varepsilon/k_\mathrm{B}=\SI{\val{s252-cl-th}}{\kelvin}$. The climb is steepest at half that
+temperature, near \SI{\val{s252-cl-steep}}{\kelvin}, and $q_\mathrm{E}$ reaches the halfway mark,
+\val{s252-cl-mid}, at \SI{\val{s252-fig1-thalf}}{\kelvin}, where the Boltzmann factor is
+$\frac{1}{2}$.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch25_02_two}{\val{s252-fig1-alt}}{\val{s252-fig1-long}}
+  \caption{The partition function of a chlorine atom climbs from the degeneracy of its ground level
+  toward its total number of states, and the share of atoms in the upper level never passes one
+  third. (a) Electronic partition function $q_\mathrm{E}$ of Eq.~\ref{eq-ch25-par-two} against
+  temperature, with its low- and high-temperature limits, \val{s252-cl-g0} and \val{s252-cl-gsum}, as
+  dashed lines. (b) Percentage of atoms in the upper level ${}^{2}\mathrm{P}_{1/2}$, with the ceiling
+  of one third as a dashed line and room temperature and a measured flame temperature marked (dots
+  and dotted lines). Computed from the measured level energies; the temperature range is chosen to
+  show both limits.}
+  \label{fig-ch25-par-two}
+\end{figure}
+
+The share of atoms in the upper level, Eq.~\ref{eq-ch25-par-pop} with $i=1$, is
+$g_1\mathrm{e}^{-\Delta\varepsilon/k_\mathrm{B}T}/q_\mathrm{E}$. As the Boltzmann factor approaches 1
+at high temperature, the share approaches $g_1/(g_0+g_1)=\val{s252-cl-ceil}$, one third, and never
+passes it (Figure~\ref{fig-ch25-par-two}b). No temperature puts more atoms in the upper level than
+its share of the states. An upper level more populated than the lower, the population inversion
+that a laser needs (Section~\ref{sec-ch23-lasers}), hence cannot be reached by heating and requires
+some other way of feeding the upper level.
+
+\begin{example}{Chlorine atoms at room temperature and in a flame}\label{ex-ch25-par-chlorine}What
+fraction of chlorine atoms is in the upper fine-structure level at \SI{\val{s252-Troom}}{\kelvin} and
+in a methane--air flame at \SI{\val{s252-Tflame}}{\kelvin}, a temperature measured above a flat
+burner, and what is $q_\mathrm{E}$ at each? The gap is $\val{s252-cl-wn5}\ \mathrm{cm^{-1}}$, and the
+degeneracies are $g_0=\val{s252-cl-g0}$ and $g_1=\val{s252-cl-g1}$.
+
+\step{Method} The gap in joules is $\Delta\varepsilon=hc\tilde\nu$, with $c$ in centimeters per
+second. Dividing it by $k_\mathrm{B}T$ gives $x$, and Eq.~\ref{eq-ch25-par-two} gives
+$q_\mathrm{E}=g_0+g_1\mathrm{e}^{-x}$. The fraction in the upper level is
+$g_1\mathrm{e}^{-x}/q_\mathrm{E}$.
+
+\step{Answer} The gap is
+\begin{align*}
+  \Delta\varepsilon&=(\val{s252-h-m}\times10^{-34}\ \mathrm{J\,s})\\
+  &\quad\times(\val{s252-c-m}\times10^{10}\ \mathrm{cm\,s^{-1}})\\
+  &\quad\times(\val{s252-cl-wn5}\ \mathrm{cm^{-1}})\\
+  &=\val{s252-ex-de-m}\times10^{\val{s252-ex-de-e}}\ \mathrm{J}.
+\end{align*}
+At \SI{\val{s252-Troom}}{\kelvin},
+$k_\mathrm{B}T=\val{s252-kT-m}\times10^{\val{s252-kT-e}}\ \mathrm{J}$, so $x=\val{s252-ex-xr}$ and
+$\mathrm{e}^{-x}=\val{s252-ex-yr}$. Then
+$q_\mathrm{E}=\val{s252-cl-g0}+\val{s252-cl-g1}\times\val{s252-ex-yr}$ ${}=\val{s252-ex-qr}$, and
+the upper level holds $\val{s252-ex-gyr}/\val{s252-ex-qr}$, or \val{s252-ex-fr}\% of the atoms.
+
+In the flame the thermal energy is larger in proportion to the temperature,
+$k_\mathrm{B}T=\val{s252-kTf-m}\times10^{\val{s252-kTf-e}}\ \mathrm{J}$, so $x=\val{s252-ex-xf}$ and
+$\mathrm{e}^{-x}=\val{s252-ex-yf}$. Then
+$q_\mathrm{E}=\val{s252-cl-g0}+\val{s252-cl-g1}\times\val{s252-ex-yf}$ ${}=\val{s252-ex-qf}$, and
+the upper level holds $\val{s252-ex-gyf}/\val{s252-ex-qf}$, or \val{s252-ex-ff}\% of the atoms.
+
+At room temperature chlorine atoms sit almost entirely in the lower level, and $q_\mathrm{E}$ barely
+exceeds its degeneracy. In the flame one atom in five is in the upper level. Even so the share stays
+below a third, because the degeneracies set the ceiling. With \val{s252-cl-g0-w} states below and
+\val{s252-cl-g1-w} above, no more than \val{s252-cl-g1-w} of every \val{s252-cl-gsum-w} atoms can be in
+the upper level, and at \SI{\val{s252-Tflame}}{\kelvin} the share has reached \val{s252-ex-share}\% of
+that ceiling.
+
+\vspace{4pt}
+\step{Your turn} The a state of $\mathrm{O_2}$ lies $\val{s252-yt-wn}\ \mathrm{cm^{-1}}$ above the
+ground state X, which has \val{s252-o2-gx-w} states, while the a state has \val{s252-o2-ga-w}. Counting
+only these two electronic states, what fraction of $\mathrm{O_2}$ molecules is in the a state in the
+same flame? [Answer: \val{s252-yt-f}\%]
+\end{example}
+
+\subsection{Electronic states}
+
+For most molecules the electronic partition function is simply the degeneracy of the ground state,
+because the first excited state lies too high to contribute. Excited electronic states usually lie
+electronvolts above the ground state, while $k_\mathrm{B}T$ at \SI{\val{s252-Troom}}{\kelvin} is
+\SI{\val{s252-kT-ev}}{\electronvolt}, or \SI{\val{s252-kT-mev}}{\milli\electronvolt}. Even in the
+chlorine atom, whose fine-structure gap is small, the next configuration starts
+\SI{\val{s252-cl-4s-ev}}{\electronvolt} up. By the Math note, a level hundreds of times
+$k_\mathrm{B}T$ above the ground state adds nothing measurable to $q_\mathrm{E}$. A molecule with
+all its electrons paired, such as nitrogen, has a ground state of total spin zero, and when that
+state is a $\Sigma$ state it is a single state, so that $q_\mathrm{E}=1$.
+
+Oxygen, whose ground state is not a single state, puts the rule to a test with a degeneracy above 1.
+Its ground state X~${}^{3}\Sigma_\mathrm{g}^{-}$ has two unpaired electrons with parallel spins
+(Section~\ref{sec-ch19-diatomics}), a triplet of multiplicity $2S+1=\val{s252-o2-gx}$
+(Section~\ref{sec-ch18-terms}). It accordingly consists of \val{s252-o2-gx-w} states of equal energy and
+contributes \val{s252-o2-gx} to $q_\mathrm{E}$.
+
+The next state, a~${}^{1}\Delta_\mathrm{g}$, consists of \val{s252-o2-ga-w} states, because its
+electrons' orbital motion about the axis can run in either sense (Section~\ref{sec-ch23-transitions}). It lies
+\SI{\val{s252-o2-a-ev}}{\electronvolt} up, \val{s252-o2-xa} times $k_\mathrm{B}T$ at room
+temperature. Its Boltzmann factor is $\mathrm{e}^{-\val{s252-o2-xa}}$
+${}=\val{s252-o2-fa-m}\times10^{\val{s252-o2-fa-e}}$, and its term in $q_\mathrm{E}$, twice that, is
+$\val{s252-o2-term-m}\times10^{\val{s252-o2-term-e}}$. The electronic partition function of oxygen
+at room temperature is therefore \val{s252-o2-gx} plus a correction far below anything measurable, and
+the a state has no share worth counting.
+
+The exceptions are species with a level within a few times $k_\mathrm{B}T$ of the ground state. Nitric
+oxide is one such molecule, and the halogen atoms of the last subsection belong to the same group.
+For them $q_\mathrm{E}$ changes with the temperature, as Figure~\ref{fig-ch25-par-two} showed.
+
+\subsection{An evenly spaced ladder: vibration}
+
+The levels of a harmonic oscillator, counted from $v=0$, form a ladder with equal steps, and its
+partition function is a geometric series. The oscillator's levels lie at $(v+\frac{1}{2})h\nu$
+(Eq.~\ref{eq-ch15-osc-energy}), with $h\nu=hc\tilde\nu_\mathrm{e}$ for a molecule whose harmonic wavenumber is
+$\tilde\nu_\mathrm{e}$ (Section~\ref{sec-ch22-vibration}). With the zero of energy at the lowest
+level, the zero-point energy $\frac{1}{2}h\nu$ drops out of $q$, and level $v$ lies at
+$\varepsilon_v=vhc\tilde\nu_\mathrm{e}$. Each level of a diatomic vibration has a single state. The
+size of one step, expressed as a temperature, defines the \term{characteristic vibrational
+temperature} (or vibrational temperature),
+\begin{equation}
+  \Theta_\mathrm{V}=\frac{hc\tilde\nu_\mathrm{e}}{k_\mathrm{B}},
+  \label{eq-ch25-par-thetav}
+\end{equation}
+which plays the role that the Einstein temperature $\Theta_\mathrm{E}$ played for a solid
+(Section~\ref{sec-ch13-discrete}). The combination $hc/k_\mathrm{B}$ is
+\SI{\val{s252-c2}}{\kelvin\centi\metre}, given here to six figures because we want $\Theta_\mathrm{V}$
+to four. With $x=\Theta_\mathrm{V}/T$, the Boltzmann factor of level $v$ is $\mathrm{e}^{-vx}$, and
+Eq.~\ref{eq-ch25-par-q} becomes $q=1+\mathrm{e}^{-x}+\mathrm{e}^{-2x}+\cdots$, a sum in which each
+term is $\mathrm{e}^{-x}$ times the one before.
+
+\begin{mathnote}
+A geometric series $S=1+y+y^2+\cdots$ with $0<y<1$ has a finite sum. Multiplying it by $y$ gives
+$yS=y+y^2+y^3+\cdots$, the same series without its first term, so $S-yS=1$ and $S=1/(1-y)$.
+\end{mathnote}
+
+With $y=\mathrm{e}^{-x}$ the sum is the \term{vibrational partition function},
+\begin{equation}
+  q_\mathrm{V}=\frac{1}{1-\mathrm{e}^{-\Theta_\mathrm{V}/T}},
+  \label{eq-ch25-par-vib}
+\end{equation}
+the same sum that gave the oscillator's mean energy, Eq.~\ref{eq-ch13-pho-mean}, in
+\ref{chl-ch13-pho-mean}, now with a name. By Eq.~\ref{eq-ch25-par-pop}, level $v$ holds the share
+$(1-\mathrm{e}^{-x})\,\mathrm{e}^{-vx}$, so the populations fall by the same factor $\mathrm{e}^{-x}$
+from each level to the next. For $T\ll\Theta_\mathrm{V}$ the factor is tiny and $q_\mathrm{V}\to1$.
+For $T\gg\Theta_\mathrm{V}$ the Math note on $\mathrm{e}^{-x}$ gives $1-\mathrm{e}^{-x}\approx x$, so
+$q_\mathrm{V}\approx T/\Theta_\mathrm{V}$, the number of steps of size $k_\mathrm{B}\Theta_\mathrm{V}$
+that fit into $k_\mathrm{B}T$. Because the share of $v=0$ is $1-\mathrm{e}^{-x}$, the fraction of
+molecules above the lowest level is $\mathrm{e}^{-x}$ itself, the Boltzmann factor of a single step.
+
+\begin{quick}
+For $\mathrm{N_2}$, $\Theta_\mathrm{V}=\SI{\val{s252-qe-n2-th}}{\kelvin}$, so at
+\SI{\val{s252-Troom}}{\kelvin}, $x=\val{s252-qe-n2-x}$,
+$\mathrm{e}^{-x}=\val{s252-qe-n2-y-m}\times10^{\val{s252-qe-n2-y-e}}$ and
+$q_\mathrm{V}=\val{s252-qe-n2-q}$. For $\mathrm{I_2}$, $\Theta_\mathrm{V}=\SI{\val{s252-qe-i2-th}}{\kelvin}$,
+so $x=\val{s252-qe-i2-x}$, $\mathrm{e}^{-x}=\val{s252-qe-i2-y}$ and
+$q_\mathrm{V}=1/(1-\val{s252-qe-i2-y})=\val{s252-qe-i2-q}$.
+\end{quick}
+
+These are the two numbers of the opening paragraph, and the values of $x$ are the ratios
+$h\nu/k_\mathrm{B}T$ of Table~\ref{tab-ch15-osc-molecules}. Nitrogen, whose $\Theta_\mathrm{V}$ is
+\val{s252-qe-n2-x} times the temperature, sits deep in the low-temperature limit. Iodine, with $T$
+just below $\Theta_\mathrm{V}$, sits between the two limits, and the populations show the difference
+(Figure~\ref{fig-ch25-par-ladder}). In iodine the bars fall by the factor \val{s252-qe-i2-y} from each level to the next,
+while in nitrogen everything above $v=0$ is too small to draw. The higher a molecule's vibrational
+frequency, the fewer levels it uses at a given temperature.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch25_02_ladder}{\val{s252-fig2-alt}}{\val{s252-fig2-long}}
+  \caption{A low vibrational frequency spreads molecules over many levels. Fraction of molecules in
+  each vibrational level $v$ at \SI{\val{s252-Troom}}{\kelvin}, on the same vertical scale, for (a)
+  nitrogen, $\Theta_\mathrm{V}=\SI{\val{s252-qe-n2-th}}{\kelvin}$, where the bar at $v=1$ holds only
+  $\val{s252-qe-n2-y-m}\times10^{\val{s252-qe-n2-y-e}}$ and is too short to see, and (b) iodine,
+  $\Theta_\mathrm{V}=\SI{\val{s252-qe-i2-th}}{\kelvin}$. Computed for harmonic oscillators from the
+  measured harmonic wavenumbers.}
+  \label{fig-ch25-par-ladder}
+\end{figure}
+
+The same comparison for seven molecules, at room temperature and in the flame of the Worked
+example, fills Table~\ref{tab-ch25-par-thetav}. At room temperature only the three halogens have a
+$q_\mathrm{V}$ noticeably above 1, from \val{s252-tab-f2-qr} for fluorine to \val{s252-tab-i2-qr} for
+iodine, and in chlorine \val{s252-tab-cl2-pct}\% of the molecules have left $v=0$. At
+\SI{\val{s252-Tflame}}{\kelvin} every molecule reaches excited levels. Iodine, now at
+\val{s252-tab-i2-hiT} times its $\Theta_\mathrm{V}$, has $q_\mathrm{V}=\val{s252-tab-i2-qf}$, about
+half a unit above the high-temperature estimate $T/\Theta_\mathrm{V}=\val{s252-tab-i2-hiT}$. These
+values treat every bond as harmonic. Real ladders narrow as $v$ rises (Eq.~\ref{eq-ch22-vib-anh}),
+which adds a little to $q_\mathrm{V}$ at high temperature. For nitrogen at
+\SI{\val{s252-Tflame}}{\kelvin}, the anharmonic levels give \val{s252-anh-n2} against the harmonic
+\val{s252-tab-n2-qf}.
+
+\begin{table}[!tb]
+  \centering
+  \caption{Only molecules whose vibrational temperature is not far above room temperature use more
+  than one vibrational state at \SI{\val{s252-Troom}}{\kelvin}, while in a flame every molecule
+  reaches its excited levels. Harmonic wavenumber $\tilde\nu_\mathrm{e}$ (measured), characteristic
+  vibrational temperature $\Theta_\mathrm{V}$ and vibrational partition function $q_\mathrm{V}$ at
+  room temperature and at a measured flame temperature. The ratios $\Theta_\mathrm{V}/T$ at room
+  temperature are those of Table~\ref{tab-ch15-osc-molecules}.}
+  \label{tab-ch25-par-thetav}
+  \tablefont
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    Molecule & $\tilde\nu_\mathrm{e}/\mathrm{cm^{-1}}$ & $\Theta_\mathrm{V}$/K
+      & $q_\mathrm{V}$ at \SI{\val{s252-Troom}}{\kelvin} & $q_\mathrm{V}$ at \SI{\val{s252-Tflame}}{\kelvin}\\
+    \midrule
+    HF & \val{s252-tab-hf-wn} & \val{s252-tab-hf-th} & \val{s252-tab-hf-qr} & \val{s252-tab-hf-qf}\\
+    HCl & \val{s252-tab-hcl-wn} & \val{s252-tab-hcl-th} & \val{s252-tab-hcl-qr} & \val{s252-tab-hcl-qf}\\
+    N$_2$ & \val{s252-tab-n2-wn} & \val{s252-tab-n2-th} & \val{s252-tab-n2-qr} & \val{s252-tab-n2-qf}\\
+    CO & \val{s252-tab-co-wn} & \val{s252-tab-co-th} & \val{s252-tab-co-qr} & \val{s252-tab-co-qf}\\
+    F$_2$ & \val{s252-tab-f2-wn} & \val{s252-tab-f2-th} & \val{s252-tab-f2-qr} & \val{s252-tab-f2-qf}\\
+    Cl$_2$ & \val{s252-tab-cl2-wn} & \val{s252-tab-cl2-th} & \val{s252-tab-cl2-qr} & \val{s252-tab-cl2-qf}\\
+    I$_2$ & \val{s252-tab-i2-wn} & \val{s252-tab-i2-th} & \val{s252-tab-i2-qr} & \val{s252-tab-i2-qf}\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{Computed for harmonic oscillators with Eq.~\ref{eq-ch25-par-thetav} and
+  Eq.~\ref{eq-ch25-par-vib}; the most common isotopic form of each molecule.}
+\end{table}
+
+A polyatomic molecule vibrates in several normal modes, and in the harmonic picture of
+Section~\ref{sec-ch22-normalmodes} the modes are independent. A state of the molecule is then one
+choice of level for each mode, and its energy is the sum of the energies of the modes. Its Boltzmann
+factor is then the product of one factor per mode, and the sum over all choices, by the
+multiplication rule of Section~\ref{sec-ch04-spontaneous}, is the product of the sums. The
+vibrational partition function of a polyatomic molecule is accordingly one factor
+$1/(1-\mathrm{e}^{-\Theta_\mathrm{V}/T})$ for each normal mode (Eq.~\ref{eq-ch22-nor-count} gives
+their number). Water has \val{s252-h2o-n} modes, and even its lowest, the bend at
+$\val{s252-h2o-bend}\ \mathrm{cm^{-1}}$, gives a factor of only \val{s252-h2o-fbend} at
+\SI{\val{s252-Troom}}{\kelvin}, so that water vapor, like nitrogen, sits almost entirely in its
+vibrational ground state, with $q_\mathrm{V}=\val{s252-h2o-q}$. A mode that is doubly degenerate,
+such as the bend of carbon dioxide, contributes its factor twice (\ref{prc-ch25-par-co2}).
+
+\begin{misconception}
+\textit{Some students expect the partition function to count all the states a molecule has.}
+It counts only the states within reach of $k_\mathrm{B}T$, each weighted by its Boltzmann factor, and
+it accordingly changes with the temperature. The vibrational ladder of nitrogen has infinitely many
+states, yet at room temperature its $q_\mathrm{V}$ is \val{s252-qe-n2-q}, barely above 1. The total
+number of states is only the limit that $q$ approaches as the temperature grows without bound.
+\end{misconception}

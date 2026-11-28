@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Checker flags for one section",
+  "type": "object",
+  "required": ["checker", "section", "flags"],
+  "properties": {
+    "checker": {"enum": ["science", "numbers", "style", "pedagogy", "build", "chapter"]},
+    "section": {"type": "string", "description": "for example 2.2"},
+    "rule_hashes": {"type": "object", "description": "SHA-256 of each rule and role file read"},
+    "flags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "category", "severity", "file", "quote", "problem"],
+        "properties": {
+          "id": {"type": "string", "description": "checker initial + number, for example S3"},
+          "category": {"enum": ["science", "numbers", "units", "notation", "voice", "style",
+                                 "us-english", "originality", "pedagogy", "math-scaffold",
+                                 "accessibility", "build"]},
+          "severity": {"enum": ["error", "should-fix", "suggestion"]},
+          "file": {"type": "string"},
+          "line": {"type": "integer"},
+          "quote": {"type": "string", "description": "the exact text concerned"},
+          "problem": {"type": "string", "description": "what is wrong, in one or two sentences"},
+          "rule": {"type": "string", "description": "the rule broken, for example style_guide.md §7a"},
+          "suggested_fix": {"type": "string"},
+          "confidence": {"enum": ["high", "medium", "low"]}
+        }
+      }
+    }
+  }
+}

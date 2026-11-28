@@ -1,0 +1,129 @@
+{
+  "checker": "build",
+  "section": "19.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch19/19-02/packet.md": "0b3743e9a5236ca1ddc5c6fcbb4b2a057fe3d6edbaffe1b99be11f48b3b70d3f",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "build_summary": "Print: book_print.pdf (11/14 23:54) is newer than every section source (latest ch19_02_solutions.tex 23:52); not rebuilt. veraPDF 1.30.4 --flavour ua2 on it: PASS. column_gaps.py --pages 15-23: 0 columns with a gap over 10%. No box title alone at a column foot (pages 15-23 inspected). HTML rebuilt once with the T1 preamble (4 min; LaTeXML 'Conversion complete: No obvious problems'; postprocess: Ch19.S2 h1 1, box titles 3, leftovers 0). axe-core 4.14, FILTER /^(Ch19\\.S2|Ch19|Ch19\\.Sx\\d+|Chx\\d+(\\.Sx\\d+)?|idx)\\.html$/: 19 pages, 76 runs, 0 violations; only Chx1.html (known) wider than 320 px; no <math> element on Ch19.S2, Ch19.Sx1, Ch19.Sx2 or Chx4.Sx1 wider than 320 px or past the right edge (details open). si_comma_check.py: 0 hits. No \\boldsymbol, \\bm, \\mathbf or Unicode math-bold letters. HTML text and alt texts: no OT1 artifacts (no inverted marks or em dashes for | < > \"), curly quotes correct in C19.1. Every split display checked against its source: no factor lost. The 2 x 2 determinant reaches MathML as an mtable between | fences.",
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s192/src/ch19_02_practice.tex",
+      "line": 61,
+      "quote": "the curvature $\\mathrm{d}^2V_+/\\mathrm{d}R^2$ there",
+      "problem": "The inline fraction reaches MathML as (d²V₊/d)·R²: <mrow><mrow><msup>d 2</msup><mo>⁢</mo><msub>V +</msub></mrow><mo>/</mo><mi>d</mi></mrow><mo>⁢</mo><msup>R 2</msup> (html/Ch19.Sx2.html). A screen reader announces the denominator as d alone, then times R squared.",
+      "rule": "orchestrator brief (inline fractions like e/2m); figures_and_accessibility.md §7",
+      "suggested_fix": "Write $\\mathrm{d}^2V_+/(\\mathrm{d}R^2)$ or $\\frac{\\mathrm{d}^2V_+}{\\mathrm{d}R^2}$, or say \"the second derivative of V+ with respect to R\".",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s192/compute/ch19/ch19_02.py",
+      "line": 334,
+      "quote": "ax.annotate(\"large-basis calculation\", xy=(R_db_pm, -De_best), xytext=(150, -3.05), fontsize=8,",
+      "problem": "In Figure 19.1 (PDF and SVG) the label \"large-basis calculation\" sits on the bottom axis: the inward ticks at 150, 200, 250 and 300 pm run through its letters (rendered at 600 dpi: ticks cross the l, s, l and n).",
+      "rule": "figures_and_accessibility.md §3 (labels must not overlap curves, each other or the axes); checker_build.md",
+      "suggested_fix": "Raise the label (for example xytext y = -2.75, with ylim lowered a little) or move it right of the point above the axis ticks, then render and look again.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s192/compute/ch19/ch19_02.py",
+      "line": 403,
+      "quote": "ax.text(-240, 0.315, panel, fontsize=8, ha=\"left\", va=\"top\", fontweight=\"bold\")",
+      "problem": "In Figure 19.2 (PDF and SVG) the panel labels (a) and (b) touch the y-axis tick at 0.3, so each reads as \"-(a)\" / \"-(b)\".",
+      "rule": "figures_and_accessibility.md §3 (labels must not overlap the axes)",
+      "suggested_fix": "Move the panel labels right (x = -232) or slightly below the 0.3 tick, then render and look again.",
+      "confidence": "high"
+    },
+    {
+      "id": "B4",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s192/compute/ch19/ch19_02.py",
+      "line": 363,
+      "quote": "Graph of energy against internuclear distance: the bonding curve dips into a shallow well near 132 pm, while the antibonding curve lies above zero everywhere and climbs steeply at short distance.",
+      "problem": "Both alt texts exceed the limit of about 150 characters: Figure 19.1 has 195 characters, Figure 19.2 (s192-f2-alt, line 448) has 172. The long descriptions already carry the detail.",
+      "rule": "figures_and_accessibility.md §5 (alt text at most about 150 characters)",
+      "suggested_fix": "For example: \"Graph of energy against internuclear distance: the bonding curve has a shallow well, the antibonding curve none.\" and \"Two graphs of electron density along the bond axis: bonding density gathers between the nuclei, antibonding density vanishes at the midpoint.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "B5",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s192/compute/ch19/ch19_02.py",
+      "line": 427,
+      "quote": "w.writerow([\"Position/pm\", \"Bonding density/a0^-3\", \"Antibonding density/a0^-3\",",
+      "problem": "The CSV header becomes the column headers of the HTML data table for Figure 19.2, which print and are read aloud as \"a0^-3\" (caret notation). The book's other CSVs write units with Unicode superscripts (mol kg⁻¹, nm⁻¹).",
+      "rule": "figures_and_accessibility.md §5 (literal Unicode, no TeX or ASCII shortcuts); consistency with book/figures/*.csv",
+      "suggested_fix": "Use \"Bonding density/a₀⁻³\" (and the same for the other two columns).",
+      "confidence": "high"
+    },
+    {
+      "id": "B6",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s192/src/ch19_02.tex",
+      "line": 431,
+      "quote": "D_0(H2+) = 4.478 eV + 13.598 eV − 15.426 eV = 2.651 eV",
+      "problem": "Outside my categories. The printed inputs give 4.478 + 13.598 − 15.426 = 2.650 eV, not the printed 2.651 eV (the script adds the unrounded D0(H2) and IE(H)). Printed results must follow from printed inputs.",
+      "rule": "checker_common_v4.md numbers role (printed results follow from printed inputs); formatting.md §7",
+      "suggested_fix": "Print the inputs with one more digit in this display (4.4782 eV, 13.5984 eV), or note in the sentence that the sum uses unrounded values; the numbers checker should decide.",
+      "confidence": "high"
+    },
+    {
+      "id": "B7",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s192/src/ch19_02.tex",
+      "line": 329,
+      "quote": "An electron in the bonding orbital is better off than in a hydrogen atom far from the proton, by \\SI{\\val{s192-ex-Vp-ev}}{\\electronvolt} at this distance",
+      "problem": "Outside my categories. The key s192-ex-Vp-ev is signed, so the text prints \"better off ... by −1.46 eV\", which says the electron is worse off. The next sentence (\"worse off by 9.23 eV\") uses a positive value correctly.",
+      "rule": "style_guide.md §4 (claims with a number must state it correctly)",
+      "suggested_fix": "Use a magnitude key (for example s192-ex-Vp-ev-abs = 1.46) in this sentence.",
+      "confidence": "high"
+    },
+    {
+      "id": "B8",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s192/src/ch19_02.tex",
+      "line": 174,
+      "quote": "Setting $\\partial E/\\partial c_\\mathrm{A}=0$ removes the first term.",
+      "problem": "LaTeXML parses the inline derivative as ∂ applied to (E/∂c_A): <mo>∂</mo><mrow><mi>E</mi><mo>/</mo><mrow><mo>∂</mo><msub>c A</msub></mrow></mrow>. The denominator is grouped correctly, so the spoken order is right, but the tree is not a derivative.",
+      "rule": "orchestrator brief (inline fractions in MathML)",
+      "suggested_fix": "Optional: $(\\partial E/\\partial c_\\mathrm{A})=0$ or \\frac in the display just above; or leave as is.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B9",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s192/src/ch19_opener.tex",
+      "line": 5,
+      "quote": "Overfull \\hbox (95.22734pt too wide) in paragraph at lines 5--5",
+      "problem": "Not this section's file (the orchestrator's opener stub), but it shows on the section's first printed page: the chapter title band is cut off at \"Chemical bonding: valence-bond and molecular-orb\" (book_print.pdf page 9). The Chapter 20 opener has the same overfull box (26.7 pt).",
+      "rule": "formatting.md §3 (opener title band)",
+      "suggested_fix": "For the chapter editor: let the long title wrap in the band, or shorten it.",
+      "confidence": "high"
+    }
+  ]
+}

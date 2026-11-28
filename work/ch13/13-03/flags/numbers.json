@@ -1,0 +1,136 @@
+{
+  "checker": "numbers",
+  "section": "13.3",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "65d0986ccb1a77c7dd8999b41d99dee633aab5881d597dca7c5fb96fbf9650bf",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch13/13-03/packet.md": "2b0940f383cc95e21e53fb91b0db9219643cd1b6cb35987f0223dd3fdfb28daa",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s133/src/ch13_03.tex",
+      "line": 385,
+      "quote": "The graphite curve stays within \\val{s133-gr-dev}\\% from room temperature to \\SI{\\val{s133-T1000}}{\\kelvin}",
+      "problem": "Prints \"within 10%\", but the model departs from the JANAF row at 500 K by 10.2% (Einstein 0.6459 x 3R = 16.11 against 14.623 J K-1 mol-1). The key is sig(10.17, 2) = \"10\", so rounding turns the maximum into a bound that the 500 K point violates.",
+      "rule": "agents/checker_numbers.md (printed results must follow from the inputs)",
+      "suggested_fix": "Round the bound up (ceil to whole percent: \"within 11%\"), or print \"by at most about 10%\".",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s133/src/ch13_03.tex",
+      "line": 128,
+      "quote": "listed in the source table as \\val{s133-ncomp-w} components less than \\SI{\\val{s133-fs-max}}{\\nano\\metre} apart",
+      "problem": "Prints \"less than 0.014 nm apart\", but the H-alpha components span 6562.8518 - 6562.7110 = 0.1408 A = 0.01408 nm, which is more than 0.014 nm. sig(fs, 2) rounds the maximum down and the text turns it into an upper bound.",
+      "rule": "agents/checker_numbers.md",
+      "suggested_fix": "Write \"at most \\val{s133-fs-max} nm apart\" or \"within 0.015 nm\" (round the bound up in the script).",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s133/src/ch13_03.tex",
+      "line": 386,
+      "quote": "over a range in which the heat capacity nearly triples",
+      "problem": "Graphite's Cp,m goes from 8.517 (298.15 K) to 21.610 J K-1 mol-1 (1000 K), a factor of 2.54, closer to 2.5 than to 3. This claim in words carries no \\val and overstates the number.",
+      "rule": "spec/style_guide.md §4 (claims carry the number); CLAUDE.md hard rule 1",
+      "suggested_fix": "\"in which the heat capacity rises by a factor of \\val{...}\" (2.5, from the script), or \"more than doubles\".",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s133/src/ch13_03_solutions.tex",
+      "line": 97,
+      "quote": "the line for $n=3$ has $\\tilde\\nu=10^{7}/\\val{s133-h3-meas}\\ \\mathrm{cm^{-1}}$ ${}=\\SI{\\val{s133-c3-wn3}}{\\per\\centi\\metre}$",
+      "problem": "C13.3 asks for \"the wavenumbers of the hydrogen lines\" and the solution gives 15237.3 and 20570.4 cm-1 to 0.1 cm-1, computed from air wavelengths. The actual (vacuum) wavenumbers are 15233.1 and 20564.6 cm-1, so the printed values are off by 4-6 cm-1 in the fifth figure. This is registry finding N1 (nu~ = 1/lambda needs the vacuum wavelength), and P13.2(c) teaches that rule in the same set. The difference 5333.1 cm-1 and the 1875 nm prediction are then air-like values (vacuum: 5331.6 cm-1, 1875.6 nm, which rounds to 1876 nm at the printed four figures).",
+      "rule": "work/ch13/flags_registry.json N1; packet §2 (air and vacuum wavelengths)",
+      "suggested_fix": "Say in the item or the solution that 1/lambda of an air wavelength is used, as in the fitted formula, and is about 0.03% larger than the true wavenumber. Alternatively print the wavenumbers and the difference to four figures (15240, 20570, 5333 cm-1) and the wavelength to three (1.88 um), where air and vacuum agree.",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s133/src/ch13_03.tex",
+      "line": 152,
+      "quote": "The constant in front, $4/\\lambda_\\infty=\\val{s133-c4-m}\\times10^{\\val{s133-c4-e}}\\ \\mathrm{cm^{-1}}$, is the only number in the formula. It turns out to be a constant of nature",
+      "problem": "The text calls 1.09709e5 cm-1, printed to six figures, a constant of nature. It is an air value: converted to vacuum it is 1.09678e5 cm-1, hydrogen's actual constant. When 17.1 explains it, the student meets a 0.03% (fourth-figure) gap that is accounted for only by the air remark two paragraphs earlier, which speaks of lambda_inf and not of this wavenumber.",
+      "rule": "work/ch13/flags_registry.json N1",
+      "suggested_fix": "Print the constant to four figures (1.097e5 cm-1, the same for air and vacuum; mant_exp(const4, 4)), or add \"(an air value)\" here. C13.3's \"the same to the figures given\" still holds.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s133/src/ch13_03.tex",
+      "line": 364,
+      "quote": "The fit gives $\\Theta_\\mathrm{E}=\\SI{\\val{s133-th-cu}}{\\kelvin}$ for copper and \\SI{\\val{s133-th-gr}}{\\kelvin} for graphite. We round both to the nearest \\SI{\\val{s133-th-round}}{\\kelvin}",
+      "problem": "The values printed as what \"the fit gives\" are already rounded (fit 229.9 and 1165.8 K), so the next sentence's \"we round both\" reads as if rounding came after them. The numbers themselves are right, and every later result uses the rounded 230 and 1170 K, as it should.",
+      "suggested_fix": "\"The fit, rounded to the nearest 10 K because ..., gives Theta_E = 230 K for copper and 1170 K for graphite.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s133/compute/ch13/ch13_03.py",
+      "line": 437,
+      "quote": "P6_TH = 50.0",
+      "problem": "P13.6's Einstein temperature for lead is typed in the script, and the solution says the model value is \"the same as lead's measured 0.979\". So 50 K is in effect a one-point fit to lead's 100 K row that was done by hand (ein(50, 100) = 0.9794 against 0.9793).",
+      "rule": "CLAUDE.md hard rule 1",
+      "suggested_fix": "Compute it in the script: solve ein(theta, 100) = Cp(100 K)/3R for lead, round to 10 K, assert 50. Or present 50 K in the item as an assumed trial value.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s133/src/ch13_03.tex",
+      "line": 351,
+      "quote": "$\\val{s133-mn-e20-m}\\times10^{\\val{s133-mn-e20-e}}$ for a step twenty times $k_\\mathrm{B}T$",
+      "problem": "Math note 2 prints e^-5 and e^-10 to two figures (6.7e-3, 4.5e-5) but e^-20 to one (2e-9; the exact value is 2.06e-9), because the script uses mant_exp(..., 1) for x = 20. These are exact values, so the uneven precision has no reason.",
+      "suggested_fix": "Use two figures for all three (2.1e-9) or one for all three.",
+      "confidence": "high"
+    },
+    {
+      "id": "N9",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s133/src/ch13_03.tex",
+      "line": 116,
+      "quote": "Measured $\\lambda$/nm",
+      "problem": "The measured column mixes 3, 4 and 5 decimals (656.28518, 434.0462, 410.174), while formatting.md §8 asks for consistent precision within a column. NIST's decimals are reproduced correctly (N8, checked on the NIST page 2026-11-14). Rounding every measured value to 0.001 nm (pm, the unit of the Difference column) leaves all seven differences unchanged (5, 3, -2, -1, -2, -2, -2 pm).",
+      "rule": "spec/formatting.md §8",
+      "suggested_fix": "Editor's choice between N8 (NIST's printed decimals) and §8. If §8 wins, print the measured column to three decimals in nm.",
+      "confidence": "low"
+    },
+    {
+      "id": "N10",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s133/src/ch13_03_solutions.tex",
+      "line": 24,
+      "quote": "$RT=\\SI{\\val{s133-p3-RT}}{\\kilo\\joule\\per\\mole}$",
+      "problem": "RT at 298.15 K prints as 2.48 kJ/mol. Section 0.1, which P13.3 cites, prints it as 2.479 kJ/mol (s01-RT), as do 3.3, 5.3, 7.2, 8.1–8.3; several other chapters print 2.48. Three figures match the 182 kJ/mol here, so this is a consistency point only.",
+      "suggested_fix": "Optional: print 2.479 to match 0.1; the ratio stays 73.",
+      "confidence": "low"
+    }
+  ]
+}

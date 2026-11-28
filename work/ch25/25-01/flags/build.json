@@ -1,0 +1,56 @@
+{
+  "checker": "build",
+  "section": "25.1",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "ce643c2e2a1f3d7fb138af2f83e542e657ff2ce9bf6ff0e6479558d3bc666009",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch25/25-01/packet.md": "804c016a9ee7df6cd79618ea91c666257fce33dc085d22eecb1b057c7549cf14",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d",
+    "work/prompts/writer_part5_2026-11-15.md": "85cbd8b2bba39e23f0e170ed1904178f6b95d2f621bc16ccd1cf471aa254f639"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "notation",
+      "severity": "should-fix",
+      "file": "sandboxes/s251/src/ch25_01.tex",
+      "line": 261,
+      "quote": "\\subsection{Where the 1/T comes from}",
+      "problem": "The temperature symbol in the subsection heading is plain text, so T prints upright in both editions (print p. 5, HTML heading \"Where the 1/T comes from\"), while the body text two lines below sets 1/T in italic math. Quantity symbols are italic.",
+      "rule": "formatting.md §6 (quantity symbols italic); notation.md §1",
+      "suggested_fix": "\\subsection{Where the \\texorpdfstring{$1/T$}{1/T} comes from}, as ch00_01, ch13_02 and ch16_03 do in their headings.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s251/src/ch25_01.tex",
+      "line": 240,
+      "quote": "The surroundings' count is therefore multiplied by\n$\\exp(\\Delta S_\\mathrm{sur}/k_\\mathrm{B})=\\exp(-\\Delta\\varepsilon/k_\\mathrm{B}T)$, and",
+      "problem": "The long inline chain cannot break, so in print the line before it is stretched with wide gaps (Derivation 25.1, print p. 5, right column). Log: \"Underfull \\hbox (badness 10000) in paragraph at lines 240--244 ... The sur-round-ings' count is there-fore mul-ti-plied by\".",
+      "rule": "formatting.md (reflow: long inline chains split at relation signs)",
+      "suggested_fix": "Split the chain at the relation sign ($\\exp(\\Delta S_\\mathrm{sur}/k_\\mathrm{B})$ ${}=\\exp(-\\Delta\\varepsilon/k_\\mathrm{B}T)$), or set it as a short unnumbered display.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s251/compute/ch25/ch25_01.py",
+      "quote": "on a vertical axis from 0 to 136",
+      "problem": "The long description of Figure 25.1 (key s251-fig2-long) gives the axis range as 0 to 136, the plot's upper limit, but the axis ticks a sighted reader sees run from 0 to 120 (checked in the PDF and in the SVG in Chrome). Figure 25.2's description similarly says 0 to 1.1 where the ticks end at 1.0. Minor; the key values themselves are right.",
+      "rule": "figures_and_accessibility.md §5 (the axes and their ranges as a sighted reader takes them)",
+      "suggested_fix": "Say \"from 0 to 120\" (and \"from 0 to 1.0\" for Figure 25.2), or round the y limit to a tick.",
+      "confidence": "medium"
+    }
+  ]
+}

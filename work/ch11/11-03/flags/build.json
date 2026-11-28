@@ -1,0 +1,62 @@
+{
+ "checker": "build",
+ "section": "11.3",
+ "rule_hashes": {
+  "CLAUDE.md": "ea0805eddd3ecad8",
+  "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2",
+  "spec/formatting.md": "8c8d3294f5bd2eb1",
+  "spec/notation.md": "65d0986ccb1a77c7",
+  "spec/style_guide.md": "4c262089ffeca856",
+  "spec/voice_textbook.md": "2148fd21c49a01c9",
+  "agents/README.md": "fad347ab1f9884be",
+  "agents/checker_build.md": "366e13353647409f",
+  "agents/flag_schema.json": "68668c2407e70d56"
+ },
+ "flags": [
+  {
+   "id": "B1",
+   "category": "accessibility",
+   "severity": "should-fix",
+   "file": "src/ch11_03.tex",
+   "line": 361,
+   "quote": "\\begin{tabular}{@{}llp{0.38\\textwidth}p{0.3\\textwidth}@{}}",
+   "problem": "At 320 px the FKN table (Table 11.2) does not reflow. It is 549 px wide inside a 298 px scroll region (scrollWidth 576, clientWidth 298). Each reaction is one unbreakable inline math piece, so the Reaction column takes 362 px and squeezes 'What it does' to 83 px. Rows grow up to 198 px tall (R6), and a phone reader must scroll sideways in every row to read a step and its role. The page itself does not overflow, and axe passes. At 1000 px the table fits (792 px, rows 30 to 55 px).",
+   "rule": "formatting.md 'Equations must reflow at 320 px' (split long inline chains at relation signs); packet §9 (the FKN table must reflow; long reaction equations in cells may need to wrap)",
+   "suggested_fix": "Split each reaction cell into two math pieces at the arrow, for example $\\mathrm{Br^-}+\\mathrm{BrO_3^-}+2\\,\\mathrm{H^+}$ ${}\\rightleftharpoons\\mathrm{HOBr}+\\mathrm{HBrO_2}$, so that the cell can wrap at 320 px. Check the result again at 320 px.",
+   "confidence": "medium"
+  },
+  {
+   "id": "B2",
+   "category": "accessibility",
+   "severity": "suggestion",
+   "file": "compute/ch11/ch11_03.py",
+   "quote": "Panel (b), Brusselator with [A] = 1 and [B] = 3, ... a dashed one starts below the loop at [X] = 2.5, [Y] = 0.2. Within one turn both join the dotted limit cycle",
+   "problem": "The phase-plane long description gives the direction of travel for panel (a) (counterclockwise) but not for panel (b). It also does not say that the outside start moves inward, or what shape the loop has. A reader without sight cannot connect it to the text's tour of the loop ('left edge ... long diagonal edge ... bottom edge'). Otherwise the description is accurate against the rendered figure: the axis ranges, starts, steady states, the outer Lotka–Volterra cycle reaching [Y] = 3.2, and the limit-cycle ranges 0.37–3.8 and 0.85–4.7 all match.",
+   "rule": "figures_and_accessibility.md §5 (each curve and its trend)",
+   "suggested_fix": "Add a clause to s113-f1-long: the limit cycle is run clockwise, rising slowly along its left side at low [X] and falling fast along the long diagonal; the outside start moves inward onto it.",
+   "confidence": "medium"
+  },
+  {
+   "id": "B3",
+   "category": "accessibility",
+   "severity": "suggestion",
+   "file": "figures/ch11_03_cycles.csv",
+   "quote": "Panel,Curve,Scaled time,[X],[Y] / a,\"cycle through [X] = 1.5, [Y] = 1\",,1.500,1.000",
+   "problem": "In the HTML data table the first CSV column becomes the row header (th scope=row). Here that column is 'Panel', so a screen reader announces 'a' or 'b' as the header of all 143 rows. The informative label, the curve name, sits in an ordinary cell. The 48 panel (a) rows also leave 'Scaled time' empty, and nothing says why: the curves are level curves and have no time.",
+   "rule": "figures_and_accessibility.md §5 (data table for the long description)",
+   "suggested_fix": "Put 'Curve' first (for example 'Curve' with values such as '(a) cycle through [X] = 1.5'), and either drop 'Scaled time' for panel (a) or explain in the long description that the Lotka–Volterra points carry no time.",
+   "confidence": "medium"
+  },
+  {
+   "id": "B4",
+   "category": "build",
+   "severity": "suggestion",
+   "file": "figures/ch11_03_cycles.pdf",
+   "quote": "steady / state (panel a label)",
+   "problem": "In Figure 11.1a the two-line label 'steady state' fills the inside of the smallest Lotka–Volterra cycle. The top of 'steady' almost touches the garnet curve and its arrowhead at [Y] ≈ 1.5, so the label is cramped in both the PDF and the SVG. No other label touches a curve. Panel (b) and Figure 11.2 are clean.",
+   "rule": "figures_and_accessibility.md §3 (labels must not overlap curves)",
+   "suggested_fix": "Move the label outside the inner cycle, for example to the right of the steady-state dot with a short leader, or set it on one line below the dot.",
+   "confidence": "high"
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+% Simplified-Chinese overlay of the HTML edition (translations/zh/opchem-html-zh.tex), input by the
+% Chinese HTML wrapper (build/gen/<job>_html.tex, written by tools/make_wrappers.py from
+% book/book_html.tex) right before \begin{document}, after book_html.tex's own definitions and after
+% the words file build/gen/<job>_words.tex (strings_zh.NAMES); then come macros/*.tex. Copied from
+% the Spanish overlay (translations/es/opchem-html-es.tex) and adapted by ZH-P, 2026-11-26.
+% It replaces the words that book_html.tex defines; the words that the LaTeXML binding
+% (book/opchemhtml.sty.ltxml) or the English post-processor write are replaced afterwards by
+% postprocess_zh.py. LaTeXML loads no babel; the page language (lang="zh-Hans") is set by
+% postprocess_zh.py, and the browser breaks Chinese lines by itself.
+\makeatletter
+% numbers: as print (strings_zh.NUMBERS through \opchemzhsisetup, from the words file)
+\expandafter\sisetup\expandafter{\opchemzhsisetup}
+\renewcommand{\figurename}{\opchemzhFigure}
+\renewcommand{\tablename}{\opchemzhTable}
+\providecommand{\partname}{}\renewcommand{\partname}{\opchemzhPart}
+\providecommand{\contentsname}{}\renewcommand{\contentsname}{\opchemzhContents}
+\providecommand{\indexname}{}\renewcommand{\indexname}{\opchemzhIndex}
+% English words in the Chinese text: \en{...} is an inline element with lang="en" (WCAG 3.1.2),
+% a constructor in opchemhtml-zh.sty.ltxml
+\usepackage{opchemhtml-zh}
+\newif\ifopchem@insi
+\newcommand{\opchemsetvalzh}[3]{\@namedef{opchemzht@#1}{#2}\@namedef{opchemzhm@#1}{#3}}
+\renewcommand{\val}[1]{\ifopchem@insi\csname opchemval@#1\endcsname
+  \else\ifcsname opchemzht@#1\endcsname\csname opchemzh\ifmmode m\else t\fi @#1\endcsname
+  \else\csname opchemval\ifmmode\ifcsname opchemvalm@#1\endcsname m\fi\fi @#1\endcsname\fi\fi}
+\let\opchem@SI\SI
+\renewcommand{\SI}[2]{{\opchem@insitrue\opchem@SI{#1}{#2}}}
+\let\opchem@num\num
+\renewcommand{\num}[1]{{\opchem@insitrue\opchem@num{#1}}}
+% references outside the build (build/gen/extlabels_<job>.tex holds only labels the build does
+% not define, so here the outside number simply wins)
+\newcommand{\opchemextlabel}[2]{\@namedef{opchemext@#1}{#2}}
+\let\opchem@origref\ref
+\renewcommand{\ref}[1]{\ifcsname opchemext@#1\endcsname\@nameuse{opchemext@#1}\else\opchem@origref{#1}\fi}
+% the PILOT mark is print-only here (the HTML start page gets it from postprocess_zh.py), and so is
+% the pilot sentence under the small print: the start page has it once, under the title (E17)
+\newcommand{\opchemzhpilotmark}{}
+\newcommand{\opchemzhpilotnote}{}
+% B2 (R35): practice and look-back box titles with the full-width colon, no space after it (the
+% numbered boxes and the captions are written by the binding and LaTeXML: postprocess_zh.py)
+\renewcommand{\opchem@titlesep}[1]{\def\opchem@tmp{#1}\ifx\opchem@tmp\@empty\else\opchemzhLabelSep#1\fi}
+% words (strings_zh.NAMES)
+\renewcommand{\keyidea}[1]{\opchemkeyidea{#1}\g@addto@macro\opchem@summary{\item #1}}
+\renewcommand{\chaptersummary}{%
+  \section*{\opchemzhChapterSummary}\begin{itemize}\opchem@summary\end{itemize}%
+  \gdef\opchem@summary{}}
+\renewenvironment{mathnote}{\begin{opchemmathnote}\opchemmathlabel{\opchemzhMath}}{\end{opchemmathnote}}
+\renewenvironment{quick}{\begin{opchembox}{quick}{\opchemzhQuickExample}}{\end{opchembox}}
+\renewenvironment{misconception}{\begin{opchembox}{misconception}{\opchemzhCommonMisconception}}%
+  {\end{opchembox}}
+\renewenvironment{practice}[1]{\begin{opchembox}{practice}{\opchemzhInPractice\opchem@titlesep{#1}}}{\end{opchembox}}
+\renewenvironment{lookback}[1]{\begin{opchembox}{lookback}{\opchemzhALookBack\opchem@titlesep{#1}}}{\end{opchembox}}
+\renewcommand{\thepracticeitem}{\opchemzhP\thechapter.\arabic{practiceitem}}
+\renewcommand{\thechallengeitem}{\opchemzhC\thechapter.\arabic{challengeitem}}
+\renewcommand{\practiceheading}{\section*{\opchemzhPracticeAndChallenges}}
+\renewcommand{\practicegroup}[1]{\paragraph*{\opchemzhSectionN{\ref{#1}}}}
+\renewcommand{\solutionschapter}[1]{\section*{\opchemzhChapterN{#1}}}
+\renewcommand{\backmatter}{\part*{\opchemzhBackMatter}}
+\makeatother

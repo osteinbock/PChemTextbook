@@ -1,0 +1,148 @@
+{
+  "checker": "style",
+  "section": "Chapter 9 (version 2 diff, sandboxes/v2c09)",
+  "rule_hashes": {
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "05672ad60e3a7705ffdcfc4f38324076048aed66c4989a512f2f097447c54ba2",
+    "spec/formatting.md": "cac7f46d71128147999ee9be698ff968e8bcbb2cd57bd2ce297b814ad2c87421",
+    "agents/checker_style.md": "de5ce57099e45b6f4cbd41ebd58e714135e65ed74ff8ffc2391981c9c402fdbf",
+    "agents/checker_pedagogy.md": "695aa8c44e54e4d991bcc4b785f2895fb8867b1252109384eb818068a5b65ba0",
+    "work/v2/prompts/checkers.md": "4210bccad23f3099e835cfb08e96574dad7c8f3e0da508fe9189f5e94482fc31",
+    "work/v2/decisions.md": "874794a355cf865b76eceb97b4adb52d38e10b275c2a0e48c22bdde6d037f087"
+  },
+  "notes": "Checked: the word diff of all 11 Chapter 9 source files against v1.0, the nerve-figure labels, CSV and long description in compute/ch09/ch09_03.py, the letter (all 33 triage IDs present, P/C numbers checked against the v1 item order) and the changelog. tools/prose_stats.py, v1 -> v2: 9.1 median 20 -> 20, short openers 0 -> 0, colons 0.6 -> 0.6 per 1k; 9.2 median 20 -> 20, 0 -> 0, 0.6 -> 0.6; 9.3 median 18 -> 18, 0 -> 0, 0.3 -> 0.3; no short pairs. No British forms in the diff; the three misconception openers are varied and none says 'Many'. A scripted D23 scan of sentence-initial phrases in all Chapter 9 files found one miss, in new text (T1). Regression compare: 58 differences, 0 untraced.",
+  "flags": [
+    {
+      "id": "T1",
+      "category": "style",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c09/src/ch09_01_solutions.tex",
+      "line": 4,
+      "quote": "At almost zero current the cell is poised between running forward and backward",
+      "problem": "The new D47 answer opens with a four-word introductory phrase and no comma, the one D23 site in Chapter 9 that the comma pass missed (it is new text).",
+      "rule": "style_guide.md §7 (D23)",
+      "suggested_fix": "At almost zero current, the cell is poised between running forward and backward",
+      "confidence": "high"
+    },
+    {
+      "id": "T2",
+      "category": "voice",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c09/src/ch09_02.tex",
+      "line": 415,
+      "quote": "The chemical potential of each species obeys $(\\partial\\mu_\\mathrm{B}/\\partial T)_p=-S_\\mathrm{B}$ at fixed composition, with $S_\\mathrm{B}$ its partial molar entropy in the mixture (Section~\\ref{sec-ch07-partial}; $S_\\mathrm{m}$ for a pure species, Eq.~\\ref{eq-ch05-gtp-dgdt}); multiplying by $\\nu_\\mathrm{B}$ and adding over the reaction, as in Derivation~\\ref{der-ch05-gtp-gh}, gives",
+      "problem": "The PC-109 fix grows the sentence to about 43 words, over the cap of about 40, with a parenthesis that holds both a section and an equation reference. The semicolon is a natural break.",
+      "rule": "voice_textbook.md §2 (cap at about 40 words)",
+      "suggested_fix": "End the sentence at '... Eq.~\\ref{eq-ch05-gtp-dgdt}).' and start a new one: 'Multiplying by $\\nu_\\mathrm{B}$ and adding over the reaction, as in Derivation~\\ref{der-ch05-gtp-gh}, gives ...'",
+      "confidence": "high"
+    },
+    {
+      "id": "T3",
+      "category": "voice",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c09/src/ch09_03_solutions.tex",
+      "line": 78,
+      "quote": "The charge needed grows in proportion to the swing, so the net charge that enters, carried mostly by sodium ions, corresponds to about $\\val{s93-p1-swing}/\\val{s93-rest-m}$ times the ions found above, or $\\val{s93-p1-nswing-m}\\times10^{\\val{s93-p1-nswing-e}}$ singly charged ions, against ... sodium ions already in the cell at ..., a fraction of about ...",
+      "problem": "The PC-237 wording adds two insertions to a sentence that was already long; it now runs to about 50 words with five comma-joined pieces, and the comparison with the sodium ions already inside arrives last.",
+      "rule": "voice_textbook.md §2 (cap at about 40 words); style_guide.md §3",
+      "suggested_fix": "Split after the ion count: '... or $\\val{s93-p1-nswing-m}\\times10^{\\val{s93-p1-nswing-e}}$ singly charged ions. The cell already holds $\\val{s93-p1-Na-m}\\times10^{\\val{s93-p1-Na-e}}$ sodium ions at \\SI{\\val{s93-c-na-in}}{\\milli\\mole\\per\\litre}, so the fraction is about $\\val{s93-p1-fna-m}\\times10^{\\val{s93-p1-fna-e}}$.' Same keys.",
+      "confidence": "medium"
+    },
+    {
+      "id": "T4",
+      "category": "voice",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c09/src/ch09_03.tex",
+      "line": 157,
+      "quote": "An electrolyzer runs the same reaction backward (Section~\\ref{sec-ch09-cells}) and, with every species in its standard state at \\SI{\\val{s93-T}}{\\kelvin}, needs at least $E^\\circ=\\SI{\\val{s93-fc-E}}{\\volt}$ per cell to split water into hydrogen and oxygen, plus the same kinds of losses.",
+      "problem": "The PC-342 condition is wedged as an 11-word insertion between 'and' and its verb, and the sentence reaches about 42 words. The style guide asks to avoid long insertions that separate a subject from its verb.",
+      "rule": "style_guide.md §3; voice_textbook.md §2",
+      "suggested_fix": "An electrolyzer runs the same reaction backward (Section~\\ref{sec-ch09-cells}). With every species in its standard state at \\SI{\\val{s93-T}}{\\kelvin}, it needs at least $E^\\circ=\\SI{\\val{s93-fc-E}}{\\volt}$ per cell to split water into hydrogen and oxygen, plus the same kinds of losses.",
+      "confidence": "high"
+    },
+    {
+      "id": "T5",
+      "category": "style",
+      "severity": "should-fix",
+      "file": "work/v2/letter/ch09.md",
+      "line": 75,
+      "quote": "**PC-476** — Change. The sentence is split into three as you proposed",
+      "problem": "The three-sentence wording was proposed by the GPT review (PC-476, 'Proposed correction'), not by the editor-in-chief, to whom the letter is addressed. The letter misattributes the proposal.",
+      "rule": "checkers.md (letter entries accurate to the diff)",
+      "suggested_fix": "The sentence is split into three, as the review proposed: ...",
+      "confidence": "high"
+    },
+    {
+      "id": "T6",
+      "category": "voice",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c09/src/ch09_03.tex",
+      "line": 23,
+      "quote": "Every cell built on the same reaction accordingly shows, at the same composition, the same cell potential at zero current (Section~\\ref{sec-ch09-cells}), its open-circuit voltage, whether it fits in a watch or starts a truck.",
+      "problem": "The PC-110 insertion splits the verb from its object in a sentence that already carries a reference, an appositive and a 'whether' clause. Moved to the front as an introductory phrase, it reads more easily.",
+      "rule": "style_guide.md §3",
+      "suggested_fix": "At the same composition, every cell built on the same reaction accordingly shows the same cell potential at zero current (Section~\\ref{sec-ch09-cells}), its open-circuit voltage, whether it fits in a watch or starts a truck.",
+      "confidence": "medium"
+    },
+    {
+      "id": "T7",
+      "category": "voice",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c09/src/ch09_03.tex",
+      "line": 286,
+      "quote": "The drop of water on iron works in a related way, with the oxygen couple lying higher at the oxygen-rich rim.",
+      "problem": "The absolute 'with ... lying higher' leaves the comparison open (higher than where?) and reads loosely after a paragraph on concentration cells. A plain causal clause says what is related.",
+      "rule": "voice_textbook.md §6.8",
+      "suggested_fix": "The drop of water on iron works in a related way, because the oxygen couple lies higher at the oxygen-rich rim than under the center.",
+      "confidence": "medium"
+    },
+    {
+      "id": "T8",
+      "category": "style",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c09/src/ch09_opener.tex",
+      "line": 6,
+      "quote": "Rusting iron is a cell short-circuited through the metal, so it delivers no work, and its whole reaction enthalpy leaves as heat.",
+      "problem": "The OS [028] fix lengthens Why it matters from about 69 to about 74 words, just over the 40–70 budget.",
+      "rule": "style_guide.md §13",
+      "suggested_fix": "Rusting iron is a cell short-circuited through the metal, so its whole reaction enthalpy leaves as heat instead of work.",
+      "confidence": "medium"
+    },
+    {
+      "id": "T9",
+      "category": "voice",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c09/src/ch09_02_solutions.tex",
+      "line": 3,
+      "quote": "A voltmeter measures only the difference between two electrodes",
+      "problem": "In the new D47 answer, 'the difference between two electrodes' omits what differs; a student reads it more easily with the quantity named.",
+      "rule": "voice_textbook.md §6.8",
+      "suggested_fix": "A voltmeter measures only the difference in potential between two electrodes",
+      "confidence": "medium"
+    },
+    {
+      "id": "T10",
+      "category": "style",
+      "severity": "suggestion",
+      "file": "work/v2/letter/ch09.md",
+      "line": 33,
+      "quote": "In P9.16(b) and C9.9(b) and their solutions the energy is that delivered \"at its nominal voltage\"",
+      "problem": "Only the P9.16(b) question and the two solutions changed; the C9.9(b) question is unchanged (it never said 'stores'). The entry reads as if C9.9(b) itself was reworded.",
+      "rule": "checkers.md (letter entries accurate to the diff)",
+      "suggested_fix": "In P9.16(b), its solution and the C9.9(b) solution, the energy is that delivered \"at its nominal voltage\"",
+      "confidence": "high"
+    },
+    {
+      "id": "T11",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c09/src/ch09_02.tex",
+      "line": 390,
+      "quote": "its slope, ... ${}=-\\SI{\\val{s92-ip-slope}}{\\milli\\volt}$ per pH unit, is \\val{s92-ip-pct}\\% of the Nernst slope",
+      "problem": "Ripple of PC-265: the slope is now negative, while the Nernst slope it is compared with is defined as the positive RT ln10/F (Math note); a negative number stated as 98% of a positive one. Same in the P9.13 solution (ch09_02_solutions.tex:71). Left to the science checker; flagged only because the change creates it.",
+      "rule": "checkers.md (e) untouched text that a change now contradicts",
+      "suggested_fix": "'... per pH unit; its size is \\val{s92-ip-pct}\\% of the Nernst slope' (and the same in the P9.13 solution), or leave as is if the science checker judges the magnitude reading obvious.",
+      "confidence": "low"
+    }
+  ]
+}

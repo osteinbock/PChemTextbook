@@ -1,0 +1,162 @@
+{
+  "checker": "pedagogy",
+  "section": "22.5",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "ce643c2e2a1f3d7fb138af2f83e542e657ff2ce9bf6ff0e6479558d3bc666009",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/checker_pedagogy.md": "695aa8c44e54e4d991bcc4b785f2895fb8867b1252109384eb818068a5b65ba0",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d",
+    "work/ch22/22-05/packet.md": "45c37605ffb3d20486c858a3134f33922bd58b4d7889e2767b6402bb0bee9198"
+  },
+  "flags": [
+    {
+      "id": "P1",
+      "category": "pedagogy",
+      "severity": "error",
+      "file": "sandboxes/s225/src/ch22_05.tex",
+      "line": 87,
+      "quote": "In every mode every atom moves, and the arrows keep the center of mass in place",
+      "problem": "The section states three times that every atom moves in every mode (caption line 76 \"In every normal mode every atom moves\", line 87, misconception line 276 \"Every normal mode moves every atom, more or less\"), yet nine lines later it says that in CO2's symmetric stretch \"the carbon atom stays at rest\" (line 97), and Figure 1 draws that panel with no arrow on C. A student comparing text and figure meets a flat contradiction in the figure's own finding sentence.",
+      "rule": "agents/checker_pedagogy.md (misconceptions; the text never implies a wrong idea); style_guide.md §11 (caption states the finding)",
+      "suggested_fix": "Qualify once and keep the exception visible, e.g. caption: \"In a normal mode the atoms move together at one frequency, and only the modes that change the dipole absorb infrared light\"; line 87: \"In nearly every mode every atom moves (only an atom that symmetry pins, such as the carbon atom in the symmetric stretch of carbon dioxide, stays put), and the arrows keep the center of mass in place\"; misconception: \"A normal mode moves all the atoms that symmetry allows to move, more or less\".",
+      "confidence": "high"
+    },
+    {
+      "id": "P2",
+      "category": "math-scaffold",
+      "severity": "should-fix",
+      "file": "sandboxes/s225/src/ch22_05.tex",
+      "line": 295,
+      "quote": "Rewritten\nper unit wavenumber, and as the power leaving a surface rather than the energy in a cavity,\nEq.~\\ref{eq-ch13-pho-planck} gives a curve proportional to\n$\\tilde{\\nu}^3/(\\mathrm{e}^{hc\\tilde{\\nu}/k_\\mathrm{B}T}-1)$",
+      "problem": "Eq. 13.x (eq-ch13-pho-planck) is per unit wavelength (1/lambda^5); getting nu-tilde^3 from it needs a change of variable with d(lambda) = -d(nu-tilde)/nu-tilde^2, which a weak student cannot do and is not shown. The peak factor 2.821 then appears without origin, although Section 13.2 already found exactly this root for the per-frequency curve (s132-x3, text lines 228-232, and its challenge chl-ch13-pho-freqpeak prints rho(nu,T) proportional to nu^3/(e^x - 1)).",
+      "rule": "style_guide.md §5 and §5a (derivations show every step; never skip algebra); packet §6",
+      "suggested_fix": "Start from 13.2's per-frequency form instead: \"Section 13.2 wrote the same radiation per unit frequency, proportional to nu^3/(e^{h nu/k_B T} - 1), with its peak at x = 2.821. Since nu = c nu-tilde, the curve per unit wavenumber has the same shape, proportional to nu-tilde^3/(...), and its peak lies at nu-tilde = 2.821 k_BT/hc ...\" (cite \\ref{chl-ch13-pho-freqpeak} or the text of 13.2 for the root).",
+      "confidence": "high"
+    },
+    {
+      "id": "P3",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s225/src/ch22_05.tex",
+      "line": 245,
+      "quote": "band at \\SI{\\val{s225-ex-b1}}{\\per\\centi\\metre} lies in the O--H region,",
+      "problem": "The Table caption tells the student that the groups stay within narrow ranges (C=O 1731-1746, O-H 3657-3756 cm-1), but two of the Worked example's three assignments fall outside them (O-H 3570, 87 cm-1 below the range; C=O 1770, 24 above). The Method never says how close is close enough, and the reason (neighbors shift a group band) comes only after the example (lines 268-271). A student applying the Table as printed is stuck on two of three bands. The narrow ranges are an artifact of two molecules per group (one of them water's coupled stretch pair).",
+      "rule": "agents/checker_pedagogy.md (steps a student cannot skip); voice_textbook.md §6 item 9",
+      "suggested_fix": "Move the paragraph \"The bands that keep their place still move a little...\" (268-271) before the example, or add to the Method one sentence: match each high band to the nearest group range, since a neighbor can shift a group band by several tens of cm-1. Soften the caption's first sentence (\"stay near the same wavenumber\") rather than claiming a narrow range from two molecules.",
+      "confidence": "high"
+    },
+    {
+      "id": "P4",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s225/src/ch22_05_practice.tex",
+      "line": 3,
+      "quote": "\\practicegroup{sec-ch22-normalmodes}",
+      "problem": "No Practice item or Challenge trains group frequencies, the section's longest subsection and the chapter's third Why-it-matters example (identifying an organic compound). Only the Worked example's Your turn (HCN's C-H) touches it. The other seven items cover counting, activity, the isotope shift, Planck curves and the zero-point energy.",
+      "rule": "agents/checker_pedagogy.md (the set covers the section's content); packet §10 (assigning the bands of a second organic molecule)",
+      "suggested_fix": "Add one Practice item that gives an unlabeled list of measured fundamentals from the registry (e.g. methanol's or acetone's full CCCBDB list, avoiding acetone's interchanged C-H rows) and asks which of two candidate compounds it belongs to, or which bands are O-H, C-H and C=O, and why the bands below 1500 cm-1 are not assigned.",
+      "confidence": "high"
+    },
+    {
+      "id": "P5",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s225/src/ch22_05_practice.tex",
+      "line": 9,
+      "quote": "\\practiceitem{prc-ch22-nor-so2}{Sulfur dioxide, $\\mathrm{SO_2}$, released when fuels that contain\nsulfur burn, is bent like water.",
+      "problem": "Section 21.3's draft already has prc-ch21-sel-so2: same molecule, same context sentence (\"released when coal and oil that contain sulfur are burned, is bent like water\"), same question (which vibrations are infrared and Raman active). The chapter would ask it twice in two consecutive chapters; only the \"compare with CO2 / why no exclusion rule\" clause is new here. (Read from 21.3's parallel draft, work/ch21/21-03/draft/src/ch21_03_practice.tex.)",
+      "rule": "checker_common_v4.md (no reuse of an earlier section's example); style_guide.md §12 (vary contexts)",
+      "suggested_fix": "Refocus the item on the exclusion rule with a molecule 21.3 does not use, e.g. given the infrared and Raman band lists of a triatomic of unknown shape (linear centrosymmetric against bent; CO2 against SO2 or N2O), decide which structure the spectra rule out. Or flag to the orchestrator that 21.3 and 22.5 share SO2 and keep it in one place.",
+      "confidence": "high"
+    },
+    {
+      "id": "P6",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/s225/src/ch22_05_practice.tex",
+      "line": 22,
+      "quote": "\\practiceitem{prc-ch22-nor-gases}{Which of $\\mathrm{N_2}$, $\\mathrm{O_2}$, Ar, $\\mathrm{H_2O}$,\n$\\mathrm{CO_2}$, $\\mathrm{CH_4}$ and $\\mathrm{N_2O}$ are greenhouse gases, and by what rule?",
+      "problem": "The first question asks for what the text prints: lines 287-292 list exactly these seven gases, which absorb and which do not, and the rule. The methane part is closed in Section 21.3 (its entry and its challenge chl-ch21-sel-methane show that the two T2 sets absorb).",
+      "rule": "orchestrator brief (Practice items do not ask for what the text prints); agents/checker_pedagogy.md",
+      "suggested_fix": "Use gases the text does not name, from the registry where possible (e.g. CO, Cl2, HCl, O3, SF6 or CF4), asking which absorb in the infrared and by what rule; keep methane out or ask only for its count of modes.",
+      "confidence": "high"
+    },
+    {
+      "id": "P7",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s225/src/ch22_05.tex",
+      "line": 114,
+      "quote": "In the bend and the antisymmetric stretch the molecule loses its center of inversion\nas it moves. A dipole appears across the axis or along it and reverses sign every half-cycle.",
+      "problem": "The entry (lines 13-16) already says that the bend and the antisymmetric stretch make a dipole that \"appears and reverses with every half-cycle\", and lines 117-119 repeat its two band wavenumbers. The puzzle is closed twice in nearly the same words; the second pass should add only what is new, the inversion argument.",
+      "rule": "voice_textbook.md §6 item 5 (saying a thing twice)",
+      "suggested_fix": "Keep the symmetry reason (the symmetric stretch keeps the center of inversion, so the bond dipoles cancel at every instant; the u modes break it) and cut the restated dipole sentence and the repeated wavenumbers, or point back to the opening in one clause.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P8",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s225/src/ch22_05.tex",
+      "line": 123,
+      "quote": "The bend is also the softest motion of carbon dioxide.",
+      "problem": "A five-sentence paragraph on CO2's heat capacity sits between the closing of the puzzle and the symmetry subsection, a detour from the storyline step. Sections 2.3 and 2.4 already say in words that the bend takes up energy at room temperature; the packet asked for one clause, cited.",
+      "rule": "voice_textbook.md §6 item 10 (detours that do not serve a step shrink); packet §12",
+      "suggested_fix": "Shrink to one or two sentences: the bend's quantum is only 3.22 k_BT at 298 K (Boltzmann factor 0.040), the reason Figure 2.7 and Table 2.2 found CO2's heat capacity rising early and its ratio below 7/5.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P9",
+      "category": "math-scaffold",
+      "severity": "suggestion",
+      "file": "sandboxes/s225/src/ch22_05.tex",
+      "line": 224,
+      "quote": "Eq.~\\ref{eq-ch15-osc-omega} lowers the stretch by the factor\n$(\\val{s225-mu-oh}/\\val{s225-mu-od})^{1/2}=\\val{s225-iso}$.",
+      "problem": "The step a weak student needs, that omega = (k_f/mu)^{1/2} makes the frequency proportional to mu^{-1/2} at fixed k_f, so the ratio O-D/O-H is (mu_OH/mu_OD)^{1/2} with O-H on top, is left implicit (the solution of P22.3 states it, the text does not). The reduced masses 0.948 u and 1.789 u are given as results of Eq. 15.x without the masses that go into them.",
+      "rule": "style_guide.md §5 (derivations show every step and name the rule)",
+      "suggested_fix": "Add one clause: \"Because omega is proportional to mu^{-1/2} for the same force constant, the O-D stretch is lower by the factor (mu_OH/mu_OD)^{1/2} = ...\", and show mu = m_O m_H/(m_O + m_H) with the nuclide masses once.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P10",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s225/src/ch22_05_practice.tex",
+      "line": 49,
+      "quote": "Each bend is a degenerate pair. (a) Check that these account for all the normal modes.",
+      "problem": "C22.2(a) repeats P22.1(b), which already counts acetylene's seven modes and five wavenumbers. Similarly C22.1(b) (the surface's emission at the antisymmetric stretch relative to the bend, 0.0094) is close to what the text prints at line 307 (0.9% of the peak).",
+      "rule": "agents/checker_pedagogy.md (one idea per item; challenges combine ideas, not repeat)",
+      "suggested_fix": "Replace acetylene in P22.1 by another linear molecule (e.g. OCS or CS2 by formula only), or drop C22.2(a); in C22.1, keep (a) and (c) and let (b) ask for the ratio of the energies of one photon at each band times the emission instead, or drop it.",
+      "confidence": "medium"
+    },
+    {
+      "id": "P11",
+      "category": "pedagogy",
+      "severity": "suggestion",
+      "file": "sandboxes/s225/src/ch22_05.tex",
+      "line": 324,
+      "quote": "That air is cold. In the U.S. Standard Atmosphere of Section~\\ref{sec-ch00-estimates},",
+      "problem": "A student will ask why the high air is cold. Section 0.3 only mentions that the Standard Atmosphere cools with height; Section 2.4 explains it (rising air cools on adiabatic expansion, with its quick example from the Standard Atmosphere).",
+      "rule": "checker_common_v4.md (build on earlier chapters by citation)",
+      "suggested_fix": "Add a clause citing Section 2.4 (sec-ch02-adiabatic): air cools as it rises and expands.",
+      "confidence": "low"
+    },
+    {
+      "id": "P12",
+      "category": "math-scaffold",
+      "severity": "suggestion",
+      "file": "sandboxes/s225/src/ch22_05.tex",
+      "line": 36,
+      "quote": "Any motion of $N$ atoms can be built from $3N$ independent motions, one for each coordinate.",
+      "problem": "The Math note's first sentence restates the 3N count the paragraph above has just made, and the paragraph's last sentence already anticipates the subtraction. The note is otherwise right; Section 2.3 already told students that a linear molecule rotates about only the two axes perpendicular to its bond, a link a weak student would recognize.",
+      "rule": "voice_textbook.md §6 item 5; formatting.md §5a",
+      "suggested_fix": "Open the note with the subtraction (\"Of these 3N motions, three move the center of mass...\"), and cite Section 2.3 for the two rotations of a linear molecule in the last sentence.",
+      "confidence": "low"
+    }
+  ]
+}

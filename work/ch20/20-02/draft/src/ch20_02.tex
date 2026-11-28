@@ -1,0 +1,395 @@
+% Section 20.2 pi electrons: delocalization and aromaticity (Chapters 19-20 wave, writer draft
+% 2026-11-14). Every number comes from compute/ch20/ch20_02.py through \val{s202-...}.
+\section{\texorpdfstring{$\pi$}{π} electrons: delocalization and aromaticity}\label{sec-ch20-huckel}
+\keyidea{Spreading the $\pi$ electrons of a conjugated molecule over all its carbons lowers their
+energy, and the Hückel model turns this into numbers that explain benzene's stability and the
+$4n+2$ rule.}
+Adding hydrogen to gaseous benzene releases \SI{\val{s202-bz-h}}{\kilo\joule\per\mole}, while three
+ordinary double bonds, counted as three molecules of cyclohexene, would release
+\SI{\val{s202-bz-3}}{\kilo\joule\per\mole}. Section~\ref{sec-ch03-formation} concluded from these
+numbers that benzene lies \SI{\val{s202-stab}}{\kilo\joule\per\mole} lower in enthalpy than a ring of
+alternating single and double bonds, and thermochemistry could say only that its six bonds are
+neither single nor double. The explanation lies with the six electrons of the $\pi$ bonds
+(Section~\ref{sec-ch19-pairbond}), which are not confined to three pairs of carbons but rather spread
+around the whole ring. In 1931 Erich Hückel published a quantum-theoretical treatment of benzene, the
+origin of the model of $\pi$ electrons that we build in this section and that carries his name.
+
+The model uses one p orbital on each carbon and two numbers, the Coulomb integral $\alpha$ and the
+resonance integral $\beta$ of Section~\ref{sec-ch19-lcao}. Its orbital energies are the eigenvalues
+of a matrix, which we learn to find by hand for small molecules and by computer for large ones.
+With a single value of $\beta$ the model reproduces benzene's extra stability, explains why rings of
+six $\pi$ electrons are special and why a ring of four is not, and orders the colors of conjugated
+chains. Because it fixes its parameters instead of computing them, it also shows where so simple a
+calculation must stop.
+
+\subsection{One p orbital per carbon}
+
+Ethene, butadiene, benzene and the other conjugated hydrocarbons are planar. Each carbon forms
+three $\sigma$ bonds in the plane from sp\textsuperscript{2} hybrids and keeps one 2p orbital
+perpendicular to it, which overlaps side-on with the 2p orbitals of its neighbors
+(Section~\ref{sec-ch19-pairbond}). An orbital built from these 2p orbitals changes sign on
+reflection through the molecular plane, while the $\sigma$ orbitals do not, so the two sets do not
+mix. The \term{Hückel method} hence treats the $\pi$ electrons alone, moving in the field of a fixed
+$\sigma$ framework. It writes each $\pi$ orbital of a molecule with $N$ carbon atoms as a linear
+combination of their 2p orbitals,
+\[
+  \psi=c_1\chi_1+c_2\chi_2+\cdots+c_N\chi_N,
+\]
+where $\chi_j$ is the 2p orbital on carbon $j$ and $c_j$ its coefficient. This is the LCAO of
+Section~\ref{sec-ch19-lcao} with more atoms.
+
+The method then makes four further approximations, each of which a better calculation removes.
+First, every carbon is given the same Coulomb integral $\alpha$, the energy of an electron in one
+2p orbital within the molecule, whether the carbon sits at the end of a chain or in its middle.
+Second, the resonance integral $\beta$ is the same for every bonded pair of carbons and zero for
+every pair that is not bonded, however close the two atoms are. Third, the overlap integral $S$
+between orbitals on different atoms is set to zero, which removes the asymmetry of
+Section~\ref{sec-ch19-lcao}, where the antibonding orbital rose more than the bonding orbital fell.
+Fourth, the repulsion between the $\pi$ electrons is not treated explicitly but absorbed into
+$\alpha$ and $\beta$. The total $\pi$ energy $E_\pi$ is then the sum of the energies of the occupied
+orbitals, each counted once per electron. Both $\alpha$ and $\beta$ are negative, and because the
+energies of interest are differences, we will mostly need the size of the resonance integral,
+$|\beta|$. Neither number is computed; both are parameters to be fixed by experiment.
+
+\subsection{Energies as the eigenvalues of a matrix}
+
+For a linear combination, the variation principle leads to one secular equation per coefficient
+(Section~\ref{sec-ch18-approx}). For ethene, with its two carbons, the Hückel approximations turn
+them into the equations that Section~\ref{sec-ch19-lcao} solved for $\mathrm{H_2^+}$, with $S$ set to
+zero,
+\begin{align*}
+  \alpha c_1+\beta c_2&=Ec_1,\\
+  \beta c_1+\alpha c_2&=Ec_2.
+\end{align*}
+The left sides contain the four numbers $\alpha$, $\beta$, $\beta$ and $\alpha$ in a fixed pattern,
+and it pays to write them once, as a table. A \term{matrix} is such a rectangular table of numbers.
+Here it is the Hückel matrix $\vect{H}$, which acts on the column $\vect{c}$ of the two
+coefficients,
+\[
+  \begin{pmatrix}\alpha&\beta\\ \beta&\alpha\end{pmatrix}
+  \begin{pmatrix}c_1\\ c_2\end{pmatrix}
+  =E\begin{pmatrix}c_1\\ c_2\end{pmatrix}.
+\]
+
+\begin{mathnote}
+A matrix multiplies a column one row at a time, and each row gives one entry of the result. The
+first entry is the first row of the matrix times the column, entry by entry, summed, here
+$\alpha c_1+\beta c_2$. The second entry is the second row times the column, $\beta c_1+\alpha c_2$. An $N\times N$ matrix times a column of $N$
+entries gives a column of $N$ entries in the same way.
+\end{mathnote}
+
+For a molecule with $N$ carbons the matrix has $N$ rows and $N$ columns. Its diagonal entries
+$H_{jj}$ are all $\alpha$, an entry $H_{jk}$ off the diagonal is $\beta$ if carbons $j$ and $k$ are
+bonded, and every other entry is zero. The secular equations then read
+\begin{equation}
+  \vect{H}\vect{c}=E\vect{c}.
+  \label{eq-ch20-huc-eig}
+\end{equation}
+This is an eigenvalue equation of the kind met in Section~\ref{sec-ch14-operators}, with a matrix in
+place of the operator and a column of numbers in place of the function. Its solutions are the
+eigenvalues $E$, the orbital energies, and for each of them an \term{eigenvector} $\vect{c}$,
+the column of coefficients of that molecular orbital.
+
+To find the eigenvalues we move $E\vect{c}$ to the left side. Writing $E\vect{c}$ as
+$E\mathbf{1}\vect{c}$, where the unit matrix $\mathbf{1}$ has ones on its diagonal and zeros
+everywhere else, gives $(\vect{H}-E\mathbf{1})\vect{c}=0$, a set of linear equations without a
+constant term. Such a set has a solution other than $\vect{c}=0$ only if the determinant of its
+coefficients vanishes, the condition that Section~\ref{sec-ch19-lcao} stated for two equations,
+\begin{equation}
+  \det(\vect{H}-E\mathbf{1})=0.
+  \label{eq-ch20-huc-det}
+\end{equation}
+Expanded, this secular determinant is a polynomial of degree $N$ in $E$, and the equation is called
+the \term{characteristic equation} of the matrix. Its $N$ roots are the $N$ orbital energies.
+
+Dividing every row of the determinant by $\beta$ leaves entries of 0, 1 and
+$(\alpha-E)/\beta$, so the arithmetic is simpler in the reduced energy $x=(E-\alpha)/\beta$, with
+$E=\alpha+x\beta$. Because $\beta$ is negative, a positive $x$ means an energy below $\alpha$, a
+bonding orbital. For ethene,
+\[
+  \begin{vmatrix}-x&1\\ 1&-x\end{vmatrix}=x^2-1=0,
+\]
+so $x=\pm1$ and $E=\alpha\pm\beta$. The two $\pi$ electrons of ethene fill the lower level,
+$\alpha+\beta$, and $E_\pi=2\alpha+2\beta$. Inserting $E=\alpha+\beta$ into the first equation gives
+$-\beta c_1+\beta c_2=0$, so $c_1=c_2$; with $S=0$ the coefficients are normalized by
+$c_1^2+c_2^2=1$, so $c_1=c_2=1/\sqrt2=\val{s202-eth-c}$. The upper level, $\alpha-\beta$, has
+$c_2=-c_1$. These are the bonding and antibonding orbitals of Section~\ref{sec-ch19-lcao}, now
+placed symmetrically, $|\beta|$ below and above $\alpha$, because the overlap is gone.
+
+\subsection{Four carbons in a row}
+
+Butadiene, $\mathrm{CH_2{=}CH{-}CH{=}CH_2}$, has a chain of four carbons with three bonds, between
+carbons 1 and 2, 2 and 3, and 3 and 4. Each bonded pair puts a 1 into the reduced determinant, and
+the Hückel condition reads
+\begin{align}
+  &\begin{vmatrix}
+    -x&1&0&0\\
+    1&-x&1&0\\
+    0&1&-x&1\\
+    0&0&1&-x
+  \end{vmatrix}\nonumber\\
+  &\quad=x^4-3x^2+1=0.
+  \label{eq-ch20-huc-butadiene}
+\end{align}
+
+\begin{mathnote}
+A determinant is expanded along its first row by multiplying each entry by the smaller determinant
+left when that entry's row and column are struck out, and adding the products with alternating
+signs, $+$, $-$, $+$, \ldots. Here only the first two entries are nonzero, and the two
+$3\times3$ determinants that remain are $-x^3+2x$ and $x^2-1$, so the whole is
+$(-x)(-x^3+2x)-(x^2-1)$.
+\end{mathnote}
+
+The polynomial contains only even powers, so it is a quadratic in $x^2$,
+$(x^2)^2-3x^2+1=0$, with the roots $x^2=(3\pm\sqrt5)/2$. With $\sqrt5=\val{s202-bd-sqrt5}$ these are
+\val{s202-bd-xsq1} and \val{s202-bd-xsq2}, and their square roots give
+$x=\pm\val{s202-bd-x1}$ and $x=\pm\val{s202-bd-x2}$. Butadiene's four $\pi$ orbitals thus lie at
+$\alpha\pm\val{s202-bd-x1}\beta$ and $\alpha\pm\val{s202-bd-x2}\beta$. Inserting each root into the
+equations gives its eigenvector. The lowest orbital has the coefficients \val{s202-bd-c11},
+\val{s202-bd-c12}, \val{s202-bd-c13} and \val{s202-bd-c14} on carbons 1 to 4, all of one sign, and
+bonds across all three bonds. The second has \val{s202-bd-c21}, \val{s202-bd-c22},
+$-\val{s202-bd-c23}$ and $-\val{s202-bd-c24}$, with one node between carbons 2 and 3. The two
+antibonding orbitals add a second and a third node, just as the levels of the particle in a box gain
+one node per step (Section~\ref{sec-ch15-box}).
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch20_02_det}{\val{s202-fig1-alt}}{\val{s202-fig1-long}}
+  \caption{The four orbital energies of butadiene are where its secular determinant crosses zero.
+  The determinant of Eq.~\ref{eq-ch20-huc-butadiene}, divided by $\beta^4$, against the reduced
+  energy $x=(E-\alpha)/\beta$, computed from the Hückel model; open circles mark its zeros, and
+  positive $x$ is bonding because $\beta$ is negative.}
+  \label{fig-ch20-huc-det}
+\end{figure}
+
+For a larger molecule nobody expands the determinant by hand, but every method must find what
+Figure~\ref{fig-ch20-huc-det} shows, the values of $x$ at which the determinant changes sign. At
+$x=\val{s202-bd-xa}$ the polynomial of Eq.~\ref{eq-ch20-huc-butadiene} is $+\val{s202-bd-pa}$, and at
+$x=\val{s202-bd-xb}$ it is $-\val{s202-bd-pb}$, so a root lies between them; halving such an interval
+again and again pins the root to any accuracy wanted. Programs use a faster route, which transforms
+the matrix in simple steps, over and over, until all its entries off the diagonal have vanished and the
+eigenvalues stand on the diagonal. In Python with the numpy library, the whole calculation for
+butadiene takes a few lines, where \texttt{M} is $(\vect{H}-\alpha\mathbf{1})/\beta$, the matrix
+with a 1 for every bonded pair:
+{\small
+\begin{verbatim}
+import numpy as np
+N = 4                  # carbons
+M = np.zeros((N, N))
+for i in range(N - 1): # bonds
+    M[i, i + 1] = 1
+    M[i + 1, i] = 1
+x = np.linalg.eigvalsh(M)
+print(x)   # E = alpha + x*beta
+\end{verbatim}
+}
+\noindent The routine returns the same four values of $x$, and changing \texttt{N}, or adding a bond
+between the first and the last carbon, treats any chain or ring.
+
+The four $\pi$ electrons of butadiene fill the two bonding orbitals, so
+\begin{align*}
+  E_\pi&=2(\alpha+\val{s202-bd-x1}\beta)\\
+  &\quad+2(\alpha+\val{s202-bd-x2}\beta)\\
+  &=4\alpha+\val{s202-bd-epi}\beta.
+\end{align*}
+Two separate ethene $\pi$ bonds would have $2(2\alpha+2\beta)=4\alpha+4\beta$. Because $\beta$ is
+negative, butadiene's electrons lie lower by $\val{s202-bd-deloc}|\beta|$, which we call the
+\term{delocalization energy}, the energy gained when the $\pi$ electrons spread over the whole
+conjugated system instead of staying in isolated double bonds. Its source is the lowest orbital,
+which also bonds across the middle bond that a picture of two separate double bonds leaves without
+$\pi$ bonding.
+
+\subsection{Six carbons in a ring}
+
+Benzene's Hückel matrix has the same pattern as a chain of six, with $\alpha$ on the diagonal and
+$\beta$ for each neighbor. One more pair of entries $\beta$, in its corners, joins carbon 6 to
+carbon 1. The $6\times6$ determinant can be expanded by the rule of the Math note, but a ring
+has a shortcut. Because every carbon of a ring of $N$ carbons sees the same surroundings, the
+coefficients repeat around the ring like a wave, and the energies are
+\begin{equation}
+  E_m=\alpha+2\beta\cos\frac{2\pi m}{N},
+  \label{eq-ch20-huc-ring}
+\end{equation}
+with $m=0,\pm1,\pm2,\ldots$ up to $\pm N/2$ (\ref{chl-ch20-huc-ring} derives it). The integer $m$
+plays the role of the quantum number $m_l$ of the particle on a ring (Section~\ref{sec-ch16-ring}).
+The levels with $+m$ and $-m$ have the same energy for the same reason as there, because they
+describe an electron circling the ring one way or the other. For benzene, with $N=6$, the cosines give the levels $\alpha+2\beta$
+($m=0$), $\alpha+\beta$ ($m=\pm1$), $\alpha-\beta$ ($m=\pm2$) and $\alpha-2\beta$ ($m=3$).
+
+\begin{example}{What resonance integral does benzene's extra stability imply?}
+\label{ex-ch20-huc-benzene}
+Section~\ref{sec-ch03-formation} found benzene \SI{\val{s202-stab}}{\kilo\joule\per\mole} lower in
+enthalpy than three isolated double bonds. Use the Hückel levels of benzene to find the size of the
+resonance integral $|\beta|$ that this stabilization implies, in $\mathrm{kJ\,mol^{-1}}$ and in
+electronvolts.
+
+\step{Method} Fill benzene's levels with its six $\pi$ electrons, compare $E_\pi$ with that of three
+ethene $\pi$ bonds, and set the difference equal to the measured stabilization. This assumes that
+the whole enthalpy difference comes from the $\pi$ electrons, ignoring changes in the $\sigma$
+bonds and in the strain of the ring.
+
+\step{Answer} Two electrons fill the level $\alpha+2\beta$ and four fill the pair $\alpha+\beta$,
+so $E_\pi=2(\alpha+2\beta)+4(\alpha+\beta)$ ${}=6\alpha+8\beta$. Three ethene $\pi$ bonds have
+$3(2\alpha+2\beta)$ ${}=6\alpha+6\beta$. The delocalization energy is $2|\beta|$, and setting it
+equal to \SI{\val{s202-stab}}{\kilo\joule\per\mole} gives
+\begin{align*}
+  |\beta|&=\frac{\SI{\val{s202-stab}}{\kilo\joule\per\mole}}{2}\\
+  &=\SI{\val{s202-beta}}{\kilo\joule\per\mole}.
+\end{align*}
+With $1\ \mathrm{eV}$ per molecule corresponding to $eN_\mathrm{A}=\SI{\val{s202-evkj}}{\kilo\joule\per\mole}$,
+$|\beta|=\SI{\val{s202-beta-ev}}{\electronvolt}$.
+
+A student might ask whether this is the resonance integral of $\mathrm{H_2^+}$ in
+Section~\ref{sec-ch19-lcao}. It is not. That integral belongs to two 1s orbitals and was computed;
+this one belongs to two carbon 2p orbitals at benzene's bond length and was fitted. It also absorbs
+everything the model leaves out, from electron repulsion to the overlap, so it is a parameter of
+the model rather than an integral that a calculation would reproduce.
+
+\medskip
+\step{Your turn} Use this value of $|\beta|$ to predict the delocalization energy of butadiene in
+$\mathrm{kJ\,mol^{-1}}$. No measured value is stored for comparison. [Answer:
+\SI{\val{s202-yt-bd}}{\kilo\joule\per\mole}]
+\end{example}
+
+The lowest orbital of benzene has the same coefficient on all six carbons, and every occupied pair
+of orbitals together spreads its electrons evenly as well, so the model gives all six bonds the
+same $\pi$ bonding. The measured bond length agrees. Each carbon--carbon bond of benzene is
+\SI{\val{s202-r-bz}}{\pico\metre} long, between the single bond of ethane,
+\SI{\val{s202-r-cc}}{\pico\metre}, and the double bond of ethene, \SI{\val{s202-r-cdc}}{\pico\metre}
+(Section~\ref{sec-ch19-pairbond}). The bonds that thermochemistry could describe only as neither
+single nor double are, in this picture, bonds that share three $\pi$ electron pairs among six
+links.
+
+\begin{misconception}
+\textit{Some students picture benzene as flipping back and forth between its two Kekulé structures,
+with single and double bonds trading places.} Benzene has one structure, with six equal bonds of
+\SI{\val{s202-r-bz}}{\pico\metre}. The two Kekulé structures are the bookkeeping of the electron-pair
+picture, which can draw only localized pairs (Section~\ref{sec-ch19-pairbond}). Their combination
+describes one state, not two states that alternate in time, and the extra stability belongs to
+that one state. The Hückel orbitals describe the same state directly, as orbitals delocalized over
+the whole ring.
+\end{misconception}
+
+\subsection{Rings that close a shell}
+
+Every ring has the same pattern of levels in Eq.~\ref{eq-ch20-huc-ring}. There is one lowest
+level, $m=0$, at $\alpha+2\beta$; above it come degenerate pairs, $m=\pm1$, $\pm2$, and so on; and a
+ring with an even number of carbons ends with a single top level, $m=N/2$. Two electrons fill the
+lowest level, and each pair holds four more. A ring therefore has a closed shell, with every
+occupied level full and all spins paired, when it holds 2, 6, 10, \ldots{} $\pi$ electrons, that is,
+$4n+2$ electrons with $n$ the number of filled degenerate pairs. This is the \term{$4n+2$ rule}
+(Hückel's rule). A planar ring with a closed shell of $4n+2$ $\pi$ electrons and a large
+delocalization energy is called \term{aromatic}, and benzene, with its six electrons and its
+$2|\beta|$, is the standard case.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch20_02_rings}{\val{s202-fig2-alt}}{\val{s202-fig2-long}}
+  \caption{Six $\pi$ electrons close a shell, four do not. Hückel levels of benzene (left) and of
+  cyclobutadiene as a planar square (right), computed from Eq.~\ref{eq-ch20-huc-ring}, in units of
+  $|\beta|$ relative to $\alpha$ (dotted line), with bonding levels below it; arrows mark the
+  electrons and their spins.}
+  \label{fig-ch20-huc-rings}
+\end{figure}
+
+Cyclobutadiene, treated as the model treats it, a planar square ring of four carbons, shows what
+happens with four electrons (Figure~\ref{fig-ch20-huc-rings}). Its levels, from
+Eq.~\ref{eq-ch20-huc-ring} with $N=4$, are $\alpha+2\beta$, a nonbonding pair at $\alpha$, and
+$\alpha-2\beta$. Two electrons fill the lowest level, and the other two must go into the nonbonding
+pair, one in each orbital with parallel spins, by Hund's rule (Section~\ref{sec-ch18-terms}). Then
+$E_\pi=2(\alpha+2\beta)+2\alpha$ ${}=4\alpha+4\beta$, exactly the energy of two ethene $\pi$ bonds. The
+square ring gains nothing from delocalization and is left with two unpaired electrons. A ring with
+$4n$ $\pi$ electrons and such an open shell is called \term{antiaromatic}. The model suggests that a
+real molecule in this situation would rather distort or react than stay a square. Testing that
+needs a calculation in which the bond lengths, and with them the values of $\beta$, can change.
+
+In the model, larger rings show that the closed shell, not the size of the delocalization energy,
+decides which rings stand out. A
+planar ring of eight carbons with eight $\pi$ electrons fills its lowest level and its first pair
+and then puts its last two electrons, unpaired, into a nonbonding pair at $\alpha$. Its
+delocalization energy relative to four double bonds is $\val{s202-r8-deloc}|\beta|$, not zero, yet
+it shares cyclobutadiene's open shell. A planar ring of ten carbons with ten $\pi$ electrons fills
+two pairs completely and gains $\val{s202-r10-deloc}|\beta|$ with a closed shell. Accordingly, the
+$4n+2$ rule sorts rings by their electron count, and a planar ring of eight $\pi$ electrons counts as
+antiaromatic even though delocalization lowers its energy.
+
+\subsection{Longer chains, smaller gaps}
+
+Chains have a level formula of their own, which for a chain of $N$ carbons gives the Hückel
+levels
+\begin{equation}
+  E_n=\alpha+2\beta\cos\frac{n\pi}{N+1},
+  \label{eq-ch20-huc-chain}
+\end{equation}
+with $n=1,2,\ldots,N$. It gives $\alpha\pm\beta$ for ethene and the four levels of butadiene found above. The
+coefficients follow a pattern too, $c_j$ proportional to $\sin(nj\pi/(N+1))$. These are the standing
+waves of a particle in a box, sampled at the atoms, if the box is $N+1$ bond lengths long and so
+reaches half a bond beyond each end carbon. Orbital $n$ has $n-1$ nodes, as in the box of
+Section~\ref{sec-ch15-box}.
+
+A neutral chain with an even number $N$ of carbons fills its levels up to $n=N/2$, the HOMO
+(Section~\ref{sec-ch19-diatomics}). The next level, $n=N/2+1$, is the \term{lowest unoccupied molecular
+orbital} (LUMO), and the energy between the two is the \term{HOMO--LUMO gap}, the smallest energy
+that can lift a $\pi$ electron into an empty orbital. Table~\ref{tab-ch20-huc-levels} collects the
+gaps with the other results of this section. The gap falls from $\val{s202-gap2}|\beta|$ for ethene
+to $\val{s202-gap4}|\beta|$ for butadiene and $\val{s202-gap6}|\beta|$ for hexatriene, and for long
+chains it approaches $2\pi|\beta|/(N+1)$ (\ref{chl-ch20-huc-gap}). The box model of
+Section~\ref{sec-ch15-box} shrinks its gap with chain length in the same way, which is expected,
+because both treat the chain as uniform. With our choice of box length the box gap relative to
+ethene's is $3/(N+1)$, or \val{s202-box4} for butadiene and \val{s202-box6} for hexatriene, against
+the Hückel ratios \val{s202-rel4} and \val{s202-rel6}. Section~\ref{sec-ch15-box} may choose another
+length, which changes its numbers but not the trend.
+
+\begin{table}[!tb]
+  \centering
+  \caption{Delocalization stabilizes chains a little and benzene a lot, and the HOMO--LUMO gap of a
+  chain shrinks as it grows. Hückel results for neutral molecules with one $\pi$ electron per carbon;
+  the delocalization energy is measured from isolated double bonds, and both it and the gap are in
+  units of $|\beta|$.}
+  \label{tab-ch20-huc-levels}
+  \tablefont
+  \begin{tabular}{@{}lrlrr@{}}
+    \toprule
+    Molecule & Carbons & Total $\pi$ energy & Deloc. & Gap\\
+    \midrule
+    Ethene & 2 & $2\alpha+2\beta$ & 0 & \val{s202-gap2}\\
+    Butadiene & 4 & $4\alpha+\val{s202-bd-epi}\beta$ & \val{s202-bd-deloc} & \val{s202-gap4}\\
+    Hexatriene & 6 & $6\alpha+\val{s202-ht-epi}\beta$ & \val{s202-ht-deloc} & \val{s202-gap6}\\
+    Chain of 22 & 22 & $22\alpha+\val{s202-c22-epi}\beta$ & \val{s202-c22-deloc} & \val{s202-gap22}\\
+    Benzene & 6 & $6\alpha+8\beta$ & 2 & 2\\
+    Cyclobutadiene & 4 & $4\alpha+4\beta$ & 0 & 0\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Accordingly, longer conjugated chains absorb light of longer wavelengths, the ordering behind the colors
+of carotenoids. $\beta$-Carotene has 11 conjugated double bonds, a chain of 22 carbons, and absorbs
+most strongly at \SI{\val{s202-car-lam}}{\nano\metre} in hexane, in the blue, which leaves it
+orange. The Hückel chain of 22 carbons has the smallest gap in Table~\ref{tab-ch20-huc-levels}, in
+line with this order.
+
+The energies themselves, however, come out far too small. With the thermochemical
+$|\beta|=\SI{\val{s202-beta}}{\kilo\joule\per\mole}$, benzene's gap of $2|\beta|$ is
+\SI{\val{s202-bzgap-kj}}{\kilo\joule\per\mole}, or \SI{\val{s202-bzgap-ev}}{\electronvolt}, which
+Eq.~\ref{eq-ch00-uni-photon} turns into a wavelength of \SI{\val{s202-bzgap-nm}}{\nano\metre}, in
+the near infrared. Benzene is colorless and absorbs only in the ultraviolet. Its weakest band, at
+\SI{\val{s202-bz-lam}}{\nano\metre} in cyclohexane, lies at \SI{\val{s202-bz-ev}}{\electronvolt},
+\val{s202-bz-ratio} times the Hückel gap, and electron repulsion splits the one transition of a
+simple model into several bands (Section~\ref{sec-ch16-ring}). For the chain of 22 carbons the same
+$|\beta|$ gives a gap of \SI{\val{s202-car-gap-ev}}{\electronvolt}, which corresponds to
+\SI{\val{s202-car-gap-um}}{\micro\metre}, while $\beta$-carotene absorbs at
+\SI{\val{s202-car-ev}}{\electronvolt}, \val{s202-car-ratio} times as much. Fitting $|\beta|$ to the
+spectra instead requires \SI{\val{s202-beta-bzspec}}{\kilo\joule\per\mole} for benzene's band and
+\SI{\val{s202-beta-carspec}}{\kilo\joule\per\mole} for $\beta$-carotene, \val{s202-beta-carspec-ratio}
+times more again.
+
+Two lessons follow from these factors, one about the parameter and one about the chain. One value
+of $\beta$ cannot serve both stabilization energies and spectra. An excitation changes the
+repulsion between the electrons in a way that a total energy does not, and the model has hidden that
+repulsion in its parameters. In addition, the uniform
+chain closes its gap too fast. Long polyenes most likely keep their gap open because their bonds
+alternate between shorter and longer, which in the model would mean two alternating values of
+$\beta$; a uniform chain has no such alternation. Section~\ref{sec-ch20-hartreefock} removes the fixed
+parameters by computing the field that each electron feels. What the Hückel model gives reliably are
+patterns, the order of the levels, their degeneracies and nodes, the $4n+2$ rule and the trends with
+size, not absolute energies.

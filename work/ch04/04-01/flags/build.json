@@ -1,0 +1,65 @@
+{
+  "checker": "build",
+  "section": "4.1",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "work/ch04/04-01/packet.md": "60a899f62e61a0d74808752509dfa14120360d635e5d9e0f8b4c2fc08632f946",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_build.md": "2cf99a0fbd52ef4a26dfc5bc5f3631ad508a1efefb6b6c853db49883a0d13233",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s41/figures/src/ch04_01_arrangements.tex",
+      "line": 30,
+      "quote": "\\node[font=\\scriptsize,inner sep=0pt] at (\\xx+0.25*\\bw,\\yy+0.5*\\bh) {\\L};",
+      "problem": "In the two end boxes of Figure 4.1 (N_L = 4 and N_L = 0) the label \"ABCD\" fills its whole half and touches the dashed divider and the box frame. Evidence: in ch04_01_arrangements.pdf the text spans x = 7.77 to 27.15 pt between the frame at 6.12 pt and the divider at 28.80 pt (last box: 230.01 to 249.38 pt between divider 228.36 and frame 251.03), a gap of 1.65 pt on each side; in the HTML SVG, rendered at 790 px wide, the glyphs visibly touch the dashed line.",
+      "rule": "figures_and_accessibility.md §3 (labels must not overlap lines; look at the rendered image)",
+      "suggested_fix": "Give each half room for four letters, for example by widening \\bw (and \\dx) or by tightening the letter spacing; fix together with B2 so the figure does not grow wider than the column.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s41/figures/src/ch04_01_arrangements.tex",
+      "line": 21,
+      "quote": "\\begin{tikzpicture}[x=1cm,y=1cm,font=\\footnotesize,color=slate]",
+      "problem": "The schematic is 258 pt wide, and \\figimage scales it down to the column width, so its text prints below the 8–9 pt the spec requires. Evidence from book_print.pdf (page 43): the molecule letters and the \"left\"/\"right\" key are 6.69 pt, the N_L and W labels 7.64 pt, and the subscript L is 5.7–6.0 pt.",
+      "rule": "figures_and_accessibility.md §3 (fonts 8–9 pt at final size; one column 3.25 in)",
+      "suggested_fix": "Draw the figure at one-column width (3.25 in or less) so it is not scaled down, and set the box letters and key in \\footnotesize and the labels in \\small, or the equivalent at final size.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s41/compute/ch04/ch04_01.py",
+      "line": 244,
+      "quote": "Graph of relative numbers of microstates against the fraction of molecules in the left half: the peak at one half is broad for 10 molecules and a narrow spike for 1000.",
+      "problem": "The alt text of Figure 4.2 is 168 characters, above the limit of about 150 characters. Its message is clear; only the length is over.",
+      "rule": "figures_and_accessibility.md §5 (alt text at most about 150 characters)",
+      "suggested_fix": "For example: \"Graph of relative numbers of microstates against the fraction in the left half: a broad peak at one half for 10 molecules, a narrow spike for 1000.\" (147 characters)",
+      "confidence": "high"
+    },
+    {
+      "id": "B4",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s41/src/ch04_01.tex",
+      "line": 3,
+      "quote": "\\section{Spontaneous change and molecular arrangements}\\label{sec-ch04-spontaneous}",
+      "problem": "Outside the section's own files: in print the new section title breaks across two lines with a hyphen (\"molecular ar-\" / \"rangements\", book_print.pdf page 42; the PDF text layer reads \"ar-\"). Headings should not hyphenate. This is set by the heading style in opchem-print.sty, not by the section; it only shows here because this title happens to break at that point.",
+      "rule": "formatting.md §11 (page design); style files are not the section writer's to edit",
+      "suggested_fix": "For the orchestrator or style owner: set section headings ragged-right without hyphenation (for example \\raggedright with \\hyphenpenalty=10000 in the \\@startsection style). The section needs no change.",
+      "confidence": "medium"
+    }
+  ]
+}

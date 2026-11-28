@@ -1,0 +1,141 @@
+{
+  "checker": "numbers",
+  "section": "26.2",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "ce643c2e2a1f3d7fb138af2f83e542e657ff2ce9bf6ff0e6479558d3bc666009",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch26/26-02/packet.md": "5e893c934090125c1b9fe002cd3926039c39500afa387ae87991d44c2149acb7",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d",
+    "work/prompts/part5_checks/26.2_numbers.md": "d156ded9d6494ca44062cbe9cd5c9e60433ed29fcc96f23da16b99f51e2a1152"
+  },
+  "summary": "Script rerun on a copy (scratch n262chk): compute/out/ch26_02.tex and figures/ch26_02_routes.csv byte-identical; all asserts pass. Every \\val key used in ch26_02.tex, _practice.tex and _solutions.tex exists; no hand-typed data values (only pure numbers of the equations, symmetry numbers, years). Writer's registry addition species.CO.molar_mass = 28.0101 g mol-1 confirmed on the WebBook page. Values shared with Chapter 4 (R ln 2 5.763, R ln 3/2 3.37, ice 3.4 +/- 0.2 and 3.41, He/H2 boiling points 4.22/20.37 K, Delta_vap S 19.49/44.41, Trouton 85.7) are recomputed and asserted against book/compute/out. Every printed chain rechecked from its printed inputs (argon, krypton, quick example, P2, P4-P6, C1, C2): all follow except P3 (N1). Registry findings: N3 handled (4.6 at two figures, but see N2 here), N9 handled (S_298_g only), N10 handled. Theta_R question (orchestrator): B_e is the Part V convention of the packet (chapter-wide rules) and 25.3's writer note uses B_e too; the registry note's 2.8626 K and 'rotation 41.179' are B_0 = B_e - alpha_e/2 (reproduced: 2.8626 K, sum 191.600). The section's purpose (sums against tables at the 0.05 level, residual entropies of 3-5 J K-1 mol-1) is served by B_e, and the text says which constant it uses (lines 234-236), quantifies the cost (sums 0.05-0.07 below the tables) and shows B_0 closing the N2 gap (191.60 against 191.61); the table note says CO2 uses its ground-state B. No flag on this.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s262/src/ch26_02_solutions.tex",
+      "line": 29,
+      "quote": "$\\Lambda=\\SI{\\val{s262-p3-L}}{\\pico\\metre}$, and the volume per molecule at \\val{s262-atm1}~atm is $k_\\mathrm{B}T/p=\\SI{\\val{s262-p3-vtb}}{\\nano\\metre\\cubed}$. Their ratio, $k_\\mathrm{B}T/(p\\Lambda^3)=\\val{s262-p3-q}$",
+      "problem": "The printed inputs do not give the printed ratio: 2.78 nm3/(0.272 nm)^3 = 138.1, but the solution prints 137 (computed from the unrounded 272.44 pm and 2.7756 nm3; cubing the rounded wavelength moves the third figure). The logarithm (4.920) and S_T (61.7) then follow from 137, so a student who checks the step gets 138 and 4.93.",
+      "rule": "packet §2 (printed results follow from printed inputs); checker_numbers.md",
+      "suggested_fix": "Print Lambda with four figures (272.4 pm) and the volume as 2.776 nm3, or compute the ratio in the script from the two printed values (giving 138, ln 4.93, S_T 61.7 unchanged).",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s262/src/ch26_02_solutions.tex",
+      "line": 70,
+      "quote": "${}=\\val{s262-p5-ratio}$, and $w=\\mathrm{e}^{\\val{s262-p5-ratio}}=\\val{s262-p5-W}$ ... \\par Answer: \\val{s262-p5-W} arrangements per molecule",
+      "problem": "The input is the two-figure 4.6 J K-1 mol-1 (registry check N3 decided two figures), but ln w is printed as 0.553 and w as 1.74, three figures each, including the Answer line. Results are more precise than their input.",
+      "rule": "spec/formatting.md §7 (significant figures follow from the inputs); registry check N3",
+      "suggested_fix": "Round to two figures in the script: ln w = 0.55, w = 1.7 (sig(..., 2)).",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s262/src/ch26_02.tex",
+      "line": 292,
+      "quote": "The doubly degenerate bend, at $\\Theta_\\mathrm{V}=\\SI{\\val{s262-co2-thVbend}}{\\kelvin}$, contributes \\SI{\\val{s262-co2-SVbend}}{\\joule\\per\\kelvin\\per\\mole}, \\val{s262-co2-share-V}\\% of the total.",
+      "problem": "s262-co2-share-V (1.4%) is computed from the whole vibrational entropy of CO2 (2.95, stretches included), but the sentence gives it as the bend's share; the bend alone (2.854) is 1.3% of 213.72.",
+      "rule": "checker_numbers.md (each printed number is the quantity the text names)",
+      "suggested_fix": "Compute the share from SV_bend (1.3%), or attribute 1.4% to vibration as a whole.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s262/compute/ch26/ch26_02.py",
+      "line": 288,
+      "quote": "assert abs(rp(s_, 3) - S(sp)) <= unc(sp), sp",
+      "problem": "The text claims more than the script asserts: argon 'equal to the tabulated value to the last figure', helium and xenon 'both equal to the tabulated values', krypton (P26.1 solution) 'agree to the last figure', and helium's 19.49 'less than a quarter' of 85.7 (the script asserts only S_he_b < trouton/2). The asserts check agreement within the uncertainty only, so a registry update could leave the words false without stopping the build. All claims hold today.",
+      "rule": "packet §2 (numbers from the script); writer_part5 (asserts for printed claims)",
+      "suggested_fix": "Add assert fx(S_calc, 3) == fx(S_tab, 3) for Ar, He, Xe and Kr, and assert DVS_HE < float(trouton)/4.",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s262/src/ch26_02_solutions.tex",
+      "line": 16,
+      "quote": "\\par Answer: $S_\\mathrm{m}^\\circ=\\SI{\\val{s262-p1-S}}{\\joule\\per\\kelvin\\per\\mole}$, equal to the tabulated value",
+      "problem": "P26.1 asks in part (a) for the thermal wavelength of krypton; the Answer line gives only part (b) and (c). The other multi-part Answers (P26.2, P26.5) list each part.",
+      "rule": "spec/formatting.md §10 (the answer gives the final values)",
+      "suggested_fix": "Answer: Lambda = 11.0450 pm; S_m° = 164.085 J K-1 mol-1, equal to the tabulated value (both through \\val).",
+      "confidence": "medium"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s262/src/ch26_02_practice.tex",
+      "line": 43,
+      "quote": "Explain why it is thousands of times larger than the vibrational entropy of $\\mathrm{N_2}$ in Table~\\ref{tab-ch26-ent-motions}.",
+      "problem": "Table 26.1 prints the vibrational entropy of N2 as 0.00, from which no ratio follows; the value that supports 'thousands of times' (8.39/0.0012, about 7000) is printed only in the Common misconception box.",
+      "rule": "checker_numbers.md (each item answerable with the numbers it points to)",
+      "suggested_fix": "Point to the misconception box's value, or write 'than that of N2 at the same temperature (0.0012 J K-1 mol-1)' through s262-n2-SV.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s262/src/ch26_02_solutions.tex",
+      "line": 42,
+      "quote": "A light molecule boiling at a few kelvin has a short list of translational states",
+      "problem": "Hydrogen boils at 20.37 K, printed four lines earlier in the same item; 'a few kelvin' fits helium (4.22 K), not hydrogen.",
+      "rule": "style_guide.md §4 (claims carry the right number)",
+      "suggested_fix": "'A light molecule boiling near 20 K ...' or 'boiling at so low a temperature'.",
+      "confidence": "high"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s262/src/ch26_02.tex",
+      "line": 247,
+      "quote": "$q_\\mathrm{R}=\\val{s262-T}/(2\\times\\val{s262-n2-thR})$ ${}=\\val{s262-n2-qR}$",
+      "problem": "For the chapter reader: the Quick example prints q_R(N2) at 298.15 K as 51.85; Section 25.3, which owns this number, prints it as 51.8 (its writer note, paragraph 27). Both use B_e (2.875 K), so the values agree; only the number of figures differs. Section 25.3's printed Theta_R(N2) could not be checked (its sandbox is outside this brief).",
+      "rule": "packet §2 (25.3's q_R of N2 is 25.3's number); chapter consistency",
+      "suggested_fix": "Chapter reader: print q_R(N2) with the same figures in 25.3 and 26.2 (51.85 inside this chain is justified by the four-figure Theta_R; 25.3 could match).",
+      "confidence": "medium"
+    },
+    {
+      "id": "N9",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s262/src/ch26_02_practice.tex",
+      "line": 37,
+      "quote": "is \\SI{\\val{s262-p5-Stab}}{\\joule\\per\\kelvin\\per\\mole}",
+      "problem": "Tabulated entropies of CO and H2 print here as 197.66 and 130.68 (P26.5, C26.2, Table 26.1, text), while Chapters 4, 5, 8 and 9 print the same CODATA values as 197.660 and 130.680 (s44-e6-Sco, s51-S-co, s51-S-H2, s81-S-h2), and this section prints Ar, Kr, H2O at three decimals. Two decimals suit Table 26.1; in P26.5 and C26.2 nothing requires dropping the third.",
+      "rule": "brief (values shared with Chapters 0-24 print the same way)",
+      "suggested_fix": "Optional: print 197.660 and 130.680 outside the table (fx(..., 3)), leaving the computed differences at two decimals.",
+      "confidence": "low"
+    },
+    {
+      "id": "N10",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s262/compute/ch26/ch26_02.py",
+      "line": 592,
+      "quote": "ax.set_ylabel(\"Excess entropy, ΔS/(J K$^{-1}$ mol$^{-1}$)\")",
+      "problem": "Outside my categories. The packet (§5, last line) asks for superscripts in matplotlib labels as plain Unicode, never mathtext; the SVG splits this label into mathtext pieces (its comment shows the raw $^{-1}$).",
+      "rule": "packet §5 (plain Unicode in matplotlib labels)",
+      "suggested_fix": "\"Excess entropy, ΔS/(J K⁻¹ mol⁻¹)\".",
+      "confidence": "high"
+    }
+  ]
+}

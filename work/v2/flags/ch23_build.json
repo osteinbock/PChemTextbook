@@ -1,0 +1,31 @@
+{
+  "checker": "build",
+  "section": "Chapter 23",
+  "scope": "Build checker (Opus 5.5, claude-opus-5-5), 2026-11-22, about 01:40-02:10 ET, sandbox sandboxes/v2c23 (short book, Chapter 23 only). The lead's fix-step edits landed at 01:39:11 (src) and 01:39:54 (compute/out, figures), after the existing HTML build (finished 01:38:44) and print build (01:23), so both editions were rebuilt: build_print.ps1 (started 01:41, 60 pages) and build_html.ps1 (LaTeXML finished 01:53:03, Status:conversion:1). No source, compute or figure file changed during the builds. Print: book_print.log has no undefined or multiply defined references, no Overfull boxes and no errors; the three Chapter 23 underfull boxes of v1 (ch23_01_practice.tex 43/63, now 48/68; ch23_02_practice.tex 23) are unchanged, and one is new (flag B2). veraPDF 1.30.4 PDF/UA-2: PASS. tools/column_gaps.py on the whole PDF: 0 columns. Changed print pages inspected (PDF pp. 12, 13, 22, 23, 24, 56, 57): Fig. 23.1 and 23.7 captions, the Al2O3:Cr3+ sentence, the round-trip sentence, the Chapman cycle with labels in a second column (p. 24, clean), the new P23.1 concept item, the C23.6 and P23.16 solution chains; no collisions. HTML: LaTeXML math-parser warnings are the same 7 as v1 (ch23_03_solutions.tex 25/92/133 in v1, now 29/96/137, line shift from the new solution). axe-core 4.14 (tools/axe/headless_axe.mjs with audit_all.js) on all 30 pages at 320 and 1000 px, details closed and open, 120 runs: 0 violations, 0 pages with overflow. The port-8770 server was not reachable, so a temporary server on port 8791 served the project folder for the audit and was stopped afterward; axe.min.js was copied into html/ and removed. tools/v2_reflow_check.py on all 30 pages: 0 page-level overflow, FAIL 2, OVERHANG 0, OK-SCROLL 7. The v1 build (book/html, Ch23, Ch23.S1-S3, Sx1, Sx2) gives the same 2 FAILs (Eq. 23.9: \\text wraps and hides words, cell spills over its number) and the same OK-SCROLL for Table 23.1, so no regression; the Fig. 23.2 data table now scrolls 563 px in 298 px (457 in v1) in its focusable region because of the PC-838 column (OK-SCROLL). With the merged book CSS injected (--css 'math mtext {white-space: nowrap} @media (max-width:480px) {.ltx_equation math {font-size:1rem}}'), Eq. 23.9 instead widens Ch23.S3 to 374 px; that is the ch23_03.tex:229 equation edit that work/v2/infra_log.md item 10 lists and work/v2/prompts/bookwide.md step 4 assigns to the book-wide pass, so it is not flagged here. Figures: all seven Chapter 23 SVGs match v1 once ids, hrefs and dates are stripped; CSVs match v1 except ch23_01_fc.csv, which gains the PC-838 column 'X state v″ = 0 wavefunction, scaled and drawn on its level/eV' (filled for the panel (a) rows 250-285 pm); in the HTML figure data table it is a header cell (th). Changed figure text: s233-fig2-alt 149 characters, s232-fig1-long, s232-fig2-long and s233-fig2-long render on Ch23.S2/S3; all alt texts 124-149 characters; literal Unicode, no TeX residue. New conceptual items prc-ch23-ele-concept and prc-ch23-las-concept are on Ch23.Sx2 and linked from the solutions page Chx6.Sx1. No color or palette change in the chapter. Regression: compare.py, 52 differences, 0 untraced.",
+  "flags": [
+    {
+      "id": "B1",
+      "category": "build",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c23/src/ch23_03.tex",
+      "line": 319,
+      "quote": "&\\mathrm{O}+\\mathrm{O_2}+\\mathrm{M}\\rightarrow\\mathrm{O_3}+\\mathrm{M}&&\\text{(2)}\\\\",
+      "problem": "In the HTML edition the D27 step labels of the Chapman cycle sit 2 px after the reactions, so a line reads 'O + O2 + M → O3 + M(2)' (measured at desktop width: reaction cell ends at 219 px, label cell starts at 221 px). LaTeXML renders the align column pair without the space amsmath puts between pairs in print (print p. 24 is fine). The same happens in Section 10.5 (sandboxes/v2c10, HBr mechanism: reaction cell ends at 199 px, '(1)' starts at 201 px), so this is a book-level rendering of the new D27 layout, not a Chapter 23 error.",
+      "rule": "spec/formatting.md §6 (step labels follow the reaction in a second aligned column, D27)",
+      "suggested_fix": "Book level, not in the chapter: a CSS rule in opchem.css (or a class from postprocess_html.py) giving the label cell of a mechanism display a left padding of about 2em; record it under 'Needed elsewhere' for the infrastructure or book-wide pass, since it touches Chapters 10 and 23 alike.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c23/src/ch23_03.tex",
+      "line": 274,
+      "quote": "\\step{Answer} In \\SI{\\val{s233-ex-t}}{\\second}, the lamp delivers",
+      "problem": "New underfull box in print: 'Underfull \\hbox (badness 4556) in paragraph at lines 274--285' (book_print.log). The first line of the Example 23.3 Answer (PDF p. 23, printed p. 13) is visibly loose ('In 10.0 s, the lamp delivers Pt = (2.00 ×'), because the line breaks before the inline product. v1 had no box warning here; the D23 comma changed the break.",
+      "rule": "agents/checker_build.md (rendered pages without layout defects)",
+      "suggested_fix": "Optional; leaving it is acceptable. If the lead wants it gone, let the first factor break: write the product as two inline pieces, '$Pt=(\\val{s233-ex-P}\\times10^{-3}\\ \\mathrm{W})$ ${}\\times(\\val{s233-ex-t}\\ \\mathrm{s})$', and rebuild.",
+      "confidence": "high"
+    }
+  ]
+}

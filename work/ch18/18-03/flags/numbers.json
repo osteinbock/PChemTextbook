@@ -1,0 +1,80 @@
+{
+  "checker": "numbers",
+  "section": "18.3",
+  "status": "complete (2026-11-15). Script rerun on a scratch copy (registry.py, data.json, ch18_03.py): compute/out/ch18_03.tex (162 values) and figures/ch18_03_ie.csv byte-identical to the sandbox; every \\val key used in ch18_03.tex, _practice.tex and _solutions.tex exists. Every printed ionization energy, configuration, bond length, ITS-90 point and constant checked against SB/registry/data.json (no registry value added by the writer; the stored values were verified by work/ch17/flags_registry.json). Every derived chain recomputed from the printed inputs: 75.64/5.39 = 14.0; 21.56/5.14 = 4.19; 15.76/4.34 = 3.63; 14.00/4.18 = 3.35; Li 2p-2s 14903.66 cm-1 = 1.85 eV; half bond lengths (133.65 -> 133.7 -> 134 pm etc.); 108.7 and 91.7 pm; 80/137 = 0.58; P18.6 chain 0.401, 0.576, 0.584 -> 0.341 -> 0.659 -> 0.812 -> 1.23 (23%); C18.2 ratios 0.396, 0.378, 0.319, 0.307, 0.286 and Z_eff 1.26, 1.84, 2.26, 2.77, 3.21 all reproduce from the printed values (and also with E_h/2 = 13.61). Registry-check findings: N3, N6, N11, N12 handled as the writer note says (N12: hydride proxy, option (b), hedged). si_comma_check.py: 0 hits. PDF (book_print.pdf, pages 8-11 and 14): split lines of Eq. 18.2, the Worked example's gather, the Your turn answer and the solution chains keep every factor; Eq. 18.3 is the one exception in substance (flag N2).",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch18/18-03/packet.md": "c67a0047235807a57850be5c47b3c82c880571f92812f91c3380d131382cb68d",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s183/src/ch18_03.tex",
+      "line": 6,
+      "quote": "removing the first one takes \\SI{\\val{s183-ie-he}}{\\electronvolt} (24.59 eV); ... leaves for only \\SI{\\val{s183-ie-li}}{\\electronvolt} (5.39 eV); in lithium 2s lies \\SI{\\val{s183-li-2s2p}}{\\electronvolt} (1.85 eV) below 2p; Boron, at 8.30 eV ... Oxygen, at 13.62 eV; to 5.14 eV; 4.34 eV for potassium",
+      "problem": "Shared ionization energies print differently in the neighboring drafts. 18.2 prints He 24.587 eV (s182-ie1), Li 5.392 eV (s182-li1-ie), Na 5.139 eV (s182-p4-ie) and lithium's 2p level 1.848 eV above 2s (s182-li-2p-lev); 19.4 prints Li 5.392, B 8.298, O 13.618, Na 5.139 and K 4.341 eV (Table 19.x). 18.3 prints all of them to two decimals (24.59, 5.39, 5.14, 8.30, 13.62, 4.34; 1.85). The packet allows two or three decimals, but a reader moving from 18.2 to 18.3 sees helium and lithium change. The overlap is sharpest in C18.2, which recomputes lithium's Z_eff (18.2's text, from 5.392 eV) and sodium's (18.2's practice item on sodium, from 5.139 eV) with 5.39 and 5.14 eV; the answers agree (1.26, 1.84) but the inputs do not.",
+      "rule": "orchestrator brief (values shared with 17.1, 18.2, 18.4 and 19.4 print the same way); packet §2 'Energies'",
+      "suggested_fix": "Decide one precision for first ionization energies in Chapters 18-19 (chapter reader or editor). Two decimals suit 18.3's 36-element trend; then 18.2 and 19.4 change to two decimals (and 18.2's 2s-2p gap to 1.85 eV), or 18.3 prints He, Li, Na, B, O and K to three decimals where they appear in the text (ratios then recomputed by the script). Either way the script handles it; no value is hand-typed.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "build",
+      "severity": "should-fix",
+      "file": "sandboxes/s183/src/ch18_03.tex",
+      "line": 116,
+      "quote": "\\begin{equation} \\psi(1,2) = \\psi_\\mathrm{1s}(1)\\,\\psi_\\mathrm{1s}(2) \\label{eq-ch18-pau-helium} \\end{equation} \\[ {}\\times\\frac{1}{\\sqrt{2}}\\bigl[\\alpha(1)\\beta(2)-\\beta(1)\\alpha(2)\\bigr]. \\]",
+      "problem": "The split for 320 px puts the spin factor in a separate, unnumbered display, so the numbered Eq. 18.3 by itself reads psi(1,2) = psi_1s(1) psi_1s(2), which is false without the spin part (in the PDF the '(18.3)' sits on the space-part line; in the tagged PDF and the MathML the two lines are separate formulas). The text then cites 'the spin part of Eq. 18.3' (Your turn) and later sections are to cite eq-ch18-pau-helium as 'space part times spin part'. Eq. 18.2's split is fine, because its continuation line begins with '=' and each line is a true equation.",
+      "rule": "orchestrator brief (equation lines split for the 320 px reflow must keep every factor); spec/formatting.md (equations must reflow at 320 px)",
+      "suggested_fix": "Keep the product in one numbered formula: for example write the space and spin parts as one equation with a named left side on each line (psi(1,2) = psi_space(1,2) psi_spin(1,2) numbered, with the two factors defined in the next display), or use a single numbered multline/split environment and recheck 320 px. The editor chooses; the factor must not live only in an unnumbered display.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s183/src/ch18_03_practice.tex",
+      "line": 42,
+      "quote": "$E_\\mathrm{h}/2=\\SI{\\val{s183-c2-half-eh}}{\\electronvolt}$ (13.606 eV)",
+      "problem": "E_h/2 prints to five figures (13.606 eV), a third form beside 17.1 and 18.2, which both print hcR_inf = E_h/2 as 13.6057 eV, and against the rule of four figures in text unless a chain needs more. The C18.2 chain does not need five: with 13.61 eV every ratio (0.396, 0.378, 0.319, 0.307, 0.286) and every Z_eff (1.26, 1.84, 2.26, 2.77, 3.21) is unchanged; the same holds with 13.6057.",
+      "rule": "orchestrator brief (constants to four figures in text unless a chain needs more; shared values print the same way)",
+      "suggested_fix": "In the script, val.add('s183-c2-half-eh', sig(EH_EV / 2, 4)) (13.61) and compute the ratios from that printed value, or print 13.6057 to match 17.1 and 18.2; the chapter reader picks one form for the chapter.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s183/compute/ch18/ch18_03.py",
+      "line": 63,
+      "quote": "def dp(x, d): \"\"\"x rounded half-up to d decimal places, from its shortest decimal form (like sig()).\"\"\" ... val.add(\"s183-cr-par-stored\", \"six\"); val.add(\"s183-cr-par-bu\", \"four\")",
+      "problem": "The script adds a local rounding helper dp() beside the shared sig() (registry.py warns against local copies; dp is not a copy, since sig() cannot round to fixed decimals, and it gives the same results here). The parallel-spin counts six and four are typed rather than derived from the configurations the script already parses. Both values are correct (3d5 4s1: 6 unpaired; 3d4 4s2: 4).",
+      "rule": "CLAUDE.md hard rule 1; checker brief (shared sig())",
+      "suggested_fix": "Optional: move dp() into compute/registry.py as a shared helper, and compute the unpaired counts from parse() (min(k, 2l+1 - |k - (2l+1)|) per subshell) with an assert.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s183/src/ch18_03.tex",
+      "line": 262,
+      "quote": "Measured first ionization energies of hydrogen to krypton against atomic number",
+      "problem": "The hydrogen row of the registry table is flagged '(' (ab initio, from NIST's hydrogen-deuterium energy-level database, registry check N5), not a measurement. At two decimals (13.60 eV, CSV) it is indistinguishable from experiment, so this matters only if the caption's 'measured' is read strictly.",
+      "rule": "packet §2 (model against experiment: say 'measured')",
+      "suggested_fix": "No change needed; if wanted, 'Measured (hydrogen: evaluated) first ionization energies' in the registry note only, not in the caption.",
+      "confidence": "low"
+    }
+  ]
+}

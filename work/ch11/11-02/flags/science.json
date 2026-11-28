@@ -1,0 +1,163 @@
+{
+  "checker": "science",
+  "section": "11.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "2148fd21c49a01c9e2199ece8b7fb8e4c4fc341a6f73912ac8f5ee51d8f5a0a1",
+    "spec/style_guide.md": "4c262089ffeca8561ea4b69a81978f702e658eebd32a4b212d777693ea5190ce",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "65d0986ccb1a77c7dd8999b41d99dee633aab5881d597dca7c5fb96fbf9650bf",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch11/11-02/packet.md": "449f5cb4464225352f56769415ababe197cd20f970ce201e3305f2d1d0203094",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v4.md": "a75fd9395ac28cca76b24aefa0a4ae8e730de72a960cde6ce156f7f285fd94b2"
+  },
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s112/src/ch11_02.tex",
+      "line": 163,
+      "quote": "but the same isotherm describes the first step of every reaction on a surface.",
+      "problem": "Overclaim the book cannot back, and the section contradicts it twice: its own ammonia subsection has N2 splitting into atoms on adsorption, and Challenge chl-ch11-cat-dissoc shows that dissociative adsorption gives a different isotherm, theta = (bp)^(1/2)/[1 + (bp)^(1/2)]. Real surfaces also have unequal sites and interacting neighbors, which the three stated assumptions exclude.",
+      "rule": "agents/checker_science.md (true as stated)",
+      "suggested_fix": "but the same model is the usual starting point for describing the first step of a reaction on a surface.",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s112/src/ch11_02.tex",
+      "line": 193,
+      "quote": "A reaction among adsorbed molecules runs at a rate proportional to the number of them on the surface, and so to $\\theta$.",
+      "problem": "Rate proportional to theta holds for a step of a single adsorbed molecule (one that decomposes or rearranges on its site). For a reaction \"among\" adsorbed molecules, two adsorbed partners, the rate goes as theta_A theta_B, so the first-order/zero-order conclusion of the paragraph does not follow. The packet wording was \"a reaction of an adsorbed molecule\".",
+      "rule": "agents/checker_science.md (conditions stated)",
+      "suggested_fix": "A reaction of an adsorbed molecule, one that decomposes or rearranges on its site, runs at a rate proportional to the number of such molecules on the surface, and so to $\\theta$.",
+      "confidence": "high"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s112/src/ch11_02.tex",
+      "line": 447,
+      "quote": "The double-reciprocal plot remains a good way to see whether data follow Eq.~\\ref{eq-ch11-cat-mm} and how an inhibitor acts, while the constants are better taken from the nonlinear fit.",
+      "problem": "The simulation supports a narrower claim: a fit that weights each point by its uncertainty beats an unweighted straight line. I reran the script's 2,000-run simulation (seed 2026, 8% relative scatter): a straight line through 1/v against 1/[S] weighted by 1/sigma(1/v) = v/0.08 gives sd(K_M) = 2.7 mmol/L and 5.8% of runs off by more than 20%, as good as the weighted nonlinear fit (2.9 mmol/L, 7.3%), against 6.1 mmol/L and 33% for the unweighted line. The writer's note also found an unweighted nonlinear fit nearly as poor as the straight line (sd 4.7 against 5.7). So the advantage comes from the weighting, not from avoiding linearization. As written, the closing sentence (and \"the straight line\" in the two sentences before it) teaches that linearizing is itself the fault.",
+      "rule": "brief: draw only what the simulations support; agents/checker_science.md",
+      "suggested_fix": "Say \"unweighted straight line\" in the Monte Carlo sentences and end: \"... while the constants are better taken from a fit that weights each point by its uncertainty, such as the weighted nonlinear fit of Figure~\\ref{fig-ch11-cat-fit}.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s112/src/ch11_02.tex",
+      "line": 453,
+      "quote": "A molecule that resembles the substrate can occupy the active site without being converted, or while being converted only slowly, and while it sits there the substrate cannot bind.",
+      "problem": "The definition excludes the section's own lead example. Three paragraphs later, E. coli DHPS turns sulfamethoxazole over faster than pABA (k_cat 0.46 against 0.38 s-1) and with an equal specificity constant (6.0e4 against 4.9e4 L mol-1 s-1). A student reading the definition first will conclude that the drug works because it is converted slowly, which the stored data contradict. Competitive inhibition requires only that the inhibitor holds the same site.",
+      "rule": "agents/checker_science.md (true as stated)",
+      "suggested_fix": "A molecule that resembles the substrate can occupy the active site, whether or not it is converted itself, and while it sits there the substrate cannot bind.",
+      "confidence": "high"
+    },
+    {
+      "id": "S5",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s112/src/ch11_02.tex",
+      "line": 10,
+      "quote": "has a half-life of about \\val{s112-thalf-non} years (Section~\\ref{sec-ch11-collisions})",
+      "problem": "Outside my categories. The text cites Section 11.1 for 440 years, but final 11.1 prints \"about 400 years\" (s111-q-thalf-yr = 400, one figure from k = 5e-11 s-1). The same fact appears with two values in adjacent sections, and the citation points to the other number. (s112-thalf-non gives two figures from a one-figure input.)",
+      "rule": "packet §2 (cite 11.1's number); formatting.md §7 (figures follow from inputs)",
+      "suggested_fix": "Print the half-life as 11.1 does (about 400 years, one figure), or have 11.1 and 11.2 agree on one value when merged.",
+      "confidence": "high"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s112/src/ch11_02.tex",
+      "line": 9,
+      "quote": "Sucrose dissolved in neutral water at \\SI{\\val{s112-c25}}{\\degreeCelsius} lasts for centuries, because its uncatalyzed hydrolysis",
+      "problem": "k_non was measured at pH 8.1 (registry conditions), where the acid path is negligible. The section's own numbers show that at pH 7 the acid path adds 2.1e-11 s-1 to the 5e-11 s-1 of the spontaneous path, so in neutral water the half-life is about 30% shorter than the uncatalyzed value. \"Lasts for centuries\" stays true, but the cause given (\"because its uncatalyzed hydrolysis\") is not exactly the half-life in neutral water.",
+      "rule": "agents/checker_science.md (conditions stated)",
+      "suggested_fix": "Drop \"neutral\" (\"Sucrose dissolved in water at 25 °C ...\"), or say \"in slightly basic water\".",
+      "confidence": "medium"
+    },
+    {
+      "id": "S7",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s112/src/ch11_02_practice.tex",
+      "line": 35,
+      "quote": "Initial rates of \\emph{E.~coli} dihydropteroate synthase with its substrate pABA were measured at \\SI{\\val{s112-dh-c}}{\\degreeCelsius} with $[\\mathrm{E}]_0=\\SI{\\val{s112-p5-E0}}{\\micro\\mole\\per\\litre}$.",
+      "problem": "Two points. (1) With [E]0 = 1.0 umol/L and K_M = 7.8 umol/L, the substrate concentrations that define the line (near and below K_M) are only a few times [E]0, so the Derivation's stated assumption [S]0 >> [E]0 (and [S] = [S]0) does not hold, and the item asks the student to apply Eq. lb outside its derivation. The source assay did use 1 uM enzyme, so the item is realistic, but it conflicts with the book's own condition. (2) The slope and intercept are constructed from the stored k_cat and K_M; no such double-reciprocal line was measured.",
+      "rule": "agents/checker_science.md (right equation for the situation)",
+      "suggested_fix": "Write \"Suppose that initial rates ...\" and use a lower enzyme concentration (for example 0.10 umol/L, through the script), or keep 1.0 umol/L and add in the solution one clause on the [S] >> [E]0 condition.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S8",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s112/compute/ch11/ch11_02.py",
+      "line": 195,
+      "quote": "ax.set_ylabel(\"Gibbs energy, $G$/(kJ mol$^{-1}$)\")",
+      "problem": "I checked what Figure 11.x (profile) claims: the two pass heights are drawn to scale (131.4 and 99.4 kJ/mol; the Eyring equation gives 131.8 and 99.7 from 5e-11 and 2.1e-5 s-1, a lowering of 32.1), the reactant level is shared, and the caption flags the catalyzed pass as apparent and pH-dependent. Two small mismatches remain. The axis is labeled G, but it shows G relative to the reactants (0 at the reactants; the long description says \"above the reactants\"). The product level sits at -30 on a numbered axis, so it reads as about -30 kJ/mol even though the caption calls it not to scale.",
+      "rule": "figures_and_accessibility.md §1 (figure shows what the caption says)",
+      "suggested_fix": "Label the axis \"Gibbs energy above reactants/(kJ mol−1)\", and either drop the axis line below 0 or mark the product level as schematic on the plot.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S9",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s112/src/ch11_02.tex",
+      "line": 424,
+      "quote": "A straight-line fit to the double-reciprocal plot lets the least certain points decide the constants.",
+      "problem": "With the constant 8% relative scatter used here, the low-[S] rates are not the least certain rates: their absolute error bars in panel (a) are the smallest. They become the least certain only as reciprocals, which is what the text explains correctly. The caption's first sentence, read without the text, says the measured low-[S] rates are poor.",
+      "rule": "style_guide.md §11 (caption makes sense on its own); agents/checker_science.md",
+      "suggested_fix": "A straight-line fit to the double-reciprocal plot lets the points least certain in 1/v decide the constants.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S10",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s112/src/ch11_02.tex",
+      "line": 496,
+      "quote": "so at equal concentrations the enzyme works on the drug about as often as on its substrate.",
+      "problem": "Once the section shows that DHPS converts the drug as readily as pABA, a student will ask why the drug harms the bacterium. The section never says that the product made from sulfamethoxazole cannot go on to folate, so how the drug works is left unexplained.",
+      "rule": "agents/checker_science.md",
+      "suggested_fix": "If the Venkatesan 2023 source (already in the registry) supports it, add one clause: the product made from the drug is a dead end that cannot be built into folate, so every turnover of the drug is a turnover lost.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S11",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s112/src/ch11_02.tex",
+      "line": 233,
+      "quote": "An \\term{enzyme} is a protein that catalyzes a reaction",
+      "problem": "Not all biological catalysts are proteins: catalytic RNA (ribozymes, including the peptide-forming site of the ribosome) is also called an enzyme. As written, the definition is too narrow.",
+      "rule": "agents/checker_science.md (true as stated)",
+      "suggested_fix": "An \\term{enzyme} is a biological catalyst, nearly always a protein, ...",
+      "confidence": "low"
+    },
+    {
+      "id": "S12",
+      "category": "style",
+      "severity": "should-fix",
+      "file": "sandboxes/s112/src/ch11_02.tex",
+      "line": 105,
+      "quote": "\\textit{Many students expect a good catalyst to push a reaction further toward its products.}",
+      "problem": "Outside my categories. The misconception opener uses \"Many students\", which the style guide forbids (OS, 2026-11-13); 8.2 also opened the same misconception with \"Many students also expect\".",
+      "rule": "style_guide.md §9; formatting.md §5 (Common misconception)",
+      "suggested_fix": "\\textit{Some students expect ...} or \\textit{It is tempting to think that a good catalyst pushes a reaction further toward its products.}",
+      "confidence": "high"
+    }
+  ]
+}

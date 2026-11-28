@@ -1,0 +1,45 @@
+{
+  "checker": "build",
+  "section": "16.3",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "summary": {
+    "print": "book_print.pdf (2026-11-14 22:30:01) is newer than every section source (latest ch16_03_solutions.tex 22:26:45; compute/out and figures 21:39). Not rebuilt; the 23:08 style-file change (\\vect) does not touch this section, which has no vectors. veraPDF 1.30.4: PASS ...\\sandboxes\\s163\\book_print.pdf ua2. Figure /Alt in the tagged PDF = alt text + long description for both figures. Log: no undefined references, no overfull boxes in the section (the two overfull boxes are in other files).",
+    "html": "Rebuilt once with the T1 preamble (2026-11-15 ~00:00): 'Conversion complete: No obvious problems'; postprocess: Ch16.S3 3 box titles, 0 leftovers. Section HTML text and both alt texts contain no em dash, inverted ! or ?, or curly quote from OT1; the only text-mode | are the CSV headers |Y|² (correct).",
+    "axe": "audit_all.js with FILTER /^(Ch16\\.S3|Ch16|Ch16\\.Sx\\d+|Chx\\d+(\\.Sx\\d+)?|idx)\\.html$/ in my own browser-pane tab: 19 pages, 76 runs, 0 violations; overflow at 320 px only Chx1.html (known, ignored). Extra 320 px check on Ch16.S3, Chx4.Sx1 (solutions) and Ch16.Sx1: no math element wider than the viewport; the only inner scroller is the figure data table's .table-scroll container (intended). axe.min.js removed, tab closed.",
+    "other_checks": "si_comma_check: 0 hits. column_gaps.py --pages 12-16 and 21-22: 0 columns. No Unicode bold-italic math letters, \\boldsymbol or \\mathbf in any section file (no vectors in the section). Every aligned display split for 320 px (L^2 Eq. 16.1, the l = 1 check, Eq. 16.3 Y_l^m, Eq. 16.4 I, the Example's I and hbar^2/I chains, the C16.1 solution display) keeps every factor in the HTML MathML alttext, compared line by line with the source. No box title alone at a column foot (Example 16.1 at mid-column p. 9 left; misconception and In practice titles mid-column p. 9 right). Both figures inspected in print PDF and SVG: no overlapping labels, palette garnet with gold fill, nodal lines dashed slate, labels 8.0 pt as placed (z labels 7.4 pt)."
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s163/compute/ch16/ch16_03.py (s163-fig2-long)",
+      "quote": "Six small panels, labeled by l and by m sub l (written ml below), ...",
+      "problem": "The long description of Figure 16.2 runs to 202 words, above the 50-150 words of the spec. It also writes the quantum number as \"ml\", which a screen reader is likely to read as \"milliliters\" or \"m l\", while the figure's CSV headers (shown as the HTML data table) write it as \"m_l\" (read as \"m underscore l\"); the two forms of one symbol differ within one details element.",
+      "rule": "figures_and_accessibility.md §5 (long description 50-150 words)",
+      "suggested_fix": "Shorten the long description toward 150 words (the per-panel shapes can be stated more briefly, since the data table carries the values), and write the symbol the same way in the long description and the CSV headers, for example \"m sub l\" or \"m_l\" in both.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B2",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s163/src/ch16_03.tex",
+      "line": 154,
+      "quote": "The first line uses $\\mathrm{d}(\\cos\\theta)/\\mathrm{d}\\theta=-\\sin\\theta$, so that",
+      "problem": "Underfull \\hbox (badness 6078) in paragraph at lines 154--159: in print (p. 7, right column) the first line of this paragraph is stretched, with wide gaps around the equals sign of the inline equation.",
+      "rule": "formatting.md §6 (inline chains split at relation signs)",
+      "suggested_fix": "Split the inline equation at the relation sign ($\\mathrm{d}(\\cos\\theta)/\\mathrm{d}\\theta$ ${}=-\\sin\\theta$) so that the line can break there, or reword the start of the sentence.",
+      "confidence": "high"
+    }
+  ]
+}

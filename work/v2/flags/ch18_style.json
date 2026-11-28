@@ -1,0 +1,93 @@
+{
+  "checker": "style",
+  "section": "Chapter 18 (version 2 diff, sandbox sandboxes/v2c18)",
+  "model": "claude-opus-5-5",
+  "date": "2026-11-22",
+  "rule_hashes": {"CLAUDE.md": "9be4e3cac21e7e06", "spec/voice_textbook.md": "b3ccdfd48e042615", "spec/style_guide.md": "05672ad60e3a7705", "spec/formatting.md": "cac7f46d71128147", "spec/notation.md": "9dbec84246290b16", "spec/figures_and_accessibility.md": "f0953a02d23e0c7a", "agents/checker_style.md": "de5ce57099e45b6f", "agents/checker_pedagogy.md": "695aa8c44e54e4d9", "agents/flag_schema.json": "68668c2407e70d56"},
+  "notes": "Read in full: CLAUDE.md, the five spec files, process_diary_v2.md, work/v2/decisions.md (with D23, D24, D43, D44, D47 in discuss.md), work/v2/prompts/common.md and checkers.md, agents/checker_style.md, checker_pedagogy.md, flag_schema.json, the changelog, triage and letter for Chapter 18. Diffed all 14 ch18 source files against git show v1.0:book/src (ch18_02_practice and ch18_02_solutions unchanged). prose_stats (v1 -> v2): 18.1 median 20, colons 0.6/1k, short openers 0 -> same; 18.2 median 21 -> 22, colons 0.3/1k, short openers 0; 18.3 median 19, colons 0.3/1k, short openers 1 -> 1 (v1 opener, untouched); 18.4 median 18, colons 0.3 -> 0.6/1k, short openers 1 -> 2 (the new one is the first Hund list item, a tool artifact). No British forms, no words to avoid, no 'Many students' (openers varied: It is tempting, Some students, A common reading, A natural guess). Serial-comma scan of the sandbox: no list left without its serial comma, no title needs one. Intro-comma scan (D23): one four-word opener left (S4). compare.py: 40 differences, 0 untraced. Every changelog row checked against the diff; all applied as described. Letter entries present are accurate to the diff (PC-837 energy -2.8477 E_h matches the CSV row; PC-167's 10 = s182-f2-ratio).",
+  "flags": [
+    {
+      "id": "S1",
+      "category": "pedagogy",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c18/src/ch18_02.tex",
+      "line": 123,
+      "quote": "The rest of this section needs only two results of Section~\\ref{sec-ch18-approx}, which we restate here for a reader who has postponed it.",
+      "problem": "The new D43 bridge says 18.2 needs only two results of 18.1, but the rest of 18.2 still sends the reader to 18.1 three more times: the error in an energy is second order in the error of the function (line 176), the second-order correction is never positive for a ground state (line 186), and the Math note on minima (line 232). A reader who postponed 18.1 meets these as unexplained pointers. The opener (ch18_opener.tex:19-20, 'restates the two results of it that it uses') and the letter entry for OS [109] repeat the claim.",
+      "rule": "agents/checker_pedagogy.md (nothing used before it is introduced); work/v2/prompts/checkers.md (a), (e)",
+      "suggested_fix": "Drop 'only' and say 'main': 'The rest of this section rests mainly on two results of Section 18.1, which we restate here for a reader who has postponed it.' In the opener, 'restates the two main results it uses'. Lines 176, 186 and 232 are side remarks and can stay as pointers.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S2",
+      "category": "voice",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c18/src/ch18_opener.tex",
+      "line": 19,
+      "quote": "Section~\\ref{sec-ch18-approx} can be read after the rest of the chapter, because Section~\\ref{sec-ch18-helium} restates the two results of it that it uses.",
+      "problem": "'the two results of it that it uses' stacks two pronouns with different antecedents and reads mechanically. The sentence also brings the Before you start field from about 57 to about 80 words, over the 40-70 target.",
+      "rule": "agents/checker_style.md (prose that sounds mechanical or awkward); style_guide.md §13 (Before you start 40-70 words)",
+      "suggested_fix": "Section~\\ref{sec-ch18-approx} can also be read last; Section~\\ref{sec-ch18-helium} restates the main results it takes from it. (With S1, 'main' replaces 'two'.)",
+      "confidence": "high"
+    },
+    {
+      "id": "S3",
+      "category": "style",
+      "severity": "should-fix",
+      "file": "work/v2/letter/ch18.md",
+      "quote": "(no entries for OS [151]/D47, OS [013] and OS [103]/D23, OS [147]/D24, OS [028]/pass 5)",
+      "problem": "The letter covers every chapter-18 review item but none of the book-wide items the chapter carried out: the two conceptual items (D47; P18.1 and the first 18.3 item, which also renumber the later practice items), about 70 serial and introductory commas (passes 1 and 2, D23), the helium gaps now printed as 6421 and 2048 cm^-1 (D24), and the change in OS's own opener text from 'two quantum rules' to 'two rules' (pass 5). The letters of Chapters 17 and 19 carry such entries; OS asked that changes beyond the explicit requests be noted in the letter.",
+      "rule": "work/v2/prompts/checkers.md, style row (letter complete for every item); process_diary_v2.md, OS's instructions ('note those in reply letter')",
+      "suggested_fix": "Add short entries in the form of ch17.md lines 127-135: D47 (the two items and what they ask, the renumbering), passes 1 and 2 (count of commas), D24 (the two wavenumbers, eV values and P18.25 unchanged), pass 5 (why 'quantum' was dropped: the repulsion is not a quantum rule).",
+      "confidence": "high"
+    },
+    {
+      "id": "S4",
+      "category": "style",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c18/src/ch18_03.tex",
+      "line": 222,
+      "quote": "Within a p subshell the electrons first take separate orbitals with parallel spins.",
+      "problem": "A four-word introductory phrase without its comma; the D23 pass (style_guide.md §7) missed this one site. All other openers of four or more words, or ending in math, in the chapter now carry the comma.",
+      "rule": "style_guide.md §7 (comma after an introductory phrase of four or more words; D23)",
+      "suggested_fix": "Within a p subshell, the electrons first take separate orbitals with parallel spins.",
+      "confidence": "high"
+    },
+    {
+      "id": "S5",
+      "category": "voice",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c18/src/ch18_01.tex",
+      "line": 279,
+      "quote": "a quadratic in $E$ often called the secular equation. It also covers $H_{12}=0$, where each function solves the secular equations alone, with $E=H_{11}$ or $E=H_{22}$. Multiplied out, it takes the standard form",
+      "problem": "The new PC-165 sentence states the H12 = 0 case that the 'Two limits' paragraph (line 300: 'When H12 = 0, the two functions do not mix, and the roots are H11 and H22 themselves') states again 20 lines later, and it puts two sentences in a row that open with 'it' for the equation. The gap PC-165 names (the derivation divides by H12) is closed by 'For H12 ≠ 0,' plus a pointer.",
+      "rule": "voice_textbook.md §6.5 (saying a thing twice)",
+      "suggested_fix": "a quadratic in $E$ often called the secular equation, which holds for $H_{12}=0$ as well (the first of the two limits below). Multiplied out, it takes the standard form",
+      "confidence": "medium"
+    },
+    {
+      "id": "S6",
+      "category": "voice",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c18/src/ch18_01_solutions.tex",
+      "line": 6,
+      "quote": "A term in $x^3$ has opposite signs on the two sides of the minimum, so they cancel and the average is zero.",
+      "problem": "'they' has no clear antecedent (the signs, the sides?); what cancels is the contributions of the two sides.",
+      "rule": "agents/checker_style.md (awkward prose)",
+      "suggested_fix": "A term in $x^3$ has opposite signs on the two sides of the minimum, so the contributions of the two sides cancel and the average is zero.",
+      "confidence": "medium"
+    },
+    {
+      "id": "S7",
+      "category": "voice",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c18/src/ch18_01_practice.tex",
+      "line": 8,
+      "quote": "Explain the difference in words, from what the first-order correction averages.",
+      "problem": "'from what the first-order correction averages' is an odd construction for the hint.",
+      "rule": "agents/checker_style.md (awkward prose)",
+      "suggested_fix": "Explain the difference in words, starting from what the first-order correction averages.",
+      "confidence": "medium"
+    }
+  ]
+}

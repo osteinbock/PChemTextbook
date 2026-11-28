@@ -1,0 +1,551 @@
+% Kapitel 15, Abschnitt 15.3 Der harmonische Oszillator (deutsche Übersetzung, 2026-11-22; aus book/src/ch15_03.tex, commit 976908b).
+% Jede Zahl kommt über \val{s153-...} aus compute/ch15/ch15_03.py.
+% Lange abgesetzte Ausdrücke sind als ausgerichtete Zeilen gesetzt, damit sie bei 320 px umbrechen.
+% Index x_U (Umkehrpunkt) statt x_tp des Englischen (stil_de.md §4a).
+\section{Der harmonische Oszillator}\label{sec-ch15-oscillator}
+\keyidea{Eine chemische Bindung schwingt wie eine Quantenfeder, deren Energien $(v+\frac{1}{2})h\nu$
+in gleichen Stufen ansteigen und eine halbe Stufe über dem Boden der Potentialmulde beginnen; daher hört
+kein Molekül je auf zu schwingen.}
+Wasserstoff- und Deuteriummoleküle halten ihre Atome mit denselben zwei Elektronen zusammen, und ihre
+gemessenen Schwingungen zeigen, dass ihre Bindungen bis auf \val{s153-hd-kfpct}\,\% gleich steif
+sind. Dennoch schwingt $\mathrm{D_2}$ langsamer. Seine harmonische Frequenz, die den Boden seiner
+Potentialmulde beschreibt, ist um den Faktor \val{s153-hd-wnratio3} (nahe an $2^{1/2}$) kleiner als die
+von $\mathrm{H_2}$. Selbst am absoluten Nullpunkt, wo die klassische Physik beide
+Moleküle zur Ruhe kommen ließe, behält ein Mol $\mathrm{D_2}$ in derselben harmonischen Beschreibung
+etwa $\val{s153-hd-dzpe2}\ \mathrm{kJ}$ weniger Schwingungsenergie als ein Mol $\mathrm{H_2}$. Die
+langsamere Schwingung erwarten wir von einer schwereren Masse an derselben Feder. Die Energie, die am
+absoluten Nullpunkt bleibt, hat dagegen überhaupt kein klassisches Gegenstück, und der Unterschied
+zwischen den beiden Molekülen ebenso wenig.
+
+Beide Befunde folgen aus einem einzigen Modell, dem quantenmechanischen Gegenstück einer Masse an einer Feder. Wir
+erinnern zuerst an die klassische Feder, zeigen, warum der Boden der Potentialkurve jeder Bindung wie
+eine solche aussieht, und führen die beiden Atome einer Bindung auf eine einzige schwingende Masse
+zurück. Die Schrödinger-Gleichung aus Abschnitt~\ref{sec-ch14-schrodinger} lässt dieser Feder dann
+nur eine Leiter von Energien mit gleichen Stufen zu, die eine halbe Stufe über dem Boden der Mulde
+beginnt. Ihre Wellenfunktionen sind Glocken, die über die Punkte hinausreichen, an denen eine
+klassische Feder umkehrt. Zurück bei realen Molekülen verrät die Leiter dreierlei: die Steifigkeit jeder Bindung,
+eine Energie, die sich durch Abkühlen nicht entfernen lässt, und eine Streuung der Bindungslängen, die
+nie verschwindet. Schließlich löst die Leiter das Rätsel der beiden Wasserstoffmoleküle.
+
+\subsection{Die klassische Feder}
+
+Wird ein Klotz an einer Feder ein kleines Stück aus seiner Ruhelage gezogen und losgelassen, so spürt
+er eine Kraft, die ihn zu dieser Lage zurückzieht, und die Kraft wächst proportional zur Auslenkung. Das ist das
+\term{Hookesche Gesetz},
+\[
+  F=-k_\mathrm{f}x,
+\]
+wobei $x$ die Auslenkung aus der Ruhelage ist und die \term{Kraftkonstante} $k_\mathrm{f}$ die
+Steifigkeit der Feder in Newton pro Meter ($\mathrm{N\,m^{-1}}$) misst. Das Minuszeichen besagt, dass
+die Kraft immer zurück zu $x=0$ zeigt. Die Arbeit, die nötig ist, um die Feder aus der Ruhelage bis
+$x$ zu dehnen, ist das Integral der entgegenwirkenden Kraft $k_\mathrm{f}x$ über die Auslenkung, von
+$0$ bis $x$. Weil die Ableitung von $\frac{1}{2}x^2$ gleich $x$ ist (die Potenzregel rückwärts
+angewandt), hat dieses Integral den Wert $\frac{1}{2}k_\mathrm{f}x^2$, und die Arbeit ist als
+potentielle Energie gespeichert,
+\begin{equation}
+  V(x)=\tfrac{1}{2}k_\mathrm{f}x^2,
+  \label{eq-ch15-osc-potential}
+\end{equation}
+eine Parabel mit ihrem Minimum bei $x=0$. Die Kraft ist die negative Steigung dieser Kurve
+($F=-\mathrm{d}V/\mathrm{d}x$), sodass eine steilere Wand stärker zurückdrückt.
+
+Das zweite Newtonsche Gesetz, Masse mal Beschleunigung gleich Kraft, macht aus dem Hookeschen Gesetz
+eine Bewegungsgleichung für einen Klotz der Masse $m$,
+\[
+  m\frac{\mathrm{d}^2x}{\mathrm{d}t^2}=-k_\mathrm{f}x.
+\]
+Der Klotz schwingt nach $x=x_\mathrm{U}\cos\omega t$ hin und her, wobei $x_\mathrm{U}$ die größte
+Auslenkung ist und
+\[
+  \omega=\left(\frac{k_\mathrm{f}}{m}\right)^{1/2}.
+\]
+Zur Prüfung leiten wir den Kosinus zweimal ab. Die erste Ableitung ist
+$-\omega x_\mathrm{U}\sin\omega t$, die zweite $-\omega^2x_\mathrm{U}\cos\omega t=-\omega^2x$, und das
+ist genau dann gleich $-(k_\mathrm{f}/m)x$, wenn $\omega^2=k_\mathrm{f}/m$ ist. Eine steifere Feder
+schwingt schneller, ein schwererer Klotz langsamer.
+
+\begin{mathnote}
+In $\cos\omega t$ zählt die Kreisfrequenz $\omega$ Radiant pro Sekunde, die Frequenz $\nu$ dagegen
+volle Schwingungen pro Sekunde. Eine Schwingung entspricht $2\pi$ Radiant, also ist $\omega=2\pi\nu$,
+und eine Periodendauer beträgt $1/\nu$ (Abschnitt~\ref{sec-ch13-waves}). Mit $\hbar=h/(2\pi)$ ergibt
+derselbe Faktor $\hbar\omega=h\nu$; deshalb lässt sich eine Energie mit jedem der beiden Paare
+schreiben.
+\end{mathnote}
+
+Die Energie des schwingenden Klotzes ist die Summe seiner kinetischen Energie,
+$\frac{1}{2}m(\mathrm{d}x/\mathrm{d}t)^2$, und seiner potentiellen Energie. Mit der Geschwindigkeit
+$\mathrm{d}x/\mathrm{d}t=-\omega x_\mathrm{U}\sin\omega t$ von oben ist die Summe
+\[
+  \tfrac{1}{2}m\omega^2x_\mathrm{U}^2\sin^2\omega t+\tfrac{1}{2}k_\mathrm{f}x_\mathrm{U}^2\cos^2\omega t.
+\]
+Ersetzen wir $m\omega^2$ durch $k_\mathrm{f}$, so wird daraus
+$\frac{1}{2}k_\mathrm{f}x_\mathrm{U}^2(\sin^2\omega t+\cos^2\omega t)$
+${}=\frac{1}{2}k_\mathrm{f}x_\mathrm{U}^2$. Wegen $\sin^2+\cos^2=1$ hat die Energie in jedem
+Augenblick diesen Wert. Eine klassische Feder lässt sich mit jeder Amplitude zum Schwingen bringen,
+ihre Energie kann also jeden Wert von null an aufwärts annehmen.
+
+Bei $x=\pm x_\mathrm{U}$ hält der Klotz an und kehrt um, und seine gesamte Energie ist potentiell.
+Das sind die \term{Umkehrpunkte}, und für eine Energie $E$ liegen sie bei
+$x_\mathrm{U}=(2E/k_\mathrm{f})^{1/2}$. Die Kreisfrequenz hängt nicht von der Amplitude ab; diese
+Eigenschaft hat Abschnitt~\ref{sec-ch00-estimates} für ein Pendel mit kleinem Ausschlag gefunden.
+
+Eine chemische Bindung ist keine Feder, verhält sich aber nahe dem Boden ihrer Potentialkurve wie
+eine. Die Energie zweier gebundener Atome fällt, wenn sie sich aus großer Entfernung nähern, und
+durchläuft bei der Gleichgewichtsbindungslänge $r_\mathrm{e}$ ein Minimum. Sie steigt steil an, wenn
+die Atome näher zusammengedrückt werden; das ergibt eine Mulde von der Form, die
+Abbildung~\ref{fig-ch01-rea-potential} für zwei Moleküle gezeigt hat.
+
+In der Nähe ihres tiefsten Punkts sieht jede glatte Kurve wie eine Parabel aus. Um zu sehen, warum,
+entwickeln wir die potentielle Energie $V(r)$ mit der Taylor-Reihe aus Gl.~\ref{eq-ch00-est-taylor}
+um das Minimum und schreiben $x=r-r_\mathrm{e}$ für die Dehnung der Bindung,
+\begin{eqchain*}
+  V(r)&=V(r_\mathrm{e})+V'(r_\mathrm{e})\,x\eqbreak
+  &\quad+\tfrac{1}{2}V''(r_\mathrm{e})\,x^2+\cdots.
+\end{eqchain*}
+Im Minimum ist die Steigung $V'(r_\mathrm{e})$ null, sodass der lineare Term herausfällt, und bei
+kleiner Dehnung überwiegt der quadratische Term alle höheren. Vom Boden der Mulde aus gemessen, ist die
+potentielle Energie dann gleich $\frac{1}{2}k_\mathrm{f}x^2$ mit $k_\mathrm{f}=V''(r_\mathrm{e})$. Die
+Kraftkonstante einer Bindung ist demnach die Krümmung ihrer Potentialkurve im Minimum, und ein
+Teilchen, das sich in einem solchen parabolischen Potential bewegt, ist ein \term{harmonischer
+Oszillator}. Die Näherung gilt, solange die Dehnung klein bleibt gegenüber der Strecke, über die sich
+die reale Kurve von der Parabel entfernt. Bei HCl liegt der klassische Umkehrpunkt des tiefsten Niveaus
+\val{s153-ex-frac}\,\% der Bindungslänge vom Minimum entfernt, bei $\mathrm{H_2}$ sind es
+\val{s153-hd-frac-h2}\,\%. Dennoch gibt die Parabel selbst für HCl die Nullpunktsenergie bis auf
+\val{s153-ex-anh}\,\% genau wieder (Beispiel~\ref{ex-ch15-osc-hcl}).
+
+\subsection{Zwei Atome, eine Masse}
+
+In einem schwingenden Molekül bewegen sich beide Atome; es schwingt nicht eine Masse gegen eine feste
+Wand. Wir setzen zwei Atome der Massen $m_1$ und $m_2$ an die Orte $x_1$ und $x_2$ auf der
+Bindungsachse, sodass die Dehnung der Bindung $x=x_2-x_1-r_\mathrm{e}$ beträgt. Eine gedehnte Bindung
+zieht die Atome mit gleich großen, entgegengesetzten Kräften zueinander, also ergibt das Newtonsche
+Gesetz
+\[
+  m_1\frac{\mathrm{d}^2x_1}{\mathrm{d}t^2}=k_\mathrm{f}x,\qquad
+  m_2\frac{\mathrm{d}^2x_2}{\mathrm{d}t^2}=-k_\mathrm{f}x.
+\]
+Die beiden Kräfte heben sich bei der Addition auf, der Schwerpunkt wird also nicht beschleunigt und
+trägt nichts zur Schwingung bei. Weil $r_\mathrm{e}$ konstant ist, ist die Beschleunigung der Dehnung
+gleich $\mathrm{d}^2x_2/\mathrm{d}t^2-\mathrm{d}^2x_1/\mathrm{d}t^2$. Teilen wir jede Gleichung durch
+ihre Masse und ziehen die erste von der zweiten ab, so erhalten wir
+\[
+  \frac{\mathrm{d}^2x}{\mathrm{d}t^2}
+  =-k_\mathrm{f}\left(\frac{1}{m_1}+\frac{1}{m_2}\right)x.
+\]
+Das ist die Gleichung einer einzelnen Masse an einer Feder, mit einer Masse $\mu$, die durch
+$1/\mu=1/m_1+1/m_2$ definiert ist. Auf den gemeinsamen Nenner gebracht, ist
+$1/m_1+1/m_2=(m_1+m_2)/(m_1m_2)$, und Bilden des Kehrwerts ergibt
+\begin{equation}
+  \mu=\frac{m_1m_2}{m_1+m_2}.
+  \label{eq-ch15-osc-mu}
+\end{equation}
+Diese Kombination ist die \term{reduzierte Masse} des Paares. Dieselbe Größe hat in
+Gl.~\ref{eq-ch11-cls-vrel} die Relativgeschwindigkeit zweier stoßender Moleküle festgelegt. Hier
+hat sie eine zweite Bedeutung: Sie ist die Masse, mit der die Bindungslänge schwingt. Für ein zweiatomiges
+Molekül ergibt sich damit die Kreisfrequenz
+\begin{equation}
+  \omega=\left(\frac{k_\mathrm{f}}{\mu}\right)^{1/2}.
+  \label{eq-ch15-osc-omega}
+\end{equation}
+
+Die beiden Grenzfälle, die Abschnitt~\ref{sec-ch11-collisions} für ein stoßendes Paar gefunden hat,
+zeigen nun, welches der beiden Atome sich am meisten bewegt. Wir geben die Massen von Atomen in der
+atomaren Masseneinheit u an. Sie ist ein Zwölftel der Masse eines Kohlenstoff-12-Atoms:
+$m_\mathrm{u}=\val{s153-ex-mu-mu}\times10^{-27}\ \mathrm{kg}$. Für zwei gleiche Massen ist $\mu=m/2$;
+in $\mathrm{H_2}$ beträgt sie $\val{s153-tab-h2-mu}\ \mathrm{u}$, die halbe Masse eines
+Wasserstoffatoms. Ist ein leichtes Atom an ein schweres gebunden, so nähert sich $\mu$ der kleineren
+Masse. In $\mathrm{H^{35}Cl}$ mit Massen von $\val{s153-rm-mh}\ \mathrm{u}$ und
+$\val{s153-rm-mcl}\ \mathrm{u}$ ist $\mu=\val{s153-rm-hcl}\ \mathrm{u}$, nur \val{s153-rm-pct}\,\%
+unter der Masse des Wasserstoffatoms.
+
+Weil der Schwerpunkt an seinem Platz bleibt, bewegt sich jedes Atom umgekehrt proportional zu seiner
+Masse, und das Wasserstoffatom von HCl übernimmt \val{s153-rm-hshare}\,\% jeder Dehnung, während sich
+das Chloratom kaum rührt. Eine Schwingung von HCl ist daher nahezu die Bewegung eines
+Wasserstoffatoms gegen eine feste Wand. In Kohlenstoffmonoxid ist keines der Atome leicht, beide
+bewegen sich, und $\mu$ beträgt $\val{s153-rm-co}\ \mathrm{u}$.
+
+\subsection{Eine Leiter mit gleichen Stufen}
+
+Der Quantenoszillator ist ein Teilchen der Masse $\mu$ in der potentiellen Energie aus
+Gl.~\ref{eq-ch15-osc-potential}. Sein Hamilton-Operator (Abschnitt~\ref{sec-ch14-operators}) ist der
+Operator der kinetischen Energie plus diese potentielle Energie, also lautet die
+Schrödinger-Gleichung
+\[
+  -\frac{\hbar^2}{2\mu}\frac{\mathrm{d}^2\psi}{\mathrm{d}x^2}+\tfrac{1}{2}k_\mathrm{f}x^2\psi=E\psi.
+\]
+Eine zulässige Wellenfunktion bleibt endlich, wenn $x$ in eine der beiden Richtungen wächst
+(Abschnitt~\ref{sec-ch14-born}), und die Gleichung hat solche Lösungen nur für die Energien
+\begin{eqchain}
+  E_v&=\left(v+\tfrac{1}{2}\right)\hbar\omega\eqbreak
+  &=\left(v+\tfrac{1}{2}\right)h\nu,
+  \label{eq-ch15-osc-energy}
+\end{eqchain}
+wobei $v=0,1,2,\ldots$ die Schwingungsquantenzahl und $\nu=\omega/(2\pi)$ die klassische Frequenz
+derselben Feder ist. Die Quantenzahl zählt die ganzen Stufen $h\nu$ über dem tiefsten Niveau, und sie
+zählt auch die Knoten der Wellenfunktion. Die vollständige Lösung ist lang, und wir geben nur das
+Ergebnis an; Herleitung~\ref{der-ch15-osc-ground} prüft das tiefste Niveau.
+
+Die Niveaus bilden eine Leiter, deren Sprossen im gleichen Abstand $h\nu$ aufeinander folgen. Im
+Kasten aus Abschnitt~\ref{sec-ch15-box} bleiben die Wände, wo sie sind, die Niveaus steigen mit $n^2$,
+und die Abstände zwischen Nachbarn wachsen wie $2n+1$. Die Wände einer Parabel rücken mit steigender
+Energie auseinander, geben den höheren Niveaus mehr Raum, und der Abstand bleibt gleich. Der
+Oszillator nimmt Energie nur in ganzen Stufen $h\nu$ auf und gibt sie nur so ab; das sind die Stufen,
+die Einstein den Oszillatoren eines Festkörpers gegeben hat (Abschnitt~\ref{sec-ch13-discrete}). Der
+Quantenoszillator hat genau diese Stufen und fügt eine Eigenschaft hinzu: ein tiefstes Niveau eine
+halbe Stufe über dem Boden der Mulde. Diese Verschiebung betrifft alle Niveaus gleich, sie lässt also
+jede Stufe unverändert und mit den Stufen auch Einsteins Erklärung dafür, wie ein Festkörper Wärme
+aufnimmt.
+
+Das tiefste Niveau $E_0=\frac{1}{2}h\nu$ ist die Nullpunktsenergie des
+Oszillators\index{Nullpunktsenergie!harmonischer Oszillator}. Aus dem Grund, den
+Abschnitt~\ref{sec-ch15-box} für den Kasten angegeben hat, kann ein von der Mulde festgehaltenes
+Teilchen nicht in Ruhe sein; hier beträgt die kleinste Energie, die ihm bleibt, genau
+$\frac{1}{2}h\nu$. Für $\mathrm{H_2}$ ist eine Stufe
+$h\nu=\val{s153-lad-hnu-m}\times10^{\val{s153-lad-hnu-e}}\ \mathrm{J}$ groß, und die
+Nullpunktsenergie von $\val{s153-lad-e0-m}\times10^{\val{s153-lad-e0-e}}\ \mathrm{J}$ pro Molekül
+ergibt $\val{s153-lad-e0m3}\ \mathrm{kJ\,mol^{-1}}$. In dieser harmonischen Beschreibung behält ein Mol
+Wasserstoff so viel Schwingungsenergie am absoluten Nullpunkt.
+
+Wie das Stickstoffmolekül in einem Gefäß aus Abschnitt~\ref{sec-ch15-box} hat eine Feder des Alltags
+Stufen, die viel zu klein sind, um sie zu bemerken. Für einen Klotz von \SI{\val{s153-lab-g}}{\gram}
+an einer Feder mit $k_\mathrm{f}=\val{s153-lab-k}\ \mathrm{N\,m^{-1}}$ beträgt eine Stufe
+$h\nu=\val{s153-lab-hnu-m}\times10^{\val{s153-lab-hnu-e}}\ \mathrm{J}$. Erst die leichten Atome und
+steifen Bindungen eines Moleküls machen die Stufen bedeutsam.
+
+\begin{derivation}{Prüfung des Grundzustands}\label{der-ch15-osc-ground}Wir setzen das parabolische
+Potential $V=\frac{1}{2}k_\mathrm{f}x^2$ und ein Teilchen der Masse $\mu$ voraus und prüfen den Ansatz
+$\psi=\mathrm{e}^{-ax^2}$, eine Glocke mit dem Zentrum bei $x=0$. Die positive Konstante $a$ legt ihre
+Breite fest. Der Ansatz ist überall endlich und klingt nach beiden Seiten ab; ein negatives $a$ ließe
+ihn über alle Grenzen wachsen und ist ausgeschlossen.
+
+Nach der Kettenregel, mit der inneren Funktion $-ax^2$ und ihrer Ableitung $-2ax$, ist
+\[
+  \frac{\mathrm{d}\psi}{\mathrm{d}x}=-2ax\,\mathrm{e}^{-ax^2}.
+\]
+Erneutes Ableiten nach der Produktregel ergibt mit der Ableitung $-2a$ des Faktors $-2ax$ und der
+Ableitung $-2ax\,\mathrm{e}^{-ax^2}$ der Exponentialfunktion
+\begin{eqchain*}
+  \frac{\mathrm{d}^2\psi}{\mathrm{d}x^2}
+  &=-2a\,\mathrm{e}^{-ax^2}\eqbreak
+  &\quad+(-2ax)(-2ax)\,\mathrm{e}^{-ax^2}\eqbreak
+  &=(4a^2x^2-2a)\,\psi.
+\end{eqchain*}
+Einsetzen in die Schrödinger-Gleichung ergibt
+\begin{eqchain*}
+  -\frac{\hbar^2}{2\mu}(4a^2x^2-2a)\,\psi
+  &+\tfrac{1}{2}k_\mathrm{f}x^2\psi\eqbreak
+  &=E\psi.
+\end{eqchain*}
+Die Exponentialfunktion ist nie null, also dürfen wir durch $\psi$ teilen und die Terme mit $x^2$
+zusammenfassen,
+\[
+  \left(\tfrac{1}{2}k_\mathrm{f}-\frac{2\hbar^2a^2}{\mu}\right)x^2+\frac{\hbar^2a}{\mu}=E.
+\]
+Die rechte Seite ist eine Konstante, die linke ändert sich dagegen mit $x$, es sei denn, die Klammer
+verschwindet. Der Ansatz löst die Gleichung daher nur, wenn $2\hbar^2a^2/\mu=\frac{1}{2}k_\mathrm{f}$
+ist, also $a^2=\mu k_\mathrm{f}/(4\hbar^2)$. Mit $k_\mathrm{f}=\mu\omega^2$ aus
+Gl.~\ref{eq-ch15-osc-omega} ist $a^2=\mu^2\omega^2/(4\hbar^2)$, und die positive Wurzel ist
+\[
+  a=\frac{\mu\omega}{2\hbar}.
+\]
+Masse und Steifigkeit legen die Breite der Glocke fest. Was von der Gleichung bleibt, ist die Energie,
+\[
+  E=\frac{\hbar^2a}{\mu}=\frac{\hbar^2}{\mu}\,\frac{\mu\omega}{2\hbar}=\tfrac{1}{2}\hbar\omega,
+\]
+und das ist $E_0$ aus Gl.~\ref{eq-ch15-osc-energy}. Die Einheiten stimmen überein. Die Konstante $a$
+hat die Einheit $\mathrm{kg\,s^{-1}\,J^{-1}\,s^{-1}}$ ${}=\mathrm{kg\,s^{-2}\,J^{-1}}$
+${}=\mathrm{m^{-2}}$, weil $\mathrm{J}=\mathrm{kg\,m^2\,s^{-2}}$ ist; also ist $ax^2$ eine reine Zahl,
+wie es ein Exponent sein muss, und $\hbar\omega$ hat die Einheit
+$\mathrm{J\,s}\times\mathrm{s^{-1}}=\mathrm{J}$.
+\end{derivation}
+
+\subsection{Wellenfunktionen jenseits der Umkehrpunkte}
+
+Die Wellenfunktionen schreibt man am besten mit der skalierten Auslenkung $y=x(\mu\omega/\hbar)^{1/2}$.
+Sie misst die Auslenkung in Einheiten des Umkehrpunkts des Grundzustands. Dieser Umkehrpunkt liegt
+dort, wo $\frac{1}{2}k_\mathrm{f}x_\mathrm{U}^2=\frac{1}{2}\hbar\omega$ ist, also bei
+$x_\mathrm{U}^2=\hbar\omega/k_\mathrm{f}=\hbar/(\mu\omega)$. Die Umkehrpunkte des Niveaus $v$ liegen
+bei $y=\pm(2v+1)^{1/2}$. Mit der Konstante $a$ aus Herleitung~\ref{der-ch15-osc-ground} ist
+$ax^2=y^2/2$, und der normierte Grundzustand lautet
+\begin{equation}
+  \psi_0=\left(\frac{\mu\omega}{\pi\hbar}\right)^{1/4}\mathrm{e}^{-y^2/2}.
+  \label{eq-ch15-osc-psi0}
+\end{equation}
+
+\begin{mathnote}
+Der Grundzustand ist eine Gauß-Funktion, die Glocke aus Abschnitt~\ref{sec-ch12-liquids}, und zwar
+genau die Gaußsche Wellenfunktion $(2\pi\sigma^2)^{-1/4}\exp(-x^2/(4\sigma^2))$ aus
+Gl.~\ref{eq-ch14-bor-gauss} mit $\sigma^2=\hbar/(2\mu\omega)$, denn dann ist
+$x^2/(4\sigma^2)=x^2\mu\omega/(2\hbar)$ ${}=y^2/2$ und
+$(2\pi\sigma^2)^{-1/4}=(\mu\omega/(\pi\hbar))^{1/4}$. Abschnitt~\ref{sec-ch14-born} hat sie daher
+bereits normiert.
+\end{mathnote}
+
+Wegen $x=(\hbar/(\mu\omega))^{1/2}y$ ist ein Schritt $\mathrm{d}x$ gleich
+$(\hbar/(\mu\omega))^{1/2}\,\mathrm{d}y$, und die Wahrscheinlichkeitsdichte des Grundzustands pro
+Einheit von $y$ ist $(\mu\omega/(\pi\hbar))^{1/2}(\hbar/(\mu\omega))^{1/2}\mathrm{e}^{-y^2}$
+${}=\pi^{-1/2}\mathrm{e}^{-y^2}$.
+Die nächsten beiden Wellenfunktionen lauten
+\begin{align*}
+  \psi_1&=\left(\frac{\mu\omega}{\pi\hbar}\right)^{1/4}\times2^{1/2}\,y\,\mathrm{e}^{-y^2/2},\\
+  \psi_2&=\left(\frac{\mu\omega}{\pi\hbar}\right)^{1/4}\\
+  &\quad\times2^{-1/2}\,(2y^2-1)\,\mathrm{e}^{-y^2/2}.
+\end{align*}
+
+Jede Wellenfunktion ist ein Polynom vom Grad $v$ in $y$, multipliziert mit derselben Gauß-Funktion.
+Bis auf konstante Faktoren sind die Polynome die \term{Hermite-Polynome}; die Lösung der
+Schrödinger-Gleichung liefert sie eines nach dem anderen. Jedes dieser Polynome geht $v$-mal durch null,
+also hat $\psi_v$ genau $v$ Knoten (Abschnitt~\ref{sec-ch15-box}). Der Knoten von $\psi_1$ liegt in
+der Mitte, die von $\psi_2$ bei $y=\pm2^{-1/2}$.
+
+Polynom und Gauß-Funktion teilen sich die Arbeit, jede Wellenfunktion zu formen. Das Polynom legt die
+Knoten und die Schwingungen zwischen den Umkehrpunkten fest, während die Gauß-Funktion, die schneller
+fällt, als irgendein Polynom steigt, jede Wellenfunktion jenseits der Umkehrpunkte abklingen lässt.
+Der Grundzustand ganz ohne Knoten ist die glatteste Glocke, die in der Mulde möglich ist.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch15_03_levels}{\val{s153-fig1-alt}}{\val{s153-fig1-long}}
+  \caption{Die Niveaus eines harmonischen Oszillators sind äquidistant, jedes fügt einen Knoten
+  hinzu, und jede Wellenfunktion reicht über die klassischen Umkehrpunkte hinaus. Die gestrichelte
+  Parabel ist die potentielle Energie $V=\frac{1}{2}k_\mathrm{f}x^2$ in Einheiten von $\hbar\omega$
+  gegen die skalierte Auslenkung $y$. Jedes Niveau von $v=0$ bis \val{s153-fig-vmax} ist eine
+  waagerechte Linie, die an den Umkehrpunkten (Punkte) endet. Jede durchgezogene Kurve ist die
+  Wellenfunktion $\psi_v$, auf ihrem eigenen Niveau als Grundlinie gezeichnet. Ihre Höhe ist in
+  willkürlichem Maßstab gezeichnet. Alle Kurven sind für einen harmonischen Oszillator berechnet.}
+  \label{fig-ch15-osc-levels}
+\end{figure}
+
+\begin{mathnote}
+Eine Funktion mit $f(-y)=f(y)$ ist gerade, wie $y^2$; eine Funktion mit $f(-y)=-f(y)$ ist ungerade,
+wie $y$. Das Produkt einer geraden und einer ungeraden Funktion ist ungerade, das Produkt zweier
+gerader oder zweier ungerader Funktionen dagegen gerade ($y\times y=y^2$). Über einen zu null
+symmetrischen Bereich verschwindet das Integral einer ungeraden Funktion, weil ihre beiden Hälften
+gleich groß sind und entgegengesetzte Vorzeichen haben.
+\end{mathnote}
+
+Die Wellenfunktionen in Abbildung~\ref{fig-ch15-osc-levels} sind abwechselnd gerade und ungerade. Die
+Gauß-Funktion ist gerade, und die Hermite-Polynome mit geradem $v$ enthalten nur gerade Potenzen von
+$y$, die mit ungeradem $v$ nur ungerade; also sind $\psi_0$ und $\psi_2$ gerade und $\psi_1$ ist
+ungerade. Diese Parität liefert ohne jede Rechnung zwei Ergebnisse über den Oszillator. Die
+Wahrscheinlichkeitsdichte $|\psi_v|^2$ ist als Produkt zweier gerader oder zweier ungerader
+Funktionen in jedem Niveau gerade. Also ist $x|\psi_v|^2$ ungerade, und die mittlere Auslenkung
+$\langle x\rangle=\int_{-\infty}^{\infty}x|\psi_v|^2\,\mathrm{d}x$
+(Abschnitt~\ref{sec-ch14-operators}) ist null. In einer parabolischen Mulde ist die mittlere
+Bindungslänge daher in jedem Niveau dieselbe; in einer realen Mulde, die auf der Seite der Dehnung
+flacher ist, wächst sie mit $v$. Das Produkt $\psi_0\psi_1$ ist ebenfalls ungerade, sein Integral
+verschwindet also, und die beiden Wellenfunktionen sind orthogonal.
+
+Jede Wellenfunktion in Abbildung~\ref{fig-ch15-osc-levels} setzt sich über die Parabel hinaus in den
+klassisch verbotenen Bereich aus Abschnitt~\ref{sec-ch15-tunneling} fort, in den eine klassische
+Feder derselben Energie nicht gelangen kann. Der Grund ist derselbe, der dort für eine Wand angegeben wurde.
+Innerhalb der Mulde krümmt sich die Wellenfunktion zur Achse zurück und schwingt, und jenseits eines
+Umkehrpunkts krümmt sie sich von ihr weg, sodass nur ein abklingender Ausläufer sie endlich hält. Weil
+$\psi$ und seine Steigung sich glatt durch den Umkehrpunkt fortsetzen müssen, an dem $\psi$ nicht
+null ist, reicht die Wellenfunktion über ihn hinaus und klingt im verbotenen Bereich ab, statt dort
+zu enden.
+
+Aus der oben gefundenen Dichte $\pi^{-1/2}\mathrm{e}^{-y^2}$ pro Einheit von $y$ folgt die
+Wahrscheinlichkeit, den Oszillator im Grundzustand jenseits seiner Umkehrpunkte anzutreffen, also
+bei $|y|>1$. Die beiden Ausläufer sind gleich, also ist die Wahrscheinlichkeit gleich
+\[
+  \frac{2}{\pi^{1/2}}\int_1^\infty\mathrm{e}^{-y^2}\,\mathrm{d}y,
+\]
+einem Integral, für das es keine Formel aus elementaren Funktionen gibt. Numerisch ausgewertet,
+beträgt es \val{s153-pb0}\,\%. Im Niveau $v=1$ sinkt der Anteil auf \val{s153-pb1}\,\% und bei
+$v=\val{s153-vbig}$ auf etwa \val{s153-pb15}\,\%.
+
+Auch eine klassische Feder hat eine Wahrscheinlichkeitsdichte, festgelegt dadurch, wie lange sie sich
+in jedem Abschnitt ihres Wegs aufhält. Sie bewegt sich nahe den Umkehrpunkten langsam und schnell
+durch die Mitte, und ihre Dichte, $1/[\pi(x_\mathrm{U}^2-x^2)^{1/2}]$, wächst zu den Enden hin über
+alle Grenzen (\ref{chl-ch15-osc-classical}). Der Quantengrundzustand verhält sich umgekehrt
+(Abbildung~\ref{fig-ch15-osc-classical}a). Seine Dichte ist in der Mitte am größten, wo die klassische
+Feder am seltensten anzutreffen ist: \val{s153-q0} gegenüber \val{s153-c0} pro Einheit von $y$. Ein
+schwingendes Molekül in seinem tiefsten Niveau ist demnach keine kleine klassische Feder, sondern eine
+Wahrscheinlichkeitsglocke mit ihrem Zentrum am Boden der Mulde.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch15_03_classical}{\val{s153-fig2-alt}}{\val{s153-fig2-long}}
+  \caption{Der Quantengrundzustand ist am wahrscheinlichsten in der Mitte anzutreffen, eine
+  klassische Feder nahe ihren Umkehrpunkten, und bei großem $v$ stimmen beide im Mittel überein.
+  Aufgetragen ist die Wahrscheinlichkeitsdichte pro Einheit der skalierten Auslenkung $y$ gegen $y$.
+  Teilbild (a) zeigt den Grundzustand (durchgezogen) und die klassische Dichte eines Oszillators
+  derselben Energie (gestrichelt). Teilbild (b) zeigt dasselbe für $v=\val{s153-vbig}$. Gepunktete
+  Linien markieren die klassischen Umkehrpunkte, und die schattierten Bereiche jenseits davon sind
+  klassisch verboten. Alle Kurven sind für einen harmonischen Oszillator berechnet.}
+  \label{fig-ch15-osc-classical}
+\end{figure}
+
+In hohen Niveaus schwankt die Quantendichte um die klassische, wie
+Abbildung~\ref{fig-ch15-osc-classical}b für $v=\val{s153-vbig}$ zeigt. Sie hat zwischen den
+Umkehrpunkten bei $y=\pm\val{s153-vbig-tp}$ insgesamt \val{s153-pb15-peaks} Maxima. Die Maxima sind in
+der Mitte am niedrigsten und nahe den Umkehrpunkten am höchsten, und die klassische Kurve verläuft
+mitten durch sie hindurch. Über einige Maxima gemittelt, folgt die Quantendichte der klassischen, wie
+es das Korrespondenzprinzip aus Abschnitt~\ref{sec-ch15-box} für große Quantenzahlen verlangt.
+
+\subsection{Nullpunktsschwingung realer Moleküle}
+
+Bei realen Molekülen stammen die benötigten Zahlenwerte aus den Schwingungskonstanten, die anhand
+ihrer Spektren bestimmt werden. Zu diesen Konstanten gehört die harmonische Wellenzahl $\tilde\nu$ jedes zweiatomigen Moleküls
+in reziproken Zentimetern (Abschnitt~\ref{sec-ch13-waves}). Sie beschreibt die Parabel am Boden seiner
+Mulde. Die Frequenz folgt aus $\nu=c\tilde\nu$, und mit der reduzierten Masse macht
+Gl.~\ref{eq-ch15-osc-omega} daraus eine Kraftkonstante.
+
+\begin{example}{Steifigkeit und Nullpunktsdehnung der HCl-Bindung}\label{ex-ch15-osc-hcl}Die aus dem
+Schwingungsspektrum abgeleitete harmonische Wellenzahl von $\mathrm{H^{35}Cl}$ beträgt
+$\tilde\nu=\val{s153-wn-hcl}\ \mathrm{cm^{-1}}$, seine Gleichgewichtsbindungslänge
+$r_\mathrm{e}=\SI{\val{s153-ex-re}}{\pico\metre}$. Die Atome haben die Massen
+$\val{s153-ex-mh}\ \mathrm{u}$ ($\isotope{1}{H}$) und $\val{s153-ex-mcl}\ \mathrm{u}$
+($\isotope{35}{Cl}$). Gesucht sind die Kraftkonstante der Bindung, die Nullpunktsenergie pro Molekül
+und pro Mol und der klassische Umkehrpunkt des Grundzustands als Bruchteil der Bindungslänge.
+
+\step{Vorgehen} Die reduzierte Masse des Paares folgt aus Gl.~\ref{eq-ch15-osc-mu} mit den beiden
+Atommassen. Die Frequenz ist $\nu=c\tilde\nu$, mit $c$ in Zentimetern pro Sekunde, weil $\tilde\nu$
+in reziproken Zentimetern angegeben ist; dann ist $\omega=2\pi\nu$, und Quadrieren von
+Gl.~\ref{eq-ch15-osc-omega} ergibt $k_\mathrm{f}=\mu\omega^2$. Die Nullpunktsenergie ist
+$\frac{1}{2}h\nu$, und der Umkehrpunkt des Grundzustands liegt dort, wo
+$\frac{1}{2}k_\mathrm{f}x_\mathrm{U}^2=\frac{1}{2}\hbar\omega$ ist, also bei
+$x_\mathrm{U}^2=\hbar/(\mu\omega)$.
+
+\step{Lösung} Die reduzierte Masse beträgt
+\begin{eqchain*}
+  \mu&=\frac{\val{s153-ex-mh}\times\val{s153-ex-mcl}}{\val{s153-ex-mu-den}}\ \mathrm{u}\eqbreak
+  &=\val{s153-ex-mu-u}\ \mathrm{u}\eqbreak
+  &=\val{s153-ex-mu-kg-m}\times10^{\val{s153-ex-mu-kg-e}}\ \mathrm{kg}.
+\end{eqchain*}
+Frequenz und Kreisfrequenz sind
+\begin{align*}
+  \nu&=(\val{s153-ex-c-m}\times10^{\val{s153-ex-c-e}}\ \mathrm{cm\,s^{-1}})\\
+  &\quad\times(\val{s153-wn-hcl}\ \mathrm{cm^{-1}})\\
+  &=\val{s153-ex-nu-m}\times10^{\val{s153-ex-nu-e}}\ \mathrm{s^{-1}},\\
+  \omega&=2\pi\nu=\val{s153-ex-om-m}\times10^{\val{s153-ex-om-e}}\ \mathrm{s^{-1}}.
+\end{align*}
+Wegen $\mathrm{kg\,s^{-2}}=\mathrm{N\,m^{-1}}$ beträgt die Kraftkonstante
+\begin{eqchain*}
+  k_\mathrm{f}&=(\val{s153-ex-mu-kg-m}\times10^{\val{s153-ex-mu-kg-e}}\ \mathrm{kg})\eqbreak
+  &\quad\times(\val{s153-ex-om2-m}\times10^{\val{s153-ex-om2-e}}\ \mathrm{s^{-2}})\eqbreak
+  &=\val{s153-ex-kf}\ \mathrm{N\,m^{-1}}.
+\end{eqchain*}
+
+Eine Stufe der Leiter ist
+$h\nu=(\val{s153-h-m}\times10^{\val{s153-h-e}}\ \mathrm{J\,s})$
+${}\times(\val{s153-ex-nu-m}\times10^{\val{s153-ex-nu-e}}\ \mathrm{s^{-1}})$
+${}=\val{s153-ex-hnu-m}\times10^{\val{s153-ex-hnu-e}}\ \mathrm{J}$ groß, die Nullpunktsenergie
+beträgt also $E_0=\val{s153-ex-e0-m}\times10^{\val{s153-ex-e0-e}}\ \mathrm{J}$ pro Molekül.
+Multipliziert mit $N_\mathrm{A}$ sind das $\val{s153-ex-e0m}\ \mathrm{kJ\,mol^{-1}}$. Mit
+$\mu\omega=\val{s153-ex-muom-m}\times10^{\val{s153-ex-muom-e}}\ \mathrm{kg\,s^{-1}}$ ist
+\begin{eqchain*}
+  x_\mathrm{U}^2&=\frac{\val{s153-hbar-m}\times10^{\val{s153-hbar-e}}\ \mathrm{J\,s}}
+  {\val{s153-ex-muom-m}\times10^{\val{s153-ex-muom-e}}\ \mathrm{kg\,s^{-1}}}\eqbreak
+  &=\val{s153-ex-x2-m}\times10^{\val{s153-ex-x2-e}}\ \mathrm{m^2},
+\end{eqchain*}
+und $x_\mathrm{U}=\SI{\val{s153-ex-xtp}}{\pico\metre}$, das sind \val{s153-ex-frac}\,\% der
+Bindungslänge. Selbst am absoluten Nullpunkt ist die Bindungslänge von HCl nicht scharf, sondern über
+einen Bereich dieser Größe um $r_\mathrm{e}$ verteilt, und eine Messung findet die Bindung mit einer
+Wahrscheinlichkeit von \val{s153-pb0}\,\% jenseits der Umkehrpunkte. Eine Periodendauer, $1/\nu$,
+beträgt etwa \SI{\val{s153-ex-period}}{\femto\second} und liegt damit im Bereich von
+\val{s153-vib-lo}--\SI{\val{s153-vib-hi}}{\femto\second}, den Abschnitt~\ref{sec-ch00-units} für eine
+Molekülschwingung angibt.
+
+Wir haben die harmonische Wellenzahl verwendet und nicht die Lage der gemessenen Linie, weil unser
+Modell die Parabel beschreibt. Die reale Mulde ist leicht unsymmetrisch, und ihre Nullpunktsenergie
+liegt \val{s153-ex-anh}\,\% unter dem harmonischen Wert.
+
+\vspace{4pt}
+\step{Jetzt Sie} Kohlenstoffmonoxid, $\isotope{12}{C}\isotope{16}{O}$, hat die harmonische Wellenzahl
+$\val{s153-wn-co}\ \mathrm{cm^{-1}}$; die Atommassen betragen $\val{s153-rm-mc}\ \mathrm{u}$ und
+$\val{s153-yt-mo}\ \mathrm{u}$. Berechnen Sie die Kraftkonstante seiner Bindung. [Ergebnis:
+$k_\mathrm{f}=\val{s153-yt-kf}\ \mathrm{N\,m^{-1}}$]
+\end{example}
+
+Dieselben Schritte für acht zweiatomige Moleküle ergeben Tabelle~\ref{tab-ch15-osc-molecules}. Steife
+Bindungen und leichte Atome ergeben hohe Frequenzen und große Nullpunktsenergien. Wasserstoff hat von
+allen die größte harmonische Nullpunktsenergie ($\val{s153-lad-e0m3}\ \mathrm{kJ\,mol^{-1}}$), weil
+seine reduzierte Masse die kleinste ist. Iod hat die kleinste ($\val{s153-i2-e0p}\ \mathrm{kJ\,mol^{-1}}$),
+weil seine Atome schwer sind und seine Bindung weich ist. Kohlenstoffmonoxid zeigt, dass die beiden
+Effekte gegeneinander wirken. Seine Bindung ist \val{s153-yt-ratio}-mal so steif wie die von HCl, und
+doch ist seine Frequenz niedriger, weil seine reduzierte Masse \val{s153-co-muratio}-mal so groß ist.
+
+\begin{table*}[!t]
+  \centering
+  \caption{Leichte Atome und steife Bindungen ergeben die höchsten Schwingungsfrequenzen und die
+  größten Nullpunktsenergien, und in jedem Molekül außer Iod ist eine Schwingungsstufe ein
+  Vielfaches von $k_\mathrm{B}T$ bei Raumtemperatur. Die Tabelle nennt reduzierte Masse, Frequenz,
+  Kraftkonstante, Nullpunktsenergie pro Mol und das Verhältnis der Stufe $h\nu$ zu $k_\mathrm{B}T$
+  bei \SI{\val{s153-T}}{\kelvin}. Die Werte gelten für die häufigste Isotopenform jedes Moleküls und
+  für $\mathrm{D_2}$.}
+  \label{tab-ch15-osc-molecules}
+  \tablefont
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    Molekül & $\mu$/u & $\nu$/($10^{\val{s153-tab-pow}}$ Hz) & $k_\mathrm{f}$/($\mathrm{N\,m^{-1}}$)
+      & $N_\mathrm{A}E_0$/($\mathrm{kJ\,mol^{-1}}$) & Verhältnis $h\nu/(k_\mathrm{B}T)$\\
+    \midrule
+    H$_2$ & \val{s153-tab-h2-mu} & \val{s153-tab-h2-nu} & \val{s153-tab-h2-kf} & \val{s153-tab-h2-e0} & \val{s153-tab-h2-r}\\
+    D$_2$ & \val{s153-tab-d2-mu} & \val{s153-tab-d2-nu} & \val{s153-tab-d2-kf} & \val{s153-tab-d2-e0} & \val{s153-tab-d2-r}\\
+    HF & \val{s153-tab-hf-mu} & \val{s153-tab-hf-nu} & \val{s153-tab-hf-kf} & \val{s153-tab-hf-e0} & \val{s153-tab-hf-r}\\
+    HCl & \val{s153-tab-hcl-mu} & \val{s153-tab-hcl-nu} & \val{s153-tab-hcl-kf} & \val{s153-tab-hcl-e0} & \val{s153-tab-hcl-r}\\
+    CO & \val{s153-tab-co-mu} & \val{s153-tab-co-nu} & \val{s153-tab-co-kf} & \val{s153-tab-co-e0} & \val{s153-tab-co-r}\\
+    N$_2$ & \val{s153-tab-n2-mu} & \val{s153-tab-n2-nu} & \val{s153-tab-n2-kf} & \val{s153-tab-n2-e0} & \val{s153-tab-n2-r}\\
+    O$_2$ & \val{s153-tab-o2-mu} & \val{s153-tab-o2-nu} & \val{s153-tab-o2-kf} & \val{s153-tab-o2-e0} & \val{s153-tab-o2-r}\\
+    I$_2$ & \val{s153-tab-i2-mu} & \val{s153-tab-i2-nu} & \val{s153-tab-i2-kf} & \val{s153-tab-i2-e0} & \val{s153-tab-i2-r}\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{Berechnet für harmonische Oszillatoren aus Nuklidmassen und den gemessenen harmonischen
+  Wellenzahlen $\tilde\nu$, mit $\nu=c\tilde\nu$, $k_\mathrm{f}=\mu(2\pi\nu)^2$ und
+  $E_0=\frac{1}{2}h\nu$.}
+\end{table*}
+
+Die letzte Spalte vergleicht eine Schwingungsstufe mit der thermischen Energie $k_\mathrm{B}T$, die
+bei \SI{\val{s153-T}}{\kelvin} (\SI{\val{s153-theta}}{\degreeCelsius}) den Wert
+$\val{s153-kT-m}\times10^{\val{s153-kT-e}}\ \mathrm{J}$ hat. Für jedes Molekül außer Iod ist die Stufe
+\val{s153-tab-rmin}- bis \val{s153-tab-rmax}-mal so groß. Stöße bei Raumtemperatur liefern eine
+solche Stufe daher selten, weil der Anteil der Moleküle mit so viel überschüssiger Energie exponentiell
+abfällt, sobald $h\nu\gg k_\mathrm{B}T$ ist (Abschnitt~\ref{sec-ch13-discrete}). Fast alle diese
+Moleküle befinden sich deshalb im Zustand $v=0$ und behalten ihre Nullpunktsenergie, die bei
+Raumtemperatur dieselbe ist wie am absoluten Nullpunkt.
+
+Das Verhältnis von \val{s153-tab-n2-r} für Stickstoff erklärt einen Befund aus
+Abschnitt~\ref{sec-ch02-heatcap}: Die steife Bindung des Stickstoffs nimmt nahe Raumtemperatur kaum
+Energie auf. Iod mit
+einem Verhältnis nahe 1 ist die Ausnahme; seine weiche Bindung und seine schweren Atome erlauben es
+Stößen, seine Schwingung bei Raumtemperatur anzuregen (\ref{prc-ch15-osc-iodine}). Aus demselben
+Grund wie diese Bindungen schwingen die Atome eines Kristalls am absoluten Nullpunkt weiter um ihre
+Gitterplätze, wie Abschnitt~\ref{sec-ch04-thirdlaw} bemerkt hat.
+
+\subsection{Gleiche Feder, verschiedene Massen}
+
+Mit der reduzierten Masse und der Leiter der Niveaus können wir das Rätsel der beiden
+Wasserstoffmoleküle lösen. Die potentielle Energie eines Moleküls ist durch seine Elektronen und die
+Ladungen seiner Kerne festgelegt. In der üblichen Näherung, in der sich die Elektronen jeder Lage der
+viel schwereren Kerne sofort anpassen, gehen die Massen der Kerne nicht in die potentielle Energie ein. $\mathrm{H_2}$ und
+$\mathrm{D_2}$ mit denselben Ladungen und denselben zwei Elektronen haben daher dieselbe Potentialkurve
+und dieselbe Kraftkonstante. Die Kraftkonstanten in Tabelle~\ref{tab-ch15-osc-molecules} bestätigen
+das. Sie betragen $\val{s153-tab-h2-kf}$ und $\val{s153-tab-d2-kf}\ \mathrm{N\,m^{-1}}$ und unterscheiden
+sich damit um \val{s153-hd-kfpct}\,\%. Ebenso gut stimmen die beiden gemessenen
+Gleichgewichtsbindungslängen von \val{s153-hd-re-h2} und \SI{\val{s153-hd-re-d2}}{\pico\metre} überein.
+
+Die reduzierten Massen unterscheiden sich dagegen um den Faktor \val{s153-hd-muratio}. Bei gleichem
+$k_\mathrm{f}$ ergibt Gl.~\ref{eq-ch15-osc-omega} ein Frequenzverhältnis von
+$(\mu_{\mathrm{D_2}}/\mu_{\mathrm{H_2}})^{1/2}=\val{s153-hd-muratio}^{1/2}=\val{s153-hd-sqrtmu}$, in
+guter Übereinstimmung mit dem gemessenen Verhältnis \val{s153-hd-wnratio} der harmonischen
+Wellenzahlen. Das schwerere Molekül sitzt tiefer in derselben Mulde, und seine
+Nullpunktsenergie von $\val{s153-tab-d2-e0}\ \mathrm{kJ\,mol^{-1}}$ liegt um
+$\val{s153-hd-dzpe}\ \mathrm{kJ\,mol^{-1}}$ unter der von $\mathrm{H_2}$. Auch seine Umkehrpunkte
+liegen näher beieinander, weil die Glocke aus Gl.~\ref{eq-ch15-osc-psi0} schmaler wird, wenn
+$\mu\omega$ wächst. Im Grundzustand ist der klassische Umkehrpunkt von $\mathrm{H_2}$ um
+\SI{\val{s153-hd-xtp-h2}}{\pico\metre} vom Minimum entfernt, das sind \val{s153-hd-frac-h2}\,\% seiner
+Gleichgewichtsbindungslänge, und der von $\mathrm{D_2}$ um \SI{\val{s153-hd-xtp-d2}}{\pico\metre}
+oder \val{s153-hd-frac-d2}\,\%. Deuterium schwingt demnach in einer genauso steifen Bindung langsamer
+und mit einer engeren Verteilung der Bindungslängen.
+
+\begin{misconception}
+\textit{Die niedrigere Schwingungsfrequenz von $\mathrm{D_2}$ wird oft so gedeutet, dass seine Bindung
+weniger steif sei als die von $\mathrm{H_2}$.}
+Die Kraftkonstanten sind gleich, und die Frequenz ist nur deshalb niedriger, weil die schwingende Masse
+größer ist. Eine Frequenz allein sagt nichts über die Steifigkeit einer Bindung, solange die Frequenz nicht wie
+in Beispiel~\ref{ex-ch15-osc-hcl} mit der reduzierten Masse verknüpft wird, denn sie ist
+umgekehrt proportional zur Quadratwurzel dieser Masse. Der Ersatz von Wasserstoff durch Deuterium
+ändert, wie sich das Molekül in seiner Mulde bewegt, nicht die Mulde selbst.
+\end{misconception}

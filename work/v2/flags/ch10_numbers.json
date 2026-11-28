@@ -1,0 +1,81 @@
+{
+  "checker": "numbers",
+  "section": "Chapter 10 (version 2 edit, sandbox sandboxes/v2c10)",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "05672ad60e3a7705ffdcfc4f38324076048aed66c4989a512f2f097447c54ba2",
+    "spec/formatting.md": "cac7f46d71128147999ee9be698ff968e8bcbb2cd57bd2ce297b814ad2c87421",
+    "spec/notation.md": "9dbec84246290b168810166024f03ca155f2a5ee6de2186585ce7f37759c146a",
+    "spec/figures_and_accessibility.md": "f0953a02d23e0c7aa88ec031aa548494f85091e37971942430fe509aeb4982cb",
+    "process_diary_v2.md": "9ff7d27fe122d49d6733b7cf14d3821cdfce23e9fe5243d390e26f36bd62474a",
+    "work/v2/decisions.md": "874794a355cf865b76eceb97b4adb52d38e10b275c2a0e48c22bdde6d037f087",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05ea895c4a9f28b9b6c352079a2ba70cecf7224e4d1c921854",
+    "work/v2/prompts/checkers.md": "4210bccad23f3099e835cfb08e96574dad7c8f3e0da508fe9189f5e94482fc31",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb"
+  },
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c10/src/ch10_02_solutions.tex",
+      "line": 45,
+      "quote": "k_obs = k[O3] = (1.1 × 10^7 L mol⁻¹ s⁻¹) × (1.21 × 10⁻⁹ mol L⁻¹) = 1.33 × 10⁻² s⁻¹",
+      "problem": "P10.11 (v1 numbering) asks for k_obs, so 1.33 × 10⁻² s⁻¹ is a requested result, now printed to three figures from the prompt's two-figure k (1.1 × 10^7). The guard figure is right for the half-life step (52 s reproduces), but the solution never gives k_obs to its justified two figures.",
+      "rule": "formatting.md §7 (significant figures follow from the inputs; D24)",
+      "suggested_fix": "Keep 1.33 × 10⁻² in the step and add the result to two figures, for example \"… = 1.33 × 10⁻² s⁻¹, or 1.3 × 10⁻² s⁻¹ to the two figures of k\" (new key from the same unrounded value).",
+      "confidence": "medium"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c10/src/ch10_02_solutions.tex",
+      "line": 108,
+      "quote": "= 39 s, and the exact time, 1.03 times as long, is 41 s when the unrounded values are carried, about 3% longer",
+      "problem": "C10.4(b): the printed times 39 s and 41 s differ by 5%, while the sentence says 1.03 times and about 3% longer, so the printed numbers still do not reproduce each other (1.03 × 39 s = 40 s). The values themselves are correct (39.38 s and 40.52 s).",
+      "rule": "formatting.md §7 (D24); PC-031",
+      "suggested_fix": "Print both times with one guard figure (39.4 s and 40.5 s; 1.03 × 39.4 s = 40.6 s, or 1.029 × 39.38 s), or keep 40.5 s as the exact time; then \"when the unrounded values are carried\" can go.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c10/src/ch10_04_solutions.tex",
+      "line": 20,
+      "quote": "mx_1 = −1.706 × 2.90 = −4.95. Hence ln A = −31.905 + 4.95 = −26.96",
+      "problem": "P10.22(b) (v1 numbering): the printed sum −31.905 + 4.95 is exactly −26.955, a rounding tie; the printed −26.96 comes from the unrounded −26.957, so a student who rounds the tie down, or half to even, gets −26.95, the v1 value PC-031 meant to remove. A and E_a are unaffected.",
+      "rule": "formatting.md §7 (D24); PC-031",
+      "suggested_fix": "Print m x₁ with three decimals (s104-sl-prod: fx(…, 3) → −4.948), so that −31.905 + 4.948 = −26.957 → −26.96 without a tie.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c10/compute/ch10/ch10_02.py",
+      "line": 29,
+      "quote": "Every worked step that prints its inputs computes its result from the printed (rounded) inputs.",
+      "problem": "The script docstrings now contradict the v2 code: ch10_02.py:29 (s102-p4-th, s102-c1-t, s102-c3-extra now from unrounded values), ch10_03.py:35–36 (\"every printed result is computed from the values as printed\"; s103-k2k1p and s103-dkp come from unrounded rate constants) and ch10_04.py:32–34 (s104-y-EoR/-pct, s104-sl-prod/-b from the unrounded slope). The inline comments explain each case, but the headers mislead the next editor. Nothing printed changes.",
+      "rule": "agents/checker_numbers.md (rerun and match the scripts); D24",
+      "suggested_fix": "Add one sentence to each docstring: \"Version 2 (PC-031, D24): the keys marked v2 carry unrounded intermediates and print guard figures.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "work/v2/letter/ch10.md",
+      "line": 178,
+      "quote": "P10.11, half-life 53 s → 52 s …; P10.22(b), intercept −26.95 → −26.96; C10.4, exact time 40 s → 41 s",
+      "problem": "The letter names practice items by their v1 numbers without saying so. With the two new conceptual items, P10.11 prints as P10.12 and P10.22 as P10.24 in version 2 (challenges keep their numbers), so the editor-in-chief checking the v2 PDF lands on the wrong items. The changelog states its convention; the letter does not.",
+      "rule": "work/v2/prompts/checkers.md (letter accurate to the diff)",
+      "suggested_fix": "Add one line under the letter heading: \"Practice items are named by their version 1 numbers; v1 P10.8–P10.21 print one higher, and v1 P10.22 on two higher.\" Or give both numbers at each mention.",
+      "confidence": "medium"
+    }
+  ],
+  "notes": "All five scripts rerun in a scratch copy (sandbox registry, identical to v1.0): compute/out/ch10_01–05.tex and all nine CSVs byte-identical to the sandbox. Every \\val key used in src/ch10*.tex exists. Value changes against v1.0 are exactly the changelog's Values list (13 changed, 1 retired, 10 new). Recomputed by hand: P10.11 52 s, C10.4 39.38/40.52 s, C10.6c 1.17 h, Your turn 1741.0 K and 1.17%, P10.22 slope −1.70615, m x1 −4.948, ln A −26.957, A 2.0e-12, t_max ln 11.0/0.105 = 22.84 h, C10.13 8.36% and log10 0.0349 with registry reliabilities 0.3/0.2/0.2/0.10, C10.14 0.0299%, 0.0900%, 0.1199%; weighted fit w = k/u matches the new PC-812 wording; Fig. 10.9 CSV error-bar ends −26.41/−25.98 match the plotted bar, other columns unchanged. Regression: 98 differences, 0 untraced."
+}

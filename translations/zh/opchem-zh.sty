@@ -1,0 +1,231 @@
+%=====================================================================
+%  opchem-zh.sty: simplified-Chinese overlay for the print edition, loaded right after the English
+%  opchem-print.sty (unchanged). Copied from the Spanish overlay (translations/es/opchem-es.sty,
+%  2026-11-23) and adapted by ZH-P (build-pipeline agent), 2026-11-26.
+%  - Language: babel's zh-Hans locale (babel-zh-Hans.ini, linebreaking = c: LuaTeX breaks between
+%    Chinese characters and never before 。，、；：！？）》 or after （《“; tested in smoke/), imported and made
+%    the main language here; English (american, loaded by opchem-print) stays for \en{...}. No
+%    hyphenation in Chinese text (the locale has no patterns); \en{...} hyphenates as English.
+%  - Fonts: Noto Serif SC and Noto Sans SC (SIL OFL 1.1, <tools>/fonts\noto-cjk)
+%    as luaotfload fallbacks of the book's TeX Gyre Termes and Heros: every Latin letter, digit and
+%    formula keeps the English book's fonts, every Chinese character comes from Noto. Italic has no
+%    Chinese form: Chinese text in \emph or \textit comes from Noto Sans SC (a sans face is a usual
+%    Chinese emphasis; ZH-P choice, the decider or native reader may prefer bold).
+%  - zh_spaces.lua removes a space (or a source line break) between two Chinese characters.
+%  - Words: no Chinese word is written here. The wrapper inputs build/gen/<job>_words.tex first
+%    (\opchemzhDerivation, ..., from strings_zh.NAMES; a TODO name prints the English in \en{}).
+%  - Numbers: the decimal point; digit groups with a thin space from five digits (as Spanish R14,
+%    and as Chinese standards group digits; ZH-P choice, the decider confirms): \val prints the
+%    form written by tools/zh_values.py (\opchemsetvalzh{key}{text}{math}).
+%  - The PILOT mark (shared brief, OS 2026-11-26): \opchemzhpilotmark draws "PILOT" in the
+%    background of the next page shipped out, as an artifact.
+%  The definitions below copy the English ones of book/opchem-print.sty (v2) with only the words
+%  changed, as the Spanish overlay does; when the English definition changes, change the copy here.
+%=====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{opchem-zh}[2026/11/26 Open physical chemistry textbook, simplified-Chinese overlay]
+\makeatletter
+
+%---------------------------------------------------------------------
+%  Fonts: the English fonts again, each with a Noto SC fallback for the characters it lacks
+%---------------------------------------------------------------------
+\directlua{
+  local p = "<tools>/fonts/noto-cjk/"
+  local f = ":mode=node;script=hani;language=ZHS;"
+  luaotfload.add_fallback("opchemzhrm", {"[" .. p .. "NotoSerifSC-Regular.otf]" .. f})
+  luaotfload.add_fallback("opchemzhbf", {"[" .. p .. "NotoSerifSC-Bold.otf]" .. f})
+  luaotfload.add_fallback("opchemzhsf", {"[" .. p .. "NotoSansSC-Regular.otf]" .. f})
+  luaotfload.add_fallback("opchemzhsfbf", {"[" .. p .. "NotoSansSC-Bold.otf]" .. f})
+}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,
+  BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,
+  UprightFeatures={RawFeature={fallback=opchemzhrm}},ItalicFeatures={RawFeature={fallback=opchemzhsf}},
+  BoldFeatures={RawFeature={fallback=opchemzhbf}},BoldItalicFeatures={RawFeature={fallback=opchemzhsfbf}}]
+\setsansfont{texgyreheros}[Extension=.otf,Scale=0.92,UprightFont=*-regular,
+  BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,
+  UprightFeatures={RawFeature={fallback=opchemzhsf}},ItalicFeatures={RawFeature={fallback=opchemzhsf}},
+  BoldFeatures={RawFeature={fallback=opchemzhsfbf}},BoldItalicFeatures={RawFeature={fallback=opchemzhsfbf}}]
+
+%---------------------------------------------------------------------
+%  Language: simplified Chinese as the main language, English for \en{...}
+%---------------------------------------------------------------------
+% hyphenrules=+ (B8, ZH-F 2026-11-26): the zh-Hans locale has no patterns, and babel then
+% hyphenated Latin words inside Chinese text with the default (English) patterns: Ope-nAI, ver-aPDF.
+% "+" gives Chinese a new language with empty patterns (babel docs; "nohyphenation" would also turn off
+% babel's Chinese line breaking, which skips that language). Latin words in Chinese text break only at spaces.
+\babelprovide[import=zh-Hans,main,hyphenrules=+]{chinese}
+\directlua{dofile(kpse.find_file("zh_spaces.lua", "lua") or "zh_spaces.lua")}
+% “ ” ‘ ’ — … · in Chinese text from the Noto SC face (zh_punct.lua; in \en{...} the Latin forms stay)
+\directlua{dofile(kpse.find_file("zh_punct.lua", "lua") or "zh_punct.lua")}
+% the line check of build_zh.ps1 (zh_lines.lua; only when OPCHEM_ZH_LINES names its output file)
+\directlua{if os.getenv("OPCHEM_ZH_LINES") then dofile(kpse.find_file("zh_lines.lua", "lua") or "zh_lines.lua") end}
+% one MathML token for a decimal: <mn>286.0</mn>, not <mn>286</mn><mo>.</mo><mn>0</mn> (ZH-03, ZH-F2
+% 2026-11-26; zh_mathml_decimal.lua). Must load before luamml.sty, which loads at \begin{document}.
+\directlua{dofile(kpse.find_file("zh_mathml_decimal.lua", "lua") or "zh_mathml_decimal.lua")}
+\addto\captionschinese{\def\contentsname{\opchemzhContents}\def\indexname{\opchemzhIndex}%
+  \def\figurename{\opchemzhFigure}\def\tablename{\opchemzhTable}\def\partname{\opchemzhPart}}
+% \en{...}: English words in the Chinese text (an English term named once, a title): English
+% hyphenation and a tagged Span with /Lang en-US, so screen readers switch voice (WCAG 3.1.2; as the
+% Spanish \en). In bookmarks the text alone.
+\ExplSyntaxOn
+% B8 (ZH-F, 2026-11-26): no hyphenation inside \en{...} either. Every \en of the pilot is a short
+% gloss or a name (Arrhenius plot, NIST Chemistry WebBook), and R33 never splits names; LuaTeX keeps
+% the hyphenation minimum in each glyph node, so a left minimum of 64 inside the group turns it off
+% for these words only.
+\NewDocumentCommand\en{m}{\mode_leave_vertical:\tag_mc_end_push:
+  \tag_struct_begin:n{tag=Span,lang=en-US}\tag_mc_begin:n{}\foreignlanguage{american}{\lefthyphenmin=64\relax#1}%
+  \tag_mc_end:\tag_struct_end:\tag_mc_begin_pop:n{}}
+\ExplSyntaxOff
+\pdfstringdefDisableCommands{\let\en\@firstofone}
+
+%---------------------------------------------------------------------
+%  Numbers: decimal point; digit groups with a thin space, never a comma; the switches of
+%  strings_zh.NUMBERS (group from 5 or 4 digits, decimals grouped or not, unit products with a
+%  space or a half-high dot, ranges with ～ and the unit on both ends) come from the words file as
+%  \opchemzhsisetup. Set again at the end of \begin{document}, after babel and siunitx have read
+%  the language (the zh-Hans ini has group = ",").
+%---------------------------------------------------------------------
+\expandafter\sisetup\expandafter{\opchemzhsisetup}
+\AddToHook{begindocument/end}{\expandafter\sisetup\expandafter{\opchemzhsisetup}}
+\newif\ifopchem@insi
+\newcommand{\opchemsetvalzh}[3]{\@namedef{opchemzht@#1}{#2}\@namedef{opchemzhm@#1}{#3}}
+\renewcommand{\val}[1]{\ifcsname opchemval@#1\endcsname
+  \ifopchem@insi\csname opchemval@#1\endcsname
+  \else\ifcsname opchemzht@#1\endcsname
+    \csname opchemzh\ifmmode m\else t\fi @#1\endcsname
+  \else\csname opchemval@#1\endcsname\fi\fi
+  \else\opchemmissingval{#1}\fi}
+\NewCommandCopy\opchem@SI\SI
+\RenewDocumentCommand\SI{O{}mom}{\begingroup\opchem@insitrue
+  \IfNoValueTF{#3}{\opchem@SI[#1]{#2}{#4}}{\opchem@SI[#1]{#2}[#3]{#4}}\endgroup}
+\NewCommandCopy\opchem@num\num
+\RenewDocumentCommand\num{O{}m}{\begingroup\opchem@insitrue\opchem@num[#1]{#2}\endgroup}
+\NewCommandCopy\opchem@qty\qty
+\RenewDocumentCommand\qty{O{}mm}{\begingroup\opchem@insitrue\opchem@qty[#1]{#2}{#3}\endgroup}
+
+%---------------------------------------------------------------------
+%  References outside the build (build/gen/extlabels_<job>.tex, tools/make_wrappers.py): the
+%  English book's number as plain text. A label this build defines always wins.
+%---------------------------------------------------------------------
+\newcommand{\opchemextlabel}[2]{\@namedef{opchemext@#1}{#2}}
+\def\opchem@zhref#1#2{\ifcsname r@#2\endcsname\opchem@origref#1{#2}%
+  \else\ifcsname opchemext@#2\endcsname\@nameuse{opchemext@#2}%
+  \else\opchem@origref#1{#2}\fi\fi}
+\AddToHook{begindocument/end}{\NewCommandCopy\opchem@origref\ref
+  \DeclareRobustCommand\ref{\@ifstar{\opchem@zhref*}{\opchem@zhref{}}}}
+
+%---------------------------------------------------------------------
+%  Index: letter groups by the pinyin sort key (makeindex style build/gen/index_zh.ist)
+%---------------------------------------------------------------------
+\newcommand{\opchemindexletter}[1]{\par\addvspace{2pt}\noindent
+  {\sffamily\bfseries\color{garnet}#1}\par\nobreak\vspace{1pt}}
+
+%---------------------------------------------------------------------
+%  Words (strings_zh.NAMES and NUMBERED)
+%---------------------------------------------------------------------
+\renewcommand{\chapteropener}[4]{%
+  \clearpage
+  \setcounter{chapter}{\numexpr#1-1\relax}%
+  \gdef\opchem@summary{}%
+  \twocolumn[{%
+    \chapter{#2}%
+    \begin{tcolorbox}[enhanced,colback=goldC,boxrule=0pt,arc=0pt,
+      left=8pt,right=8pt,top=4pt,bottom=4pt,fontupper=\small,
+      borderline west={1.5pt}{0pt}{gold},before skip=0pt,after skip=8pt]
+    \openerfield{\opchemzhWhyItMatters}#3\par\smallskip
+    {\raggedright\openerfield{\opchemzhSections}\opchem@sectionlist{\thechapter}\par}\smallskip
+    \openerfield{\opchemzhBeforeYouStart}#4
+    \end{tcolorbox}\vspace{12pt}}]%
+  \markboth{\thechapter\quad #2}{\thechapter\quad #2}%
+  \thispagestyle{opener}}
+\renewcommand{\opchem@sectionlist}[1]{%
+  \gdef\opchem@secsep{}\@ifundefined{opchem@seclist@#1}{(\opchemzhRunLatexAgain)}%
+    {\@nameuse{opchem@seclist@#1}}}
+\renewcommand{\keyidea}[1]{%
+  \par\noindent{\small\textsf{\textbf{\color{garnet}\opchemzhKeyIdea}}}\enspace\textit{#1}\par
+  \smallskip\g@addto@macro\opchem@summary{\item #1}\@afterindentfalse\@afterheading}
+\renewcommand{\chaptersummary}{%
+  \section*{\opchemzhChapterSummary}\begin{itemize}\opchem@summary\end{itemize}}
+\renewcommand{\thepracticeitem}{\opchemzhP\thechapter.\arabic{practiceitem}}
+\renewcommand{\thechallengeitem}{\opchemzhC\thechapter.\arabic{challengeitem}}
+\renewcommand{\practiceheading}{\section*{\opchemzhPracticeAndChallenges}}
+\renewcommand{\practicegroup}[1]{\par\addvspace{6pt}\noindent
+  \textsf{\textbf{\normalsize\color{slateB}\opchemzhSectionN{\ref{#1}}}}\par\nobreak\vspace{2pt}}
+\renewcommand{\opchem@setpclabelwd}{{\SuspendTagging{pclabel}%
+  \sbox0{\textsf{\textbf{\small\opchemzhP\thechapter.88}}}%
+  \sbox2{\textsf{\textbf{\small\opchemzhC\thechapter.88}}}%
+  \ResumeTagging{pclabel}%
+  \global\opchem@pclabelwd\ifdim\wd0>\wd2 \wd0\else\wd2\fi
+  \global\advance\opchem@pclabelwd 0.45em}}
+\renewcommand{\solutionschapter}[1]{\section*{\opchemzhChapterN{#1}}}
+\let\opchem@yourturn\opchemzhYourTurnStep
+\renewcommand{\tryit}[2]{%
+  \begin{tcolorbox}[base,colback=white,borderline west={1.5pt}{0pt}{garnet,dashed},
+    title={\opchemzhTryItInTheWebEdition},attach title to upper={\quad}]#2\end{tcolorbox}}
+% boxes: the English definitions with Chinese titles
+\renewtcolorbox{derivation}[1]{base,breakable,colback=offwhite,
+  borderline west={1.2pt}{0pt}{slateB},
+  code={\LinkTargetOff\refstepcounter{derivation}\LinkTargetOn},
+  title={\MakeLinkTarget{derivation}\opchemzhDerivationN{\thederivation}\opchem@titlesep{#1}}}
+\renewtcolorbox{example}[1]{base,breakable,colback=goldC,
+  borderline north={0.8pt}{0pt}{garnet},borderline south={0.8pt}{0pt}{garnet},
+  code={\LinkTargetOff\refstepcounter{example}\LinkTargetOn},
+  title={\MakeLinkTarget{example}\opchemzhExampleN{\theexample}\opchem@titlesep{#1}}}
+\renewtcolorbox{quick}{base,colback=white,borderline west={1.5pt}{0pt}{gold},
+  title={\opchemzhQuickExample},attach title to upper={\quad}}
+\renewtcolorbox{misconception}{base,breakable,colback=white,
+  borderline west={2pt}{0pt}{garnet},title={\opchemzhCommonMisconception}}
+\renewtcolorbox{practice}[1]{base,breakable,colback=goldC,borderline west={2pt}{0pt}{garnet},
+  title={\opchemzhInPractice\opchem@titlesep{#1}}}
+\renewtcolorbox{lookback}[1]{base,breakable,colback=white,
+  borderline north={0.8pt}{0pt}{gold},borderline south={0.8pt}{0pt}{gold},
+  title={\opchemzhALookBack\opchem@titlesep{#1}}}
+\renewtcolorbox{mathnote}{enhanced,breakable,frame hidden,colback=white,opacityback=0,boxrule=0pt,
+  arc=0pt,borderline west={0.8pt}{0pt}{gold},left=6pt,right=0pt,top=1pt,bottom=1pt,
+  before skip=5pt,after skip=5pt,
+  before upper={\clubpenalty=10000\widowpenalty=10000%
+    \textsf{\textbf{\small\color{garnet}\opchemzhMath}}\enspace}}
+% A blank verso left by \cleardoublepage carries no running head or page number (as Spanish)
+\renewcommand{\cleardoublepage}{\clearpage\if@twoside\ifodd\c@page\else
+  \hbox{}\thispagestyle{empty}\newpage\if@twocolumn\hbox{}\newpage\fi\fi\fi}
+
+%---------------------------------------------------------------------
+%  Fixes after the pilot's build check (ZH-F, 2026-11-26; checks/pilot_fixes.md)
+%---------------------------------------------------------------------
+% B2 (R35, R28): box titles "例题 10.4：由两个温度求活化能" and captions "图 10.7：..." with the
+% full-width colon of strings_zh.LABEL_SEP (\opchemzhLabelSep), no space after it; no line break
+% after the colon, so the label never ends a line alone. Captions: the tagging code's caption/label
+% socket (latex-lab-testphase-float.sty prints "#1:~"), given a Chinese plug.
+\renewcommand{\opchem@titlesep}[1]{\if\relax\detokenize{#1}\relax\else\opchemzhLabelSep\nobreak#1\fi}
+\NewSocketPlug{caption/label}{opchemzh}{#1\opchemzhLabelSep\nobreak}
+\AssignSocketPlug{caption/label}{opchemzh}
+% B4 (R57): first-line indent of two Chinese characters in every paragraph, also the first after a
+% heading or a key idea (as the indentfirst package does); \noindent in a source still wins.
+\setlength{\parindent}{2em}
+\let\@afterindentfalse\@afterindenttrue
+% B3: paths in \path{...} break after / . _ more readily (url.sty used the math penalties 700 and
+% 500), and inline formulas break after a relation a little more readily than in English (500), so
+% that fewer Chinese lines are stretched before an unbreakable item. Binary operators keep 700, so
+% that (2.0 ± 0.2) stays together (R33).
+\mathchardef\UrlBreakPenalty=100
+\mathchardef\UrlBigBreakPenalty=100
+\relpenalty=300
+% E17 and the front matter: the pilot sentence under the small-print text (print only; the HTML
+% start page has it once, under the title, from postprocess_zh.py)
+\newcommand{\opchemzhpilotnote}{\par\vspace{12pt}\noindent\begin{minipage}{4.9in}\small
+  \opchemzhPilotSentence\end{minipage}\par}
+
+%---------------------------------------------------------------------
+%  The PILOT mark (shared brief, OS 2026-11-26): the word in the background of the next page
+%  shipped out, large, light, rotated, behind the text. The tagging code writes the content of
+%  the shipout background as an artifact (as the English cover), so a screen reader never reads
+%  it; tools/artifact_zh.py checks it in the PDF. Color #E8E8E8 (tools/contrast_zh.py): body text
+%  slate #2C2A29 11.66:1 on it, black 17.14:1, slateB #565554 6.07:1, garnet #782F40 7.52:1 (the
+%  rule is at least 4.5:1). The wrapper calls it once before the small-print page.
+%---------------------------------------------------------------------
+\definecolor{opchemzhpilot}{HTML}{E8E8E8}
+\newcommand{\opchemzhpilotmark}{\AddToHookNext{shipout/background}{%
+  \put(0.5\paperwidth,-0.5\paperheight){\makebox(0,0){\rotatebox[origin=c]{50}{%
+    \sffamily\bfseries\fontsize{150}{150}\selectfont\color{opchemzhpilot}\opchemzhPilotMark}}}}}
+\makeatother
+\endinput

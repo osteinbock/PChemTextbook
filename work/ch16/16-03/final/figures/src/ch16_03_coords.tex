@@ -1,0 +1,77 @@
+% Spherical polar coordinates and the volume element (Section 16.3). Schematic, not to scale:
+% the point P is drawn at r = 3, theta = 42 degrees, phi = 55 degrees (drawing choices, no data).
+% Oblique projection: x points toward the viewer (down and left), y to the right, z up.
+\documentclass[border=3pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,
+  ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{unicode-math}
+\setmathfont{FiraMath-Regular.otf}% sans math, letters from the label font (OS 2026-11-11)
+\setmathfont[range=it/{latin,Latin}]{texgyreheros-italic.otf}
+\setmathfont[range=up/{latin,Latin,num}]{texgyreheros-regular.otf}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{garnet}{HTML}{782F40}
+\definecolor{slate}{HTML}{2C2A29}
+\definecolor{slateB}{HTML}{565554}
+\definecolor{goldB}{HTML}{E7DCC4}
+\begin{document}
+\begin{tikzpicture}[scale=1.45,x={(-0.46cm,-0.40cm)},y={(1cm,0cm)},z={(0cm,1cm)},
+  font=\footnotesize,color=slate,
+  axis/.style={line width=0.7pt,slate,-{Stealth[length=4pt]}},
+  lead/.style={line width=0.45pt,slate}]
+  % geometry of the point (drawing choices)
+  \pgfmathsetmacro{\R}{3.0}
+  \pgfmathsetmacro{\Th}{42}
+  \pgfmathsetmacro{\Ph}{55}
+  \pgfmathsetmacro{\st}{sin(\Th)}  \pgfmathsetmacro{\ct}{cos(\Th)}
+  \pgfmathsetmacro{\sp}{sin(\Ph)}  \pgfmathsetmacro{\cp}{cos(\Ph)}
+  % unit vectors e_r, e_theta, e_phi at the point
+  \pgfmathsetmacro{\rx}{\st*\cp} \pgfmathsetmacro{\ry}{\st*\sp} \pgfmathsetmacro{\rz}{\ct}
+  \pgfmathsetmacro{\tx}{\ct*\cp} \pgfmathsetmacro{\ty}{\ct*\sp} \pgfmathsetmacro{\tz}{-\st}
+  \pgfmathsetmacro{\fx}{-\sp}    \pgfmathsetmacro{\fy}{\cp}     \pgfmathsetmacro{\fz}{0}
+  \pgfmathsetmacro{\a}{0.7}% edge along e_r (dr)
+  \pgfmathsetmacro{\b}{0.65}% edge along e_theta (r dtheta)
+  \pgfmathsetmacro{\c}{0.75}% edge along e_phi (r sin theta dphi)
+  \coordinate (O) at (0,0,0);
+  \coordinate (P) at ({\R*\rx},{\R*\ry},{\R*\rz});
+  \coordinate (F) at ({\R*\rx},{\R*\ry},0);
+  % corners of the volume element: P + i a e_r + j b e_theta + k c e_phi
+  \coordinate (A) at ($(P)+(\a*\rx,\a*\ry,\a*\rz)$);
+  \coordinate (B) at ($(P)+(\b*\tx,\b*\ty,\b*\tz)$);
+  \coordinate (C) at ($(P)+(\c*\fx,\c*\fy,\c*\fz)$);
+  \coordinate (AB) at ($(A)+(\b*\tx,\b*\ty,\b*\tz)$);
+  \coordinate (AC) at ($(A)+(\c*\fx,\c*\fy,\c*\fz)$);
+  \coordinate (BC) at ($(B)+(\c*\fx,\c*\fy,\c*\fz)$);
+  \coordinate (ABC) at ($(AB)+(\c*\fx,\c*\fy,\c*\fz)$);
+  % axes
+  \draw[axis] (O) -- (2.9,0,0) node[anchor=north east,inner sep=1pt] {$x$};
+  \draw[axis] (O) -- (0,3.4,0) node[anchor=west,inner sep=2pt] {$y$};
+  \draw[axis] (O) -- (0,0,3.5) node[anchor=south,inner sep=2pt] {$z$};
+  % projection of the point onto the xy plane
+  \draw[slateB,line width=0.6pt,dash pattern=on 1pt off 1.6pt] (P) -- (F);
+  \draw[slateB,line width=0.6pt,dash pattern=on 1pt off 1.6pt] (O) -- (F);
+  \node[anchor=north,inner sep=1pt,yshift=-3pt] at ($(O)!0.6!(F)$) {$r\sin\theta$};
+  % polar angle theta, from +z to the radius
+  \draw[line width=0.6pt,-{Stealth[length=3pt]},domain=0:\Th,samples=30,variable=\t]
+    plot ({1.15*sin(\t)*\cp},{1.15*sin(\t)*\sp},{1.15*cos(\t)});
+  \node at ({1.5*sin(\Th/2)*\cp},{1.5*sin(\Th/2)*\sp},{1.5*cos(\Th/2)}) {$\theta$};
+  % azimuth phi, from +x in the xy plane
+  \draw[line width=0.6pt,-{Stealth[length=3pt]},domain=0:\Ph,samples=30,variable=\t]
+    plot ({0.72*cos(\t)},{0.72*sin(\t)},0);
+  \node at ({1.02*cos(\Ph/2)},{1.02*sin(\Ph/2)},0) {$\varphi$};
+  % the radius
+  \draw[garnet,line width=1.3pt] (O) -- (P);
+  \node[garnet,anchor=north west,inner sep=2pt] at ($(O)!0.6!(P)$) {$r$};
+  % volume element: the three visible faces (outer, +theta, -phi), then their edges
+  \filldraw[fill=goldB,draw=slate,line width=0.5pt,line join=round] (P) -- (A) -- (AB) -- (B) -- cycle;
+  \filldraw[fill=goldB,draw=slate,line width=0.5pt,line join=round] (B) -- (AB) -- (ABC) -- (BC) -- cycle;
+  \filldraw[fill=goldB,draw=slate,line width=0.5pt,line join=round] (A) -- (AC) -- (ABC) -- (AB) -- cycle;
+  % edge labels
+  \draw[lead] ($(P)!0.5!(A)$) -- ++(-0.55cm,0.4cm) node[anchor=east,inner sep=1.5pt] {$\mathrm{d}r$};
+  \draw[lead] ($(A)!0.5!(AC)$) -- ++(0.2cm,0.45cm) node[anchor=south west,inner sep=1.5pt]
+    {$r\sin\theta\,\mathrm{d}\varphi$};
+  \draw[lead] ($(AC)!0.5!(ABC)$) -- ++(0.5cm,-0.15cm) node[anchor=west,inner sep=1.5pt]
+    {$r\,\mathrm{d}\theta$};
+\end{tikzpicture}
+\end{document}

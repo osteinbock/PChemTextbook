@@ -1,0 +1,477 @@
+% Capítulo 16, sección 16.1 Movimiento en un anillo (traducción al español, 2026-11-24; de book/src/ch16_01.tex, commit 0130b9a0).
+% Cada número llega por \val{s161-...} desde compute/ch16/ch16_01.py.
+% Las expresiones largas se dividen en líneas, como en el inglés, para que se reajusten a 320 px.
+\section{Movimiento en un anillo}\label{sec-ch16-ring}
+\keyidea{La onda de una partícula libre en un anillo debe cerrarse sobre sí misma tras una vuelta
+completa, de modo que el momento angular respecto del eje del anillo se presenta en múltiplos enteros
+de $\hbar$, y la energía crece con el cuadrado del número de unidades.}
+Un electrón que solo puede moverse alrededor de un anillo tiene un momento angular respecto del eje
+del anillo que es siempre un múltiplo entero de $\hbar$. Puede tener una, dos, tres o más unidades,
+en cualquiera de los dos sentidos de giro, o ninguna. La razón es geométrica. La función de onda del
+electrón debe recuperar su valor y su pendiente tras una vuelta completa, así que en el anillo cabe
+solo un número entero de longitudes de onda. Cada número entero fija un valor del momento angular y
+una energía.
+
+El benceno pone la regla a prueba, porque sus seis electrones~π se mueven alrededor de un anillo de
+átomos de carbono. Un anillo del tamaño del benceno, sin ninguna constante ajustable, sitúa la
+primera absorción de la molécula en el ultravioleta, entre las bandas que el benceno muestra en
+realidad. Para llegar ahí, recordamos primero las magnitudes que describen la rotación en la física
+clásica y después las llevamos a la ecuación de Schrödinger de la sección~\ref{sec-ch14-schrodinger}.
+
+\subsection{La rotación en la física clásica}
+
+El objeto en rotación más sencillo es una masa puntual $m$ sujeta a un círculo de radio $r$, como
+una cuenta que se desliza sin rozamiento por un alambre circular. Su posición queda fijada por un
+solo número, el ángulo $\varphi$, medido en sentido antihorario a lo largo del círculo, visto desde
+arriba, a partir de una dirección elegida. La rotación necesita solo esta coordenada, igual que el
+movimiento a lo largo de una recta necesita solo $x$, y cada magnitud del movimiento lineal tiene su
+pareja en la rotación. La velocidad $\omega=\mathrm{d}\varphi/\mathrm{d}t$ con que cambia el ángulo es la
+\term{velocidad angular}. En el tiempo $\mathrm{d}t$, la partícula recorre el arco
+$r\,\mathrm{d}\varphi$, así que se mueve a lo largo del círculo con la velocidad $r\omega$, y su
+momento lineal, dirigido en cada instante a lo largo del círculo, es $p=mr\omega$.
+
+\begin{mathnote}
+Un ángulo en radianes es la longitud del arco dividida entre el radio, $\varphi=s/r$, de modo que una
+vuelta completa, la longitud de la circunferencia, $2\pi r$, dividida entre $r$, vale $2\pi$~rad, y
+un radián, aproximadamente \SI{\val{s161-rad-deg}}{\degree}, es el ángulo cuyo arco es igual al
+radio. En radianes, la longitud del arco es $s=r\varphi$, sin ningún factor de conversión, y por eso
+también la aproximación $\sin\theta\approx\theta$ vale solo en radianes
+(sección~\ref{sec-ch00-estimates}). La velocidad angular se da en radianes por segundo y se escribe
+$\mathrm{s^{-1}}$, porque el radián es un cociente de dos longitudes. Un cuerpo que gira con $\omega$
+da $\omega/(2\pi)$ vueltas por segundo, igual que $\omega=2\pi\nu$ relaciona radianes con ciclos en
+la frecuencia angular de una onda (sección~\ref{sec-ch13-waves}): es la misma clase de magnitud, con
+el mismo símbolo.
+\end{mathnote}
+
+La rotación tiene también un momento que le es propio, y es la magnitud que la mecánica cuántica va a
+restringir. El \term{momento angular} de la partícula respecto del centro del círculo es
+\[
+  L=rp=mr^2\omega=I\omega,
+\]
+donde
+\[
+  I=mr^2
+\]
+es el \term{momento de inercia} de una masa puntual situada a la distancia $r$ del eje. El momento de
+inercia desempeña en la rotación el papel que la masa desempeña en el movimiento a lo largo de una
+recta, ya que mide cuánto cuesta poner la partícula a girar. En consecuencia, el momento angular
+desempeña el papel del momento lineal. En un movimiento plano, apunta a lo largo del eje de rotación,
+hacia un lado o hacia el otro según el sentido del giro. Por eso podemos tratarlo como un número con
+signo, positivo para la rotación antihoraria y negativo para la horaria, vistas desde arriba.
+
+Varias masas puntuales que giran juntas alrededor de un mismo eje suman sus momentos de inercia,
+porque cada una aporta su propio $mr^2\omega$ al momento angular. Su $I$ es entonces la suma de
+$mr^2$ sobre todas ellas. La masa alejada del eje influye mucho, ya que entra con el cuadrado de su
+distancia: una masa situada al doble de distancia aporta el cuádruple. El momento angular cambia solo
+cuando actúa un \term{torque} (también momento de fuerza), es decir, cuando una fuerza empuja a lo
+largo del círculo a cierta distancia del eje, igual que el momento lineal cambia solo cuando actúa
+una fuerza. Nada empuja una cuenta a lo largo de un alambre sin rozamiento, así que su momento angular
+se mantiene constante.
+
+La energía cinética de la partícula se deduce de su velocidad,
+\begin{equation}
+  E=\tfrac12m(r\omega)^2=\tfrac12I\omega^2=\frac{L^2}{2I},
+  \label{eq-ch16-rin-classical}
+\end{equation}
+donde la última forma usa $\omega=L/I$. Por analogía con la energía cinética del movimiento a lo
+largo de una recta, $E=p^2/(2m)$, el momento de inercia ocupa el lugar de la masa, y el momento
+angular, el del momento lineal. En la física clásica, nada restringe $L$. Una cuenta en un alambre
+puede ponerse a girar con cualquier velocidad angular, con cualquier momento angular y con cualquier
+energía desde cero hacia arriba.
+
+La regla cuántica de la primera frase de la sección cambia este cuadro, y la energía clásica ya nos
+dice en qué medida. Si el momento angular se presenta en unidades de $\hbar$, la
+ecuación~\ref{eq-ch16-rin-classical} fija la escala de las energías de rotación en $\hbar^2/(2I)$.
+Esta magnitud es una energía porque $\hbar$ tiene las unidades del momento angular, $\mathrm{J\,s}$,
+y para un electrón la escala es grande.
+
+\begin{quick}
+Un electrón en un anillo de radio \SI{\val{s161-r-pm}}{\pico\metre}, el tamaño del anillo del
+benceno, tiene
+$I=m_\mathrm{e}r^2$ ${}=(\val{s161-me-m}\times10^{\val{s161-me-e}}\ \mathrm{kg})$
+${}\times(\val{s161-r-m}\times10^{\val{s161-r-e}}\ \mathrm{m})^2$
+${}=\val{s161-I-m}\times10^{\val{s161-I-e}}\ \mathrm{kg\,m^2}$. Entonces,
+con $\hbar$ a cinco cifras para obtener un resultado de cuatro cifras,
+$\hbar^2/(2I)$ ${}=(\val{s161-hbar-m}\times10^{\val{s161-hbar-e}}\ \mathrm{J\,s})^2$
+${}/(2\times\val{s161-I-m}\times10^{\val{s161-I-e}}\ \mathrm{kg\,m^2})$
+${}=\val{s161-uJ-m}\times10^{\val{s161-uJ-e}}\ \mathrm{J}$, o sea, \SI{\val{s161-u}}{\electronvolt},
+unas \val{s161-u-kT} veces $k_\mathrm{B}T$ a \SI{\val{s161-T}}{\kelvin}
+(\SI{\val{s161-kT}}{\milli\electronvolt}).
+\end{quick}
+
+En consecuencia, el movimiento térmico a temperatura ambiente no puede aportar ni una sola unidad de
+esta energía, y la rotación de un electrón alrededor de un anillo molecular no puede describirse de
+forma clásica.
+
+\subsection{Una onda que debe cerrarse sobre sí misma}
+
+Suponemos que la partícula se mantiene en el radio $r$, de modo que solo puede moverse a lo largo del
+círculo. En el anillo, su única coordenada es el ángulo. La energía potencial es la misma en todo el
+recorrido, así que la tomamos como cero, y toda la energía es cinética. Si medimos la posición a lo
+largo del anillo por la longitud del arco, $s=r\varphi$, la partícula se mueve como la partícula
+libre de la sección~\ref{sec-ch14-schrodinger} a lo largo de una recta, y su ecuación de
+Schrödinger es
+\[
+  -\frac{\hbar^2}{2m}\,\frac{\mathrm{d}^2\psi}{\mathrm{d}s^2}=E\psi.
+\]
+Para escribirla en función del ángulo, usamos la regla de la cadena
+(ec.~\ref{eq-ch00-clc-chain}). Como $\varphi=s/r$, la derivada $\mathrm{d}\varphi/\mathrm{d}s$ es
+$1/r$, y
+\[
+  \frac{\mathrm{d}\psi}{\mathrm{d}s}=\frac{\mathrm{d}\psi}{\mathrm{d}\varphi}\,
+  \frac{\mathrm{d}\varphi}{\mathrm{d}s}=\frac{1}{r}\,\frac{\mathrm{d}\psi}{\mathrm{d}\varphi}.
+\]
+Al aplicar el mismo paso a $\mathrm{d}\psi/\mathrm{d}s$, con $r$ constante en el anillo, se obtiene
+\begin{eqchain*}
+  \frac{\mathrm{d}^2\psi}{\mathrm{d}s^2}
+  &=\frac{1}{r}\,\frac{\mathrm{d}}{\mathrm{d}\varphi}
+    \left(\frac{1}{r}\,\frac{\mathrm{d}\psi}{\mathrm{d}\varphi}\right)\eqbreak
+  &=\frac{1}{r^2}\,\frac{\mathrm{d}^2\psi}{\mathrm{d}\varphi^2}.
+\end{eqchain*}
+Con $mr^2=I$, la ecuación de Schrödinger de una \term{partícula en un anillo} queda
+\begin{equation}
+  -\frac{\hbar^2}{2I}\,\frac{\mathrm{d}^2\psi}{\mathrm{d}\varphi^2}=E\psi.
+  \label{eq-ch16-rin-se}
+\end{equation}
+El momento de inercia ha vuelto a ocupar el lugar de la masa, como en la
+ecuación~\ref{eq-ch16-rin-classical}.
+
+Las soluciones de la partícula libre son exponenciales complejas de la posición
+(sección~\ref{sec-ch14-schrodinger}). Como la longitud del arco, $s=r\varphi$, es proporcional al
+ángulo, en el anillo pasan a ser exponenciales complejas del ángulo,
+$\psi=A\,\mathrm{e}^{\mathrm{i}m_l\varphi}$, donde $A$ es una constante y $m_l$, la variación de la fase
+por radián, es por ahora un número real cualquiera. Al derivar dos veces, el factor $\mathrm{i}m_l$
+sale dos veces, y $(\mathrm{i}m_l)^2=-m_l^2$, de manera que
+\[
+  -\frac{\hbar^2}{2I}\,\frac{\mathrm{d}^2\psi}{\mathrm{d}\varphi^2}
+  =\frac{m_l^2\hbar^2}{2I}\,\psi.
+\]
+La función resuelve la ecuación~\ref{eq-ch16-rin-se} con $E=m_l^2\hbar^2/(2I)$. Hasta aquí, nada
+está cuantizado: cualquier valor de $m_l$ da una solución, como cualquier longitud de onda la da para
+una partícula libre en una recta sin fin.
+
+El anillo, sin embargo, no es una recta sin fin, porque los ángulos $\varphi$ y $\varphi+2\pi$
+designan el mismo punto. Una función de onda aceptable es continua y tiene una pendiente continua
+(sección~\ref{sec-ch14-born}). En el anillo, esta es una condición sobre la propia $\psi$, no solo
+sobre su densidad de probabilidad, porque la ecuación~\ref{eq-ch16-rin-se} necesita las derivadas de
+$\psi$ en todo el anillo, también donde $\varphi=2\pi$ se encuentra con $\varphi=0$. Por tanto,
+$\psi$ debe cumplir
+\begin{equation}
+  \psi(\varphi+2\pi)=\psi(\varphi),
+  \label{eq-ch16-rin-cyclic}
+\end{equation}
+la \term{condición de contorno cíclica} (también condición de contorno periódica). Aplicada a
+$\mathrm{e}^{\mathrm{i}m_l\varphi}$, admite solo valores enteros de $m_l$.
+
+\begin{mathnote}
+Una función que vuelve a su valor tras cada vuelta completa, como $\cos\varphi$ y $\sin\varphi$, es
+periódica con el período $2\pi$. Para $\mathrm{e}^{\mathrm{i}m_l\varphi}$, la condición se escribe
+$\mathrm{e}^{\mathrm{i}m_l(\varphi+2\pi)}$ ${}=\mathrm{e}^{\mathrm{i}m_l\varphi}\,\mathrm{e}^{2\pi\mathrm{i}m_l}$
+${}=\mathrm{e}^{\mathrm{i}m_l\varphi}$, donde el primer paso separa el exponente según la regla
+$\mathrm{e}^{a+b}=\mathrm{e}^a\,\mathrm{e}^b$ (sección~\ref{sec-ch00-calculus}); por tanto,
+$\mathrm{e}^{2\pi\mathrm{i}m_l}$ debe ser igual a 1. Según la fórmula de Euler
+(sección~\ref{sec-ch14-schrodinger}),
+$\mathrm{e}^{2\pi\mathrm{i}m_l}=\cos2\pi m_l+\mathrm{i}\sin2\pi m_l$, que vale 1 solo cuando $m_l$
+es un número entero, positivo, negativo o cero. El cuadrado del módulo es
+$|\mathrm{e}^{\mathrm{i}m_l\varphi}|^2=\mathrm{e}^{-\mathrm{i}m_l\varphi}\mathrm{e}^{\mathrm{i}m_l\varphi}$
+${}=\mathrm{e}^0=1$ en todo ángulo, por la misma regla, así que estos estados reparten la
+partícula por igual alrededor del anillo.
+\end{mathnote}
+
+La condición de contorno cíclica tiene también una imagen sencilla en términos de longitudes de onda.
+La función $\mathrm{e}^{\mathrm{i}m_l\varphi}$ se repite cada vez que $m_l\varphi$ aumenta en $2\pi$,
+es decir, a lo largo de un arco de longitud $2\pi r/|m_l|$, que es su longitud de onda $\lambda$.
+Según la ecuación~\ref{eq-ch16-rin-cyclic}, en la circunferencia debe caber entonces un número entero
+de longitudes de onda,
+\[
+  2\pi r=|m_l|\,\lambda.
+\]
+Una onda con dos longitudes de onda y media en el anillo llegaría desfasada a su propia cola tras una
+vuelta y daría un salto donde se unen los extremos. La figura~\ref{fig-ch16-rin-waves} muestra ondas
+que sí se unen suavemente; de un panel al siguiente, cabe una longitud de onda más alrededor del
+anillo.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch16_01_waves}{\val{s161-fig1-alt}}{\val{s161-fig1-long}}
+  \caption{En un anillo solo caben ondas completas, y cada paso en $m_l$ añade una longitud de onda. La
+  línea continua es $\cos m_l\varphi$, la parte real de $\mathrm{e}^{\mathrm{i}m_l\varphi}$ en un
+  instante, dibujada como una ondulación sobre el anillo (línea punteada) para $m_l=0$, 1, 2 y 3. Con el
+  tiempo, la ondulación gira alrededor del anillo, y la densidad de probabilidad de
+  $\mathrm{e}^{\mathrm{i}m_l\varphi}$ es la misma en todo ángulo. Las curvas se calcularon a partir de
+  la ecuación~\ref{eq-ch16-rin-psi}. El tamaño de la ondulación se eligió para mayor claridad.}
+  \label{fig-ch16-rin-waves}
+\end{figure}
+
+La constante $A$ que precede a la exponencial se obtiene de la normalización
+(sección~\ref{sec-ch14-born}). La probabilidad de encontrar la partícula en algún lugar del anillo es
+1, de modo que $\int_0^{2\pi}|\psi|^2\,\mathrm{d}\varphi=|A|^2\times2\pi=1$, lo que da
+$A=(2\pi)^{-1/2}$. Los estados de la partícula en un anillo son, por tanto,
+\begin{equation}
+  \psi_{m_l}(\varphi)=\frac{1}{(2\pi)^{1/2}}\,\mathrm{e}^{\mathrm{i}m_l\varphi},
+  \label{eq-ch16-rin-psi}
+\end{equation}
+donde $m_l=0$, $\pm1$, $\pm2$, y así sucesivamente. Cada uno de ellos tiene la densidad de
+probabilidad $|\psi|^2=1/(2\pi)$ en todo ángulo.
+
+\subsection{Momento angular en múltiplos enteros de \texorpdfstring{$\hbar$}{ħ}}
+
+La imagen de las longitudes de onda enteras ya sugiere qué significa físicamente el número cuántico
+$m_l$. Con $\lambda=2\pi r/|m_l|$, la relación de De~Broglie $p=h/\lambda$ de la
+sección~\ref{sec-ch13-matterwaves} da el momento lineal a lo largo del anillo,
+$p=|m_l|h/(2\pi r)=|m_l|\hbar/r$, y el momento angular, $L=rp=|m_l|\hbar$. Un operador da
+exactamente el mismo resultado, signo incluido. A lo largo de una recta, el operador de momento es
+$-\mathrm{i}\hbar\,\mathrm{d}/\mathrm{d}x$ (sección~\ref{sec-ch14-operators}). A lo largo del anillo,
+el operador de momento es $-\mathrm{i}\hbar\,\mathrm{d}/\mathrm{d}s$, y el operador del momento
+angular es este multiplicado por $r$.
+La regla de la cadena convierte $r\,\mathrm{d}/\mathrm{d}s$ en $\mathrm{d}/\mathrm{d}\varphi$, como
+hizo antes con la segunda derivada, de modo que el operador del momento angular respecto del eje del
+anillo es
+\begin{equation}
+  \hat{L}_z=-\mathrm{i}\hbar\,\frac{\mathrm{d}}{\mathrm{d}\varphi}.
+  \label{eq-ch16-rin-lzop}
+\end{equation}
+El subíndice $z$ designa el eje del anillo; en la sección~\ref{sec-ch16-angmom}, el eje podrá
+apuntar en cualquier dirección del espacio.
+
+Al actuar sobre un estado del anillo, el operador hace salir el factor $\mathrm{i}m_l$, y
+$-\mathrm{i}\hbar\times\mathrm{i}m_l=m_l\hbar$, así que
+$\hat{L}_z\psi_{m_l}=m_l\hbar\,\psi_{m_l}$. Esta es una ecuación de valores propios
+(sección~\ref{sec-ch14-operators}), y cada estado tiene el momento angular bien definido
+\begin{equation}
+  L_z=m_l\hbar.
+  \label{eq-ch16-rin-lz}
+\end{equation}
+El momento angular respecto del eje se presenta solo en múltiplos enteros de
+$\hbar=\val{s161-hbar4-m}\times10^{\val{s161-hbar4-e}}\ \mathrm{J\,s}$. El signo de $m_l$ da el
+sentido de circulación, positivo para la rotación antihoraria y negativo para la horaria, vistas
+desde el semieje $z$ positivo, y su valor absoluto cuenta las unidades de momento angular.
+
+Un estado con un momento angular bien definido tiene, a cambio, un ángulo completamente incierto. En este
+aspecto, cada estado de la ecuación~\ref{eq-ch16-rin-psi} es el equivalente de una partícula libre
+con un momento lineal bien definido, que se extiende por toda la recta
+(sección~\ref{sec-ch14-uncertainty}). La diferencia es que el anillo es cerrado, por lo que la
+dispersión se limita a una vuelta. Para que la partícula se encuentre con más frecuencia en una parte
+del anillo que en otra, un estado debe mezclar varios valores de $L_z$, y las ondas estacionarias que
+veremos más adelante son las mezclas más sencillas de este tipo.
+
+Con $m_l$ restringido ahora a números enteros, las energías que dio la ecuación de Schrödinger pasan
+a ser
+\begin{equation}
+  E_{m_l}=\frac{m_l^2\hbar^2}{2I}.
+  \label{eq-ch16-rin-energy}
+\end{equation}
+Crecen con el cuadrado de $m_l$ y valen 1, 4 y 9 veces $\hbar^2/(2I)$, así que las separaciones
+entre niveles vecinos se ensanchan a medida que la rotación se acelera. Como $L_z=m_l\hbar$, esta es,
+sin cambios, la energía clásica $L^2/(2I)$ de la ecuación~\ref{eq-ch16-rin-classical}; lo que añade
+la mecánica cuántica es la regla de que $L$ cambia en escalones de $\hbar$.
+
+La energía depende de $m_l^2$, así que los estados $+m_l$ y $-m_l$ tienen la misma energía. Por
+tanto, todo nivel por encima del más bajo es doblemente degenerado (degeneración,
+sección~\ref{sec-ch15-tunneling}), con un estado para cada sentido de circulación. Lo mismo ocurre
+con la cuenta clásica, que tiene la misma energía cinética tanto si gira en un sentido como en el
+otro con la misma velocidad angular. Solo el nivel con $m_l=0$ contiene un único estado, y los
+niveles hasta $\pm m_l$ inclusive contienen en conjunto $2|m_l|+1$ estados.
+
+Un anillo está estrechamente emparentado con la partícula en una caja de la
+sección~\ref{sec-ch15-box}. Sus energías son iguales a las de una caja cuya longitud es la de la
+circunferencia, $2\pi r$, para los niveles de la caja con $n=2|m_l|$ (\ref{prc-ch16-rin-box}). Los
+niveles de la caja con $n$ impar no tienen equivalente en el anillo, y el estado $m_l=0$ del anillo
+no lo tiene en la caja.
+
+El tamaño de la unidad de energía determina si los escalones importan. Como
+$\hbar^2/(2I)=\hbar^2/(2mr^2)$, los niveles se apiñan para una partícula más pesada o un anillo
+mayor. Además, aunque las separaciones se ensanchan al crecer $m_l$, se reducen en relación con la
+propia energía, como ocurre con las separaciones de la caja de la sección~\ref{sec-ch15-box}. Cuando
+la energía disponible es muchas veces la separación, los escalones de $L$ se vuelven demasiado finos
+para notarlos, y la rotación parece clásica, como exige el principio de correspondencia
+(\ref{chl-ch16-rin-proton}). Para un electrón en un anillo molecular ocurre lo contrario, ya que la
+unidad es unas \val{s161-u-kT} veces $k_\mathrm{B}T$ a temperatura ambiente.
+
+\subsection{Un anillo sin energía del punto cero}
+
+El estado más bajo del anillo, con $m_l=0$, se diferencia del estado más bajo de cualquier caja. Su
+función de onda, $\psi_0=(2\pi)^{-1/2}$, es la misma constante en todo ángulo, así que cumple
+trivialmente la condición de periodicidad. No tiene curvatura, su energía cinética es cero y, según la
+ecuación~\ref{eq-ch16-rin-energy}, su energía es exactamente cero. En este estado, la partícula no
+está en reposo en algún punto del anillo, sino repartida uniformemente por todo él, sin circulación
+en ningún sentido.
+
+\begin{misconception}
+\textit{Es tentador trasladar la energía del punto cero de la partícula en una caja de la
+sección~\ref{sec-ch15-box} a toda partícula confinada, incluida la partícula en un anillo.} En una
+caja, las paredes obligan a la función de onda a anularse en ambos extremos, así que debe curvarse
+entre ellos, y curvarse cuesta energía cinética. Una caja cuya longitud es igual a la de la
+circunferencia del anillo del benceno tiene la energía más baja
+$h^2/(8m_\mathrm{e}(2\pi r)^2)=\hbar^2/(8m_\mathrm{e}r^2)$, un cuarto de la unidad de energía del
+anillo, o sea, \SI{\val{s161-box1}}{\electronvolt}. El anillo no tiene paredes, y su estado $m_l=0$
+es plano, con energía cero. El argumento de incertidumbre de la sección~\ref{sec-ch15-box} no es
+válido aquí, porque necesita una posición acotada entre dos extremos, y un anillo no tiene extremos.
+Su estado $m_l=0$ se extiende uniformemente por toda la circunferencia, de modo que no está
+localizado en absoluto ni tiene energía cinética. Su $L_z=0$ bien definido va acompañado
+de un ángulo completamente incierto (sección~\ref{sec-ch14-uncertainty}). Una energía del punto cero
+procede de paredes o de una fuerza restauradora que fijan una partícula en el espacio, no del
+confinamiento a una trayectoria cerrada.
+\end{misconception}
+
+\subsection{Dos sentidos de giro, una sola energía}
+
+Los estados $\mathrm{e}^{+\mathrm{i}m_l\varphi}$ y $\mathrm{e}^{-\mathrm{i}m_l\varphi}$ describen los
+dos sentidos de circulación. Junto con su dependencia temporal (sección~\ref{sec-ch14-schrodinger}),
+cada uno es una onda viajera cuyas crestas se mueven alrededor del anillo, en sentido antihorario
+para $m_l$ positivo y en sentido horario para $m_l$ negativo, mientras su densidad de probabilidad se
+mantiene uniforme, como la de la onda viajera de la partícula libre en esa sección. Una onda viajera
+es la imagen cuántica de una partícula que circula en un sentido con un momento angular definido.
+
+Como los dos estados comparten una misma energía, cualquier combinación de ellos también resuelve la
+ecuación~\ref{eq-ch16-rin-se} con esa energía. Su suma y su diferencia son
+\begin{align*}
+  \mathrm{e}^{\mathrm{i}m_l\varphi}+\mathrm{e}^{-\mathrm{i}m_l\varphi}&=2\cos m_l\varphi,\\
+  \mathrm{e}^{\mathrm{i}m_l\varphi}-\mathrm{e}^{-\mathrm{i}m_l\varphi}&=2\mathrm{i}\sin m_l\varphi,
+\end{align*}
+ambas igualdades por la fórmula de Euler. Como $\cos^2m_l\varphi$ y $\sin^2m_l\varphi$ tienen el
+valor medio $\tfrac12$ en una vuelta completa, igual que el cuadrado del seno en la caja
+(sección~\ref{sec-ch15-box}), la integral de cada uno de 0 a $2\pi$ es $\pi$, y, una vez
+normalizadas, las dos funciones quedan $\pi^{-1/2}\cos m_l\varphi$ y $\pi^{-1/2}\sin m_l\varphi$.
+Son ondas estacionarias. Sus crestas permanecen en su sitio, y cada una tiene $2|m_l|$ nodos
+alrededor del anillo, donde la densidad de probabilidad, $\cos^2m_l\varphi/\pi$ o
+$\sin^2m_l\varphi/\pi$, cae a cero. Las líneas onduladas de la figura~\ref{fig-ch16-rin-waves}
+tienen exactamente esta forma, y los puntos donde cortan el anillo punteado son estos nodos.
+
+Una onda estacionaria tiene la energía de su nivel, pero no tiene un momento angular bien definido.
+Al actuar sobre $\cos m_l\varphi$, el operador $\hat{L}_z$ da un múltiplo de $\sin m_l\varphi$, no de
+$\cos m_l\varphi$, así que la onda estacionaria no es función propia de $\hat{L}_z$. Es una
+superposición, con pesos iguales, de las dos ondas viajeras (sección~\ref{sec-ch14-operators}), y
+una medición de $L_z$ da $+m_l\hbar$ o $-m_l\hbar$ con igual probabilidad
+(\ref{chl-ch16-rin-standing}). Por eso la onda estacionaria no describe ninguna circulación neta,
+igual que una cuerda de guitarra que vibra en su sitio no transporta ningún movimiento neto a lo largo
+de su longitud.
+
+Ningún par de estados es más correcto que el otro, porque ambos describen el mismo nivel doblemente
+degenerado. Las ondas viajeras mantienen bien definido el momento angular, y las estacionarias
+mantienen los nodos fijos en el espacio; qué par conviene a un problema depende de lo que queramos
+saber. La probabilidad de encontrar la partícula en un tramo del anillo, por ejemplo, es distinta en
+las dos descripciones (\ref{prc-ch16-rin-thirty}).
+
+\subsection{El benceno como anillo de electrones}
+
+Los seis átomos de carbono del benceno forman un hexágono regular, y cada uno aporta un electrón~π a
+una nube que la química general representa repartida por todo el anillo. Los demás electrones de
+valencia ocupan los enlaces entre átomos vecinos y permanecen en ellos, mientras que los
+electrones~π pueden moverse alrededor del anillo. Aplicamos a estos seis electrones el modelo del
+electrón libre de la sección~\ref{sec-ch15-box}, con la caja sustituida por un anillo. El radio de un
+hexágono regular es igual a su lado, así que una circunferencia que pasa por los núcleos de carbono
+tiene un radio igual a la longitud del enlace C--C, $r=\SI{\val{s161-r-pm}}{\pico\metre}$. Situar
+los electrones~π sobre esa circunferencia es una elección del modelo, ya que su densidad se encuentra
+en realidad por encima y por debajo del plano de los núcleos. Como en la
+sección~\ref{sec-ch15-box}, cada estado contiene como máximo dos electrones, y la absorción de menor
+energía lleva un electrón del orbital molecular ocupado de mayor energía (HOMO) al orbital molecular
+desocupado de menor energía (LUMO).
+
+\begin{example}{La primera absorción del benceno según el modelo del anillo}
+\label{ex-ch16-rin-benzene}
+Trate los seis electrones~π del benceno como electrones independientes en un anillo de radio
+\SI{\val{s161-r-pm}}{\pico\metre}, y halle la energía del fotón y la longitud de onda de la absorción
+de menor energía que predice el modelo.
+
+\step{Método} Los electrones llenan los estados del anillo desde el más bajo, dos por estado. El
+estado $m_l=0$ recibe dos electrones, y el par $m_l=\pm1$, los otros cuatro. Por tanto, el HOMO es
+el par $\pm1$, y el LUMO, el par $\pm2$. Llevar un electrón del HOMO al LUMO cuesta, según la
+ecuación~\ref{eq-ch16-rin-energy},
+$\Delta E=(2^2-1^2)\hbar^2/(2m_\mathrm{e}r^2)$ ${}=3\hbar^2/(2m_\mathrm{e}r^2)$. El fotón que aporta
+esa energía tiene la longitud de onda $\lambda=hc/\Delta E$ (sección~\ref{sec-ch13-photons}). Una
+caja como la de la sección~\ref{sec-ch15-box} sería aquí la condición de contorno equivocada, porque
+los electrones~π del benceno no tienen extremos en los que detenerse.
+
+\step{Resolución} El “Ejemplo breve” de esta sección dio la unidad de energía de este anillo,
+$\hbar^2/(2m_\mathrm{e}r^2)=\SI{\val{s161-u}}{\electronvolt}$, así que
+\[
+  \Delta E=3\times\SI{\val{s161-u}}{\electronvolt}=\SI{\val{s161-dE}}{\electronvolt},
+\]
+o sea, $\val{s161-dEJ-m}\times10^{\val{s161-dEJ-e}}\ \mathrm{J}$. Con
+$hc=\SI{\val{s161-hc}}{\electronvolt\nano\metre}$,
+\begin{eqchain*}
+  \lambda=\frac{hc}{\Delta E}
+  &=\frac{\SI{\val{s161-hc}}{\electronvolt\nano\metre}}{\SI{\val{s161-dE}}{\electronvolt}}\eqbreak
+  &=\SI{\val{s161-lam}}{\nano\metre},
+\end{eqchain*}
+en el ultravioleta, a longitudes de onda muy por debajo de las del visible, de acuerdo con que el benceno sea un
+líquido incoloro.
+
+\vspace{4pt}
+\step{Ahora usted} ¿Cuál es el momento angular respecto del eje del anillo de un electrón en el
+LUMO, en unidades de $\hbar$ y en $\mathrm{J\,s}$? [Resultado: $L_z=\pm2\hbar$
+${}=\pm\val{s161-lzLUMO-m}\times10^{\val{s161-lzLUMO-e}}\ \mathrm{J\,s}$]
+\end{example}
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch16_01_levels}{\val{s161-fig2-alt}}{\val{s161-fig2-long}}
+  \caption{Seis electrones~π llenan el nivel único más bajo y el primer par del anillo, y la absorción
+  de menor energía lleva uno de ellos al par siguiente. Los niveles se calcularon con la
+  ecuación~\ref{eq-ch16-rin-energy} para un electrón en un anillo de radio
+  \SI{\val{s161-r-pm}}{\pico\metre}, la longitud del enlace C--C del benceno. Los dos estados de cada
+  par, $+m_l$ y $-m_l$, se dibujan uno al lado del otro. Los puntos son electrones, dos por estado, y la
+  flecha es la transición del ejemplo~\ref{ex-ch16-rin-benzene}.}
+  \label{fig-ch16-rin-levels}
+\end{figure}
+
+Los niveles y la transición de la figura~\ref{fig-ch16-rin-levels} pueden compararse ahora con el
+espectro ultravioleta medido del benceno, que tiene tres bandas (tabla~\ref{tab-ch16-rin-bands}). En
+fase gaseosa, una banda intensa tiene su máximo en \SI{\val{s161-strong-nm}}{\nano\metre}, y una
+banda débil comienza cerca de \SI{\val{s161-weaker-nm0}}{\nano\metre}, donde se encuentra su primer
+pico. La banda más débil, medida en solución en ciclohexano, tiene su máximo en
+\SI{\val{s161-vweak-nm}}{\nano\metre}. La única transición del modelo, en
+\SI{\val{s161-lam}}{\nano\metre}, queda entre ellas: \SI{\val{s161-diff-weaker}}{\electronvolt} por
+debajo del primer pico de la banda débil y \SI{\val{s161-diff-vweak}}{\electronvolt} por encima de la
+banda más débil. Para un modelo cuyo único dato de entrada es una longitud de enlace, esto está en
+buena concordancia con la escala del espectro.
+
+\begin{table}[!tb]
+  \centering
+  \caption{La única transición del modelo del anillo cae entre las tres bandas ultravioletas del
+  benceno. Bandas medidas y transición calculada en el ejemplo~\ref{ex-ch16-rin-benzene}.}
+  \label{tab-ch16-rin-bands}
+  \tablefont
+  \begin{tabular}{@{}llrr@{}}
+    \toprule
+    Banda & Muestra & $\lambda$/nm & $E$/eV\\
+    \midrule
+    intensa & gas & \val{s161-strong-nm} & \val{s161-strong-eV}\\
+    débil & gas & \val{s161-weaker-nm} & \val{s161-weaker-eV}\\
+    más débil & solución & \val{s161-vweak-nm} & \val{s161-vweak-eV}\\
+    \midrule
+    modelo del anillo & calculada & \val{s161-lam} & \val{s161-dE}\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{La banda intensa y la más débil se dan en sus máximos, y la banda débil, en su primer
+  pico. La banda más débil se midió en solución en ciclohexano, y su energía se calcula a partir de su
+  longitud de onda, $E=hc/\lambda$. Las dos bandas en fase gaseosa y la banda en solución proceden de
+  mediciones distintas. El valor del modelo se da con las tres cifras que justifica el cálculo.}
+\end{table}
+
+Dos comprobaciones más muestran hasta qué punto es fiable la comparación. La siguiente excitación del
+modelo, de $m_l=0$ a $\pm2$, cuesta cuatro unidades, \SI{\val{s161-E2}}{\electronvolt} o
+\SI{\val{s161-next-nm}}{\nano\metre}, más allá incluso de la banda intensa, de modo que el modelo no
+sitúa nada más en el intervalo de la tabla. La predicción es además sensible al radio elegido, porque
+la unidad de energía disminuye como $1/r^2$. Un anillo con un radio un \val{s161-p5-pct}\,\% mayor desplazaría
+la absorción predicha en unos \SI{\val{s161-p5-shift}}{\nano\metre}, así que la concordancia es de
+escala y no de los últimos nanómetros (\ref{prc-ch16-rin-wider}).
+
+El modelo da una sola transición donde la molécula muestra tres, y la razón está en lo que el modelo
+deja fuera. Un electrón puede pasar del HOMO al LUMO de cuatro maneras, de $+1$ o $-1$ a $+2$ o $-2$,
+y, para electrones independientes en un anillo liso, las cuatro cuestan la misma energía. En el
+benceno, sin embargo, los electrones~π se repelen entre sí, y el anillo es un hexágono de seis átomos
+cuya atracción hace que la energía potencial a lo largo del anillo suba y baje en lugar de mantenerse
+constante. La explicación aceptada del espectro es que estos dos efectos, juntos, desdoblan la única
+transición en las tres bandas de la tabla~\ref{tab-ch16-rin-bands}.
+
+Los dos sentidos de circulación de los estados del anillo tienen otra consecuencia, de tipo
+magnético. En un campo magnético perpendicular al anillo, una carga que circula en un sentido y otra
+que circula en el sentido opuesto ya no tienen la misma energía. Además, el campo añade a cada
+electrón~π, sea cual sea su $m_l$, una circulación en un mismo sentido, de modo que, en el modelo del
+anillo, las circulaciones de un par lleno ya no se cancelan. Los electrones~π en su conjunto circulan
+entonces alrededor del anillo y forman una \term{corriente de anillo}, que es la explicación aceptada de
+varias propiedades magnéticas inusuales del benceno y de los compuestos emparentados con él. Así, el
+signo de $m_l$, que nunca intervino en la energía del anillo libre, se hace visible en cuanto un campo
+distingue los dos sentidos.

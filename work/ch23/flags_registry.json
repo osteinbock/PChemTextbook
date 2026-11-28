@@ -1,0 +1,92 @@
+{
+  "checker": "numbers",
+  "section": "registry 23-24",
+  "status": "complete (numbers checker, 2026-11-15). All 48 r23 entries opened against their sources (CODATA allascii, IAEA API CSV, PhotochemCAD pages and data files, WebBook I2, NIST ASD Ne I and He I, IUPAC 2004 PDF, Hodges abstract (IOP), NASA Ozone Watch, Fulmer SI Table S1 by word coordinates, Kang Table 2, Szomolanyi abstract, Chattopadhyay Tables 1-3, Boens Table 1, Hellenkamp (PMC6121742), Swaminathan, Kim, Krishnan, Schawlow lecture pp. 37-38, Baer APS page, Crossref and APS page for Phys. Rev. 69, Nobel 1952 pages); all values, units and conditions agree except the flags below. Every derivation in registry_values.md reproduces (scratch n2324_derive.py). Not opened: the journal versions of Euser (JAP 2008) and Maiman (Nature 1960), Fulmer's main article, Hodges full text.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "error",
+      "file": "book/registry/data.json",
+      "quote": "constants.gamma_p \"uncertainty\": \"0.00000011e8 (standard uncertainty)\"",
+      "problem": "CODATA 2022 (allascii.txt, row 'proton gyromag. ratio') prints the standard uncertainty as 0.000 000 0011 e8 s^-1 T^-1 (0.11 s^-1 T^-1, relative 4.1e-10); the stored string is 0.000 000 11 e8 (11 s^-1 T^-1), 100 times too large. The value itself (2.675 221 8708 e8) is correct. The constants page prints relative uncertainties from the registry.",
+      "rule": "checker_numbers.md: each registry value against its stated source",
+      "suggested_fix": "\"uncertainty\": \"0.0000000011e8 (standard uncertainty; relative 4.1e-10)\"",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "book/registry/data.json",
+      "quote": "species.C12H10N2.uv_vis_absorption_benzene_photochemcad n_pi_star: \"lambda_max\": 447.5, \"epsilon\": 567",
+      "problem": "The weak band in 117-abs.txt is noisy: 567 at 447.5 nm is a single-point spike (neighbors 1 nm away read 508-551; local 'maxima' between 400 and 500 nm scatter over 30 points). Smoothed over +/-2, 5 and 10 nm, the band maximum is 525, 522 and 517 L mol-1 cm-1 at 449, 446 and 445 nm. So the stored epsilon is about 9% high, the '+/- 1 nm' claim does not hold for this band (about +/- 5 nm), and the derived ratio 39.5 is about 43.",
+      "rule": "checker_numbers.md: a value must be supported by its source; significant figures",
+      "suggested_fix": "Store the band as read from the smoothed data file, e.g. lambda_max about 446 nm (+/- 5 nm) and epsilon about 520 L mol-1 cm-1 (two significant figures), state the smoothing in the conditions, and quote the ratio as 'about 40'.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "book/registry/data.json",
+      "quote": "species.Ni(H2O)6^2+.dd_absorption_euser \"note\": \"arXiv preprint (v1, December 2007); a peer-reviewed version was not located\"",
+      "problem": "A peer-reviewed version exists and is named on the arXiv abstract page itself (journal-ref field): T. G. Euser et al., J. Appl. Phys. 103, 103108 (2008), doi:10.1063/1.2924408. The preprint's numbers match the entry (2.1e-2 mol/L NiCl2; maxima 720 and 660 nm; 2.1 and 1.5 L mol-1 cm-1; literature 720 and 656 nm), so the preprint is an acceptable open copy, but the source should cite the journal article.",
+      "rule": "registry source rules (one exact, citable source)",
+      "suggested_fix": "Source: J. Appl. Phys. 103, 103108 (2008), doi:10.1063/1.2924408; values read in the open preprint arXiv:0712.2547v1 (journal version paywalled, not compared). Delete the 'not located' note.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "book/registry/data.json",
+      "quote": "species.C12H17NO.amide_rotation_eyring_krishnan (registry_values.md: 'm-DEET (the insect repellent) supplies the coalescence case')",
+      "problem": "Krishnan et al. obtain rates by line-shape fitting and print no coalescence temperature and no slow-exchange line separation for m-DEET (confirmed in the PMC manuscript), so k_c = pi dnu/sqrt(2) cannot be applied to m-DEET with sourced numbers. The only line separation stored is o-DEET's (3.83 and 3.36 ppm at 1 degC), which is a three-site case.",
+      "rule": "CLAUDE.md hard rule 1 (no hand-typed numbers)",
+      "suggested_fix": "Tell writers: the In practice box can use the Eyring rate of m-DEET (Delta H, Delta S, k(T)) and the computed coalescence formula with the DMF line separation (32 Hz at a stated field) as an illustration, but not a 'measured coalescence temperature' for DEET.",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "units",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "quote": "materials.fret_dna_benchmark R_0 \"angstrom\"; materials.ruby_laser lambda \"angstrom\"; species.I2 r_e \"angstrom\"",
+      "problem": "Stored as printed in the sources, which is right for the registry, but the angstrom is not an SI unit; the text should print nm (6.26 nm, 694.3 nm, 0.3025 nm) via the compute script.",
+      "rule": "formatting.md §7 (SI units)",
+      "suggested_fix": "Convert in the compute scripts; no registry change.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "quote": "materials.brain_tissue_relaxation.t1_t2_3T_kang \"table_source\": \"Kang et al. 2019\"",
+      "problem": "The source field and registry_values.md give 2018 (published online July 6, 2018); the issue is vol. 18(2), 2019. Two years for one paper invite a mismatch in the data collections.",
+      "suggested_fix": "Use one form, e.g. 'Kang et al. 2019 (Magn. Reson. Med. Sci. 18, 126-133; online 2018)'.",
+      "confidence": "high"
+    },
+    {
+      "id": "N7",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "quote": "nuclides.*.nmr_ground_state_iaea \"conditions\": \"nuclear ground state; magnetic moment of the bare nucleus (no diamagnetic correction)\"",
+      "problem": "Outside my categories. The values match the IAEA API exactly (all nine nuclides: spin, abundance with uncertainty, moment with uncertainty, Q), but the parenthesis reads as if no correction was applied; a bare-nucleus moment derived from an NMR measurement is the one with the diamagnetic correction applied (Stone's table includes such corrections where known). The CSV prints no condition.",
+      "suggested_fix": "\"nuclear ground state; magnetic dipole moment as tabulated by IAEA (Stone's recommended values)\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "work/ch23/registry_values.md",
+      "quote": "Missing or uncertain: Pure water T1/T2: not stored; Permanganate (LMCT) band: no open source with epsilon at 525 nm was confirmed",
+      "problem": "Two 'missing' items have an acceptable open, peer-reviewed source. (1) Pure water: G. Diakova, J.-P. Korb and R. G. Bryant, 'The magnetic field dependence of water T1 in tissues', Magn. Reson. Med. 68, 272-277 (2012), doi:10.1002/mrm.23229, NIH author manuscript PMC3297724: 'For oxygen-free pure water at 25 degC, C = 0.28 s-1' and '0.22 at 37 degC' (T1 = 3.6 s and 4.5 s; no source cited there for the number). (2) Permanganate: S. T. McBeath, D. P. Wilkinson and N. J. D. Graham, Chemosphere 251, 126626 (2020), doi:10.1016/j.chemosphere.2020.126626, accepted manuscript (CC BY-NC-ND 4.0) at https://spiral.imperial.ac.uk/handle/10044/1/77983, abstract: direct method 'molar absorption coefficient of 3340 M-1 cm-1 at 525 nm' (read the manuscript for pH and conditions before storing; the value is higher than older handbook figures).",
+      "suggested_fix": "Registry agent to store these with conditions, or leave them out; no change needed for the entries already stored.",
+      "confidence": "high"
+    }
+  ]
+}

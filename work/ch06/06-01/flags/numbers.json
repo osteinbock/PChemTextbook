@@ -1,0 +1,114 @@
+{
+  "checker": "numbers",
+  "section": "6.1",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "c242c0a5c0e9f09982d0f3472698ebb381ab8918e61cfdbc6fc9609693a0289e",
+    "spec/style_guide.md": "f509b7da681d6e27c1fabf72bbe6b6095e60e4c6435c8eeda2dd7735cb86a0ea",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch06/06-01/packet.md": "1f4625aa7a94c8665516da912871d4753c1e47f8352a485ee1482ca1cd9ca8c3",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_numbers.md": "8c4424b43e9d5a13994bd40177ac9f124cceb39339e5df25a81149754eefcc6d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb"
+  },
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s61/src/ch06_01.tex",
+      "line": 237,
+      "quote": "$x=\\val{s61-ex-num}/\\val{s61-ex-den}$ ${}=\\val{s61-ex-x}$. The liquid takes up \\SI{\\val{s61-ex-Vl}}{\\litre} and the vapor \\SI{\\val{s61-ex-Vv}}{\\litre}",
+      "problem": "The worked example prints x = 5.43/12.33 = 0.440, 4.40 L of liquid and 5.60 L of vapor, but its inputs 10.2 and 17.1 mol/L have one decimal, so 10.2 - 4.77 and 17.1 - 4.77 justify only 5.4 and 12.3. The third figure is wrong in fact: the unrounded registry data give x = 0.443 and 4.43 L (the script's own x_true; it asserts only |x_true - x| < 0.01).",
+      "rule": "checker_numbers.md (results not more precise than inputs); style_guide.md §4",
+      "suggested_fix": "In ch06_01.py print s61-ex-num as 5.4 and s61-ex-den as 12.3 (sig 2 and 3), and s61-ex-x, s61-ex-Vl and s61-ex-Vv to two figures: x = 5.4/12.3 = 0.44, 4.4 L and 5.6 L. The Your turn answer (0.28 L) is unaffected.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s61/src/ch06_01.tex",
+      "line": 388,
+      "quote": "Below \\SI{\\val{s61-glv-p}}{\\mega\\pascal}, about \\val{s61-glv-atm}~atm, liquid carbon cannot form",
+      "problem": "The graphite-liquid-vapor triple-point pressure is '~10 MPa' in its source (C.phase_diagram_key_points, GH p. 6), one significant figure, but the conversion prints 'about 99 atm' (sig 2 of 98.7), which claims two.",
+      "rule": "checker_numbers.md (significant figures)",
+      "suggested_fix": "Compute s61-glv-atm with sig(..., 1): 'about 100 atm'.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s61/compute/ch06/ch06_01.py",
+      "line": 648,
+      "quote": "\"Phase diagram of carbon on a linear pressure axis: diamond is stable only above a line \" \"that rises from about 1.3 GPa, graphite below it.\"",
+      "problem": "The alt text of the carbon figure types 1.3 GPa by hand inside the script string instead of computing it from the registry row the text and long description use (rj_pts[0] * atm_GPa). The value is right today but would not follow a registry change (the registry flag N1 on these very rows is still open).",
+      "rule": "CLAUDE.md hard rule 1; figures_and_accessibility.md §5 (numbers in alt text come from the compute script)",
+      "suggested_fix": "Build the string with f\"... rises from about {sig(rj_pts[0] * atm_GPa, 2)} GPa ...\".",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s61/compute/ch06/ch06_01.py",
+      "line": 698,
+      "quote": "val.add(\"s61-e4-ratio\", \"1.01325\")\nval.add(\"s61-e4-dpatm\", \"0.01325\")",
+      "problem": "Several printed values are typed as string literals although the script has their sources: s61-e4-ratio and s61-e4-dpatm (and e4_dT = 0.01325 / e4_slope, line 686) instead of ATM/PSTD and (ATM - PSTD)/BAR; s61-atm-Pa '101325' (line 183) and the long description's commas('101325') (line 318) instead of ATM; s61-e6-pPa '2.00e7' (line 715) instead of 200 bar times BAR; '1 Pa to 1 GPa (10⁹ Pa)' in s61-fw-long (line 311) instead of W_YMIN, W_YMAX; {273} in s61-fk-long (line 652) instead of T_rj[0]. All are exact or chosen values and correct now.",
+      "rule": "CLAUDE.md hard rule 1",
+      "suggested_fix": "Derive each from the constants already in the script (ATM, PSTD, BAR, W_YMIN, W_YMAX, T_rj).",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s61/src/ch06_01.tex",
+      "line": 371,
+      "quote": "graphite--diamond line (\\val{s61-rj-Tlo} to about \\SI{\\val{s61-rj-T2}}{\\kelvin}) is calculated",
+      "problem": "The caption gives the solid line's end as 'about 470 K' (Rossini and Jessup's rounded statement), but the line is drawn from Eq. 38 up to 20,000 atm, which it reaches at 475 K, and the long description of the same figure says 'between 273 and 475 K'. Caption and long description disagree.",
+      "rule": "figures_and_accessibility.md §5 (long description matches the figure)",
+      "suggested_fix": "Use the computed end in both (a new key from T_rj_end, 475 K), or write 'about 470 K' in the long description too; the text's '2.0 GPa at 470 K' can stay as the paper's statement.",
+      "confidence": "high"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s61/src/ch06_01_solutions.tex",
+      "line": 33,
+      "quote": "$\\SI{\\val{s61-e4-p375}}{\\bar}-\\SI{\\val{s61-e4-p370}}{\\bar}=\\SI{\\val{s61-e4-dp}}{\\bar}$",
+      "problem": "Intermediate differences carry one more decimal than their least precise input: E4 prints 1.083 - 0.9054 = 0.1776 bar and a slope of 0.03552 bar/K; P1 (line 68-69) prints 10.19 - 4.613 = 5.577 mol/L. The final answers (0.37 K; 0.223 mol/L per bar) are unaffected.",
+      "rule": "checker_numbers.md (results not more precise than inputs)",
+      "suggested_fix": "E4: print the 375 K vapor pressure with four decimals, 1.0830 bar (registry 1.0829937), so that it matches 0.9054 and the differences stand. P1: print s61-p1-dhi as 5.58.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s61/src/ch06_01_solutions.tex",
+      "line": 94,
+      "quote": "$x=(\\val{s61-c-rhoc}-\\val{s61-p3-v290})/(\\val{s61-p3-l290}-\\val{s61-p3-v290})$ ${}=\\val{s61-p3-f290}$",
+      "problem": "P3(a) at 290 K gives 0.46 from the three-figure inputs (10.6 - 3.91)/(18.3 - 3.91), but the registry values (10.6249, 3.9074, 18.2838 mol/L) give 0.467, which rounds to 0.47. The answer follows from the printed inputs, but the rounding of the inputs moves the second figure.",
+      "rule": "checker_numbers.md (significant figures)",
+      "suggested_fix": "Print the critical density and the P3 coexistence densities to four figures (10.62; 18.28, 3.907; and so on), or give the fractions to one figure in the comparison.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N8",
+      "category": "units",
+      "severity": "suggestion",
+      "file": "sandboxes/s61/src/ch06_01_solutions.tex",
+      "line": 18,
+      "quote": "$\\SI{\\val{s61-c-pt-MPa}}{\\mega\\pascal}=\\SI{\\val{s61-c-pt-Pa}}{\\pascal}$",
+      "problem": "0.51795 MPa (five figures) is rewritten as 517950 Pa, whose trailing zero reads as a sixth significant figure under formatting.md §7 (trailing zeros count). The shared sig() docstring asks for scientific notation in such cases.",
+      "rule": "formatting.md §7",
+      "suggested_fix": "Write 5.1795 x 10^5 Pa, or divide 0.51795 MPa by 0.101325 MPa (s61-atm-MPa already exists) and skip the Pa step.",
+      "confidence": "medium"
+    }
+  ]
+}

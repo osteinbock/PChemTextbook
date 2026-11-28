@@ -1,0 +1,92 @@
+{
+  "checker": "numbers",
+  "section": "7.5",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "c242c0a5c0e9f09982d0f3472698ebb381ab8918e61cfdbc6fc9609693a0289e",
+    "spec/style_guide.md": "f509b7da681d6e27c1fabf72bbe6b6095e60e4c6435c8eeda2dd7735cb86a0ea",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_numbers.md": "8c4424b43e9d5a13994bd40177ac9f124cceb39339e5df25a81149754eefcc6d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "work/prompts/checker_common_v2.md": "9e6dd51c85e253d51087055b43449a613a51938da3a5b1f75f394c82cfce3ed2",
+    "work/ch07/07-05/packet.md": "6b4ba6a178de9e6d74276f9171a07b4aae576394841249e0e817c02f74243aac"
+  },
+  "summary": "Numbers checker, 2026-11-12. The compute script reruns cleanly and its output is byte-identical to the writer's compute/out/ch07_05.tex. Every \\val key used in the section, exercises and solutions is defined; no hand-typed data value appears in the three .tex files (the remaining digits are charges, stoichiometric counts, exponents and the 100 of a percentage). Every printed result was recomputed by hand from its printed inputs and matches (worked example, Your turn, quick example, E1-E6, P1-P3, lead, In practice, Coulomb energy, Debye length, A_DH(T)). Registry additions: (1) CaCl2, Goldberg and Nuttall 1978 Table 20 (printed p. 291, PDF page 30), re-read from the NIST reprint page rendered at 300 dpi: all 32 stored rows (0.001-2.000 mol kg-1, gamma, phi, a_w) match digit for digit, and the saturation molality 7.462 matches. (2) Government of Manitoba food water-activity tables: read from the page's raw HTML (not a summary); all 8 growth-limit rows and all 6 stored food rows match exactly, the page has 17 food rows as the note says, and the last growth row is printed '0.62-0.60' as the note says. (3) Debye-Hueckel constant: CODATA 2022 e, epsilon_0, k_B, N_A with Fernandez's eps_r = 78.4106 and rho = 55.3447 mol L-1 at 298.144 K give 0.509772, equal to 3 A_phi/ln 10 = 0.509766 from Fernandez Table 17 (the script's assert holds); the text prints 0.510. Hamer and Wu's 0.5108 is reproduced (0.51084) by the same formula with eps_r = 78.30, the older permittivity, so the 0.2% gap is entirely the permittivity. Goldberg and Nuttall (p. 265) use A1 = 2.3525 kg1/2 mol-1/2 for 2-1 salts in ln gamma, i.e. 0.51084 on the log10 scale, the same constant as Hamer and Wu. Using 0.5108 instead of 0.510 changes no printed limiting-law value except the worked example's 0.0100 mol kg-1 case by one unit in the last digit. The script handles the registry check correctly (none of N1-N5 there touches this section's data; the 'older constants' note is followed).",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s75/compute/ch07/ch07_05.py",
+      "line": 363,
+      "quote": "f\"{ca_last:g} mol per kilogram they reach −{f(math.log10(CACL2[ca_last]['gamma_pm']), 3).lstrip('-')} \"\n    f\"against −{f(2 * A25 * math.sqrt(3 * ca_last), 3)} on the line.\"",
+      "problem": "The long description of Figure fig-ch07-act-dh compares the CaCl2 value at 0.1 mol kg-1 (−0.286) with −0.558 'on the line', but the y axis ends at −0.42 (DH_Y), so the dashed CaCl2 line leaves the plot at (I/b°)^1/2 ≈ 0.41 and the value −0.558 is nowhere in the figure. A long description must give the values a sighted reader takes from the plot.",
+      "rule": "spec/figures_and_accessibility.md §5 (long description: the key values a sighted reader would take from it)",
+      "suggested_fix": "Either extend DH_Y to about −0.60 so the dashed line reaches x = 0.548, or describe what is visible (for example that the dashed line leaves the bottom of the plot near (I/b°)^1/2 = 0.41, computed in the script, while the CaCl2 points at 0.1 mol kg-1 sit at −0.286).",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s75/compute/ch07/ch07_05.py",
+      "line": 141,
+      "quote": "P_TOT = 101.3                                         # kPa, the data set's pressure",
+      "problem": "The pressure of the Kamihama data set is a data value typed by hand into the script; it is correct (registry conditions 'isobaric, p = 101.3 kPa'), but it reaches the text, E1, the caption and every ethanol-water activity coefficient without coming from the registry. The script already parses the uncertainty of the same entry from its text, so the pressure can be read the same way.",
+      "rule": "CLAUDE.md hard rule 1",
+      "suggested_fix": "Parse it from DATA['materials']['ethanol_water']['vle_101kPa_kamihama']['conditions'] (regex 'p = ([0-9.]+) kPa'), or have the registry agent store it as a numeric field of the entry.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s75/registry/data.json",
+      "line": 5214,
+      "quote": "https://www.gov.mb.ca/agriculture/food-safety/education-resources/water-content-water-activity.html, Table 1 'Typical Water Activity Limits for Organisms'",
+      "problem": "Every stored value is confirmed, but the page numbers no tables: the two are headed 'Typical Water Activity Limits for Organisms' and 'Water Activity of Common Food Products', and the food table comes first on the page. 'Table 1' and 'Table 2' (line 5231) are labels the writer inferred from a summary. The entries also still read as unverified (the writer note says the page was seen only through a summary).",
+      "rule": "style_guide.md §10 (every source recorded and checked)",
+      "suggested_fix": "Cite the two tables by their headings ('table headed ...') without numbers, and add \"checked\": \"all stored rows confirmed against the page HTML by the Section 7.5 numbers checker, 2026-11-12\" to both entries. Note also that the page writes 'moulds'; the stored 'molds' is a US respelling of the group name.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s75/registry/data.json",
+      "line": 4600,
+      "quote": "\"derive\": \"Debye-Hueckel limiting law log10 gamma_pm = -A |z+ z-| sqrt(I/b°) with |z+ z-| = 2 and I = 3m; water activity check ln a_w = -3 m M_w phi (reproduces the a_w column, e.g. 0.995408 at 0.1 mol kg-1)\"",
+      "problem": "Goldberg and Nuttall's fits (p. 264-265, Eqs. 1a-3a) build in A1 = 2.3525 kg1/2 mol-1/2 for 2-1 salts in water at 25 °C, which is 0.5108 on the log10 scale, the same older constant as Hamer and Wu. The tabulated gamma at 0.001-0.005 mol kg-1 is therefore largely the fitted Debye-Hueckel term, which a later reader comparing the limiting law with these 'measured' values should know. This needs only a registry note, not a change to the text.",
+      "rule": "checker_numbers.md (registry value against its stated source)",
+      "suggested_fix": "Append to the derive or a note field: \"the table's correlating equations use A1 = 2.3525 kg1/2 mol-1/2 for 2-1 salts (p. 265), i.e. A = 0.5108 for log10, the Hamer-Wu value; the book's A_DH = 0.510 from CODATA and Fernandez differs by 0.2%\". The table title on p. 291 reads 'Mean Activity of Coefficient' as printed; the stored quote silently corrects it, which is fine.",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s75/compute/ch07/ch07_05.py",
+      "line": 485,
+      "quote": "val.add(\"s75-e5-Mw\", f(M_W * 1000, 3))",
+      "problem": "The molar mass of water prints as 18.015 g mol-1 in E5 but 18.0153 in P2 (s75-p2-Mw) and in Sections 3.1, 4.1, 4.2 and 4.3; likewise the moles of water per kilogram print as 55.5 in the text (s75-sat-nw, line 129) and 55.51 in P2 and Section 4.3. Each step is self-consistent, but a student meets two precisions for the same constant in one section.",
+      "rule": "checker_numbers.md (values shared with earlier chapters print as those chapters print them)",
+      "suggested_fix": "Print 18.0153 in E5 (n_w then 1.943 unchanged) and use one precision for the moles of water per kilogram (55.51 in both places; the lead's x_H2O stays 0.819).",
+      "confidence": "medium"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s75/compute/ch07/ch07_05.py",
+      "line": 373,
+      "quote": "lg_s = sig(abs(lg), 3)",
+      "problem": "In the worked example the log10 is rounded to three significant figures (0.176) before 10 is raised to it, and gamma is then printed to three decimals: 10^−0.176 = 0.667 and 8.5% below 0.729, whereas the unrounded chain gives 0.666 and 8.6%. A log10 carried to 0.001 fixes gamma only to about ±0.001, so the last printed digit of gamma and of the percentage rests on the rounding of the intermediate. The printed chain is internally consistent, so this is minor.",
+      "rule": "formatting.md §7 (significant figures follow from the inputs)",
+      "suggested_fix": "Carry one more figure in the printed square root and logarithm (0.1732, 0.1767), or accept the chain as is.",
+      "confidence": "low"
+    }
+  ]
+}

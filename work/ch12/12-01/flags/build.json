@@ -1,0 +1,124 @@
+{
+  "checker": "build",
+  "section": "12.1",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "2148fd21c49a01c9e2199ece8b7fb8e4c4fc341a6f73912ac8f5ee51d8f5a0a1",
+    "spec/style_guide.md": "4c262089ffeca8561ea4b69a81978f702e658eebd32a4b212d777693ea5190ce",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "65d0986ccb1a77c7dd8999b41d99dee633aab5881d597dca7c5fb96fbf9650bf",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch12/12-01/packet.md": "7b507a3f43b4efcab96d0468a870338bc997a4a3db9fb82691ca6a98887e8c6f",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a",
+    "work/prompts/checker_common_v4.md": "a75fd9395ac28cca76b24aefa0a4ae8e730de72a960cde6ce156f7f285fd94b2"
+  },
+  "build_status": {
+    "rebuilt": false,
+    "reason": "Writer's final outputs are newer than every section source: book_print.pdf 2026-11-13 22:47 and html/ 22:29, against ch12_01.tex 17:19, _practice.tex 15:38, _solutions.tex 17:15, ch12_01.py and compute/out/ch12_01.tex 18:08, figures 18:08, registry/data.json 07:46, style files 12:29. The print log ends with 'Output written on book_print.pdf (214 pages)'; no undefined references, no overfull boxes. The LaTeXML log ends with 'Status:conversion:1' and only imagesize warnings.",
+    "verapdf": "PASS sandboxes\\s121\\book_print.pdf ua2 (rerun by the build checker on the existing PDF, 2026-11-13)",
+    "axe": "audit_all.js logic with FILTER /^(Ch12\\.S1|Ch12|Ch12\\.Sx\\d+|Chx\\d+(\\.Sx\\d+)?|idx)\\.html$/: 17 pages, 68 runs (320 px and 1000 px, details closed and open), 0 violations, no page wider than 320 px; axe.min.js removed afterward",
+    "column_gaps": "python -I tools/column_gaps.py sandboxes/s121/book_print.pdf --pages 174-178: 0 column(s) with a gap over 10% of the text height",
+    "printed_pages": "Section 12.1 prints on pages 174-178 (PDF pages 176-180); its practice items on 178, solutions on 207-208"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "build",
+      "severity": "should-fix",
+      "file": "sandboxes/s121/src/ch12_01.tex",
+      "line": 191,
+      "quote": "${}=\\SI{\\val{s121-kap-n2}}{\\watt\\per\\metre\\per\\kelvin}\\times\\SI{\\val{s121-ip-dT}}{\\kelvin}$\n${}/\\SI{\\val{s121-ip-gap-m}}{\\metre}$",
+      "problem": "Splitting the inline chain at the slash instead of at a relation sign puts an interword space before the slash: the print edition reads \"× 20.0 K /0.0160 m\" (page 176, In practice box). The same split prints \"(1.00 mol m⁻³ − 4.00 mol m⁻³) /0.200 m\" in the P12.1 solution (solutions lines 6-7, page 207) and \"× 10.0 K /0.00200 m\" twice in the P12.5 solution (lines 60-61 and 63-64, page 208).",
+      "rule": "formatting.md §11 (no space around an inline slash); formatting.md 'Equations must reflow at 320 px' (split at relation signs)",
+      "suggested_fix": "Keep the division in the same math piece as the factor before it, for example ${}=\\SI{...}{...}\\times\\SI{...}{\\kelvin}/\\SI{...}{\\metre}$, and split only before the next '='; or split after '\\times' instead of before '/'.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "style",
+      "severity": "error",
+      "file": "sandboxes/s121/src/ch12_01.tex",
+      "line": 327,
+      "quote": "\\textit{Many students expect a gas to become more viscous when it is compressed,",
+      "problem": "Outside my categories: the Common misconception box opens with \"Many students\", which the rule files forbid (the packet's suggested wording predates the rule; the rule files win).",
+      "rule": "style_guide.md §9 (never \"Many students\", OS 2026-11-13); formatting.md §5 Common misconception row",
+      "suggested_fix": "\"Some students expect a gas to become more viscous ...\" or \"It is tempting to think that a gas becomes more viscous ...\".",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s121/compute/ch12/ch12_01.py",
+      "line": 420,
+      "quote": "Two graphs against pressure at 298.15 K: from 1 to 50 bar the density of nitrogen, argon and helium rises about 50-fold while their viscosity changes by at most 5 percent.",
+      "problem": "The alt text of Figure 12.1 is 171 characters, above the limit of about 150; the long description already carries the temperature and the gases.",
+      "rule": "figures_and_accessibility.md §5 (alt text at most about 150 characters)",
+      "suggested_fix": "For example \"Two graphs against pressure: from 1 to 50 bar the gas density rises about 50-fold while the viscosity changes by at most 5 percent.\" (numbers still through the script).",
+      "confidence": "high"
+    },
+    {
+      "id": "B4",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s121/compute/ch12/ch12_01.py",
+      "line": 396,
+      "quote": "ax1.set_ylabel(r\"Density, $n/V$/(mol L$^{-1}$)\")",
+      "problem": "The panel (a) axis label prints \"Density, n/V/(mol L⁻¹)\": two slashes in a row are ambiguous in quantity calculus, and \"Density\" differs from the caption's and text's \"amount of substance per volume\" (the text uses ρ for mass density).",
+      "rule": "figures_and_accessibility.md §3 (axis labels in quantity-calculus form with the name spelled out)",
+      "suggested_fix": "\"Amount per volume, (n/V)/(mol L⁻¹)\" or \"Molar concentration, (n/V)/(mol L⁻¹)\", matching the caption.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B5",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s121/compute/ch12/ch12_01.py",
+      "line": 449,
+      "quote": "ax.set_xlim(190, 1500)",
+      "problem": "Figure 12.2's temperature axis runs on to 1500 K with no ticks past 700 K, leaving the right third of the frame as an unlabeled stretch of log axis that holds only the labels; the long description says the axis runs from 200 to 700 K. The labels themselves do not overlap anything (checked in the figure PDF, the print page 177 and the SVG in HTML).",
+      "rule": "figures_and_accessibility.md §2-3 (no decorative elements; labels placed by code)",
+      "suggested_fix": "Optional: end the axis near 750 K and place the four labels outside the frame on the right (clip_on=False), or keep it and accept the empty stretch.",
+      "confidence": "low"
+    },
+    {
+      "id": "B6",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s121/compute/ch12/ch12_01.py",
+      "line": 411,
+      "quote": "w.writerow([\"1\"] + [\"\" for g in GASES] + [\"1.000\" for g in GASES])",
+      "problem": "The CSV of Figure 12.1, and so the HTML data table under the long description, lists the 1 bar row before the 0 bar row, and its viscosity ratios at 1 bar have three decimals where the other rows have four.",
+      "rule": "figures_and_accessibility.md §5 (CSV of the plotted data, shown as a table in HTML)",
+      "suggested_fix": "Write the 0 bar row first, then 1 bar, then 5-50 bar; print 1.0000 in the 1 bar row.",
+      "confidence": "high"
+    },
+    {
+      "id": "B7",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s121/src/ch12_01.tex",
+      "line": 285,
+      "quote": "Gas & $D$/($10^{-5}\\ \\mathrm{m^2\\,s^{-1}}$) & $\\eta$/(\\si{\\micro\\pascal\\second})",
+      "problem": "At 320 px Table 12.1 (468 px wide) scrolls inside its keyboard-focusable figure container, which axe accepts and WCAG 1.4.10 allows for data tables, but the split headings wrap after the parenthesis (\"D/(\" over \"10⁻⁵ m² s⁻¹)\", \"η/(\" over \"µPa s)\"). The table note under it is centered (LaTeXML carries \\centering to the note), eight centered lines at 320 px. Both look book-wide rather than specific to this section.",
+      "rule": "formatting.md §8 (column headings in quantity calculus); figures_and_accessibility.md §7",
+      "suggested_fix": "Book-wide, for the orchestrator: white-space: nowrap on the unit part of table headers (or on th in .ltx_tabular) and text-align: left for .tablenote in opchem.css. Nothing to change in the section.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B8",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s121/src/ch12_01.tex",
+      "line": 275,
+      "quote": "\\begin{table*}[!tb]",
+      "problem": "Placement in print is good: Table 12.1 sits full width at the top of page 177, the page where the ratios are discussed, and no column gap results. In the HTML edition, which has no floats, the table appears in the middle of \"Denser, but no more viscous\", between the pressure paragraph and Figure 12.1, one subsection before the ratios it shows are defined in \"Two ratios that need no molecular size\"; screen-reader and phone readers meet it out of context (the writer note mentions this).",
+      "rule": "style_guide.md §5 / formatting.md §11 (floats near their first reference)",
+      "suggested_fix": "Optional: accept it, or move the table* source to just after the subsection heading \"Two ratios that need no molecular size\" and confirm in the next print build that it still lands on the page of its discussion without a column gap.",
+      "confidence": "medium"
+    }
+  ]
+}

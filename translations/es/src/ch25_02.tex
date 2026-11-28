@@ -1,0 +1,399 @@
+% Capítulo 25, sección 25.2 La función de partición molecular (traducción al español, 2026-11-24; de book/src/ch25_02.tex, commit 0130b9a0).
+% Cada número viene de compute/ch25/ch25_02.py a través de \val{s252-...}, con el punto decimal del inglés.
+% Las ecuaciones largas van en líneas alineadas para que se reacomoden a 320 px.
+\section{La función de partición molecular}\label{sec-ch25-partition}
+\keyidea{La función de partición $q$, la suma de los factores de Boltzmann de una molécula, cuenta los
+estados a los que la molécula accede efectivamente; con las energías medidas desde el nivel más bajo,
+crece desde la degeneración del nivel fundamental hacia el número total de estados a medida que
+aumenta $T$.}
+En el modelo armónico, toda molécula diatómica tiene una escalera infinita de niveles vibracionales,
+pero a temperatura ambiente solo usa los peldaños inferiores, y cuántos usa depende de la molécula.
+Como vimos en la sección~\ref{sec-ch15-oscillator}, el yodo es la única molécula de la
+tabla~\ref{tab-ch15-osc-molecules} cuyo escalón vibracional se acerca a $k_\mathrm{B}T$. Contar los
+estados que cada molécula usa efectivamente convierte esa comparación en un solo número por
+molécula. A \SI{\val{s252-Troom}}{\kelvin}, ese número vale \val{s252-qe-n2-q} para el nitrógeno.
+Todas las moléculas de nitrógeno salvo aproximadamente una de cada \val{s252-n2-one-in} se encuentran
+en el nivel más bajo, $v=0$, tal como afirmaba del aire la apertura del capítulo. Para el yodo, el
+número es \val{s252-qe-i2-q}, aproximadamente un estado y medio. Solo el \val{s252-i2-v0-pct}\,\% de
+sus moléculas está en $v=0$, y el \val{s252-i2-up-pct}\,\% restante se reparte entre los niveles
+superiores.
+
+Ese número es la función de partición. En la sección~\ref{sec-ch25-boltzmann} encontramos que las
+poblaciones de los estados de una molécula disminuyen exponencialmente con su energía y que una sola
+suma sobre todos los estados las convierte en fracciones. Esta suma cuenta los estados que están al
+alcance y, con las energías medidas desde el nivel más bajo, crece desde la degeneración de ese nivel
+hacia el número total de estados a medida que sube la temperatura. Para los dos movimientos cuyos
+niveles están muy separados, el de los electrones de un átomo o de una molécula y la vibración de un
+enlace, es una suma corta de unos pocos términos.
+
+\subsection{La suma que normaliza las poblaciones}
+
+La fracción de moléculas en un estado es su factor de Boltzmann\index{factor de Boltzmann} dividido
+por la suma de los factores de Boltzmann de todos los estados, y esa suma es la función de partición.
+En la distribución de Boltzmann de la sección~\ref{sec-ch25-boltzmann}, la población de un estado de
+energía $\varepsilon$ es proporcional a $\mathrm{e}^{-\beta\varepsilon}$, donde
+$\beta=1/(k_\mathrm{B}T)$. El total recorre todos los estados de la molécula, con un término por
+estado:
+\[
+  q=\sum_\text{estados}\mathrm{e}^{-\beta\varepsilon}.
+\]
+Esta suma es la \term{función de partición} o, con su nombre completo, la \term{función de partición
+molecular}, porque recorre los estados de una sola molécula. Es un número puro, ya que
+$\beta\varepsilon$ es una energía dividida por una energía.
+
+Los estados de igual energía aportan términos iguales, por lo que la suma es más corta si se escribe
+sobre los niveles. Un nivel $i$ formado por $g_i$ estados, su degeneración
+(sección~\ref{sec-ch15-tunneling}), aporta $g_i$ términos idénticos, y
+\begin{eqchain}
+  q&=\sum_{i=0}^{\infty}g_i\,\mathrm{e}^{-\beta\varepsilon_i}\eqbreak
+  &=g_0\,\mathrm{e}^{-\beta\varepsilon_0}+g_1\,\mathrm{e}^{-\beta\varepsilon_1}+\cdots,
+  \label{eq-ch25-par-q}
+\end{eqchain}
+donde $\varepsilon_i$ es la energía del nivel $i$ y los niveles se numeran hacia arriba a partir del
+más bajo, $i=0$. Cada nivel contiene ahora la fracción
+\begin{equation}
+  \frac{N_i}{N}=\frac{g_i\,\mathrm{e}^{-\beta\varepsilon_i}}{q},
+  \label{eq-ch25-par-pop}
+\end{equation}
+donde $N_i$ es el número de moléculas en el nivel $i$ y $N$, el número en todos los niveles. Las
+fracciones suman 1, porque los numeradores sumados sobre todos los niveles dan el propio $q$.
+
+Al dividir la ecuación~\ref{eq-ch25-par-pop} del nivel $i$ por la misma ecuación del nivel $j$, $q$ se
+cancela y se obtiene de nuevo el cociente de la sección~\ref{sec-ch25-boltzmann},
+$(g_i/g_j)\,\mathrm{e}^{-\beta(\varepsilon_i-\varepsilon_j)}$, el cociente de poblaciones de la
+ecuación~\ref{eq-ch22-lig-pop}. Un cociente nos dice cuánto más poblado está un nivel que otro, pero
+no si alguno de ellos contiene la mayoría de las moléculas. Esa respuesta requiere la fracción de
+cada nivel y, con ella, $q$. Por eso un solo número como \val{s252-qe-n2-q} podía representar toda la
+escalera vibracional del nitrógeno en el párrafo inicial.
+
+\subsection{Cuántos estados están al alcance}
+
+El valor de $q$ depende de dónde esté el cero de energía, y lo situamos en el nivel más bajo, de
+manera que $\varepsilon_0=0$ y el primer término de la ecuación~\ref{eq-ch25-par-q} es $g_0$. Cada
+uno de los demás términos es entonces una degeneración multiplicada por un factor de Boltzmann menor
+que 1. Cuánto menor es depende de cómo se compara la energía del nivel con $k_\mathrm{B}T$.
+
+\begin{mathnote}
+Con $x=\varepsilon/(k_\mathrm{B}T)$, la energía de un estado en unidades de la energía térmica, su
+factor de Boltzmann es $\mathrm{e}^{-x}$. Para $x\gg1$, el factor es diminuto,
+$\mathrm{e}^{-\val{s252-mn-xa}}=\val{s252-mn-ea-m}\times10^{\val{s252-mn-ea-e}}$, así que un estado
+situado \val{s252-mn-xa} veces $k_\mathrm{B}T$ por encima del más bajo no aporta casi nada a $q$. Para
+$x\ll1$, la ecuación~\ref{eq-ch00-est-exp} con $-x$ en lugar de $x$ da $\mathrm{e}^{-x}\approx1-x$,
+un valor cercano a 1; $\mathrm{e}^{-\val{s252-mn-xb}}=\val{s252-mn-eb}$, frente a
+$1-x=\val{s252-mn-lb}$.
+\end{mathnote}
+
+Con estos dos comportamientos del factor de Boltzmann, los límites de $q$ a temperatura baja y alta se
+deducen de inmediato. Cuando $T$ desciende hacia cero, $x$ crece sin límite para cada nivel por encima
+del más bajo, todos esos términos se anulan y $q\to g_0$. Una molécula con un único estado más bajo
+tiene entonces $q=1$, pues solo hay un estado en el que puede estar. Cuando $T$ crece sin límite, $x$
+tiende a cero para cada nivel, cada término se acerca a su degeneración $g_i$ y $q$ se acerca al
+número total de estados. Para un átomo con dos niveles, ese total es finito, $g_0+g_1$. Para una
+escalera de niveles que nunca termina, es infinito, por lo que $q$ sigue creciendo con la temperatura. A
+toda temperatura, $q$ vale como mínimo $g_0$, porque ningún término es negativo.
+
+El cero de energía es una elección, y moverlo cambia $q$, pero no cambia ninguna fracción. Desplazar
+todas las energías en un mismo valor multiplica cada término de la ecuación~\ref{eq-ch25-par-q} por un
+factor común, que luego se cancela entre el numerador y el denominador de la
+ecuación~\ref{eq-ch25-par-pop} (en \ref{prc-ch25-par-zero} se comprueba para el yodo). Sin embargo,
+solo con el cero en el nivel más bajo parte $q$ de $g_0$ y puede leerse como un recuento.
+
+Entre los dos límites, los términos de $q$ se ordenan según cómo se compara cada nivel con
+$k_\mathrm{B}T$. Los niveles muy por debajo de $k_\mathrm{B}T$ aportan casi toda su degeneración; los
+que están muy por encima, casi nada, y los pocos niveles cercanos a $k_\mathrm{B}T$ aportan una parte
+de su degeneración. La función de partición es, por lo tanto, el número de estados a los que la
+molécula puede acceder efectivamente a la temperatura $T$.
+
+La palabra “efectivamente” tiene en esta lectura un significado preciso, que se deduce de la fracción
+del nivel más bajo. Con el cero en el nivel más bajo, la ecuación~\ref{eq-ch25-par-pop} asigna a cada
+estado de ese nivel la fracción $1/q$ de las moléculas. Así, $q$ es el número de estados que
+contendrían todas las moléculas si cada estado estuviera tan poblado como los del nivel más bajo. Para
+la vibración del yodo a \SI{\val{s252-Troom}}{\kelvin}, $q=\val{s252-qe-i2-q}$, de modo que su único
+estado más bajo contiene la fracción $1/\val{s252-qe-i2-q}$ de las moléculas, el
+\val{s252-i2-v0-pct}\,\% del párrafo inicial.
+
+Donde los niveles están muy juntos, como ocurre en el movimiento de una molécula entera a través de su
+recipiente, hay muchísimos estados al alcance y $q$ es grande (sección~\ref{sec-ch25-transrot}). Aquí
+tratamos el caso opuesto: niveles tan separados que la suma solo tiene unos pocos términos que
+importan. Entonces $q$ no se aleja más de unas pocas unidades de $g_0$, y cada término puede
+examinarse por separado.
+
+\subsection{Dos niveles: el átomo de cloro}
+
+Un átomo de cloro muestra el caso real más sencillo: dos niveles lo bastante próximos para que una
+llama lleve muchos átomos al superior. Su configuración fundamental termina en $3\mathrm{p}^5$, a un
+electrón de completar una subcapa, y da el término ${}^{2}\mathrm{P}$ (sección~\ref{sec-ch18-terms}).
+El acoplamiento espín-órbita desdobla este término en dos niveles, ${}^{2}\mathrm{P}_{3/2}$ abajo y
+${}^{2}\mathrm{P}_{1/2}$, medido a $\val{s252-cl-wn}\ \mathrm{cm^{-1}}$ por encima de él. Aquí $J$ es
+el número cuántico del momento angular total del átomo, el de la sección~\ref{sec-ch18-terms}, y no
+el número cuántico rotacional de una molécula. Cada nivel consta de $2J+1$ estados, por lo que el nivel
+inferior tiene $g_0=\val{s252-cl-g0}$ y el superior, $g_1=\val{s252-cl-g1}$.
+
+Con dos niveles únicamente, la suma de la ecuación~\ref{eq-ch25-par-q} tiene solo dos términos.
+Medido desde el nivel inferior, el superior está a $\Delta\varepsilon=hc\tilde\nu$, donde $\tilde\nu$
+es el número de onda de la separación, y
+\begin{equation}
+  q_\mathrm{E}=g_0+g_1\,\mathrm{e}^{-\Delta\varepsilon/k_\mathrm{B}T}.
+  \label{eq-ch25-par-two}
+\end{equation}
+Como estos son niveles de los electrones del átomo, este $q_\mathrm{E}$ es su \term{función de
+partición electrónica}. Sube desde \val{s252-cl-g0} a baja temperatura hacia \val{s252-cl-gsum}
+(figura~\ref{fig-ch25-par-two}a). Expresada como temperatura, la separación es
+$\Delta\varepsilon/k_\mathrm{B}=\SI{\val{s252-cl-th}}{\kelvin}$. La función de partición alcanza el
+punto medio, \val{s252-cl-mid}, cuando el segundo término vale 1, es decir, cuando el factor de
+Boltzmann es $\frac{1}{2}$. Entonces $\Delta\varepsilon/(k_\mathrm{B}T)=\ln2$, y
+$T=\SI{\val{s252-cl-th}}{\kelvin}/\val{s252-ln2}=\SI{\val{s252-fig1-thalf}}{\kelvin}$.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch25_02_two}{\val{s252-fig1-alt}}{\val{s252-fig1-long}}
+  \caption{La función de partición de un átomo de cloro sube desde la degeneración de su nivel
+  fundamental hacia su número total de estados, y la fracción de átomos en el nivel superior nunca
+  supera un tercio. (a) La curva es la función de partición electrónica $q_\mathrm{E}$ de la
+  ecuación~\ref{eq-ch25-par-two} en función de la temperatura. Las líneas discontinuas son sus límites a
+  baja y a alta temperatura, \val{s252-cl-g0} y \val{s252-cl-gsum}. (b) La curva es el porcentaje de
+  átomos en el nivel superior ${}^{2}\mathrm{P}_{1/2}$, y la línea discontinua, el techo de un tercio.
+  La temperatura ambiente y una temperatura de llama medida están marcadas con puntos y líneas
+  punteadas. Las curvas se calcularon a partir de las energías medidas de los niveles. El intervalo de
+  temperaturas se eligió para mostrar ambos límites.}
+  \label{fig-ch25-par-two}
+\end{figure}
+
+La fracción de átomos en el nivel superior, la ecuación~\ref{eq-ch25-par-pop} con $i=1$, es
+$g_1\mathrm{e}^{-\Delta\varepsilon/(k_\mathrm{B}T)}/q_\mathrm{E}$. Cuando el factor de Boltzmann se
+acerca a 1 a alta temperatura, esa fracción se acerca a $g_1/(g_0+g_1)=\val{s252-cl-ceil}$, un tercio,
+y nunca supera ese valor (figura~\ref{fig-ch25-par-two}b). Ninguna temperatura lleva al nivel superior una
+fracción de los átomos mayor que su fracción de los estados. Como el nivel superior del cloro tiene
+menos estados que el inferior, calentar nunca lo convierte en el más poblado, y la inversión de
+población que necesita un láser (sección~\ref{sec-ch23-lasers}) requiere otra manera de alimentar el
+nivel superior. Incluso cuando un nivel superior tiene más estados que el inferior, calentar nunca
+invierte la población por estado, porque
+$(N_1/g_1)/(N_0/g_0)=\mathrm{e}^{-\Delta\varepsilon/(k_\mathrm{B}T)}$ se mantiene por debajo de 1.
+
+\begin{example}{Átomos de cloro a temperatura ambiente y en una llama}\label{ex-ch25-par-chlorine}¿Qué
+fracción de los átomos de cloro está en el nivel superior de la estructura fina a
+\SI{\val{s252-Troom}}{\kelvin} y en una llama de metano y aire a \SI{\val{s252-Tflame}}{\kelvin}, una
+temperatura medida sobre un quemador plano, y cuánto vale $q_\mathrm{E}$ en cada caso? La separación
+es $\val{s252-cl-wn5}\ \mathrm{cm^{-1}}$, y las degeneraciones son $g_0=\val{s252-cl-g0}$ y
+$g_1=\val{s252-cl-g1}$.
+
+\step{Método} La separación en joules es $\Delta\varepsilon=hc\tilde\nu$, con $c$ en centímetros por
+segundo. Al dividirla por $k_\mathrm{B}T$ se obtiene $x$, y la ecuación~\ref{eq-ch25-par-two} da
+$q_\mathrm{E}=g_0+g_1\mathrm{e}^{-x}$. La fracción en el nivel superior es
+$g_1\mathrm{e}^{-x}/q_\mathrm{E}$.
+
+\step{Resolución} La separación es
+\begin{align*}
+  \Delta\varepsilon&=(\val{s252-h-m}\times10^{-34}\ \mathrm{J\,s})\\
+  &\quad\times(\val{s252-c-m}\times10^{10}\ \mathrm{cm\,s^{-1}})\\
+  &\quad\times(\val{s252-cl-wn5}\ \mathrm{cm^{-1}})\\
+  &=\val{s252-ex-de-m}\times10^{\val{s252-ex-de-e}}\ \mathrm{J}.
+\end{align*}
+A \SI{\val{s252-Troom}}{\kelvin}, se tiene
+$k_\mathrm{B}T=\val{s252-kT-m}\times10^{\val{s252-kT-e}}\ \mathrm{J}$, así que $x=\val{s252-ex-xr}$ y
+$\mathrm{e}^{-x}=\val{s252-ex-yr}$. Entonces
+$q_\mathrm{E}=\val{s252-cl-g0}+\val{s252-cl-g1}\times\val{s252-ex-yr}$ ${}=\val{s252-ex-qr}$, y el
+nivel superior contiene la fracción $\val{s252-ex-gyr}/\val{s252-ex-qr}$, es decir, el
+\val{s252-ex-fr}\,\% de los átomos.
+
+En la llama, la energía térmica es mayor en proporción a la temperatura,
+$k_\mathrm{B}T=\val{s252-kTf-m}\times10^{\val{s252-kTf-e}}\ \mathrm{J}$, así que $x=\val{s252-ex-xf}$
+y $\mathrm{e}^{-x}=\val{s252-ex-yf}$. Entonces
+$q_\mathrm{E}=\val{s252-cl-g0}+\val{s252-cl-g1}\times\val{s252-ex-yf}$ ${}=\val{s252-ex-qf}$, y el
+nivel superior contiene la fracción $\val{s252-ex-gyf}/\val{s252-ex-qf}$, es decir, el
+\val{s252-ex-ff}\,\% de los átomos.
+
+A temperatura ambiente, los átomos de cloro están casi todos en el nivel inferior, y $q_\mathrm{E}$
+apenas supera la degeneración de ese nivel. En la llama, uno de cada cinco átomos está en el nivel
+superior. Aun así, la fracción se mantiene por debajo de un tercio, porque las degeneraciones fijan el
+techo. Con \val{s252-cl-g0-w} estados abajo y \val{s252-cl-g1-w} arriba, no más de \val{s252-cl-g1-w}
+de cada \val{s252-cl-gsum-w} átomos pueden estar en el nivel superior, y a
+\SI{\val{s252-Tflame}}{\kelvin} la fracción ha alcanzado el \val{s252-ex-share}\,\% de ese techo.
+
+\vspace{4pt}
+\step{Ahora usted} La curva de energía potencial del estado a del $\mathrm{O_2}$ tiene su mínimo
+$\val{s252-yt-wn}\ \mathrm{cm^{-1}}$ por encima del mínimo del nivel fundamental X, que tiene
+\val{s252-o2-gx-w} estados, mientras que el nivel a tiene \val{s252-o2-ga-w}. Tomando ese valor como
+la separación y contando solo estos dos niveles electrónicos, ¿qué fracción de las moléculas de
+$\mathrm{O_2}$ está en el estado a en la misma llama? [Resultado: \val{s252-yt-f}\,\%]
+\end{example}
+
+\subsection{Estados electrónicos}
+
+Para la mayoría de las moléculas, la función de partición electrónica es la degeneración del estado
+fundamental, porque el primer estado excitado está demasiado alto para contribuir. Los estados
+electrónicos excitados suelen estar varios electronvoltios por encima del fundamental, mientras que
+$k_\mathrm{B}T$ a \SI{\val{s252-Troom}}{\kelvin} vale \SI{\val{s252-kT-ev}}{\electronvolt}, o
+\SI{\val{s252-kT-mev}}{\milli\electronvolt}. Incluso en el átomo de cloro, cuya separación de
+estructura fina es pequeña, la configuración siguiente empieza
+\SI{\val{s252-cl-4s-ev}}{\electronvolt} por encima. Por la “Nota de matemáticas”, un nivel situado
+cientos de veces $k_\mathrm{B}T$ por encima del estado fundamental no añade nada medible a
+$q_\mathrm{E}$. Una molécula con todos sus electrones apareados, como el nitrógeno, tiene un estado
+fundamental de espín total cero; cuando ese estado fundamental es además un estado $\Sigma$, es no
+degenerado y $q_\mathrm{E}=1$.
+
+El oxígeno pone a prueba la regla, porque su nivel fundamental no es un único estado. El nivel
+X~${}^{3}\Sigma_\mathrm{g}^{-}$ tiene dos electrones desapareados con espines paralelos
+(sección~\ref{sec-ch19-diatomics}), un triplete de multiplicidad $2S+1=\val{s252-o2-gx}$
+(sección~\ref{sec-ch18-terms}). Consta de \val{s252-o2-gx-w} estados de igual energía y aporta
+\val{s252-o2-gx} a $q_\mathrm{E}$.
+
+El nivel siguiente, a~${}^{1}\Delta_\mathrm{g}$, consta de \val{s252-o2-ga-w} estados, porque el
+movimiento orbital de sus electrones alrededor del eje puede darse en cualquiera de los dos sentidos
+(sección~\ref{sec-ch23-transitions}). Está \SI{\val{s252-o2-a-ev}}{\electronvolt} por encima,
+\val{s252-o2-xa} veces $k_\mathrm{B}T$ a temperatura ambiente. Su factor de Boltzmann es
+$\mathrm{e}^{-\val{s252-o2-xa}}$ ${}=\val{s252-o2-fa-m}\times10^{\val{s252-o2-fa-e}}$, y su término en
+$q_\mathrm{E}$, el doble de ese factor, vale aproximadamente
+$\val{s252-o2-term-m}\times10^{\val{s252-o2-term-e}}$. Por lo tanto, la función de partición
+electrónica del oxígeno a temperatura ambiente es \val{s252-o2-gx} más una corrección muy inferior a
+lo que puede medirse, y la población del nivel a es despreciable.
+
+Las excepciones son las especies con un nivel a unas pocas veces $k_\mathrm{B}T$ del estado
+fundamental. El monóxido de nitrógeno es una de esas moléculas, y el átomo de cloro del apartado
+anterior pertenece al mismo grupo. Para ellas, $q_\mathrm{E}$ cambia con la temperatura, como mostró
+la figura~\ref{fig-ch25-par-two}.
+
+\subsection{Una escalera de escalones iguales: la vibración}
+
+Los niveles de un oscilador armónico, contados desde $v=0$, forman una escalera de escalones iguales,
+y su función de partición es una serie geométrica. Los niveles del oscilador están en
+$(v+\frac{1}{2})h\nu$ (ec.~\ref{eq-ch15-osc-energy}), con $h\nu=hc\tilde\nu_\mathrm{e}$ para una
+molécula cuyo número de onda armónico es $\tilde\nu_\mathrm{e}$ (sección~\ref{sec-ch22-vibration}).
+Con el cero de energía en el nivel más bajo, la energía del punto cero $\frac{1}{2}h\nu$ desaparece de
+$q$, y el nivel $v$ está en $\varepsilon_v=vhc\tilde\nu_\mathrm{e}$. Cada nivel de la vibración de una
+molécula diatómica tiene un único estado. El tamaño de un escalón, expresado como temperatura, define
+la \term{temperatura característica vibracional} (también temperatura vibracional),
+\begin{equation}
+  \Theta_\mathrm{V}=\frac{hc\tilde\nu_\mathrm{e}}{k_\mathrm{B}},
+  \label{eq-ch25-par-thetav}
+\end{equation}
+que desempeña el papel que la temperatura de Einstein $\Theta_\mathrm{E}$ desempeñaba para un sólido
+(sección~\ref{sec-ch13-discrete}). La combinación $hc/k_\mathrm{B}$ vale
+\SI{\val{s252-c2}}{\kelvin\centi\metre}; la damos aquí con seis cifras porque queremos
+$\Theta_\mathrm{V}$ con cuatro. Con $x=\Theta_\mathrm{V}/T$, el factor de Boltzmann del nivel $v$ es
+$\mathrm{e}^{-vx}=(\mathrm{e}^{-x})^v$, por la regla de la potencia de una potencia
+(sección~\ref{sec-ch00-calculus}). La suma de la ecuación~\ref{eq-ch25-par-q} se convierte entonces en
+$q=1+\mathrm{e}^{-x}+\mathrm{e}^{-2x}+\cdots$, una suma en la que cada término es $\mathrm{e}^{-x}$
+veces el anterior.
+
+\begin{mathnote}
+Una serie geométrica $S=1+y+y^2+\cdots$ con $0<y<1$ tiene una suma finita. Al multiplicarla por $y$
+se obtiene $yS=y+y^2+y^3+\cdots$, la misma serie sin su primer término, así que $S-yS=1$ y
+$S=1/(1-y)$.
+\end{mathnote}
+
+Con $y=\mathrm{e}^{-x}$, la suma es la \term{función de partición vibracional},
+\begin{equation}
+  q_\mathrm{V}=\frac{1}{1-\mathrm{e}^{-\Theta_\mathrm{V}/T}},
+  \label{eq-ch25-par-vib}
+\end{equation}
+la suma que \ref{chl-ch13-pho-mean} usó para la energía media del oscilador
+(ec.~\ref{eq-ch13-pho-mean}), ahora con un nombre. Por la ecuación~\ref{eq-ch25-par-pop}, el nivel $v$
+contiene la fracción $(1-\mathrm{e}^{-x})\,\mathrm{e}^{-vx}$, de modo que las poblaciones disminuyen de
+cada nivel al siguiente, multiplicándose por el mismo factor $\mathrm{e}^{-x}$. Para
+$T\ll\Theta_\mathrm{V}$, el factor es diminuto y $q_\mathrm{V}\to1$. Para $T\gg\Theta_\mathrm{V}$, la
+“Nota de matemáticas” sobre $\mathrm{e}^{-x}$ da $1-\mathrm{e}^{-x}\approx x$, de modo que
+$q_\mathrm{V}\approx T/\Theta_\mathrm{V}$, el número de escalones de tamaño $k_\mathrm{B}\Theta_\mathrm{V}$
+que caben en $k_\mathrm{B}T$. Como la fracción de $v=0$ es $1-\mathrm{e}^{-x}$, la fracción de
+moléculas por encima del nivel más bajo es el propio $\mathrm{e}^{-x}$, el factor de Boltzmann de un
+solo escalón.
+
+\begin{quick}
+Para el $\mathrm{N_2}$, $\Theta_\mathrm{V}=\SI{\val{s252-qe-n2-th}}{\kelvin}$, así que a
+\SI{\val{s252-Troom}}{\kelvin} se tiene $x=\val{s252-qe-n2-x}$,
+$\mathrm{e}^{-x}=\val{s252-qe-n2-y-m}\times10^{\val{s252-qe-n2-y-e}}$ y
+$q_\mathrm{V}=\val{s252-qe-n2-q}$. Para el $\mathrm{I_2}$,
+$\Theta_\mathrm{V}=\SI{\val{s252-qe-i2-th}}{\kelvin}$, así que $x=\val{s252-qe-i2-x}$,
+$\mathrm{e}^{-x}=\val{s252-qe-i2-y}$ y $q_\mathrm{V}=1/(1-\val{s252-qe-i2-y})=\val{s252-qe-i2-q}$.
+\end{quick}
+
+Estos son los dos números del párrafo inicial, y los valores de $x$ son los cocientes
+$h\nu/(k_\mathrm{B}T)$ de la tabla~\ref{tab-ch15-osc-molecules}, dados aquí con más cifras porque
+queremos $q_\mathrm{V}$ con cuatro. El nitrógeno, cuya $\Theta_\mathrm{V}$ es \val{s252-qe-n2-x} veces
+la temperatura, está de lleno en el límite de baja temperatura. El yodo, con $T$ justo por debajo de
+$\Theta_\mathrm{V}$, está entre los dos límites, y las poblaciones muestran la diferencia
+(figura~\ref{fig-ch25-par-ladder}). En el yodo, las barras disminuyen de cada nivel al siguiente,
+multiplicándose por el factor \val{s252-qe-i2-y}, mientras que en el nitrógeno todo lo que está por
+encima de $v=0$ es demasiado pequeño para dibujarlo. Cuanto mayor es la frecuencia vibracional de una
+molécula, menos niveles usa a una temperatura dada.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch25_02_ladder}{\val{s252-fig2-alt}}{\val{s252-fig2-long}}
+  \caption{Una frecuencia vibracional baja reparte las moléculas entre muchos niveles. Las barras dan la
+  fracción de moléculas en cada nivel vibracional $v$ a \SI{\val{s252-Troom}}{\kelvin}, con la misma
+  escala vertical. El panel (a) es el nitrógeno, con
+  $\Theta_\mathrm{V}=\SI{\val{s252-qe-n2-th}}{\kelvin}$. Su barra en $v=1$ solo contiene
+  $\val{s252-qe-n2-y-m}\times10^{\val{s252-qe-n2-y-e}}$ y es demasiado corta para verse. El panel (b) es
+  el yodo, con $\Theta_\mathrm{V}=\SI{\val{s252-qe-i2-th}}{\kelvin}$. Las fracciones se calcularon para
+  osciladores armónicos a partir de los números de onda armónicos medidos.}
+  \label{fig-ch25-par-ladder}
+\end{figure}
+
+La misma comparación para siete moléculas, a temperatura ambiente y en la llama del
+ejemplo~\ref{ex-ch25-par-chlorine}, llena la tabla~\ref{tab-ch25-par-thetav}. A temperatura ambiente,
+solo los tres halógenos tienen una $q_\mathrm{V}$ claramente mayor que 1, desde \val{s252-tab-f2-qr}
+para el flúor hasta \val{s252-tab-i2-qr} para el yodo, y en el cloro el \val{s252-tab-cl2-pct}\,\% de
+las moléculas ha salido de $v=0$. A \SI{\val{s252-Tflame}}{\kelvin}, las siete moléculas tienen una
+fracción apreciable por encima de $v=0$. El yodo, que está ahora a \val{s252-tab-i2-hiT} veces su
+$\Theta_\mathrm{V}$, tiene $q_\mathrm{V}=\val{s252-tab-i2-qf}$, aproximadamente media unidad por encima
+de la estimación de alta temperatura, $T/\Theta_\mathrm{V}=\val{s252-tab-i2-hiT}$. Estos valores
+tratan cada enlace como armónico. En una molécula real, los escalones se acortan a medida que aumenta
+$v$ (ec.~\ref{eq-ch22-vib-anh}), lo que añade un poco a $q_\mathrm{V}$ a alta temperatura. Para el
+nitrógeno a \SI{\val{s252-Tflame}}{\kelvin}, los niveles anarmónicos dan \val{s252-anh-n2}, frente al
+valor armónico \val{s252-tab-n2-qf}.
+
+\begin{table}[!tb]
+  \centering
+  \caption{A \SI{\val{s252-Troom}}{\kelvin}, solo los halógenos, sobre todo el yodo, usan
+  apreciablemente más de un estado vibracional, mientras que en una llama todas estas moléculas tienen
+  una fracción apreciable en sus niveles excitados. La tabla da el número de onda armónico
+  $\tilde\nu_\mathrm{e}$ medido y la temperatura característica vibracional $\Theta_\mathrm{V}$. También
+  da la función de partición vibracional $q_\mathrm{V}$ a temperatura ambiente y a una temperatura de
+  llama medida. Los cocientes $\Theta_\mathrm{V}/T$ a temperatura ambiente coinciden con los de la
+  tabla~\ref{tab-ch15-osc-molecules} para las moléculas que aparecen en ambas tablas.}
+  \label{tab-ch25-par-thetav}
+  \tablefont
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    Molécula & $\tilde\nu_\mathrm{e}/\mathrm{cm^{-1}}$ & $\Theta_\mathrm{V}$/K
+      & $q_\mathrm{V}$ a \SI{\val{s252-Troom}}{\kelvin} & $q_\mathrm{V}$ a \SI{\val{s252-Tflame}}{\kelvin}\\
+    \midrule
+    HF & \val{s252-tab-hf-wn} & \val{s252-tab-hf-th} & \val{s252-tab-hf-qr} & \val{s252-tab-hf-qf}\\
+    HCl & \val{s252-tab-hcl-wn} & \val{s252-tab-hcl-th} & \val{s252-tab-hcl-qr} & \val{s252-tab-hcl-qf}\\
+    N$_2$ & \val{s252-tab-n2-wn} & \val{s252-tab-n2-th} & \val{s252-tab-n2-qr} & \val{s252-tab-n2-qf}\\
+    CO & \val{s252-tab-co-wn} & \val{s252-tab-co-th} & \val{s252-tab-co-qr} & \val{s252-tab-co-qf}\\
+    F$_2$ & \val{s252-tab-f2-wn} & \val{s252-tab-f2-th} & \val{s252-tab-f2-qr} & \val{s252-tab-f2-qf}\\
+    Cl$_2$ & \val{s252-tab-cl2-wn} & \val{s252-tab-cl2-th} & \val{s252-tab-cl2-qr} & \val{s252-tab-cl2-qf}\\
+    I$_2$ & \val{s252-tab-i2-wn} & \val{s252-tab-i2-th} & \val{s252-tab-i2-qr} & \val{s252-tab-i2-qf}\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{Calculado para osciladores armónicos con las ecuaciones~\ref{eq-ch25-par-thetav}
+  y~\ref{eq-ch25-par-vib}; la forma isotópica más abundante de cada molécula.}
+\end{table}
+
+Una molécula poliatómica vibra en varios modos normales, y en la imagen armónica de la
+sección~\ref{sec-ch22-normalmodes} los modos son independientes. Un estado de la molécula es entonces
+una elección de nivel para cada modo, y su energía es la suma de las energías de los modos. Su factor
+de Boltzmann es el producto de un factor por modo. Para dos modos con los factores $y_1$ e $y_2$ de un
+escalón, desarrollar el producto $(1+y_1+y_1^2+\cdots)(1+y_2+y_2^2+\cdots)$ da un término
+$y_1^{v_1}y_2^{v_2}$ por cada elección de los niveles $v_1$ y $v_2$ (la regla de la multiplicación de
+la sección~\ref{sec-ch04-spontaneous}), y ese término es el factor de Boltzmann de esa elección, así
+que la suma sobre todas las elecciones es el producto de las sumas. La función de partición
+vibracional de una molécula poliatómica es, por lo tanto, el producto de un factor
+$1/(1-\mathrm{e}^{-\Theta_\mathrm{V}/T})$ por cada modo normal (la ecuación~\ref{eq-ch22-nor-count}
+da su número para una molécula no lineal; una lineal tiene uno más, sección~\ref{sec-ch22-normalmodes}).
+El agua tiene \val{s252-h2o-n} modos, e incluso el más bajo, la flexión, con su fundamental medida en
+$\val{s252-h2o-bend}\ \mathrm{cm^{-1}}$, da un factor de solo \val{s252-h2o-fbend} a
+\SI{\val{s252-Troom}}{\kelvin}. Por eso el vapor de agua, como el nitrógeno, está casi por completo en
+su estado vibracional fundamental, con $q_\mathrm{V}=\val{s252-h2o-q}$. Un modo doblemente degenerado,
+como la flexión del dióxido de carbono, aporta su factor dos veces (\ref{prc-ch25-par-co2}).
+
+\begin{misconception}
+\textit{Algunos estudiantes esperan que la función de partición cuente todos los estados que tiene
+una molécula.} La función de partición pondera cada estado con su factor de Boltzmann, por lo que los
+estados muy por encima de $k_\mathrm{B}T$ no añaden casi nada, y cambia con la temperatura. La
+escalera armónica del nitrógeno tiene infinitos estados, y sin embargo a temperatura ambiente su
+$q_\mathrm{V}$ es \val{s252-qe-n2-q}, apenas mayor que 1. El número total de estados es solo el límite
+al que se acerca $q$ cuando la temperatura crece sin cota.
+\end{misconception}

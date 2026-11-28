@@ -1,0 +1,443 @@
+% Kapitel 06, Abschnitt 6.4 Tropfen, Blasen und kapillarer Anstieg (deutsche Übersetzung, 2026-11-22; aus book/src/ch06_04.tex, commit 976908b).
+% Jede Zahl kommt über \val{s64-...} aus compute/ch06/ch06_04.py.
+\section{Tropfen, Blasen und kapillarer Anstieg}\label{sec-ch06-surfaces}
+\keyidea{Jede Grenzfläche zwischen zwei Phasen kostet freie Enthalpie; das erhöht den Druck in kleinen
+Tropfen, hebt Wasser in engen Röhren an und zwingt eine neue Phase, bei ihrer Bildung eine Barriere zu
+überwinden.}
+Das Wasser in einem Regentropfen mit dem Radius \SI{\val{s64-lap-r1}}{\milli\metre} steht unter einem
+Druck, der \SI{\val{s64-lap-dp1}}{\kilo\pascal} über dem der umgebenden Luft liegt, und in einem
+Tropfen mit dem Radius \SI{\val{s64-lap-r3}}{\nano\metre} erreicht der Unterschied
+$\val{s64-lap-dp3}\ \mathrm{bar}$. Beide Überdrücke stammen von der Oberfläche des Tropfens. Die
+Phasendiagramme der Abschnitte~\ref{sec-ch06-diagrams} bis~\ref{sec-ch06-boundaries} lassen die Oberfläche
+außer Acht, weil sie jede Phase als großen Körper mit ebener Grenzfläche behandeln. Für ein Becherglas mit
+Wasser ist diese Behandlung genau, aber bei kleinen Tropfen, engen Röhren und neu gebildeten Blasen ist
+die Oberfläche ebenso wichtig wie das Innere der Phase. Die Oberfläche erklärt auch, warum Wolken, Eis
+und Dampfblasen nicht in dem Augenblick erscheinen, in dem das Phasendiagramm sie zulässt, sondern
+einen Anstoß brauchen.
+
+\subsection{Oberflächenspannung}
+
+Die Moleküle einer Flüssigkeit ziehen einander an, wie es die Potentialkurve aus
+Abschnitt~\ref{sec-ch01-real} für ein Paar von Gasmolekülen beschreibt. Ein Molekül tief im Inneren
+der Flüssigkeit ist auf allen Seiten von Nachbarn umgeben, eines an der Oberfläche hat Nachbarn nur
+neben und unter sich. Um die Oberfläche zu vergrößern, müssen Moleküle aus dem Inneren heraufgeholt
+werden, und jedes von ihnen gibt dabei einen Teil seiner Anziehung auf. Die freie Enthalpie einer
+Flüssigkeit steigt daher proportional zur neu geschaffenen Oberfläche, und bei konstanter Temperatur
+und konstantem Druck definiert der Anstieg pro Flächeneinheit die \term{Oberflächenspannung},
+\[
+  \gamma=\left(\frac{\partial G}{\partial A_\mathrm{s}}\right)_{T,p},
+\]
+wobei $A_\mathrm{s}$ der Flächeninhalt der Oberfläche ist. Gleichbedeutend ist
+$\gamma\,\mathrm{d}A_\mathrm{s}$ die reversible Arbeit, die nötig ist, um die Oberfläche um
+$\mathrm{d}A_\mathrm{s}$ zu vergrößern. Diese Arbeit ist von anderer Art als die Volumenarbeit aus
+Abschnitt~\ref{sec-ch02-work}.
+
+Die Einheit von $\gamma$ ist $\mathrm{J\,m^{-2}}$, dasselbe wie $\mathrm{N\,m^{-1}}$, weil ein Joule
+ein Newtonmeter ist. Die zweite Form beschreibt dieselbe Größe als Kraft pro Längeneinheit, und daher
+stammt der Name. Eine Flüssigkeitsoberfläche zieht an jedem Meter ihres Randes mit der Kraft
+$\gamma$ entlang der Oberfläche, und ein Film mit zwei Oberflächen zieht mit
+$2\gamma$. Dieser Zug formt einen freien Tropfen zur Kugel, der Form mit der kleinsten Oberfläche bei
+gegebenem Volumen. Werte werden meist in $\mathrm{mN\,m^{-1}}$ angegeben.
+
+Die Oberflächenspannung misst, wie stark die Moleküle einer Flüssigkeit einander festhalten; das zeigen die
+fünf Flüssigkeiten in Tabelle~\ref{tab-ch06-srf-gamma}. Hexan, dessen Moleküle einander nur
+über Dispersionskräfte anziehen, hat den niedrigsten Wert. Benzol hat einen höheren, und Wasser mit
+seinem Netzwerk aus Wasserstoffbrücken erreicht bei \SI{\val{s64-T}}{\kelvin} den Wert
+$\gamma=\SI{\val{s64-gw}}{\milli\newton\per\metre}$. Quecksilber, dessen Atome durch metallische
+Bindung zusammengehalten werden, übertrifft Wasser um den Faktor \val{s64-hg-water-ratio}. Ethanol ist
+die Ausnahme: Seine Moleküle bilden Wasserstoffbrücken, und doch liegt seine Oberflächenspannung unter
+der von Benzol. Der wahrscheinliche Grund ist, dass seine Moleküle an der Oberfläche ihre OH-Gruppen
+zur Flüssigkeit und ihre Ethylgruppen nach außen kehren, sodass die Oberfläche der eines
+Kohlenwasserstoffs ähnelt.
+
+\begin{table}[!tb]
+  \centering
+  \caption{Die Oberflächenspannung steigt mit der Stärke der Anziehung zwischen den Molekülen einer
+  Flüssigkeit. Die Tabelle nennt gemessene Oberflächenspannungen von fünf Flüssigkeiten bei
+  \SI{\val{s64-T}}{\kelvin}.}
+  \label{tab-ch06-srf-gamma}
+  \tablefont
+  \begin{tabular}{@{}lrl@{}}
+    \toprule
+    Flüssigkeit & $\gamma$/(\si{\milli\newton\per\metre}) & Vorherrschende Anziehung\\
+    \midrule
+    Hexan & \val{s64-tab-hexane} & Dispersion\\
+    Ethanol & \val{s64-tab-ethanol} & Wasserstoffbrücken, Dispersion\\
+    Benzol & \val{s64-tab-benzene} & Dispersion\\
+    Wasser & \val{s64-tab-water} & Wasserstoffbrücken\\
+    Quecksilber & \val{s64-tab-mercury} & metallische Bindung\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{Wo nötig, aus Messungen bei benachbarten Temperaturen auf \SI{\val{s64-T}}{\kelvin}
+  interpoliert.}
+\end{table}
+
+Die Oberflächenspannung sinkt mit steigender Temperatur, weil sich die Flüssigkeit und ihr Dampf
+einander angleichen. Die Flüssigkeit dehnt sich aus, während ihr Dampf dichter wird; ein Molekül, das
+an die Oberfläche wandert, gibt daher weniger auf. Für Wasser sinkt $\gamma$ von
+\SI{\val{s64-gw-tp}}{\milli\newton\per\metre} am Tripelpunkt bei \SI{\val{s64-T-tp}}{\kelvin} auf
+\SI{\val{s64-gw-373}}{\milli\newton\per\metre} bei \SI{\val{s64-T-373}}{\kelvin}; nahe
+Raumtemperatur beträgt die Abnahme etwa \SI{\val{s64-gw-slope}}{\milli\newton\per\metre} pro Kelvin. Bei der
+kritischen Temperatur, \SI{\val{s64-Tc}}{\kelvin}, werden Flüssigkeit und Dampf zu einer einzigen
+Phase (Abschnitt~\ref{sec-ch06-diagrams}), die Grenzfläche zwischen ihnen verschwindet, und $\gamma$
+geht gegen null.
+
+\subsection{Der Druck in Tropfen und Blasen}
+
+Eine gekrümmte Oberfläche, die in ihrer eigenen Ebene zieht, drückt zusammen, was sie umschließt; der Druck
+in einem Tropfen ist daher höher als außerhalb. Die Differenz, Innendruck minus Außendruck, nennen wir
+$\Delta p$. Um sie zu bestimmen, lassen wir den Radius $r$ des Tropfens um $\mathrm{d}r$ wachsen und
+vergleichen die Arbeit des Überdrucks mit den Kosten der neuen Oberfläche; dazu brauchen wir die
+Geometrie einer Kugel.
+
+\begin{mathnote}
+Eine Kugel mit dem Radius $r$ hat die Oberfläche $A_\mathrm{s}=4\pi r^2$ und das Volumen
+$V=4\pi r^3/3$. Nach der Potenzregel, die den Exponenten um eins senkt und mit dem alten Exponenten
+multipliziert, sind ihre Ableitungen nach $r$ gleich $8\pi r$ und $3\times4\pi r^2/3=4\pi r^2$; die
+konstanten Faktoren werden mitgeführt. Eine Ableitung ist die Änderung pro Einheitszuwachs von $r$;
+ein Wachstum um $\mathrm{d}r$ fügt also die Fläche $\mathrm{d}A_\mathrm{s}=8\pi r\,\mathrm{d}r$ und
+das Volumen $\mathrm{d}V=4\pi r^2\,\mathrm{d}r$ hinzu. Teilt man den Flächenzuwachs durch den Volumenzuwachs, so
+kürzen sich $\mathrm{d}r$, $4\pi$ und ein $r$ weg, und es bleibt
+$\mathrm{d}A_\mathrm{s}/\mathrm{d}V=8\pi r/(4\pi r^2)=2/r$. Daher ist
+$\mathrm{d}A_\mathrm{s}=(2/r)\,\mathrm{d}V$, und je kleiner die Kugel, desto mehr Oberfläche bringt
+jedes zusätzliche Volumen mit sich.
+\end{mathnote}
+
+\begin{derivation}{Der Druck in einem Tropfen und in einer Seifenblase}
+\label{der-ch06-srf-laplace}
+Ein kugelförmiger Tropfen mit dem Radius $r$ stehe bei konstanter Temperatur mit
+seiner Umgebung im Gleichgewicht, und seine Oberflächenspannung hänge nicht von $r$ ab. Der
+Radius wachse reversibel um $\mathrm{d}r$. Die Flüssigkeit im Inneren drückt die Oberfläche nach
+außen, die Umgebung drückt zurück; die netto verfügbare Arbeit beim Wachsen des Volumens um
+$\mathrm{d}V$ ist also $\Delta p\,\mathrm{d}V$, während die neue Fläche $\gamma\,\mathrm{d}A_\mathrm{s}$
+kostet. Im Gleichgewicht sind beide gleich, denn ein Tropfen, dem mehr Arbeit zur Verfügung stünde,
+als seine neue Oberfläche kostet, würde wachsen, und einer mit weniger würde schrumpfen,
+\[
+  \Delta p\,\mathrm{d}V=\gamma\,\mathrm{d}A_\mathrm{s}.
+\]
+Mit $\mathrm{d}A_\mathrm{s}=(2/r)\,\mathrm{d}V$ aus dem Mathe-Hinweis wird daraus
+$\Delta p\,\mathrm{d}V=(2\gamma/r)\,\mathrm{d}V$, und $\mathrm{d}V$ kürzt sich auf beiden Seiten weg,
+\[
+  \Delta p=\frac{2\gamma}{r}.
+\]
+Die Einheiten stimmen, denn $\mathrm{N\,m^{-1}}$, geteilt durch $\mathrm{m}$, ergibt
+$\mathrm{N\,m^{-2}}$, also $\mathrm{Pa}$. Dasselbe Argument gilt für eine Gasblase in einer
+Flüssigkeit, mit dem Gas im Inneren; auch die Blase hat nur eine einzige Oberfläche.
+
+Eine Seifenblase ist ein dünner Flüssigkeitsfilm mit zwei Oberflächen, einer zur Luft im Inneren und einer
+zur Außenluft. Der Film ist dünn im Vergleich zu $r$; beide Oberflächen haben daher fast den Radius
+$r$ und zusammen die Fläche $8\pi r^2$. Ein Wachstum um $\mathrm{d}r$ fügt dann
+$16\pi r\,\mathrm{d}r$ Oberfläche hinzu, doppelt so viel wie bei einem Tropfen; also ist
+$\mathrm{d}A_\mathrm{s}=(4/r)\,\mathrm{d}V$, und der Überdruck verdoppelt sich auf
+\[
+  \Delta p=\frac{4\gamma}{r}.
+\]
+\end{derivation}
+
+Den Überdruck in einem Flüssigkeitstropfen oder in einer Gasblase in einer Flüssigkeit gibt demnach die
+\term{Young-Laplace-Gleichung} an,
+\begin{equation}
+  \Delta p=\frac{2\gamma}{r},
+  \label{eq-ch06-srf-laplace}
+\end{equation}
+und $\Delta p$ heißt \term{Laplace-Druck} (Kapillardruck). Er wächst umgekehrt proportional zum Radius,
+wenn der Tropfen schrumpft. Für eine ebene Oberfläche gilt $r\to\infty$ und $\Delta p\to0$;
+deshalb brauchen die Phasendiagramme aus Abschnitt~\ref{sec-ch06-diagrams} keinen Oberflächenterm. In
+einem Wassertropfen mit dem Radius \SI{\val{s64-lap-r2}}{\micro\metre} bei \SI{\val{s64-T}}{\kelvin}
+steht die Flüssigkeit unter einem Druck, der \SI{\val{s64-lap-dp2}}{\bar} über dem der umgebenden Luft
+liegt. Eine Luftblase mit demselben Radius in Wasser hält ihre Luft auf demselben Überdruck gegenüber
+dem Wasser, weil auch sie nur eine einzige Oberfläche hat. Seife senkt die Oberflächenspannung des
+Wassers und hält einen dünnen Film lange genug zusammen, dass man eine Blase blasen kann; deren zwei
+Oberflächen verdoppeln den Überdruck.
+
+\begin{misconception}
+\textit{Eine verbreitete Vorstellung sieht die Oberfläche des Wassers als gespannte elastische Haut.}
+Eine gespannte Haut zieht umso stärker, je weiter sie gedehnt wird, weil das Material der Haut selbst
+weiter verformt wird. Eine Flüssigkeitsoberfläche zieht mit demselben $\gamma$, wie weit sie auch
+ausgedehnt wird. Neue Oberfläche besteht nicht aus gedehnten Bindungen, sondern aus Molekülen, die aus
+dem Inneren heraufgeholt werden; jeder neue Quadratmeter kostet daher dasselbe $\gamma$, gleichgültig,
+wie viel Fläche schon vorhanden ist. Eine Folge ergibt sich aus dem Ergebnis für die Seifenblase in
+Herleitung~\ref{der-ch06-srf-laplace}. Weil der Film einer größeren Blase nicht stärker zieht als der
+einer kleineren, hängt der Überdruck $4\gamma/r$ allein vom Radius ab. Verbindet man zwei Seifenblasen mit den
+Radien \SI{\val{s64-soap-r1}}{\centi\metre} und \SI{\val{s64-soap-r2}}{\centi\metre} durch ein Rohr, so
+werden sie nicht gleich groß, weil der Überdruck in der kleinen \val{s64-soap-ratio}-mal so hoch
+ist. Die Luft der kleinen Blase strömt in die große Blase, bis die kleine zu einer Kappe über dem Rohrende geschrumpft
+ist, die so flach gekrümmt ist wie die große Blase.
+\end{misconception}
+
+\subsection{Kapillarer Anstieg}
+
+Wasser in einer engen Glasröhre steigt über den Flüssigkeitsspiegel außerhalb, während Quecksilber in
+derselben Röhre unter ihn gedrückt wird (Abbildung~\ref{fig-ch06-srf-capillary}). Sowohl der
+\term{kapillare Anstieg} (Kapillaraszension) des Wassers als auch die \term{Kapillardepression} des
+Quecksilbers folgen aus der Young-Laplace-Gleichung, sobald wir wissen, wie die Flüssigkeit auf das
+Glas trifft. Der \term{Kontaktwinkel} $\theta$ (Randwinkel) ist der Winkel zwischen der Wand und der
+Flüssigkeitsoberfläche an der Stelle, an der beide sich treffen, gemessen durch die Flüssigkeit.
+Wasser breitet sich auf sauberem Glas aus, weil seine Moleküle vom Glas mindestens so stark angezogen
+werden wie voneinander, und sein Kontaktwinkel beträgt dort nahezu \SI{\val{s64-ex-thw}}{\degree}.
+Quecksilber breitet sich auf Glas nicht aus, und sein Kontaktwinkel beträgt etwa
+\SI{\val{s64-thhg}}{\degree}.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch06_04_capillary}{Schema zweier Glasröhren, die in Flüssigkeiten stehen: Wasser steigt
+  über den Spiegel außerhalb, Quecksilber wird darunter gedrückt.}{Zwei Teilbilder. In Teilbild (a)
+  steht eine senkrechte Glasröhre mit dem Radius r in einem Becherglas mit Wasser. In der Röhre steht
+  das Wasser um die Höhe h höher als außerhalb, und seine Oberfläche, der Meniskus, ist in der Mitte
+  nach unten gewölbt, zur Luft hin hohl. Der Kontaktwinkel Theta, durch das Wasser zwischen Wand und
+  Meniskus gemessen, ist klein. In Teilbild (b) steht dieselbe Röhre in einem Becherglas mit
+  Quecksilber. In der Röhre steht das Quecksilber um die Tiefe −h tiefer als außerhalb (h wird nach
+  oben gemessen und ist hier negativ). Sein Meniskus wölbt sich nach oben wie die Kuppe eines Tropfens.
+  Der Kontaktwinkel Theta, durch das Quecksilber gemessen, ist größer als ein rechter Winkel.}
+  \caption{Eine Flüssigkeit, die Glas benetzt, steigt in einer engen Röhre auf, und eine, die Glas
+  nicht benetzt, wird hinuntergedrückt. (a) Wasser steigt unter einem konkaven Meniskus auf die Höhe
+  $h$. (b) Quecksilber steht unter einem konvexen Meniskus um die Tiefe $-h$ unter dem Spiegel
+  außerhalb. Dabei wird $h$ nach oben gemessen und ist hier negativ. Der Kontaktwinkel $\theta$ wird
+  durch die Flüssigkeit gemessen, und $r$ ist der Radius der Röhre. Schema, nicht maßstabsgetreu.
+  Der Kontaktwinkel von Wasser auf sauberem Glas ist nahezu null und ist größer gezeichnet, damit
+  man ihn sieht.}
+  \label{fig-ch06-srf-capillary}
+\end{figure}
+
+In einer Röhre mit dem Radius $r$ krümmt sich die Flüssigkeitsoberfläche, der Meniskus, zu einem Teil
+einer Kugel. Dort, wo er unter dem Winkel $\theta$ auf die Wand trifft, steht der Radius dieser Kugel
+senkrecht auf dem Meniskus. Der Kugelradius bildet daher mit der Waagerechten denselben Winkel $\theta$, und seine
+waagerechte Kathete reicht über die Länge $r$ von der Wand bis zur Achse der Röhre. Der Kosinus ist die
+Ankathete geteilt durch die Hypotenuse; die Kugel hat also den Radius $r/\lvert\cos\theta\rvert$, und
+das ist $r/\cos\theta$ für Wasser, dessen Kontaktwinkel unter einem rechten Winkel liegt. Bei Wasser
+ist der Meniskus konkav, also zur Luft hin hohl. Der höhere Druck liegt stets auf der hohlen Seite einer
+gekrümmten Oberfläche, so wie im Inneren eines Tropfens.
+
+Mit dem Radius $r/\cos\theta$ in Gl.~\ref{eq-ch06-srf-laplace} ist der Druck im Wasser direkt unter dem
+Meniskus um $2\gamma/(r/\cos\theta)=2\gamma\cos\theta/r$ niedriger als der
+der Luft darüber. Wasser strömt die Röhre hinauf, bis das Gewicht der angehobenen Säule diesen
+Unterschied ausgleicht. Über jeder Flächeneinheit des Querschnitts einer Säule der Höhe $h$ und der
+Dichte $\rho$ befindet sich die Masse $\rho h$; die Säule drückt daher mit dem Druck $\rho gh$ auf ihre
+Grundfläche, wobei $g$ die Fallbeschleunigung ist. Gleichsetzen von $\rho gh$ und
+$2\gamma\cos\theta/r$ ergibt die Steighöhe,
+\begin{equation}
+  h=\frac{2\gamma\cos\theta}{\rho gr},
+  \label{eq-ch06-srf-rise}
+\end{equation}
+wobei $h$ vom Flüssigkeitsspiegel außerhalb der Röhre aus nach oben gemessen wird.
+
+Die Steighöhe wächst umgekehrt proportional zum Radius, wenn die Röhre enger wird, und sie ist
+groß für eine Flüssigkeit mit hoher Oberflächenspannung und geringer Dichte. Ist $\theta$ ein rechter
+Winkel, so ist der Meniskus eben, $\cos\theta=0$, und die Flüssigkeit steigt weder, noch fällt sie.
+Oberhalb dieses Winkels sind $\cos\theta$ und $h$ negativ, und die Flüssigkeit wird wie Quecksilber um
+die Tiefe $-h$ hinuntergedrückt; ihr Meniskus wölbt sich dann wie die Kuppe eines Tropfens nach
+oben. Die Gleichung setzt voraus, dass der Meniskus ein Teil einer Kugel ist, und das gilt, solange das
+Gewicht der Flüssigkeit ihn nicht abflacht. Der Laplace-Druck des Meniskus (etwa $\gamma/r$) muss dann
+groß sein gegen den hydrostatischen Druck über seine eigene Höhe (etwa $\rho gr$). Gleich groß sind beide
+bei $r=\sqrt{\gamma/(\rho g)}$, für Wasser bei \SI{\val{s64-T}}{\kelvin} also bei
+\SI{\val{s64-caplen}}{\milli\metre}.
+
+\begin{example}{Wasser und Quecksilber in derselben Glaskapillare}
+\label{ex-ch06-srf-capillary}
+Eine saubere Glaskapillare mit dem Radius \SI{\val{s64-ex-r}}{\milli\metre} steht in Wasser, eine
+gleiche in Quecksilber, beide bei \SI{\val{s64-T}}{\kelvin}. Berechnen Sie, wie weit jede Flüssigkeit
+in der Kapillare über oder unter dem Spiegel außerhalb steht.
+
+\step{Vorgehen} Gl.~\ref{eq-ch06-srf-rise} mit den Oberflächenspannungen aus
+Tabelle~\ref{tab-ch06-srf-gamma} und den oben angegebenen Kontaktwinkeln verwenden. Die Dichte von
+Wasser beträgt \SI{\val{s64-rhow}}{\kilo\gram\per\cubic\metre}, die von Quecksilber
+\SI{\val{s64-rhohg}}{\kilo\gram\per\cubic\metre} (seine molare Masse geteilt durch sein molares Volumen);
+$g=\val{s64-g}\ \mathrm{m\,s^{-2}}$.
+
+\step{Lösung} Für Wasser ist $\theta=\SI{\val{s64-ex-thw}}{\degree}$ und $\cos\theta=1$; der Zähler
+ist also $2\gamma=\SI{\val{s64-ex-num-w}}{\newton\per\metre}$. Mit
+$r=\val{s64-ex-r-m}\ \mathrm{m}$ beträgt der Nenner $\rho gr=\SI{\val{s64-ex-den-w}}{\pascal}$, und
+\begin{eqchain*}
+  h&=\frac{\SI{\val{s64-ex-num-w}}{\newton\per\metre}}{\SI{\val{s64-ex-den-w}}{\pascal}}\eqbreak
+  &=\SI{\val{s64-ex-hw}}{\milli\metre}.
+\end{eqchain*}
+Für Quecksilber ist $\theta=\SI{\val{s64-thhg}}{\degree}$ und $\cos\theta=-\val{s64-coshg}$, also
+$2\gamma\cos\theta$ ${}=2\times\SI{\val{s64-ghg}}{\milli\newton\per\metre}\times(-\val{s64-coshg})$
+${}=-\SI{\val{s64-ex-num-hg}}{\newton\per\metre}$. Der Nenner beträgt
+$\rho gr=\SI{\val{s64-ex-den-hg}}{\pascal}$. Das Quecksilber steht daher
+\SI{\val{s64-ex-hhg}}{\milli\metre} unter dem Spiegel außerhalb; der Wert ist auf zwei signifikante
+Stellen angegeben, weil der Kontaktwinkel nur ungefähr bekannt ist. Obwohl die Oberflächenspannung von
+Quecksilber \val{s64-hg-water-ratio}-mal so groß ist wie die von Wasser, hält die hohe Dichte des Quecksilbers die
+Kapillardepression klein, und das Wasser steigt \val{s64-ex-ratio}-mal so weit, wie das Quecksilber
+sinkt.
+
+\step{Jetzt Sie} Wie eng muss eine saubere Glasröhre sein, damit Wasser bei
+\SI{\val{s64-T}}{\kelvin} darin \SI{\val{s64-yt-h}}{\metre} hoch steigt? [Ergebnis:
+$r=\SI{\val{s64-yt-r}}{\micro\metre}$]
+\end{example}
+
+\subsection{Dampfdruck über gekrümmten Oberflächen}
+
+Der Überdruck in einem Tropfen verändert auch, wie leicht seine Flüssigkeit verdampft. Das chemische
+Potential einer Flüssigkeit steigt mit dem Druck um $\Vm\Delta p$, wobei $\Vm$ das molare Volumen der
+Flüssigkeit ist, das fast konstant bleibt, weil eine Flüssigkeit kaum kompressibel ist
+(Abschnitt~\ref{sec-ch05-gtp}). In einem Tropfen mit dem Radius $r$ steht die Flüssigkeit unter einem
+Druck, der $2\gamma/r$ über dem des umgebenden Gases liegt; das chemische Potential
+$\mu_\mathrm{B}(\mathrm{l})$ der Flüssigkeit B im Tropfen übersteigt daher das unter einer ebenen
+Oberfläche um $2\gamma\Vm/r$. Im Gleichgewicht muss der Dampf dasselbe chemische Potential haben wie
+die Flüssigkeit (Abschnitt~\ref{sec-ch06-criterion}); über einem Tropfen muss der Dampf also unter
+einem höheren Druck stehen als über einer ebenen Oberfläche.
+
+Für den Dampf verwenden wir das chemische Potential eines idealen Gases aus
+Abschnitt~\ref{sec-ch05-fugacity},
+$\mu_\mathrm{B}(\mathrm{g})=\mu_\mathrm{B}^\circ+RT\ln(p/p^\circ)$. Über einer ebenen Oberfläche hat der Dampf im Gleichgewicht den
+Dampfdruck $p^*$ (Abschnitt~\ref{sec-ch06-diagrams}), über dem Tropfen einen Druck $p$. Zwischen
+diesen beiden Zuständen unterscheidet sich das chemische Potential des Dampfes um
+$RT\ln(p/p^\circ)-RT\ln(p^*/p^\circ)$, also um $RT\ln(p/p^*)$, weil $\mu_\mathrm{B}^\circ$
+herausfällt und sich die beiden Logarithmen wie im Mathe-Hinweis von Abschnitt~\ref{sec-ch06-boundaries}
+zusammenfassen lassen. Setzt man dies gleich dem Anstieg des chemischen Potentials der Flüssigkeit,
+so folgt $RT\ln(p/p^*)=2\gamma\Vm/r$, und Division durch $RT$ ergibt die \term{Kelvin-Gleichung},
+\begin{equation}
+  \ln\frac{p}{p^*}=\frac{2\gamma\Vm}{rRT}.
+  \label{eq-ch06-srf-kelvin}
+\end{equation}
+Vernachlässigt haben wir den kleinen Anstieg des chemischen Potentials der Flüssigkeit, den die
+Änderung des Dampfdrucks selbst verursacht. Bei derselben Druckänderung ändert sich das chemische
+Potential der Flüssigkeit um $V_\mathrm{m}(\mathrm{l})\Delta p$ und das des Dampfes um etwa
+$V_\mathrm{m}(\mathrm{g})\Delta p$. Bei \SI{\val{s64-T}}{\kelvin} beträgt das Verhältnis des
+molaren Volumens von flüssigem Wasser zu dem seines Dampfes nur $\val{s64-volratio}$.
+
+Für Wasser bei \SI{\val{s64-T}}{\kelvin} mit
+$\gamma=\SI{\val{s64-gw}}{\milli\newton\per\metre}$,
+$\Vm=\val{s64-Vmw}\ \mathrm{cm^3\,mol^{-1}}$ und $RT=\val{s64-RT}\ \mathrm{J\,mol^{-1}}$ ist die
+Kombination $2\gamma\Vm/(RT)$ auf der rechten Seite der Kelvin-Gleichung eine Länge von
+\SI{\val{s64-LK}}{\nano\metre}, denn $\mathrm{J\,m^{-2}}$ mal $\mathrm{m^3\,mol^{-1}}$, geteilt durch
+$\mathrm{J\,mol^{-1}}$, ergibt $\mathrm{m}$. Der Logarithmus $\ln(p/p^*)$ ist diese Länge, geteilt
+durch den Radius des Tropfens, und damit, wie es sein muss, eine reine Zahl. Wenden wir auf beide Seiten die
+Exponentialfunktion an, die den Logarithmus rückgängig macht (Abschnitt~\ref{sec-ch02-adiabatic}), so
+erhalten wir $p/p^*$ selbst. Über einem Tropfen mit dem Radius \SI{\val{s64-lap-r2}}{\micro\metre} ist
+der Dampfdruck nur \val{s64-kel-pct1}\,\% höher als über ebenem Wasser, über einem Tropfen mit dem
+Radius \SI{\val{s64-lap-r3}}{\nano\metre} aber \val{s64-kel-pct2}\,\% höher und über einem Tropfen mit
+dem Radius \SI{\val{s64-kel-r3}}{\nano\metre} sogar \val{s64-kel-ratio3}-mal so hoch. Für einen
+großen Tropfen gilt $r\to\infty$ und $p\to p^*$. Demnach verdampft ein kleiner Tropfen in Luft, die
+bezüglich ebenen Wassers gesättigt ist. In einem Nebel aus Tropfen verschiedener Größe stellt sich der
+Dampf zwischen ihnen auf einen Druck ein, der über dem Gleichgewichtswert der großen Tropfen und unter
+dem der kleinen liegt; die großen Tropfen wachsen daher auf Kosten der kleinen.
+
+\subsection{Keimbildung neuer Phasen}
+
+Ein Dampf, dessen Druck den Dampfdruck $p^*$ der ebenen Flüssigkeit übersteigt, ist
+\term{übersättigt}, und das Verhältnis $p/p^*$ heißt seine Übersättigung. Nach dem Phasendiagramm
+sollte ein solcher Dampf kondensieren, doch seine ersten Tropfen müssen klein beginnen, und nach der
+Kelvin-Gleichung braucht ein kleiner Tropfen einen höheren Dampfdruck als ein großer. Wasserdampf mit
+$p/p^*=\val{s64-S1}$ steht nur mit Tropfen vom Radius \SI{\val{s64-nuc-rc1}}{\nano\metre} im
+Gleichgewicht, und jeder kleinere Tropfen verdampft wieder. Die Bildung einer neuen Phase beginnt mit
+einem ersten kleinen Stück von ihr. Dieser Schritt heißt \term{Keimbildung} (Nukleation; engl.
+\engl{\textit{nucleation}}), und er stößt daher auf eine Barriere.
+
+Diese Barriere zeigt sich in der freien Enthalpie der Bildung eines Tropfens mit dem Radius $r$ aus
+übersättigtem Dampf bei konstanter Temperatur. Wir behandeln den Tropfen als Flüssigkeit im Inneren
+plus eine eigene Oberfläche. Überführt man eine Stoffmenge $\mathrm{d}n$ von B aus dem Dampf in das
+Innere der Flüssigkeit, so ändert sich $G$ um
+$[\mu_\mathrm{B}(\mathrm{l})-\mu_\mathrm{B}(\mathrm{g})]\,\mathrm{d}n=-RT\ln(p/p^*)\,\mathrm{d}n$.
+Das ist eine Abnahme, weil das chemische Potential der ebenen Flüssigkeit gleich dem von Dampf beim Druck $p^*$
+ist. In einem so großen Dampfvolumen, dass ein einzelner Tropfen den Druck nicht ändert, bleibt
+diese Differenz gleich, während sich der Tropfen füllt; die Kondensation der Stoffmenge $n$ ändert $G$
+also um das $n$-Fache dieses Betrags. Ein Tropfen enthält die Stoffmenge $n=(4\pi r^3/3)/\Vm$ und hat
+die Oberfläche $4\pi r^2$, also gilt
+\begin{eqchain}
+  \Delta G(r)&=4\pi r^2\gamma\eqbreak
+  &\quad-\frac{4\pi r^3}{3\Vm}RT\ln\frac{p}{p^*}.
+  \label{eq-ch06-srf-nucleus}
+\end{eqchain}
+Der erste Term, die Kosten der Oberfläche, wächst proportional zu $r^2$; der zweite, der Gewinn aus
+der Umwandlung von Dampf in Flüssigkeit, ist negativ und wächst dem Betrag nach proportional zu $r^3$
+(Abbildung~\ref{fig-ch06-srf-nucleation}). Bei einem kleinen Tropfen überwiegt der Oberflächenterm,
+und $\Delta G$ steigt mit $r$; bei einem großen Tropfen überwiegt der Volumenterm, und $\Delta G$
+fällt. Dazwischen durchläuft $\Delta G$ ein Maximum.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch06_04_nucleation}{\val{s64-fig-alt}}{\val{s64-fig-long}}
+  \caption{Ein neuer Tropfen muss eine Barriere der freien Enthalpie überwinden, bevor er wachsen
+  kann, und die Barriere wird mit steigender Übersättigung kleiner. Aufgetragen ist die freie
+  Enthalpie der Bildung eines kugelförmigen Wassertropfens aus übersättigtem Dampf bei
+  \SI{\val{s64-T}}{\kelvin} gegen seinen Radius, in Einheiten von
+  $k_\mathrm{B}T=\val{s64-kT-tex}\ \mathrm{J}$. Sie ist aus Gl.~\ref{eq-ch06-srf-nucleus} mit der
+  gemessenen Oberflächenspannung und dem gemessenen molaren Volumen von Wasser berechnet. Die
+  gestrichelte Kurve ist der Oberflächenterm, die strichpunktierte der Volumenterm bei
+  $p/p^*=\val{s64-S1}$. Die durchgezogene Kurve ist ihre Summe bei $p/p^*=\val{s64-S1}$, die
+  gepunktete die Summe bei $p/p^*=\val{s64-S2}$. Punkte markieren die Maxima beim kritischen
+  Keimradius.}
+  \label{fig-ch06-srf-nucleation}
+\end{figure}
+
+\begin{mathnote}
+Eine glatte Kurve hat ihr Maximum dort, wo ihre Steigung, die erste Ableitung, null ist
+(Abschnitt~\ref{sec-ch01-vdw}), wie am Maximum der Geschwindigkeitsverteilung in
+Abschnitt~\ref{sec-ch01-speeds}. Jeder Term von $\Delta G(r)$ wird mit der Potenzregel aus dem ersten
+Mathe-Hinweis dieses Abschnitts abgeleitet.
+\end{mathnote}
+
+Setzt man die Steigung von Gl.~\ref{eq-ch06-srf-nucleus},
+$\mathrm{d}\Delta G/\mathrm{d}r=8\pi r\gamma$ ${}-(4\pi r^2/\Vm)RT\ln(p/p^*)$, gleich null (der
+Faktor 3 aus $\mathrm{d}(r^3)/\mathrm{d}r$ hat sich gegen die 3 in $3\Vm$ gekürzt) und teilt durch
+$4\pi r$, so erhält man $0=2\gamma$ ${}-(r/\Vm)RT\ln(p/p^*)$. Auflösen nach $r$ ergibt den
+\term{kritischen Keimradius},
+\[
+  r_\mathrm{krit}=\frac{2\gamma\Vm}{RT\ln(p/p^*)},
+\]
+und das ist die nach $r$ aufgelöste Kelvin-Gleichung. Der Tropfen im Maximum steht mit dem Dampf im
+Gleichgewicht, aber das Gleichgewicht ist instabil, wie das einer Kugel, die auf einer Hügelkuppe
+balanciert. Ein Tropfen, der ein Molekül verliert, schrumpft weiter, und einer, der ein Molekül
+gewinnt, wächst. Das Wort „kritisch“ hat hier nichts mit dem kritischen Punkt eines Fluids zu tun
+(Abschnitt~\ref{sec-ch06-diagrams}). Setzt man $r_\mathrm{krit}$ wieder in
+Gl.~\ref{eq-ch06-srf-nucleus} ein und verwendet im zweiten Term
+$RT\ln(p/p^*)/\Vm=2\gamma/r_\mathrm{krit}$, sodass dieser zu
+$(4\pi r_\mathrm{krit}^3/3)(2\gamma/r_\mathrm{krit})$ ${}=(8\pi/3)\gamma r_\mathrm{krit}^2$ wird, so
+ergibt sich die Höhe der Barriere,
+\begin{eqchain*}
+  \Delta G_\mathrm{krit}&=4\pi\gamma r_\mathrm{krit}^2-\frac{8\pi}{3}\gamma r_\mathrm{krit}^2\eqbreak
+  &=\frac{4\pi}{3}\gamma r_\mathrm{krit}^2,
+\end{eqchain*}
+ein Drittel des Oberflächenterms bei diesem Radius.
+
+Für Wasser bei \SI{\val{s64-T}}{\kelvin} ist der kritische Keimradius gleich
+\SI{\val{s64-LK}}{\nano\metre}, geteilt durch $\ln(p/p^*)$. Bei einer Übersättigung von \val{s64-S1}
+enthält der kritische Tropfen mit dem oben gefundenen Radius von \SI{\val{s64-nuc-rc1}}{\nano\metre}
+etwa \val{s64-nuc-N1} Moleküle, und die Barriere ist \val{s64-nuc-kT1}-mal so hoch wie die thermische
+Energie $k_\mathrm{B}T$. Bei einer Übersättigung von \val{s64-S2} schrumpft der kritische Tropfen auf
+\SI{\val{s64-nuc-rc2}}{\nano\metre} und etwa \val{s64-nuc-N2} Moleküle, und die Barriere sinkt auf
+\val{s64-nuc-kT2}$\,k_\mathrm{B}T$. Die Wärmebewegung verleiht jeweils wenigen Molekülen Energien in
+der Größenordnung von $k_\mathrm{B}T$; eine Barriere von \val{s64-nuc-kT1}$\,k_\mathrm{B}T$ wird daher
+praktisch nie überwunden. Eine von einigen zehn $k_\mathrm{B}T$, wie bei der höheren Übersättigung,
+kann überwunden werden, weil kleine Cluster so oft entstehen und wieder zerfallen. Wie oft das
+geschieht, ist eine Frage der Kinetik, auf die die Thermodynamik keine Antwort gibt. Diese
+Abschätzungen zeigen zwar den Trend, aber ein Tropfen aus wenigen Dutzend Molekülen ist kaum eine
+Kugel mit scharfer Oberfläche, und ihm die Oberflächenspannung von ebenem Wasser zuzuschreiben, ist
+eine grobe Näherung.
+
+Dieselbe Barriere steht jeder neuen Phase im Weg, nicht nur Tropfen. Wasser, das unter seinen
+Schmelzpunkt abgekühlt wird, muss zuerst einen kleinen Eiskristall bilden, dessen Grenzfläche zur
+Flüssigkeit freie Enthalpie kostet; reines Wasser kann daher beim Abkühlen flüssig bleiben, wie das
+unterkühlte Wasser aus Abschnitt~\ref{sec-ch04-entropy}. Eine Flüssigkeit, die über ihren Siedepunkt
+erhitzt wird, muss zuerst eine Dampfblase bilden, und der Dampf in einer Blase mit dem Radius $r$ muss
+Außendruck und Laplace-Druck zusammen ($p_\mathrm{ex}+2\gamma/r$) zurückdrängen, bevor die
+Blase wachsen kann. Solche unterkühlten und überhitzten Flüssigkeiten sind metastabil im Sinne von
+Abschnitt~\ref{sec-ch06-criterion}. Sie bleiben nicht deshalb bestehen, weil sie stabil sind, sondern
+weil das erste kleine Stück der neuen Phase mehr freie Enthalpie kostet, als es einbringt.
+
+\begin{practice}{Siedesteine und Siedeverzug}
+Eine Dampfblase mit dem Radius \SI{\val{s64-ip-ra}}{\micro\metre} in Wasser, das bei
+\val{s64-atm}~atm offen an der Luft steht, kann nur wachsen, wenn der Dampf in ihr diesen Druck plus
+ihren Laplace-Druck erreicht. Mit der Oberflächenspannung von heißem Wasser,
+\SI{\val{s64-ip-ga}}{\milli\newton\per\metre}, beträgt die Summe \SI{\val{s64-ip-pa}}{\bar}.
+Tabellierte Dampfdrücke zeigen, dass Wasser diesen Wert bei \SI{\val{s64-ip-Ta}}{\kelvin} erreicht,
+also \SI{\val{s64-ip-dTa}}{\kelvin} über dem Normalsiedepunkt von \SI{\val{s64-Tb}}{\kelvin}. In einem
+sauberen, glatten Kolben lässt sich Wasser daher weit über seinen Siedepunkt erhitzen, bis sich
+schließlich eine Blase bildet und heftig wächst; diesen Vorgang nennt man Siedeverzug. Ein Siedestein
+ist ein poröser Stein, dessen Poren Lufteinschlüsse enthalten. Ein Lufteinschluss mit dem Radius
+\SI{\val{s64-ip-rb}}{\milli\metre} zum Beispiel wächst, sobald der Dampfdruck höchstens
+\SI{\val{s64-ip-pb}}{\bar} erreicht (die eingeschlossene Luft hilft dabei), also schon
+\SI{\val{s64-ip-dTb}}{\kelvin} über dem Siedepunkt; Blasen bilden sich daher gleichmäßig, und die
+Flüssigkeit siedet ruhig.
+\end{practice}
+
+Die meisten neuen Phasen beginnen jedoch nicht aus dem Nichts. Ein Staubkorn, ein Kratzer in einer
+Glaswand oder ein eingeschlossenes Gaspolster bietet eine Oberfläche, auf der die neue Phase als flache
+Kappe statt als volle Kugel beginnen kann. Eine Kappe mit dem kritischen Krümmungsradius enthält weit
+weniger Moleküle als die volle Kugel und hat weniger Oberfläche; die Barriere ist daher niedriger.
+Diese \term{heterogene Keimbildung} an einer fremden Oberfläche ist der übliche Fall,
+\term{homogene Keimbildung} im Inneren einer reinen Phase der seltene. Wolkentropfen bilden sich an
+Partikeln in der Luft, Eis in einer Eiswürfelschale erscheint zuerst an den Wänden, und die Blasen in
+einem Wasserkocher steigen immer von denselben wenigen Stellen seines Bodens auf.

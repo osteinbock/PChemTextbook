@@ -1,0 +1,114 @@
+{
+  "checker": "numbers",
+  "section": "2.3",
+  "rule_hashes": {
+    "CLAUDE.md": "a4f068873f53dea5",
+    "spec/voice_textbook.md": "f4f9cc230ec55510",
+    "spec/style_guide.md": "9be3d7834d76b6b1",
+    "spec/formatting.md": "b48ded90719714c4",
+    "spec/notation.md": "ed6e97041d499a08",
+    "spec/figures_and_accessibility.md": "2eb7eabf8b5cb67f",
+    "work/ch02/02-03/packet.md": "c890c436a19753dd",
+    "agents/README.md": "0908e7554b566b9d",
+    "agents/checker_numbers.md": "8c4424b43e9d5a13",
+    "agents/flag_schema.json": "a51b3932c182f81b"
+  },
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "error",
+      "file": "design_samples/book_test_s23/compute/ch02/ch02_03.py",
+      "line": 354,
+      "quote": "\"Graph of molar heat capacity against temperature: nitrogen stays flat, argon rises \"\n    f\"slightly and carbon dioxide rises by",
+      "problem": "The alt text of Figure ch02_03_cp_gases (s23-fig-cp-alt) swaps the two gases. The computed data show argon flat at 20.79 J K-1 mol-1 from 300 to 1000 K and nitrogen rising from 29.12 to 32.69 (12%), as the text (s23-n2-rise-pct), the long description and the rendered plot all say.",
+      "rule": "figures_and_accessibility.md §5",
+      "suggested_fix": "\"... argon stays flat, nitrogen rises slightly and carbon dioxide rises by ...\"",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "error",
+      "file": "design_samples/book_test_s23/src/ch02_03.tex",
+      "line": 317,
+      "quote": "For the estimate use\n$\\Delta H=nC_{V,\\mathrm{m}}\\Delta T$;",
+      "problem": "The Method gives the constant-heat-capacity estimate with C_V,m, but the Answer (line 333) and the script (ex_qconst = n Cp(300 K) dT) use C_p,m = 37.22 J K-1 mol-1, giving 52.1 kJ. With C_V,m the student gets 40.5 kJ, not the printed value.",
+      "rule": "checker_numbers.md (solution matches its method and numbers)",
+      "suggested_fix": "$\\Delta H=nC_{p,\\mathrm{m}}\\Delta T$",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "science",
+      "severity": "error",
+      "file": "design_samples/book_test_s23/src/ch02_03.tex",
+      "line": 34,
+      "quote": "at constant pressure and without",
+      "problem": "Outside my categories: in the subsection on heat at constant volume, the sentence says q equals Delta U \"at constant pressure and without other work\"; it is at constant volume (Eq. eq-ch02-cap-qv). At constant pressure q equals Delta H.",
+      "rule": "checker README: flag sure errors outside own categories",
+      "suggested_fix": "at constant volume and without",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "us-english",
+      "severity": "error",
+      "file": "design_samples/book_test_s23/src/ch02_03.tex",
+      "line": 36,
+      "quote": "measured in a rigid vessel thus characterises the substance",
+      "problem": "Outside my categories: British spelling \"characterises\".",
+      "rule": "style_guide.md §7, §7a; CLAUDE.md rule 9",
+      "suggested_fix": "characterizes",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "design_samples/book_test_s23/src/ch02_03.tex",
+      "line": 337,
+      "quote": "$\\Delta U=q_p+w=\\SI{\\val{s23-ex-dU}}{\\kilo\\joule}$",
+      "problem": "The printed values are q_p = 66.7 kJ and w = -11.6 kJ, whose sum is 55.1 kJ, but the text prints 55.0 kJ (computed from the unrounded 66.67 and -11.64). A student adding the printed numbers gets a different last digit. The other first-law sums in the section (E4, P1, P2) add up as printed.",
+      "rule": "formatting.md §7 (script rounds; text consistent)",
+      "suggested_fix": "Print q_p and w with one more digit (66.67 and -11.64 kJ) or compute s23-ex-dU from the rounded values so that 66.7 - 11.6 = 55.1 kJ.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N6",
+      "category": "units",
+      "severity": "suggestion",
+      "file": "design_samples/book_test_s23/src/ch02_03.tex",
+      "line": 303,
+      "quote": "the\nright-hand side evaluated with the coefficients of Table~\\ref{tab-ch02-cap-coeffs} gives\n$\\Delta H_\\mathrm{m}$ directly in $\\mathrm{kJ\\,mol^{-1}}$.",
+      "problem": "The right-hand side of Eq. eq-ch02-cap-dh-poly is Delta H_m/(1000 K), in J K-1 mol-1, not Delta H_m in kJ mol-1; only its number equals Delta H_m in kJ mol-1. The worked example then lists the five terms \"in kJ mol-1\" (line 322). The dimensions are right, but the sentence states them loosely.",
+      "rule": "checker_numbers.md (units and dimensions in every equation)",
+      "suggested_fix": "\"... the number the right-hand side gives in J K^-1 mol^-1 is Delta H_m in kJ mol^-1.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "design_samples/book_test_s23/compute/ch02/ch02_03.py",
+      "line": 357,
+      "quote": "f\"The horizontal axis shows temperature from {FT0:.0f} to {FT1:.0f} K, the vertical axis the \"\n    \"molar heat capacity at constant pressure from 15 to 60 J per kelvin per mole.",
+      "problem": "Axis ranges in the long descriptions are typed as literals (\"15 to 60\" here; \"0 to 1000 K\" and \"0 to 22 kJ per mole\" at line 405), separate from ax.set_ylim(15, 60), ax.set_xlim(0, 1000) and ax.set_ylim(0, 22). They match now but would drift silently if the limits change.",
+      "rule": "figures_and_accessibility.md §5 (numbers in long descriptions come from the script)",
+      "suggested_fix": "Define the limits once as variables and use them in both set_xlim/set_ylim and the description strings.",
+      "confidence": "high"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "design_samples/book_test_s23/src/ch02_03_solutions.tex",
+      "line": 48,
+      "quote": "only \\val{s23-p1-mid-pct}\\%\nabove the exact value.",
+      "problem": "The direction \"above\" is hand-written although the script computes it as s23-p1-mid-dir (\"high\"), which no file uses. Correct today; it would not follow a change of inputs.",
+      "rule": "CLAUDE.md rule 1",
+      "suggested_fix": "Either use the key or drop s23-p1-mid-dir and keep the word.",
+      "confidence": "low"
+    }
+  ]
+}

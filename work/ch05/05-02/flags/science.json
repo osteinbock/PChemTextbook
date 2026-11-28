@@ -1,0 +1,117 @@
+{
+  "checker": "science",
+  "section": "5.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "c242c0a5c0e9f09982d0f3472698ebb381ab8918e61cfdbc6fc9609693a0289e",
+    "spec/style_guide.md": "f509b7da681d6e27c1fabf72bbe6b6095e60e4c6435c8eeda2dd7735cb86a0ea",
+    "spec/formatting.md": "13178699cb3dcd9c3dc3067257a3d3b86cf72d667f9facabcf855fc84ebe5bd0",
+    "spec/notation.md": "7ce46e3172372278de6187d9ec8eba6735d70d78985fa67e20c54629410b1e7d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch05/05-02/packet.md": "0efead913febf6075639fef8f4d76719478a5f6625d1fb183e70bc1de3b8a495",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_science.md": "7fd4ff72a944d01671369a54491f6d5b641d6a7cb21a5751328ae8b8caaade1d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb"
+  },
+  "flags": [
+    {
+      "id": "S1",
+      "category": "science",
+      "severity": "error",
+      "file": "sandboxes/s52/src/ch05_02.tex",
+      "line": 365,
+      "quote": "Between the two temperatures $B$ is already positive, yet the gas still cools, because\n$B$ still rises with temperature.",
+      "problem": "The stated reason is insufficient and teaches a wrong rule. Cooling requires T dB/dT > B (Eq. eq-ch05-max-mujtb), not merely dB/dT > 0; for the van der Waals gas dB/dT = a/RT^2 is positive at every temperature, including above 2a/(Rb), where the same text says the gas warms.",
+      "suggested_fix": "\"... yet the gas still cools, because $T\\,\\mathrm{d}B/\\mathrm{d}T$ still exceeds $B$.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s52/src/ch05_02.tex",
+      "line": 86,
+      "quote": "One function of $S$ and $V$ has delivered both the energy of the gas and its equation\nof state.",
+      "problem": "The argument is circular as presented. Building U(S,V) from the entropy formulas of Section 4.2 already used U = (3/2)nRT (to turn T into U) and the ideal gas law (from which Section 4.2 derived Delta S = nR ln(Vf/Vi)), so recovering U = (3/2)nRT and pV = nRT shows consistency, not that the function delivered them. A student could take the round trip for a derivation.",
+      "suggested_fix": "Say that the function holds both, and admit the round trip, for example: \"We built this function from $U=\\tfrac{3}{2}nRT$ and the ideal gas law, and its two slopes give both back; a $U(S,V)$ obtained any other way would deliver them in the same way.\" Also name U = (3/2)nRT as an input in the sentence that builds U(S,V).",
+      "confidence": "high"
+    },
+    {
+      "id": "S3",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s52/src/ch05_02.tex",
+      "line": 41,
+      "quote": "On an irreversible path $\\dbar q$ is smaller than $T\\,\\mathrm{d}S$\n(Section~\\ref{sec-ch04-carnot}), and $\\dbar w$ is larger than $-p\\,\\mathrm{d}V$ by the same\namount, so their sum is unchanged.",
+      "problem": "Section 4.3 (now merged) gives the Clausius inequality as dS >= dbar q/T_sur and stresses that the temperature is that of the surroundings, not the system; here T is the system temperature, so the citation does not support the claim as written. With the system temperature the strict inequality is also not general: heat crossing a finite temperature difference into a system that stays internally in equilibrium has dbar q = T dS exactly, the irreversibility lying outside the system.",
+      "suggested_fix": "\"On an irreversible path $\\dbar q$ can fall short of $T\\,\\mathrm{d}S$, as in the expansion into a vacuum below, and $\\dbar w$ then exceeds $-p\\,\\mathrm{d}V$ by the same amount, so their sum is unchanged.\" (drop or keep the 4.3 citation for the inequality with T_sur).",
+      "confidence": "medium"
+    },
+    {
+      "id": "S4",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s52/src/ch05_02.tex",
+      "line": 67,
+      "quote": "In a reversible adiabatic expansion no heat flows and the entropy stays\nconstant (Section~\\ref{sec-ch02-adiabatic}).",
+      "problem": "Section 2.4 (sec-ch02-adiabatic) predates entropy and never mentions it, so it cannot support the claim; the merged Section 4.2 states that a reversible adiabatic change has dbar q_rev = 0 throughout and Delta S = 0.",
+      "suggested_fix": "Cite Section~\\ref{sec-ch04-entropy} for the constant entropy (keep 2.4 only for the reversible adiabatic expansion itself, if wanted).",
+      "confidence": "high"
+    },
+    {
+      "id": "S5",
+      "category": "numbers",
+      "severity": "error",
+      "file": "sandboxes/s52/compute/ch05/ch05_02.py",
+      "line": 486,
+      "quote": "val.add(\"s52-p3-co2-ratio\", sig(pi_co2 / vdw_pi_co2, 2))",
+      "problem": "Outside my categories. The ratio printed in the solution of exr-ch05-max-isochore (\"which is \\val{s52-p3-co2-ratio} times too small\", solutions line 129) is computed from the 4.00 mol/L values of the running text (100.8/58.5 = 1.7), not from the problem's 2.00 mol/L values the solution has just printed (26.60/14.63 = 1.8). The printed solution is inconsistent with its own numbers.",
+      "suggested_fix": "Use the loop's 2.00 mol/L CO2 values, for example store pi and vdw for CO2 inside the loop and print sig(pi_p3_co2 / vdw_p3_co2, 2), which gives 1.8.",
+      "confidence": "high"
+    },
+    {
+      "id": "S6",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "sandboxes/s52/src/ch05_02_solutions.tex",
+      "line": 84,
+      "quote": "The sign is right, and the estimate is too large in\nmagnitude because the weak attractions between helium atoms, left out of this model, offset part\nof the warming.",
+      "problem": "The attractions explain only about a quarter of the gap. With helium's van der Waals a (0.0346 bar L^2 mol^-2 in Table 1.4), 2a/RT is 0.0028 L/mol, so the full low-pressure van der Waals estimate is still about -0.10 K/bar against the measured -0.0629 K/bar; most of the excess comes from b, which the critical constants make larger than the effective size of the helium atoms at room temperature.",
+      "suggested_fix": "\"... too large in magnitude, mostly because the b found from the critical constants overstates the size of the helium atoms at room temperature; the weak attractions left out of this model offset only a small part of the warming.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S7",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s52/src/ch05_02.tex",
+      "line": 111,
+      "quote": "Each new function swaps one natural variable of $U$ for its partner in the product $pV$ or $TS$.",
+      "problem": "True for H and A, but G swaps both natural variables of U (S for T and V for p); as stated, the sentence is wrong for G, which the next sentences list.",
+      "suggested_fix": "\"Each new function swaps a natural variable for its partner in the product $pV$ or $TS$; $G$ swaps both.\"",
+      "confidence": "high"
+    },
+    {
+      "id": "S8",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s52/src/ch05_02.tex",
+      "line": 156,
+      "quote": "The first two relations concern changes at constant entropy, such as a compression too fast for\nheat to flow.",
+      "problem": "Constant entropy needs a reversible adiabatic change; a compression that is merely fast is adiabatic but, if irreversible, raises the entropy. The earlier paragraph says \"reversible adiabatic\" correctly.",
+      "suggested_fix": "\"... such as a reversible compression too fast for heat to flow.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "S9",
+      "category": "science",
+      "severity": "suggestion",
+      "file": "sandboxes/s52/src/ch05_02_solutions.tex",
+      "line": 108,
+      "quote": "The van der Waals estimate would demand cooling below\n\\SI{\\val{s52-p2-he-Tinv}}{\\kelvin}, while the measured inversion temperature shows that\n\\SI{\\val{s52-p2-he-meas}}{\\kelvin} suffices.",
+      "problem": "The 1 bar (low-pressure) inversion temperature is the upper limit for cooling on throttling; precooling below it is necessary, and for a throttle from high pressure the inversion temperature is lower, so \"suffices\" overstates.",
+      "suggested_fix": "\"... while the measured inversion temperature puts the limit at \\SI{\\val{s52-p2-he-meas}}{\\kelvin} for small pressure drops.\"",
+      "confidence": "medium"
+    }
+  ]
+}

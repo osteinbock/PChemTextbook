@@ -1,0 +1,90 @@
+{
+  "checker": "numbers",
+  "section": "2.5",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "f4f9cc230ec55510a25be4941ad36ca0acdb0c62fbcdf52f90bac1056961cf81",
+    "spec/style_guide.md": "db4f4ae36a09c17ba14e892d9197079d46d05f334bd395b15a91e782a5f0d396",
+    "spec/formatting.md": "006a8a4968794bdffbe0e966f376123f807ae0300829a23365e72a6803da90df",
+    "spec/notation.md": "9ceeb7b8f877c03f3a2c5215f470220325a59c0164554cac176612fe30753337",
+    "spec/figures_and_accessibility.md": "c18dccfb66ff54adb4b1b6a59642974c128fbd1accced0657a11b57a22ec88d2",
+    "work/ch02/02-05/packet.md": "77c0a63d9e4ece522819efe17608d23cc06f1facf2cd2032c249bd6a7dfe2869",
+    "agents/README.md": "6b4a2f7b0c226f133435c127aa79d52800b8207426ab5067ebc55245210622d1",
+    "agents/checker_numbers.md": "8c4424b43e9d5a13994bd40177ac9f124cceb39339e5df25a81149754eefcc6d",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb"
+  },
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s25/src/ch02_05.tex",
+      "line": 183,
+      "quote": "[Answer: \\SI{\\val{s25-yt-dp}}{\\bar}]",
+      "problem": "The Your turn says \"Repeat the estimate\", and the estimate the Worked example asks for is the pressure inside after warming (its answer ends at s25-ex-pf = 23.7 bar). The bracketed answer, 25.0 bar, is only the rise; the pressure inside would be 26.0 bar, so a student who follows the example gets a different number from the printed answer.",
+      "rule": "agents/checker_numbers.md (each answer matches its question as worded)",
+      "suggested_fix": "Word the answer as a rise (\"[Answer: a rise of 25.0 bar]\") or add a key for the final pressure (1 bar + 25.0 bar) computed in ch02_05.py.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/s25/src/ch02_05_solutions.tex",
+      "line": 21,
+      "quote": "\\SI{\\val{s25-e3-tT}}{\\litre} and the rise in pressure contributes \\SI{\\val{s25-e3-tp}}{\\litre},\nso $\\mathrm{d}V\\approx\\SI{\\val{s25-e3-dV}}{\\litre}$ ... $V=\\SI{\\val{s25-e3-Vi}}{\\litre}$ before and \\SI{\\val{s25-e3-Vf}}{\\litre} after, a change of \\SI{\\val{s25-e3-exact}}{\\litre}",
+      "problem": "The printed steps do not reproduce the printed results: 0.166 L + (-0.249 L) = -0.083 L, not -0.0831 L, and 24.861 L - 24.943 L = -0.082 L, not -0.0823 L. The last digit of both results, which is exactly the digit the comparison in part (c) turns on, comes from unrounded intermediates the student never sees.",
+      "rule": "spec/formatting.md section 10 (the steps with every number from the script); spec/style_guide.md section 4",
+      "suggested_fix": "Print the two terms to four significant figures (0.1663 L, -0.2494 L) and V_i, V_f to six (24.9434 L, 24.8611 L) so each printed result follows from the printed steps; or compute dV and the exact change from the rounded printed values.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s25/src/ch02_05.tex",
+      "line": 150,
+      "quote": "Benzene & \\num{\\val{s25-b-alpha}} & \\num{\\val{s25-b-kappa}} & \\num{\\val{s25-b-ratio}}",
+      "problem": "Within the benzene row the last column does not follow from the first two as printed: 1.21e-3 / 9.62e-5 = 12.6 bar/K, while the table prints 12.5 (computed from the unrounded alpha = 1.2055e-3). A student checking the column, or using Table alpha in P (benzene), meets a 0.5 percent mismatch. Water is consistent (2.57e-4 / 4.52e-5 = 5.69).",
+      "rule": "spec/style_guide.md section 4 (values with their stated precision)",
+      "suggested_fix": "Print benzene alpha to four significant figures (1.206e-3 K^-1; the density data support it, only kappa_T is limited to three), which makes the row consistent; the ratio stays 12.5.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s25/src/ch02_05_solutions.tex",
+      "line": 14,
+      "quote": "about \\val{s25-e2-w-times} times as much per kelvin",
+      "problem": "The ratio 2.857e-3 / 2.573e-4 = 11.1 is rounded to two significant figures (\"11\") although both inputs carry three. Not wrong (it says \"about\"), but less precise than the inputs justify.",
+      "rule": "spec/formatting.md section 10 (answer with justified significant figures)",
+      "suggested_fix": "sig((1 / e2_T) / a_w, 3) in ch02_05.py, giving 11.1.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/s25/src/ch02_05.tex",
+      "line": 347,
+      "quote": "Nitrogen & \\num{\\val{s25-n2-mu}} & ... Hydrogen & \\num{\\val{s25-h2-mu}} & ... Helium & \\num{\\val{s25-he-mu}}",
+      "problem": "The mu_JT column mixes three and four decimal places (0.215, -0.0299, -0.0629) in a centered column, so the values do not align on the decimal point (already raised in the writer's note, item 10).",
+      "rule": "spec/formatting.md section 8 (numbers aligned on the decimal point; consistent precision within a column)",
+      "suggested_fix": "Align on the decimal point (siunitx S column if LaTeXML handles it, or padding); keeping three significant figures for each gas is right.",
+      "confidence": "high"
+    },
+    {
+      "id": "N6",
+      "category": "units",
+      "severity": "suggestion",
+      "file": "sandboxes/s25/src/ch02_05.tex",
+      "line": 146,
+      "quote": "$\\alpha/\\kappa_T$/(\\si{\\bar\\per\\kelvin})",
+      "problem": "The heading reads alpha/kappa_T/(bar K^-1), two solidi in a row, which is ambiguous in quantity calculus.",
+      "rule": "spec/formatting.md section 8 (column headings use quantity calculus with units)",
+      "suggested_fix": "$(\\alpha/\\kappa_T)$/(\\si{\\bar\\per\\kelvin}); the parentheses add two characters and should not break the 320 px fit.",
+      "confidence": "medium"
+    }
+  ]
+}

@@ -1,0 +1,378 @@
+% Section 23.3 Lasers and photochemistry (writer draft 2026-11-15).
+% Every number comes from compute/ch23/ch23_03.py through \val{s233-...}.
+\section{Lasers and photochemistry}\label{sec-ch23-lasers}
+
+\keyidea{A laser amplifies light only where the upper level outnumbers the lower, an inversion that
+pumping through three or four levels achieves; a quantum yield counts the molecules changed per
+absorbed photon.}
+
+On \val{s233-ruby-date}, at Hughes Research Laboratories in Malibu, California, Theodore Maiman and
+his co-workers C.~K. Asawa and I.~J. D'Haenens fired a coiled flash lamp around a rod of synthetic
+ruby. The chromium ions in the crystal emitted a burst of coherent red light at
+\SI{\val{s233-ruby-nm}}{\nano\metre} on top of their ordinary fluorescence, and the first laser had
+worked. Its red line ends on the ground level of the chromium ion, the level
+that holds every ion before the flash. For the rod to amplify light rather than absorb it, the flash
+had to lift more than half of all the ions out of that level at once.
+
+Light grows as it crosses a medium only when stimulated emission adds photons faster than absorption
+removes them. That requires more molecules in the upper level of a transition than in the lower
+one. Thermal equilibrium never provides this population, so a pump must build it, and how hard that
+is depends on how many levels the scheme uses. The same absorbed photons can instead break a bond or
+twist a molecule, and a quantum yield counts what each photon achieves, from the ozone layer to the
+retina.
+
+\subsection{Turning a population upside down}
+
+Stimulated emission (Section~\ref{sec-ch22-light}) is the process a laser is built on. A photon whose
+energy matches a transition triggers a second photon with the same energy, direction, and phase when
+it passes a molecule in the upper level, while a molecule in the lower level absorbs it. For two
+levels of equal degeneracy, each molecule in the upper level adds photons to a beam as often as each
+molecule in the lower level takes them away. The beam accordingly gains in proportion to the upper
+population and loses in proportion to the lower. In an ordinary sample the lower level wins, and the
+light fades with distance as the Beer--Lambert law of Section~\ref{sec-ch22-light} describes. With
+more molecules in the upper level, a \term{population inversion}, the same law runs in reverse, and
+the light grows by a fixed factor in each centimeter it travels. This light amplification by
+stimulated emission of radiation gives the laser its name.
+
+The Boltzmann populations of Section~\ref{sec-ch22-light} rule an inversion out at equilibrium,
+because they put the ratio of upper to lower at $\exp(-\Delta E/k_\mathrm{B}T)$, which stays below
+one at every temperature. For ruby's red line, with photons of
+\SI{\val{s233-ruby-ev}}{\electronvolt}, $k_\mathrm{B}T$ is only
+\SI{\val{s233-kT-ev}}{\electronvolt} at \SI{\val{s233-Troom}}{\kelvin}, written here to four
+figures because the large exponent magnifies any rounding. The ratio is then
+$\mathrm{e}^{-\val{s233-ruby-x}}=\val{s233-ruby-ratio-m}\times10^{\val{s233-ruby-ratio-e}}$, so
+that the upper level is, in effect, empty. Inversion hence needs \term{pumping}, a supply of
+energy that fills the upper level faster than it empties. Lasers are pumped by light, by an electric
+discharge, or by an electric current.
+
+The simplest pump would be intense light at the laser transition itself, and rate equations show
+why it fails. Let $N_0$ and $N_1$ be the numbers of molecules per unit volume in the lower and the upper
+level. The pump light lifts molecules from level 0 at the rate $k_\mathrm{p}N_0$, where the pump rate
+constant $k_\mathrm{p}$ is proportional to the intensity of the pump light. The same light
+stimulates emission from level 1 at $k_\mathrm{p}N_1$, while spontaneous emission and collisions
+empty level 1 at $k_{10}N_1$. Together,
+\[
+  \frac{\mathrm{d}N_1}{\mathrm{d}t}=k_\mathrm{p}N_0-k_\mathrm{p}N_1-k_{10}N_1 .
+\]
+
+\begin{mathnote}
+Once the pump has run for a while, each population is constant, so its derivative is zero. Setting
+$\mathrm{d}N_1/\mathrm{d}t=0$ turns the differential equation into an algebraic one that gives the
+ratio of the populations directly, as the steady state of Eq.~\ref{eq-ch10-mec-ss} did for a
+reaction intermediate.
+\end{mathnote}
+
+With $\mathrm{d}N_1/\mathrm{d}t=0$ we find that the gain $k_\mathrm{p}N_0$ equals the loss
+$(k_\mathrm{p}+k_{10})N_1$, so
+\[
+  \frac{N_1}{N_0}=\frac{k_\mathrm{p}}{k_\mathrm{p}+k_{10}} .
+\]
+The denominator always exceeds the numerator, and the ratio stays below one at every pump intensity.
+A weak pump, $k_\mathrm{p}\ll k_{10}$, leaves the ratio near $k_\mathrm{p}/k_{10}$, a small number. In
+the limit $k_\mathrm{p}\gg k_{10}$ it approaches one: the two levels are at best equally full,
+because the pump gives back by stimulated emission as much as it takes. A laser accordingly needs at
+least three levels, one pair for the pump and another for the light it amplifies.
+
+\subsection{Three-level and four-level lasers}
+
+Ruby, the laser of \val{s233-ruby-year}, is a \term{three-level laser}
+(Figure~\ref{fig-ch23-las-schemes}a). Its flash lamp lifts chromium ions from the ground level into
+the broad absorption bands that give ruby its color (Section~\ref{sec-ch23-transitions}). From these
+bands the ions drop within a short time, without
+emitting light, to a level that lives much longer, a \term{metastable level}. The red line runs
+from this level back to the ground level. The pump light still stimulates emission from the bands,
+but the bands empty so fast that it finds almost no ions there to send back down. Its color does not
+match the red line either, so it cannot empty the metastable level, and the two-level limit no
+longer applies.
+
+The price is that the lower laser
+level is the ground level itself. Inversion begins only when more than half of all chromium ions sit
+in the metastable level. The flash must lift them faster than they decay, which is why a ruby
+laser needs an intense flash and works in pulses.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch23_03_schemes}{Two energy-level schemes: a three-level laser ends on the crowded ground level, a four-level laser on a level that drains at once.}{Two schematic energy-level diagrams, energy upward, not to scale. The pump is a thin solid arrow with an open head, a fast step a wavy arrow labeled fast, and the laser transition a thick straight arrow labeled laser, slow. Panel (a), a three-level laser: level 0, the ground level, also the lower laser level; level 1, the upper laser level; level 2, a shaded pump band. The pump rises from 0 to the band, a fast step falls from the band to 1, and the laser arrow falls from 1 to 0. Panel (b), a four-level laser: level 0, the ground level; level 1, the lower laser level; level 2, the upper laser level; level 3, a shaded pump band. The pump rises from 0 to the band, fast steps fall from the band to 2 and from 1 to 0, and the laser arrow falls from 2 to 1.}
+  \caption{A four-level laser ends on a level that drains at once, so inversion comes easily, while a
+  three-level laser ends on the crowded ground level. (a) Three-level scheme, as in ruby. (b)
+  Four-level scheme, as in the helium--neon laser. Thin arrows with open heads mark pumping, wavy
+  arrows fast steps that feed no laser light, and thick straight arrows the laser transition,
+  labeled slow because the upper laser level decays slowly on its own and so can fill. Energies
+  are schematic, not to scale.}
+  \label{fig-ch23-las-schemes}
+\end{figure}
+
+A \term{four-level laser} avoids that price by ending its transition on a level above the ground
+level, one that empties quickly (Figure~\ref{fig-ch23-las-schemes}b). We number the levels upward:
+0 is the ground level, 1 the lower laser level, 2 the upper laser level, and 3 the pump band. Before
+the laser light builds up, four first-order steps link the levels. The pump fills the band at
+$k_\mathrm{p}N_0$, the band drains into level 2, level 2 decays into level 1, and level 1 drains
+back to the ground level,
+\begin{align}
+  \frac{\mathrm{d}N_3}{\mathrm{d}t}&=k_\mathrm{p}N_0-k_{32}N_3,\notag\\
+  \frac{\mathrm{d}N_2}{\mathrm{d}t}&=k_{32}N_3-k_{21}N_2,\notag\\
+  \frac{\mathrm{d}N_1}{\mathrm{d}t}&=k_{21}N_2-k_{10}N_1,
+  \label{eq-ch23-las-rate}
+\end{align}
+with $N_0=N-N_1-N_2-N_3$ for a total $N$. In the steady state the last equation alone gives
+\begin{equation}
+  \frac{N_1}{N_2}=\frac{k_{21}}{k_{10}} .
+  \label{eq-ch23-las-ss}
+\end{equation}
+
+When the lower laser level drains faster than the upper one decays, $k_{10}\gg k_{21}$, the lower
+level holds only a small fraction of the upper level's population. Notice that this holds whatever
+the pump does, so even a weak pump inverts the pair. The first two equations give the size of the
+inversion. In the steady state each level passes on what it receives,
+$k_{21}N_2=k_{32}N_3=k_\mathrm{p}N_0$, so that $N_2=k_\mathrm{p}N_0/k_{21}$. The upper level fills
+in proportion to its own lifetime, $1/k_{21}$, and a metastable upper level lets a modest pump build
+a large population.
+
+After the pump is switched on, the populations evolve as Figure~\ref{fig-ch23-las-inversion} shows.
+With an upper level that lives \SI{\val{s233-f2-tau21}}{\micro\second} and a lower level that
+drains $\val{s233-f2-kratio}$ times faster, the upper level reaches \val{s233-f2-pct}\% of its final population
+after about \SI{\val{s233-f2-t95}}{\micro\second}. Throughout, the lower level holds close to
+$k_{21}/k_{10}=\val{s233-f2-ratio}$ of the upper level's population, so the inversion is there from
+the first microseconds and only grows. This is the rise and leveling off of the intermediate of
+Section~\ref{sec-ch10-sequence}, with a source that never runs out.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch23_03_inversion}{\val{s233-fig2-alt}}{\val{s233-fig2-long}}
+  \caption{The upper laser level of a four-level laser fills within a few of its lifetimes, while
+  the lower laser level holds \val{s233-f2-kratio} times fewer atoms, so the population is inverted
+  throughout.
+  Fractions of all atoms in the upper laser level (solid) and the lower laser level (dashed) against
+  time after the pump is switched on, computed from Eq.~\ref{eq-ch23-las-rate} by the Euler method
+  (Eq.~\ref{eq-ch10-seq-euler}) in steps of \SI{\val{s233-f2-dt}}{\micro\second}, with rate
+  constants chosen to show the behavior rather than those of a particular laser:
+  $k_\mathrm{p}=\val{s233-f2-kp-m}\times10^{\val{s233-f2-kp-e}}\ \mathrm{s^{-1}}$,
+  $k_{32}=k_{10}=\val{s233-f2-k32-m}\times10^{\val{s233-f2-k32-e}}\ \mathrm{s^{-1}}$, and
+  $k_{21}=\val{s233-f2-k21-m}\times10^{\val{s233-f2-k21-e}}\ \mathrm{s^{-1}}$. The solid curve is
+  $N_2/N$, the dashed curve $N_1/N$. Logarithmic vertical axis; the dotted line marks the lifetime of
+  the upper level, $t=1/k_{21}$.}
+  \label{fig-ch23-las-inversion}
+\end{figure}
+
+The helium--neon laser, whose red line at \SI{\val{s233-hene-nm}}{\nano\metre} appeared in
+Section~\ref{sec-ch13-waves}, is a four-level laser. Its line joins two excited levels of the neon
+atom, \SI{\val{s233-hene-up-ev}}{\electronvolt} and \SI{\val{s233-hene-lo-ev}}{\electronvolt} above
+the ground level. An electric discharge fills the upper level with the help of helium atoms, which
+electron collisions excite and which hand their energy on to neon. The lower level empties quickly
+by spontaneous emission to levels below it. Many solid-state lasers, among them
+those built on neodymium ions in a crystal, follow the same four-level scheme.
+
+In every laser, two mirrors at the ends of the medium send the light back through the medium many
+times. Photons traveling along the axis are copied again and again on each pass, while those
+traveling in other directions soon leave. One mirror lets a small part of the light out, and that
+part is the beam.
+
+\begin{misconception}
+\textit{A common reading of ``light amplification'' is that a laser makes light out of nothing, or
+gives out more energy as light than it is given.} Every laser photon is paid for by the pump. In the
+helium--neon laser each red photon needs one neon atom raised to the upper laser level,
+\SI{\val{s233-hene-up-ev}}{\electronvolt} above the ground level, and it carries away only
+\SI{\val{s233-hene-ph-ev}}{\electronvolt}. At best, then, \val{s233-hene-frac}\% of the energy put
+into the atom leaves in the beam. The rest leaves as other light and as heat while the atom returns
+from the lower laser level to the ground level, and the discharge wastes more on the way.
+Amplification does not mean more energy but rather more photons in one beam, one direction, and one
+color.
+\end{misconception}
+
+\subsection{What makes laser light special}
+
+Because every stimulated photon copies the phase and the direction of the photon that triggered it,
+the light of a laser is \term{coherent light}. Its waves stay in step across the beam and along it.
+They add as the interfering waves of Section~\ref{sec-ch13-waves} do, and the beam spreads little
+as it travels. The atoms of a lamp, in contrast, emit independently, at random times
+and in every direction, and their waves have no fixed relation to one another.
+
+Laser light is also \term{monochromatic light}, and each frequency it emits is far narrower than
+the line widths of Section~\ref{sec-ch22-light}. The mirrors reinforce only the waves for which a
+whole number of half-wavelengths fits between them, the standing waves of
+Eq.~\ref{eq-ch13-wav-standing}. For mirrors a distance $L$ apart, the allowed wavelengths are
+$2L/n$, so the allowed frequencies, $c/\lambda$, are $nc/2L$, and neighbors differ by $c/2L$. For
+mirrors \SI{\val{s233-cav-L}}{\centi\metre} apart, a length we choose, that spacing is
+$\val{s233-cav-dnu-m}\times10^{\val{s233-cav-dnu-e}}\ \mathrm{Hz}$. The red helium--neon line,
+at $\val{s233-hene-nu-m}\times10^{\val{s233-hene-nu-e}}\ \mathrm{Hz}$, is Doppler-broadened to
+about $\val{s233-hene-dop-m}\times10^{\val{s233-hene-dop-e}}\ \mathrm{Hz}$ at
+\SI{\val{s233-Troom}}{\kelvin}, which our script computes with the formula of
+Section~\ref{sec-ch22-light}. That is \val{s233-cav-modes} times the spacing, so only the two or
+three allowed frequencies near the center of the line, where the gain is largest, can lase. Each
+of them is far narrower than the spacing between them, and a shorter cavity or a filter leaves just
+one. A narrow beam of one color that stays narrow over
+a long distance is what a barcode scanner sweeps across the stripes of a label. Supermarket scanners,
+introduced in \val{s233-barcode-year}, were the public's first contact with a practical laser.
+
+A laser can, in addition, deliver its energy in short pulses. For pulses of nanoseconds, a switch
+between the mirrors blocks the light while the pump fills a long-lived upper level. When the switch
+opens, the stored inversion leaves in a single intense pulse. Such pulses now serve as the flash in
+flash photolysis (Section~\ref{sec-ch10-rates}). Pulses of some tens of femtoseconds, made by
+another technique, follow a molecule as it falls apart (Section~\ref{sec-ch00-units}). The lifetimes of excited states in
+Section~\ref{sec-ch23-fluorescence} are measured in the same way, with a short pulse that excites the
+sample and a detector that records the emission as it decays.
+
+\subsection{Light-driven reactions}
+
+A \term{photochemical reaction} starts when a molecule absorbs a photon whose energy can break one of
+its bonds or carry it over a barrier it could not cross by thermal motion alone. The violet light of
+Example~\ref{ex-ch00-uni-photon} could not break the bond of a hydrogen molecule.
+Ultraviolet photons can break many bonds, and visible ones can still twist a molecule from one shape
+into another. Whether a photon can drive a reaction is only the first question, and the second is
+how many molecules each absorbed photon changes.
+
+The quantum yield of Section~\ref{sec-ch23-fluorescence} counts events per absorbed photon, emitted
+photons in the case of fluorescence. For a reaction the events are molecules changed, and the
+quantum yield of a reaction, $\Phi$, is
+\begin{equation}
+  \Phi=\frac{n(\text{reactant used or product formed})}{n_\mathrm{ph}} ,
+  \label{eq-ch23-las-yield}
+\end{equation}
+where $n_\mathrm{ph}$ is the amount of photons absorbed, in moles. A source of power $P$ shining for
+a time $t$ delivers the energy $Pt$, and each mole of photons of wavelength $\lambda$ carries
+$N_\mathrm{A}hc/\lambda$ (Eq.~\ref{eq-ch00-uni-photon}), so it delivers the amount
+$Pt\lambda/N_\mathrm{A}hc$ of photons. Of these the sample absorbs the share $1-10^{-A}$, where $A$
+is its absorbance (Section~\ref{sec-ch22-light}). A \term{primary quantum yield} counts only the
+products of the first step after absorption, such as the fragments of the molecule that absorbed the
+photon.
+
+The yield tells us what the excited molecule does next. When it has other ways to lose its energy,
+by emission or internal conversion (Section~\ref{sec-ch23-fluorescence}), each path takes a share
+proportional to its rate constant, and $\Phi<1$. A yield below one need not mean wasted photons,
+however, because an excited molecule can also fall apart in more than one way. Ozone absorbing light
+between \val{s233-phi-lo} and \SI{\val{s233-phi-hi}}{\nano\metre} splits into $\mathrm{O_2}$ and an
+oxygen atom in its excited ${}^{1}\mathrm{D}$ state (Section~\ref{sec-ch18-terms}) with
+$\Phi=\val{s233-phi1d}$ and into ground-state products with $\Phi=\val{s233-phi3p}$, so every
+absorbed photon still breaks a molecule.
+
+A yield far above one appears when the first step starts a
+chain (Section~\ref{sec-ch10-mechanisms}). In a mixture of hydrogen and chlorine, a photon splits
+one $\mathrm{Cl_2}$ molecule, and the chlorine atoms carry a chain like that of hydrogen and bromine.
+Many molecules of HCl then form for each photon absorbed. Such a yield does not mean that the
+photon supplies more energy than it has; the chain runs downhill on the reaction's own energy, and
+the photon only starts it.
+
+\begin{example}{Excited oxygen atoms from a mercury lamp}
+\label{ex-ch23-las-yield}
+A low-pressure mercury lamp sends \SI{\val{s233-ex-P}}{\milli\watt} of its
+\SI{\val{s233-hg-air}}{\nano\metre} line (Section~\ref{sec-ch18-terms}) through a cell of path length
+\SI{\val{s233-ex-l}}{\centi\metre} that holds ozone in oxygen at
+$[\mathrm{O_3}]=\val{s233-ex-c-m}\times10^{\val{s233-ex-c-e}}\ \mathrm{mol\,L^{-1}}$, values we
+choose. At this wavelength ozone has the molar absorption coefficient
+$\varepsilon=\val{s233-o3-eps-m}\times10^{\val{s233-o3-eps-e}}\ \mathrm{L\,mol^{-1}\,cm^{-1}}$,
+computed by our script from measured absorption data, and the primary quantum yield of
+excited O atoms is \val{s233-phi1d}. How many excited oxygen atoms does the lamp make in
+\SI{\val{s233-ex-t}}{\second}, if the absorbance stays the same throughout?
+
+\step{Method} Find the amount of photons from the energy delivered, the absorbed share from the
+absorbance, and the atoms from Eq.~\ref{eq-ch23-las-yield}. Only absorbed photons count, because a
+photon that leaves the cell has changed nothing in it.
+
+\step{Answer} In \SI{\val{s233-ex-t}}{\second} the lamp delivers
+$Pt=(\val{s233-ex-P}\times10^{-3}\ \mathrm{W})(\val{s233-ex-t}\ \mathrm{s})$
+${}=\SI{\val{s233-ex-energy}}{\milli\joule}$, and with
+$N_\mathrm{A}hc=\SI{\val{s233-nahc}}{\joule\metre\per\mole}$ the amount of photons that reaches
+the cell is
+\begin{align*}
+  \frac{Pt\lambda}{N_\mathrm{A}hc}
+    &= (\val{s233-ex-energy}\times10^{-3}\ \mathrm{J})\\
+    &\quad\times(\val{s233-hg-air}\times10^{-9}\ \mathrm{m})\\
+    &\quad /(\SI{\val{s233-nahc}}{\joule\metre\per\mole})\\
+    &= \val{s233-ex-nph-m}\times10^{\val{s233-ex-nph-e}}\ \mathrm{mol}.
+\end{align*}
+The absorbance of the sample is $A=\varepsilon[\mathrm{O_3}]l$
+${}=(\val{s233-o3-eps-m}\times10^{\val{s233-o3-eps-e}}\ \mathrm{L\,mol^{-1}\,cm^{-1}})$
+${}\times(\val{s233-ex-c-m}\times10^{\val{s233-ex-c-e}}\ \mathrm{mol\,L^{-1}})$
+${}\times(\val{s233-ex-l}\ \mathrm{cm})$ ${}=\val{s233-ex-A}$, so the cell transmits $10^{-\val{s233-ex-A}}=\val{s233-ex-T10}$ of the light
+and absorbs $1-\val{s233-ex-T10}=\val{s233-ex-fabs}$ of it. The amount absorbed is
+$n_\mathrm{ph}=\val{s233-ex-fabs}\times\val{s233-ex-nph-m}\times10^{\val{s233-ex-nph-e}}\ \mathrm{mol}$
+${}=\val{s233-ex-nabs-m}\times10^{\val{s233-ex-nabs-e}}\ \mathrm{mol}$, and
+Eq.~\ref{eq-ch23-las-yield} gives
+$n(\mathrm{O})=\Phi n_\mathrm{ph}=\val{s233-phi1d}\times\val{s233-ex-nabs-m}\times10^{\val{s233-ex-nabs-e}}\ \mathrm{mol}$
+${}=\val{s233-ex-n1d-m}\times10^{\val{s233-ex-n1d-e}}\ \mathrm{mol}$, or
+$\val{s233-ex-atoms-m}\times10^{\val{s233-ex-atoms-e}}$ excited atoms. Because the two yields of
+ozone add up to one, $\val{s233-ex-nabs-m}\times10^{\val{s233-ex-nabs-e}}$ mol of ozone molecules
+are split, one per absorbed photon. How much the ozone in the cell actually falls depends on what
+the freed atoms do next, the subject of the cycle below.
+
+\step{Your turn} How long must the lamp shine, at the same power and absorbance, to make
+$\val{s233-yt-n-m}\times10^{\val{s233-yt-n-e}}$ mol of excited atoms? [Answer:
+\SI{\val{s233-yt-t}}{\second}]
+\end{example}
+
+Laboratories often count photons chemically instead of with a power meter.
+A \term{chemical actinometer}, a solution whose photochemistry has a well-known quantum yield, is irradiated in place
+of the sample, and the product it forms gives $n_\mathrm{ph}$ through Eq.~\ref{eq-ch23-las-yield}
+read backward. The sample then receives the same light for the same time. When both solutions
+absorb essentially all of it, the amount of the sample's own product, divided by that
+$n_\mathrm{ph}$, is its quantum yield. The method needs no knowledge of the
+lamp's power and corrects for the geometry of the cell, because the actinometer sees the light
+exactly as the sample does.
+
+\subsection{Ozone and vision}
+
+High in the atmosphere, sunlight makes and destroys ozone through four steps, the \term{Chapman
+cycle},
+\begin{align*}
+  &\text{(1)}\quad \mathrm{O_2}+h\nu\rightarrow2\,\mathrm{O}\\
+  &\text{(2)}\quad \mathrm{O}+\mathrm{O_2}+\mathrm{M}\rightarrow\mathrm{O_3}+\mathrm{M}\\
+  &\text{(3)}\quad \mathrm{O_3}+h\nu\rightarrow\mathrm{O_2}+\mathrm{O}\\
+  &\text{(4)}\quad \mathrm{O}+\mathrm{O_3}\rightarrow2\,\mathrm{O_2}
+\end{align*}
+where $h\nu$, the usual shorthand of a reaction equation, stands for an absorbed photon, and M is a
+third body (Section~\ref{sec-ch10-mechanisms}). Step 1 needs at least the dissociation energy of
+$\mathrm{O_2}$, $D_0=\SI{\val{s233-d0-o2}}{\kilo\joule\per\mole}$ (Section~\ref{sec-ch19-diatomics}),
+which a mole of photons supplies only at wavelengths up to
+$\lambda=N_\mathrm{A}hc/D_0=\SI{\val{s233-lam-o2}}{\nano\metre}$, deep in the ultraviolet. This limit
+comes from the energy alone; it says nothing about how strongly $\mathrm{O_2}$ absorbs there, which
+decides how much light the step actually uses. Sunlight of such short wavelengths is absorbed high
+in the atmosphere and does not reach the lower air, so the cycle runs high up, in the stratosphere.
+
+Steps 2 and 3 then pass oxygen atoms back and forth between O and $\mathrm{O_3}$. Ozone holds its
+third atom far more weakly than $\mathrm{O_2}$ holds its second, so step 3 could use photons of far
+longer wavelength (\ref{prc-ch23-las-ozone}). It uses mainly the ultraviolet that $\mathrm{O_2}$
+lets through, where ozone absorbs most strongly (the In practice box below). Each turn
+of steps 2 and 3 converts the energy of one absorbed photon into heat and leaves the ozone where it
+was.
+
+Step 4, with
+$k=\val{s233-k4-m}\times10^{\val{s233-k4-e}}\ \mathrm{cm^3\,molecule^{-1}\,s^{-1}}$ at
+\SI{\val{s233-k4-T}}{\kelvin}, removes an oxygen atom and an ozone molecule together, while step 1
+makes two oxygen atoms. The amount of ozone settles where steps 1 and 4 run at the same rate, a
+steady state in the sense of Section~\ref{sec-ch10-mechanisms}. Sunlight hence supplies the Gibbs
+energy that ozone's formation
+from oxygen requires (Section~\ref{sec-ch05-gibbs}). The chlorine chain of
+Section~\ref{sec-ch10-mechanisms} adds a second route for the net reaction of step 4.
+
+\begin{practice}{What the ozone layer lets through}
+Averaged over the globe, the ozone above each square centimeter of the Earth's surface amounts to
+\val{s233-col-du} Dobson units, with one Dobson unit equal to
+$\val{s233-du-m}\times10^{\val{s233-du-e}}$ molecules per $\mathrm{cm^2}$, or
+$\val{s233-col-N-m}\times10^{\val{s233-col-N-e}}$ molecules per $\mathrm{cm^2}$ in all. Near the
+peak of ozone's strongest ultraviolet band, at \SI{\val{s233-hg-nm}}{\nano\metre}, each molecule
+has the measured absorption cross-section
+$\sigma=\val{s233-o3-sigma-m}\times10^{\val{s233-o3-sigma-e}}\ \mathrm{cm^2}$, the area it blocks.
+The product of the two is \val{s233-col-sN}, so by the Beer--Lambert law in its natural-logarithm
+form the layer lets through the fraction $\mathrm{e}^{-\val{s233-col-sN}}=\val{s233-col-T-m}\times10^{\val{s233-col-T-e}}$, in effect none.
+A mole of such photons carries \SI{\val{s233-hg-kJ}}{\kilo\joule\per\mole}, more than the C--C bond
+enthalpy of \SI{\val{s233-b-CC}}{\kilo\joule\per\mole} (Section~\ref{sec-ch03-formation}), enough to
+break bonds in the molecules of living cells, were it to reach them.
+\end{practice}
+
+Vision, too, begins with a photochemical step, in the rod cells of the retina. There the pigment
+rhodopsin holds a molecule of retinal whose chain is bent at one double bond, the 11-\textit{cis}
+form. Absorbing a single photon twists this bond and straightens the chain into the
+all-\textit{trans} form, a \term{photoisomerization}. The change of shape starts the nerve signal through steps beyond the
+scope of this book. At \SI{\val{s233-rh-nm}}{\nano\metre}, where a mole of photons carries
+\SI{\val{s233-rh-kJ}}{\kilo\joule\per\mole}, the measured quantum yield of the isomerization is
+\val{s233-rh-phi}.
+
+The yield hardly depends on the color of the light that is absorbed. It is the same from \val{s233-rh-lo} to
+\SI{\val{s233-rh-nm}}{\nano\metre} and only \val{s233-rh-drop}\% lower at
+\SI{\val{s233-rh-red}}{\nano\metre}, where a photon carries less energy. The twist does not wait for
+the excited molecule to relax, as the emission of Kasha's rule does
+(Section~\ref{sec-ch23-fluorescence}), but rather is complete within about
+\SI{\val{s233-rh-fs}}{\femto\second}, while the molecule still carries the photon's extra
+vibrational energy. The small drop on the red side, where that extra energy is smallest, is
+probably a sign of it. Whatever its color, then, one absorbed photon switches one pigment molecule
+more often than not.

@@ -1,0 +1,100 @@
+% Reflection of a wave by two neighboring planes of atoms (Section 13.4). Schematic, not to scale.
+% History: 2026-11-15 head-on surface grating (d sin theta, theta from the normal); version 2
+% (OS [018], D16, 2026-11-21) the same geometry simplified. Version 2, release-candidate round
+% (OS 2026-11-22: "Improved but still wrong; e.g., the blue lines must be tilted. Redesign/redraw
+% close to the attached example"): redrawn as the standard picture of reflection from lattice
+% planes. The incident rays meet the planes at the glancing angle theta and the diffracted rays
+% leave at theta; the ray reflected by the lower plane travels farther by 2d sin(theta), d sin(theta)
+% on the way in and d sin(theta) on the way out (thick), each the side opposite theta in a right
+% triangle whose hypotenuse is d; the direct beam (dashed) and the diffracted beam enclose 2 theta.
+% Every length below is a drawing choice; the figure carries no data.
+\documentclass[border=3pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,
+  ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{unicode-math}
+\setmathfont{FiraMath-Regular.otf}% sans math, letters from the label font (OS 2026-11-11)
+\setmathfont[range=it/{latin,Latin}]{texgyreheros-italic.otf}
+\setmathfont[range=up/{latin,Latin,num}]{texgyreheros-regular.otf}
+\setmathfont[range={"03BD,"1D708}]{STIXTwoMath-Regular.otf}% D30: the Greek nu from STIX Two Math, as in the text (OS, 2026-11-21)
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.markings}
+\definecolor{garnet}{HTML}{782F40}
+\definecolor{blue}{HTML}{2E6DA4}
+\definecolor{slate}{HTML}{2C2A29}
+\definecolor{slateB}{HTML}{565554}
+\definecolor{goldB}{HTML}{E7DCC4}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,color=slate,
+  % incident rays carry their arrowhead halfway along, so that the thick extra path can lie on top
+  inray/.style={line width=0.8pt,blue,postaction={decorate},decoration={markings,
+    mark=at position 0.5 with {\arrow{Stealth[length=4.5pt]}}}},
+  ray/.style={line width=0.8pt,slate,-{Stealth[length=4.5pt]}},
+  direct/.style={line width=0.7pt,slateB,dash pattern=on 3pt off 2pt,-{Stealth[length=4pt]}},
+  plane/.style={line width=0.6pt,slateB},
+  aux/.style={slateB,line width=0.55pt,dash pattern=on 1pt off 1.5pt},
+  ang/.style={slateB,line width=0.5pt},
+  dim/.style={line width=0.5pt,slateB,{Stealth[length=3.5pt]}-{Stealth[length=3.5pt]}}]
+  \pgfmathsetmacro{\th}{35}                 % the glancing angle theta, in degrees (drawing only)
+  \pgfmathsetmacro{\d}{1.6}                 % the spacing d of the planes
+  \pgfmathsetmacro{\ds}{\d*sin(\th)}        % d sin(theta)
+  \pgfmathsetmacro{\L}{3.0}                 % length of the upper rays
+  \pgfmathsetmacro{\Lo}{\L+\ds}             % length of the lower rays (one wavefront at each end)
+  \pgfmathsetmacro{\half}{3.6}              % half the length of the drawn planes
+  \coordinate (A) at (0,0);                 % atom of the upper plane that reflects the upper ray
+  \coordinate (B) at (0,-\d);               % atom of the lower plane below it
+  \coordinate (ui) at ({cos(\th)},{-sin(\th)});   % direction of the incident rays
+  \coordinate (uo) at ({cos(\th)},{sin(\th)});    % direction of the diffracted rays
+  \coordinate (P) at ($(B)-\ds*(ui)$);      % foot of the perpendicular from A on the lower incident ray
+  \coordinate (Q) at ($(B)+\ds*(uo)$);      % foot of the perpendicular from A on the lower diffracted ray
+  % the two right triangles A-P-B and A-Q-B, lightly filled
+  \fill[goldB] (A) -- (P) -- (B) -- (Q) -- cycle;
+  % three planes of atoms
+  \foreach \y in {0,-\d,-2*\d} {
+    \draw[plane] (-\half,\y) -- (\half,\y);
+  }
+  % the spacing d at the right
+  \draw[dim] (\half+0.3,0) -- (\half+0.3,-\d);
+  \node[anchor=west] at (\half+0.36,-\d/2) {$d$};
+  % incident rays: both start on one wavefront, so the lower one is longer by d sin(theta)
+  \draw[inray] ($(A)-\L*(ui)$) -- (A);
+  \draw[inray] ($(B)-\Lo*(ui)$) -- (B);
+  \node[blue,anchor=south] at ($(A)-\L*(ui)+(-0.25,0.08)$) {incident wave};
+  % diffracted rays: both end on one wavefront
+  \draw[ray] (A) -- ($(A)+\L*(uo)$);
+  \draw[ray] (B) -- ($(B)+\Lo*(uo)$);
+  \node[anchor=south] at ($(A)+\L*(uo)+(0.25,0.08)$) {diffracted wave};
+  % the direct beam: the lower incident ray continued, dashed
+  \draw[direct] (B) -- ($(B)+1.5*(ui)$);
+  \node[slateB,anchor=west] at ($(B)+1.5*(ui)+(0.08,-0.02)$) {direct beam};
+  % the extra path of the lower ray (thick), and the lines of equal path through A (dotted)
+  \draw[garnet,line width=2.2pt] (P) -- (B) -- (Q);
+  \draw[aux] (A) -- (P);
+  \draw[aux] (A) -- (Q);
+  \draw[aux] (A) -- (B);
+  % right-angle marks at P and Q
+  \pgfmathsetmacro{\r}{0.13}
+  \draw[ang] ($(P)+\r*(ui)$) -- ($(P)+\r*(ui)+\r*({sin(\th)},{cos(\th)})$) -- ($(P)+\r*({sin(\th)},{cos(\th)})$);
+  \draw[ang] ($(Q)-\r*(uo)$) -- ($(Q)-\r*(uo)+\r*({-sin(\th)},{cos(\th)})$) -- ($(Q)+\r*({-sin(\th)},{cos(\th)})$);
+  % labels of the two halves of the extra path, beside them above the lower plane
+  \node[garnet,anchor=east,inner sep=1pt] at ($(P)+(-0.12,-0.27)$) {$d\sin\theta$};
+  \node[garnet,anchor=west,inner sep=1pt] at ($(Q)+(0.12,-0.27)$) {$d\sin\theta$};
+  % theta between the incident ray and the plane, and between the plane and the diffracted ray, at A
+  \draw[ang] ($(A)+(-0.8,0)$) arc[start angle=180,end angle={180-\th},radius=0.8];
+  \node at ($(A)+({180-\th/2}:1.03)$) {$\theta$};
+  \draw[ang] ($(A)+(0.8,0)$) arc[start angle=0,end angle={\th},radius=0.8];
+  \node at ($(A)+({\th/2}:1.03)$) {$\theta$};
+  % theta inside the left triangle, between the spacing d and the dotted line A-P
+  \draw[ang] ($(A)+(0,-0.5)$) arc[start angle=270,end angle={270-\th},radius=0.5];
+  \node[anchor=east,inner sep=1pt] at ($(A)+(-0.05,-0.8)$) {$\theta$};% left of the dotted line A-B
+  % 2 theta between the direct beam and the diffracted beam, at B
+  \draw[ang,{Stealth[length=3pt]}-{Stealth[length=3pt]}] ($(B)+({-\th}:0.72)$) arc[start angle={-\th},end angle={\th},radius=0.72];
+  \node[anchor=west,inner sep=1pt] at ($(B)+({-\th/2+3}:0.8)$) {$2\theta$};
+  % atoms, drawn last so that they sit on top
+  \foreach \y in {0,-\d,-2*\d} {
+    \foreach \x in {-3.4,-1.7,0,1.7,3.4} {
+      \fill[slate] (\x,\y) circle (0.07);
+    }
+  }
+\end{tikzpicture}
+\end{document}

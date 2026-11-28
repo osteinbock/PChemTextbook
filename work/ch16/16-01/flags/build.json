@@ -1,0 +1,42 @@
+{
+  "checker": "build",
+  "section": "16.1",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch16/16-01/packet.md": "773b361dd4d18925f941e15447bf57a2e016177b06a27a8ce5153327def6f3e5",
+    "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "numbers",
+      "severity": "error",
+      "file": "sandboxes/s161/src/ch16_01_solutions.tex",
+      "line": 63,
+      "quote": "$\\omega=L/I$ ${}=(\\val{s161-p7-L-m}\\times10^{\\val{s161-p7-L-e}}\\ \\mathrm{J\\,s})$\n${}=\\val{s161-p7-w-m}\\times10^{\\val{s161-p7-w-e}}\\ \\mathrm{s^{-1}}$ ... $E=L^2/2I$ ${}=(\\val{s161-p7-L2-m}\\times10^{\\val{s161-p7-L2-e}}\\ \\mathrm{J^2\\,s^2})$\n${}=\\val{s161-p7-E-m}...$ ... (c) $L/\\hbar=(\\val{s161-p7-L-m}\\times10^{\\val{s161-p7-L-e}})$\n${}=\\val{s161-p7-Lhbar}$",
+      "problem": "Outside my categories (seen while checking the 320 px splits). All three chains of the P16.7 solution have lost their divisor, so both editions print \"ω = L/I = (6.0 × 10⁻³⁴ J s) = 2.0 × 10¹² s⁻¹\", \"E = L²/2I = (3.6 × 10⁻⁶⁷ J² s²) = 6.0 × 10⁻²² J\" and \"L/ħ = (6.0 × 10⁻³⁴) = 5.7\" (print page 16, physical page 22; HTML Chx4.Sx1.html). The pieces were apparently dropped when the inline chains were split for reflow; the results themselves are right.",
+      "rule": "formatting.md §10 (solution steps with every number from the script); CLAUDE.md hard rule 1",
+      "suggested_fix": "Insert the missing pieces after each numerator: ${}/(\\val{s161-p7-I-m}\\times10^{\\val{s161-p7-I-e}}\\ \\mathrm{kg\\,m^2})$ after line 63; ${}/(2\\times\\val{s161-p7-I-m}\\times10^{\\val{s161-p7-I-e}}\\ \\mathrm{kg\\,m^2})$ after line 67; ${}/(\\val{s161-hbar-m}\\times10^{\\val{s161-hbar-e}})$ after line 69 (6.0/1.0546 = 5.69, prints 5.7).",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s161/compute/ch16/ch16_01.py",
+      "quote": "Angle around the ring/degree,Quantum number 0,Quantum number 1,Quantum number 2,Quantum number 3 ... 90,1.000,0.000,-1.000,-0.000",
+      "problem": "The data table under Figure 16.1 (HTML details and CSV) names its columns only by the quantum number, so a screen-reader user hears \"Quantum number 1: 0.966\" without being told that the values are cos m_l φ, the ripple drawn around the ring. Several cells also print a negative zero, \"-0.000\" (at 90°, 135°, 270°, 315°, 330°).",
+      "rule": "figures_and_accessibility.md §5 (long description and data table carry what a sighted reader takes from the figure)",
+      "suggested_fix": "Name the quantity in the headers, for example \"cos(m_l φ), m_l = 1\", and add 0.0 to each rounded value (or format round(x, 3) + 0.0) so that -0.000 prints as 0.000.",
+      "confidence": "medium"
+    }
+  ]
+}

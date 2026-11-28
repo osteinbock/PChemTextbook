@@ -1,0 +1,517 @@
+% Abschnitt 9.2 Standardpotentiale und Nernst-Gleichung (deutsche Übersetzung, 2026-11-22; aus book/src/ch09_02.tex, commit 976908b).
+% Jede Zahl kommt über \val{s92-...} aus compute/ch09/ch09_02.py.
+\section{Standardpotentiale und Nernst-Gleichung}\label{sec-ch09-nernst}
+\keyidea{Eine einzige Tabelle von Standardpotentialen liefert die freie Standardreaktionsenthalpie
+jeder Redoxreaktion, die sich aus ihren Zeilen bilden lässt. Die Nernst-Gleichung überträgt diese
+Größe auf jede Zusammensetzung.}
+Ein pH-Meter ist ein Voltmeter, dessen Elektrode bei \SI{\val{s92-T25C}}{\celsius}
+(\SI{\val{s92-T25K}}{\kelvin}) mit jeder Änderung der Wasserstoffionenaktivität um den Faktor zehn
+ihr Potential um \SI{\val{s92-slope}}{\milli\volt} verschiebt. Hinter dieser Anzeige stehen zwei
+Ergebnisse. Eine einzige Tabelle von Potentialen, die alle auf dieselbe Referenzelektrode bezogen
+sind, ersetzt eine Tabelle freier Reaktionsenthalpien, und die Nernst-Gleichung passt jedes Potential
+über den Reaktionsquotienten aus Abschnitt~\ref{sec-ch08-constant} an die tatsächliche
+Zusammensetzung an. Über einen Temperaturbereich gemessen, liefern dieselben Potentiale außerdem
+ohne Kalorimeter Reaktionsentropien und -enthalpien.
+
+\subsection{Ein Nullpunkt für Elektrodenpotentiale}
+
+Ein Voltmeter, das an eine Zelle angeschlossen ist, zeigt die Differenz zwischen den Potentialen
+ihrer beiden Elektroden an (Abschnitt~\ref{sec-ch09-cells}), nie das Potential einer Elektrode
+allein. Eine Skala der Elektrodenpotentiale braucht daher einen vereinbarten Nullpunkt, so wie die
+Höhen einer Landkarte den Meeresspiegel als Nullpunkt brauchen.
+
+Den Nullpunkt bildet die \term{Standardwasserstoffelektrode} (Normalwasserstoffelektrode; engl.
+\engl{\textit{standard hydrogen electrode}}, SHE), in der Wasserstoff bei
+$p^\circ=\SI{\val{s92-pstd}}{\bar}$ über Platin in einer Lösung von Wasserstoffionen der Aktivität
+eins perlt. Vereinbarungsgemäß ist ihr Potential bei jeder Temperatur null. Das \term{Standardpotential}
+$E^\circ(\mathrm{Ox/Red})$ jedes anderen Redoxpaars ist dann die Standardzellspannung der Zelle mit
+der Wasserstoffelektrode links und der Elektrode des Paars rechts; für Kupfer ist das
+$\mathrm{Pt(s)}\mathrel{|}\mathrm{H_2(g)}\mathrel{|}\mathrm{H^+(aq)}$
+${}\mathrel{\|}\mathrm{Cu^{2+}(aq)}\mathrel{|}\mathrm{Cu(s)}$. Weil nach der Konvention aus
+Abschnitt~\ref{sec-ch09-cells} an der rechten Elektrode die Reduktion abläuft, gehört jedes
+Potential zu seinem als Reduktion formulierten Redoxpaar, hier
+$\mathrm{Cu^{2+}(aq)}+2\,\mathrm{e^-}$ ${}\rightarrow\mathrm{Cu(s)}$. Tabellen nennen diese Werte
+oft Standardreduktionspotentiale. Die Bezeichnung nennt die oxidierte Form zuerst, wie in
+$E^\circ(\mathrm{Cu^{2+}/Cu})$.
+
+Dieser Nullpunkt fügt der Thermodynamik keine neue Annahme hinzu, denn er formuliert in elektrischer
+Form die Konvention aus Abschnitt~\ref{sec-ch08-solution}, nach der $\mathrm{H^+(aq)}$ die freie
+Standardbildungsenthalpie null hat. Die obige Zelle führt die Reaktion
+$\mathrm{Cu^{2+}(aq)}+\mathrm{H_2(g)}$ ${}\rightarrow\mathrm{Cu(s)}+2\,\mathrm{H^+(aq)}$ aus, deren
+freie Standardreaktionsenthalpie $\Delta_\mathrm{r}G^\circ=-zFE^\circ$ ist
+(Gl.~\ref{eq-ch09-cel-drgstd}). Da $\mathrm{H_2}$, $\mathrm{H^+}$ und Cu alle die freie
+Bildungsenthalpie null haben, ist $\Delta_\mathrm{r}G^\circ$ gleich
+$-\Delta_\mathrm{f}G^\circ(\mathrm{Cu^{2+}})$, und es gilt
+$E^\circ(\mathrm{Cu^{2+}/Cu})=\Delta_\mathrm{f}G^\circ(\mathrm{Cu^{2+}})/(2F)$. Demnach ist das
+Standardpotential eines Metall-Redoxpaars die freie Standardbildungsenthalpie des Metallions,
+geteilt durch $zF$, also eine freie Bildungsenthalpie in elektrischen Einheiten; die Zahl $z$ der
+übertragenen Elektronen ist hier gleich der Ladungszahl des Ions.
+
+Am Redoxpaar des Kaliums lässt sich die Konvention erproben, denn Tabellen von Bildungsenthalpien
+und Entropien sagen sein Potential voraus. Damit die Ladungen ausgeglichen sind und die Werte für
+$\mathrm{H^+(aq)}$ null sind, formulieren wir seine Reaktion gegen die Wasserstoffelektrode:
+$\mathrm{K^+(aq)}+\tfrac12\,\mathrm{H_2(g)}$ ${}\rightarrow\mathrm{K(s)}+\mathrm{H^+(aq)}$. Mit der Bildungsenthalpie
+aus Abschnitt~\ref{sec-ch03-formation} und den Entropien aus Abschnitt~\ref{sec-ch04-thirdlaw} ist
+\begin{align*}
+  \Delta_\mathrm{r}H^\circ&=-\Delta_\mathrm{f}H^\circ(\mathrm{K^+})\\
+  &=\SI{\val{s92-k-dH}}{\kilo\joule\per\mole},\\
+  \Delta_\mathrm{r}S^\circ&=S^\circ(\mathrm{K})-S^\circ(\mathrm{K^+})\\
+  &\quad-\tfrac12S^\circ(\mathrm{H_2})\\
+  &=\SI{\val{s92-k-SK}}{\joule\per\kelvin\per\mole}\\
+  &\quad-\SI{\val{s92-k-SKp}}{\joule\per\kelvin\per\mole}\\
+  &\quad-\tfrac12\times\SI{\val{s92-k-SH2}}{\joule\per\kelvin\per\mole}\\
+  &=\SI{\val{s92-k-dS}}{\joule\per\kelvin\per\mole},\\
+  -T\Delta_\mathrm{r}S^\circ&=-\SI{\val{s92-T}}{\kelvin}\\
+  &\quad\times(\SI{\val{s92-k-dS}}{\joule\per\kelvin\per\mole})\\
+  &=+\val{s92-k-TdS}\times10^{3}\ \mathrm{J\,mol^{-1}}\\
+  &=+\SI{\val{s92-k-TdS}}{\kilo\joule\per\mole},\\
+  \Delta_\mathrm{r}G^\circ&=\Delta_\mathrm{r}H^\circ-T\Delta_\mathrm{r}S^\circ\\
+  &=(\val{s92-k-dH}+\val{s92-k-TdS})\ \mathrm{kJ\,mol^{-1}}\\
+  &=\SI{\val{s92-k-dG}}{\kilo\joule\per\mole}
+\end{align*}
+bei \SI{\val{s92-T}}{\kelvin}. Mit $z=1$ ist das Potential
+$E^\circ(\mathrm{K^+/K})=-\Delta_\mathrm{r}G^\circ/F$, und mit
+$\Delta_\mathrm{r}G^\circ=\val{s92-k-dG}\times10^{3}\ \mathrm{J\,mol^{-1}}$ und
+$F=\SI{\val{s92-F}}{\coulomb\per\mole}$ ergibt sich $E^\circ(\mathrm{K^+/K})=\SI{\val{s92-k-E}}{\volt}$,
+da ein Joule pro Coulomb ein Volt ist. Die Tabelle unten führt \SI{\val{s92-E-K}}{\volt} auf, in
+guter Übereinstimmung mit dem Wert aus thermochemischen Daten; der Unterschied von \val{s92-k-diff}~mV entspricht der Streuung zwischen zwei Datensammlungen.
+
+Je zwei Redoxpaare aus der Tabelle lassen sich zu einer Zelle verbinden, und die
+Standardzellspannung dieser Zelle folgt durch Subtraktion. Eine Halbreaktion mit freien Elektronen
+kann nicht für sich allein ablaufen, aber wir können jeder Reduktionshalbreaktion die freie
+Standardreaktionsenthalpie $-zFE^\circ$ ihrer Zelle gegen die Wasserstoffelektrode zuordnen. Diese
+freie Enthalpie ist eine Differenz gegenüber der Wasserstoffelektrode. Werden zwei Halbreaktionen kombiniert, so fallen die Wasserstoffanteile heraus; diese freien Enthalpien addieren und subtrahieren sich also wie
+die gewöhnlicher Reaktionen. Das Redoxpaar A stehe rechts, das Redoxpaar B links, beide für dieselbe Zahl $z$ von Elektronen formuliert. Die Zellreaktion ist die Reduktion von A minus die Reduktion von
+B, ihre freie Standardreaktionsenthalpie also $-zFE^\circ(\mathrm{A})+zFE^\circ(\mathrm{B})$.
+Division durch $-zF$ ergibt
+\begin{equation}
+  E^\circ=E^\circ_\mathrm{rechts}-E^\circ_\mathrm{links}
+  \label{eq-ch09-nrn-diff}
+\end{equation}
+für jede Zelle, wobei beide Potentiale der Tabelle entnommen sind. Die Wasserstoffelektrode ist
+herausgefallen, wie es sich für einen Bezugspunkt gehört.
+
+Im Labor ist eine Wasserstoffelektrode mit ihrer Gasflasche und ihrem platinierten Platin lästig;
+gemessen wird deshalb gegen eine \term{Referenzelektrode}, eine robuste Elektrode, deren Potential
+auf der Wasserstoffskala festliegt und bekannt ist. Bei \SI{\val{s92-T25C}}{\celsius}
+(\SI{\val{s92-T25K}}{\kelvin}) liegt die Silber-Silberchlorid-Elektrode in gesättigter
+Kaliumchloridlösung bei \SI{\val{s92-ref-agcl}}{\volt}. Die gesättigte Kalomelelektrode, Quecksilber
+unter Quecksilber(I)-chlorid in derselben Lösung, liegt bei \SI{\val{s92-ref-sce}}{\volt}. Addiert
+man das Potential der Referenzelektrode zu einem Messwert, so erhält man den Wert auf der
+Wasserstoffskala.
+
+\subsection{Die elektrochemische Spannungsreihe}
+
+Nach ihren Standardpotentialen geordnet, bilden die Redoxpaare die \term{elektrochemische
+Spannungsreihe} (Tabelle~\ref{tab-ch09-nrn-series}). Ein Paar weit oben in der Tabelle hat eine
+oxidierte Form, die leicht Elektronen aufnimmt, am stärksten beim Fluor. Ein Paar weit unten
+hat eine reduzierte Form, die leicht Elektronen abgibt, am stärksten bei Lithium und Kalium. Nach
+Gl.~\ref{eq-ch09-nrn-diff} hat eine Zelle mit dem höheren Paar rechts $E^\circ>0$ und damit
+$\Delta_\mathrm{r}G^\circ<0$. Jede oxidierte Form der Tabelle reagiert daher unter
+Standardbedingungen mit der reduzierten Form jedes Paars, das unter ihr steht.
+
+\begin{table}[!tb]
+  \centering
+  \caption{Die oxidierten Formen oben sind die stärksten Oxidationsmittel, die reduzierten Formen
+  unten die stärksten Reduktionsmittel. Die Standardpotentiale gelten für Wasser bei
+  \SI{\val{s92-T}}{\kelvin}. Sie sind als Reduktionen formuliert und nach dem Potential geordnet.}
+  \label{tab-ch09-nrn-series}
+  \tablefont
+  \begin{tabular}{@{}lr@{}}
+    \toprule
+    Halbreaktion & $E^\circ$/V\\
+    \midrule
+    F\textsubscript{2}(g) + 2e\textsuperscript{−} → 2F\textsuperscript{−}(aq) & $\val{s92-E-F2}$\\
+    Cl\textsubscript{2}(g) + 2e\textsuperscript{−} → 2Cl\textsuperscript{−}(aq) & $\val{s92-E-Cl2}$\\
+    O\textsubscript{2}(g) + 4H\textsuperscript{+}(aq) + 4e\textsuperscript{−} → 2H\textsubscript{2}O(l) & $\val{s92-E-O2}$\\
+    Ag\textsuperscript{+}(aq) + e\textsuperscript{−} → Ag(s) & $\val{s92-E-Ag}$\\
+    Fe\textsuperscript{3+}(aq) + e\textsuperscript{−} → Fe\textsuperscript{2+}(aq) & $\val{s92-E-Fe32}$\\
+    Cu\textsuperscript{+}(aq) + e\textsuperscript{−} → Cu(s) & $\val{s92-E-Cu1}$\\
+    Cu\textsuperscript{2+}(aq) + 2e\textsuperscript{−} → Cu(s) & $\val{s92-E-Cu2}$\\
+    Cu\textsuperscript{2+}(aq) + e\textsuperscript{−} → Cu\textsuperscript{+}(aq) & $\val{s92-E-Cu21}$\\
+    2H\textsuperscript{+}(aq) + 2e\textsuperscript{−} → H\textsubscript{2}(g) & $\val{s92-E-H}$\\
+    Pb\textsuperscript{2+}(aq) + 2e\textsuperscript{−} → Pb(s) & $\val{s92-E-Pb}$\\
+    Fe\textsuperscript{2+}(aq) + 2e\textsuperscript{−} → Fe(s) & $\val{s92-E-Fe2}$\\
+    Zn\textsuperscript{2+}(aq) + 2e\textsuperscript{−} → Zn(s) & $\val{s92-E-Zn}$\\
+    Al\textsuperscript{3+}(aq) + 3e\textsuperscript{−} → Al(s) & $\val{s92-E-Al}$\\
+    Mg\textsuperscript{2+}(aq) + 2e\textsuperscript{−} → Mg(s) & $\val{s92-E-Mg}$\\
+    K\textsuperscript{+}(aq) + e\textsuperscript{−} → K(s) & $\val{s92-E-K}$\\
+    Li\textsuperscript{+}(aq) + e\textsuperscript{−} → Li(s) & $\val{s92-E-Li}$\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{Alle Werte stammen aus einer einzigen Datensammlung, die Gase auf einen Druck von einer
+  Atmosphäre bezieht. Auf den Standarddruck von \SI{\val{s92-pstd}}{\bar} bezogen, läge jeder Wert
+außer dem des Wasserstoff-Redoxpaars um
+  \val{s92-atm-lo}--\SI{\val{s92-atm-hi}}{\milli\volt} tiefer; das ist weniger als eine halbe Einheit der
+  letzten angegebenen Stelle. Die Quelle gibt den Wert für Eisen(II) auf zwei Nachkommastellen an.}
+\end{table}
+
+Das Wasserstoff-Redoxpaar teilt die Metalle in solche, die sich in Säure lösen, und solche, die sich nicht
+lösen. Zink liegt darunter; die Reaktion
+$\mathrm{Zn(s)}+2\,\mathrm{H^+(aq)}$ ${}\rightarrow\mathrm{Zn^{2+}(aq)}+\mathrm{H_2(g)}$ hat also
+$E^\circ=\SI{\val{s92-E-H}}{\volt}-(\SI{\val{s92-E-Zn}}{\volt})$ ${}=\SI{\val{s92-zn-acid}}{\volt}$,
+und Zink löst sich in Säure der Aktivität eins, während Wasserstoff entweicht. Kupfer und Silber
+liegen darüber, und für Kupfer hat dieselbe Reaktion $E^\circ=\SI{\val{s92-cu-acid}}{\volt}$; Kupfer
+löst sich also nicht in einer Säure, die kein anderes Oxidationsmittel enthält. Die Tabelle sagt,
+in welche Richtung eine Reaktion unter Standardbedingungen ablaufen kann; wie schnell sie abläuft,
+ist eine andere Frage, die Potentiale nicht beantworten.
+
+\begin{misconception}
+\textit{Es liegt nahe, ein Standardpotential zu verdoppeln, wenn man eine Halbreaktion verdoppelt,
+oder die Standardpotentiale zweier Halbreaktionen zu addieren, um das Potential einer dritten zu
+erhalten.} Ein Standardpotential ist eine freie Enthalpie pro Ladungseinheit,
+$E^\circ=-\Delta_\mathrm{r}G^\circ/(zF)$. Verdoppeln einer Halbreaktion verdoppelt sowohl
+$\Delta_\mathrm{r}G^\circ$ als auch $z$ und lässt $E^\circ$ unverändert
+(Abschnitt~\ref{sec-ch09-cells}). Was sich beim Addieren von Gleichungen addiert, ist
+$\Delta_\mathrm{r}G^\circ$ (Abschnitt~\ref{sec-ch08-constant}).
+
+Für Eisen hat Halbreaktion 1, $\mathrm{Fe^{3+}(aq)}+\mathrm{e^-}$ ${}\rightarrow\mathrm{Fe^{2+}(aq)}$,
+den Wert $\Delta_\mathrm{r}G^\circ=-F\times\SI{\val{s92-E-Fe32}}{\volt}$
+${}=\SI{\val{s92-mc-g1}}{\kilo\joule\per\mole}$, und Halbreaktion 2,
+$\mathrm{Fe^{2+}(aq)}+2\,\mathrm{e^-}$ ${}\rightarrow\mathrm{Fe(s)}$, den Wert
+$\Delta_\mathrm{r}G^\circ=-2F\times(\SI{\val{s92-E-Fe2}}{\volt})$
+${}=\SI{\val{s92-mc-g2}}{\kilo\joule\per\mole}$. Zusammengezählt ergeben sie Halbreaktion 3,
+$\mathrm{Fe^{3+}(aq)}+3\,\mathrm{e^-}$ ${}\rightarrow\mathrm{Fe(s)}$, mit
+$\Delta_\mathrm{r}G^\circ=\SI{\val{s92-mc-gsum}}{\kilo\joule\per\mole}$,
+also ist $E^\circ(\mathrm{Fe^{3+}/Fe})=-\Delta_\mathrm{r}G^\circ/(3F)$ ${}=\SI{\val{s92-mc-E}}{\volt}$.
+Bezeichnen die Indizes die drei Halbreaktionen, so ist
+$\Delta_\mathrm{r}G^\circ_3=\Delta_\mathrm{r}G^\circ_1+\Delta_\mathrm{r}G^\circ_2$ und
+$z_3=z_1+z_2$; Division von $-z_3FE^\circ_3=-z_1FE^\circ_1-z_2FE^\circ_2$ durch $-z_3F$ ergibt also
+\[
+  E^\circ_3=\frac{z_1E^\circ_1+z_2E^\circ_2}{z_1+z_2},
+\]
+hier $[1\times\val{s92-E-Fe32}+2\times(\val{s92-E-Fe2})]/3$~V. Das ist der nach der Zahl ihrer Elektronen
+gewichtete Mittelwert der beiden Potentiale. Ihre Summe, \SI{\val{s92-mc-sum}}{\volt}, hat keine
+Bedeutung.
+\end{misconception}
+
+\subsection{Die Nernst-Gleichung}
+
+Außerhalb der Standardbedingungen folgt das Potential aus der freien Reaktionsenthalpie aus
+Abschnitt~\ref{sec-ch08-constant},
+\[
+  \Delta_\mathrm{r}G=\Delta_\mathrm{r}G^\circ+RT\ln Q,
+\]
+wobei $Q$ der mit Aktivitäten formulierte Reaktionsquotient ist. Mit $\Delta_\mathrm{r}G=-zFE$ und
+$\Delta_\mathrm{r}G^\circ=-zFE^\circ$ (Gl.~\ref{eq-ch09-cel-drg} und \ref{eq-ch09-cel-drgstd})
+wird daraus
+$-zFE=-zFE^\circ+RT\ln Q$. Teilen wir jeden Term durch $-zF$, so wird das Pluszeichen des letzten
+Terms zu einem Minuszeichen, und wir erhalten die \term{Nernst-Gleichung},
+\begin{equation}
+  E=E^\circ-\frac{RT}{zF}\ln Q.
+  \label{eq-ch09-nrn-nernst}
+\end{equation}
+Der Faktor $RT/F$ ist eine Spannung, denn ein Joule pro Coulomb ist ein Volt, und bei
+\SI{\val{s92-T}}{\kelvin} beträgt er $RT/F=\SI{\val{s92-RTF-mV}}{\milli\volt}$. Überwiegen die
+Reaktanten, so ist $Q<1$ und $\ln Q$ negativ, und die Zellspannung ist größer als $E^\circ$. Sammeln
+sich Produkte an, so wächst $Q$ und $E$ sinkt, und bei $Q=1$ ist die Spannung gleich ihrem
+Standardwert.
+
+Dieselbe Gleichung gilt für eine einzelne Elektrode, aufgefasst als Zelle mit der
+Wasserstoffelektrode links. Wasserstoff und seine Ionen haben dort die Aktivität eins; $Q$ reduziert sich also auf den Quotienten der Halbreaktion allein, ohne die Elektronen. Für
+$\mathrm{Cu^{2+}(aq)}+2\,\mathrm{e^-}$ ${}\rightarrow\mathrm{Cu(s)}$ hat das feste Kupfer die
+Aktivität eins, $Q=1/a_\mathrm{Cu^{2+}}$, und da $\ln(1/x)=-\ln x$ ist, gilt
+$E(\mathrm{Cu^{2+}/Cu})$ ${}=E^\circ(\mathrm{Cu^{2+}/Cu})$ ${}+(RT/(2F))\ln a_\mathrm{Cu^{2+}}$.
+
+\begin{mathnote}
+Chemiker schreiben die Nernst-Gleichung oft mit dekadischen statt mit natürlichen Logarithmen. Die
+beiden Logarithmen unterscheiden sich um einen konstanten Faktor, $\ln x=(\ln 10)\log_{10}x$ mit
+$\ln10=\val{s92-ln10}$ (Abschnitt~\ref{sec-ch08-solution}), also ist $(RT/(zF))\ln Q$
+${}=(RT\ln10/(zF))\log_{10}Q$. Der Faktor $RT\ln10/F$ heißt Nernst-Steigung; bei
+\SI{\val{s92-T}}{\kelvin} beträgt er \SI{\val{s92-slope}}{\milli\volt}, und jede Änderung von $Q$ um den Faktor zehn
+verschiebt $E$ um $\val{s92-slope}/z$~mV.
+\end{mathnote}
+
+Mit dekadischen Logarithmen geschrieben, lautet die Nernst-Gleichung bei \SI{\val{s92-T}}{\kelvin}
+daher
+\[
+  E=E^\circ-\frac{\SI{\val{s92-slope-V}}{\volt}}{z}\log_{10}Q.
+\]
+Das ist die Form aus der allgemeinen Chemie, in der die Steigung auf \SI{\val{s92-slope-V3}}{\volt}
+gerundet und die Zahl der Elektronen oft $n$ statt $z$ geschrieben wird.
+
+Verdünnen wir die Kupferionen von der Aktivität eins auf $a_\mathrm{Cu^{2+}}=\val{s92-cu-a}$, also
+um zwei Zehnerpotenzen, so sinkt das Elektrodenpotential demnach um $(\val{s92-slope}/2)\times2$~mV
+${}=\SI{\val{s92-cu-shift}}{\milli\volt}$, von \SI{\val{s92-E-Cu2}}{\volt} auf
+\SI{\val{s92-cu-E}}{\volt}.
+
+Dieselbe Gleichung erklärt die Potentiale der Referenzelektroden. Für die
+Silber-Silberchlorid-Elektrode, $\mathrm{AgCl(s)}+\mathrm{e^-}$
+${}\rightarrow\mathrm{Ag(s)}+\mathrm{Cl^-(aq)}$, ist der Quotient die Aktivität des Chloridions,
+also gilt $E=E^\circ(\mathrm{AgCl/Ag})-(RT/F)\ln a_\mathrm{Cl^-}$. Das Standardpotential, gemessen
+mit der unten beschriebenen Wasserstoff-Silberchlorid-Zelle, beträgt \SI{\val{s92-hc-E}}{\volt}.
+Gesättigte Kaliumchloridlösung hat eine Molalität von \SI{\val{s92-ref-b}}{\mole\per\kilo\gram} mit
+$\gamma_\pm=\val{s92-ref-g}$. Mit $\gamma_\pm$ als Ersatz für den Koeffizienten des Chloridions
+allein ist $a_\mathrm{Cl^-}=\val{s92-ref-a}$ und $\ln a_\mathrm{Cl^-}=\val{s92-ref-lna}$. Die
+Elektrode sollte dann bei
+$\val{s92-hc-E}\ \mathrm{V}-\val{s92-RTF}\ \mathrm{V}\times\val{s92-ref-lna}$
+${}=\SI{\val{s92-ref-E}}{\volt}$ liegen, nur etwa \val{s92-ref-diff}~mV vom oben angegebenen Wert
+entfernt. Die Chloridaktivität ist größer als 1, und deshalb liegt diese Referenzelektrode unter dem
+Standardpotential ihres Redoxpaars.
+
+Eine Zelle, die Strom liefert, lässt ihre Reaktion vorwärts laufen; $Q$ steigt also, und $E$ sinkt.
+Hat $E$ null erreicht, so kann die Zelle keine Arbeit mehr liefern, und ihre Reaktion ist im
+Gleichgewicht, wo $Q=K$ ist (Abschnitt~\ref{sec-ch08-constant}). Wir setzen $E=0$ und $Q=K$ in
+Gl.~\ref{eq-ch09-nrn-nernst} ein; das ergibt $0=E^\circ-(RT/(zF))\ln K$, oder
+\begin{equation}
+  \ln K=\frac{zFE^\circ}{RT},
+  \label{eq-ch09-nrn-k}
+\end{equation}
+und, weil die Exponentialfunktion den Logarithmus rückgängig macht
+(Abschnitt~\ref{sec-ch08-constant}), $K=\exp(zFE^\circ/(RT))$. Ein Standardpotential ist in diesem
+Sinn eine Gleichgewichtskonstante auf logarithmischer Skala. Weil die Exponentialfunktion einer
+Summe ein Produkt ist ($\exp(a+b)=\exp(a)\exp(b)$), multipliziert jede Erhöhung von $E^\circ$ um
+\SI{\val{s92-k-dE}}{\volt} die Konstante $K$ mit demselben Faktor. Für $z=1$ beträgt dieser Faktor
+$\exp(\SI{\val{s92-k-dE}}{\volt}/\SI{\val{s92-RTF}}{\volt})$ ${}=\val{s92-k-01}$. Eine Änderung um
+ein Millivolt ändert $K$ dann um etwa \val{s92-k-1mV}\,\%. Eine Zellreaktion mit
+$E^\circ=\SI{\val{s92-k-dE5}}{\volt}$ und $z=1$ hat bereits
+$K=\val{s92-k-05m}\times10^{\val{s92-k-05e}}$.
+
+Eine Zellreaktion kehrt sich nur um, wenn $Q$ größer wird als $K$; Konzentrationen, die Potentiale
+um einige zehn Millivolt verschieben, kehren deshalb bei Redoxpaaren im Abstand von einem Volt die von
+der Spannungsreihe vorhergesagte Richtung selten um. Nur Paare, die dicht beieinanderliegen,
+lassen sich in beide Richtungen zur Reaktion bringen. Das Redoxpaar Eisen(III)/Eisen(II) und das Silber-Redoxpaar unterscheiden sich um \val{s92-agfe-mV}~mV. Ob Eisen(III) Silber auflöst, hängt davon
+ab, wie viel Eisen(II) und Silberionen die Lösung schon enthält (\ref{chl-ch09-nrn-silver-iron}).
+
+Der Quotient $Q$ enthält Aktivitäten, nicht Molalitäten (Abschnitt~\ref{sec-ch08-constant}), und
+für Ionen in einer Zelle geht der mittlere Aktivitätskoeffizient aus
+Abschnitt~\ref{sec-ch07-activities} ein. Wie das geschieht, zeigt die Wasserstoff-Silberchlorid-Zelle
+$\mathrm{Pt(s)}\mathrel{|}\mathrm{H_2(g)}\mathrel{|}\mathrm{HCl(aq)}$
+${}\mathrel{|}\mathrm{AgCl(s)}\mathrel{|}\mathrm{Ag(s)}$. Ihre Reaktion
+$\tfrac12\,\mathrm{H_2(g)}+\mathrm{AgCl(s)}$
+${}\rightarrow\mathrm{Ag(s)}+\mathrm{H^+(aq)}+\mathrm{Cl^-(aq)}$ überträgt ein Elektron. Mit
+Wasserstoff bei $p^\circ$ und HCl der Molalität $b$ ist $Q=a_\mathrm{H^+}a_\mathrm{Cl^-}$
+${}=(\gamma_\pm b/b^\circ)^2$, und
+\[
+  E=E^\circ-\frac{2RT}{F}\ln\frac{\gamma_\pm b}{b^\circ}.
+\]
+Bei $b=\SI{\val{s92-act-b}}{\mole\per\kilo\gram}$ und $A_\mathrm{DH}=\val{s92-A}$ ergibt das Debye-Hückel-Grenzgesetz aus
+Abschnitt~\ref{sec-ch07-activities} den Wert
+$\log_{10}\gamma_\pm=-\val{s92-act-lg}$ und $\gamma_\pm=\val{s92-act-g}$. Weil der Logarithmus eines
+Produkts die Summe der Logarithmen ist, gilt
+$\ln(\gamma_\pm b/b^\circ)=\ln\gamma_\pm+\ln(b/b^\circ)$, und der Aktivitätskoeffizient fügt $E$
+den Term $-(2RT/F)\ln\gamma_\pm$ hinzu. Dieser Term hebt $E$ um
+\SI{\val{s92-act-shift}}{\milli\volt} über seinen Wert für $\gamma_\pm=1$. Umgekehrt liefern gemessene Spannungen dieser Zelle den
+mittleren Aktivitätskoeffizienten von HCl (\ref{chl-ch09-nrn-gamma}); auf diesem Weg ergeben
+Zellspannungen die Koeffizienten aus Abschnitt~\ref{sec-ch07-activities}.
+
+\begin{example}{Disproportionierung von Kupfer(I)}
+\label{ex-ch09-nrn-copper}
+Ein lösliches Kupfer(I)-Salz wie Kupfer(I)-sulfat ergibt in Wasser gelöst $\mathrm{Cu^+(aq)}$, das
+nach $2\,\mathrm{Cu^+(aq)}$ ${}\rightarrow\mathrm{Cu^{2+}(aq)}+\mathrm{Cu(s)}$ disproportionieren könnte. Gesucht sind $E^\circ$
+und $K$ dieser Reaktion bei \SI{\val{s92-T}}{\kelvin} und die Aktivität von $\mathrm{Cu^+}$, die im
+Gleichgewicht in einer Lösung mit einer $\mathrm{Cu^{2+}}$-Molalität von
+\SI{\val{s92-ex-bcu2}}{\mole\per\kilo\gram} übrig bleibt. Die Aktivitätskoeffizienten sind gleich
+1 zu setzen.
+
+\step{Vorgehen} Die Reaktion als Zelle formulieren, mit
+$\mathrm{Cu^+(aq)}+\mathrm{e^-}$ ${}\rightarrow\mathrm{Cu(s)}$ rechts und
+$\mathrm{Cu^{2+}(aq)}+\mathrm{e^-}$ ${}\rightarrow\mathrm{Cu^+(aq)}$ links; die linke Halbreaktion läuft rückwärts
+als Oxidation $\mathrm{Cu^+(aq)}\rightarrow\mathrm{Cu^{2+}(aq)}+\mathrm{e^-}$ ab, sodass $z=1$ ist.
+Beide Potentiale Tabelle~\ref{tab-ch09-nrn-series} entnehmen, Gl.~\ref{eq-ch09-nrn-diff} für
+$E^\circ$ und Gl.~\ref{eq-ch09-nrn-k} für $K$ verwenden und $K=a_\mathrm{Cu^{2+}}/a_\mathrm{Cu^+}^2$
+nach der Aktivität von $\mathrm{Cu^+}$ auflösen.
+
+\step{Lösung} Aus den beiden Zeilen der Tabelle folgt die Standardzellspannung
+$E^\circ=\SI{\val{s92-E-Cu1}}{\volt}-\SI{\val{s92-E-Cu21}}{\volt}$ ${}=\SI{\val{s92-ex-E}}{\volt}$.
+Mit $RT/F=\SI{\val{s92-RTF}}{\volt}$ ist $\ln K=\val{s92-ex-E}/\val{s92-RTF}$ ${}=\val{s92-ex-lnK}$
+und $K=\mathrm{e}^{\val{s92-ex-lnK}}$ ${}=\val{s92-ex-Km}\times10^{\val{s92-ex-Ke}}$. Zwei
+signifikante Stellen entsprechen der letzten angegebenen Stelle von $E^\circ$, denn ein Millivolt
+verschiebt $K$ um etwa \val{s92-k-1mV}\,\%. Kupfermetall hat die Aktivität eins, also ist
+$K=a_\mathrm{Cu^{2+}}/a_\mathrm{Cu^+}^2$, und mit $a_\mathrm{Cu^{2+}}=\val{s92-ex-bcu2}$ folgt
+\begin{align*}
+  a_\mathrm{Cu^+}^2&=\frac{\val{s92-ex-bcu2}}{\val{s92-ex-Km}\times10^{\val{s92-ex-Ke}}}
+  =\val{s92-ex-a1sqm}\times10^{\val{s92-ex-a1sqe}},\\
+  a_\mathrm{Cu^+}&=\val{s92-ex-a1m}\times10^{\val{s92-ex-a1e}}.
+\end{align*}
+Im Gleichgewicht macht das Kupfer(I) nur \val{s92-ex-pct}\,\% des Kupfer(II) aus. Eine Lösung eines
+Kupfer(I)-Salzes in Wasser ist daher instabil; sie scheidet Kupfermetall ab und wird zu einer
+Kupfer(II)-Lösung.
+
+\medskip
+\step{Jetzt Sie} Entscheiden Sie, ob Eisen(II) auf dieselbe Weise disproportioniert, indem Sie
+$E^\circ$ und $K$ für
+$3\,\mathrm{Fe^{2+}(aq)}$ ${}\rightarrow2\,\mathrm{Fe^{3+}(aq)}+\mathrm{Fe(s)}$ bestimmen, wobei
+$z=2$ ist.
+[Ergebnis: $E^\circ=\SI{\val{s92-E-Fe2}}{\volt}-\SI{\val{s92-E-Fe32}}{\volt}$
+${}=\SI{\val{s92-yt-E}}{\volt}$,
+$\ln K=\val{s92-yt-lnK}$ und $K\approx\val{s92-yt-Km}\times10^{\val{s92-yt-Ke}}$, auf eine
+signifikante Stelle, weil das auf zwei Nachkommastellen angegebene Potential des Redoxpaars Eisen(II)/Eisen
+nicht mehr zulässt; Eisen(II) ist beständig, und die umgekehrte Reaktion,
+$\mathrm{Fe(s)}+2\,\mathrm{Fe^{3+}(aq)}$ ${}\rightarrow3\,\mathrm{Fe^{2+}(aq)}$, läuft praktisch
+vollständig ab]
+\end{example}
+
+\subsection{Glaselektrode und pH-Wert}
+
+Im Prinzip misst die Wasserstoffelektrode den pH-Wert unmittelbar, denn ihr Potential hängt allein
+von der Aktivität des Wasserstoffions ab. Für
+$2\,\mathrm{H^+(aq)}+2\,\mathrm{e^-}$ ${}\rightarrow\mathrm{H_2(g)}$ mit Wasserstoff bei $p^\circ$
+ist $Q=1/a_\mathrm{H^+}^2$, und da $\ln(1/x^2)=-2\ln x$ ist, ergibt die Nernst-Gleichung
+$E(\mathrm{H^+/H_2})=(RT/F)\ln a_\mathrm{H^+}$. Mit
+$\mathrm{pH}=-\log_{10}a_\mathrm{H^+}$ (Abschnitt~\ref{sec-ch08-solution}) und dem Faktor $\ln10$
+aus dem Mathe-Hinweis folgt
+\begin{equation}
+  E(\mathrm{H^+/H_2})=-\frac{RT\ln10}{F}\,\mathrm{pH}.
+  \label{eq-ch09-nrn-ph}
+\end{equation}
+Gegen jede feste Referenz sinkt das Potential der Elektrode pro pH-Einheit um die Nernst-Steigung,
+\SI{\val{s92-slope}}{\milli\volt} bei \SI{\val{s92-T}}{\kelvin}. Die Steigung ist groß genug für
+genaue Messungen, denn ein Voltmeter, das \SI{\val{s92-res-mV}}{\milli\volt} auflöst, erfasst den pH-Wert auf \val{s92-res-pH} genau.
+
+Aus denselben Gründen, die die Wasserstoffelektrode zu einer schlechten Referenzelektrode machen,
+tritt im Labor die \term{Glaselektrode} an ihre Stelle. Ihr wirksamer Teil ist eine dünne
+Glaskugel, gefüllt mit einer Lösung festen pH-Werts, in die eine innere
+Silber-Silberchlorid-Elektrode taucht. Beide Oberflächen des Glases tauschen Wasserstoffionen mit
+den Lösungen aus, die sie berühren, und die Spannung über der Membran folgt derselben Steigung wie
+Gl.~\ref{eq-ch09-nrn-ph}, nämlich $E=\text{Konstante}-(RT\ln10/F)\,\mathrm{pH}$. Die Konstante ist
+von Elektrode zu Elektrode verschieden und driftet mit dem Alter. Eine pH-Elektrode, genauer eine Einstabmesskette, vereint die Glaselektrode
+und eine Silber-Silberchlorid-Referenzelektrode in einem Körper, und das Messgerät zeigt die
+Spannung zwischen beiden an.
+
+Die Kalibrierung legt die Konstante fest, braucht aber Lösungen bekannten pH-Werts. Der pH-Wert
+ist über die Aktivität eines einzelnen Ions definiert, die sich mit keiner Messung für sich erfassen lässt
+(Abschnitt~\ref{sec-ch07-activities}). In der Praxis ist die pH-Skala daher an Standardpuffer
+gebunden, deren Werte aus gemessenen Spannungen von Wasserstoff-Silberchlorid-Zellen zusammen mit
+einer vereinbarten Konvention für den Aktivitätskoeffizienten des Chloridions festgelegt werden.
+Nationale Metrologieinstitute zertifizieren solche Puffer. Ein Phosphatpuffer mit je
+\SI{\val{s92-buf-bphos}}{\mole\per\kilo\gram} $\mathrm{KH_2PO_4}$ und $\mathrm{Na_2HPO_4}$ hat bei
+\SI{\val{s92-T25C}}{\celsius} (\SI{\val{s92-T25K}}{\kelvin}) den pH-Wert \val{s92-buf-phos25}, und
+ein Kaliumhydrogenphthalatpuffer mit \SI{\val{s92-buf-bphth}}{\mole\per\kilo\gram} hat einen pH-Wert
+von \val{s92-buf-phth25}. Ein pH-Meter misst eine unbekannte Lösung gegen Puffer wie diese.
+
+Membranen aus anderen Materialien sprechen auf andere Ionen an, und eine Elektrode mit einer solchen
+Membran ist eine \term{ionenselektive Elektrode}. Für ein Ion J der Ladungszahl $z_\mathrm{J}$
+folgt das Potential der Beziehung
+\[
+  E=\text{Konstante}+\frac{RT\ln10}{z_\mathrm{J}F}\log_{10}a_\mathrm{J};
+\]
+es verschiebt sich also um $RT\ln10/(z_\mathrm{J}F)$, wenn sich die Ionenaktivität um den Faktor
+zehn ändert. Eine Fluoridelektrode, mit der man den Fluoridgehalt von Trinkwasser
+prüft, hat $z_\mathrm{J}=-1$ und damit die Steigung $-\SI{\val{s92-slope}}{\milli\volt}$ bei
+\SI{\val{s92-T25C}}{\celsius} (\SI{\val{s92-T25K}}{\kelvin}). Eine Calciumelektrode in einem
+klinischen Blutanalysator hat $z_\mathrm{J}=2$ und die halbe Steigung,
+\SI{\val{s92-slope-half}}{\milli\volt}, während eine Kaliumelektrode im selben Analysator die volle
+Steigung der Glaselektrode hat.
+
+\begin{practice}{pH-Messung im Labor und in der Klinik}
+Vor dem Gebrauch wird ein pH-Meter mit zwei Standardpuffern kalibriert. Bei
+\SI{\val{s92-T25C}}{\celsius} (\SI{\val{s92-T25K}}{\kelvin}) zeigt eine pH-Elektrode im Phosphatpuffer vom
+pH-Wert \val{s92-buf-phos25} eine Spannung von \SI{\val{s92-ip-rphos}}{\milli\volt} an und im
+Phthalatpuffer vom pH-Wert \val{s92-buf-phth25} eine von \SI{\val{s92-ip-rphth}}{\milli\volt}. Das
+Gerät legt eine Gerade durch die beiden Punkte. Ihre Steigung beträgt
+$\SI{\val{s92-ip-dE}}{\milli\volt}/(-\val{s92-ip-dpH})$ ${}=-\SI{\val{s92-ip-slope}}{\milli\volt}$
+pro pH-Einheit; ihr Betrag ist \val{s92-ip-pct}\,\% der Nernst-Steigung. Eine Elektrode gilt gewöhnlich als brauchbar, wenn ihre Steigung zwischen \val{s92-acc-lo}\,\% und
+\val{s92-acc-hi}\,\% der Nernst-Steigung liegt. Eine Probe, die dann
+\SI{\val{s92-ip-rs}}{\milli\volt} anzeigt, liegt \SI{\val{s92-ip-ds}}{\milli\volt} über dem
+Phosphatpunkt; ihr pH-Wert ist also
+$\val{s92-buf-phos25}-\val{s92-ip-ds}/\val{s92-ip-slope}$ ${}=\val{s92-ip-pH}$.
+
+Ein Blutgasanalysator arbeitet bei \SI{\val{s92-T37C}}{\celsius} (\SI{\val{s92-T37K}}{\kelvin}), wo
+die Nernst-Steigung \SI{\val{s92-slope37}}{\milli\volt} beträgt und sich die Puffer selbst
+verschoben haben (der Phosphatpuffer auf pH \val{s92-buf-phos37}). Er kalibriert und misst bei
+Körpertemperatur, weil sich pH-Werte mit der Temperatur ändern, wie diese Puffer und der pH-Wert von
+neutralem Wasser (Abschnitt~\ref{sec-ch08-solution}) zeigen, und weil der klinisch aussagekräftige
+Wert derjenige im Inneren des Patienten ist.
+\end{practice}
+
+\subsection{Reaktionsentropie aus dem Temperaturkoeffizienten}
+
+Eine Zellspannung ändert sich mit der Temperatur, und wegen $\Delta_\mathrm{r}G=-zFE$ folgt sie
+der Änderung der freien Reaktionsenthalpie. Wie Abschnitt~\ref{sec-ch05-gtp} gezeigt hat, nimmt eine
+freie Enthalpie mit steigender Temperatur ab, und zwar pro Kelvin um die Entropie. Für eine Zelle
+wird daraus eine Steigung der Spannung, die ein Thermometer und ein Voltmeter messen können.
+
+\begin{derivation}{Reaktionsentropie und -enthalpie aus der Zellspannung}
+\label{der-ch09-nrn-temp}
+Wir nehmen konstanten Druck, feste Zusammensetzung, eine Zellreaktion mit fester Gleichung und
+damit festem $z$ sowie stromlosen Betrieb an, sodass $\Delta_\mathrm{r}G=-zFE$ bei jeder Temperatur
+gilt (Abschnitt~\ref{sec-ch09-cells}). Das chemische Potential jeder Spezies gehorcht bei fester
+Zusammensetzung der Beziehung $(\partial\mu_\mathrm{B}/\partial T)_p=-S_\mathrm{B}$, mit
+$S_\mathrm{B}$ als ihrer partiellen molaren Entropie in der Mischung
+(Abschnitt~\ref{sec-ch07-partial}; $S_\mathrm{m}$ für einen reinen Stoff,
+Gl.~\ref{eq-ch05-gtp-dgdt}). Multiplizieren mit $\nu_\mathrm{B}$ und Summieren über die Reaktion,
+wie in Herleitung~\ref{der-ch05-gtp-gh}, ergibt
+$(\partial\Delta_\mathrm{r}G/\partial T)_p=-\Delta_\mathrm{r}S$. Die Ableitung ist die Steigung bei
+konstantem Druck (Abschnitt~\ref{sec-ch02-dependence}). Einsetzen von $\Delta_\mathrm{r}G=-zFE$,
+worin $z$ und $F$ Konstanten sind, ergibt $-zF(\partial E/\partial T)_p=-\Delta_\mathrm{r}S$, oder
+\begin{equation}
+  \Delta_\mathrm{r}S=zF\left(\frac{\partial E}{\partial T}\right)_p.
+  \label{eq-ch09-nrn-ds}
+\end{equation}
+Die Enthalpie folgt aus $\Delta_\mathrm{r}H=\Delta_\mathrm{r}G+T\Delta_\mathrm{r}S$, also aus
+$G=H-TS$, angewandt auf die Reaktion:
+\begin{eqchain}
+  \Delta_\mathrm{r}H&=-zFE+zFT\left(\frac{\partial E}{\partial T}\right)_p\eqbreak
+  &=-zF\left[E-T\left(\frac{\partial E}{\partial T}\right)_p\right].
+  \label{eq-ch09-nrn-dh}
+\end{eqchain}
+Da $\mathrm{1\ V\,C=1\ J}$ ist, hat Gl.~\ref{eq-ch09-nrn-ds} die Einheit
+$\mathrm{V\,K^{-1}}\times\mathrm{C\,mol^{-1}}=\mathrm{J\,K^{-1}\,mol^{-1}}$, und
+Gl.~\ref{eq-ch09-nrn-dh} hat die Einheit $\mathrm{V}\times\mathrm{C\,mol^{-1}}=\mathrm{J\,mol^{-1}}$.
+\end{derivation}
+
+Für Standardwerte ist der Druck auf $p^\circ$ festgelegt, und die Steigung wird zur gewöhnlichen
+Ableitung $\mathrm{d}E^\circ/\mathrm{d}T$, dem \term{Temperaturkoeffizienten} des
+Standardpotentials. Abbildung~\ref{fig-ch09-nrn-harned} zeigt ihn für die
+Wasserstoff-Silberchlorid-Zelle, deren Standardzellspannung über den ganzen Messbereich durchweg
+abnimmt, und zwar nahe Raumtemperatur fast linear. Die Steigung wird beim Erwärmen steiler, von
+\SI{\val{s92-hc-sl-lo}}{\milli\volt\per\kelvin} bei \SI{\val{s92-hc-Tfit0}}{\kelvin} auf
+\SI{\val{s92-hc-sl-hi}}{\milli\volt\per\kelvin} bei \SI{\val{s92-hc-Tfit}}{\kelvin}; die
+Reaktionsentropie selbst ändert sich also mit der Temperatur. Bei
+\SI{\val{s92-T}}{\kelvin} ist $E^\circ=\SI{\val{s92-hc-E}}{\volt}$, und die Tangente hat die Steigung
+$\mathrm{d}E^\circ/\mathrm{d}T=\SI{\val{s92-hc-dEdT}}{\milli\volt\per\kelvin}$.
+Koeffizienten dieser Größe sind typisch. Die der Redoxpaare in Tabelle~\ref{tab-ch09-nrn-series}
+liegen zwischen \SI{\val{s92-tc-min}}{\milli\volt\per\kelvin} und
+\SI{\val{s92-tc-max}}{\milli\volt\per\kelvin}; innerhalb von \SI{\val{s92-tc-dT}}{\kelvin} um
+\SI{\val{s92-T}}{\kelvin} verschiebt sich also kein Potential der Tabelle um mehr als etwa
+\SI{\val{s92-tc-10}}{\milli\volt}. Eine Tabelle für eine einzige Temperatur genügt daher für die
+meisten Laborarbeiten, obwohl in den kleinen Verschiebungen die ganze Reaktionsentropie steckt.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch09_02_harned}{\val{s92-fig-alt}}{\val{s92-fig-long}}
+  \caption{Die Standardzellspannung der Wasserstoff-Silberchlorid-Zelle nimmt beim Erwärmen durchweg
+  ab, und die Steigung, multipliziert mit $F$, ist die Reaktionsentropie. Die offenen Kreise sind
+  gemessene Standardzellspannungen von \SI{\val{s92-hc-Tmin}}{\kelvin} bis
+  \SI{\val{s92-hc-Tmax}}{\kelvin}. Die durchgezogene Linie ist eine Anpassung an sie bis
+  \SI{\val{s92-hc-Tfit}}{\kelvin}, die gestrichelte Linie die Tangente bei \SI{\val{s92-T}}{\kelvin}
+  durch den gefüllten Punkt. Die Messungen beziehen sich auf Wasserstoff bei einer Atmosphäre. Auf
+  \SI{\val{s92-pstd}}{\bar} bezogen, liegt jeder Wert \SI{\val{s92-hc-shift}}{\milli\volt} tiefer,
+  zu wenig, um im Diagramm sichtbar zu sein.}
+  \label{fig-ch09-nrn-harned}
+\end{figure}
+
+Weil die Zellreaktion ein einziges Elektron überträgt, ergibt sich aus Gl.~\ref{eq-ch09-nrn-ds} die
+Reaktionsentropie $\Delta_\mathrm{r}S^\circ=\SI{\val{s92-F}}{\coulomb\per\mole}$
+${}\times(\val{s92-hc-dEdT}\times10^{-3}\ \mathrm{V\,K^{-1}})$
+${}=\SI{\val{s92-hc-dS}}{\joule\per\kelvin\per\mole}$. Die tabellierten Entropien aus
+Abschnitt~\ref{sec-ch04-thirdlaw}, nach Gl.~\ref{eq-ch04-thl-rxn} kombiniert, ergeben
+\SI{\val{s92-tb-dS}}{\joule\per\kelvin\per\mole}. Die Entropie nimmt vor allem deshalb ab, weil ein
+halbes Mol Wasserstoffgas als Ionen in der Lösung verschwindet.
+
+Die Enthalpie folgt ebenso aus Gl.~\ref{eq-ch09-nrn-dh},
+\begin{align*}
+  \Delta_\mathrm{r}H^\circ&=-F\left[E^\circ-T\,\frac{\mathrm{d}E^\circ}{\mathrm{d}T}\right]\\
+  &=-\SI{\val{s92-F}}{\coulomb\per\mole}\\
+  &\times[\val{s92-hc-E}-(\val{s92-hc-TdEdT})]\ \mathrm{V}\\
+  &=-\SI{\val{s92-F}}{\coulomb\per\mole}\times\SI{\val{s92-hc-bracket}}{\volt}\\
+  &=\SI{\val{s92-hc-dH}}{\kilo\joule\per\mole},
+\end{align*}
+wobei $T\,\mathrm{d}E^\circ/\mathrm{d}T=\SI{\val{s92-T}}{\kelvin}$
+${}\times(\val{s92-hc-dEdT}\times10^{-3}\ \mathrm{V\,K^{-1}})$ ${}=\SI{\val{s92-hc-TdEdT}}{\volt}$
+ist. Bildungsenthalpien, nach Gl.~\ref{eq-ch03-frm-sum} kombiniert, ergeben
+\SI{\val{s92-tb-dH}}{\kilo\joule\per\mole}. Beide elektrischen Werte stimmen gut mit den thermochemischen Tabellen überein, bis auf \SI{\val{s92-tb-dSdiff}}{\joule\per\kelvin\per\mole} und
+\SI{\val{s92-tb-dHdiff}}{\kilo\joule\per\mole}. Dieselbe Enthalpie folgt auch aus Spannungen bei zwei
+Temperaturen über Gl.~\ref{eq-ch05-gtp-ghr} (\ref{chl-ch09-nrn-enthalpy}). Gleichbedeutend damit
+ändern sich Gleichgewichtskonstanten, die mit Gl.~\ref{eq-ch09-nrn-k} aus $E^\circ$ bei zwei
+Temperaturen berechnet werden, genau so, wie es die Van-’t-Hoff-Gleichung aus
+Abschnitt~\ref{sec-ch08-shifting} verlangt, da beide Wege auf denselben freien Enthalpien beruhen.
+
+Das Vorzeichen des Temperaturkoeffizienten ist das Vorzeichen der Reaktionsentropie, und es
+entscheidet, wie eine arbeitende Zelle Wärme austauscht. Reversibel betrieben, nahe dem stromlosen
+Zustand, nimmt die Reaktion die Wärme $q=T\Delta_\mathrm{r}S^\circ$ auf (Gl.~\ref{eq-ch04-ent-def}
+bei konstanter Temperatur); hier sind das \SI{\val{s92-hc-TdS}}{\kilo\joule} pro Mol Silberchlorid. Der
+negative Wert bedeutet, dass diese Zelle selbst bei reversiblem Betrieb Wärme abgibt; eine Zelle mit
+negativem Koeffizienten erwärmt sich also beim Betrieb, und ihre Spannung sinkt dabei. Eine Zelle mit positivem Koeffizienten entzieht ihrer Umgebung dagegen Wärme und wandelt
+mehr Energie in elektrische Arbeit um, als ihre Reaktionsenthalpie allein liefern würde.

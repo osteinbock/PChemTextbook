@@ -1,0 +1,458 @@
+% Kapitel 26, Abschnitt 26.2 Statistische Entropie (deutsche Übersetzung, 2026-11-22; aus book/src/ch26_02.tex, commit 976908b).
+% Jede Zahl kommt über \val{s262-...} aus compute/ch26/ch26_02.py.
+\section{Statistische Entropie}\label{sec-ch26-entropy}
+\keyidea{Die Entropie eines idealen Gases folgt aus seiner Zustandssumme und stimmt mit der
+Kalorimetrie überein, außer wo ein Kristall, etwa aus CO oder Eis, eine Nullpunktsentropie behalten
+hat; der Unterschied misst sie.}
+Die Tabellen geben die molare Standardentropie von Argon bei \SI{\val{s262-T}}{\kelvin} mit
+$(\val{s262-ar-tab}\pm\val{s262-ar-unc})~\mathrm{J\,K^{-1}\,mol^{-1}}$ an, und diese Zahl wurde
+berechnet, nicht mit einem Kalorimeter gemessen. Sie folgt bis auf die letzte angegebene Stelle aus
+der molaren Masse von Argon, der Temperatur, dem Standarddruck und drei Naturkonstanten, ohne eine
+einzige Wärmekapazität. Kapitel~4 gelangte auf dem anderen Weg zu Entropien, indem es sie aus
+Wärmekapazitäten aufbaute, die von wenigen Kelvin an aufwärts gemessen wurden
+(Abschnitt~\ref{sec-ch04-thirdlaw}). Hier folgt dieselbe Entropie aus der Zustandssumme von
+Kapitel~25: für Atome über die Sackur-Tetrode-Gleichung, für Moleküle zusätzlich mit einem kleineren
+Anteil aus Rotation und Schwingung. Für die meisten Stoffe stimmen die beiden Wege
+überein; interessant sind die Fälle, in denen sie voneinander abweichen. Dort ist die berechnete Entropie
+die größere, und der Unterschied ist die Nullpunktsentropie, die ein Kristall beim Abkühlen behalten
+hat; auf diese Weise wurde die Nullpunktsentropie entdeckt.
+
+\subsection{Entropie aus der Zustandssumme}
+
+Die Entropie einer Probe ist ihre Energie, geteilt durch die Temperatur, plus das
+$k_\mathrm{B}$-Fache des Logarithmus ihrer Zustandssumme. Wir zeigen das zuerst für $N$ unabhängige
+Moleküle, die sich unterscheiden lassen, etwa Moleküle, die auf den Plätzen eines Kristalls
+festgehalten werden. Die Entropie ist $S=k_\mathrm{B}\ln W$ (Abschnitt~\ref{sec-ch04-spontaneous},
+Gl.~\ref{eq-ch04-spo-boltzmann}), und die Zahl der Mikrozustände einer Konfiguration, in der
+$N_i$ Moleküle den Molekülzustand der Energie $\varepsilon_i$ besetzen, ist
+(Abschnitt~\ref{sec-ch25-boltzmann})
+\[
+  W=\frac{N!}{N_0!\,N_1!\,N_2!\cdots},
+\]
+die Abzählung von Gl.~\ref{eq-ch04-spo-binom}, von zwei Hälften eines Kastens auf viele Zustände
+erweitert. In einer makroskopischen Probe gehören nahezu alle Mikrozustände zu Konfigurationen, die
+sich von der wahrscheinlichsten nicht unterscheiden lassen. Der Logarithmus des $W$ dieser
+Konfiguration ist daher bis auf einen vernachlässigbaren Bruchteil gleich dem Logarithmus der
+Gesamtzahl der Mikrozustände, und er liefert die Entropie. Wir messen jede Energie vom tiefsten
+Zustand aus, wie in Abschnitt~\ref{sec-ch25-partition}, sodass $U$ die Energie über diesem
+Zustand ist.
+
+Drei Schritte, jeder aus früheren Kapiteln bekannt, machen aus dieser Abzählung die
+thermodynamische Entropie. Erstens wenden wir die Stirling-Formel $\ln N!\approx N\ln N-N$
+(Abschnitt~\ref{sec-ch07-ideal}) auf jede Fakultät an und erhalten
+$\ln W=N\ln N-N-\sum_i(N_i\ln N_i-N_i)$; darin kürzen sich die beiden Terme $-N$ weg, weil
+$\sum_i N_i=N$ ist. Aus demselben Grund ist $N\ln N=\sum_i N_i\ln N$, und mit
+$\ln a-\ln b=\ln(a/b)$ folgt
+\begin{eqchain*}
+  \ln W&=N\ln N-\sum_i N_i\ln N_i\eqbreak
+  &=-\sum_i N_i\ln\frac{N_i}{N}.
+\end{eqchain*}
+Zweitens legt die Boltzmann-Verteilung die Anteile $N_i/N=\mathrm{e}^{-\beta\varepsilon_i}/q$ fest
+(Abschnitte~\ref{sec-ch25-boltzmann} und~\ref{sec-ch25-partition}), sodass nach derselben Regel
+und mit $\ln\mathrm{e}^x=x$ gilt: $\ln(N_i/N)=-\beta\varepsilon_i-\ln q$. Die Summe zerfällt dann
+in zwei Teile,
+\begin{eqchain*}
+  \ln W&=\beta\sum_i N_i\varepsilon_i+N\ln q\eqbreak
+  &=\beta U+N\ln q,
+\end{eqchain*}
+weil $\sum_i N_i\varepsilon_i$ die Gesamtenergie $U$ ist. Drittens ist mit $\beta=1/(k_\mathrm{B}T)$
+und $N\ln q=\ln q^N$ die Entropie $k_\mathrm{B}\ln W$ gleich $S=U/T+k_\mathrm{B}\ln q^N$. Für
+Moleküle, die sich unterscheiden lassen, ist $q^N$ die kanonische Zustandssumme $Q$ aus
+Abschnitt~\ref{sec-ch26-canonical}. Für eine Probe beliebiger Art lässt sich dieselbe Abzählung für
+eine große Zahl von Kopien der Probe durchführen, also für das kanonische Ensemble aus
+Abschnitt~\ref{sec-ch26-canonical}. Die Kopien treten an die Stelle der Moleküle, die Zustände der
+ganzen Probe mit den Energien $E_i$ an die Stelle der Molekülzustände, und ihre Anteile sind
+$\mathrm{e}^{-\beta E_i}/Q$. Dieselben drei Schritte ergeben dann pro Kopie das Ergebnis mit $Q$
+anstelle von $q^N$. Es gilt für jede Probe bei fester Temperatur, ob mit oder ohne Wechselwirkungen:
+\begin{equation}
+  S=\frac{U}{T}+k_\mathrm{B}\ln Q.
+  \label{eq-ch26-ent-SQ}
+\end{equation}
+Abschnitt~\ref{sec-ch04-spontaneous} hat diese Formel versprochen, und
+Abschnitt~\ref{sec-ch25-boltzmann} hat begonnen, sie zu entwickeln; nun liegt sie in einer Form vor, die nur die
+Energieniveaus braucht. Ihre beiden Terme lassen sich einfach deuten. Die Zustandssumme zählt die
+für die Probe erreichbaren Zustände, jeden gewichtet mit seinem Boltzmann-Faktor, der für jeden
+Zustand oberhalb des tiefsten kleiner als 1 ist. Der Term $U/T$ gleicht diese Gewichtung aus, und er
+wächst mit der Energie, die die Probe tatsächlich über ihrem tiefsten Zustand enthält.
+
+In einem Gas lassen sich die Moleküle nicht unterscheiden, und es gilt $Q=q^N/N!$. Mit der
+Stirling-Formel wird daraus $\ln Q=N\ln(q/N)+N$ (Abschnitt~\ref{sec-ch26-canonical}), und wenn wir
+$N$ als gemeinsamen Faktor ausklammern, ergibt Gl.~\ref{eq-ch26-ent-SQ} die Entropie eines idealen
+Gases aus unabhängigen Molekülen,
+\begin{equation}
+  S=\frac{U}{T}+Nk_\mathrm{B}\left[\ln\frac{q}{N}+1\right].
+  \label{eq-ch26-ent-Sq}
+\end{equation}
+Eine Entropie, die auf diese Weise aus molekularen Energieniveaus über eine Zustandssumme berechnet
+wird, heißt \term{statistische Entropie}, zur Unterscheidung von der kalorimetrischen Entropie aus
+Gl.~\ref{eq-ch04-thl-abs}. Die Zustandssumme ist ein Produkt aus einem Faktor für jede
+Bewegungsart, $q=q_\mathrm{T}q_\mathrm{R}q_\mathrm{V}q_\mathrm{E}$
+(Abschnitt~\ref{sec-ch25-transrot}), und die Energie ist eine Summe der Energien der Bewegungen
+(Abschnitt~\ref{sec-ch25-energy}). Die molare Entropie eines Gases zerfällt demnach in Beiträge
+$S_\mathrm{T}$, $S_\mathrm{R}$, $S_\mathrm{V}$ und $S_\mathrm{E}$ von Translation, Rotation,
+Schwingung und Elektronenzustand. Das $1/N$ und das $+1$ stammen vom $N!$, das die Moleküle
+betrifft, die sich durch den Behälter bewegen; beide gehören daher zur Translation.
+
+\begin{mathnote}
+Der Logarithmus eines Produkts ist die Summe der Logarithmen seiner Faktoren,
+$\ln(ab)=\ln a+\ln b$ (Abschnitt~\ref{sec-ch04-spontaneous}). Weil
+$q/N=(q_\mathrm{T}/N)\,q_\mathrm{R}q_\mathrm{V}q_\mathrm{E}$ ist, ergibt die Regel
+$\ln(q/N)=\ln(q_\mathrm{T}/N)$ ${}+\ln q_\mathrm{R}$
+${}+\ln q_\mathrm{V}+\ln q_\mathrm{E}$, einen Term für jede Bewegung.
+\end{mathnote}
+
+Der dritte Hauptsatz folgt aus Gl.~\ref{eq-ch26-ent-SQ} in ihrem Grenzfall tiefer Temperaturen. Für
+$T\to0$ bleiben nur die tiefsten Zustände der Probe besetzt. Die Energie $U$ über dem tiefsten
+Zustand fällt dann mit dem Boltzmann-Faktor des ersten angeregten Zustands, also exponentiell und
+damit schneller als $T$, und $U/T$ verschwindet. Die Zustandssumme nähert sich der Zahl der Zustände
+tiefster Energie, und $S$ nähert sich dem $k_\mathrm{B}$-Fachen des Logarithmus dieser Zahl, das für einen
+Kristall mit einem einzigen tiefsten Zustand null ist; das ist der dritte Hauptsatz aus
+Abschnitt~\ref{sec-ch04-thirdlaw}. Ein Kristall aus Kohlenstoffmonoxid behält eine
+Nullpunktsentropie nicht deshalb, weil sein tiefster Zustand entartet wäre, sondern weil seine
+Moleküle in ihren Orientierungen, CO oder OC, einfrieren, lange bevor sie sich in die geordnete
+Anordnung tiefster Energie sortieren könnten (Abschnitt~\ref{sec-ch04-thirdlaw}). Würde jedes
+Molekül zufällig einfrieren, so behielte der Kristall $S=Nk_\mathrm{B}\ln2$. Ein solcher Kristall
+ist nicht im Gleichgewicht, und seine Nullpunktsentropie drückt die Zahl der Anordnungen aus, in
+denen er eingefroren ist.
+
+\subsection{Einatomige Gase und die Sackur-Tetrode-Gleichung}
+
+Ein Edelgasatom hat weder Rotation noch Schwingung, und sein elektronischer Grundzustand ist nicht
+entartet. Seine Zustandssumme ist die der Translation allein, $q=q_\mathrm{T}=V/\Lambda^3$, wobei
+$\Lambda=h/(2\pi mk_\mathrm{B}T)^{1/2}$ die thermische Wellenlänge eines Atoms der Masse $m$ ist
+(Abschnitt~\ref{sec-ch25-transrot}). Die Energie des Gases ist $U=\frac{3}{2}Nk_\mathrm{B}T$
+(Abschnitt~\ref{sec-ch25-energy}). Diese Energie pro Molekül, $-\partial\ln q/\partial\beta$, wird
+nach der Kettenregel zu $k_\mathrm{B}T^2(\partial\ln q/\partial T)_V$, da
+$\mathrm{d}\beta/\mathrm{d}T=-1/(k_\mathrm{B}T^2)$ ist. Weil $\Lambda^3$ proportional zu
+$T^{-3/2}$ ist, ist die Zustandssumme proportional zu $T^{3/2}$, und
+$U=Nk_\mathrm{B}T^2(\partial\ln q/\partial T)_V$ ergibt in einer Zeile dieselben
+$\frac{3}{2}Nk_\mathrm{B}T$.
+
+\begin{mathnote}
+Die Ableitung des Logarithmus einer Potenz folgt aus der Potenzregel für Logarithmen,
+$\ln T^n=n\ln T$, und aus $\mathrm{d}\ln T/\mathrm{d}T=1/T$ (Abschnitt~\ref{sec-ch00-calculus}).
+Zusammen ergibt sich $\mathrm{d}\ln T^n/\mathrm{d}T=n/T$, gleichgültig, mit welcher Konstante $T^n$
+multipliziert ist, weil sich der Logarithmus dieser Konstante mit $T$ nicht ändert. Mit $n=3/2$ ist
+$T^2\times\frac{3}{2}/T=
+\frac{3}{2}T$.
+\end{mathnote}
+
+Setzt man $U$ und $q$ in Gl.~\ref{eq-ch26-ent-Sq} ein, so ergibt sich
+$S=Nk_\mathrm{B}[\ln(V/(N\Lambda^3))+\frac{5}{2}]$, mit $\frac{3}{2}$ aus der Energie und $1$ aus
+dem $N!$. Für ein Mol eines idealen Gases beim Standarddruck ist $Nk_\mathrm{B}=R$ und
+$V/N=k_\mathrm{B}T/p^\circ$, und die molare Standardentropie ist
+\begin{align}
+  S_\mathrm{m}^\circ &= R\left[\ln\frac{k_\mathrm{B}T}{p^\circ\Lambda^3}+\frac{5}{2}\right],
+  \label{eq-ch26-ent-st}\\
+  \Lambda &= \frac{h}{(2\pi mk_\mathrm{B}T)^{1/2}},\notag
+\end{align}
+die \term{Sackur-Tetrode-Gleichung}. Das Argument des Logarithmus ist die Zahl der
+Translationszustände pro Atom bei $p^\circ$, also das $q_\mathrm{T}/N$ aus
+Abschnitt~\ref{sec-ch25-transrot}. Jeder Faktor darin sagt, wie die Entropie auf eine Variable
+reagiert. Ein schwereres Atom hat ein kürzeres $\Lambda$ und mehr Zustände, und die Entropie wächst
+wie $\frac{3}{2}R\ln m$. Eine höhere Temperatur verkürzt $\Lambda$ und vergrößert zugleich das
+Volumen pro Atom, und die Entropie wächst wie $\frac{5}{2}R\ln T$. Ein höherer Druck verkleinert
+das Volumen pro Atom, und die Entropie fällt wie $R\ln p$; das ist das isotherme Ergebnis von
+Gl.~\ref{eq-ch04-ent-iso}, mit Drücken geschrieben. Die Steigung gegen die Temperatur ist
+$(\partial S_\mathrm{m}^\circ/\partial T)_p=\frac{5}{2}R/T$, also
+\SI{\val{s262-slope}}{\joule\per\kelvin\squared\per\mole} bei \SI{\val{s262-T}}{\kelvin}. Da für
+ein einatomiges Gas $C_{p,\mathrm{m}}=\frac{5}{2}R$ gilt (Abschnitt~\ref{sec-ch02-heatcap}), ist die
+Steigung gleich $C_{p,\mathrm{m}}/T$; das ist Gl.~\ref{eq-ch04-ent-heat} in differentieller Form.
+
+\begin{example}{Die Entropie des Argons aus seiner Masse}
+\label{ex-ch26-ent-argon}
+Gesucht ist die molare Standardentropie von Argon bei \SI{\val{s262-T}}{\kelvin}; sie soll allein aus
+seiner molaren Masse, \SI{\val{s262-ar-M}}{\gram\per\mole}, berechnet und mit dem tabellierten Wert
+$(\val{s262-ar-tab}\pm\val{s262-ar-unc})~\mathrm{J\,K^{-1}\,mol^{-1}}$ verglichen werden.
+
+\step{Vorgehen} Wir werten Gl.~\ref{eq-ch26-ent-st} bei $p^\circ=\SI{\val{s262-p0}}{\bar}$ aus;
+$k_\mathrm{B}$, $h$ und $N_\mathrm{A}$ sind durch die Definition des SI exakt festgelegt.
+Weil es beim Vergleich auf die sechste Stelle ankommt, rechnen wir durchgehend mit sechs oder sieben Stellen,
+mehr als die vier, die das Buch sonst für Konstanten verwendet.
+
+\step{Lösung} Mit $M=\val{s262-ar-M}\times10^{-3}~\mathrm{kg\,mol^{-1}}$ und
+$N_\mathrm{A}=\val{s262-NA-m}\times10^{\val{s262-NA-e}}~\mathrm{mol^{-1}}$ ist die Masse eines Atoms
+$m=M/N_\mathrm{A}$ ${}=\val{s262-ar-m-m}\times10^{\val{s262-ar-m-e}}~\mathrm{kg}$. Die thermische
+Wellenlänge beträgt
+\begin{eqchain*}
+  \Lambda &= \frac{h}{(2\pi mk_\mathrm{B}T)^{1/2}}\eqbreak
+  &= \SI{\val{s262-ar-L}}{\pico\metre},
+\end{eqchain*}
+mit $h=\val{s262-h-m}\times10^{\val{s262-h-e}}~\mathrm{J\,s}$ und
+$k_\mathrm{B}=\val{s262-kB-m}\times10^{\val{s262-kB-e}}~\mathrm{J\,K^{-1}}$, sodass
+$\Lambda^3=\val{s262-ar-L3-m}\times10^{\val{s262-ar-L3-e}}~\mathrm{m^3}$ ist. Das Volumen pro Atom
+bei $p^\circ$ ist $k_\mathrm{B}T/p^\circ=\val{s262-ar-v-m}\times10^{\val{s262-ar-v-e}}~\mathrm{m^3}$,
+und das Verhältnis der beiden ist die Zahl der Translationszustände pro Atom,
+\[
+  \frac{k_\mathrm{B}T}{p^\circ\Lambda^3}=\val{s262-ar-q-m}\times10^{\val{s262-ar-q-e}}.
+\]
+Ihr natürlicher Logarithmus beträgt \val{s262-ar-ln}, und Addieren von $\frac{5}{2}$ ergibt
+\val{s262-ar-sum}. Mit $R=\SI{\val{s262-R7}}{\joule\per\kelvin\per\mole}$ folgt
+\[
+  S_\mathrm{m}^\circ=\SI{\val{s262-ar-S}}{\joule\per\kelvin\per\mole},
+\]
+gleich dem tabellierten Wert bis zur letzten Stelle und deutlich innerhalb seiner angegebenen
+Unsicherheit. Natürliches Argon ist ein Isotopengemisch, aber die mittlere Masse genügt, weil die
+Masse nur über einen Logarithmus eingeht. Die Mischungsentropie der Isotope wird in tabellierten
+Entropien vereinbarungsgemäß weggelassen.
+
+\step{Jetzt Sie} Berechnen Sie die molare Standardentropie von Neon bei \SI{\val{s262-T}}{\kelvin}
+aus seiner molaren Masse, \SI{\val{s262-ne-M}}{\gram\per\mole}, und begründen Sie, warum sie kleiner
+ist als die von Argon. [Ergebnis: \SI{\val{s262-ne-S}}{\joule\per\kelvin\per\mole}, gegenüber
+tabellierten \SI{\val{s262-ne-tab}}{\joule\per\kelvin\per\mole}; das leichtere Atom hat eine
+längere thermische Wellenlänge, \SI{\val{s262-ne-L}}{\pico\metre} gegenüber
+\SI{\val{s262-ar-L3sig}}{\pico\metre}, und weniger Translationszustände.]
+\end{example}
+
+Die übrigen Edelgase stimmen ebenso genau mit den Tabellen überein wie Argon. Für Helium ergeben sich
+\SI{\val{s262-he-S}}{\joule\per\kelvin\per\mole}, für Xenon
+\SI{\val{s262-xe-S}}{\joule\per\kelvin\per\mole}, beide gleich den tabellierten Werten. Über alle
+fünf stabilen Edelgase beträgt die größte Abweichung
+\SI{\val{s262-noble-maxdiff}}{\joule\per\kelvin\per\mole}. Der gesamte Unterschied von
+\SI{\val{s262-xe-he-diff}}{\joule\per\kelvin\per\mole} zwischen Xenon und Helium ist der Massenterm
+$\frac{3}{2}R\ln(M_\mathrm{Xe}/M_\mathrm{He})$. Eine so genaue Übereinstimmung ist zu erwarten, weil
+Tabellen von Gasentropien auf diese Weise aus molekularen Daten berechnet werden; die Rechnung ist
+genauer als jedes Kalorimeter. Der Test der Theorie am Experiment ist der Vergleich mit der
+Kalorimetrie, auf den wir weiter unten zurückkommen.
+
+Wie jedes auf $Q=q^N/N!$ aufgebaute Ergebnis gilt die Sackur-Tetrode-Gleichung nur, solange jedes
+Atom viele Translationszustände hat, also solange $k_\mathrm{B}T/(p\Lambda^3)\gg1$ ist, sodass zwei Atome kaum
+je um denselben Zustand konkurrieren und die Division durch $N!$ genau ist
+(Abschnitt~\ref{sec-ch26-canonical}). Für $T\to0$ läuft der Logarithmus gegen minus unendlich, und
+ebenso liefe die Entropie, im Widerspruch zum dritten Hauptsatz; lange vorher kondensiert das Gas,
+und die Gleichung beschreibt es nicht mehr. Für Argon bei Raumtemperatur und
+\SI{\val{s262-p0}}{\bar} lassen etwa $\val{s262-ar-qT-round}\times10^{\val{s262-ar-qT-round-e}}$
+Zustände pro Atom einen weiten Spielraum.
+
+Dieselbe Gleichung macht die Ausnahmen von der Troutonschen Regel aus
+Abschnitt~\ref{sec-ch04-entropy} zahlenmäßig fassbar. Heliumdampf an seinem Normalsiedepunkt,
+\SI{\val{s262-he-Tb}}{\kelvin} und \val{s262-atm1}~atm, hat eine Sackur-Tetrode-Entropie von nur
+\SI{\val{s262-he-Sb}}{\joule\per\kelvin\per\mole}, weil seine Atome bei so tiefer Temperatur nur
+wenige Translationszustände erreichen (Abschnitt~\ref{sec-ch25-transrot}). Die Bedingung
+$k_\mathrm{B}T/(p\Lambda^3)\gg1$ ist hier nur knapp erfüllt, und der reale Dampf ist kein ideales
+Gas; beide Korrekturen senken die Entropie. Der berechnete Wert ist also eine obere Abschätzung. Weil die Entropie
+der Flüssigkeit nicht negativ sein kann (Abschnitt~\ref{sec-ch04-thirdlaw}), kann die
+Verdampfungsentropie die Entropie des Dampfes nicht übersteigen. Tatsächlich beträgt sie
+\SI{\val{s262-he-dvapS}}{\joule\per\kelvin\per\mole}, weniger als ein Viertel der
+\SI{\val{s262-trouton}}{\joule\per\kelvin\per\mole} der Troutonschen Regel. Die Regel versagt bei
+Helium nicht deshalb, weil seine Flüssigkeit ungewöhnlich wäre, sondern weil sein Dampf zu wenig
+Entropie enthält, um den üblichen Sprung zu liefern.
+
+\subsection{Rotation und Schwingung}
+
+Moleküle fügen der Translation Rotation und Schwingung hinzu, und jede trägt ihren eigenen Term zur
+molaren Entropie bei. Für ein lineares Molekül weit oberhalb seiner Rotationstemperatur ist
+$q_\mathrm{R}=T/(\sigma \Theta_\mathrm{R})$ (Abschnitt~\ref{sec-ch25-transrot}), und die
+Rotationsenergie beträgt $RT$ pro Mol (Abschnitt~\ref{sec-ch25-energy}), sodass sich für den
+Rotationsterm von Gl.~\ref{eq-ch26-ent-Sq}, $U_\mathrm{R}/T+ R\ln q_\mathrm{R}$, ergibt
+\begin{equation}
+  S_\mathrm{R}=R\left[\ln\frac{T}{\sigma\Theta_\mathrm{R}}+1\right].
+  \label{eq-ch26-ent-rot}
+\end{equation}
+Für eine Schwingung ist $q_\mathrm{V}=1/(1-\mathrm{e}^{-\Theta_\mathrm{V}/T})$
+(Abschnitt~\ref{sec-ch25-partition}, Energien von $v=0$ an gemessen), und ihre molare Energie beträgt
+$R\Theta_\mathrm{V}/(\mathrm{e}^{\Theta_\mathrm{V}/T}-1)$ (Abschnitt~\ref{sec-ch25-energy}). Teilen wir
+die Energie durch $T$ und verwenden $\ln[1/(1-x)]=-\ln(1-x)$, so liefert jede Normalschwingung den
+Beitrag
+\begin{eqchain}
+  S_\mathrm{V} &= R\biggl[\frac{\Theta_\mathrm{V}/T}{\mathrm{e}^{\Theta_\mathrm{V}/T}-1}\eqbreak
+  &\quad{}-\ln\left(1-\mathrm{e}^{-\Theta_\mathrm{V}/T}\right)\biggr].
+  \label{eq-ch26-ent-vib}
+\end{eqchain}
+Für $\Theta_\mathrm{V}\gg T$ verschwinden beide Terme, weil das Molekül in $v=0$ bleibt und nur
+einen einzigen Schwingungszustand hat, in dem es sein kann. Ein elektronisches Grundniveau mit $g_0$
+Zuständen fügt $S_\mathrm{E}=R\ln g_0$ hinzu, wenn die angeregten elektronischen Niveaus thermisch
+nicht erreichbar sind; für die Moleküle mit abgeschlossener Schale in diesem Unterabschnitt ist
+dieser Beitrag null. Wir nehmen $\Theta_\mathrm{R}$ aus der Gleichgewichtsrotationskonstante und
+$\Theta_\mathrm{V}$ aus der harmonischen Wellenzahl; wie Kapitel~25 behandeln wir das Molekül als starren
+Rotor und harmonischen Oszillator.
+
+Die Symmetriezahl $\sigma$ aus Abschnitt~\ref{sec-ch25-transrot} korrigiert die Abzählung der
+Rotationszustände eines Moleküls mit identischen Kernen. In $\mathrm{N_2}$ und $\mathrm{CO_2}$
+lassen zwei identische Kerne für jede Anordnung der Kernspins nur die Hälfte der
+Rotationszustände zu (Abschnitt~\ref{sec-ch22-bands}). Die Division durch $\sigma=2$ entfernt
+diese Hälfte im Mittel, und $q_\mathrm{R}$ zählt dann Rotationszustände so, als hätten die Kerne
+keinen Spin. Die Spinzustände selbst sind ein eigener Faktor, für jeden Kern derselbe, gleichgültig,
+zu welchem Molekül er gehört. Tabellierte Entropien lassen diesen Faktor weg, weil eine gewöhnliche
+Reaktion jeden Kern behält und der Faktor sich wegkürzt; nur Ortho- und Parawasserstoff
+(Abschnitt~\ref{sec-ch25-transrot}) verlangen, dass die Spins zusammen mit der Rotation gezählt
+werden.
+
+\begin{quick}
+Für $\mathrm{N_2}$ bei \SI{\val{s262-T}}{\kelvin} ist $\Theta_\mathrm{R}=\SI{\val{s262-n2-thR}}{\kelvin}$
+und $\sigma=2$, also $q_\mathrm{R}=\val{s262-T}/(2\times\val{s262-n2-thR})$ ${}=\val{s262-n2-qR}$
+und $\ln q_\mathrm{R}=\val{s262-n2-lnqR}$. Nach Gl.~\ref{eq-ch26-ent-rot} ist
+$S_\mathrm{R}=\SI{\val{s262-R4}}{\joule\per\kelvin\per\mole}\times\val{s262-n2-lnqR1}$
+${}=\SI{\val{s262-n2-SR}}{\joule\per\kelvin\per\mole}$.
+\end{quick}
+
+Tabelle~\ref{tab-ch26-ent-motions} fasst die Beiträge für Stickstoff, Kohlenstoffmonoxid und
+Kohlenstoffdioxid zusammen. Die Rotationsentropie von CO übertrifft die von $\mathrm{N_2}$ um etwas
+mehr als $R\ln2$, weil seine Symmetriezahl 1 statt 2 ist und seine Rotationstemperatur etwas
+kleiner. Für jedes Gas bleibt die Summe um höchstens
+\SI{\val{s262-t1-maxshort}}{\joule\per\kelvin\per\mole} hinter der tabellierten Entropie zurück,
+also um einige hundertstel Prozent. Der Fehlbetrag ist der Preis des starren Rotors und des
+harmonischen Oszillators; die Tabellen enthalten kleine Korrekturen für die Dehnung eines
+rotierenden Moleküls und für die Anharmonizität seiner Schwingung. Bei Stickstoff schließt sich der
+größte Teil der Lücke, wenn die Rotationskonstante des tiefsten Schwingungsniveaus die
+Gleichgewichtsrotationskonstante ersetzt; die Summe steigt damit auf
+\SI{\val{s262-n2-B0-S}}{\joule\per\kelvin\per\mole}, gegenüber tabellierten
+\SI{\val{s262-t1-n2-tab}}{\joule\per\kelvin\per\mole}.
+
+\begin{table}[!tb]
+  \centering
+  \caption{Die Translation liefert den größten Teil der Entropie eines kleinen Moleküls, und die
+  drei Beiträge ergeben zusammen die tabellierte Entropie bis auf einige hundertstel Prozent. Die
+  Tabelle nennt die Beiträge zur molaren Standardentropie bei \SI{\val{s262-T}}{\kelvin} und
+  \SI{\val{s262-p0}}{\bar}. Sie sind aus Gl.~\ref{eq-ch26-ent-st}, Gl.~\ref{eq-ch26-ent-rot} und
+  Gl.~\ref{eq-ch26-ent-vib} mit den gemessenen Molekülkonstanten berechnet. Die letzte Zeile ist
+  tabelliert.}
+  \label{tab-ch26-ent-motions}
+  \tablefont
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Beitrag & $\mathrm{N_2}$ & CO & $\mathrm{CO_2}$\\
+    \midrule
+    $S_\mathrm{T}$/(\si{\joule\per\kelvin\per\mole}) & \val{s262-t1-n2-T} & \val{s262-t1-co-T} & \val{s262-t1-co2-T}\\
+    $S_\mathrm{R}$/(\si{\joule\per\kelvin\per\mole}) & \val{s262-t1-n2-R} & \val{s262-t1-co-R} & \val{s262-t1-co2-R}\\
+    $S_\mathrm{V}$/(\si{\joule\per\kelvin\per\mole}) & \val{s262-t1-n2-V} & \val{s262-t1-co-V} & \val{s262-t1-co2-V}\\
+    Summe/(\si{\joule\per\kelvin\per\mole}) & \val{s262-t1-n2-sum} & \val{s262-t1-co-sum} & \val{s262-t1-co2-sum}\\
+    Tabellenwert $S_\mathrm{m}^\circ$/(\si{\joule\per\kelvin\per\mole}) & \val{s262-t1-n2-tab} & \val{s262-t1-co-tab} & \val{s262-t1-co2-tab}\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{Die Symmetriezahl ist 2 für $\mathrm{N_2}$ und $\mathrm{CO_2}$ und 1 für CO. Die
+  Deformationsschwingung von $\mathrm{CO_2}$ wird doppelt gezählt, weil sie zweifach entartet ist.
+  Die Rotationskonstante von $\mathrm{CO_2}$ ist die des tiefsten Schwingungsniveaus; nur sie ist
+  tabelliert. Alle drei Moleküle haben einen nicht entarteten elektronischen Grundzustand, also ist
+  $S_\mathrm{E}=0$.}
+\end{table}
+
+Kohlenstoffdioxid, das dritte Gas der Tabelle, zeigt, wo die Schwingung bei Raumtemperatur ins
+Gewicht zu fallen beginnt. Von seinen vier Normalschwingungen (Abschnitt~\ref{sec-ch22-normalmodes})
+haben die beiden Valenzschwingungen charakteristische Temperaturen weit oberhalb der Raumtemperatur
+und tragen fast nichts bei. Die zweifach entartete Deformationsschwingung mit
+$\Theta_\mathrm{V}=\SI{\val{s262-co2-thVbend}}{\kelvin}$ trägt
+\SI{\val{s262-co2-SVbend}}{\joule\per\kelvin\per\mole} bei, das sind \val{s262-co2-share-V}\,\% der
+Gesamtentropie.
+
+\begin{misconception}
+\textit{Manche Studierende erwarten, dass bei einem Gas aus Molekülen der größte Teil der Entropie in
+Rotation und Schwingung steckt, weil Atomen diese Bewegungen fehlen.}
+Für Stickstoff bei \SI{\val{s262-T}}{\kelvin} liefert die Translation \val{s262-n2-share-T}\,\% der
+Entropie und die Rotation \val{s262-n2-share-R}\,\%, während die Schwingung nur
+\SI{\val{s262-n2-SV}}{\joule\per\kelvin\per\mole} beiträgt (Tabelle~\ref{tab-ch26-ent-motions}).
+Jede Bewegung trägt etwa das $R$-Fache des Logarithmus der Zahl ihrer erreichbaren Zustände bei. Ein
+Molekül in einem Gas bei \SI{\val{s262-p0}}{\bar} erreicht ungeheuer viel mehr Translations- als
+Rotationszustände (Abschnitt~\ref{sec-ch25-transrot}), und die beiden Logarithmen betragen
+\val{s262-n2-lnqT} und \val{s262-n2-lnqR}.
+Die Schwingung zählt nur, wo $\Theta_\mathrm{V}$ nicht weit über $T$ liegt, wie bei der
+Deformationsschwingung von $\mathrm{CO_2}$, und nicht bei Stickstoff mit
+$\Theta_\mathrm{V}=\SI{\val{s262-n2-thV}}{\kelvin}$.
+\end{misconception}
+
+\subsection{Statistische und kalorimetrische Entropie}
+
+Ein Gas hat nun zwei Entropien, die sich vergleichen lassen: eine aus seinen molekularen Niveaus
+gezählt, die andere aus Wärmekapazitäten aufgebaut, die am Kristall, an der Flüssigkeit und am Gas
+gemessen wurden (Gl.~\ref{eq-ch04-thl-abs}). Für ein Gas ist der kalorimetrische Weg lang. Er
+integriert $C_p/T$ über den Kristall und über die Flüssigkeit, jeweils bis zu ihrem
+Phasenübergang, und über das Gas bis zur Temperatur des Vergleichs. Er addiert die Schmelz- und die
+Verdampfungsenthalpie, jede geteilt durch die Temperatur ihres Übergangs; alle diese Größen werden getrennt gemessen.
+Eine kleine Korrektur rechnet dann den realen Dampf auf das ideale Gas des Standardzustands um. Für
+die meisten Stoffe stimmen die beiden Wege innerhalb der Unsicherheit der Kalorimetrie überein,
+weshalb die Tabellen den genaueren statistischen Wert verwenden können. Diese Übereinstimmung ist
+der experimentelle Test für alles, was dieses Kapitel bisher gezeigt hat, denn der kalorimetrische
+Weg weiß nichts von Zustandssummen.
+
+Kohlenstoffmonoxid besteht den Test nicht, und zwar in einer lehrreichen Richtung. Seine statistische
+Entropie aus Tabelle~\ref{tab-ch26-ent-motions} beträgt
+\SI{\val{s262-t1-co-sum}}{\joule\per\kelvin\per\mole}, in guter Übereinstimmung mit den tabellierten
+\SI{\val{s262-co-tab3}}{\joule\per\kelvin\per\mole}. Wohlgemerkt ist der tabellierte Wert selbst
+statistisch, sodass diese Übereinstimmung nicht der Test ist. Die kalorimetrische Entropie ist
+kleiner. Im Jahr 1932 bauten Clayton und Giauque sie bis zum Siedepunkt auf, aus den von ihnen gemessenen Wärmekapazitäten von festem und
+flüssigem Kohlenstoffmonoxid und aus dessen Umwandlungsenthalpien. Der so erhaltene Wert lag
+um \SI{\val{s262-co-res}}{\joule\per\kelvin\per\mole} unter der statistischen Entropie des
+Gases bei dieser Temperatur (Abbildung~\ref{fig-ch26-ent-routes}). Für einen Kristall, dessen
+Moleküle zufällig als CO oder OC eingefroren sind, ergibt die Abzählung aus
+Abschnitt~\ref{sec-ch04-thirdlaw} den Wert $R\ln2=\SI{\val{s262-Rln2}}{\joule\per\kelvin\per\mole}$.
+Der gemessene Überschuss liegt etwas darunter. Hätten sich benachbarte Moleküle
+auszurichten begonnen, bevor sie die Fähigkeit verloren, sich zu drehen, so behielte der Kristall weniger als
+$R\ln2$; das ist wahrscheinlich geschehen.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch26_02_routes}{\val{s262-fig-alt}}{\val{s262-fig-long}}
+  \caption{Die statistische Entropie übertrifft die kalorimetrische etwa um den Wert, den die
+  Abzählung der eingefrorenen Anordnungen ergibt: beim Eis in guter Übereinstimmung mit ihm, beim
+  Kohlenstoffmonoxid etwas darunter. Die Balken sind gemessene Nullpunktsentropien, also die
+  statistische Entropie des Gases minus die kalorimetrische Entropie. Die kalorimetrische Entropie
+  ist aus Wärmekapazitäten aufgebaut, die bei tiefen Temperaturen gemessen und auf den absoluten
+  Nullpunkt extrapoliert wurden. Der Fehlerbalken zeigt die angegebene Unsicherheit für Eis (die
+  für Kohlenstoffmonoxid zitierte Quelle nennt keine). Die gestrichelten Linien sind die Abzählungen
+  $R\ln2$ für zufällige Orientierungen von CO und Paulings $R\ln\frac{3}{2}$ für Eis
+  (Abschnitt~\ref{sec-ch04-thirdlaw}). Ein Stoff, der einen idealen Kristall bildet, hat keinen
+  Überschuss und ist nicht dargestellt.}
+  \label{fig-ch26-ent-routes}
+\end{figure}
+
+Eis zeigt dasselbe wie Kohlenstoffmonoxid, und hier ist die Übereinstimmung mit der Abzählung
+besser. Die statistische Entropie von Wasserdampf übertrifft die kalorimetrische um
+$(\val{s262-ice-meas}\pm\val{s262-ice-meas-unc})~\mathrm{J\,K^{-1}\,mol^{-1}}$, wie Giauque und
+Stout 1936 maßen, und Paulings Abzählung der nach den Eisregeln erlaubten Anordnungen der Wasserstoffatome
+ergibt $R\ln\frac{3}{2}=\SI{\val{s262-Rln32}}{\joule\per\kelvin\per\mole}$
+(Herleitung~\ref{der-ch04-thl-ice}). Die Nullpunktsentropie wurde genau auf diese Weise gefunden,
+wie Abschnitt~\ref{sec-ch04-thirdlaw} berichtet hat: nicht am absoluten Nullpunkt, den kein
+Kalorimeter erreicht, sondern als Unterschied zwischen den beiden Wegen bei Temperaturen weit
+darüber.
+
+Der Vergleich zeigt auch, welchem der beiden Wege man trauen sollte, wenn sie sich widersprechen.
+Der kalorimetrische Weg nimmt an, dass der Kristall einen einzigen tiefsten Zustand erreicht hat,
+und übersieht daher jede Unordnung, die der Kristall nie aufgegeben hat. Der statistische Weg zählt
+die Zustände des Gases direkt und braucht keine Annahme über den Festkörper. Tabellen von
+Gasentropien verwenden daher für Kohlenstoffmonoxid und Wasserdampf den statistischen Wert, und die
+tabellierte Entropie von flüssigem Wasser enthält die Nullpunktsentropie des Eises
+(Abschnitt~\ref{sec-ch04-thirdlaw}).
+
+\subsection{Die Mischungsentropie als Abzählung}
+
+Die Mischungsentropie aus Abschnitt~\ref{sec-ch07-ideal} folgt in wenigen Zeilen aus dem
+Sackur-Tetrode-Logarithmus. Vor dem Mischen bei fester Temperatur und festem Gesamtdruck füllt jedes
+Gas J sein eigenes Volumen $x_\mathrm{J}V$, wobei $x_\mathrm{J}$ sein Stoffmengenanteil ist; danach
+füllt es das ganze Volumen $V$. Seine Energie ändert sich nicht, und in Gl.~\ref{eq-ch26-ent-Sq}
+ändert sich nur $q_\mathrm{T}/N$, und zwar um den Faktor $V/(x_\mathrm{J}V)=1/x_\mathrm{J}$. Jedes
+Mol des Gases J gewinnt daher $R\ln(1/x_\mathrm{J})=-R\ln x_\mathrm{J}$. Mit $x_\mathrm{J}n$ Mol
+jedes Gases J addieren sich die Zuwächse zu
+\[
+  \Delta_\mathrm{mix}S=-nR\sum_\mathrm{J}x_\mathrm{J}\ln x_\mathrm{J},
+\]
+der Mischungsentropie von Gl.~\ref{eq-ch07-idl-smix}. Zählt man Zustände, so erreicht
+jedes Molekül eines äquimolaren Gemischs zweier Gase doppelt so viele Translationszustände wie
+vorher, und das Gemisch gewinnt $R\ln2=\SI{\val{s262-Rln2}}{\joule\per\kelvin\per\mole}$ pro Mol.
+Zwei Proben desselben Gases bei derselben Temperatur und demselben Druck gewinnen dagegen nichts,
+wenn sie vereinigt werden. Das Vereinigen verdoppelt sowohl $V$ als auch $N$, sodass sich
+$q_\mathrm{T}/N$ nicht ändert, und wegen des $N!$ hängt die molare Entropie von $q_\mathrm{T}/N$ ab, nicht von $q_\mathrm{T}$
+selbst (Abschnitt~\ref{sec-ch26-canonical}).
+
+\begin{lookback}{Die Planck-Konstante aus einem Dampfdruck}
+In den Jahren 1911 und 1912 leiteten Otto Sackur und Hugo Tetrode unabhängig voneinander die
+absolute Entropie eines einatomigen idealen Gases her. Die klassische Physik konnte die Zustände
+eines bewegten Atoms nur zählen, nachdem sie seine Orte und Impulse in Zellen einer frei gewählten
+Größe aufgeteilt hatte, und die Entropie hing dann von dieser willkürlichen Wahl ab. Beide nahmen
+die Größe einer Zelle aus der Planck-Konstante, und so gelangte $h$ über $\Lambda$ in den
+Logarithmus von Gl.~\ref{eq-ch26-ent-st}. Die Gleichung machte deshalb eine Vorhersage, die sich
+experimentell prüfen ließ. Der Dampfdruck eines einatomigen Dampfes hängt von der Entropie des
+Dampfes ab, und aus gemessenen Dampfdrücken von Quecksilber erhielten sie einen Wert von $h$ nahe an
+Plancks Wert aus der Schwarzkörperstrahlung. Eine thermodynamische Messung an einem Dampf hatte das
+Wirkungsquantum gefunden, mehr als ein Jahrzehnt bevor die Quantenmechanik erklärte, warum sich die
+Zustände eines Teilchens überhaupt zählen lassen.
+
+Sackur, ein physikalischer Chemiker, erlebte diese Erklärung nicht mehr. Er kam mit
+\val{s262-lb-sackur-age} Jahren im Dezember \val{s262-lb-sackur-year} bei einer Explosion in seinem
+Labor an Fritz Habers Institut in Berlin ums Leben, wo er für den Krieg an Sprengstoffen forschte.
+Tetrode, ein Wunderkind, hatte die Gleichung mit \val{s262-lb-tetrode-age} Jahren in seiner ersten
+Arbeit veröffentlicht und lebte später zurückgezogen. Nach einer Geschichte, die dem Physiker
+Hendrik Casimir mehrmals erzählt wurde, wollten Einstein und Paul Ehrenfest Tetrode besuchen und wurden an der
+Haustür mit „Meneer ontvangt niet“ (der Herr empfängt keine Besucher) abgewiesen. Casimir räumte
+ein, dass das unglaublich klingen mag, aber es passt zu einem Brief, in dem Tetrode an Ehrenfest
+schrieb, dass er zu Hause keine Besucher empfange.
+\end{lookback}

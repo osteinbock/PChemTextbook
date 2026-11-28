@@ -1,0 +1,100 @@
+{
+  "checker": "numbers",
+  "section": "registry ch10",
+  "summary": "Numbers checker, 2026-11-13. All 54 new entries (53 under kinetics, species.Br.janaf_gibbs_table) checked against freshly downloaded sources: IUPAC Vol. I (2004) data sheets I.A3.53, .54, .59-.62, summary table p. 1464 and Sect. 3.2-3.3; IUPAC Vol. II (2006) II.A2.3; Berg et al. 2024 (main text pp. 13718, 13720, Table 1 p. 13721) and Supplement Table S1 (all 14 rows); Eigen and Porter Nobel lectures; Trespi and Mazzotti 2024 Table 1; Marek and Kraft 2014; FDA AMOXIL label 5/2024; NNDC NuDat 3 for 14C, 99Mo, 99mTc, 99Tc; NIST kinetics records 1991SEA/PIL9878-9881:1-3; JANAF Br-001 (all 8 rows). Every stored value, unit, temperature range, reliability and rate-law convention matches its source. All derivations in the notes and derive fields reproduce (scratch script, python -I). Flags below concern provenance wording, a duplicate, source locators and two physics caveats.",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "book/registry/data.json",
+      "line": 8154,
+      "quote": "equilibrium constant of NO2 + NO3 <=> N2O5 (association direction), room temperature, from the ratio of the preferred association and dissociation rate coefficients",
+      "problem": "The value 2.3e-11 cm3 molecule-1 is correct (data sheet I.A3.62, p. 1591), but the sheet does not say it comes from the ratio of the preferred rate coefficients, and that ratio does not reproduce it: kinf(NO2 + NO3)/kinf(N2O5) at 298 K = 2.75e-11, and the full falloff ratio at 1 bar N2 = 2.78e-11 (the entry's own derive field). The sheet gives it as a room-temperature value that 'compares well with' Hjorth et al. (1992) and Pritchard (1994); the key name Kc_298 also implies 298 K, which the sheet does not state.",
+      "rule": "checker_numbers.md: a source that does not support the stated provenance",
+      "suggested_fix": "Conditions: 'room-temperature equilibrium constant quoted on the data sheet (compares well with Hjorth et al. 1992 and Pritchard 1994); the ratio of the preferred kinf values at 298 K gives 2.75e-11'. Optionally rename the key Kc_room_T_iupac, or note that 'room temperature' is read as 298 K.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "book/registry/data.json",
+      "line": 8138,
+      "quote": "First-order decay of N2O5 at fixed p and T: [N2O5] = [N2O5]0 exp(-kt), t1/2 = ln 2/k. Checked (scratch script, python -I): kinf(298 K) from the expression 6.901e-2 s-1 (preferred value 6.9e-2), t1/2 = 10.04 s in the high-pressure limit; at 1 bar N2 and 298 K ... t1/2 = 15.58 s",
+      "problem": "Outside my categories. The numbers reproduce, but k here is the unimolecular dissociation N2O5 -> NO2 + NO3, which is rapidly reversed by NO2 + NO3 recombination (Kc = 2.3e-11 cm3 molecule-1). An exponential decay with t1/2 of about 10-16 s holds only when NO3 is scavenged (the Cantrell et al. 1993 experiments behind the preferred values added NO). The overall decomposition 2 N2O5 -> 4 NO2 + O2 that textbooks treat as the first-order example is orders of magnitude slower (hours at room temperature). A writer reading this derive note could print a 16 s half-life for N2O5 decomposition.",
+      "rule": "agents/README.md: flag sure errors outside one's categories",
+      "suggested_fix": "Add to the derive note: 'decay of N2O5 by dissociation alone, i.e. with NO3 removed (for example by excess NO); without a scavenger, recombination makes the net decomposition far slower, so this is not the half-life of 2 N2O5 -> 4 NO2 + O2'.",
+      "confidence": "high"
+    },
+    {
+      "id": "N3",
+      "category": "science",
+      "severity": "should-fix",
+      "file": "book/registry/data.json",
+      "line": 8239,
+      "quote": "Second-order decay with -(1/2) d[NO2]/dt = k[NO2]^2: 1/[NO2] = 1/[NO2]0 + 2kt, t1/2 = 1/(2k[NO2]0)",
+      "problem": "Outside my categories. The rate convention and the falloff numbers (k = 2.283e-14 cm3 molecule-1 s-1 at 1 bar N2, 298 K) are right, but the reverse dissociation N2O4 -> 2 NO2 is fast at 298 K (kinf = 4.4e6 s-1; about 1e5 s-1 at 1 bar from the stored k0, kinf, Fc), so the mixture relaxes to equilibrium on a microsecond time scale. With K = 0.148 (JANAF, 298.15 K), half of the NO2 is consumed at equilibrium only if the initial NO2 pressure exceeds K p_std, about 0.15 bar; below that t1/2 = 1/(2k[NO2]0) is never reached. The notes offer NO2 dimerization as the book's second-order example in place of 2 NO2 -> 2 NO + O2.",
+      "rule": "agents/README.md: flag sure errors outside one's categories",
+      "suggested_fix": "Add to the derive note: 'the integrated second-order law applies only to the initial, far-from-equilibrium stage; the reverse dissociation is fast at 298 K, so NO2 + NO2 relaxes to the N2O4 equilibrium (Section 10.3) rather than decaying to half its initial value'. Writers should take the second-order integrated-rate example from a reaction without a fast reverse step.",
+      "confidence": "high"
+    },
+    {
+      "id": "N4",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "book/registry/data.json",
+      "line": 8660,
+      "quote": "\"C14_decay\": { ... \"half_life\": { \"value\": 5700, \"unit\": \"a (years)\" ... NNDC NuDat 3 (ENSDF)",
+      "problem": "Duplicate quantity: nuclides.C-14.half_life (line 8079, Chapter 0, LNHB/DDEP, 5700 (30) a, unit 'a') and kinetics.C14_decay.half_life (Chapter 10, NNDC/ENSDF, 5700 y 30, unit 'a (years)') store the same half-life from two sources. They agree exactly (value, uncertainty, beta- 100%), but two keys invite two citations and a silent split if one is ever updated. The nuclides group's _note says it is the home for radioactive nuclides keyed 'C-14'; the kinetics group now also holds the 99Mo, 99mTc and 99Tc half-lives.",
+      "rule": "CLAUDE.md hard rule 1 (one registry value per quantity); spec/formatting.md §1 data collections generated from the registry",
+      "suggested_fix": "Keep one canonical key (nuclides.C-14.half_life, already used by Chapter 0) and have Chapter 10 use it, or make kinetics.C14_decay a pointer; consider moving the Mo-99, Tc-99m and Tc-99 half-lives to nuclides.Mo-99, nuclides.Tc-99m, nuclides.Tc-99. Harmonize the unit string ('a').",
+      "confidence": "high"
+    },
+    {
+      "id": "N5",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "book/registry/data.json",
+      "line": 8588,
+      "quote": "Section 6, printed p. 193 (PDF p. 24)",
+      "problem": "Source locator is wrong: printed p. 193 is under the heading '8. Applications', subsection '(a) For the inorganic chemist', not Section 6. Likewise kinetics.fast_reaction_methods.flow_mixing_time_eigen (line 8601) cites 'Section 2, printed pp. 171-172', but pp. 171-172 are in Section 1 ('Prejudice and Pride'); Section 2 ('A Trip to the Seaside') starts on p. 174. The values (1.4e11 'mole-1 sec-1' at 25 degC; 'one-thousandth of a second') and the page numbers are correct.",
+      "rule": "checker_numbers.md: source must support the value as cited",
+      "suggested_fix": "H_OH_recombination.k_25C_eigen source: 'Section 8 (Applications), printed p. 193 (PDF p. 24)'; flow_mixing_time_eigen source: 'Section 1, printed pp. 171-172 (PDF pp. 2-3)'.",
+      "confidence": "high"
+    },
+    {
+      "id": "N6",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "line": 8441,
+      "quote": "The Arrhenius form centered at 250 K, A = C e^n T^n and B = D + nT, gives 1.795e-12 and 1692 K against the rounded preferred 1.85e-12 and 1690 K",
+      "problem": "Reproduced (1.795e-12, 1692 K), but 'rounded' is inaccurate: 1.795e-12 does not round to 1.85e-12. IUPAC's printed A is 3% above what its own stated recipe gives, so at 250 K the preferred Arrhenius line gives 2.14e-15 against 2.06e-15 from the three-parameter form (4%). Both are within the stated reliability (log k +/-0.08), but a writer who shows the conversion in Section 10.4 will not reproduce the printed A.",
+      "suggested_fix": "Replace 'against the rounded preferred' with 'against the printed preferred 1.85e-12 (3% higher; within the reliability) and 1690 K'.",
+      "confidence": "high"
+    },
+    {
+      "id": "N7",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "line": 8477,
+      "quote": "OH + CH4 measured at 14 temperatures with methane from two gas canisters (A, B)",
+      "problem": "Table S1 has 14 measurements, seven per canister at seven nominal temperatures (the paper, p. 13718: 'seven different temperatures between 280 and 340 K'); paired points differ by 0.0-1.6 K. 'Measured at 14 temperatures' could be copied into the text.",
+      "suggested_fix": "'14 measurements, seven nominal temperatures (284-341 K) for each of two methane canisters (A, B)'.",
+      "confidence": "high"
+    },
+    {
+      "id": "N8",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "book/registry/data.json",
+      "line": 8684,
+      "quote": "\"beta_branch_to_Tc99m_level\": { \"value\": 82.2, \"unit\": \"percent\"",
+      "problem": "Value and uncertainty match NNDC (end point 1215.1 keV, 82.2 % 4; 1357.8 - 1215.1 keV = the 142.68 keV isomer), and the conditions correctly say it is the direct branch, not the total 99mTc yield. The Tc99m_decay derive note ('from the direct 82.2% branch, or per unit branching') still invites using 82.2% as the fraction of 99Mo decays that give 99mTc, which is larger once gamma cascades from higher levels are counted. t_max = 22.84 h does not depend on it; generator activities do.",
+      "suggested_fix": "If Section 10.3 computes 99mTc activity from a generator, store the total 99mTc feeding fraction from ENSDF with its own source; otherwise add 'not the 99mTc yield' to the derive note.",
+      "confidence": "medium"
+    }
+  ]
+}

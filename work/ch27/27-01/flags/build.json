@@ -1,0 +1,82 @@
+{
+  "checker": "build",
+  "section": "27.1",
+  "rule_hashes": {
+    "CLAUDE.md": "9be4e3cac21e7e06c3973557979267307416794e213493815203d248f4938756",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "ce643c2e2a1f3d7fb138af2f83e542e657ff2ce9bf6ff0e6479558d3bc666009",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d",
+    "work/prompts/writer_part5_2026-11-15.md": "85cbd8b2bba39e23f0e170ed1904178f6b95d2f621bc16ccd1cf471aa254f639",
+    "work/ch27/27-01/packet.md": "5f7151877e2ee72572a1f4151bb29779854a15f12e3615c915cb1c0c7664eb2f"
+  },
+  "build_summary": "No rebuild: the writer's final builds (HTML 18:27:55, print 18:29:12) are newer than every section source (last edit 18:14:25). veraPDF 1.30.4 --flavour ua2 on SB/book_print.pdf: PASS. Headless axe (tools/axe/audit_all.js, FILTER all pages): 38 pages, 152 runs, 0 violations, overflow []. column_gaps.py: 0 columns over 10% (pages 5-8 and whole book). si_comma_check.py: 0 siunitx hits; one plain-math hit in ch01_01_solutions.tex (not this section). Print log: 0 overfull boxes, 0 undefined references. Figure 27.1 viewed in PDF and SVG (identical, text kept as text, palette colors garnet/steel/navy, labels clear of lines); PDF /Figure Alt carries alt text plus long description. Table 27.1: TH header row (scope=col) and row headers in HTML, numeric cells right-aligned, scroll container at 320 px. All 65 MathML double daggers sit in msup/msubsup; k_B T/h and q/V slashes carry lspace=0.",
+  "flags": [
+    {
+      "id": "B1",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s271/src/ch27_01.tex",
+      "line": 314,
+      "quote": "P\\approx(\\text{number of H atoms})\\times\\frac{q_\\mathrm{V,new}}{q_\\mathrm{R,lost}},",
+      "problem": "At 320 px the equation number (27.5) is drawn on top of the fraction q_V,new/q_R,lost; the display is too wide for one line, so the tag overlaps the math (measured in headless Chrome at 320 px: tag starts at x = 244 px, math ends at x = 295 px; Eqs. 27.1–27.4 have no overlap). The axe audit and the page-width check do not catch this.",
+      "rule": "formatting.md (Equations must reflow at 320 px: set any display that would exceed about 300 px as aligned lines); WCAG 1.4.10",
+      "suggested_fix": "Set it as two aligned lines like Eq. 27.1: \\begin{align} P&\\approx(\\text{number of H atoms})\\notag\\\\ &\\quad\\times\\frac{q_\\mathrm{V,new}}{q_\\mathrm{R,lost}}, \\label{eq-ch27-rat-steric} \\end{align}",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s271/src/ch27_01.tex",
+      "line": 85,
+      "quote": "labeled with the symbol for the activation energy at the lowest levels, Delta double-dagger E zero",
+      "problem": "The long description names Delta-double-dagger E0 \"the activation energy\", while the section is careful that it is the energy of the complex's lowest level above the reactants' lowest levels, close to but not the same as E_min or E_a; a screen-reader user gets a different quantity from the one the figure and caption show.",
+      "rule": "figures_and_accessibility.md §5 (long description gives what a sighted reader takes from the figure)",
+      "suggested_fix": "\"... is labeled Delta double-dagger E zero, the energy of the complex's lowest level above the lowest level of A + B.\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "B3",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s271/src/ch27_01.tex",
+      "line": 75,
+      "quote": "Schematic energy profile: the barrier that counts runs from the reactants' lowest level to the lowest level of the complex at the top, which moves over the pass.",
+      "problem": "The alt text is 161 characters (rule: at most about 150), and its last clause reads as if the top of the pass moves; the long description is 172 words (rule: 50–150).",
+      "rule": "figures_and_accessibility.md §5",
+      "suggested_fix": "Alt text, for example: \"Schematic energy profile: the barrier runs between lowest levels, and one vibration of the complex at the top is the motion over the pass.\" Trim the long description's first two sentences (\"no numbers on either axis\" is already in \"Schematic, not to scale\").",
+      "confidence": "medium"
+    },
+    {
+      "id": "B4",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s271/src/ch27_01.tex",
+      "line": 354,
+      "quote": "F + H$_2$ & \\val{s271-nl-fh2} & \\val{s271-ql-fh2} & ... OH + CH$_4$ & \\val{s271-nl-ohch4} & \\val{s271-ql-ohch4}\\phantom{.00}",
+      "problem": "In print the q_R,lost column of Table 27.1 is not aligned on the decimal point: 3.404 and 39.52 are right-aligned at the same edge (both x = 283.3–303.5 pt on PDF page 19), so the decimal point of 3.404 sits one digit left of those of 39.52 and 433 (padded with \\phantom{.00}).",
+      "rule": "formatting.md §8 (numbers aligned on the decimal point in print)",
+      "suggested_fix": "Pad 39.52 with \\phantom{0} and 433 with \\phantom{.000}, so that all three align on the point of 3.404.",
+      "confidence": "high"
+    },
+    {
+      "id": "B5",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s271/src/ch27_01_solutions.tex",
+      "line": 47,
+      "quote": "\\par Answer: (a) $\\val{s271-p3-K-m}\\times10^{\\val{s271-p3-K-e}}\\ \\mathrm{cm^3\\,molecule^{-1}}$\n${}=\\val{s271-p3-Knm-m}\\times10^{\\val{s271-p3-Knm-e}}\\ \\mathrm{nm^3\\,molecule^{-1}}$;",
+      "problem": "The P27.3 answer line is set with very wide word spaces in print (book_print.log: \"Underfull \\hbox (badness 10000) in paragraph at lines 49--49\" in ch27_01_solutions.tex; visible on PDF page 45 as \"cm3 molecule−1     =     4.2 × 10−3\"). The only underfull or overfull box from this section.",
+      "rule": "formatting.md §10 (one-line answer); print quality",
+      "suggested_fix": "Write the two units as a parenthetical, \"(a) 4.2 × 10^-24 cm^3 molecule^-1 (4.2 × 10^-3 nm^3 molecule^-1);\", which gives the line natural break points.",
+      "confidence": "medium"
+    }
+  ]
+}

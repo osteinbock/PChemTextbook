@@ -1,0 +1,79 @@
+{
+  "checker": "build",
+  "section": "15.2",
+  "rule_hashes": {
+    "CLAUDE.md": "ea0805eddd3ecad8f23b5aebcaa4f69f97e7df991e2717a16aada5fdc4eccda7",
+    "spec/voice_textbook.md": "b3ccdfd48e042615eef2faa222fbb4d0b6e6c8f1b4f92a747fa56370d7dc041d",
+    "spec/style_guide.md": "c48f883626382b81973fba4de4a6002372a11a9ce515aa7f87fe5e88e0a3ba37",
+    "spec/formatting.md": "8c8d3294f5bd2eb170f8acf4daeb7e68c73cfd4a1bba267472c322fca58b44ed",
+    "spec/notation.md": "4535883afcbe83ff626007d39c864a941368ccbbf77b3eecb60e344259043e4d",
+    "spec/figures_and_accessibility.md": "4bb1e6f654d03fb2d1864d9cdac101280edaebc4a5bba06533eec51b60ef408a",
+    "work/ch15/15-02/packet.md": "6c259a02ece9cfa0910be9e1fee18ef2a62ac6b790c7c02cd98bd50175e7e3d8",
+    "agents/README.md": "fad347ab1f9884bec0952a2c2a0c1de628285fef6b1c1bf9d2833b25802bea39",
+    "agents/checker_build.md": "366e13353647409fb8205d3693f4ac5ab1a1a3f316eb63458c995ff2c5334519",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "tools/axe/HOW_TO_AUDIT.md": "16a3a560136e2cd3c74a5d0b612092ccc66193031eb616bf27bbd3a71df1681a",
+    "work/prompts/checker_common_v4.md": "9f5df5a39b1adc330c93c89b517f48dbe7163172c0432b2ff736609a8fb9199d"
+  },
+  "flags": [
+    {
+      "id": "B1",
+      "category": "build",
+      "severity": "should-fix",
+      "file": "sandboxes/s152/src/ch15_02.tex",
+      "line": 344,
+      "quote": "\\begin{example}{How much does the current change when the tip moves closer?}\n\\label{ex-ch15-tun-stm}",
+      "problem": "In the print edition the title band of Example 15.1 stands alone at the foot of the left column of printed page 8 (PDF page 14); the problem statement starts at the top of the right column. The writer note says this was fixed, but book_print.pdf (22:21, newer than ch15_02.tex at 22:17) still shows it. column_gaps.py does not catch it because the column is full.",
+      "rule": "formatting.md §5 (a broken box never leaves its title alone)",
+      "suggested_fix": "Move the example a paragraph earlier or later, or move the \\label into the first sentence of the box: a \\label on its own line in vertical mode after the title probably creates a legal break point at the following \\parskip, defeating the \\nobreak and \\clubpenalty of the style's 'attach title to upper' (cause not verified). Rebuild and look at page 8.",
+      "confidence": "high"
+    },
+    {
+      "id": "B2",
+      "category": "accessibility",
+      "severity": "should-fix",
+      "file": "sandboxes/s152/compute/ch15/ch15_02.py",
+      "line": 559,
+      "quote": "The horizontal axis shows the position from -2 to 2.3 nanometers",
+      "problem": "The long description of Figure 15.1 writes the negative axis limit with an ASCII hyphen-minus (\"-2\"); the HTML page and the PDF alt text carry it as typed. The long description of Figure 15.2 uses a true minus (\"−7.13\").",
+      "rule": "figures_and_accessibility.md §5 (literal Unicode, minus −); formatting.md §7 (true minus sign)",
+      "suggested_fix": "Format XL with a Unicode minus (U+2212), as the Figure 15.2 description already does.",
+      "confidence": "high"
+    },
+    {
+      "id": "B3",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s152/compute/ch15/ch15_02.py",
+      "line": 599,
+      "quote": "axp.text(-R0 * 1.09, float(np.max(rho_rel)) * 1.06, \"(b)\", fontsize=8, ha=\"left\", va=\"top\")",
+      "problem": "In Figure 15.2 (PDF and SVG) the panel label \"(b)\" sits against the left spine at the height of the tick label \"3\", so it reads as \"3 ┤(b)\"; nothing overlaps, but it is crowded compared with \"(a)\".",
+      "rule": "figures_and_accessibility.md §3 (labels must not crowd axes)",
+      "suggested_fix": "Shift the label a little to the right (for example x = -R0 * 1.0) or place it in axes coordinates as panel (a) does.",
+      "confidence": "medium"
+    },
+    {
+      "id": "B4",
+      "category": "accessibility",
+      "severity": "suggestion",
+      "file": "sandboxes/s152/compute/ch15/ch15_02.py",
+      "quote": "x/nm, y/nm (axis labels of Figure 15.2a)",
+      "problem": "The axes of panel (a) carry only the quantity-calculus symbols, without the name spelled out, unlike the other axes of the section (\"Position, x/nm\", \"Distance from the center along the diameter, x/nm\").",
+      "rule": "figures_and_accessibility.md §3 (Axes: labels with the name spelled out)",
+      "suggested_fix": "\"Position, x/nm\" and \"Position, y/nm\", if they fit.",
+      "confidence": "low"
+    },
+    {
+      "id": "B5",
+      "category": "build",
+      "severity": "suggestion",
+      "file": "sandboxes/s152/opchem-print.sty",
+      "line": 325,
+      "quote": "\\newtcolorbox{practice}[1]{base,breakable,colback=goldC,borderline west={2pt}{0pt}{garnet},",
+      "problem": "Outside this section's files: inside the In practice box (seven paragraphs, printed pages 9–10) paragraphs have neither indent nor space, so a new paragraph is visible only when the previous one ends in a short line (\"…were the first quantum corrals.\" / \"The ripples are not…\"). tcolorbox resets \\parindent and \\parskip in its boxes, so this likely affects every multi-paragraph box in the book.",
+      "rule": "formatting.md §11 (paragraph spacing about 0.45 em)",
+      "suggested_fix": "For the style-file owner, not the section editor: give the boxes a small \\parskip or \\parindent (for example before upper/parbox=false), checked against the tagging build.",
+      "confidence": "medium"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "checker": "numbers",
+  "section": "15",
+  "rule_hashes": {
+    "work/v2/prompts/checkers.md": "4210bccad23f3099e835cfb08e96574dad7c8f3e0da508fe9189f5e94482fc31",
+    "work/v2/prompts/common.md": "df6a46b6a05d4c05ea895c4a9f28b9b6c352079a2ba70cecf7224e4d1c921854",
+    "agents/checker_numbers.md": "e3b6d23ea710a8f3a7a2337fed2c551444b91ed4b0a467409e2f9c42d721ec7c",
+    "agents/flag_schema.json": "68668c2407e70d564fda30dd69ad15d8c2fc166a45c685e78c3b0757380280bb",
+    "spec/formatting.md": "cac7f46d71128147999ee9be698ff968e8bcbb2cd57bd2ce297b814ad2c87421",
+    "work/v2/decisions.md": "874794a355cf865b76eceb97b4adb52d38e10b275c2a0e48c22bdde6d037f087"
+  },
+  "summary": "All three scripts (compute/ch15/ch15_01-03.py) rerun in a scratch copy of sandboxes/v2c15: exit 0, all assertions pass, compute/out/ch15_0[1-3].tex byte-identical to the sandbox, all six figure CSVs byte-identical to the sandbox and to v1.0. Regression (compare.py): 102 differences, 0 untraced. Every \\val key in the chapter's source exists. No hand-typed values in the changed text (the new D47 items and answers carry no numbers). Problem-solution pairs: 8/8, 6/6, 8/8 practice items in the same order as their solutions, plus three challenges per section. Every changed value rechecked by hand from both the printed and the unrounded inputs: P15.1 (2.410e-19/1.602e-19 = 1.504; 4, 9, 3 x 1.504 = 6.02, 13.5, 4.51; 1239.8/4.51 = 275 nm), P15.7 (n = 4.74e9; 2/n = 4.2e-10; 0.30/4.74e9 = 6.3e-11 m; 380 nm/63 pm = 6.0e3), Example 15.2 (5/0.0381 = 131.23, root 11.46, 2.29, e^2.29 = 9.9; 104.99, 10.25, 2.05, e^2.05 = 7.8; Your turn 1.146, e^1.146 = 3.1; opener and 'between about 8 and 10' via s152-f5-round = 10), P15.10 (1.8 + 0.27 = 2.07 eV; 1239.8/2.07 = 600 nm), P15.11 (0.6931/22.92 = 0.030 nm, unchanged), P15.12 (13.123, 3.623, 7.25, e^-7.25 = 7.1e-4; sqrt 1837 = 42.86; 155.3; 23 pm; 311/2.3026 = 135.1, so 10^-135; unrounded 1.3e-135 confirmed), P15.13 (8.79e3/8.314 = 1057 K; 1057 x 1.054e-4 = 0.111; e^0.111 = 1.12), C15.6(b) (13.83, 13.31, 12.44 from 0.8264), Section 15.3 prose (26.3 and 1.28 kJ/mol match Table 15.3's 26.33 and 1.283; 16% = s153-pb0; 8.4%, 17%, 12.3 pm, 10.4 pm, 14% unchanged from v1). Units and dimensions of every changed equation check, including the new parentheses of PC-629 and (hbar/mu omega)^(1/2) in the new osc-concept answer. Sections 15.1 and 15.2 now assert in the script that every printed step reproduces the next; Section 15.3's four recomputed solutions do not (N1, N2).",
+  "flags": [
+    {
+      "id": "N1",
+      "category": "numbers",
+      "severity": "should-fix",
+      "file": "sandboxes/v2c15/src/ch15_03_solutions.tex",
+      "line": 24,
+      "quote": "$\\omega=(k_\\mathrm{f}/\\mu)^{1/2}=4.21\\times10^{12}\\ \\mathrm{s^{-1}}$, $\\nu=\\omega/2\\pi=6.69\\times10^{11}\\ \\mathrm{Hz}$",
+      "problem": "P15.14 (prc-ch15-osc-argon): nu now comes from the unrounded omega (6.694e11), but the printed omega is 4.21e12 and 4.21/2pi = 0.6700, so the printed step reads 6.70, not 6.69, at the precision shown. v1 printed 6.70, which the printed omega reproduced; the change trades one mismatch for another. The letter says guard digits were added 'where a printed step must reproduce the next', as was done in 15.1 and 15.2 (asserted there), but not here.",
+      "rule": "formatting.md §7 (D24); letter ch15 'D24 and PC-031'",
+      "suggested_fix": "Print omega with one guard digit (s153-ar-om 4.206e12; 4.206/2pi = 0.6694, so 6.69 reproduces) and add an assert that sig(om_p/2pi, 3) equals s153-ar-nu, as in ch15_01.py and ch15_02.py.",
+      "confidence": "high"
+    },
+    {
+      "id": "N2",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "sandboxes/v2c15/src/ch15_03_solutions.tex",
+      "line": 48,
+      "quote": "$2k_\\mathrm{B}T/k_\\mathrm{f}=3.586\\times10^{-24}\\ \\mathrm{m^2}$ ... $\\mu\\omega=5.165\\times10^{-12}$ ... $=2.042\\times10^{-23}\\ \\mathrm{m^2}$",
+      "problem": "P15.16, P15.17 and P15.19: v1's four-figure intermediates followed from the printed four-figure inputs; v2 takes them from unrounded values, so each printed step is now off by one or two in the fourth figure when a student checks it: P15.16 2 x 4.114e-21/2295 = 3.585 (printed 3.586), 1.163 x 4.443 = 5.167 (printed 5.165), 1.055/5.165 = 2.043 (printed 2.042); P15.17 2pi x 1.241 = 7.797 (printed 7.795), 1.055/1.239 = 8.515 (printed 8.513); P15.19 6.856 x 1.6605 = 1.138 (printed 1.139), 1.055/4.653 = 2.267 (printed 2.266). The final answers (1.89, 4.52 pm, 2.4; 9.23 pm; 4.76, 8.25 pm) are unchanged either way. This follows D24's 'never fed back' literally but is the opposite of the guard-digit approach used in 15.1 and 15.2, and the v2 script dropped v1's printed-step checks.",
+      "rule": "formatting.md §7 (D24); consistency with ch15_01.py/ch15_02.py",
+      "suggested_fix": "Either print the inputs of these steps with one guard digit (e.g. hbar 1.0546, k_BT 4.1143, mu and omega to five figures) so the four-figure products reproduce, with asserts as in 15.1/15.2; or restore the v1 intermediates (answers are identical). Editor's choice; the letter's sentence 'intermediate products in the last digit only' should then match what is printed.",
+      "confidence": "medium"
+    },
+    {
+      "id": "N3",
+      "category": "numbers",
+      "severity": "suggestion",
+      "file": "work/v2/changelog/ch15.md",
+      "line": 82,
+      "quote": "8.4% of the bond length in HCl and 6.9% in H₂ ... stretches to 7.42 pm ... that of D₂ to 6.24 pm",
+      "problem": "Changelog rows for ch15_03.tex:107-108 and 519-523 quote values that the book never printed: the source (v1 and sandbox alike) prints 17% for H₂ (s153-hd-frac-h2), 12.3 pm (s153-hd-xtp-h2) and 10.4 pm with 14% for D₂. The text is correct; only the record is wrong, and the changelog feeds the paper.",
+      "rule": "common.md rule 2 (traceable changes)",
+      "suggested_fix": "Correct the quoted numbers in changelog rows 82 and 94 to 17%, 12.3 pm and 10.4 pm.",
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,497 @@
+% Kapitel 10, Abschnitt 10.2 Konzentration als Funktion der Zeit (deutsche Übersetzung, 2026-11-22; aus book/src/ch10_02.tex, commit 976908b).
+% Jede Zahl kommt über \val{s102-...} aus compute/ch10/ch10_02.py; die deutsche Präambel setzt sie
+% mit Dezimalkomma. Lange Inline-Ausdrücke sind an Relationszeichen geteilt (Umbruch bei 320 px).
+\section{Konzentration als Funktion der Zeit}\label{sec-ch10-time}
+\keyidea{Die Integration eines Geschwindigkeitsgesetzes liefert die Zusammensetzung zu jeder Zeit; bei einem Zerfall erster Ordnung halbiert sich die Konzentration in einer festen Zeit, der Halbwertszeit $\ln 2/k$. Die Auftragung, die über mehrere Halbwertszeiten linear bleibt, gibt die Ordnung an.}
+Nach einer oral eingenommenen Dosis des Antibiotikums Amoxicillin ist die Hälfte des Wirkstoffs im
+Körper nach \SI{\val{s102-amx-th}}{\minute} verschwunden und die Hälfte des Rests nach weiteren
+\SI{\val{s102-amx-th}}{\minute}. Das Muster wiederholt sich bis zur nächsten Dosis, und es ist das
+Kennzeichen einer Reaktion erster Ordnung. Ein Geschwindigkeitsgesetz wie Gl.~\ref{eq-ch10-rat-law}
+gibt die Geschwindigkeit zu einem Zeitpunkt aus den Konzentrationen zu diesem Zeitpunkt an; seine
+Integration über die Zeit liefert die Konzentrationen selbst zu jeder späteren Zeit. Für Reaktionen
+erster, zweiter und nullter Ordnung ergibt die Integration drei verschiedene Kurven, und jede wird in
+einer eigenen Auftragung zu einer Geraden. Die Halbwertszeit, die ein Zerfall erster Ordnung
+festlegt, ist die Zahl, die Apotheker, Archäologen und Atmosphärenchemiker gleichermaßen angeben.
+
+\subsection{Zerfall mit festem Anteil pro Zeiteinheit}
+
+Betrachten wir eine Reaktion A $\rightarrow$ Produkte, in der jedes Molekül A unabhängig von den
+anderen und mit derselben Wahrscheinlichkeit pro Zeiteinheit reagiert. Sind doppelt so viele Moleküle
+vorhanden, so reagieren doppelt so viele pro Sekunde; die Geschwindigkeit ist also proportional zur
+Konzentration von A. Die Reaktionsgeschwindigkeit ist über die stöchiometrischen Koeffizienten
+definiert (Abschnitt~\ref{sec-ch10-rates}),
+\[
+  v=\frac{1}{\nu_\mathrm{J}}\frac{\mathrm{d}[\mathrm{J}]}{\mathrm{d}t}.
+\]
+Für den Reaktanten ist $\nu_\mathrm{A}=-1$, das Geschwindigkeitsgesetz einer \term{Reaktion erster
+Ordnung} lautet also
+\[
+  v=-\frac{\mathrm{d}[\mathrm{A}]}{\mathrm{d}t}=k[\mathrm{A}],
+\]
+wobei $k$ die Geschwindigkeitskonstante erster Ordnung ist, in $\mathrm{s^{-1}}$ oder einer anderen
+reziproken Zeiteinheit. Das ist eine Differentialgleichung, denn sie gibt die Steigung von
+$[\mathrm{A}]$ gegen $t$ durch $[\mathrm{A}]$ selbst an. Um $[\mathrm{A}]$ als Funktion der Zeit zu
+finden, bringen wir jedes $[\mathrm{A}]$ auf die linke Seite und jedes $t$ auf die rechte,
+$\mathrm{d}[\mathrm{A}]/[\mathrm{A}]=-k\,\mathrm{d}t$. Dann integrieren wir beide Seiten vom Beginn
+der Reaktion, wo $t=0$ ist und die Konzentration $[\mathrm{A}]_0$ beträgt, bis zu einer späteren
+Zeit $t$, zu der sie $[\mathrm{A}]$ beträgt,
+\begin{align*}
+  \int_{[\mathrm{A}]_0}^{[\mathrm{A}]}\frac{\mathrm{d}[\mathrm{A}]}{[\mathrm{A}]}
+    &=-k\int_0^t\mathrm{d}t,\\
+  \ln\frac{[\mathrm{A}]}{[\mathrm{A}]_0}&=-kt.
+\end{align*}
+
+\begin{mathnote}
+Jede Variable auf ihrer eigenen Seite der Gleichung zu sammeln, heißt Trennung der Variablen, wie in
+Abschnitt~\ref{sec-ch06-boundaries}; jede Seite lässt sich dann für sich integrieren, sofern beide
+zwischen zusammengehörigen Grenzen laufen. Das Integral von $1/x$ ist $\ln x$, weil die Ableitung
+von $\ln x$ gleich $1/x$ ist (Abschnitt~\ref{sec-ch00-calculus} wiederholt die Integrale). Hier
+steht $x$ für $[\mathrm{A}]$, die linke Seite ergibt also $\ln[\mathrm{A}]-\ln\mathord{[\mathrm{A}]_0}$.
+Eine Differenz von Logarithmen ist der Logarithmus eines Quotienten, das ist also
+$\ln([\mathrm{A}]/[\mathrm{A}]_0)$. Rechts ist $k$ eine Konstante und kommt vor das Integral, und es
+ist $\int_0^t\mathrm{d}t=t$.
+\end{mathnote}
+
+Wenden wir auf beide Seiten die Exponentialfunktion an, so machen wir den Logarithmus rückgängig
+(Abschnitt~\ref{sec-ch08-constant}); multiplizieren wir dann mit $[\mathrm{A}]_0$, so erhalten wir die
+Konzentration zu jeder Zeit,
+\begin{equation}
+  [\mathrm{A}]=[\mathrm{A}]_0\,\mathrm{e}^{-kt}.
+  \label{eq-ch10-tim-first}
+\end{equation}
+Das ist das erste der Ergebnisse, die oft integrierte Geschwindigkeitsgesetze (auch Zeitgesetze)
+genannt werden, und es beschreibt jeden Vorgang erster Ordnung, von der Elimination eines Arzneistoffs
+bis zum radioaktiven Zerfall. Ableiten bestätigt, dass es das Geschwindigkeitsgesetz löst, von dem
+wir ausgegangen sind.
+
+\begin{mathnote}
+Nach der Kettenregel ist die Ableitung von $\mathrm{e}^{-kt}$ gleich der Ableitung der
+Exponentialfunktion, also $\mathrm{e}^{-kt}$ selbst, mal der Ableitung von $-kt$, also $-k$. Das
+Ableiten von Gl.~\ref{eq-ch10-tim-first} ergibt daher
+$\mathrm{d}[\mathrm{A}]/\mathrm{d}t=-k[\mathrm{A}]_0\mathrm{e}^{-kt}$ ${}=-k[\mathrm{A}]$, das
+Geschwindigkeitsgesetz. Die Exponentialfunktion ist die Funktion, deren Steigung ein festes
+Vielfaches ihres eigenen Werts ist, und der Vorfaktor $[\mathrm{A}]_0$ ist durch den Wert bei $t=0$
+festgelegt, wo $\mathrm{e}^0=1$ ist.
+\end{mathnote}
+
+Nach Gl.~\ref{eq-ch10-tim-first} entfernt eine Reaktion erster Ordnung in jedem gleich langen
+Zeitintervall denselben Anteil von A, gleich wie viel noch übrig ist. Über ein Intervall $\Delta t$
+wird die Konzentration mit $\mathrm{e}^{-k\Delta t}$ multipliziert, wo auch immer das Intervall
+beginnt. Die Zeit, in der die Hälfte von A verschwindet, ist die \term{Halbwertszeit} $t_{1/2}$.
+Setzen wir $[\mathrm{A}]=[\mathrm{A}]_0/2$ in Gl.~\ref{eq-ch10-tim-first} ein, so ergibt sich
+$\mathrm{e}^{-kt_{1/2}}=1/2$, und Logarithmieren liefert
+$-kt_{1/2}=\ln(1/2)$ ${}=-\ln 2$, weil $\ln(1/x)=-\ln x$ ist, also
+\begin{equation}
+  t_{1/2}=\frac{\ln 2}{k},
+  \label{eq-ch10-tim-half1}
+\end{equation}
+mit $\ln 2=\val{s102-ln2}$. Die Anfangskonzentration kommt nicht vor; eine Reaktion erster Ordnung
+braucht also dieselbe Zeit zum Halbieren, von welcher Konzentration sie auch ausgeht. Mit
+$k=\ln 2/t_{1/2}$ ist der zu jeder Zeit verbleibende Anteil gleich
+$\mathrm{e}^{-kt}=(\mathrm{e}^{-\ln 2})^{t/t_{1/2}}$ ${}=(1/2)^{t/t_{1/2}}$, wegen
+$\mathrm{e}^{ab}=(\mathrm{e}^{a})^{b}$. Der verbleibende Anteil ist demnach $1/2$ hoch die Zahl der
+Halbwertszeiten, $t/t_{1/2}$, ob diese ganzzahlig ist oder nicht.
+
+An den beiden Enden der Zeitskala nimmt die Exponentialfunktion einfache Formen an. Ihr natürlicher
+Maßstab ist die Lebensdauer $1/k$\index{Lebensdauer, Zerfall erster Ordnung}, die Zeit, in der die
+Konzentration um den Faktor $\mathrm{e}$ fällt. Zu Zeiten, die kurz gegenüber $1/k$ sind, bleibt die
+Exponentialfunktion nahe an ihrer Tangente bei $t=0$ ($\mathrm{e}^{-kt}\approx1-kt$). Die Konzentration fällt dann nahezu linear mit der Steigung $-k[\mathrm{A}]_0$; deren Betrag
+$k[\mathrm{A}]_0$ ist die Anfangsgeschwindigkeit aus Abschnitt~\ref{sec-ch10-rates}. Für Amoxicillin
+ist $k=\ln 2/t_{1/2}$ ${}=\SI{\val{s102-amx-k}}{\per\minute}$, und nach
+\SI{\val{s102-amx-ts}}{\minute} ergibt die Gerade einen verbleibenden Anteil der Dosis von
+\val{s102-amx-lin}, die Exponentialfunktion dagegen einen von \val{s102-amx-exp}.
+
+Dieselbe Näherung gibt der Geschwindigkeitskonstante eine anschauliche Bedeutung. Über ein Intervall
+$\Delta t$, das kurz gegenüber $1/k$ ist, liegt der umgesetzte Anteil von A nahe bei
+$k\Delta t$; genauer gesagt ist er $1-\mathrm{e}^{-k\Delta t}$. $k$ ist also nahezu der pro Zeiteinheit
+verlorene Anteil. Bei Amoxicillin beträgt der in einer Minute verlorene Anteil \val{s102-amx-pmin}\,\% des
+vorhandenen Wirkstoffs, ob der Körper eine volle Dosis enthält oder einen kleinen Rest. Zu langen
+Zeiten hin nähert sich die Konzentration dagegen null, erreicht diesen Wert aber in endlicher Zeit
+nie, weil jedes Intervall nur einen Anteil dessen entfernt, was da ist.
+
+Ein chemisches Beispiel in der Gasphase ist die Dissoziation
+$\mathrm{N_2O_5}\rightarrow\mathrm{NO_2}+\mathrm{NO_3}$. In Stickstoff bei hohem Druck und
+\SI{\val{s102-T}}{\kelvin} beträgt ihre Geschwindigkeitskonstante
+$\val{s102-n5-k-m}\times10^{\val{s102-n5-k-e}}\ \mathrm{s^{-1}}$, also ist
+$t_{1/2}=\SI{\val{s102-n5-th}}{\second}$. Diese Halbwertszeit beschreibt den Zerfall nur, wenn
+$\mathrm{NO_3}$ so schnell entfernt wird, wie es entsteht, etwa durch einen Überschuss an
+Stickstoffmonoxid. Andernfalls rekombinieren $\mathrm{NO_2}$ und $\mathrm{NO_3}$ zu
+$\mathrm{N_2O_5}$, und die Nettozersetzung $2\,\mathrm{N_2O_5}\rightarrow4\,\mathrm{NO_2}+\mathrm{O_2}$
+in einem geschlossenen Kolben ist weit langsamer als der Dissoziationsschritt.
+
+Der radioaktive Zerfall ist der reinste Fall des Bildes, mit dem dieser Unterabschnitt begann. Jeder
+Kern zerfällt unabhängig von den anderen, mit einer festen Wahrscheinlichkeit pro Zeiteinheit, auf die Temperatur und chemische Bindung kaum Einfluss haben. Die Zahl $-\mathrm{d}N/\mathrm{d}t$ der Kerne, die pro Sekunde
+zerfallen, ist die Aktivität der Probe. Weil jeder Kern dieselbe
+Zerfallswahrscheinlichkeit hat, ist die Aktivität proportional zur Zahl $N$ der vorhandenen Kerne,
+$-\mathrm{d}N/\mathrm{d}t=kN$. Dieselbe Integration ergibt $N=N_0\mathrm{e}^{-kt}$, mit der Zahl
+$N_0$ bei $t=0$ und der Halbwertszeit $\ln 2/k$.
+
+\subsection{Geraden im halblogarithmischen Diagramm}
+
+Eine Exponentialfunktion ist mit dem Auge schwer zu beurteilen, eine Gerade dagegen leicht.
+Logarithmieren von Gl.~\ref{eq-ch10-tim-first} ergibt
+\[
+  \ln[\mathrm{A}]=\ln\mathord{[\mathrm{A}]_0}-kt,
+\]
+eine Auftragung von $\ln[\mathrm{A}]$ gegen $t$, ein halblogarithmisches Diagramm
+(Abschnitt~\ref{sec-ch00-calculus}), ist also eine Gerade mit der Steigung
+$-k$. Im Logarithmus steht $[\mathrm{A}]$ für die Konzentration geteilt durch ihre Einheit, wie in
+Abschnitt~\ref{sec-ch10-rates}. In Abbildung~\ref{fig-ch10-tim-first} ist derselbe Zerfall erster
+Ordnung auf linearen Achsen und auf einer logarithmischen Achse dargestellt. Auf linearen Achsen
+fällt die Kurve immer langsamer; auf der logarithmischen Achse ist sie eine Gerade, so wie der
+Logarithmus eines Dampfdrucks in Abschnitt~\ref{sec-ch06-boundaries} nahezu linear mit $1/T$ fiel.
+
+\begin{mathnote}
+Der Logarithmus macht die Exponentialfunktion rückgängig, $\ln\mathrm{e}^{-kt}=-kt$
+(Abschnitt~\ref{sec-ch08-constant}); mit der Regel für den Logarithmus eines Produkts
+(Abschnitt~\ref{sec-ch10-rates}) ist daher
+$\ln([\mathrm{A}]_0\mathrm{e}^{-kt})=\ln\mathord{[\mathrm{A}]_0}-kt$. Eine logarithmische Achse,
+wie die senkrechte Achse von Abbildung~\ref{fig-ch10-tim-first}b, ist in Zehnerpotenzen beschriftet,
+trägt aber dieselbe Gerade, weil ein Wechsel der Basis die Achse nur umskaliert. Auf einer solchen
+Achse sind gleiche senkrechte Schritte gleiche Faktoren. Jede Halbierung braucht demnach dieselbe
+waagerechte Strecke, eine Halbwertszeit, und jeder Faktor zehn braucht
+$\ln 10/\ln 2=\val{s102-dec-n}$ Halbwertszeiten, weil jede Halbwertszeit den Logarithmus um
+$\ln 2$ senkt und ein Faktor zehn ihn um $\ln 10$ senkt.
+\end{mathnote}
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch10_02_first}{\val{s102-f1-alt}}{\val{s102-f1-long}}
+  \caption{Bei einem Zerfall erster Ordnung halbiert sich die Konzentration in gleichen Zeiten,
+  daher ist er auf einer logarithmischen Achse eine Gerade. Aufgetragen ist der verbleibende Anteil
+  einer Amoxicillin-Dosis im Körper, berechnet aus der Eliminationshalbwertszeit von
+  \SI{\val{s102-amx-th}}{\minute} bei Erwachsenen. Dabei ist angenommen, dass die Dosis bei $t=0$
+  sofort aufgenommen wird. Der Anstieg während der Aufnahme einer echten oralen Dosis ist
+  weggelassen. (a) Die Achsen sind linear. Gepunktete Linien markieren die ersten drei
+  Halbwertszeiten, bei \SI{\val{s102-amx-thh}}{\hour}, \SI{\val{s102-amx-th2h}}{\hour} und
+  \SI{\val{s102-amx-th3h}}{\hour}. (b) Derselbe Zerfall ist auf einer logarithmischen senkrechten
+  Achse gezeigt, bis zur nächsten Dosis \SI{\val{s102-yt-h}}{\hour} später.}
+  \label{fig-ch10-tim-first}
+\end{figure}
+
+Die Elimination von Arzneistoffen ist der bekannteste Vorgang erster Ordnung in der Medizin. Ist
+eine Dosis erst aufgenommen, so entfernen Nieren und Leber in jeder Stunde einen festen Anteil des
+verbliebenen Wirkstoffs. Die Menge im Körper nimmt daher exponentiell ab und mit ihr die Konzentration
+im Blutplasma. Der Einfachheit halber nimmt Abbildung~\ref{fig-ch10-tim-first} an, dass die
+Dosis bei $t=0$ sofort aufgenommen wird, und lässt so den frühen Anstieg des Plasmaspiegels während der Aufnahme weg. Die Halbwertszeit des Abfalls nennen Pharmakologen die
+\term{Eliminationshalbwertszeit}. Amoxicillin verlässt den Körper überwiegend unverändert mit dem
+Urin, und seine Eliminationshalbwertszeit von \SI{\val{s102-amx-th}}{\minute} bei Erwachsenen ergibt
+$k=\SI{\val{s102-amx-kh}}{\per\hour}$.
+
+Zwei Punkte auf der Geraden genügen, um die Geschwindigkeitskonstante zu bestimmen. Zwischen den
+Zeiten $t_1$ und $t_2$ fällt der Logarithmus um $\ln([\mathrm{A}]_1/[\mathrm{A}]_2)$
+${}=k(t_2-t_1)$, also ist $k=\ln([\mathrm{A}]_1/[\mathrm{A}]_2)/(t_2-t_1)$, wobei $[\mathrm{A}]_1$
+und $[\mathrm{A}]_2$ die Konzentrationen zu den beiden Zeiten sind. Nur das Verhältnis der
+Konzentrationen geht ein; ein Plasmaspiegel in einer beliebigen Einheit oder der Anteil der Dosis
+ergibt also dasselbe $k$. Auf einer dekadischen Achse liegt es nahe, stattdessen Dekaden zu zählen.
+Ein Abfall um eine Dekade ist ein Verhältnis von zehn; $k$ ist also gleich $\ln 10$, geteilt durch
+die Zeit pro Dekade. Bei Amoxicillin dauert eine Dekade \SI{\val{s102-dec-min}}{\minute}, also ist
+$k=\val{s102-ln10}/(\SI{\val{s102-dec-min}}{\minute})$ ${}=\SI{\val{s102-dec-k}}{\per\minute}$, der
+Wert aus der Halbwertszeit.
+
+Das halblogarithmische Diagramm ist noch aus einem zweiten Grund die übliche Darstellung der
+Pharmakologen. Würde jede Dosis Amoxicillin sofort aufgenommen, so fiele der Spiegel zwischen zwei
+Dosen im Abstand von \SI{\val{s102-yt-h}}{\hour} um etwa den Faktor \val{s102-yt-fold}. Nur eine
+logarithmische Achse zeigt das untere Ende dieses Bereichs so deutlich wie das obere. In Teil (a) von
+Abbildung~\ref{fig-ch10-tim-first} drängt sich die Kurve nach der dritten Halbwertszeit an die
+Zeitachse, während sie in Teil (b) den größten Teil des Diagramms einnimmt.
+
+\subsection{Radiokarbonmethode}
+
+Weil der Zerfall eines Kerns von seiner Umgebung fast unbeeinflusst bleibt, macht der radioaktive
+Zerfall die Kinetik erster Ordnung zu einer Uhr. Kohlenstoff-14, $\isotope{14}{C}$, entsteht
+fortwährend in der oberen Atmosphäre, wo kosmische Strahlung Stickstoff in ihn umwandelt, und er
+zerfällt überall mit demselben festen Anteil pro Jahr. Bildung und Zerfall halten sich ungefähr die
+Waage, sodass das Kohlenstoffdioxid der Luft einen nahezu gleichbleibenden Anteil Kohlenstoff-14
+enthält. Pflanzen nehmen dieses Kohlenstoffdioxid auf, und die Tiere, die sie fressen, nehmen ihren
+Kohlenstoff auf. Lebende Materie enthält Kohlenstoff-14 demnach in nahezu demselben Verhältnis zum
+gewöhnlichen Kohlenstoff wie die Atmosphäre. Stirbt ein Organismus, so endet der Austausch, und sein
+Kohlenstoff-14 zerfällt mit einer Halbwertszeit von \val{s102-c-th}~Jahren, ohne dass etwas ihn
+ersetzt. Die \term{Radiokarbonmethode} misst den Anteil $N/N_0$ des Kohlenstoff-14, der übrig ist,
+im Vergleich mit lebender Materie vor der Industrialisierung. Dieser vorindustrielle Gehalt ist der
+Bezugswert der Methode, weil die Verbrennung fossiler Brennstoffe und Kernwaffentests den Anteil
+Kohlenstoff-14 in der Luft seither verändert haben. Um $N/N_0=\mathrm{e}^{-kt}$ nach der Zeit seit
+dem Tod aufzulösen, logarithmieren wir, $\ln(N/N_0)=-kt$, und erhalten mit $\ln(1/x)=-\ln x$
+\[
+  t=\frac{1}{k}\ln\frac{N_0}{N}=\frac{t_{1/2}}{\ln 2}\ln\frac{N_0}{N}.
+\]
+Der Anteil sinkt nach zehn Halbwertszeiten, \num{\val{s102-c-ten}}~Jahren, unter ein Tausendstel;
+ältere Proben enthalten zu wenig Kohlenstoff-14, um sie auf diese Weise zu datieren.
+
+\begin{example}{Datierung einer Feuerstelle über ihre Holzkohle}
+\label{ex-ch10-tim-charcoal}
+Holzkohle aus der Feuerstelle einer alten Siedlung enthält pro Gramm Kohlenstoff \val{s102-we-pct}\,\%
+des Kohlenstoff-14, den lebendes Holz vor der Industrialisierung enthielt (ein Beispielwert). Wie
+lange ist es her, dass das Holz geschlagen wurde?
+
+\step{Vorgehen} Die Kohlenstoff-14-Kerne zerfallen nach einer Kinetik erster Ordnung mit
+$t_{1/2}=\val{s102-c-th}$~Jahren, also ist $k=\ln 2/t_{1/2}$ und $t=(1/k)\ln(N_0/N)$, mit
+$N/N_0=\val{s102-we-f}$. Wir nehmen an, dass das Holz anfangs diesen vorindustriellen Gehalt an
+Kohlenstoff-14 hatte; echte Datierungsergebnisse werden zusätzlich mit Kalibrierkurven für frühere
+Änderungen des Kohlenstoff-14-Gehalts der Atmosphäre korrigiert.
+
+\step{Lösung} Mit dem Einheitenzeichen a für das Jahr ist
+\begin{eqchain*}
+  k&=\frac{\val{s102-ln2}}{\val{s102-c-th}\ \mathrm{a}}\eqbreak
+   &=\val{s102-c-k-m}\times10^{\val{s102-c-k-e}}\ \mathrm{a^{-1}}.
+\end{eqchain*}
+Der Logarithmus beträgt $\ln(N_0/N)=\ln(1/\val{s102-we-f})$ ${}=\val{s102-we-ln}$, also ist
+\begin{eqchain*}
+  t&=\frac{\val{s102-we-ln}}{\val{s102-c-k-m}\times10^{\val{s102-c-k-e}}\ \mathrm{a^{-1}}}\eqbreak
+   &=\val{s102-we-t}\ \mathrm{a}.
+\end{eqchain*}
+Das Holz wurde vor etwa \val{s102-we-t} Jahren geschlagen, vor \val{s102-we-n} Halbwertszeiten, also
+zwischen einer und zwei Halbwertszeiten, wie es ein Anteil zwischen $1/2$ und $1/4$ verlangt. Das
+Alter hängt nicht davon ab, wie viel Holzkohle wir haben. Eine größere Probe enthält mehr
+Kohlenstoff-14-Kerne und zeigt mehr Zerfälle pro Sekunde. Der Anteil relativ zum Bezugswert ist
+trotzdem derselbe, weil jeder Kern pro Zeiteinheit dieselbe Zerfallswahrscheinlichkeit hat.
+
+\vspace{4pt}
+\step{Jetzt Sie} Ein Patient nimmt alle \SI{\val{s102-yt-h}}{\hour} eine Dosis Amoxicillin, und jede
+Dosis darf als sofort aufgenommen behandelt werden. Welcher Anteil einer Dosis ist noch im Körper,
+wenn die nächste Dosis eingenommen wird, und wie vielen Halbwertszeiten entspricht das?
+[Ergebnis: $\val{s102-yt-f-m}\times10^{\val{s102-yt-f-e}}$, also \val{s102-yt-pct}\,\% der Dosis,
+nach \val{s102-yt-n} Halbwertszeiten]
+\end{example}
+
+\subsection{Reaktionen zweiter Ordnung}
+
+Bei vielen Reaktionen müssen sich zwei Moleküle treffen, bevor etwas geschieht, und die
+Geschwindigkeit hängt dann davon ab, wie oft sie das tun. Läuft $2\mathrm{A}\rightarrow$ Produkte in
+einem einzigen Zusammentreffen zweier Moleküle A ab, was nur das Experiment klären kann
+(Abschnitt~\ref{sec-ch10-rates}), so enthält die Zahl der Zusammentreffen pro Volumen- und Zeiteinheit die Konzentration von A zweimal als Faktor, einmal für jeden Partner. Die Geschwindigkeit ist daher
+proportional zu $[\mathrm{A}]^2$, und die Reaktion ist eine \term{Reaktion zweiter Ordnung} mit dem
+Geschwindigkeitsgesetz
+\[
+  v=-\frac{1}{2}\frac{\mathrm{d}[\mathrm{A}]}{\mathrm{d}t}=k[\mathrm{A}]^2,
+\]
+wobei $k$ die Geschwindigkeitskonstante zweiter Ordnung ist, in $\mathrm{L\,mol^{-1}\,s^{-1}}$. Der
+Faktor $1/2$ stammt aus der Definition von $v$. Weil $\nu_\mathrm{A}=-2$ ist, werden jedes Mal, wenn
+die Reaktion einmal abläuft, zwei Moleküle A verbraucht, und $[\mathrm{A}]$ fällt doppelt so schnell,
+wie die Reaktion fortschreitet. Multiplizieren mit $-2$ und Trennung der Variablen ergeben
+$\mathrm{d}[\mathrm{A}]/[\mathrm{A}]^2=-2k\,\mathrm{d}t$, und das integrieren wir zwischen denselben
+Grenzen wie zuvor,
+\begin{align*}
+  \int_{[\mathrm{A}]_0}^{[\mathrm{A}]}\frac{\mathrm{d}[\mathrm{A}]}{[\mathrm{A}]^2}
+    &=-2k\int_0^t\mathrm{d}t,\\
+  -\frac{1}{[\mathrm{A}]}+\frac{1}{[\mathrm{A}]_0}&=-2kt.
+\end{align*}
+
+\begin{mathnote}
+Das Integral von $1/x^2$ ist $-1/x$, was wir durch Ableiten prüfen können: Nach der Potenzregel hat
+$-x^{-1}$ die Ableitung $(-1)(-1)x^{-2}=1/x^2$. Zwischen den Grenzen ist die linke Seite daher
+$-1/[\mathrm{A}]-(-1/[\mathrm{A}]_0)$, also $-1/[\mathrm{A}]+1/[\mathrm{A}]_0$.
+\end{mathnote}
+
+Bringen wir die beiden Kehrwerte auf entgegengesetzte Seiten, so erhalten wir
+\begin{equation}
+  \frac{1}{[\mathrm{A}]}=\frac{1}{[\mathrm{A}]_0}+2kt,
+  \label{eq-ch10-tim-second}
+\end{equation}
+eine Auftragung von $1/[\mathrm{A}]$ gegen $t$ ist also eine Gerade mit der Steigung $2k$ und dem
+Achsenabschnitt $1/[\mathrm{A}]_0$. Manche Tabellen definieren die Geschwindigkeitskonstante einer
+solchen Reaktion über $-\mathrm{d}[\mathrm{A}]/\mathrm{d}t=k[\mathrm{A}]^2$, ohne den Faktor $1/2$;
+ihr $k$ ist doppelt so groß wie unseres, und in ihrer Lösung steht $kt$ anstelle von $2kt$. Setzen wir
+$[\mathrm{A}]=[\mathrm{A}]_0/2$ in Gl.~\ref{eq-ch10-tim-second} ein, so ergibt sich
+$2/[\mathrm{A}]_0=1/[\mathrm{A}]_0+2kt_{1/2}$, also $1/[\mathrm{A}]_0=2kt_{1/2}$, und die
+Halbwertszeit ist
+\begin{equation}
+  t_{1/2}=\frac{1}{2k[\mathrm{A}]_0}.
+  \label{eq-ch10-tim-half2}
+\end{equation}
+Anders als die Halbwertszeit erster Ordnung hängt diese davon ab, wo wir beginnen. Eine Verdopplung
+von $[\mathrm{A}]_0$ halbiert $t_{1/2}$, weil sich die Moleküle bei doppelter Konzentration vier Mal
+so oft treffen, während nur doppelt so viele reagieren müssen, um die Hälfte von ihnen zu entfernen.
+Radikale, die sich mit ihresgleichen verbinden, etwa zwei Methylradikale zu Ethan, folgen diesem
+Gesetz. Ein dichter Schwarm solcher Radikale, durch einen Lichtblitz erzeugt, verschwindet schneller
+als ein dünner.
+
+Der Unterschied zwischen erster und zweiter Ordnung zeigt sich am deutlichsten zu späten Zeiten,
+wenn wenig Reaktant übrig ist. Eine Reaktion erster Ordnung verliert weiterhin denselben Anteil pro
+Zeiteinheit, eine Reaktion zweiter Ordnung dagegen wird langsamer, weil ihre Moleküle selten werden
+und einander seltener finden. Nach dem Dreifachen ihrer ersten Halbwertszeit hat eine Reaktion zweiter
+Ordnung noch ein Viertel ihres Reaktanten übrig, eine Reaktion erster Ordnung mit derselben ersten
+Halbwertszeit dagegen ein Achtel. Zu langen Zeiten gilt $1/[\mathrm{A}]\approx2kt$, und die
+Konzentration fällt nur proportional zu $1/t$: Statt eines exponentiellen Abfalls entsteht ein langer Ausläufer.
+
+Die meisten Reaktionen zweiter Ordnung in der Atmosphäre verbinden zwei verschiedene Moleküle,
+$\mathrm{A}+\mathrm{B}\rightarrow$ Produkte, mit $v=k[\mathrm{A}][\mathrm{B}]$. Beginnen A und B mit
+gleichen Konzentrationen, so werden sie eins zu eins verbraucht, sodass zu allen Zeiten
+$[\mathrm{A}]=[\mathrm{B}]$ und $-\mathrm{d}[\mathrm{A}]/\mathrm{d}t=k[\mathrm{A}]^2$ gilt. Dieselbe
+Integration, jetzt ohne den Faktor 2, ergibt
+\begin{equation}
+  \frac{1}{[\mathrm{A}]}=\frac{1}{[\mathrm{A}]_0}+kt,
+  \label{eq-ch10-tim-ab}
+\end{equation}
+mit der Halbwertszeit $t_{1/2}=1/(k[\mathrm{A}]_0)$. Die 2 fehlt, weil jedes Reaktionsereignis ein
+Molekül A verbraucht, nicht zwei.
+
+Stickstoffmonoxid aus dem Straßenverkehr reagiert mit Ozon
+($\mathrm{NO}+\mathrm{O_3}\rightarrow\mathrm{NO_2}+\mathrm{O_2}$). Bei \SI{\val{s102-T}}{\kelvin}
+ist $k=\val{s102-no-kmc-m}\times10^{\val{s102-no-kmc-e}}\ \kcm$, also $\val{s102-no-k-m}\times10^{\val{s102-no-k-e}}\
+\mathrm{L\,mol^{-1}\,s^{-1}}$ (Abschnitt~\ref{sec-ch10-rates} rechnet Moleküleinheiten um). Als
+Beispiel nehmen wir nächtliche Stadtluft bei \SI{\val{s102-T}}{\kelvin} und \SI{\val{s102-p}}{\bar}
+mit je \val{s102-no-ppb}~ppb (Milliardstel) NO und $\mathrm{O_3}$, also Stoffmengenanteilen von
+$\val{s102-no-x-m}\times10^{\val{s102-no-x-e}}$. Die Stoffmengenkonzentration der Luft beträgt $p/(RT)$
+${}=\SI{\val{s102-no-cair}}{\mole\per\litre}$, die beiden Anfangskonzentrationen betragen also
+$\val{s102-no-c0-m}\times10^{\val{s102-no-c0-e}}\ \mathrm{mol\,L^{-1}}$, und es ist
+\begin{align*}
+  t_{1/2}&=\frac{1}{k[\mathrm{O_3}]_0}\\
+  &=\frac{1}{\val{s102-no-k-m}\times10^{\val{s102-no-k-e}}\ \mathrm{L\,mol^{-1}\,s^{-1}}}\\
+  &\quad\times\frac{1}{\val{s102-no-c0-m}\times10^{\val{s102-no-c0-e}}\ \mathrm{mol\,L^{-1}}}\\
+  &=\SI{\val{s102-no-th}}{\second}.
+\end{align*}
+In solcher Luft beseitigen die beiden Gase einander demnach innerhalb von Minuten.
+
+Liegt B dagegen in großem Überschuss vor, so ändert sich seine Konzentration kaum, während A
+verbraucht wird. Das Geschwindigkeitsgesetz wird zu
+$-\mathrm{d}[\mathrm{A}]/\mathrm{d}t=k_\mathrm{eff}[\mathrm{A}]$ mit $k_\mathrm{eff}=k[\mathrm{B}]_0$,
+dem Fall pseudo-erster Ordnung aus Abschnitt~\ref{sec-ch10-rates}. Die Integration wie bei erster
+Ordnung ergibt $[\mathrm{A}]=[\mathrm{A}]_0\exp(-k_\mathrm{eff}t)$, einen exponentiellen Zerfall von
+A. Seine Halbwertszeit $\ln 2/(k[\mathrm{B}]_0)$ wird von der Konzentration des Partners im Überschuss
+bestimmt (\ref{prc-ch10-tim-excess}). Wie gut die Näherung bei einem zehnfachen Überschuss ist,
+untersucht \ref{chl-ch10-tim-unequal}.
+
+\begin{misconception}
+\textit{Man meint leicht, dass jede Reaktion eine Halbwertszeit hat, eine feste Zeit, in der die
+Hälfte dessen verschwindet, was jeweils übrig ist.} Eine feste Halbwertszeit haben nur Reaktionen
+erster Ordnung. Bei anderen Ordnungen ist $t_{1/2}$ die Zeit, in der die Konzentration auf die Hälfte
+ihres Werts zu Beginn des Intervalls fällt, und sie ändert sich, während die Reaktion fortschreitet.
+Für die Mischung aus NO und $\mathrm{O_3}$ oben ist $t_{1/2}=1/(k[\mathrm{A}]_0)$, und jede weitere
+Halbwertszeit beginnt bei einer Konzentration, die halb so groß ist wie die vorige. Die Hälfte der
+beiden Gase ist nach \SI{\val{s102-no-th}}{\second} verschwunden, die Hälfte des Rests nach weiteren
+\SI{\val{s102-no-th2}}{\second} und die Hälfte davon nach noch einmal
+\SI{\val{s102-no-th3}}{\second}; jede Halbwertszeit ist also doppelt so lang wie die vorige. Die
+Halbwertszeit auf dem Beipackzettel eines Arzneimittels hat nicht deshalb einen Sinn, weil jede
+Reaktion eine hätte, sondern weil die Elimination dieses Arzneimittels erster Ordnung ist, sodass
+dieselbe Zeit bei jeder Konzentration und nach jeder Dosis gilt.
+\end{misconception}
+
+\subsection{Reaktionen nullter Ordnung}
+
+Manche Reaktionen laufen mit einer Geschwindigkeit ab, die überhaupt nicht von der Konzentration des
+Reaktanten abhängt. Das geschieht, wenn nur eine begrenzte Zahl von Enzymmolekülen
+oder Plätzen auf einer Katalysatoroberfläche zur Verfügung steht und alle bereits belegt sind. Mehr Reaktant kann die Reaktion dann nicht beschleunigen. Eine
+Reihe von Supermarktkassen, jede mit einem Kunden beschäftigt, verhält sich ebenso und bedient pro
+Stunde dieselbe Zahl von Menschen, wie lang die Schlange auch wird. Das Geschwindigkeitsgesetz einer
+solchen \term{Reaktion nullter Ordnung} lautet
+\[
+  v=-\frac{\mathrm{d}[\mathrm{A}]}{\mathrm{d}t}=k,
+\]
+wobei $k$ die Einheit von $v$ selbst hat, $\mathrm{mol\,L^{-1}\,s^{-1}}$. Trennung der Variablen
+ergibt $\mathrm{d}[\mathrm{A}]=-k\,\mathrm{d}t$, und die Integration beider Seiten zwischen denselben
+Grenzen wie zuvor ergibt $[\mathrm{A}]-[\mathrm{A}]_0=-kt$, also
+\begin{equation}
+  [\mathrm{A}]=[\mathrm{A}]_0-kt,
+  \label{eq-ch10-tim-zero}
+\end{equation}
+eine Gerade, die bei $t=[\mathrm{A}]_0/k$ null erreichen würde. Die Halbwertszeit
+$[\mathrm{A}]_0/(2k)$ ist proportional zur Anfangskonzentration, sodass jede weitere Halbwertszeit
+halb so lang ist wie die vorige, umgekehrt wie bei zweiter Ordnung.
+
+Ein Gesetz nullter Ordnung kann nicht bis zum Ende einer Reaktion gelten. Wird der Reaktant knapp, so
+ist das Enzym oder die Oberfläche nicht mehr gesättigt, die Geschwindigkeit beginnt von
+$[\mathrm{A}]$ abzuhängen, und die Ordnung steigt gegen eins. Die Gerade von
+Gl.~\ref{eq-ch10-tim-zero} biegt daher in einen exponentiellen Ausläufer ab, bevor sie null
+erreicht. Nullte Ordnung ist somit keine Eigenschaft einer Reaktion allein, sondern einer Reaktion
+unter Bedingungen, die ihren Katalysator gesättigt halten. Dieselbe Reaktion ist bei niedriger
+Konzentration erster Ordnung.
+
+\begin{practice}{Gleichmäßiger Abbau des Blutalkohols}
+Die Leber baut Ethanol vor allem über das Enzym Alkoholdehydrogenase ab, das außer bei den
+niedrigsten Blutspiegeln gesättigt ist. Bei Erwachsenen fällt die Ethanolkonzentration im Blut um
+etwa \SI{\val{s102-eth-r}}{\milli\gram\per\deci\litre\per\hour}, in der klinischen Einheit Milligramm
+pro Deziliter. Das sind \SI{\val{s102-eth-rgl}}{\gram\per\litre\per\hour} oder, mit der molaren Masse
+\SI{\val{s102-eth-M}}{\gram\per\mole},
+$\val{s102-eth-rmol-m}\times10^{\val{s102-eth-rmol-e}}\ \mathrm{mol\,L^{-1}\,h^{-1}}$. Von einem
+beispielhaften Anfangswert von \SI{\val{s102-eth-c0}}{\milli\gram\per\deci\litre}
+(\SI{\val{s102-eth-c0mm}}{\milli\mole\per\litre}) aus fällt der Spiegel entlang einer Geraden. Den
+Bereich von \val{s102-eth-swlo} bis \SI{\val{s102-eth-swhi}}{\milli\mole\per\litre}
+(\val{s102-eth-swmglo} bis \SI{\val{s102-eth-swmghi}}{\milli\gram\per\deci\litre}), in dem der Abbau in erste Ordnung übergeht, erreicht er nach \val{s102-eth-thi} bis
+\SI{\val{s102-eth-tlo}}{\hour}. Seine erste Halbwertszeit, von \val{s102-eth-c0} auf
+\SI{\val{s102-eth-h1c}}{\milli\gram\per\deci\litre}, dauert \SI{\val{s102-eth-h1}}{\hour}, und jede
+spätere dauert halb so lang wie die vorige, solange der Abbau nullter Ordnung bleibt; deshalb
+wird für Ethanol keine Halbwertszeit angegeben. Das sind typische Werte, und die Abbaugeschwindigkeiten einzelner Menschen schwanken stark. Sie reichen bei Menschen ohne Gewöhnung von \val{s102-eth-ntlo}
+bis \SI{\val{s102-eth-nthi}}{\milli\gram\per\deci\litre\per\hour} und erreichen bei
+Gewohnheitstrinkern \SI{\val{s102-eth-hab}}{\milli\gram\per\deci\litre\per\hour} oder mehr; die Zeit
+bis zum Abbau desselben Spiegels unterscheidet sich also zwischen den Langsamsten von ihnen und einem
+Gewohnheitstrinker mindestens um den Faktor \val{s102-eth-fold}.
+\end{practice}
+
+\subsection{Bestimmung der Reaktionsordnung}
+
+Die drei Lösungen ergeben einen praktischen Test für die Ordnung einer Reaktion. Jede wird zu einer
+Geraden, wenn die richtige Größe gegen die Zeit aufgetragen wird: $[\mathrm{A}]$ bei nullter Ordnung,
+$\ln[\mathrm{A}]$ bei erster Ordnung und $1/[\mathrm{A}]$ bei zweiter Ordnung
+(Tabelle~\ref{tab-ch10-tim-orders}). Für den Test tragen wir gemessene Konzentrationen auf alle drei
+Arten auf; bei Daten, die mehrere Halbwertszeiten umfassen, gibt die lineare Auftragung die Ordnung an,
+und ihre Steigung liefert $k$.
+
+\begin{table}[!tb]
+  \centering
+  \caption{Jede Ordnung ergibt in ihrer eigenen Auftragung gegen die Zeit eine Gerade, und nur die
+  erste Ordnung hat eine von der Anfangskonzentration unabhängige Halbwertszeit. Die Tabelle nennt
+  die Geschwindigkeitsgesetze für A $\rightarrow$ Produkte (nullte und erste Ordnung) und
+  $2\mathrm{A}\rightarrow$ Produkte (zweite Ordnung).}
+  \label{tab-ch10-tim-orders}
+  \tablefont
+  \tablerowheaders
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    Ordnung & Lineare Auftragung & Steigung & Halbwertszeit, $t_{1/2}$\\
+    \midrule
+    Nullte & $[\mathrm{A}]$ gegen $t$ & $-k$ & $[\mathrm{A}]_0/(2k)$\\
+    Erste & $\ln[\mathrm{A}]$ gegen $t$ & $-k$ & $\ln 2/k$\\
+    Zweite & $1/[\mathrm{A}]$ gegen $t$ & $2k$ & $1/(2k[\mathrm{A}]_0)$\\
+    \bottomrule
+  \end{tabular}
+  \tablenote{Für A $+$ B $\rightarrow$ Produkte mit gleichen Anfangskonzentrationen ist die Steigung
+  zweiter Ordnung gleich $k$ und $t_{1/2}=1/(k[\mathrm{A}]_0)$ (Gl.~\ref{eq-ch10-tim-ab}).}
+\end{table}
+
+In Abbildung~\ref{fig-ch10-tim-orders} ist ein Datensatz für die Reaktion von Ozon mit
+Stickstoffmonoxid auf die drei Arten aufgetragen. Die Punkte sind aus der gemessenen
+Geschwindigkeitskonstante und dem Gesetz zweiter Ordnung berechnet, mit den oben verwendeten gleichen
+Anfangskonzentrationen von \val{s102-no-ppb}~ppb und ohne zusätzliche Streuung. Nur die Auftragung
+von $1/[\mathrm{O_3}]$ gegen $t$ ist linear, was die zweite Ordnung anzeigt, und ihre Steigung ist
+$k$, wie Gl.~\ref{eq-ch10-tim-ab} es verlangt. Die Punkte der beiden anderen Auftragungen hängen unter
+den Geraden durch ihren ersten und letzten Punkt durch, die der Auftragung nullter Ordnung am
+stärksten.
+
+Die Steigung der linearen Auftragung liefert die Geschwindigkeitskonstante zurück, die hinter den Daten
+steht. In Teil (c) steigt $1/[\mathrm{O_3}]$ über \SI{\val{s102-f2-tmax}}{\second} von
+\val{s102-f2-inv0} auf $\val{s102-f2-inv1}\ \mathrm{L\,nmol^{-1}}$. Das ist eine Steigung von
+$\val{s102-f2-slope}\ \mathrm{L\,nmol^{-1}\,s^{-1}}$, also
+$\val{s102-f2-kmol-m}\times10^{\val{s102-f2-kmol-e}}\ \mathrm{L\,mol^{-1}\,s^{-1}}$, in
+Übereinstimmung mit den $\val{s102-no-k-m}\times10^{\val{s102-no-k-e}}\ \mathrm{L\,mol^{-1}\,s^{-1}}$,
+aus denen die Punkte berechnet wurden. Aufeinanderfolgende Halbwertszeiten bieten einen zweiten Test,
+der keine neue Auftragung braucht. Sie bleiben bei erster Ordnung gleich, verdoppeln sich bei zweiter
+Ordnung, wie im Kasten „Häufiger Irrtum“, und halbieren sich bei nullter Ordnung, wie beim Ethanol.
+Zwei oder drei von ihnen, aus einer Auftragung von $[\mathrm{A}]$ gegen $t$ abgelesen, weisen schon
+auf die Ordnung hin.
+
+\begin{figure}[!tb]
+  \centering
+  \figimage{ch10_02_orders}{\val{s102-f2-alt}}{\val{s102-f2-long}}
+  \caption{Nur die Auftragung, die zur Ordnung einer Reaktion passt, ist linear; hier zeigt
+  $1/[\mathrm{O_3}]$ gegen $t$ die zweite Ordnung an. Gezeigt ist ein Datensatz für
+  $\mathrm{NO}+\mathrm{O_3}\rightarrow\mathrm{NO_2}+\mathrm{O_2}$ bei \SI{\val{s102-T}}{\kelvin} mit
+  gleichen Anfangskonzentrationen von NO und $\mathrm{O_3}$. Er ist aus der gemessenen
+  Geschwindigkeitskonstante mit Gl.~\ref{eq-ch10-tim-ab} berechnet. Die Kreise liegen alle
+  \SI{\val{s102-f2-dt}}{\second}, über eine Dauer von \SI{\val{s102-f2-tmax}}{\second}. In dieser
+  Zeit fällt das Ozon etwa um den Faktor \val{s102-f2-fold}, das sind etwa \val{s102-f2-n}
+  aufeinanderfolgende Halbwertszeiten, jede doppelt so lang wie die vorige. Aufgetragen sind (a) die
+  Konzentration, (b) ihr natürlicher Logarithmus und (c) ihr Kehrwert. Sie sind die Tests auf
+  nullte, erste und zweite Ordnung. Gestrichelte Linien verbinden den ersten und den letzten Punkt.}
+  \label{fig-ch10-tim-orders}
+\end{figure}
+
+Beide Tests funktionieren nur mit Daten, die mehrere Halbwertszeiten der Reaktion umfassen. Betrachten
+wir die ersten \SI{\val{s102-f2-short}}{\second} derselben Reaktion, etwa eine Halbwertszeit. Die beste
+Gerade durch die $\ln[\mathrm{O_3}]$-Punkte dieser Minute verfehlt keinen von ihnen um mehr als
+\val{s102-f2-devs}\,\% der Konzentration. Eine solche Abweichung würden Messungen mit einer Streuung von
+einigen Prozent verdecken. Über die \SI{\val{s102-f2-tmax}}{\second} von
+Abbildung~\ref{fig-ch10-tim-orders} wachsen die Abweichungen auf \val{s102-f2-devl}\,\%. Alle drei
+Auftragungen eines kurzen Versuchs sehen nahezu gerade aus, und nur eine von ihnen bleibt gerade, wenn
+die Reaktion lange genug verfolgt wird. Eine Reaktion, die weniger als eine Halbwertszeit lang
+verfolgt wird, kann als jede der drei Ordnungen durchgehen.

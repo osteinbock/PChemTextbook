@@ -9,6 +9,11 @@ back to. Built from `termwork/research_terms.md` (ZH-T, 281 rows; "RT") and `ter
 "RN"), with the decider's own count of eponyms in `book/src`. Rules are in `spec/style_zh.md` (cited as R n); figure
 and interface words in `spec/strings_glossary_zh.md`. Written in English for OS; Chinese only for the forms.
 
+**Rows changed for `style_zh.md` 0.3 (rerun 2, ZH-W2, 2026-12-01)**, only where the rule file's changes require it:
+traps 12 (the 10 K rule named 范特霍夫近似规则, R43) and 14 (两个钢瓶); B: top of the barrier 能垒的最高点 (R39a item
+8; status now approved; not verified), the 10 K rule (R43, adapted by OS), gas canister 钢瓶 (R42); G: Method 分析,
+Your turn 练习, (Concept) （思考题） (§9). Old → new: `checks/rerun2/rewrite_notes_W2.md`.
+
 ## How to read the tables
 
 Columns (the external review of the Spanish rules, point 1, applied from the start):
@@ -59,9 +64,9 @@ Columns (the external review of the Spanish rules, point 1, applied from the sta
 | 9 | 阿伦尼乌斯公式 / 阿伦尼乌斯表达式 | the general law k = A exp(−E_a/RT) / an evaluated k(T) of that form for one reaction over a stated range | the book draws this distinction ("the Arrhenius equation", "the evaluated Arrhenius expression"); keep both words apart |
 | 10 | 稳态 / 定态 | steady state (kinetics) / stationary state (quantum mechanics) | 稳态近似; never 定态近似 (CNTERM chem. eng. 1995 has it) |
 | 11 | 能垒 / 势垒 | the barrier of a reaction (energy profile) / a potential barrier in quantum mechanics (tunneling, Ch. 15) | 能垒 in Chapter 10 |
-| 12 | 范特霍夫方程 / 范特霍夫等温方程 / 范霍夫规则 | the book's van 't Hoff equation is d ln K/dT (Chinese 等压方程); 等温方程 is the reaction isotherm ΔG = ΔG° + RT ln Q, another equation; 范霍夫近似规则 is the Chinese name of the doubling rule of 10.4's misconception box (SCNU, ZUST, XJU) | 范特霍夫方程 for the book's equation; the English names no rule in the box, so the Chinese adds none (R13), which also keeps the two spellings 范特霍夫 and 范霍夫 from meeting |
+| 12 | 范特霍夫方程 / 范特霍夫等温方程 / 范特霍夫近似规则 | the book's van 't Hoff equation is d ln K/dT (Chinese 等压方程); 等温方程 is the reaction isotherm ΔG = ΔG° + RT ln Q, another equation; the 10 K rule of 10.4's misconception box is named in the course texts 范霍夫近似规律/规则, 范托夫经验规则, 经验范特霍夫规则 and stated there as a rise to 2–4 times, not a doubling (CO I: 9 mentions in 6 inst) | 范特霍夫方程 for the book's equation. 0.3 (R43, OS 2026-12-01): the misconception box names the rule as Chinese courses teach it, **范特霍夫近似规则** (the R49 spelling of 范特霍夫方程, so 范特霍夫 and 范霍夫 never meet), rising to 增大到原来的 2～4 倍; this supersedes "the English names no rule, so the Chinese adds none" for that box only |
 | 13 | 极小值 / 最小值 | a local minimum (k(T) "passes through a minimum") / the smallest value overall | the minimum through which k of 2 NO + O₂ passes in 10.4 is a 极小值 |
-| 14 | 两 / 二 | 两 before a measure word or 倍; 二 in ordinals, terms and compounds | 两个气瓶, 两倍; 二级反应, 第二 (R24) |
+| 14 | 两 / 二 | 两 before a measure word or 倍; 二 in ordinals, terms and compounds | 两个钢瓶, 两倍; 二级反应, 第二 (R24; 钢瓶 since 0.3, R42) |
 | 15 | 指数 / 指数函数 / 指前因子 | exponent / the exponential function / the pre-exponential factor | "the exponent tends to zero" 指数趋于零; "the exponential tends to 1" 指数函数（的值）趋于 1; never 指数 for exp(x) itself |
 | 16 | 不确定度 / 误差 | the stated uncertainty of a measurement (metrology) / an actual error | "stated uncertainty" 给出的不确定度; "each end point carries its own error in full" 误差 (there an actual error is meant) |
 | 17 | 标准压力 / 标准压强 | p°, CNTERM chem 2016 and GB 8-21 标准压力; 压强 is the school-physics word for pressure | 标准压力; pressure in general 压力 |
@@ -107,7 +112,7 @@ Columns (the external review of the Spanish rules, point 1, applied from the sta
 | barrier, energy barrier | 10.4 | 能垒 | 能峰 [once: no] | 势垒 (quantum tunneling; trap 11) | 能障 (biochemistry) | RT §3: courses 17 (4 inst.) | approved; verified |
 | height of the barrier (above reactants or products) | 10.4, Fig. 3 | 能垒高度; 能垒的高度 | – | activation energy 活化能, which 10.4 links to it only "roughly" (trap 18); 势垒高度 (quantum mechanics) | – | plain phrase; added in 0.2 for trap 18 | approved; not verified |
 | level (the height of the reactant or product line in an energy profile) | 10.4 long description | 反应物（产物）水平线; 所在高度 | – | 能级 = a quantized energy level (Part III, Ch. 25), another notion | 能级 here | decider (fidelity R44.5) | approved; not verified |
-| top of the barrier | 10.4, Fig. 3 | 能垒顶部 | – | – | – | no source; 势垒顶 1, 能峰 4 | provisional (no source); not verified |
+| top of the barrier | 10.4, Fig. 3 | 能垒的最高点 (0.3; was 能垒顶部); heights as differences: 能垒最高点与反应物的能量之差 | – | 马鞍点, 活化络合物 (transition-state theory; 10.4 names neither) | 能垒顶部 (顶部 0 in the course texts) | style_zh.md R39a item 8; CO B: 顶部 0, 之差/差值 31 / 6 inst; 势垒顶 1, 能峰 4 | approved; not verified |
 | activation energy | 10.4 title, throughout | 活化能 | – | 能垒高度 (barrier height), 阈能 (threshold energy): trap 18 | 激活能 (materials science, where CNTERM gives 活化能 as 又称) | RT §3, RN §10: CNTERM chem 2016; courses 464 (15 inst.) | approved; verified |
 | forward / reverse activation energy | 10.4, Fig. 3 | 正反应活化能 / 逆反应活化能 | – | – | – | RT §3: SCNU, DXHX | approved; not verified |
 | apparent activation energy | Ch. 10 | 表观活化能 | 实验活化能 [once: no] | – | – | RT §3: CNTERM metallurgy 2019; courses 32 (6 inst.) | approved; verified |
@@ -142,7 +147,7 @@ Columns (the external review of the Spanish rules, point 1, applied from the sta
 | radical, free radical | 10.4 | 自由基 | 游离基 [once: no] (old) | – | – | RT §3: CNTERM; courses 103 (8 inst.) | approved; verified |
 | catalyst | Ch. 10 | 催化剂 | – | – | – | RT §3: CNTERM; courses 204 (9 inst.) | approved; verified |
 | temperature coefficient (of k) | 10.4 ("this forward temperature coefficient") | 温度系数 | – | – | – | RT §3: courses 7 (4 inst.) | approved; verified |
-| the rule that rates double per 10 K | 10.4 misconception | the English's description, translated (每升高 10 K 反应速率加倍的规则, with the number from `\val`) | – | Chinese name 范霍夫近似规则 (SCNU, ZUST, XJU) | do not add the name (trap 12, R13) | RT §2 item 7 | approved; not verified |
+| the rule that rates double per 10 K | 10.4 misconception | 0.3 (R43, adapted; OS 2026-12-01): the rule as Chinese courses teach it, **范特霍夫近似规则**: 温度每升高 10 K（the 10 K from `\val`），反应速率增大到原来的 2～4 倍; the computed case stays the doubling, introduced as the lower end (以下限两倍为例). Was: the English's description, translated, no name | – | the course texts' names 范霍夫近似规律/规则, 范托夫经验规则, 经验范特霍夫规则 (not used: R49 spelling, trap 12) | 增加 2～4 倍 (the course texts' own form, read as 3–5 times by careful usage; R46); 加倍 as the statement of the rule | CO I: the rule named 9 times in 6 inst, 2～4 倍 5 / 3 inst; RT §2 item 7 | approved (adaptation decided by OS); not verified |
 | amount concentration | 10.4 | 浓度 (物质的量浓度 in a definition) | – | – | – | RT §3: GB 8-13 | approved; verified |
 | number concentration (molecule cm⁻³) | units | 分子浓度 | 数密度 [once: no] | – | – | RT §3: GB 3102.8; CNTERM chem 2016 数密度 | approved; verified |
 | concentration units (rate constants in) | 10.4 derivation | 浓度单位 | – | pressure units 压力单位 | – | plain phrase | approved; not verified |
@@ -187,7 +192,7 @@ Columns (the external review of the Spanish rules, point 1, applied from the sta
 | room temperature | 10.4 | 室温 | 常温 [once: no] | – | – | RT §4: courses 14 (5 inst.) | approved; verified |
 | ice bath | P10.x | 冰浴 | 冰水浴 [once: no] | – | – | RT §4: CNTERM cross-strait chem. eng. 2017 | approved; verified |
 | flame | C10.x | 火焰 | – | – | – | RT §4: PKU 4 | approved; not verified |
-| gas canister ("canister A", "canister B") | 10.4, figs., practice | 气瓶 (气瓶 A, 气瓶 B) | – | – | 罐, 钢瓶 | function rule R42; RT §4: WP 气瓶 | provisional (native); not verified |
+| gas canister ("canister A", "canister B") | 10.4, figs., practice | 钢瓶 (钢瓶 A, 钢瓶 B; 0.3, was 气瓶) | – | 气瓶 = the word of the safety regulations | 罐, 气瓶 | R42 (0.3): the teaching-lab and lab-course word for a compressed-gas cylinder (气体钢瓶, 钢瓶减压阀; memory); course texts 0 and 0; the second opinion preferred 钢瓶; RT §4: WP 气瓶 | provisional (native); not verified |
 | hydroxyl radical | 10.4 | 羟自由基 | 羟基自由基 [once: no] | OH 自由基 (atmospheric papers write the formula; the book writes OH in formulas) | 氢氧自由基 | RT §4: CNTERM biochemistry 2024; WP title | provisional (native); verified |
 | methane | 10.4 | 甲烷 | – | – | – | RT §4: CNTERM; courses 12 (4 inst.) | approved; verified |
 | methyl radical | 10.4 | 甲基自由基 | – | – | – | memory | approved; not verified |
@@ -411,9 +416,9 @@ their evidence in parentheses).
 | Chapter summary | 本章小结 | style_zh.md §9 (RN §11) | provisional (native); not verified |
 | Derivation | 推导 | style_zh.md §9 (RN §11) | provisional (native); not verified |
 | Worked example | 例题 | RN §5: 例题 in USTC (23), PKU and PEP (7): three institutions, three lineages (Nankai writes 例) | approved; verified |
-| Method | 思路 | style_zh.md §9 (RN §11) | provisional (native); not verified |
+| Method | 分析 (0.3; was 思路) | style_zh.md §9 0.3; CO L: no course worked example has a step 思路 (解题思路 2 / 1 inst); 分析： 2 / 1 inst (SCNU) | provisional (native); not verified |
 | Answer (step) | 解 | RN §5: 解 in PKU (3), ZUST (2), Nankai (2) and PEP: four institutions, four lineages | approved; verified |
-| Your turn | 练一练 | style_zh.md §9 (RN §11) | provisional (native); not verified |
+| Your turn | 练习 (0.3; was 练一练) | style_zh.md §9 0.3; CO L: 练习 21 / 4 inst (BUCT, PKU, SCNU, ZUST), 练一练 0 | provisional (native); not verified |
 | Answer: (in Your turn) | 答案： | style_zh.md §9 (RN §11) | provisional (native); not verified |
 | Quick example | 小算例 | style_zh.md §9 (RN §11) | provisional (native); not verified |
 | Common misconception | 常见误区 | style_zh.md §9 (RN §11) | provisional (native); not verified |
@@ -421,7 +426,7 @@ their evidence in parentheses).
 | A look back | 历史回顾 | style_zh.md §9 (RN §11) | provisional (native); not verified |
 | MATH; Math note | 数学; 数学注释 | style_zh.md §9 (RN §11) | provisional (native); not verified |
 | Practice and challenges; practice item; challenge | 练习与挑战; 练习题; 挑战题 | style_zh.md §9 (RN §11) | provisional (native); not verified |
-| (Concept); (Math skill) | （概念题）; （数学技能） | style_zh.md §9 (RN §11) | provisional (native); not verified |
+| (Concept); (Math skill) | （思考题） (0.3; was （概念题））; （数学技能） | style_zh.md §9 0.3; CO L: 思考题 14 / 3 inst (BUCT, PKU, SCNU), 概念题 0; 数学技能 0, no rival | provisional (native); not verified |
 | Try it; Try it in the web edition | 动手试试; 在线版中可动手试试 (no 请, R11) | style_zh.md §9 (RN §11) | provisional (native); not verified |
 | Show answer; Show solution | 显示答案; 显示解答 | style_zh.md §9 (RN §11) | provisional (native); not verified |
 | Answers; Solutions (back matter) | 答案; 解答 | style_zh.md §9 (RN §11) | provisional (native); not verified |
@@ -448,3 +453,6 @@ their evidence in parentheses).
 - The blind check (`termwork/verify_result.md`) sampled 40 of the 157 locked rows of A–F in 0.1; G was outside its
   frame. Ten of those 157 are no longer locked; none of them was drawn.
 - Nothing is decided by OS yet; `checks/questions_zh.md` Part A holds the five items that wait on him.
+- Rerun 2 (2026-12-01, not recounted by script): the top-of-the-barrier row moved from "provisional (no source)" to
+  "approved; not verified", so approved but not verified 103, provisional 64, with no source 12; rows 316 and locked
+  149 unchanged. The 10 K rule row is the one row OS decided (its adaptation, R43).

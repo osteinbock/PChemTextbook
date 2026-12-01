@@ -132,7 +132,8 @@ NAMES = {
     "Sections": "本章各节",            # opener field
     "Chapter summary": "本章小结",
     "Practice and challenges": "练习与挑战",
-    "Your turn": "练一练",             # \step{...} of a worked example (Method, Answer: the translators')
+    "Your turn": "练习",               # \step{...} of a worked example (Method, Answer: the translators');
+                                       # style_zh.md 0.3 §9 (rerun 2, 2026-12-01; was 练一练)
     "Try it in the web edition": "在线版中可动手试试",
     "Try it": "动手试试",
     "Solutions": "解答",

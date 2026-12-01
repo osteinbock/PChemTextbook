@@ -2,6 +2,12 @@
 
 Version 0.2 (2026-11-26), by ZH-D (the decider), revised by ZH-R: the Figure 1 scatter sentence and its phrase-kit
 entry (review ZH-05); the settings of §1a, §1c and §1d marked where `strings_zh.py` now applies them. Companion to `spec/style_zh.md` (R n) and `spec/termbase_zh_pilot.md`.
+
+**Rows changed for `style_zh.md` 0.3 (rerun 2, ZH-W2, 2026-12-01):** Your turn 练习 (was 练一练) and the step
+word 分析 (was 思路) and item label （思考题） (was （概念题）), §9; the canisters 钢瓶 (was 气瓶), R42; the top of
+the barrier 能垒的最高点 (was 能垒顶部), R39a item 8; §3 brought into line with the rewritten `strings/ch10_04.py`
+(alt texts, long descriptions, two figure labels and three CSV heads, register R39a and §11); two phrase-kit
+rows (§5: the coldest and warmest points, R39a item 2; the top scale). Old → new: `checks/rerun2/rewrite_notes_W2.md`.
 It fills the TODO entries of the pipeline's string table `translations/zh/strings_zh.py` (written by ZH-P) and gives
 the words for `strings/common.py` and `strings/ch10_04.py`, so that every word the build or a figure prints matches
 the term base. Where this file and a term-base row disagree, the term base wins and this file is corrected. The
@@ -54,7 +60,7 @@ not checked against a source; **[native]** = on the native reader's list. Nothin
 | Sections (opener field) | 本章各节 | The sections of this chapter | provisional [native] |
 | Chapter summary | 本章小结 | Brief summary of this chapter | provisional [native] |
 | Practice and challenges | 练习与挑战 | Practice and challenges | provisional [native] |
-| Your turn (the third `\step` word) | 练一练 | Practice a little | provisional [native] |
+| Your turn (the third `\step` word) | 练习 (0.3; was 练一练) | Exercise | provisional [native] |
 | Try it in the web edition | 在线版中可动手试试 | In the online edition you can try it hands-on | provisional [native] |
 | Try it | 动手试试 | Try it hands-on | provisional [native] |
 | Solutions | 解答 | Solutions | provisional [native] |
@@ -64,8 +70,9 @@ not checked against a source; **[native]** = on the native reader's list. Nothin
 | Back matter | 书后部分 | The part after the text | provisional [native] (not 附录, which is "appendix") |
 | Semester (if the book build needs it) | 学期, printed 第一学期 / 第二学期 | Semester | provisional |
 
-The worked example's other two `\step` words are the translators': **思路** (Method) and **解** (Answer). The bracketed
-answer of Your turn is written ［答案：……］ with full-width square brackets.
+The worked example's other two `\step` words are the translators': **分析** (Method; 0.3, was 思路) and **解** (Answer).
+The bracketed answer of Your turn is written ［答案：……］ with full-width square brackets. The item labels of the
+practice items are the translators' too: **（思考题）** (Concept; 0.3, was （概念题）) and **（数学技能）** (Math skill).
 
 ### 1c. Numbered forms (`NUMBERED`), with no-break spaces (U+00A0) where R32 puts a space
 
@@ -160,13 +167,13 @@ which the section module writes (R24).
 | English | Chinese | Status |
 | --- | --- | --- |
 | least-squares line | 最小二乘拟合直线 | approved |
-| circles: canister A\nsquares: canister B | 圆圈：气瓶 A\n方块：气瓶 B | provisional [native] (气瓶) |
+| circles: canister A\nsquares: canister B | 圆圈：钢瓶 A\n方块：钢瓶 B | provisional [native] (钢瓶, R42) |
 | Inverse temperature, #0 K/$T$ | 温度倒数 #0 K/$T$ | provisional [native] |
 | Rate constant,\nln[$k$/(cm$^3$ molecule$^{-1}$ s$^{-1}$)] | 速率常数\nln[$k$/(cm$^3$ molecule$^{-1}$ s$^{-1}$)] | approved |
 | Temperature, $T$/K | 温度 $T$/K (common.py) | approved |
 | measured, #0 K | 测量值，#0 K | approved |
 | three-parameter\nexpression | 三参数\n表达式 | approved |
-| Arrhenius line,\nextended | 阿伦尼乌斯直线\n（延长） | provisional |
+| Arrhenius line,\nextended | 阿伦尼乌斯直线\n及其延长线 (0.3; was （延长）) | provisional |
 | range of\nthe line | 直线的\n温度范围 | provisional |
 
 ### 3b. CSV heads (`CSV`)
@@ -174,13 +181,13 @@ which the section module writes (R24).
 | English | Chinese | Status |
 | --- | --- | --- |
 | Temperature/K | 温度/K (common.py) | approved |
-| ln[k/(cm³ molecule⁻¹ s⁻¹)], three-parameter expression (#0–#1 K), extended | ln[k/(cm³ molecule⁻¹ s⁻¹)]，三参数表达式（#0～#1 K），延长 | provisional |
-| ln[k/(cm³ molecule⁻¹ s⁻¹)], Arrhenius line (#0–#1 K), extended | ln[k/(cm³ molecule⁻¹ s⁻¹)]，阿伦尼乌斯直线（#0～#1 K），延长 | provisional |
+| ln[k/(cm³ molecule⁻¹ s⁻¹)], three-parameter expression (#0–#1 K), extended | ln[k/(cm³ molecule⁻¹ s⁻¹)]，三参数表达式（#0～#1 K），含延长部分 (0.3; was 延长) | provisional |
+| ln[k/(cm³ molecule⁻¹ s⁻¹)], Arrhenius line (#0–#1 K), extended | ln[k/(cm³ molecule⁻¹ s⁻¹)]，阿伦尼乌斯直线（#0～#1 K），含延长线 (0.3; was 延长) | provisional |
 | ln[k/(cm³ molecule⁻¹ s⁻¹)], measured | ln[k/(cm³ molecule⁻¹ s⁻¹)]，测量值 | approved |
 | ln[k/(cm³ molecule⁻¹ s⁻¹)], measured, lower end of error bar | ln[k/(cm³ molecule⁻¹ s⁻¹)]，测量值，误差棒下端 | approved |
 | ln[k/(cm³ molecule⁻¹ s⁻¹)], measured, upper end of error bar | ln[k/(cm³ molecule⁻¹ s⁻¹)]，测量值，误差棒上端 | approved |
 | Local activation energy/(kJ mol⁻¹), three-parameter | 局部活化能/(kJ mol⁻¹)，三参数表达式 | provisional [native] |
-| Canister | 气瓶 | provisional [native] |
+| Canister | 钢瓶 (0.3, R42; was 气瓶) | provisional [native] |
 | k/(10⁻¹⁴ cm³ molecule⁻¹ s⁻¹), measured | k/(10⁻¹⁴ cm³ molecule⁻¹ s⁻¹)，测量值 | approved |
 | Uncertainty of k/(10⁻¹⁴ cm³ molecule⁻¹ s⁻¹) | k 的不确定度/(10⁻¹⁴ cm³ molecule⁻¹ s⁻¹) | approved |
 | ln[k/(cm³ molecule⁻¹ s⁻¹)], least-squares line | ln[k/(cm³ molecule⁻¹ s⁻¹)]，最小二乘拟合直线 | approved |
@@ -191,26 +198,26 @@ which the section module writes (R24).
 | --- | --- | --- | --- |
 | s104-b-nT ("seven", 10.4 line 74) | 七 | the translator writes the measure word: 七个标称温度 | approved |
 | s104-e4-ratio ("four", solutions line 74–75) | 四 | "about four times as steeply" → 约四倍 (R46: 是……的四倍) | approved |
-| s104-fig1-alt | 羟自由基与甲烷反应的 ln k 对 1/T 作图：十四个测量点落在一条直线附近，直线的斜率给出活化能。 | 51 characters; back-translation: "ln k of the hydroxyl radical + methane reaction plotted against 1/T: fourteen measured points lie near a straight line, whose slope gives the activation energy." | provisional |
-| s104-fig2-alt | 羟自由基与甲烷反应的 ln k 对 1/T 作图（#0 到 #1 开尔文）：经评估的曲线向上弯曲，远高于延长的直线。 | back-translation: "… (#0 to #1 K): the evaluated curve bends upward, far above the extended straight line." | provisional |
-| s104-fig3-alt | 能量剖面示意图：能量从反应物升高，越过能垒，再降到比反应物高的产物。 | back-translation: "Schematic energy profile: the energy rises from the reactants, crosses the barrier, and falls to products higher than the reactants." | provisional |
+| s104-fig1-alt | 羟自由基与甲烷反应 ln k 与 1/T 的关系图：十四个测得的数据点分布在一直线附近，由直线的斜率可求得活化能。 | 57 characters (0.3); back-translation: "Graph of ln k against 1/T for the hydroxyl radical + methane reaction: fourteen measured data points lie near a straight line; the activation energy is found from its slope." | provisional |
+| s104-fig2-alt | 羟自由基与甲烷反应 ln k 与 1/T 的关系图（#0 到 #1 开尔文）：经评估的曲线向上弯曲，远高于直线的延长线。 | back-translation: "Graph of ln k against 1/T … (#0 to #1 K): the evaluated curve bends upward, far above the extension of the straight line." | provisional |
+| s104-fig3-alt | 能量剖面示意图：能量由反应物升高，越过能垒后降至产物，产物的能量高于反应物。 | back-translation: "Schematic energy profile: the energy rises from the reactants, crosses the barrier, and falls to the products; the products lie higher in energy than the reactants." | provisional |
 
 ### 3d. Long descriptions (proposals; each placeholder once, checked by the decider by hand; the runner checks again)
 
 **s104-fig1-long** (#0–#13):
 
-> 横轴为温度倒数，即 #0 开尔文除以 T，范围从 #1 到 #2；顶部的刻度给出温度本身，从 #3 到 #4 开尔文。纵轴为羟自由基与甲烷反应的速率常数 k（单位为立方厘米每分子每秒）的自然对数，范围从 #5 到 #6。十四个测量点中，七个使用气瓶 A 的甲烷（空心大圆圈），七个使用气瓶 B 的甲烷（空心小方块），分布在 #7 到 #8 开尔文之间的七个标称温度上，每个点都有一条短的竖直误差棒。各点沿一条最小二乘拟合直线分布，该直线从最冷的点（右侧）处的 #9 升到最热的点（左侧）处的 #10；其斜率为每单位横轴刻度 #11，即 #12 开尔文。换算为 k 值时，各测量值相对拟合值的偏差约为 #13%。
+> 横轴为温度倒数，即 #0 开尔文除以 T，范围从 #1 到 #2；顶部的刻度标出对应的温度，从 #3 到 #4 开尔文。纵轴为羟自由基与甲烷反应的速率常数 k（单位为立方厘米每分子每秒）的自然对数，范围从 #5 到 #6。图中有十四个测得的数据点，七个所用的甲烷取自钢瓶 A（空心大圆圈），七个取自钢瓶 B（空心小方块），分布在 #7 到 #8 开尔文之间的七个标称温度下，每个数据点都带有一条短的竖直误差棒。各数据点沿一条最小二乘拟合直线分布，该直线由温度最低的数据点（右侧）处的 #9 升高到温度最高的数据点（左侧）处的 #10，斜率为每单位横轴刻度 #11，即 #12 开尔文。换算为 k 值时，各测量值相对拟合值的偏差约为 #13%。
 
 **s104-fig2-long** (#0–#21):
 
-> 横轴为温度倒数，即 #0 开尔文除以 T，范围从 #1 到 #2；顶部的刻度标出 #3、#4、#5 和 #6 开尔文。纵轴为羟自由基与甲烷反应的速率常数 k（单位为立方厘米每分子每秒）的自然对数，范围从 #7 到 #8。一条阴影带标出 #9 到 #10 开尔文，即经评估的阿伦尼乌斯表达式的温度范围。该表达式的直线（虚线）由 #12 开尔文时的 #11 延伸到 #14 开尔文时的 #13。三参数表达式（实线）由 #15 到 #16 开尔文之间的测量值拟合得到，并画到这一范围之外；它在阴影带内沿着直线，在较高温度下弯向直线上方，在 #18 开尔文时达到 #17。#19 开尔文时的单个测量点（空心方块，带误差棒）位于 #20，落在曲线上，其 k 约为直线给出值的 #21 倍。
+> 横轴为温度倒数，即 #0 开尔文除以 T，范围从 #1 到 #2；顶部的刻度标出 #3、#4、#5 和 #6 开尔文。纵轴为羟自由基与甲烷反应的速率常数 k（单位为立方厘米每分子每秒）的自然对数，范围从 #7 到 #8。阴影带标出 #9 到 #10 开尔文，即经评估的阿伦尼乌斯表达式的温度范围。该表达式对应的直线（虚线）由 #12 开尔文时的 #11 延伸到 #14 开尔文时的 #13。三参数表达式（实线）由 #15 到 #16 开尔文之间的测量值拟合得到，图中画到了这一范围之外；该曲线在阴影带内与直线基本重合，温度较高时向上弯曲，位于直线上方，在 #18 开尔文时达到 #17。#19 开尔文时有一个测得的数据点（空心方块，带误差棒），位于 #20，落在曲线上，其 k 值约为直线上对应值的 #21 倍。
 
 Note: the English ends "about #21 times above the line"; on a logarithmic axis that is a ratio of k values, which the
 Chinese states (as the Spanish did); "source wording?" listed in `checks/questions_zh.md` Part C.
 
 **s104-fig3-long** (no numbers):
 
-> 能量沿纵轴向上增加，横轴为反应进程，两者均无刻度。左侧的一条水平线表示反应物。曲线陡然升到一个平滑的最高点，标注为“能垒顶部”，然后降到右侧的一条水平线，即产物，其位置略高于一半高度。左侧的一个双向箭头从反应物水平线跨到顶部，表示正反应活化能。右侧的第二个箭头从产物水平线跨到顶部，表示逆反应活化能。最右侧的第三个箭头从反应物水平线（以点线延长）跨到产物水平线，标注为两个活化能之差。
+> 纵轴为能量，向上增大；横轴为反应进程；两者均无刻度。左侧的水平线表示反应物。曲线陡然上升到唯一的一个平滑最高点，标注为“能垒的最高点”，然后下降到右侧表示产物的水平线，该水平线的高度略超过一半。左侧的双向箭头从反应物水平线延伸到最高点，表示正反应活化能。右侧的第二个箭头从产物水平线延伸到最高点，表示逆反应活化能。最右侧的第三个箭头从反应物水平线（以点线延长）延伸到产物水平线，标注为两个活化能之差。
 
 The level of a line in an energy profile is 水平线, never 能级 (a quantized energy level; term base §B).
 
@@ -222,7 +229,7 @@ The level of a line in an energy profile is 水平线, never 能级 (a quantized
 | {Progress of the reaction} | {反应进程} | approved (trap 1) |
 | {reactants} | {反应物} | approved |
 | {products} | {产物} | approved |
-| {top of the barrier} | {能垒顶部} | provisional [native] |
+| {top of the barrier} | {能垒的最高点} (0.3, R39a item 8; was {能垒顶部}) | approved |
 | {$E_\mathrm{a,f}$}, {$E_\mathrm{a,r}$}, {$E_\mathrm{a,f}-E_\mathrm{a,r}$} | unchanged (R50: f and r stay); identity entries, or list them in `TIKZ_KEEP` | approved |
 
 ## 4. The constants page (generated; the Chinese generator's words)
@@ -244,14 +251,14 @@ The level of a line in an energy profile is 水平线, never 能级 (a quantized
 | --- | --- |
 | The horizontal axis is …; the vertical axis is … | 横轴为……；纵轴为…… |
 | from a to b (one quantity) | 从 a 到 b; 范围从 a 到 b |
-| a scale along the top gives / marks | 顶部的刻度给出 / 标出 |
+| a scale along the top gives / marks | 顶部的刻度标出 (the temperature itself: 对应的温度) |
 | #0 kelvin divided by T | #0 开尔文除以 T |
 | the natural logarithm of … in cubic centimeters per molecule per second | ……（单位为立方厘米每分子每秒）的自然对数 |
 | large open circles; small open squares; open square | 空心大圆圈; 空心小方块; 空心方块 |
 | error bar; with an error bar | 误差棒; 带误差棒 |
 | solid curve; dashed line; dotted line; shaded band | 实线; 虚线; 点线; 阴影带 |
 | two-headed arrow | 双向箭头 |
-| rises from y₁ at the coldest point to y₂ at the warmest | 从最冷的点处的 y₁ 升到最热的点处的 y₂ |
+| rises from y₁ at the coldest point to y₂ at the warmest | 由温度最低的数据点处的 y₁ 升高到温度最高的数据点处的 y₂ (0.3, R39a item 2; was 从最冷的点处的 y₁ 升到最热的点处的 y₂) |
 | runs from y₁ at T₁ kelvin to y₂ at T₂ kelvin | 由 T₁ 开尔文时的 y₁ 延伸到 T₂ 开尔文时的 y₂ (direction-neutral; 升到 or 降到 only where the English says rises or falls; R46) |
 | reaching y at T kelvin | 在 T 开尔文时达到 y |
 | per unit of the axis | 每单位横轴刻度 |

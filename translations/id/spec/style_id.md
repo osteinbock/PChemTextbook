@@ -1,8 +1,38 @@
 # Style and format rules for the Indonesian pilot (style_id.md)
 
-Version 0.2 (2026-11-26), for the pilot: cover, front matter, Chapter 10 opener and Section 10.4. Version 0.1 by ID-D,
-the decider (Claude Opus 5.5); 0.2 by ID-R, the reviser (Claude Opus 5.5). Written in English so that OS can read it
-without reading Indonesian; Indonesian appears only for the Indonesian forms.
+Version 0.3 (2026-12-01, ID-R, rerun 2), for the pilot: cover, front matter, Chapter 10 opener and Section 10.4.
+Version 0.1 by ID-D, the decider (Claude Opus 5.5); 0.2 (2026-11-26) and 0.3 by ID-R, the reviser (Claude Opus 5.5).
+Written in English so that OS can read it without reading Indonesian; Indonesian appears only for the Indonesian forms.
+
+**Changes in 0.3** (2026-12-01, ID-R, step 3 of `checks/rerun2_plan.md`). A native Indonesian chemist found pilot 1
+"stiff and uncommon" (`checks/rerun2/feedback_inputs.md`). Step 2 (ID-M) compared it with Indonesian course texts:
+`checks/rerun2/term_use.md` ("TU"), `checks/rerun2/collocations.md` ("CO"), and the internal passages of
+`checks/rerun2/register_model.md` ("RM", gitignored). Its finding: the stiffness is English sentence shapes and images,
+not the formal vocabulary. *dapat* : *bisa* is 43 : 0 and *tetapan laju* : *konstanta laju* 35 : 0 in the course texts,
+so R8, R9 and trap 2 stay. The Chinese second pass (`translations/zh/spec/style_zh.md` 0.3.1) is the pattern, adapted.
+
+- **R39a new: register.** The field's sentence frames and collocations over the English image. Passive *di-* and
+  impersonal frames where lecturers use them, *kita* only for shared reasoning. Topic before comment. English
+  metaphors become plain technical statements. Decisions on pilot-1 words with no course use, and a test-case table.
+- **R10:** no target rate for *kita*. Derivation steps are impersonal (*diperoleh*); reader address (*Anda*) unchanged.
+- **R37, R38:** the paragraph is the unit; sentence boundaries are free inside it; the content and order of claims
+  are fixed.
+- **R53 and its table:** topic headings in the shapes the course texts use. Back-translations stay as notes for OS and
+  no longer constrain the form. New chapter and subsection titles.
+- **R46:** the safe form for "n times" is *menjadi n kali* (result) or *adalah n kali* (ratio). Never *lebih* with
+  *kali*. *semula* at most once where nothing else names the reference; no more *nilai semula* in every clause.
+- **R12 table and terms:** *suhu* kept (about 65% sure); *faktor pra-eksponensial* (hyphen, was *praeksponensial*);
+  *persamaan* replaces *ekspresi* for an evaluated k(T); "evaluated" is *yang direkomendasikan*, defined once;
+  *tumbukan* replaces *pertemuan*; *kenaikan suhu* replaces *pemanasan*; 1/T as a symbol replaces *kebalikan suhu*.
+- **R2a new:** radicals keep the English's plain formula (OH), no dot. **R2b new:** words of other fields (*parsel
+  udara*) replaced by the chemist's words.
+- **§9:** the opener label is ***Pendahuluan*** (was *Mengapa Ini Penting*); the opener paragraph is a plain
+  introduction, not an English hook.
+- **R43:** Indonesian school and college chemistry teach the 10 K rule as a doubling, so the box stays as the English.
+- **R44a new:** the rerun-2 fidelity checker compares meaning only, never wording.
+- **R6:** the field's standard frames are not protected wording.
+- Touched for consistency: R4, R39, R40, R41, R47, R58a, §12, the decisions table. Matching rows changed in
+  `spec/termbase_id_pilot.md` and `spec/strings_glossary_id.md` (both 0.3).
 
 **Changes from 0.1** (2026-11-26, after the external review `checks/review_rules_gpt.md`, ChatGPT, IDR-01 to IDR-11,
 suggestions triaged item by item in `checks/review_rules_gpt_disposition.md`; and OS's decision of 2026-11-26 to give
@@ -45,7 +75,7 @@ that a native speaker could overturn is marked **[native]** and listed in `check
 
 Companions: vocabulary in `spec/termbase_id_pilot.md`; fixed words of the build and of figures in
 `spec/strings_glossary_id.md`; decisions in `checks/questions_id.md`. Rules are numbered R0–R58 (some in parts) so that
-checkers can cite them in flags.
+checkers can cite them in flags. 0.3 adds R2a, R2b, R39a and R44a.
 
 **Precedence.** A decision by OS governs; then the term base for every lexical form, this file for mechanics, and the
 strings glossary for the exact strings of the build and the figures. A contradiction among the three is resolved once
@@ -76,17 +106,44 @@ their proposals that the decider did not take are not instructions.
   meaning (R1). A fidelity checker compares the protected tokens and literal numbers of the front matter with the
   English, since the numbers check of the gate compares only the `\val` keys there.
 - **R2. Symbols** follow `spec/notation.md` unchanged, including the book's Latin subscripts (R50).
+- **R2a. Radicals as in the English** (0.3). The Chinese native reader asked for the radical dot, and the Chinese
+  edition now writes OH· (`style_zh.md` R2a). For Indonesian, the course texts are silent. They have *radikal* once
+  (a slide title, *Radikal Bebas*) and no *hidroksil*, *radikal OH*, ·OH or •OH (TU row "radical").
+  - Memory, not verified: Indonesian environmental and antioxidant texts write *radikal hidroksil* in words, often
+    •OH in formulas, and *radikal OH* also occurs. That is not enough to change a formula.
+  - **Formulas stay as the English** (OH, CH₃, NO₃, no dot; R2).
+  - **In words:** *radikal hidroksil* at the first mention in a section and in a box that stands alone (In practice,
+    the misconception box). After that, *radikal OH* or the formula, as the sentence needs. *radikal metil* and
+    *radikal nitrat* the same way. A checker does not flag a missing dot.
+  - About 55% sure that an Indonesian chemist accepts OH without a dot when the words name it as a radical
+    **[native]**. If the native reader asks for the dot, it is one macro for the whole book (as the Chinese
+    `\zhrad`), never a typed character, and NO, NO₂ stay plain.
+- **R2b. Words of other fields** (0.3; the Chinese reader's third point). A term of atmospheric science that a
+  chemist does not use is replaced by the chemist's plain words.
+  - ***parsel udara*** (air parcel; 10.4:486–489; 0 in the course texts and in Wikipedia) is not used. Say where the
+    air is: *udara di setiap tempat dan ketinggian* (memory), or *setiap bagian udara dalam model*.
+  - ***model iklim***, ***model kualitas udara*** stay. Indonesian has one word, *model*, for a climate model and a
+    chemist's model, so the Chinese problem (模式 against 模型) does not arise here. *kualitas udara* is in ID-T's
+    corpus (3 in 2 source groups), and *model iklim* is everyday Indonesian (memory).
+  - ***troposfer atas*** stays (KBBI entry; school geography).
+  - "Evaluated" data and expressions are not *hasil evaluasi* or *terevaluasi*: R39a item 8.
 - **R3. Structure** (anatomy, boxes, numbering, equations, tables, figures, accessibility) follows `spec/formatting.md`
   and `spec/figures_and_accessibility.md`. Every equation is the English equation.
 - **R4. Voice** follows `spec/voice_textbook.md` in sense (§5 below): picture before equation, numbers carry the
-  claims, "we" for shared reasoning (and for the authors in the front matter, R10), no rhetorical questions, honest
-  limits.
+  claims, "we" for shared reasoning (and for the authors in the front matter, R10; 0.3: derivation steps impersonal),
+  no rhetorical questions, honest limits.
 - **R5. No citations** in the chapters (style_guide.md §10).
 - **R6. No wording, problems, titles or feature names from commercial textbooks** (CLAUDE.md rule 4), including the
   Indonesian editions named in the research (Atkins, *Kimia Fisika*, Erlangga 1994; Alberty, *Kimia Fisik*, Erlangga
   1992; Dogra and Dogra, UI Press; Chang, *Kimia Dasar*). None was opened (RN §2a, RT §Method), so the names in §9 are
   checked only against what was opened. Also not reused: the Universitas Terbuka module's rubric names (*Tes Formatif*,
   *Petunjuk Jawaban Latihan*, *Kunci Jawaban*; RN §2c).
+  **What R6 does not protect (0.3).** The standard sentence frames and collocations of the field belong to no one
+  book, and should be used (R39a):
+  - *plot ln k terhadap 1/T menghasilkan garis lurus dengan kemiringan …*;
+  - *X disebut Y*, *dengan naiknya suhu*, *tumbukan efektif*, *diperoleh*.
+  A frame is shared when both lecturer sources use it (CO) or it is a standard term. The course passages in RM are a
+  register model only: never copy a sentence from them (third-party text; RM is gitignored).
 - **R7. Checkers flag; only editors (fixers) edit.** No defensive hedges added in translation.
 
 What does **not** carry over: the US number forms of style_guide.md §7 (decimal point, thousands comma) and the US
@@ -104,6 +161,9 @@ written in English for OS stays US English.
 - **R9. Formal written register** of university texts. No colloquial forms (*nggak, banget, kok, sih, aja,* the
   suffix *-in* for *-kan*), no *kamu* (the school register), no *bisa* for "can" in running text where *dapat* fits
   (memory **[native]**). No exhortation ("Mari kita …" only where the English itself says "let us", which it does not).
+  **Confirmed by usage (0.3):** *dapat* 43, *bisa* 0 in the course texts (TU row "can"). The formal vocabulary is not
+  what made pilot 1 stiff; its English sentence shapes and images were (R39a). Do not make the text less formal to
+  make it less stiff.
 - **R10. "We" is *kita* or *kami* by who takes part.** Indonesian must choose: *kita* includes the reader, *kami*
   excludes the reader (Rachmawati, *Madah* 3(2), 2012, p. 135: before translating "we", the translator must know
   whether it is *kita* or *kami*; opened). Decide for each "we", "our" and "us" from the paragraph:
@@ -117,9 +177,20 @@ written in English for OS stays US English.
     that we release".
   - A passive may replace either where it reads better, provided it keeps who did the work (the authors' history
     stays the authors'). Never a global replacement of "we"; never add *kita* or *kami* where the English has no "we".
-  In the chapters, *kita* where the English reasons with the reader (about 3–4 per 1,000 words); elsewhere Indonesian
-  academic prose prefers the impersonal *di-* passive (RN §2b: UNNES 7 *kita* in 38,300 words, UI notes 0), so a
-  sentence may drop *kita* where it reads naturally without it **[native]**.
+  **In the chapters (0.3)**, the lecturers write no *kita* in prose: course 0, pilot 1 had 8 in 10.4. They write
+  impersonal *di-* forms: *diperoleh*, *dapat ditentukan*, *akan dipelajari* (RM 8, 10; RN §2b: UNNES 7 *kita* in
+  38,300 words, UI notes 0). Therefore:
+  - **Impersonal (passive *di-*, *dapat* + *di-*, or a frame with no agent)** for the steps of a derivation or a
+    calculation ("we obtain", "we differentiate", "we substitute": *diperoleh*, *kedua ruas didiferensialkan terhadap
+    T*, *… dimasukkan ke dalam …*).
+  - The same for a figure the authors drew ("We sketch this in Figure …" → *Gambar … menunjukkan …*), and for what an
+    equation "tells us" (*menunjukkan*).
+  - ***kita* only where the English genuinely invites the reader into shared reasoning**: an assumption the reader is
+    asked to make with the author ("if we assume a single step"), or a comparison the reader is asked to draw.
+    Even there an impersonal frame (*jika diandaikan …*) is acceptable. One or two *kita* in a section is normal.
+  - Do not strip all reader address: *Anda* in exercises, Your turn and the front matter (R11) is unchanged, and
+    the book's explanatory voice stays (R4).
+  - No rate target; no checker counts *kita*.
 - **R11. Exercises: bare imperatives** (*Hitung, Tentukan, Jelaskan, Bandingkan, Perkirakan, Tunjukkan, Turunkan*),
   as Indonesian problem sets write them (RN §2b: *Tentukan* UT 10, ITB 8; *Hitunglah* UNNES 24). One form for the whole
   book: **without the particle *-lah*** (shorter; both are standard) **[native]**. The reader is ***Anda***, always
@@ -144,13 +215,13 @@ written in English for OS stays US English.
   | Pair | Choice | Counts and norm | Why |
   | --- | --- | --- | --- |
   | *kimia fisik* / *kimia fisika* | **kimia fisik** | course and group names at UI, ITB, ITS, IPB, UGM (courses), UIN Ar-Raniry, Mataram, UNJ against UT, UM Palembang, Unesa, Tadulako, the UGM laboratory; KBBI has only *kimia fisika* | the research universities' course names, clearly; KBBI's form named once in the preface |
-  | *tetapan* / *konstanta* | **tetapan** | *tetapan laju* 80/11, *konstanta laju* 63/13; bare *tetapan* 140/15, *konstanta* 195/19; PASTI [Kimia], [Fisika] and KBBI's chemistry sense *tetapan* | no clear classroom winner (engineering sources lean *konstanta*, UI and ITB chemistry teaching *tetapan*), so the norm; *konstanta* named once |
+  | *tetapan* / *konstanta* | **tetapan** | *tetapan laju* 80/11, *konstanta laju* 63/13; bare *tetapan* 140/15, *konstanta* 195/19; PASTI [Kimia], [Fisika] and KBBI's chemistry sense *tetapan* | no clear classroom winner (engineering sources lean *konstanta*, UI and ITB chemistry teaching *tetapan*), so the norm; *konstanta* named once. 0.3: both lecturer sources write only *tetapan laju* (course 35, *konstanta laju* 0; TU), so the choice is also usage |
   | *orde satu* / *orde pertama* | **orde satu, orde dua** | cardinal 65/10 and 38/8 against ordinal 6/4 and 0; PASTI and WP ordinal | the classroom clearly; ordinal named once |
   | *reaktan* / *pereaksi* | **reaktan** | 350/17 against 188/12; KBBI defines *reaktan* by *pereaksi* | the classroom clearly, and *pereaksi* also means "reagent"; named once |
-  | *suhu* / *temperatur* | **suhu** | 849/21 against 277/16; KBBI, PASTI [Fisika], WP *suhu* | norm and majority agree; UI prefers *temperatur* (native note) |
+  | *suhu* / *temperatur* | **suhu** (0.3: kept, about 65% sure **[native]**) | 849/21 against 277/16; KBBI, PASTI [Fisika], WP *suhu*. 0.3, local course texts (TU): *temperatur* 54 against *suhu* 5, but 47 of the 54 are the one UI course (already ID-T's *temperatur* outlier); ITB writes *temperatur* in its slides (7) and *suhu* in its exercises (4) | norm and the wider corpus agree; the local count is one course. Both words are standard, and neither causes the stiffness; the phrases built on it did (R39a). The course frames work with *suhu*: *dengan naiknya suhu*, *bila suhu dinaikkan*, *kenaikan suhu*. Compounds: *suhu kamar*, *suhu mutlak* (term base). If the native reader prefers *temperatur*, it changes everywhere at once, with the compounds the course texts use (*temperatur ruang*, *temperatur absolut*) |
   | molecular speed: *laju* / *kecepatan* | **laju (rata-rata)** | *kecepatan rata-rata* 23/4 (UT 14), *laju rata-rata* 6/2; PASTI [Kimia] *laju molekul*, [Fisika] *kelajuan* (speed) against *kecepatan* (velocity) | not a clear classroom win, and the classroom form states a different quantity (the mean velocity of the molecules of a gas at rest, without bulk flow, is zero; R44.5) |
-  | pre-exponential factor | **faktor praeksponensial** | four spellings: *pre-eksponensial* 14/4, *pra-eksponensial* 6/3, *praeksponensial* 2/2, *preeksponensial* 1/1; PASTI [Kimia] and EYD (bound *pra-* written together) *praeksponensial* | no classroom spelling prevails, so the norm |
-  | Arrhenius plot | **grafik Arrhenius** | no noun in the corpus (0 for every form); PASTI [Kimia] *alur Arrhenius* (0 use; KBBI *alur* = groove or story plot); lecturers describe it as "plot ln K lawan 1/T" (UGM-IT), "grafik hubungan antara (ln k) dengan 1/T" (UPN Jatim), "plot nilai ln (k) dengan (1/T)" (Undip; RT headline 10) | the KBBI word for a graph (*grafik* 120/15); the PASTI form is not named, because its everyday senses mislead (term base) |
+  | pre-exponential factor | **faktor pra-eksponensial** (0.3; was *faktor praeksponensial*) | four spellings: *pre-eksponensial* 14/4, *pra-eksponensial* 6/3, *praeksponensial* 2/2, *preeksponensial* 1/1; WP *pra-eksponensial* 1, joined 0; PASTI [Kimia] and EYD (bound *pra-* written together) *praeksponensial*. Course texts (TU): no spelling at all; *faktor frekuensi* 4 (ITB and UI) | 0.3: the hyphenated *pra-* beats the joined form in every count that has either; with *pre-* the hyphenated forms are 20/7 against 3/3. This is the classroom over the EYD norm, about 60% sure **[native]**. A checker does not flag the hyphen. *faktor frekuensi* is named where the English names it ("also called"); the running term stays the English's term, one form throughout |
+  | Arrhenius plot | **grafik Arrhenius** (the name); in running text the frame **plot (or grafik) ln k terhadap 1/T** | no noun in the corpus (0 for every form); PASTI [Kimia] *alur Arrhenius* (0 use; KBBI *alur* = groove or story plot); lecturers describe it as "plot ln K lawan 1/T" (UGM-IT), "grafik hubungan antara (ln k) dengan 1/T" (UPN Jatim), "plot nilai ln (k) dengan (1/T)" (Undip; RT headline 10). 0.3, course texts (CO §1): *plot Y terhadap X* 8, *grafik Y terhadap X* 4, *menghasilkan garis lurus* 4; *diplot* and *memplot* 0 | the KBBI word for a graph (*grafik* 120/15) for the name, which the English makes a `\term` and later chapters refer back to (about 55% sure against *plot Arrhenius* **[native]**); the PASTI form is not named, because its everyday senses mislead (term base). The plot sentences use the course frame (R39a item 1) |
 
 ## 2. Synonyms and English terms named once
 
@@ -243,10 +314,10 @@ written in English for OS stays US English.
   except in the fourteen conjunctions EYD V lists, which are written joined: *adapun, andaipun, ataupun,
   bagaimanapun, biarpun, jikapun, kalaupun, kendatipun, maupun, meskipun, sekalipun* ("although"), *sementangpun,
   sungguhpun, walaupun* (EYD *partikel*, opened). The clitics *-ku, -mu, -nya* and *ku-, kau-* are written joined
-  (*lajunya*, EYD *kata ganti*, opened); prefixes are
-  joined (*di-, ke-, ter-, pra-, swa-*: *dibagi, praeksponensial, swaorganisasi*), while the prepositions *di, ke, dari*
-  are separate (*di dalam pita, ke kanan*). Confusing *di-* the prefix with *di* the preposition (*dirumah*, *di
-  bagi*) is a spelling error (class a; EYD, memory of the rule).
+  (*lajunya*, EYD *kata ganti*, opened); prefixes are joined (*di-, ke-, ter-, pra-, swa-*: *dibagi, prasyarat,
+  swaorganisasi*; 0.3: *faktor pra-eksponensial* is the one hyphenated exception, R12), while the prepositions *di,
+  ke, dari* are separate (*di dalam pita, ke kanan*). Confusing *di-* the prefix with *di* the preposition
+  (*dirumah*, *di bagi*) is a spelling error (class a; EYD, memory of the rule).
 - **R29. Quotation marks**: “ ” outside, ‘ ’ inside (EYD *tanda petik*, *tanda petik tunggal*; Microsoft; babel
   `delimiters.quotes = “”‘’`; RN §3, strong). A gloss or meaning goes in single marks (EYD *tanda petik tunggal* rule 2:
   "lockdown: ‘karantina wilayah’"); the book rarely needs one. A period or comma goes inside the closing mark when the
@@ -298,37 +369,192 @@ written in English for OS stays US English.
 
 ## 5. Voice and fluency: Indonesian academic prose, not translated English
 
-- **R37. Translate the sense, not the sentence.** Sentence boundaries may move; content, numbers, the order of
-  arguments and paragraphs stay. Nothing added, nothing dropped (§5a).
-- **R38. Sentence length.** Indonesian runs about 1.1–1.3 words per English word (memory; the pilot measures it). One
-  Indonesian sentence per English sentence where natural; cap at about 40 words, as the English; split a chain of
-  *yang … yang … yang* clauses.
-- **R39. Translationese to avoid** (memory, not verified; the native reader extends the list), flagged as style
-  (class c) unless the meaning changes:
-  - *di mana* or *yang mana* as a relative pronoun for "where, which" (*garis di mana titik-titik terletak*): use *yang*,
-    *tempat*, or restructure (Badan Bahasa calls the relative *di mana* nonstandard; memory);
+- **R37. Translate the sense, not the sentence.** Write each paragraph from its meaning (R38). Sentence boundaries move
+  freely inside a paragraph; content, numbers, the order of paragraphs, and the order of claims where it carries
+  meaning stay. Nothing added, nothing dropped (§5a).
+- **R38. The paragraph is the unit, not the sentence** (relaxed in 0.3, as the Chinese R38).
+  - **Free inside a paragraph:** sentence boundaries. Two English sentences may become one Indonesian sentence, one
+    may become three, and clauses may be reordered as Indonesian exposition orders them (topic before comment, the
+    condition before its result, the defined term after its description; R39a item 4).
+  - **Fixed:** the content of each paragraph; the order of the paragraphs; and the order of claims where it carries
+    meaning (a premise before what follows from it, the steps of a derivation or a worked example, a qualifier beside
+    what it qualifies).
+  - Every `\val`, `\ref`, `\label`, `\term`, equation and display stays in its paragraph.
+  - Sentences of about 15–25 words are the lecturers' norm (RM 1); cap at about 40. Split a chain of *yang … yang …
+    yang* clauses.
+  - The word ratio (Indonesian about 1.1–1.3 words per English word; memory) is a loose check, not a target. A
+    paragraph far outside it is reread for something dropped or added (§5a), never trimmed or padded to reach it.
+- **R39. Translationese to avoid** (memory, not verified; the native reader extends the list; R39a extends it from
+  grammar to register), flagged as style (class c) unless the meaning changes:
+  - *di mana* or *yang mana* as a relative pronoun for "where, which" (*garis di mana titik-titik terletak*): use
+    *yang*, *tempat*, or restructure (Badan Bahasa calls the relative *di mana* nonstandard; memory). After a displayed
+    equation, the symbols are listed with *dengan k adalah …, E_a adalah …* (R39a item 2), never with the course
+    texts' *dimana*;
   - *dari* for every English "of" (*tetapan laju dari reaksi itu* → *tetapan laju reaksi itu*);
   - *daripada* for "from" or "of": *daripada* only in comparisons (*lebih tinggi daripada reaktan*);
   - *melakukan* + noun (*melakukan perhitungan* → *menghitung*), *memberikan pengaruh* (→ *memengaruhi*);
   - *adalah* or *merupakan* before every predicate; *sebuah, seorang* as a calque of the English article;
   - piled *oleh*-passives; *hal ini* for every "this"; *-nya* on every noun;
   - *telah* for every English past tense (Indonesian marks time by context; R44.6 says when it matters);
-  - *kita* in every sentence (R10); sentence-initial *Sedangkan* or *Dan*.
+  - *kita* in every sentence (R10); sentence-initial *Sedangkan* or *Dan*;
+  - (0.3, from CO) *yang X-nya* for English "whose" (*garis lurus yang kemiringannya …*: pilot 11 in 10.4, course 2):
+    *dengan kemiringan …*; *memberikan* for "gives" (*kemiringan memberikan E_a*: pilot 11, course 2):
+    *menghasilkan*, *diperoleh dari*, *sama dengan*; *memberi tahu (kita)* for "tells (us)": *menunjukkan*.
+- **R39a. Register: the field's frames and collocations** (new in 0.3).
+  - **What the verdict was about.** The native reader called pilot 1 "stiff and uncommon" (unusual words and
+    phrasings) and named no example. Step 2's comparison with course texts places the cause mainly in shape, not in
+    the formal vocabulary. The Indonesian was formal and correct, but it kept English clause shapes ("whose slope
+    gives", "tells us", "the price paid for"), English images (barriers climbed and seen from two sides, molecules that meet
+    and fly apart) and clause headings. Lecturers write the same content as formal but plain prose (RM, summary).
+  - **The rule.** The Indonesian says what the English says in the sentence frames and collocations that Indonesian
+    chemistry teaching uses for it (CO; RM 1–10 in context).
+  - **Not a change of vocabulary or tone.** The formal register stays: R8, R9, *bahasa baku*, *dapat*, *tetapan
+    laju*, EYD spelling. Register here does not mean a stiffer, longer or more formal text. The book's explanatory
+    voice stays (R4): picture before equation, short sentences that close a thought, reader address where the English
+    has it (R11).
+  1. **The field's frame over the English image.**
+     - **Plots:** ***plot ln k terhadap 1/T menghasilkan garis lurus dengan kemiringan −E_a/R*** (CO §1: *plot Y
+       terhadap X* 8, *menghasilkan garis lurus* 4, *dengan kemiringan* 6). *grafik Y terhadap X* (4) is equally
+       attested; do not alternate the two in one sentence. E_a *diperoleh dari kemiringan*; the slope *sama dengan*
+       −E_a/R or *merupakan* it; the intercept as in the term base. Not *diplot … berupa garis lurus*, *yang
+       kemiringannya … memberikan* (course 0 each).
+     - **Temperature:** k *meningkat* or *bertambah*; for T: *suhu dinaikkan*, *kenaikan suhu*, *dengan naiknya
+       suhu*, *pada suhu yang lebih tinggi*; a trend as *makin …, makin …* (CO §4). Not *naik seiring*, *naik
+       bersama suhu*, *bertambah bersamanya*, *pemanasan* (course 0 each).
+     - **Collisions:** *tumbukan*, *bertumbukan*, never *pertemuan* (course 70 against 0). "Most encounters end with
+       the two flying apart unchanged" states that most collisions do not lead to reaction: *kebanyakan tumbukan
+       tidak menghasilkan reaksi*, with "unchanged" kept (*kedua molekul terpisah lagi tanpa berubah*). *tumbukan
+       efektif* only where the English means exactly a collision that reacts.
+     - **The barrier as energy:** the energy *berasal dari energi kinetik molekul yang bertumbukan* (RM 6);
+       *energi penghalang* (UI1) or *penghalang energi*; molecules *dengan energi yang cukup*. Never add a claim the
+       English does not make. The course texts define E_a as a minimum energy (*energi minimum*). 10.4 defines E_a
+       through the slope, and it may be negative (R44.5), so *energi minimum* never enters as a definition of E_a.
+       *keadaan transisi* and *kompleks teraktivasi* are not introduced where the English names neither.
+     - **Data:** *diukur pada beberapa suhu*, *data … diperoleh dari …*, *Data ini menunjukkan bahwa …*. Not *dipasok*,
+       *terukur* in prose (labels: item 8).
+  2. **Definitions and examples.**
+     - ***X disebut \term{Y}*** for definitions (course 28 per 7,400 words, pilot 3 per 2,500), or *yaitu* after a
+       description.
+     - *Sebagai contoh* or *misalnya* where the English gives an example, and only there.
+     - The symbols of a displayed equation are listed after it: *dengan k adalah tetapan laju, E_a adalah …* (course
+       15 such lists).
+  3. **Impersonal frames** (R10).
+     - Derivations: *diperoleh*, *sehingga*, *dapat ditulis*; *Dengan mengambil logaritma alami kedua ruas …
+       diperoleh* (RM 8: *persamaan … diubah dalam bentuk logaritma naturalnya*).
+     - Figures: *Gambar … menunjukkan …*, *Pada Gambar … terlihat bahwa …* (CO §3).
+     - The passive rate is not the problem: lecturers and pilot 1 use *di-* forms about equally often (RM summary).
+       The problem was *kita* doing the steps.
+  4. **Topic before comment.** Lecturers name the topic first and then say what holds for it, and they set a
+     condition before its result:
+     - *Pada kebanyakan reaksi, …*;
+     - *Untuk reaksi orde satu, grafik … menghasilkan …*;
+     - *bila …, maka …*;
+     - the defined term after its description.
+     This moves clauses within a paragraph (R38). It never reverses a premise and its consequence, and never moves a
+     claim to another paragraph.
+  5. **English metaphors become plain technical statements.** This applies above all to math explanations, figure
+     captions, alt texts, long descriptions, and box and section headings, where the calques clustered in every pilot
+     reviewed (Spanish, Chinese, Indonesian). Name the operation, the quantity or the relation instead of the image:
+     - a barrier "climbed" is the activation energy the reaction needs;
+     - the reverse reaction "crosses the same barrier from the other side": it passes the same barrier, starting
+       from the products (*melewati penghalang yang sama, tetapi dimulai dari produk*);
+     - "one barrier seen from both sides" is the forward and reverse activation energies;
+     - a law that "turns rate constants into a straight line" is the plot that *menghasilkan garis lurus*;
+     - "the price paid for the straight line" is *akibatnya*;
+     - a minus sign that is "absorbed" disappears when the order of the terms is reversed;
+     - general chemistry "compresses" the answer: *merangkumnya dalam satu aturan praktis*.
+     The fact stays whole: a recast that loses a qualifier, a direction, a condition or a number is a fidelity error
+     (§5a), however good the Indonesian.
+  6. **Connectives as lecturers use them** (guidance, not quotas; no checker counts them):
+     - *maka* after a condition where a consequence follows (course 27, pilot 1); *bila* and *jika* are both standard;
+     - *Jadi …* to close a paragraph where the English sums up (UI1 6);
+     - *kemudian* or a new sentence for *lalu* in prose (course 0; *lalu* may stay between imperatives);
+     - *sedangkan* or *tetapi* for *padahal*; *hal ini* for *hal itu*;
+     - *kebanyakan* for "most" (course 8, *sebagian besar* 0);
+     - reduplicated plurals where plurality matters (*molekul-molekul*; never after a numeral, R24).
+  7. **What R39a does not take from the corpus, and does not reopen.**
+     - **Not taken:** the lecturers' slips (*dimana*, sentence-initial *Sedangkan* or *Sehingga*, *merubah*,
+       *perioda*, *M/detik* for SI units); the slide register (*2x*, *dilipatgandakan*, bullet fragments);
+       rhetorical questions (R4 and R40, although UI1 uses them).
+     - **Not reopened:** terms fixed by the term base and its traps:
+       - *tetapan laju*;
+       - *energi reaksi*, never *kalor reaksi* (trap 5);
+       - *laju rata-rata molekul*, never *kecepatan* (trap 3);
+       - *reaktan* (ITB's *pereaksi* is lecturer usage too, R12);
+       - *reaksi maju*, *reaksi balik*.
+     - **Not reopened:** the phrasings of R44 and R46.
+     A register argument never overrides a trap. A rewriter who thinks a term-base row is wrong flags it for the
+     decider.
+  8. **Pilot-1 words with no course use** (TU, CO), decided:
+
+     | Word | Decision | Reason, confidence |
+     | --- | --- | --- |
+     | *ekspresi* (*ekspresi Arrhenius*, *ekspresi tiga parameter*; 31 uses with solutions and strings) | **replace with *persamaan***: *persamaan Arrhenius yang direkomendasikan untuk OH + CH₄*, *persamaan tiga parameter*. Trap 6's distinction is kept by the qualifier. The general law is *persamaan Arrhenius*, with its equation number where needed. An evaluated k(T) carries *yang direkomendasikan*, or its reaction and range, at its first mention in a paragraph, and *persamaan itu* afterwards. Never a bare *persamaan Arrhenius* for one reaction's evaluated k(T) in a paragraph that also speaks of the law | *ekspresi* 0 in the course texts and in WP; the course calls every formula a *persamaan* (TU §B). About 60% sure **[native]** |
+     | *hasil evaluasi* (evaluated; 19 uses) | **replace with *yang direkomendasikan***. Define it once, at the first "evaluated" in 10.4 (the N₂O₄ check): *yang direkomendasikan berdasarkan evaluasi data* ("recommended on the basis of an evaluation of the data"). After that: *nilai*, *tetapan laju*, *persamaan … yang direkomendasikan*. The In practice box gives the sense in the English's own words ("which combine other sets of measurements"). "Recommended only between a and b K" shares the verb (*hanya direkomendasikan antara …*), as the Chinese 推荐 does. Measured, fitted and evaluated are never interchanged (R44.5). Say it once per paragraph, not in every noun phrase | 0 for any form in both corpora. *nilai yang direkomendasikan* is the usual phrase for CODATA and IUPAC values (memory), and the constants page already says *nilai yang direkomendasikan CODATA*. About 65% sure **[native]** |
+     | *pertemuan* (encounter) | **replace with *tumbukan*** | course 70 against 0; ID-T's *pertemuan* hits are meetings. Sure |
+     | *pemanasan*, *dipanaskan* (a rise in temperature) | **replace with *kenaikan suhu*, *suhu dinaikkan dari … ke …*** | course 0 against the frames *kenaikan temperatur* 2, *temperatur dinaikkan* 3. Sure |
+     | *kebalikan suhu* (inverse temperature) | **replace with the symbol 1/T** in headings and prose; *nilai 1/T* for the reciprocal as a value; the axis title by R58a | 0 in both corpora; the course writes *terhadap 1/T*. Sure for prose, moderately sure for the axis title |
+     | *diplot*, *memplot*; *berupa garis lurus* | **replace with the frames of item 1** (*plot/grafik … terhadap …*, *dibuat grafik … terhadap …*, *menghasilkan garis lurus*) | course 0 each. Sure |
+     | *puncak penghalang* (top of the barrier) | **keep in the figure label** (short; *titik puncak* is the school-math word for the vertex of a curve, memory). In prose, prefer energy statements: *energi tertinggi di sepanjang jalannya reaksi* (RM 7: *energi tertinggi pada jalan reaksi*) | course 0. About 50% sure **[native]** |
+     | *terukur* (measured) | **keep in labels and CSV heads** (short); in prose *yang diukur*, *hasil pengukuran*, *data pengukuran* | course *terukur* 0, *diukur* 4, *data* 16. Moderately sure |
+     | *nilai semula*, *laju semula* (15 uses, +4 in solutions) | **R46** (0.3): *menjadi n kali*, with the reference named once | course 0 |
+     | *grafik Arrhenius* (the name) | **keep** (R12 table) | about 55% sure **[native]** |
+
+  9. **Test cases.** Each row gives pilot-1 wording (`src/` file:line as in TU and CO), the problem, and an acceptable
+     direction. The direction is not a model sentence: the rewriter writes the paragraph from the English meaning.
+
+     | Pilot 1 | Problem | Acceptable direction |
+     | --- | --- | --- |
+     | *Tetapan laju sering naik seiring kenaikan suhu … ln k yang diplot terhadap 1/T berupa garis lurus yang kemiringannya … memberikan energi aktivasi* (10.4:6–7, Key idea) | *naik seiring*, *diplot … berupa*, *yang kemiringannya … memberikan*: course 0 each | *tetapan laju meningkat dengan naiknya suhu*; *plot ln k terhadap 1/T menghasilkan garis lurus dengan kemiringan −E_a/R*; E_a *diperoleh dari kemiringan itu* |
+     | *Pada sebagian besar reaksi, kepekaan ini mengikuti satu hukum … mengubah tetapan laju … menjadi garis lurus* (10.4:15–18) | *sebagian besar*; a law that "turns" data into a line | *Pada kebanyakan reaksi, …*; the plain statement that k measured at several temperatures gives, in the plot, a straight line whose slope gives the barrier height (*dapat ditentukan dari …*) |
+     | *Sebagian besar pertemuan antara radikal hidroksil dan molekul metana berakhir dengan keduanya saling menjauh lagi tanpa berubah* (10.4:22–23) | *pertemuan*, *berakhir*, *menjauh*: course 0 | most collisions do not lead to reaction (*kebanyakan tumbukan … tidak menghasilkan reaksi*); the two molecules separate unchanged |
+     | *energi yang hanya dapat dipasok oleh tumbukan*; *tumbukan yang energinya cukup* (10.4:24–27) | *dipasok* 0; *yang X-nya* | the energy *berasal dari energi kinetik molekul yang bertumbukan*; *tumbukan dengan energi yang cukup*; no definition of E_a added (item 1) |
+     | *Fraksi molekul yang cukup cepat bertambah tajam seiring kenaikan suhu … tetapan laju ikut bertambah bersamanya* (10.4:25–27) | *seiring*, *bersamanya*: calques of "with" | *pada suhu yang lebih tinggi, fraksi molekul yang cukup cepat jauh lebih besar, sehingga tetapan laju juga meningkat*; "steeply" and the figure reference stay |
+     | *… sehingga 1/T berdiri sendiri, kita memperoleh* (10.4:61–62, 90) | *kita* doing a derivation step (course 0) | *Dengan mengambil logaritma alami kedua ruas … diperoleh*; *sehingga:* before the display |
+     | *Kemiringan itu juga dapat dibaca dari grafik dengan penggaris* (10.4:102) | no frame for reading a slope | *dapat ditentukan langsung dari grafik dengan penggaris* (the ruler stays) |
+     | *Harga yang harus dibayar untuk garis lurus itu adalah sumbu yang suhunya berjalan terbalik* (10.4:109–111) | English idiom | *Akibatnya, suhu pada sumbu itu makin tinggi ke arah kiri* (memory) |
+     | *… juga memberi tahu kita seberapa besar suatu pemanasan tertentu mempercepat reaksi* (10.4:228–229) | *memberi tahu kita*, *pemanasan* | *Dari bentuk dua suhu … dapat dihitung k menjadi berapa kali bila suhu dinaikkan dari T₁ ke T₂* (R46) |
+     | *laju setiap reaksi menjadi dua kali laju semula setiap kali suhu naik 10 K* (10.4:233–234, misconception) | *laju semula*, *suhu naik*: course 0 | the rule as courses state it: *laju setiap reaksi menjadi dua kalinya untuk setiap kenaikan suhu 10 K* (the 10 K from `\val`; R43) |
+     | *tanda minusnya terserap* (misconception box) | metaphor in a math step | the operation: with the terms in reverse order, the minus sign is no longer needed (*tanda minus itu hilang*) |
+     | *hanya menjadi X kali nilai semula, dan tetapan laju … menjadi Y kali nilai semula* (10.4:247–250; opener:7; practice:58) | *nilai semula* in every clause | *Untuk kenaikan 10 K yang sama, k … hanya menjadi X kali, dan k … menjadi Y kali* (R46: the reference named once) |
+     | *reaksi balik melintasi penghalang yang sama dari sisi yang lain* (10.4:264–265); *penghalang … yang harus didaki* (10.4:380–381, 471–472) | crossing and climbing images; *melintasi*, *didaki* 0 | the same barrier, starting from the products (*melewati*, course-attested); radicals that recombine *tanpa penghalang energi sama sekali*; a negative E_a cannot be the height of an energy barrier that the reactants must pass (*harus dilewati*) |
+     | *Grafik ln k terhadap 1/T disebut grafik Arrhenius* (10.4:78) | none: the frame *X disebut Y* matches | keep; only the name is open (item 8) |
+     | *Ekspresi Arrhenius hasil evaluasi …* (10.4:403, 453; practice:17, 42, 55, 60) | *ekspresi*, *hasil evaluasi*: 0 | *persamaan Arrhenius yang direkomendasikan untuk …* (item 8) |
+     | *model iklim … parsel udara* (10.4:486–489) | *parsel udara*: a word of atmospheric science | *udara di setiap tempat dan ketinggian* (R2b) |
+     | headings *Tetapan Laju yang Naik bersama Suhu*, *Garis Lurus terhadap Kebalikan Suhu*, *Pengaruh Pemanasan Kecil …*, *Satu Penghalang Dilihat dari Dua Sisi* (10.4:20, 54, 226, 262) | clause, image and calque headings | topic headings (R53) |
+     | chapter title *Laju Reaksi dan Tahap-Tahap di Baliknya*; opener *Separuh dosis amoksisilin meninggalkan tubuh …* (opener:3–8) | an English hook; *di baliknya* | *Laju dan Mekanisme Reaksi* (R53); a plain introduction under *Pendahuluan* (§9) |
 - **R40. Connectives of the English voice**: Accordingly → *Karena itu*, *Dengan demikian*, *Maka* (vary); Hence,
   mid-sentence → *karena itu*, *jadi*; Note that / Notice that (guarding against a misreading) → *Perhatikan bahwa*
   (sparingly); Not X but rather Y → *bukan X, melainkan Y* (with nouns), *tidak X, tetapi Y* (with verbs and
   adjectives; the standard pairing, memory); While X, Y (concession) → *Meskipun X, Y* (not *Sementara*, which is
-  temporal or contrastive); in good agreement with → *sangat sesuai dengan*; surprisingly → *Yang mengejutkan, …*. No
-  rhetorical questions.
+  temporal or contrastive); in good agreement with → *sangat sesuai dengan*; surprisingly → *Yang mengejutkan, …*;
+  (0.3) so, to sum up a paragraph → *Jadi*; a consequence after a condition → *maka* (R39a item 6). No rhetorical
+  questions.
 - **R41. Name operations, not their results** (German lesson L2): *ambil logaritma alami kedua ruas Persamaan
-  (10.11)*, *eksponensialkan*; never two formulas, numbers or equation numbers side by side without a word between them
-  (German lesson L1).
+  (10.11)* in an instruction, *dengan mengambil logaritma alami kedua ruas Persamaan (10.11) diperoleh* in exposition
+  (0.3, R10), *eksponensialkan*; never two formulas, numbers or equation numbers side by side without a word between
+  them (German lesson L1).
 - **R42. Objects named by function**: the gas canister is *tabung gas* (*tabung gas A*, *tabung gas B*: what every
   Indonesian calls a gas cylinder), an ice bath *penangas es* (PASTI [Fisika]), a flask *labu*. The checker asks of
   every everyday or laboratory object: would a lecturer in Bandung or Yogyakarta say exactly this word?
 - **R43. Misconception box.** The wrong idea in italics, as in English, worded so it is recognizable at a glance as the
   wrong idea: *Sebagian mahasiswa menyangka bahwa …*; *Mudah sekali mengira bahwa …*; *Satu tafsiran yang umum ialah
-  …*; never *Banyak mahasiswa* ("many students"); vary the opener within a chapter (style_guide §9).
+  …*; never *Banyak mahasiswa* ("many students"); vary the opener within a chapter (style_guide §9). Where Indonesian
+  students hold the wrong idea in another form than English students, the box states the Indonesian form and keeps
+  the English argument (as the Chinese R43; a content change goes to OS first).
+  **10.4 checked (0.3): no localization.** Chinese courses teach the 10 K rule as a rise to 2–4 times, so the Chinese
+  box was adapted. Indonesian teaching states it as a doubling:
+  - **Corpus:** the UI module writes that k rises steeply with temperature, *hampir dua kalinya untuk setiap kenaikan
+    10 °C* (RM 4, UI1; one of two sources; ITB states no rule).
+  - **Memory, not verified (about 80% sure):** Indonesian senior-high-school chemistry (*Kimia* grade XI, *laju
+    reaksi*) and its national-exam problems state the rule as the rate becoming twice as large for every 10 °C rise.
+    Problems sometimes give another factor (three times) as data, but the rule as taught is the doubling.
+  - So the English box fits Indonesian students as it is: the wrong idea is the doubling for every reaction, and the
+    computed case, the argument and the `\val` numbers stay.
+  - **Only the wording changes:** the rule in the course's form, *menjadi dua kalinya untuk setiap kenaikan suhu
+    10 K* (the 10 K from `\val`, as in the English; R46, R39a test cases). The kelvin stays: a step of 10 K and one of
+    10 °C are the same, and the box computes in kelvin.
+  - Flag for OS: none needed; the native reader may confirm the school form.
 
 ## 5a. Scientific fidelity: meaning beyond the numbers
 
@@ -366,27 +592,64 @@ different condition, direction or relation is a translation error, however well 
      Indonesian makes it explicit (*satu tahap elementer saja, dua jalur yang berlangsung berdampingan, beberapa tahap,
      setiap titik, setiap reaksi*); where "was" reports one measurement and "is" a general law, the Indonesian keeps that
      difference by a word (*diukur pada …*, *pernah diukur*, against *adalah*, *berlaku*).
+  7. **(0.3) Measured, fitted and evaluated** are never interchanged:
+     - **measured:** *hasil pengukuran*, *yang diukur*; *terukur* in labels;
+     - **fitted:** *hasil pencocokan*, *dicocokkan dengan*;
+     - **evaluated:** *yang direkomendasikan*, defined once (R39a item 8).
+     "Recommended only between a and b K" shares the verb (*hanya direkomendasikan antara …*). The general Arrhenius
+     law (*persamaan Arrhenius*) and an evaluated k(T) of its form (*persamaan Arrhenius yang direkomendasikan untuk
+     …*) stay apart (trap 6).
+- **R44a. Scope of the fidelity check in rerun 2** (new in 0.3; plan step 5).
+  - **What it compares: meaning only.** The fidelity checker comments only on:
+    - claims, conditions and qualifiers;
+    - signs and directions;
+    - quantitative relations (R44, R46);
+    - numbers, references and the term traps (R44.5, the term base).
+  - **Never on wording or style:**
+    - no smoother or more literal sentence;
+    - no request for the English sentence order or sentence count (R38);
+    - no flag on a register choice of R39a unless that choice changes what a sentence claims. Examples that do: a
+      definition of E_a as a minimum energy added; a lost "roughly"; "n times" turned into "n times more"; a lost
+      "unchanged".
+  - **A flag** names the error and the English it departs from. The fixer words the repair in the register of R39a.
+  - The mechanical diff of `\val`, `\ref`, `\label`, `\term`, `\SI` and equations runs as in the first check.
 - **R45. Symbols and words agree.** An axis label, a subscript and the running text name the same thing (Spanish
   R43b).
 - **R46. Quantitative phrasings.** Indonesian has the same "times more" ambiguity as English, and two words that look
   alike: *sebesar* gives the amount of a change ("by"), *menjadi* its result ("to"); after a verb of change (*naik,
-  turun, bertambah, berkurang*) *hingga* and *sampai* can mean either and are not used. Ranges *dari a sampai b* are
-  not affected (R22). *kali lipat* ("-fold") is usually read as "to n times", but not by every reader, so the table
-  uses only forms with *menjadi … kali … semula* and direct ratios. Use the middle column, and keep the English
-  variables and placeholders bound to the same quantities when recasting.
+  turun, bertambah, berkurang, meningkat*) *hingga* and *sampai* can mean either and are not used. Ranges *dari a
+  sampai b* are not affected (R22). *kali lipat* ("-fold") is usually read as "to n times", but not by every reader;
+  it is not used (course 0, WP 0; CO §5). Use the middle column, and keep the English variables and placeholders bound
+  to the same quantities when recasting.
+  **The safe form (0.3).**
+  - **What changed.** Pilot 1 wrote *menjadi n kali nilai semula* in every clause (15 times in 10.4, the opener and
+    practice, 4 more in the solutions). The course texts never write *semula* (0). They write *menjadi n kali lebih
+    cepat* (ITB 1), *dua kalinya* (UI1 1) and the plain ratio *dua kali laju …* (2) (CO §5).
+  - **Why *lebih* goes.** *n kali lebih besar / lebih cepat* is common and usually meant as "n times as large", but
+    a careful reader can take it as n + 1 times (the excess is n times). The book states a factor, so it must not.
+  - **The safe forms:**
+    - ***menjadi n kali*** for a result. The reference (the starting temperature, or *dari T₁ ke T₂*) is named once
+      in the sentence or the clause before it.
+    - ***adalah n kali X*** (or *sama dengan n kali X*) for a ratio of two named quantities.
+    - ***dua kalinya*** (UI1) or *menjadi dua kali* for a doubling.
+    - ***semula*** only where nothing else in the sentence names the reference, and then the short form *menjadi n
+      kali semula*, at most once per paragraph. Never *nilai semula* and *laju semula* in each of several clauses.
+  - **Never in a quantitative claim:** *lebih* together with *kali*; *meningkat n kali* or *naik n kali* without
+    *menjadi* (by or to?).
+  - About 75% sure that these forms read as natural and unambiguous **[native]**.
 
   | English | Use | Avoid (why) |
   | --- | --- | --- |
-  | A is n times B; k at T₂ is n times that at T₁ | *A sama dengan n kali B*; *tetapan laju pada T₂ adalah n kali tetapan laju pada T₁* | *A n kali lebih besar daripada B* (read as n or n + 1 times) |
-  | k rises by a factor of n; speeds up n-fold; n times faster | *nilai k menjadi n kali nilai semula*; *lajunya menjadi n kali laju semula* (opener: *membuat laju reaksi … menjadi n kali laju semula*) | *n kali lebih cepat*, *naik sebanyak n kali*, *naik n kali lipat* (by or to?) |
-  | doubles; a doubling | *menjadi dua kali nilai semula*, *menjadi dua kali laju semula*; *penggandaan* only where its referent is stated in the same sentence | *bertambah dua kali* (= triples, for a careful reader); *naik dua kali lipat* |
+  | A is n times B; k at T₂ is n times that at T₁ | *A adalah n kali B*, *A sama dengan n kali B*; *tetapan laju pada T₂ adalah n kali tetapan laju pada T₁* | *A n kali lebih besar daripada B* (read as n or n + 1 times) |
+  | k rises by a factor of n; speeds up n-fold; n times faster | *k menjadi n kali bila suhu dinaikkan dari T₁ ke T₂*; *untuk kenaikan 10 K yang sama, k hanya menjadi n kali*; where nothing else names the reference, *menjadi n kali semula* (once). Opener: *jika suhu dinaikkan … K, laju reaksi … menjadi n kali* | *n kali lebih cepat* (n or n + 1), *meningkat n kali*, *naik sebanyak n kali*, *naik n kali lipat* (by or to?); *n kali nilai semula* repeated in each clause (0.3) |
+  | doubles; a doubling | *menjadi dua kalinya*, *menjadi dua kali*; the rule of 10.4: *menjadi dua kalinya untuk setiap kenaikan suhu 10 K* (R43); *penggandaan* only where its referent is stated in the same sentence | *bertambah dua kali* (= triples, for a careful reader); *naik dua kali lipat*; *dua kali lebih cepat* |
   | a factor of n below; n times more slowly (n > 1) | make the larger quantity the subject: *nilainya pada 298 K adalah n kali nilai di sini*; *laju penghilangan metana di dekat permukaan bumi yang hangat n kali laju di udara dingin itu* | *n kali lebih kecil*, *n kali lebih lambat*, *berkurang n kali*; never a typed "1/" before a `\val` (R1) |
   | n times too fast | *n kali laju yang sebenarnya* (*terlalu cepat, sampai n kali …* removed: *sampai* can read as "up to") | *n kali terlalu cepat* |
   | falls by the factor f (f < 1); multiplies k by f | *berkurang, yaitu dikalikan dengan faktor f*; *mengalikan k dengan f* | *berkurang f kali* |
-  | by what factor does k change | *k menjadi berapa kali nilai semula* | *k berubah berapa kali* (by or to?) |
+  | by what factor does k change | *k menjadi berapa kali jika suhu dinaikkan dari … ke …?* (the reference in the question; *semula* only if none is named) | *k berubah berapa kali*, *berapa kali k meningkat* (by or to?; the ITB exercise form, CO §5) |
   | find the factor by which A exceeds B (a ratio) | *tentukan rasio A terhadap B* | *berapa kali lebih besar A daripada B* (reads as the excess) |
-  | rises by x% (an amount) | *naik x%*; *naik sebesar x%* | *naik menjadi x%* (= to x%); *naik hingga x%* (either) |
-  | rises to x; reaches x | *naik menjadi x*; *mencapai x* | *naik x* (= by x) |
+  | rises by x% (an amount) | *meningkat x%*; *meningkat sebesar x%* (0.3: *meningkat* for k and T, as the course texts; *naik* is not wrong) | *meningkat menjadi x%* (= to x%); *meningkat hingga x%* (either) |
+  | rises to x; reaches x | *meningkat menjadi x*; *mencapai x* | *meningkat x* (= by x) |
   | increase / decrease by d (an amount) | *bertambah sebesar d*; *turun sebesar d*; *ln k turun d* | *turun menjadi d*; *turun hingga d* |
   | is only x% of A | *hanya x% dari A* | |
   | lies x% above the fit | *x% lebih tinggi daripada hasil pencocokan* | *x kali di atas* |
@@ -402,8 +665,9 @@ different condition, direction or relation is a translation error, however well 
   | (alt text) reaches y at T | *mencapai y pada T kelvin* | |
   | (alt text) a range of one quantity from a to b | *dari a sampai b kelvin*; *antara a dan b kelvin* | a range whose two ends are different quantities |
 
-- **R47. Precise terms over general words** (Spanish R43g): *tumbukan yang energinya cukup* (collisions above the
-  needed energy) for "the more energetic collisions", not *tumbukan berenergi tinggi* alone; *energi aktivasi lokal*
+- **R47. Precise terms over general words** (Spanish R43g): *tumbukan dengan energi yang cukup* (collisions above the
+  needed energy; 0.3, the course's *dengan energi …* frame for 0.2's *yang energinya*) for "the more energetic
+  collisions", not *tumbukan berenergi tinggi* alone; *energi aktivasi lokal*
   where the English says local activation energy; *kemiringan*, *titik potong*, *ekstrapolasi* where the English uses
   the terms; the quantity that depends is named: *ketergantungan k pada suhu*.
 - **R48. Errors in the English source** are reported, never fixed only in Indonesian. A translator or checker who
@@ -432,20 +696,38 @@ different condition, direction or relation is a translation error, however well 
   *indeks* ("q indeks R"; strings glossary) **[native]**.
 - **R51. Chemical names** in the current Indonesian IUPAC-based form (term base): *metana, radikal hidroksil, nitrogen
   monoksida* (never *oksida nitrat*, which suggests nitrate), *nitrogen dioksida, dinitrogen tetroksida, dinitrogen
-  pentoksida, radikal nitrat* (NO₃; never *nitrogen trioksida*, a WP redirect to N₂O₃), *ozon, radikal metil*. Absorbed
+  pentoksida, radikal nitrat* (NO₃; never *nitrogen trioksida*, a WP redirect to N₂O₃), *ozon, radikal metil*
+  (radicals in formulas and the short form *radikal OH*: R2a). Absorbed
   spellings follow PUPI (*-tion* → *-si*, *c* → *k*, *-ic* → *-ik*: *aktivasi, katalis, eksotermik*). Formulas as in
   English (upright), phase labels (g), (l), (s), (aq) unchanged. Elements as KBBI and WP: *sesium, platina*.
 - **R52. Math**: sin, cos, ln, exp, log as in English (Indonesian school and university texts write them so; memory;
   `strings_id.OPERATORS` is empty). Indonesian words never appear inside math except through `\text{}`, and the pilot
   needs none.
 
-## 7. Titles are written fresh, with back-translations
+## 7. Titles are topic headings; back-translations are notes
 
-- **R53. Titles** of chapters, sections, subsections and boxes are short noun phrases in the way Indonesian lecture
-  notes title their topics, rewritten from what the section does, not word for word, in title case (R36). Standard
-  names of the field may be titles (CLAUDE.md rule 4). Every title goes to OS with a literal back-translation and its
-  change of emphasis (table below); the native reader reads them once. Titles were not checked against the contents
-  pages of Indonesian commercial textbooks (none could be opened; R6).
+- **R53. Titles** of chapters, sections, subsections and boxes are **topic headings** in the form Indonesian lecture
+  notes give them (0.3): a noun phrase that names the topic, written from what the section does, not from the English
+  heading's image or wording, in title case (R36).
+  - **Heading shapes relied on,** all from the course texts (TU §E):
+    - *X dan Y*: *Temperatur dan laju reaksi* (UI1, UI2), *Konsentrasi dan laju reaksi*;
+    - *Pengaruh X terhadap/pada Y*: *pengaruh temperatur pada …* (ITB, UI1);
+    - *pe-an* nouns: *Penentuan energi aktivasi* (UI2), *Perubahan laju dengan waktu*;
+    - *Hubungan X dengan Y* (14 in running text and syllabus cells);
+    - a term as the whole heading: *Energi aktivasi*, *Persamaan Arrhenius*, *Mekanisme reaksi*, *Teori Tumbukan*.
+  - **Not used,** because no course heading has them:
+    - a clause on the head noun (*Tetapan Laju yang Naik bersama Suhu*);
+    - a viewpoint or image (*Dilihat dari Dua Sisi*, *di Baliknya*);
+    - math in a title (it goes into the PDF bookmark).
+    One course heading has *yang* (ITB, *Faktor yg Mempengaruhi Laju Reaksi*); keep it rare.
+  - Two headings of one section do not share both shape and head noun. Standard names of the field may be titles
+    (CLAUDE.md rule 4).
+  - **Back-translations are notes, not constraints.** The literal back-translation and the change of emphasis stay in
+    the table below as a note for OS; they no longer constrain the form. A heading may change emphasis where the topic
+    form needs it, as long as the table says how. The native reader reads them once.
+  - **The subsection rows are candidates** for the rerun-2 rewrite. The rewriter may choose another heading of these
+    shapes and records it with its back-translation in `checks/rerun2/rewrite_notes.md`.
+  - Titles were not checked against the contents pages of Indonesian commercial textbooks (none could be opened; R6).
 
 | What it is | English | Indonesian | Literal back-translation | Change of emphasis |
 | --- | --- | --- | --- | --- |
@@ -457,15 +739,15 @@ different condition, direction or relation is a translation error, however well 
 | Part IV | Spectroscopy | Spektroskopi | Spectroscopy | none |
 | Part V | Statistical mechanics | Mekanika Statistik | Statistical mechanics | none; ITB's course *Termodinamika Statistik* would narrow the part (Chapter 27 is about rates), as in Spanish and Chinese |
 | Chapter 0 | Foundations | Dasar-Dasar | Foundations, basics | none |
-| Chapter 10 | Reaction rates and the steps behind them | Laju Reaksi dan Tahap-Tahap di Baliknya | Reaction rates and the steps behind them | none (RT's proposal; *tahap* is the WP and corpus word for a step, 28 : 0 against *langkah*) **[native]** |
-| Section 10.4 | Activation energy and the Arrhenius plot | Energi Aktivasi dan Grafik Arrhenius | Activation energy and the Arrhenius graph | "plot" becomes "graph" (R12 table) |
-| Subsection | Rate constants that climb with temperature | Tetapan Laju yang Naik bersama Suhu | Rate constants that rise with temperature | "climb" becomes "rise" |
-| Subsection | A straight line in the inverse temperature | Garis Lurus terhadap Kebalikan Suhu | A straight line against the inverse temperature | "in" becomes "against" (the axis) |
-| Subsection | What a small warming does to a rate constant | Pengaruh Pemanasan Kecil pada Tetapan Laju | The effect of a small warming on a rate constant | none |
-| Subsection | One barrier seen from both sides | Satu Penghalang Dilihat dari Dua Sisi | One barrier seen from two sides | none |
-| Subsection | Plots that bend | Grafik Arrhenius yang Melengkung | Arrhenius graphs that bend | names the graph (the English heading leans on the section title), as in Chinese |
+| Chapter 10 | Reaction rates and the steps behind them | Laju dan Mekanisme Reaksi (0.3; was *Laju Reaksi dan Tahap-Tahap di Baliknya*) | Rates and mechanisms of reactions | "the steps behind them" becomes "mechanism", the field's name for the steps behind a rate law (*mekanisme reaksi* course 27, a heading in UI1 and ITB; TU §E); *di baliknya* ("behind it") was an image **[native]** |
+| Section 10.4 | Activation energy and the Arrhenius plot | Energi Aktivasi dan Grafik Arrhenius | Activation energy and the Arrhenius graph | "plot" becomes "graph" (R12 table); the form *X dan Y* is the course's |
+| Subsection | Rate constants that climb with temperature | Pengaruh Suhu terhadap Tetapan Laju (0.3; was *Tetapan Laju yang Naik bersama Suhu*) | The effect of temperature on the rate constant | the image "climb" becomes the topic; the subsection says that k rises, which the heading no longer says. Alternative of the same kind: *Suhu dan Tetapan Laju* |
+| Subsection | A straight line in the inverse temperature | Penentuan Energi Aktivasi secara Grafik (0.3; was *Garis Lurus terhadap Kebalikan Suhu*) | Determining the activation energy graphically | names what the straight line is for (UI2's heading *Penentuan energi aktivasi*; *ditentukan secara grafik*, CO §1); the line in 1/T is in the first sentence, not the heading |
+| Subsection | What a small warming does to a rate constant | Perubahan Tetapan Laju pada Kenaikan Suhu Tertentu (0.3; was *Pengaruh Pemanasan Kecil pada Tetapan Laju*) | The change of the rate constant for a given rise in temperature | "small warming" becomes "a given rise in temperature" (*pemanasan* 0 in the course texts); the shape differs from the first subsection's *Pengaruh … terhadap …* |
+| Subsection | One barrier seen from both sides | Energi Aktivasi Reaksi Maju dan Reaksi Balik (0.3; was *Satu Penghalang Dilihat dari Dua Sisi*) | Activation energies of the forward and reverse reactions | the image "seen from both sides" becomes what is seen: the two activation energies |
+| Subsection | Plots that bend | Kelengkungan Grafik Arrhenius (0.3; was *Grafik Arrhenius yang Melengkung*) | The curvature of the Arrhenius graph | a *ke-an* noun for the *yang* clause; names the graph (the English heading leans on the section title), as in Chinese. The old heading is an acceptable alternative (TU §E: the *yang* is mild here) |
 | Example 10.x | The activation energy from two temperatures | Energi Aktivasi dari Dua Suhu | Activation energy from two temperatures | none |
-| Derivation 10.x | The two activation energies and the energy of reaction | Energi Aktivasi Reaksi Maju dan Balik serta Energi Reaksi | Activation energies of the forward and reverse reactions and the energy of reaction | "two" made explicit as forward and reverse, as in Chinese |
+| Derivation 10.x | The two activation energies and the energy of reaction | Hubungan Energi Aktivasi dengan Energi Reaksi (0.3; was *Energi Aktivasi Reaksi Maju dan Balik serta Energi Reaksi*) | The relation of the activation energies to the energy of reaction | the course shape *Hubungan X dengan Y*; "two" is no longer explicit, because the subsection heading above names forward and reverse. Avoids two headings in one subsection with the same head noun. *energi reaksi* stays (trap 5) |
 | In practice | Methane in cold air | Metana di Udara Dingin | Methane in cold air | none |
 | Front matter | Preface; Goals; Who the book is for; How this book was made; A living textbook | Kata Pengantar; Tujuan; Untuk Siapa Buku Ini; Bagaimana Buku Ini Dibuat; Buku Ajar yang Terus Diperbarui | Foreword; Goals; For whom this book is; How this book was made; A textbook that is continually updated | "Preface" becomes the usual *Kata Pengantar* (30/10 against *prakata* 2/1; RT), babel's *Pendahuluan* (introduction) overridden |
 | Front matter | Changing this book; What the book is made of; The rule files; Working with a language model; Making and sharing your version | Mengubah Buku Ini; Susunan Buku Ini; Berkas Aturan; Bekerja dengan Model Bahasa; Membuat dan Membagikan Versi Anda | Changing this book; How this book is put together; Rule files; Working with a language model; Making and sharing your version | "what … is made of" becomes "how … is put together" (0.1 had *Isi Buku Ini*, "contents of this book", which suggests a table of contents, while the section describes the files and the build) **[native]**; the last keeps "your" (*Anda*), the one heading that addresses the reader |
@@ -519,7 +801,7 @@ approved by the decider and provisional for the native reader **[native]** unles
 
 | What it does | English | Indonesian | Literal back-translation | Change of emphasis, evidence |
 | --- | --- | --- | --- | --- |
-| Opener: why the chapter is worth learning | Why it matters | Mengapa Ini Penting | Why this is important | none |
+| Opener: why the chapter is worth learning | Why it matters | Pendahuluan (0.3; was *Mengapa Ini Penting*) | Introduction | 0.3, after the Chinese native reader found the English opener odd (Chinese now 本章导读, "chapter guide"). *Pendahuluan* is how Indonesian course texts open a chapter: UI1 begins its kinetics chapter *1. Pendahuluan* (RM 1). Universitas Terbuka modules open each module with *Pendahuluan* (memory; a generic word, not one of UT's rubric names that R6 excludes). No clash: babel's preface name *Pendahuluan* is overridden by *Kata Pengantar* (§7). **The paragraph is written as a plain introduction, not as an English hook** (RM 1: name the field, give the everyday example as an example, say what the chapter covers with *akan dipelajari* or *dibahas*). The content and the three `\val` numbers of the English paragraph stay, but they no longer open the paragraph as a string of facts; the order of claims may change (R38). About 70% sure **[native]** |
 | Opener: list of prerequisite sections | Before you start | Pengetahuan Prasyarat | Prerequisite knowledge | names the list's content, not the moment (as Spanish *Conocimientos previos*, Chinese 预备知识); *prasyarat* is the curriculum word ("MK prasyarat", ITS, UI; RN §5) |
 | Opener: the chapter's sections | Sections | Subbab | Sections | none |
 | One sentence under each section heading | Key idea | Gagasan Kunci | Key idea | none; not *Gagasan Utama* or *Ide Pokok*, the school words for a paragraph's main idea (RN §5) |
@@ -563,7 +845,10 @@ approved by the decider and provisional for the native reader **[native]** unles
 - **R58. Figures** come from the English compute scripts; the Indonesian layer replaces only words
   (`translations/id/strings/`). No number, curve or axis range changes. Fixed words in `strings_glossary_id.md`.
   - **a. Axis titles** keep the English pattern, quantity name, comma, symbol/unit, in sentence case: *Suhu, $T$/K*;
-    *Tetapan laju, ln[$k$/(cm³ molekul⁻¹ s⁻¹)]* (RT headline 5).
+    *Tetapan laju, ln[$k$/(cm³ molekul⁻¹ s⁻¹)]* (RT headline 5). **Exception (0.3): the inverse-temperature axis is
+    labeled by the symbol alone, *#0 K/$T$*.** *kebalikan suhu* has 0 hits in both corpora, and the course texts
+    write 1/T as a symbol. The long description says what it is in words (*#0 kelvin dibagi T*). Moderately sure;
+    that Indonesian figures label this axis by the quantity alone is memory **[native]**.
   - **b. Alt texts**: one or two Indonesian sentences saying what the figure shows; **aim at 130–145 characters, at
     most 150** (the editorial target). The figure runner (`compute/run_id.py`) warns above 150 and fails above 160 or
     above the English length plus 10, whichever is larger (a few English alt texts are 151–157 long). Indonesian runs
@@ -576,7 +861,8 @@ approved by the decider and provisional for the native reader **[native]** unles
     writes "percent". Values at temperatures by R46's last rows (*dari #11 pada #12 kelvin ke #13 pada #14 kelvin*).
     Line styles: *garis utuh*, *garis putus-putus*, *garis titik-titik*; markers: *lingkaran kosong*, *persegi kosong*;
     *batang galat*; *pita berarsir*; *panah berkepala dua*. A line in an energy profile is *garis reaktan*, never
-    *tingkat energi* (R44.5).
+    *tingkat energi* (R44.5). (0.3) The register rule R39a applies here too: *kemudian* rather than *lalu*, the plot
+    frame (*Plot ln k terhadap 1/T …*), *yang direkomendasikan* for evaluated, *persamaan* for expression.
   - **d. CSV display heads** are translated (they become HTML table heads); the CSV files keep the point, the HTML table
     shows commas (pipeline: 127 cells).
   - **e. Language**: PDF `/Lang (id)` and HTML `lang="id"` (BCP 47; RN §4; tested in the smoke build). Screen readers:
@@ -610,6 +896,18 @@ approved by the decider and provisional for the native reader **[native]** unles
 - The translationese list (R39), the quantitative table (R46) and the register rules (R9–R11) rest partly on memory of
   Indonesian editorial usage; the pilot check and the native reader test them.
 - Screen-reader behavior with `lang="id"`, decimal commas and MathML is untested (RN §4).
+- **Rerun 2 (0.3).**
+  - **A thin corpus.** The register model rests on about 7,400 words of course text from two institutions (ITB
+    slides; one UI course, module and slides). Only the UI module is continuous prose, and it follows an English
+    general-chemistry textbook. A count of 0 means "not seen in 7,400 words", not "not used". Frames are taken where
+    both sources or several files use them; single hits are leads.
+  - **No native reader for this pass.** The verdict "stiff and uncommon" is the only native input; it named no
+    sentence. The decisions marked with a confidence (*suhu* about 65%, *pra-eksponensial* about 60%, *persamaan* for
+    expression about 60%, *yang direkomendasikan* about 65%, *grafik Arrhenius* about 55%, R46's safe form about 75%,
+    *Pendahuluan* about 70%, OH without a dot about 55%) go to the native reader, if OS can arrange one. Until then
+    the result is unverified (`checks/rerun2_plan.md`, Measure).
+  - **Memory.** The 10 K rule as Indonesian schools teach it (R43) and several frames marked "memory" are not
+    checked against a source.
 
 ## Decisions taken here (decider, provisional)
 
@@ -617,14 +915,20 @@ approved by the decider and provisional for the native reader **[native]** unles
 | --- | --- | --- |
 | R1a | identifiers (versions, URLs, DOIs, licenses, standards, labels, formula digits) never localized | – (fix, 0.2) |
 | R8–R11 | standard Indonesian, formal register, *kita* or *kami* by who takes part (front matter: *kami* for the authors), bare imperatives without *-lah*, *Anda* wherever the English addresses the reader | native |
-| R12 | the norm-versus-classroom table: *kimia fisik, tetapan, orde satu, reaktan, suhu, laju rata-rata, faktor praeksponensial, grafik Arrhenius* | OS item 1, native |
+| R2a, R2b (0.3) | OH without a radical dot, *radikal hidroksil* in words at first mention (about 55% sure); *parsel udara* replaced by plain words; *model iklim* kept | native |
+| R10 (0.3) | derivation steps impersonal; *kita* only for shared reasoning; no rate target | native |
+| R12 | the norm-versus-classroom table: *kimia fisik, tetapan, orde satu, reaktan, suhu* (0.3: kept, about 65%), *laju rata-rata, faktor pra-eksponensial* (0.3: hyphen, about 60%), *grafik Arrhenius* (about 55%) | OS item 1, native |
+| R38 (0.3) | the paragraph as the unit; the order of claims fixed | – |
+| R39a (0.3) | register: the field's frames over the English image, impersonal derivations, topic before comment, metaphors recast; *persamaan* for expression (about 60%), *yang direkomendasikan* for evaluated (about 65%), *tumbukan*, *kenaikan suhu*, 1/T | native |
+| R43 (0.3) | the 10 K rule is taught as a doubling in Indonesian (UI1; school memory, about 80%): box kept, worded in the course's form | native (confirm the school form) |
+| R44a (0.3) | the rerun-2 fidelity checker compares meaning only, never wording | – |
 | R15, R16 | decimal comma; thin-space groups from five digits; never point groups | native (EYD point groups in prose) |
 | R18, R19 | unit products with the English space; *molekul* in units | native |
 | R22, R27 | ranges with the en dash as in English (the book's convention; EYD prints an em dash); semicolons in lists of decimals | native |
 | R33 | *tum-buk-an* by EYD's affix rule; words with base *-k* + *-an* added as found | native (check of breaks) |
-| R46 | only *menjadi … kali … semula* and ratio forms; no *kali lipat*, no *n kali lebih cepat* | native (polish) |
+| R46 | 0.3: *menjadi n kali* (result) and *adalah n kali* (ratio), the reference named once, *semula* at most once per paragraph; never *lebih* with *kali*; no *kali lipat* (about 75% sure) | native (polish) |
 | R34 | Gambar 10.4, Persamaan (10.4), Subbab 10.4, Bab 10, Bagian II, Contoh Soal 10.2, L10.4, T10.2 | native |
 | R36 | title case for headings and feature names | native |
 | R49, R50 | Latin names as in English; f, r and all subscripts kept, explained once | native |
-| R53, §9 | titles and feature names as in the tables | OS item 2 (approval by back-translation), native |
+| R53, §9 | titles and feature names as in the tables; 0.3: topic headings (*Laju dan Mekanisme Reaksi*, new subsection candidates), opener label *Pendahuluan* (about 70%) | OS item 2 (back-translations now notes), native |
 | R54 | PILOT sentence and translation line; one watermark look for both pilots | OS items 2 and 4 |

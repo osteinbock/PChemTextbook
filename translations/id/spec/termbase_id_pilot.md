@@ -1,13 +1,28 @@
 # Indonesian term base for the pilot (termbase_id_pilot.md)
 
-Version 0.2 (2026-11-26); 0.1 by ID-D (the decider, Claude Opus 5.5), 0.2 by ID-R (the reviser, Claude Opus 5.5)
-after the external review `checks/review_rules_gpt.md` (dispositions in `checks/review_rules_gpt_disposition.md`; the
-changes are listed at the top of `spec/style_id.md`). Scope: the cover, the front matter, the Chapter 10
-opener, Section 10.4 with its practice items, solutions and figures, and the Chapter 10 vocabulary that 10.4 points
-back to. Built from `termwork/research_terms.md` (ID-T, 253 rows; "RT") and `termwork/research_norms.md` (ID-N; "RN").
-Rules are in `spec/style_id.md` (cited as R n); figure and interface words in `spec/strings_glossary_id.md`. Written in
-English for OS; Indonesian only for the forms. Same structure as the Chinese term base (`translations/zh/spec/
-termbase_zh_pilot.md`), section by section.
+Version 0.3 (2026-12-01, ID-R, rerun 2); 0.1 by ID-D (the decider, Claude Opus 5.5), 0.2 (2026-11-26) by ID-R (the
+reviser, Claude Opus 5.5) after the external review `checks/review_rules_gpt.md` (dispositions in
+`checks/review_rules_gpt_disposition.md`; the changes are listed at the top of `spec/style_id.md`). Scope: the cover,
+the front matter, the Chapter 10 opener, Section 10.4 with its practice items, solutions and figures, and the Chapter
+10 vocabulary that 10.4 points back to. Built from `termwork/research_terms.md` (ID-T, 253 rows; "RT") and
+`termwork/research_norms.md` (ID-N; "RN"). Rules are in `spec/style_id.md` (cited as R n); figure and interface words
+in `spec/strings_glossary_id.md`. Written in English for OS; Indonesian only for the forms. Same structure as the
+Chinese term base (`translations/zh/spec/termbase_zh_pilot.md`), section by section.
+
+**0.3 (rerun 2):** rows changed after step 2's check of the term base against Indonesian course texts:
+- **Sources:** `checks/rerun2/term_use.md` ("TU") and `checks/rerun2/collocations.md` ("CO"); "course n" = n hits
+  in about 7,400 words of course text from ITB and UI.
+- **Changed:**
+  - traps 6, 14 and 21;
+  - rate constant, encounter, pre-exponential factor, Arrhenius plot, Arrhenius expression, the 10 K rule;
+  - notes only: frequency factor, radical, top of the barrier, barrier;
+  - intercept, graph/plot, plotted against, measured, evaluated, three-parameter expression, inverse temperature,
+    temperature, hydroxyl radical, parcel of air, climate model;
+  - a new row "rise in temperature";
+  - Why it matters (§G).
+- **Rules:** style_id R2a, R2b, R39a item 8, R43, R46, R53, §9.
+- Rows not named here are unchanged. The course texts confirm *tetapan laju*, *energi aktivasi*, *laju reaksi*,
+  *tumbukan*, *reaksi elementer*, *hukum laju*, *kemiringan* and *dapat* (TU §A–B).
 
 ## How to read the tables
 
@@ -46,7 +61,7 @@ Columns (the external review of the Spanish rules, point 1, applied from the sta
 | 3 | *laju* / *kelajuan* / *kecepatan* | *laju reaksi* = reaction rate (KBBI Kim; PASTI [Kimia]); *laju*, *kelajuan* = speed (PASTI [Fisika] *kelajuan cahaya*, [Kimia] *laju molekul*); *kecepatan* = velocity, a vector (PASTI [Fisika]) | reaction rate *laju reaksi*, never *kecepatan reaksi*; molecular mean speed *laju rata-rata*, never *kecepatan rata-rata* (which a physicist reads as the mean velocity, zero for a gas at rest, without bulk flow); speed of light *laju cahaya* |
 | 4 | *penurunan* / *diturunkan* | derivation (*penurunan rumus*); also "decrease" (*penurunan suhu*); *diturunkan* = derived, lowered, or differentiated | the box label *Penurunan 10.1* (capital, number); in running text a decrease is *turun, berkurang*; "differentiate" is *mendiferensialkan* or *turunan … terhadap T*, never *diturunkan terhadap T*; never the label *Penurunan Persamaan* (reads as "derivation of Equation n") |
 | 5 | *energi reaksi* / *entalpi reaksi* / *kalor reaksi* | the English "energy of reaction" in 10.4 is deliberately general; Derivation 10.1 shows it is Δ_rU° for gas-phase rate constants in concentration units | "energy of reaction" = *energi reaksi*; *entalpi reaksi* only where the English says enthalpy; *kalor reaksi* not in the pilot |
-| 6 | *persamaan Arrhenius* / *ekspresi Arrhenius* | the general law k = A exp(−E_a/RT) / an evaluated k(T) of that form for one reaction over a stated range | the book draws this distinction; keep both words apart (*ekspresi* as in the school term *ekspresi aljabar*) |
+| 6 | *persamaan Arrhenius* / *persamaan Arrhenius yang direkomendasikan untuk …* | the general law k = A exp(−E_a/RT) / an evaluated k(T) of that form for one reaction over a stated range | the book draws this distinction. 0.3: one noun, *persamaan* (the course calls every formula so; *ekspresi* 0), and the distinction is carried by the qualifier. The evaluated k(T) names *yang direkomendasikan*, or its reaction and range, at its first mention in a paragraph, then *persamaan itu*. Never a bare *persamaan Arrhenius* for it in a paragraph that also speaks of the law (style_id R39a item 8). Was *ekspresi Arrhenius* |
 | 7 | *keadaan tunak* / *keadaan stasioner* | steady state (kinetics; PASTI, WP) / stationary state (quantum mechanics, Ch. 13 on) | *pendekatan keadaan tunak*; never *keadaan stasioner* in kinetics |
 | 8 | *penghalang energi* / *sawar* | the barrier of an energy profile (WP *Energi aktivasi*: "penghalang potensial (kadang-kadang disebut penghalang energi)") / PASTI [Fisika] *sawar energi*, *sawar potensial*; KBBI *sawar* = a fence or trap for animals (RT) | *penghalang* in Chapter 10 and for the potential barrier of Ch. 15 (*penghalang potensial*); *sawar* not used (0 in the corpus) |
 | 9 | *oksida nitrat* / *nitrat oksida* / *nitrogen oksida* | calques of "nitric oxide" that suggest nitrate (UNIMED 3; WP redirects) / NOₓ in general | NO is *nitrogen monoksida* (WP title; WP text 85); *nitrogen oksida* only for the class |
@@ -54,14 +69,14 @@ Columns (the external review of the Spanish rules, point 1, applied from the sta
 | 11 | *gas sempurna* | the "perfect gas" calque (UT 7, UGM-IT 2), banned by the English rules (CLAUDE.md rule 9) | *gas ideal* always |
 | 12 | *tingkat energi* / *garis reaktan* | a quantized energy level (Part III) / the height of the reactant or product line in an energy profile | the long description of Fig. 10.4 says *garis reaktan*, *garis produk*; never *tingkat* there |
 | 13 | *pada kurva* / *di atas kurva* | on the curve / above the curve | a point that lies on the curve is *pada kurva* (R44.2) |
-| 14 | *sebesar* / *menjadi* / *hingga* / *kali lipat* | by (amount) / to (result) / either / -fold, usually read as "to" | R46 table: *hingga* and *sampai* never after a verb of change (ranges *dari a sampai b* are fine); *kali lipat* not used; *menjadi n kali … semula* |
+| 14 | *sebesar* / *menjadi* / *hingga* / *kali lipat* / *n kali lebih …* | by (amount) / to (result) / either / -fold, usually read as "to" / n times as much, or n + 1 times for a careful reader | R46 table: *hingga* and *sampai* never after a verb of change (ranges *dari a sampai b* are fine); *kali lipat* not used; 0.3: *menjadi n kali* (result) or *adalah n kali* (ratio), with the reference named once; *semula* at most once per paragraph; never *lebih* with *kali* |
 | 15 | *tabung* | a gas canister (*tabung gas*, what Indonesians call a gas cylinder) and a tube (*tabung alir*, flow tube) | the canister is always *tabung gas* (*tabung gas A*); the flow tube *tabung alir* with the English once (R14) |
 | 16 | *nitrogen trioksida* | WP redirects it to *Dinitrogen trioksida* (N₂O₃), another compound | NO₃ is *radikal nitrat* |
 | 17 | Malaysian forms | *kadar* (Malay: rate; Indonesian: content, concentration), *tindak balas*, *pemalar*, *pemangkin*, *tenaga* for energy, *jisim*, *haba*, *fizik* (memory; RN §6) | flagged as errors (R8) |
 | 18 | *ketidakpastian* / *galat* / *kesalahan* | a stated uncertainty (metrology) / an actual error (*galat* = error in numerical work, KBBI "kekeliruan") / a mistake | "stated uncertainty" *ketidakpastian yang dinyatakan*; "each end point carries its own error in full" *galat* (an actual error is meant); error bar *batang galat* (a convention, not a claim) |
 | 19 | *minimum* / *nilai terkecil* | a local minimum (k(T) "passes through a minimum") / the smallest value overall | *melewati suatu minimum* for 2 NO + O₂ in 10.4 |
 | 20 | *pereaksi* | reactant, and also a laboratory reagent (PASTI [Farmasi] *reagent* → *pereaksi*) | *reaktan* for reactants (R12); *pereaksi* named once |
-| 21 | *derivasi*, *alur*, *plot*, *parsel*, *isu*, *garpu*, *naskah*, *apendiks* | KBBI/PASTI senses that mislead: *derivasi* linguistics only (KBBI); *alur*, *plot* a story plot (KBBI); *parsel* a gift hamper (memory; *parsel udara* is BMKG's term, row B); *isu* a rumor (memory); *garpu* the cutlery fork; *naskah* a film script (PASTI); *apendiks* the anatomical appendix | Derivation *Penurunan*; plot *grafik* (verb *memplot*); air parcel *parsel udara* only with *udara*; GitHub's Issues, fork, pull request stay English (R14); script *skrip*; appendix *lampiran* |
+| 21 | *derivasi*, *alur*, *plot*, *parsel*, *isu*, *garpu*, *naskah*, *apendiks* | KBBI/PASTI senses that mislead: *derivasi* linguistics only (KBBI); *alur*, *plot* a story plot (KBBI); *parsel* a gift hamper (memory; *parsel udara* is BMKG's term, row B); *isu* a rumor (memory); *garpu* the cutlery fork; *naskah* a film script (PASTI); *apendiks* the anatomical appendix | Derivation *Penurunan*; the named plot *grafik Arrhenius*; 0.3: the noun *plot* only in the lecturers' frame *plot Y terhadap X* (course 8), never alone as a name; no verb *memplot*/*diplot* (course 0); 0.3: no *parsel udara* (style_id R2b); GitHub's Issues, fork, pull request stay English (R14); script *skrip*; appendix *lampiran* |
 | 22 | *kesetimbangan* / *keseimbangan* | chemical equilibrium (PASTI [Fisika]; C 234/19) / balance in general, and pharmacy's form (C 87/13) | *kesetimbangan* in every chemical sense |
 | 23 | *rasio a terhadap b* | a/b, the first named is the numerator | never reverse the order in translation (R46) |
 
@@ -71,7 +86,7 @@ Columns (the external review of the Spanish rules, point 1, applied from the sta
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | chemical kinetics (the field) | opener, preface | kinetika kimia | kinetika reaksi [once: no] | – | – | C 133/13; *kinetika reaksi* 100/19; WP title | approved; verified |
 | reaction rate, rate of reaction | 10.4 | laju reaksi | – | *laju* alone = speed in kinetic theory (trap 3) | *kecepatan reaksi* (77/10, 42 in one engineering slide set) | C 871/22; KBBI Kim entry; PASTI [Kimia], [Fisika] | approved; verified |
-| rate constant | 10.4 throughout | tetapan laju | konstanta laju [once: yes] (at the definition, 10.1) | – | *konstanta kecepatan* (old engineering), *koefisien laju* (WP) | C 80/11 against 63/13; PASTI [Kimia], [Teknik Kimia] *tetapan laju*; KBBI *konstanta* (Kim) = *tetapan*; WP *Konstanta laju reaksi* (R12) | provisional (native); verified |
+| rate constant | 10.4 throughout | tetapan laju | konstanta laju [once: yes] (at the definition, 10.1) | – | *konstanta kecepatan* (old engineering), *koefisien laju* (WP) | C 80/11 against 63/13; PASTI [Kimia], [Teknik Kimia] *tetapan laju*; KBBI *konstanta* (Kim) = *tetapan*; WP *Konstanta laju reaksi* (R12); 0.3: course 35 (ITB 10, UI 25), *konstanta laju* 0 (TU) | approved; verified |
 | rate law | opener | hukum laju | persamaan laju [once: yes] | – | *hukum kecepatan* | C 213/13 against 97/12; PASTI [Kimia] *hukum laju*, [Fisika] *persamaan laju* | approved; verified |
 | integrated rate law | Ch. 10 | hukum laju terintegrasi | – | – | – | C 8/3 (UI-M, UHAMKA, UI-S) | approved; verified |
 | order of reaction | Ch. 10 | orde reaksi | – | – | *tingkat reaksi* (trap 1) | C 131/13; PASTI [Kimia], [Teknik Kimia] | approved; verified |
@@ -93,13 +108,13 @@ Columns (the external review of the Spanish rules, point 1, applied from the sta
 | radiocarbon dating | opener context | penanggalan radiokarbon | – | – | *penarikhan* (PASTI [Fisika], older) | WP title, WP text 155 | approved; not verified |
 | collision; collision theory | 10.4 | tumbukan; teori tumbukan | – | – | *benturan, tabrakan* | C 312/19, 25/8; PASTI [Fisika], [Kimia] | approved; verified |
 | collision frequency | Ch. 10 | frekuensi tumbukan | – | – | – | C 15/7; PASTI [Fisika] | approved; verified |
-| encounter (of two molecules) | Ch. 10 | pertemuan | – | – | – | C 32/5 (in every sense) | approved; not verified |
+| encounter (of two molecules) | 10.4, Ch. 10 | tumbukan (0.3; was *pertemuan*) | – | – | *pertemuan* (course 0; ID-T's 32/5 are mostly meetings) | the collision row; course *tumbukan* 70 (ITB, UI); style_id R39a item 8 | approved; verified |
 | transition state | Ch. 10 | keadaan transisi | – | – | – | C 40/11; KBBI Kim | approved; verified |
 | activated complex | Ch. 10 | kompleks teraktivasi | – | – | *kompleks teraktifkan* (PASTI [Kimia], 0 use) | C 18/8 (R12: classroom clearly) | approved; verified |
 | reaction coordinate | Ch. 10 | koordinat reaksi | – | progress of the reaction *jalannya reaksi* (trap 1) | – | PASTI [Kimia]; WP title; C 1/1 | approved; verified |
 | progress of the reaction (axis, alt text) | 10.4, Fig. 3 | jalannya reaksi | – | ξ *derajat kemajuan reaksi*; *koordinat reaksi* | trap 1 | C 4/4 (UAD, UHAMKA, UI-S, UI-M) | provisional (native); verified |
-| barrier, energy barrier | 10.4 | penghalang energi; penghalang | – | potential barrier (Ch. 15) *penghalang potensial* | *sawar*, *rintangan* (trap 8) | C *penghalang* 17/4; WP text 10; WP *Energi aktivasi* | provisional (native); verified |
-| top of the barrier | 10.4, Fig. 3 | puncak penghalang | – | – | – | C 0 | provisional (no source); not verified |
+| barrier, energy barrier | 10.4 | penghalang energi; penghalang | *energi penghalang* [once: no] (UI's word, course 2) | potential barrier (Ch. 15) *penghalang potensial* | *sawar*, *rintangan* (trap 8); 0.3: no images of climbing or crossing (*didaki*, *melintasi*; course 0): speak of the barrier as energy (style_id R39a) | C *penghalang* 17/4; WP text 10; WP *Energi aktivasi* | provisional (native); verified |
+| top of the barrier | 10.4, Fig. 3 | puncak penghalang (figure label) | – | in prose (0.3): *energi tertinggi di sepanjang jalannya reaksi* (UI1 *energi tertinggi pada jalan reaksi*) | *keadaan transisi*, *kompleks teraktivasi* (10.4 names neither) | C 0; course 0; *titik puncak* is the school-math word for a vertex (memory) | provisional (no source); not verified |
 | level (the reactant or product line in a profile) | 10.4 long description | garis reaktan; garis produk | – | *tingkat energi* (trap 12) | – | decider (R44.5) | approved; not verified |
 | activation energy | 10.4 title, throughout | energi aktivasi | – | – | *energi pengaktifan* (PASTI [Fisika], ITB 4; the purist form) | C 183/18; KBBI entry; PASTI [Fisika], [Teknik Kimia]; WP title | approved; verified |
 | forward / reverse activation energy | 10.4, Fig. 3 | energi aktivasi reaksi maju / reaksi balik | – | – | – | built from verified parts; C 0 for the phrase | approved; not verified |
@@ -108,11 +123,11 @@ Columns (the external review of the Spanish rules, point 1, applied from the sta
 | apparent activation energy | Ch. 10 | energi aktivasi semu | – | – | – | memory | provisional (no source); not verified |
 | Arrhenius (the name) | throughout | Arrhenius (Latin, R49) | – | – | – | every source | approved; verified |
 | Arrhenius equation | 10.4 | persamaan Arrhenius | – | Arrhenius expression (trap 6) | *hukum Arrhenius* (0) | C 40/12; PASTI [Kimia] | approved; verified |
-| Arrhenius plot | 10.4 title, Fig. 1 | grafik Arrhenius | – | the action *memplot ln k terhadap 1/T* in running text (lecturers: "plot ln K lawan 1/T", UGM-IT; "grafik hubungan antara (ln k) dengan 1/T", UPN Jatim; "plot nilai ln (k) dengan (1/T)", Undip; RT headline 10) | *alur Arrhenius* (PASTI [Kimia]; 0 use; KBBI *alur* = groove, story plot); *plot Arrhenius* (WP text 1) | C 0 for every noun; *grafik* 120/15; KBBI *grafik* (R12) | provisional (native); not verified |
-| Arrhenius expression (an evaluated k(T) of Arrhenius form) | 10.4, Fig. 2 | ekspresi Arrhenius | – | the Arrhenius equation (trap 6) | – | no source | provisional (no source); not verified |
+| Arrhenius plot | 10.4 title, Fig. 1 | grafik Arrhenius | – | in running text (0.3) the course frame ***plot ln k terhadap 1/T menghasilkan garis lurus dengan kemiringan …*** (*plot Y terhadap X* course 8, UI2 has the Arrhenius sentence; *grafik Y terhadap X* 4); no verb *memplot*/*diplot* (course 0) | *alur Arrhenius* (PASTI [Kimia]; 0 use; KBBI *alur* = groove, story plot); *plot Arrhenius* (WP text 1) as the name | C 0 for every noun; course 0 for every noun; *grafik* 120/15; KBBI *grafik* (R12); about 55% sure against *plot Arrhenius* | provisional (native); not verified |
+| Arrhenius expression (an evaluated k(T) of Arrhenius form) | 10.4, Fig. 2, practice | persamaan Arrhenius yang direkomendasikan (untuk OH + CH₄; antara a dan b K) (0.3; was *ekspresi Arrhenius*) | – | the Arrhenius equation, the general law (trap 6: kept apart by the qualifier) | *ekspresi* (course 0, WP 0) | the course calls every formula *persamaan* (TU §B); about 60% sure (style_id R39a item 8) | provisional (native); not verified |
 | Arrhenius line (figure) | Fig. 2 | garis Arrhenius | – | – | – | no source | approved; not verified |
-| pre-exponential factor | 10.4 | faktor praeksponensial | – | – | *pre-eksponensial* (14/4, half-adapted English *pre-*), *pra-eksponensial* (6/3; WP *Energi aktivasi*), *preeksponensial* (1/1) | PASTI [Kimia] *faktor praeksponensial*; EYD *Kata Turunan* rule 1b (bound *pra-* joined); C 2/2 (R12: no classroom spelling prevails) | provisional (native); verified |
-| frequency factor | 10.4 ("also called") | faktor frekuensi | – | – | named because the English names it (R13) | C 11/8; PASTI [Teknik Kimia] | approved; verified |
+| pre-exponential factor | 10.4 | faktor pra-eksponensial (0.3; was *faktor praeksponensial*) | – | – | *pre-eksponensial* (14/4, half-adapted English *pre-*), *praeksponensial* (2/2; PASTI, EYD), *preeksponensial* (1/1) | C *pra-eksponensial* 6/3 against the joined form 2/2; WP *pra-eksponensial* 1, joined 0; PASTI [Kimia] and EYD *Kata Turunan* rule 1b (bound *pra-* joined) have the joined form; course 0 for every spelling (TU). The hyphen is the classroom over the norm, about 60% sure (R12) | provisional (native); verified |
+| frequency factor | 10.4 ("also called") | faktor frekuensi | – | – | named because the English names it (R13); not the running term (one form throughout, R12), although it is the only form the course texts use | C 11/8; PASTI [Teknik Kimia]; course 4 (ITB 2, UI 2) | approved; verified |
 | Boltzmann factor | (not named in 10.4) | faktor Boltzmann | – | – | – | memory | provisional (no source); not verified |
 | Maxwell–Boltzmann distribution | 10.4 | distribusi Maxwell–Boltzmann | – | "the tail of the distribution" *ekor distribusi* | – | C 6/5; PASTI [Fisika] | approved; verified |
 | energy profile | 10.4, Fig. 3 | profil energi | – | *diagram energi* (C 4/4) | – | C 3/3; PASTI [Kimia] | approved; verified |
@@ -134,10 +149,10 @@ Columns (the external review of the Spanish rules, point 1, applied from the sta
 | falloff (region) | Ch. 10 | daerah *fall-off* (`\en{\textit{fall-off}}`) | – | – | English kept as the running term (R14 exception) | C 0 | provisional (no source); not verified |
 | recombination (of radicals); association | 10.4, P10.x | rekombinasi; asosiasi | – | – | *penggabungan kembali* | C 1/1, 7/2; KBBI *rekombinasi* | approved; not verified |
 | dissociation | 10.4, practice | disosiasi | – | *penguraian* = decomposition, a broader notion | – | C 24/4; KBBI Kim | approved; verified |
-| radical, free radical | 10.4 | radikal; radikal bebas | – | – | – | PASTI [Kimia] *radikal hidroksil*; memory for the general word | approved; not verified |
+| radical, free radical | 10.4 | radikal; radikal bebas | – | – | 0.3: no radical dot in formulas (style_id R2a) | PASTI [Kimia] *radikal hidroksil*; memory for the general word; course *Radikal Bebas* 1 (ITB slide title) | approved; not verified |
 | catalyst | Ch. 10 | katalis | – | – | *katalisator* (3/2), *pemangkin* (Malay) | C 1,900/18 | approved; verified |
 | temperature coefficient (of k) | 10.4 ("this forward temperature coefficient") | koefisien suhu | – | – | – | memory | provisional (no source); not verified |
-| the rule that rates double per 10 K | 10.4 misconception | the English's description, translated (*aturan bahwa laju reaksi menjadi dua kali setiap kenaikan suhu 10 K*, the number from `\val`) | – | – | do not add a name the English does not give (R13) | – | approved; not verified |
+| the rule that rates double per 10 K | 10.4 misconception | the English's description, translated, in the course's form (0.3): *laju setiap reaksi menjadi dua kalinya untuk setiap kenaikan suhu 10 K* (the number from `\val`) | – | – | do not add a name the English does not give (R13); not *menjadi dua kali laju semula* (R46, 0.3) | UI1 *hampir dua kalinya untuk setiap kenaikan 10 °C* (RM 4); school form from memory (style_id R43: no localization) | approved; not verified |
 | concentration | 10.4 | konsentrasi | – | *kadar* (content; Malay "rate", trap 17) | – | C 623/20 | approved; verified |
 | number concentration (molecule cm⁻³) | units | konsentrasi molekul | – | – | – | memory | provisional (no source); not verified |
 | concentration units (rate constants in) | 10.4 derivation | satuan konsentrasi | – | pressure units *satuan tekanan* | – | plain phrase | approved; not verified |
@@ -151,11 +166,11 @@ Columns (the external review of the Spanish rules, point 1, applied from the sta
 | English | Where | Preferred | True synonym [once] | Context form (not a synonym) | Avoid / note | Evidence | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | slope | 10.4 | kemiringan | gradien [once: yes] (at the first use in the book; the school word for the slope of a line, memory) | gradient of a field ∇ *gradien* (Ch. 12) | English *slope* (18/6) not used; *lereng* (PASTI [Matematika]; a hillside) | C *kemiringan* 37/9, *gradien* 29/9 (no clear winner; KBBI both); WP title | provisional (native); verified |
-| intercept | 10.4 | titik potong | intersep [once: no] | – | *perpotongan* (PASTI [Kimia], 0 use) | C 4/2 against 2/2; WP text 30 against 13; KBBI not checked, native reader (questions B21) | provisional (native); not verified |
+| intercept | 10.4 | titik potong | intersep [once: no] | – | *perpotongan* (PASTI [Kimia], 0 use) | C 4/2 against 2/2; WP text 30 against 13; KBBI not checked, native reader (questions B21). 0.3: course *titik potong* 0, *potongan sumbu y* 4 (UI only), *intersep* 1 (UI2's Arrhenius slide): one course, too thin to change; TU leans *intersep*; the native reader decides | provisional (native); not verified |
 | straight line | 10.4 | garis lurus | – | – | – | C 29/9; PASTI [Matematika] | approved; verified |
 | linearize; linear form | 10.4 Math note | linearisasi; bentuk linear | – | – | *linierisasi* | PASTI [Matematika]; KBBI *linear* a Mat | approved; verified |
-| graph; plot (noun); to plot | 10.4 | grafik; memplot (verb) | – | curve *kurva* | *alur* (trap 21) | C *grafik* 120/15, *plot* 43/9; KBBI *grafik* | approved; verified |
-| plotted against (y against x) | 10.4 | … terhadap … | – | – | *lawan* (UGM-IT 4), *versus* | C *terhadap* 641/24 counts the preposition in every sense; the graph sentences quoted in RT use *lawan* (UGM-IT) and *dengan* (UPN Jatim, Undip), none *terhadap* | provisional (native); not verified |
+| graph; plot (noun); to plot | 10.4 | grafik; 0.3: the noun *plot* in the frame *plot Y terhadap X*; for the verb, a noun frame (*plot/grafik ln k terhadap 1/T menghasilkan …*) or *dibuat grafik … terhadap …* | – | curve *kurva* | *alur* (trap 21); 0.3: *memplot*, *diplot* (course 0; pilot 4) | C *grafik* 120/15, *plot* 43/9; KBBI *grafik*; course *plot Y terhadap X* 8, *grafik Y terhadap X* 4, *dibuat grafik* 2 (CO §1) | approved; verified |
+| plotted against (y against x) | 10.4 | … terhadap … | – | – | *lawan* (UGM-IT 4), *versus* | C *terhadap* 641/24 counts the preposition in every sense; the graph sentences quoted in RT use *lawan* (UGM-IT) and *dengan* (UPN Jatim, Undip), none *terhadap*. 0.3: course *plot/grafik/kurva Y terhadap X* 14 (ITB and UI; CO §1): two institutions, below the verification bar | approved; not verified |
 | least-squares method; least-squares line | 10.4, Fig. 1 | metode kuadrat terkecil; garis kuadrat terkecil | – | the fit as a regression *regresi linear* | – | WP text 27; C 0 (lecturers say *regresi linear*); ITB GD2202 *Komputasi Geodetik* (curriculum 2024, six.itb.ac.id/pub/kur2024/matakuliah/50468, opened) pairs *prinsip kuadrat terkecil* and *kuadrat terkecil berbobot* with the English (one source; not the phrase *garis kuadrat terkecil*) | provisional (native); not verified |
 | fit (noun, verb) | 10.4 | pencocokan; dicocokkan (dengan) | – | – | English *fitting* (UI thesis 12) not used | C 5/1 (Undip); PASTI [Biologi] *penyesuaian kurva* | provisional (native); not verified |
 | unweighted / weighted fit | 10.4 | pencocokan tanpa pembobotan / berbobot | – | – | – | C *berbobot* 6/3 | provisional (native); not verified |
@@ -165,12 +180,13 @@ Columns (the external review of the Spanish rules, point 1, applied from the sta
 | error bar | Figs. 1, 2 | batang galat | – | – | *error bar*, *bar kesalahan* | C 0; WP text 1; KBBI *galat* = *kekeliruan* | provisional (native); not verified |
 | scatter (of the points about the line) | 10.4, long description | sebaran (titik data) | – | – | *hamburan* (light scattering, PASTI [Fisika] *hambur*) | C 14/4 | approved; verified |
 | extrapolation; extended (a line drawn beyond its range) | 10.4 | ekstrapolasi; diperpanjang | – | – | – | KBBI entry; PASTI [Fisika] | approved; verified |
-| measured value; measured (label) | 10.4, figures | nilai terukur; terukur | hasil pengukuran [once: no] | – | – | memory; KBBI not checked, native reader (questions B21) | provisional (native); not verified |
-| evaluated (data, expression, rate constant) | 10.4 | hasil evaluasi (*ekspresi Arrhenius hasil evaluasi*) | – | recommended (only between …) *direkomendasikan* | *terevaluasi* (0) | C *dievaluasi* 12/6 (other senses); no form for a critically evaluated value | provisional (native); not verified |
-| three-parameter expression | 10.4, Fig. 2 | ekspresi tiga parameter | – | the "modified Arrhenius equation" is an attested name of this form; the English deliberately says "three-parameter expression" | do not substitute | no source | approved; not verified |
-| inverse temperature (axis) | Figs. 1, 2 | kebalikan suhu | – | – | *suhu invers* | C 0 for every form; lecturers write *1/T* | provisional (native); not verified |
-| temperature | 10.4 | suhu | temperatur [once: yes] (at the definition, Ch. 1) | – | – | C 849/21 against 277/16; KBBI; PASTI [Fisika]; WP *Temperatur* → *Suhu*; UI material prefers *temperatur* (R12) | approved; verified |
+| measured value; measured (label) | 10.4, figures | *terukur* in labels and CSV heads; 0.3: in prose *yang diukur*, *hasil pengukuran*, *data pengukuran* | – | fitted *hasil pencocokan*; evaluated *yang direkomendasikan* (R44.7) | *terukur* in running prose (course 0) | memory; KBBI not checked, native reader (questions B21); course *diukur* 4, *data* 16, *terukur* 0 | provisional (native); not verified |
+| evaluated (data, expression, rate constant) | 10.4, practice, figures | yang direkomendasikan (0.3; was *hasil evaluasi*); defined once at the first use in 10.4 as *yang direkomendasikan berdasarkan evaluasi data* | – | recommended (only between …) *hanya direkomendasikan antara …*: now the same verb, as the Chinese 推荐 | *hasil evaluasi*, *terevaluasi*, *data terevaluasi* (0 in both corpora; style_id R2b) | C *dievaluasi* 12/6 (other senses); course and WP 0 for every form; *nilai yang direkomendasikan* for CODATA values (memory; the constants page, §D); about 65% sure | provisional (native); not verified |
+| three-parameter expression | 10.4, Fig. 2 | persamaan tiga parameter (0.3; was *ekspresi tiga parameter*) | – | the "modified Arrhenius equation" is an attested name of this form; the English deliberately says "three-parameter expression" | do not substitute the modified-Arrhenius name; *ekspresi* (course 0) | follows the Arrhenius expression row | provisional (native); not verified |
+| inverse temperature (axis) | Figs. 1, 2, 10.4 heading | the symbol 1/T (0.3; was *kebalikan suhu*); *nilai 1/T* for the reciprocal as a value; axis title `#0 K/$T$` alone (style_id R58a) | – | – | *kebalikan suhu*, *suhu invers* | C 0 for every form; course and WP 0; lecturers write *terhadap 1/T* (course 2) | approved; not verified |
+| temperature | 10.4 | suhu | temperatur [once: yes] (at the definition, Ch. 1) | – | – | C 849/21 against 277/16; KBBI; PASTI [Fisika]; WP *Temperatur* → *Suhu*; UI material prefers *temperatur* (R12). 0.3: course *temperatur* 54 against *suhu* 5, 47 of the 54 in the one UI course; kept, about 65% sure (style_id R12 table) | approved; verified |
 | absolute (thermodynamic) temperature | 10.4 ("the absolute temperature rose by only …") | suhu mutlak | – | – | *suhu absolut*, *temperatur absolut* | C 8/4; PASTI [Teknik Mesin], [Teknik Dirgantara]; KBBI not checked, native reader (questions B21) | approved; verified |
+| rise in temperature; warming ("a small warming", "warming from T₁ to T₂", "heated") | 10.4, opener, practice | kenaikan suhu; suhu dinaikkan dari … ke … (0.3) | – | – | *pemanasan*, *dipanaskan* for a change of temperature (course 0; pilot 7); *naik seiring/bersama suhu* | course *kenaikan temperatur* 2, *temperatur dinaikkan* 3, *dengan naiknya temperatur* 3 (UI1, UI2; CO §4) | approved; not verified |
 | room temperature | 10.4 | suhu kamar | suhu ruang [once: no] | – | – | C 21/6; PASTI [Farmasi]; WP title | approved; verified |
 | mean speed (of molecules) | 10.4 | laju rata-rata (molekul) | – | velocity *kecepatan* (trap 3) | *kecepatan rata-rata* (23/4; the classroom form, but a velocity) | PASTI [Kimia] *laju molekul*, [Fisika] *kelajuan*; C *laju rata-rata* 6/2 (R12) | provisional (native); verified |
 | nominal temperature | 10.4 | suhu nominal | – | – | – | memory | provisional (no source); not verified |
@@ -184,7 +200,7 @@ Columns (the external review of the Spanish rules, point 1, applied from the sta
 | ice bath | P10.x | penangas es | – | – | *bak es* | PASTI [Fisika]; C 1/1 | approved; verified |
 | flame | C10.x | nyala api | – | – | – | PASTI [Kimia] *nyala*; C 23/3 | approved; verified |
 | gas canister ("canister A", "canister B") | 10.4, figs., practice | tabung gas (tabung gas A, tabung gas B) | – | flow tube *tabung alir* (trap 15) | *kanister* (KBBI, 0 use), *wadah* (any container) | function rule R42; C *tabung* 85/11 counts the word in every sense (also "tube"); no opened source shows *tabung gas* for a gas sample canister | provisional (native); not verified |
-| hydroxyl radical | 10.4 | radikal hidroksil | – | OH in formulas | *gugus hidroksil* (the group) | PASTI [Kimia]; WP title | approved; verified |
+| hydroxyl radical | 10.4 | radikal hidroksil (first mention in a section or a stand-alone box); then *radikal OH* or OH | – | OH in formulas, no dot (style_id R2a, 0.3) | *gugus hidroksil* (the group) | PASTI [Kimia]; WP title; course 0 for every form (TU) | approved; verified |
 | methane | 10.4 | metana | – | – | – | C 199/7; WP title; KBBI not checked, native reader (questions B21) | approved; verified |
 | methyl radical | 10.4 | radikal metil | – | – | – | memory | approved; not verified |
 | hydrogen-atom abstraction ("pulls a hydrogen atom off methane") | 10.4 | menarik satu atom hidrogen dari metana (phrase) | – | the term *abstraksi hidrogen* | do not turn the English phrase into a term | memory | approved; not verified |
@@ -198,9 +214,9 @@ Columns (the external review of the Spanish rules, point 1, applied from the sta
 | smog (practice item label only) | label | asbut | – | – | not printed | KBBI *asbut* (Fis); PASTI [Biologi], [Pertanian]; WP title | approved; verified |
 | nitric oxide from traffic | P10.x | nitrogen monoksida dari kendaraan bermotor | – | – | – | plain phrase | approved; not verified |
 | troposphere; upper troposphere | 10.4 In practice | troposfer; troposfer atas | – | – | – | KBBI entry; WP title | approved; verified |
-| parcel of air | 10.4 In practice | parsel udara | – | air mass *massa udara*, another notion | *parsel* alone (a gift hamper, trap 21) | C 0; BMKG, *Buletin Cuaca Bandar Udara Sangia Nibandera*, Edisi V Mei 2026, glossary, PDF p. 32 ("Parsel udara: Konsep sekumpulan massa udara sejenis …"; opened; one source) | provisional (native); not verified |
+| parcel of air | 10.4 In practice | 0.3: plain words for where the air is: *udara di setiap tempat dan ketinggian* (memory), *setiap bagian udara dalam model* | – | air mass *massa udara*, another notion | *parsel udara* (a term of atmospheric science; style_id R2b); *parsel* alone (a gift hamper, trap 21) | C 0; course 0, WP 0; BMKG uses *parsel udara* (*Buletin Cuaca Bandar Udara Sangia Nibandera*, Edisi V Mei 2026, glossary, PDF p. 32; one source), which a chemist does not | approved; not verified |
 | near the (warm) surface; at the ground | 10.4 In practice | di dekat permukaan bumi (yang hangat); di permukaan tanah | – | – | *permukaan* alone (a surface in general) | plain phrase | approved; not verified |
-| climate model; air-quality model | 10.4 In practice | model iklim; model kualitas udara | – | – | *mutu udara* (PASTI [Kimia]) | C *kualitas udara* 3/2; PASTI lists both | approved; not verified |
+| climate model; air-quality model | 10.4 In practice | model iklim; model kualitas udara | – | – | *mutu udara* (PASTI [Kimia]) | C *kualitas udara* 3/2; PASTI lists both. 0.3: kept; Indonesian has one word *model* for both senses, so the Chinese problem does not arise (style_id R2b) | approved; not verified |
 | the reaction that removes methane from the air | opener | reaksi yang menghilangkan metana dari udara | – | – | – | plain phrase | approved; not verified |
 | amoxicillin | opener | amoksisilin | – | – | – | WP title | approved; not verified |
 | dose (of a drug) | opener | dosis | – | – | – | C 15/4; PASTI [Farmasi] | approved; verified |
@@ -391,7 +407,7 @@ Symbols never change (R17). Spoken names lowercase (EYD *huruf kapital* rule 3).
 
 | English | Preferred | Status |
 | --- | --- | --- |
-| Why it matters | Mengapa Ini Penting | provisional (native); not verified |
+| Why it matters | Pendahuluan (0.3; was *Mengapa Ini Penting*; style_id §9) | provisional (native); not verified |
 | Before you start | Pengetahuan Prasyarat | provisional (native); not verified |
 | Sections (opener) | Subbab | provisional (native); not verified |
 | Key idea | Gagasan Kunci | provisional (native); not verified |
@@ -421,16 +437,24 @@ Symbols never change (R17). Spoken names lowercase (EYD *huruf kapital* rule 3).
 
 ## Counts
 
-<!-- recounted by ID-R's script over the Status cells of sections A–G, 2026-11-26 (0.2) -->
-- **314 rows** (A kinetics 76, B Section 10.4 57, C thermodynamics and mathematics 34, D constants page 41, E units 16,
+<!-- recounted by ID-R's script over the Status cells of sections A–G, 2026-12-01 (0.3) -->
+- **315 rows** (A kinetics 76, B Section 10.4 58, C thermodynamics and mathematics 34, D constants page 41, E units 16,
   F front matter 63, G feature names 27), plus 23 trap entries in T. 0.2 split one F row (biophysics; materials
-  science) into two.
-- **Locked for the pilot (approved; verified): 102** (0.1: 106; four rows did not meet the verification bar on a
-  closer reading: *… terhadap …*, *Jari-jari Bohr*, *Atmosfer standar*, *kilojoule per mol*; *biofisika* stays locked,
-  *ilmu material* is now its own unverified row). Approved but not verified (a principle applied, a plain phrase, a
-  name kept, or evidence that does not reach the verification bar): 103. **Provisional: 109**, of them 81 on the
-  native reader's list (16 of these verified: the form is attested, its choice over a rival is the question, as for
-  *tetapan laju*, *reaktan*, *orde satu*, *kimia fisik*) and 28 with no source.
+  science) into two; 0.3 added one B row (rise in temperature).
+- **Locked for the pilot (approved; verified): 104** (0.2: 102; 0.1: 106).
+  - 0.3 locked *tetapan laju*, now confirmed by both lecturer sources, and "encounter", now *tumbukan*.
+  - 0.2 had unlocked four rows that did not meet the verification bar on a closer reading: *… terhadap …*,
+    *Jari-jari Bohr*, *Atmosfer standar*, *kilojoule per mol*. *biofisika* stays locked; *ilmu material* is its own
+    unverified row.
+- **Approved but not verified: 105** (a principle applied, a plain phrase, a name kept, or evidence that does not
+  reach the verification bar).
+  - 0.3 moved four rows here from provisional: *… terhadap …*, 1/T, the plain words for "parcel of air", and the new
+    row.
+  - 0.3 moved one row from here to provisional: three-parameter expression.
+- **Provisional: 106.**
+  - **79 on the native reader's list.** 15 of these are verified: the form is attested, and its choice over a rival
+    is the question, as for *reaktan*, *orde satu*, *kimia fisik*, *faktor pra-eksponensial*.
+  - **27 with no source.** 0.3 moved the Arrhenius expression from "no source" to the native list.
 - Fewer rows are locked than in Chinese: the Indonesian corpus is thinner for physical chemistry proper, KBBI stopped
   answering after about 90 lookups, and PASTI often has an entry only in an unrelated domain.
 - Nothing is decided by OS yet; `checks/questions_id.md` Part A holds the four items that wait on him (the KBBI

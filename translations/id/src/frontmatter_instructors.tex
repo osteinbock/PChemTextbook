@@ -7,6 +7,8 @@
 % German, Spanish and Chinese editions (OS decision 4, 2026-11-24; ID-F, 2026-11-26): one sentence
 % on where the Indonesian edition's files live. DOI and web address from
 % src/frontmatter_version.tex.
+% Rerun 2 (ID-W2, 2026-12-01): rewritten paragraph by paragraph in the register of style_id.md 0.3
+% R39a; notes in checks/rerun2/rewrite_notes_W2.md.
 \opchemchapterstar{Mengubah Buku Ini}
 
 \noindent Segala sesuatu dalam buku ini dapat diubah oleh siapa pun: teks, gambar, data, urutan
@@ -18,59 +20,61 @@ terdapat di repositori buku ini di GitHub, \url{https://github.com/osteinbock/PC
 \vspace{14pt}% the first heading after the opener loses its space above; this restores it
 \section*{Susunan Buku Ini}
 
-Teksnya berupa \LaTeX{} di \path{book/src/}, satu berkas untuk setiap subbab, dengan soal latihan
-dan pembahasannya di berkas terpisah. Tidak ada angka dalam teks yang diketik dengan tangan. Nilai
-data disimpan di \path{book/registry/data.json}, masing-masing dengan sumbernya, dan gambar karya
-pihak lain di \path{book/registry/images.json} beserta lisensinya. Untuk setiap subbab, skrip Python
-di \path{book/compute/} menghitung contoh soal, jawaban, dan gambar data dari registri dan
-menuliskannya ke \path{book/compute/out/}; dari sana teks mengambilnya melalui perintah
-\verb|\val|. Karena itu, mengubah suatu nilai di registri lalu menjalankan ulang skripnya akan
-memperbarui setiap angka yang bergantung pada nilai itu.
+Teks buku ini ditulis dalam \LaTeX{} di \path{book/src/}, satu berkas untuk setiap subbab; soal
+latihan dan pembahasannya disimpan dalam berkas terpisah. Tidak satu pun angka dalam teks diketik
+secara manual. Nilai data disimpan di \path{book/registry/data.json}, masing-masing beserta
+sumbernya, dan gambar karya pihak lain di \path{book/registry/images.json} beserta lisensinya.
+Untuk setiap subbab, skrip Python di \path{book/compute/} menghitung contoh soal, jawaban, dan
+gambar data dari registri, kemudian menuliskannya ke \path{book/compute/out/}; dari sana teks
+mengambilnya melalui perintah \verb|\val|. Karena itu, jika suatu nilai di registri diubah dan
+skripnya dijalankan ulang, setiap angka yang bergantung pada nilai itu ikut diperbarui.
 
-Satu sumber menghasilkan dua edisi. \path{book/build_print.ps1} mengatak PDF bertag dengan
-Lua\LaTeX{} dan memeriksanya terhadap PDF/UA-2 dengan veraPDF; \path{book/build_html.ps1} mengubah
-berkas yang sama dengan La\TeX ML menjadi edisi HTML dengan MathML, yang diperiksa dengan axe-core,
-termasuk penataan ulang pada layar selebar 320 piksel. Skrip \en{\textit{build}} ditulis untuk
-Windows dan memerlukan program gratis yang disebutkan di dalamnya. Proses \en{\textit{build}} tidak
-cepat; pada laptop biasa, \en{\textit{build}} lengkap seluruh buku untuk versi PDF dan HTML sekaligus
-dapat memakan waktu beberapa jam. Edisi bahasa Indonesia terdapat di \path{translations/id/}: teksnya
-di \path{src/}, kata-kata pada gambar di \path{strings/}, daftar istilah dan aturan gayanya di
-\path{spec/}; \path{build_id.ps1} menyusun edisi itu dengan angka yang dihitung oleh skrip edisi
-bahasa Inggris (petunjuknya di \path{BUILD.md}).
+Satu sumber menghasilkan dua edisi. \path{book/build_print.ps1} menghasilkan PDF bertag dengan
+Lua\LaTeX{} dan memeriksa kesesuaiannya dengan PDF/UA-2 menggunakan veraPDF;
+\path{book/build_html.ps1} mengonversi berkas yang sama dengan La\TeX ML menjadi edisi HTML dengan
+MathML, yang diperiksa dengan axe-core, termasuk penataan ulang tampilan pada layar selebar
+320 piksel. Skrip \en{\textit{build}} ditulis untuk Windows dan memerlukan program gratis yang
+disebutkan di dalamnya. Proses \en{\textit{build}} tidak cepat; pada laptop biasa,
+\en{\textit{build}} lengkap seluruh buku untuk versi PDF dan HTML sekaligus dapat memakan waktu
+beberapa jam. Edisi bahasa Indonesia terdapat di \path{translations/id/}: teksnya di \path{src/},
+kata-kata pada gambar di \path{strings/}, serta daftar istilah dan aturan gayanya di \path{spec/};
+\path{build_id.ps1} menyusun edisi itu dengan angka yang dihitung oleh skrip edisi bahasa Inggris
+(petunjuknya ada di \path{BUILD.md}).
 
 \section*{Berkas Aturan}
 
-Aturan-aturannya berupa teks biasa, yang ditulis baik untuk manusia maupun untuk model.
-\path{CLAUDE.md} adalah pintu masuknya. \path{spec/voice_textbook.md} menjelaskan gaya tutur teks,
-dengan contoh tentang apa yang harus dipertahankan dan apa yang harus dihindari.
+Aturannya ditulis sebagai teks biasa, untuk dibaca oleh manusia dan juga oleh model.
+\path{CLAUDE.md} adalah berkas yang dibaca pertama kali. \path{spec/voice_textbook.md} menjelaskan
+gaya tutur teks, dengan contoh tentang apa yang perlu dipertahankan dan apa yang perlu dihindari.
 \path{spec/style_guide.md} membahas kalimat, istilah, ejaan, dan miskonsepsi yang tidak boleh
 diperkuat oleh teks; \path{spec/formatting.md} membahas anatomi bab dan subbab, jenis kotak,
 persamaan, angka, dan satuan; \path{spec/figures_and_accessibility.md} membahas gambar, teks
 alternatif, dan lisensi gambar; dan \path{spec/notation.md} mencantumkan setiap simbol. Setiap
 perubahan pada berkas-berkas ini dicatat beserta tanggal dan alasannya di \path{spec/CHANGELOG.md}.
-Kerangka setiap subbab, beserta cakupan dan anggaran halamannya, terdapat di \path{outline/}.
+Kerangka setiap subbab, beserta cakupan materi dan batas jumlah halamannya, terdapat di
+\path{outline/}.
 
 \section*{Bekerja dengan Model Bahasa}
 
-Setiap agen yang menulis buku ini mempunyai satu tugas, yang dijelaskan di \path{agents/}. Penulis
-menyusun draf satu subbab beserta skripnya berdasarkan arahan singkat; lima pemeriksa lalu membaca
-draf itu secara independen dari segi sains, angka, gaya bahasa, pengajaran, dan proses
-\en{\textit{build}}; penyunting menyelesaikan temuan mereka; dan pembaca bab membaca bab-bab itu
-secara utuh. Arahan yang kami pakai terdapat di \path{work/prompts/} dan, untuk versi~2, di
-\path{work/v2/prompts/}. Beberapa cara kerja berikut ternyata menentukan.
+Setiap agen yang menulis buku ini mempunyai satu tugas, yang diuraikan di \path{agents/}. Agen
+penulis menyusun draf satu subbab beserta skripnya berdasarkan arahan singkat; kemudian lima
+pemeriksa membaca draf itu secara independen dari segi sains, angka, gaya bahasa, pengajaran, dan
+proses \en{\textit{build}}; penyunting menangani temuan mereka sampai tuntas; dan pembaca bab membaca
+bab-bab itu secara utuh. Arahan yang kami pakai terdapat di \path{work/prompts/} dan, untuk
+versi~2, di \path{work/v2/prompts/}. Beberapa cara kerja berikut ternyata paling menentukan.
 \begin{itemize}
-\item Berikan berkas aturan kepada model sebelum tugasnya, secara utuh, bukan dalam bentuk
+\item Berikan berkas aturan kepada model sebelum tugasnya, secara utuh dan bukan sebagai
   ringkasan.
-\item Kerjakan satu subbab setiap kali, dalam salinan buku, dan jalankan ulang proses
-  \en{\textit{build}} setelah setiap perubahan.
+\item Kerjakan subbab satu per satu, pada salinan buku, dan jalankan ulang proses
+  \en{\textit{build}} setiap kali ada perubahan.
 \item Jangan pernah membiarkan model mengetik angka. Tambahkan nilai ke registri, lalu hitung.
-\item Minta instans kedua yang independen untuk memeriksa hasilnya sebelum Anda menerimanya.
+\item Minta instans kedua yang independen memeriksa hasilnya sebelum Anda menerimanya.
   Pemeriksa melapor; hanya penyunting yang mengubah teks.
 \item Jika masalah yang sama muncul lagi, ubah aturannya, bukan draf berikutnya, dan catat
   perubahan itu.
 \end{itemize}
-Model membuat kesalahan dengan penuh keyakinan. Tetapkan manusia sebagai penyunting yang
-mengambil keputusan, dan periksa klaim ilmiah, fakta sejarah, kutipan, dan lisensi gambar terhadap
+Model bahasa membuat kesalahan dengan penuh keyakinan. Tetapkan seseorang sebagai penyunting yang
+mengambil keputusan, dan cocokkan klaim ilmiah, fakta sejarah, kutipan, dan lisensi gambar dengan
 sumbernya. Skrip di \path{tools/} membantu pemeriksaan rutin, misalnya \path{prose_stats.py} untuk
 panjang kalimat dan \path{column_gaps.py} untuk tata letak cetak.
 
@@ -80,10 +84,10 @@ Cara termudah untuk memulai adalah membuat \en{\textit{fork}}: di GitHub, tombol
 menyalin seluruh repositori ke akun Anda sendiri, tempat Anda dapat mengubah apa saja dan menjalankan
 \en{\textit{build}} edisi Anda. \en{\textit{Fork}} Anda tetap terhubung dengan repositori aslinya,
 sehingga kelak Anda dapat mengambil koreksi kami atau menawarkan koreksi Anda sebagai
-\en{\textit{pull request}}. Kesalahan dan saran dikirim ke daftar \en{Issues} repositori,
-\url{https://github.com/osteinbock/PChemTextbook/issues}. Setiap versi yang kami rilis, beserta PDF,
-edisi HTML, dan berkas sumbernya, diarsipkan di Zenodo dengan DOI permanen (versi ini:
-\opchemdoiurl{\opchemdoiversion}), sehingga Anda juga dapat bekerja tanpa GitHub. Edisi daringnya
-ada di \opchemhtmlurl. Teks, gambar, dan kumpulan data buku ini boleh dipakai ulang dan diadaptasi
-di bawah lisensi CC~BY~4.0, yang meminta Anda menyebutkan buku ini sebagai sumber, mencantumkan
-tautan terhadap lisensi, dan menyatakan apa yang Anda ubah.
+\en{\textit{pull request}}. Kesalahan dan saran dapat dilaporkan melalui daftar \en{Issues}
+repositori, \url{https://github.com/osteinbock/PChemTextbook/issues}. Setiap versi yang kami rilis,
+beserta PDF, edisi HTML, dan berkas sumbernya, diarsipkan di Zenodo dengan DOI permanen (versi ini:
+\opchemdoiurl{\opchemdoiversion}), sehingga Anda juga dapat bekerja tanpa GitHub. Edisi daring
+tersedia di \opchemhtmlurl. Teks, gambar, dan kumpulan data buku ini boleh dipakai ulang dan
+diadaptasi dengan lisensi CC~BY~4.0, yang meminta Anda menyebutkan buku ini sebagai sumber,
+mencantumkan tautan ke lisensi, dan menyatakan apa yang Anda ubah.

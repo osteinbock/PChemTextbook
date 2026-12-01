@@ -1,8 +1,19 @@
 # Fixed Indonesian words of the build and of the figures (strings_glossary_id.md)
 
-Version 0.2 (2026-11-26); 0.1 by ID-D (the decider), 0.2 by ID-R (the reviser) after the external review
-(`checks/review_rules_gpt_disposition.md`; changes listed at the top of `spec/style_id.md`): protected value keys
-(§1a), the constants label for a tenfold change (§4), the alt-text lengths and the "no typed digit" wording (§3c, §3d).
+Version 0.3 (2026-12-01, ID-R, rerun 2); 0.1 by ID-D (the decider), 0.2 (2026-11-26) by ID-R (the reviser) after
+the external review (`checks/review_rules_gpt_disposition.md`; changes listed at the top of `spec/style_id.md`):
+protected value keys (§1a), the constants label for a tenfold change (§4), the alt-text lengths and the "no typed
+digit" wording (§3c, §3d).
+
+**0.3 (rerun 2):** the strings follow style_id 0.3 and term base 0.3.
+- **Opener label:** *Pendahuluan* (§1b, §1d; style_id §9).
+- **Inverse-temperature axis:** the symbol alone (§3a; R58a).
+- ***persamaan*** for "expression" (§3a, §3b; R39a item 8).
+- **Alt texts and long descriptions:** the plot frame, *yang direkomendasikan* for "evaluated", no *kebalikan suhu*,
+  no *yang kemiringannya … memberikan*, *kemudian* for *lalu* (§3c, §3d).
+- **Values to copy, not yet copied:** the main session or the rewriter copies these values into
+  `translations/id/strings_id.py` and `translations/id/strings/ch10_04.py` (rerun-2 step 4); this file is not read by
+  code.
 Companion to `spec/style_id.md` (R n) and `spec/termbase_id_pilot.md`.
 It fills every TODO entry of the pipeline's string table `translations/id/strings_id.py` (written by ID-P: the 40
 fallbacks of kind `string` and the `None` entries that are not counted as fallbacks), the constants-page strings of
@@ -56,7 +67,7 @@ not checked against a source; **[native]** = on the native reader's list. Nothin
 | A look back | Sekilas Sejarah | A brief look at history | provisional [native] |
 | Math (run-in label) | Matematika (mixed case, as the English prints "Math"; 0.2 had MATEMATIKA on the wrong premise that the English prints capitals; ID-F, 2026-11-26) | Mathematics | provisional [native] |
 | Key idea | Gagasan Kunci | Key idea | provisional [native] |
-| Why it matters | Mengapa Ini Penting | Why this is important | provisional [native] |
+| Why it matters | Pendahuluan (0.3; was *Mengapa Ini Penting*) | Introduction | provisional [native] (style_id §9; the opener paragraph is a plain introduction) |
 | Before you start | Pengetahuan Prasyarat | Prerequisite knowledge | provisional [native] |
 | Sections (opener field) | Subbab | Sections | provisional [native] |
 | Chapter summary | Rangkuman Bab | Chapter summary | approved |
@@ -117,7 +128,7 @@ Exact replacement strings; ID-P's suggestions are confirmed except where a chang
 | `, wide figure (scrolls sideways on a narrow screen)"` | `, gambar lebar (dapat digeser ke samping pada layar sempit)"` | approved |
 | `<h6 class="ltx_title ltx_title_theorem">Try it</h6>` | `…>Coba Sendiri</h6>` (from `NAMES`) | provisional [native] |
 | index `see also` / `see` | `lihat juga` / `lihat` (babel, confirmed) | approved |
-| opener labels `Why it matters.` `Sections.` `Before you start.` | `Mengapa Ini Penting.` / `Subbab.` / `Pengetahuan Prasyarat.` (the English period kept, R35) | provisional [native] |
+| opener labels `Why it matters.` `Sections.` `Before you start.` | `Pendahuluan.` (0.3) / `Subbab.` / `Pengetahuan Prasyarat.` (the English period kept, R35; the first comes from `NAMES`) | provisional [native] |
 | `keyidea-label">Key idea` | `Gagasan Kunci` | provisional [native] |
 | `>Derivation&nbsp;`, `>Example&nbsp;` (box titles) | `>Penurunan&nbsp;`, `>Contoh Soal&nbsp;` | provisional |
 | `title="In Derivation `, `title="In Example `, regex `title="In ` (LaTeXML tooltips "In Derivation 10.1 …") | `title="Dalam Penurunan `, `title="Dalam Contoh Soal `, `title="Dalam ` | provisional |
@@ -165,11 +176,11 @@ confirmed.
 | --- | --- | --- |
 | least-squares line | garis kuadrat terkecil | provisional [native] |
 | circles: canister A\nsquares: canister B | lingkaran: tabung gas A\npersegi: tabung gas B | provisional [native] (*tabung gas*) |
-| Inverse temperature, #0 K/$T$ | Kebalikan suhu, #0 K/$T$ | provisional [native] |
+| Inverse temperature, #0 K/$T$ | #0 K/$T$ (0.3; was *Kebalikan suhu, #0 K/$T$*: the symbol alone, style_id R58a) | provisional [native] |
 | Rate constant,\nln[$k$/(cm$^3$ molecule$^{-1}$ s$^{-1}$)] | Tetapan laju,\nln[$k$/(cm$^3$ molekul$^{-1}$ s$^{-1}$)] | provisional [native] (*tetapan*, *molekul*) |
 | Temperature, $T$/K | Suhu, $T$/K (common.py) | approved |
 | measured, #0 K | terukur, #0 K | approved |
-| three-parameter\nexpression | ekspresi\ntiga parameter | approved |
+| three-parameter\nexpression | persamaan\ntiga parameter (0.3) | provisional [native] |
 | Arrhenius line,\nextended | garis Arrhenius,\ndiperpanjang | approved |
 | range of\nthe line | rentang\ngaris | provisional |
 
@@ -178,12 +189,12 @@ confirmed.
 | English | Indonesian | Status |
 | --- | --- | --- |
 | Temperature/K | Suhu/K (common.py) | approved |
-| ln[k/(cm³ molecule⁻¹ s⁻¹)], three-parameter expression (#0–#1 K), extended | ln[k/(cm³ molekul⁻¹ s⁻¹)], ekspresi tiga parameter (#0–#1 K), diperpanjang | approved |
+| ln[k/(cm³ molecule⁻¹ s⁻¹)], three-parameter expression (#0–#1 K), extended | ln[k/(cm³ molekul⁻¹ s⁻¹)], persamaan tiga parameter (#0–#1 K), diperpanjang (0.3) | provisional [native] |
 | ln[k/(cm³ molecule⁻¹ s⁻¹)], Arrhenius line (#0–#1 K), extended | ln[k/(cm³ molekul⁻¹ s⁻¹)], garis Arrhenius (#0–#1 K), diperpanjang | approved |
 | ln[k/(cm³ molecule⁻¹ s⁻¹)], measured | ln[k/(cm³ molekul⁻¹ s⁻¹)], terukur | approved |
 | ln[k/(cm³ molecule⁻¹ s⁻¹)], measured, lower end of error bar | ln[k/(cm³ molekul⁻¹ s⁻¹)], terukur, ujung bawah batang galat | provisional [native] (*batang galat*) |
 | ln[k/(cm³ molecule⁻¹ s⁻¹)], measured, upper end of error bar | ln[k/(cm³ molekul⁻¹ s⁻¹)], terukur, ujung atas batang galat | provisional [native] |
-| Local activation energy/(kJ mol⁻¹), three-parameter | Energi aktivasi lokal/(kJ mol⁻¹), ekspresi tiga parameter | provisional [native] |
+| Local activation energy/(kJ mol⁻¹), three-parameter | Energi aktivasi lokal/(kJ mol⁻¹), persamaan tiga parameter (0.3) | provisional [native] |
 | Canister | Tabung gas | provisional [native] |
 | k/(10⁻¹⁴ cm³ molecule⁻¹ s⁻¹), measured | k/(10⁻¹⁴ cm³ molekul⁻¹ s⁻¹), terukur | approved |
 | Uncertainty of k/(10⁻¹⁴ cm³ molecule⁻¹ s⁻¹) | Ketidakpastian k/(10⁻¹⁴ cm³ molekul⁻¹ s⁻¹) | approved |
@@ -198,33 +209,40 @@ The "Canister" column's cells (A, B) need no translation.
 | --- | --- | --- | --- |
 | s104-b-nT ("seven", 10.4 line 74) | tujuh | *tujuh suhu nominal* (no plural after the numeral, R24) | approved |
 | s104-e4-ratio ("four", solutions lines 74–75) | empat | "responds about four times as steeply … about four times the activation energy": write *kemiringannya sekitar empat kali kemiringan tetapan laju ini* and *sekitar empat kali energi aktivasinya* (R46: *n kali B*, never *n kali lebih curam*) | approved |
-| s104-fig1-alt | `Grafik ln k terhadap 1/T untuk OH + CH4: empat belas titik terukur terletak dekat garis lurus yang kemiringannya memberikan energi aktivasi.` | 140 characters; back-translation: "Graph of ln k against 1/T for OH + CH4: fourteen measured points lie near a straight line whose slope gives the activation energy." | provisional |
-| s104-fig2-alt | `Grafik ln k terhadap 1/T untuk OH + CH4 dari #0 sampai #1 K: kurva hasil evaluasi melengkung naik, jauh di atas perpanjangan garis lurus.` | 140 characters filled (#0 = 200, #1 = 1234); back-translation: "… from #0 to #1 K: the evaluated curve bends upward, far above the extension of the straight line." | provisional |
-| s104-fig3-alt | `Profil energi skematis: energi naik dari reaktan melewati penghalang, lalu turun ke produk yang letaknya lebih tinggi daripada reaktan.` | 135 characters; back-translation: "Schematic energy profile: the energy rises from the reactants over the barrier, then falls to products that lie higher than the reactants." | provisional |
+| s104-fig1-alt | `Plot ln k terhadap 1/T untuk OH + CH4: empat belas titik pengukuran terletak dekat garis lurus; dari kemiringannya diperoleh energi aktivasi.` (0.3) | 141 characters; back-translation: "Plot of ln k against 1/T for OH + CH4: fourteen measurement points lie near a straight line; from its slope the activation energy is obtained." Was *… yang kemiringannya memberikan …* (R39a) | provisional |
+| s104-fig2-alt | `Plot ln k terhadap 1/T untuk OH + CH4 dari #0 sampai #1 K: kurva yang direkomendasikan melengkung ke atas, jauh di atas perpanjangan garis lurus.` (0.3) | 148 characters filled (#0 = 200, #1 = 1234; under the 150 limit, above the 145 target); back-translation: "… from #0 to #1 K: the recommended curve bends upward, far above the extension of the straight line." Was *kurva hasil evaluasi melengkung naik* | provisional |
+| s104-fig3-alt | `Profil energi skematis: energi meningkat dari reaktan melewati penghalang, kemudian turun ke produk yang letaknya lebih tinggi daripada reaktan.` (0.3) | 144 characters; back-translation: "Schematic energy profile: the energy rises from the reactants over the barrier, then falls to products that lie higher than the reactants." *meningkat*, *kemudian* for *naik*, *lalu* (R39a item 6) | provisional |
 
 ### 3d. Long descriptions (proposals; each placeholder once, checked by the decider's script: 0 typed data digits, every placeholder used once; the runner checks again; the 4 of CH4 is a formula digit, R1a)
 
 **s104-fig1-long** (#0–#13):
 
-> Sumbu horizontal adalah kebalikan suhu, #0 kelvin dibagi T, dari #1 sampai #2; skala di bagian atas memberikan suhu
-> itu sendiri, dari #3 sampai #4 kelvin. Sumbu vertikal adalah logaritma alami tetapan laju k reaksi OH + CH4 dalam
-> sentimeter kubik per molekul per detik, dari #5 sampai #6. Empat belas titik terukur, tujuh dengan metana dari
-> tabung gas A (lingkaran kosong besar) dan tujuh dari tabung gas B (persegi kosong kecil), terletak pada tujuh suhu
-> nominal antara #7 dan #8 kelvin, masing-masing dengan batang galat vertikal yang pendek. Titik-titik itu mengikuti
-> garis lurus kuadrat terkecil yang naik dari #9 pada titik terdingin (kanan) ke #10 pada titik terpanas (kiri);
-> kemiringannya #11 per satuan sumbu, yaitu #12 kelvin. Titik-titik tersebar di sekitar garis kira-kira #13 persen
+> Sumbu horizontal adalah #0 kelvin dibagi T, dari #1 sampai #2; skala di bagian atas menunjukkan suhunya, dari #3
+> sampai #4 kelvin. Sumbu vertikal adalah logaritma alami tetapan laju k reaksi OH + CH4 dalam sentimeter kubik per
+> molekul per detik, dari #5 sampai #6. Empat belas titik hasil pengukuran, tujuh dengan metana dari tabung gas A
+> (lingkaran kosong besar) dan tujuh dari tabung gas B (persegi kosong kecil), terletak pada tujuh suhu nominal antara
+> #7 dan #8 kelvin, masing-masing dengan batang galat vertikal yang pendek. Titik-titik itu mengikuti garis lurus
+> kuadrat terkecil yang naik dari #9 pada titik terdingin (kanan) ke #10 pada titik terpanas (kiri), dengan
+> kemiringan #11 per satuan sumbu, yaitu #12 kelvin. Titik-titik tersebar di sekitar garis kira-kira #13 persen
 > dalam k.
+
+0.3: *kebalikan suhu* dropped (the axis is named by what it is, #0 kelvin divided by T); *titik hasil pengukuran*
+for *titik terukur* in prose; *dengan kemiringan* for *kemiringannya* (R39a). Every placeholder still once.
 
 **s104-fig2-long** (#0–#21):
 
-> Sumbu horizontal adalah kebalikan suhu, #0 kelvin dibagi T, dari #1 sampai #2; skala di bagian atas menandai #3, #4,
-> #5, dan #6 kelvin. Sumbu vertikal adalah logaritma alami tetapan laju k reaksi OH + CH4 dalam sentimeter kubik per
-> molekul per detik, dari #7 sampai #8. Sebuah pita berarsir menandai #9 sampai #10 kelvin, rentang ekspresi Arrhenius
-> hasil evaluasi. Garis lurusnya (putus-putus) berjalan dari #11 pada #12 kelvin ke #13 pada #14 kelvin. Ekspresi tiga
-> parameter (kurva utuh), yang dicocokkan dengan pengukuran antara #15 dan #16 kelvin dan digambar melampaui rentang
-> itu, mengikuti garis di dalam pita dan melengkung di atas garis pada suhu yang lebih tinggi, dan mencapai #17 pada
-> #18 kelvin. Satu titik terukur pada #19 kelvin (persegi kosong, dengan batang galat) terletak pada #20, pada kurva
-> itu, dengan k sekitar #21 kali nilai k menurut garis.
+> Sumbu horizontal adalah #0 kelvin dibagi T, dari #1 sampai #2; skala di bagian atas menandai #3, #4, #5, dan #6
+> kelvin. Sumbu vertikal adalah logaritma alami tetapan laju k reaksi OH + CH4 dalam sentimeter kubik per molekul per
+> detik, dari #7 sampai #8. Sebuah pita berarsir menandai #9 sampai #10 kelvin, rentang berlakunya persamaan Arrhenius
+> yang direkomendasikan. Garis lurusnya (putus-putus) berjalan dari #11 pada #12 kelvin ke #13 pada #14 kelvin.
+> Persamaan tiga parameter (kurva utuh), yang dicocokkan dengan data pengukuran antara #15 dan #16 kelvin dan
+> digambar melampaui rentang itu, mengikuti garis di dalam pita dan melengkung di atas garis pada suhu yang lebih
+> tinggi, dan mencapai #17 pada #18 kelvin. Satu titik hasil pengukuran pada #19 kelvin (persegi kosong, dengan batang
+> galat) terletak pada #20, pada kurva itu, dengan k sekitar #21 kali nilai k menurut garis.
+
+0.3: *kebalikan suhu* dropped; *persamaan Arrhenius yang direkomendasikan* for *ekspresi Arrhenius hasil evaluasi*;
+*persamaan tiga parameter* for *ekspresi tiga parameter* (this English sentence does not say "evaluated", so neither
+does the Indonesian); *data pengukuran*, *titik hasil pengukuran* in prose. Every placeholder still once.
 
 Notes: the top-scale values #3–#6 are integers, so commas between them cannot be read as decimal commas (R27). The
 English ends "about #21 times above the line"; on a logarithmic axis that is a ratio of k values, which the Indonesian
@@ -234,7 +252,7 @@ states (as the Spanish and Chinese did); "source wording?" listed in `checks/que
 **s104-fig3-long** (no numbers):
 
 > Energi digambarkan ke atas terhadap jalannya reaksi, tanpa skala. Garis datar di kiri menandai reaktan. Kurva naik
-> tajam ke satu maksimum yang mulus, berlabel puncak penghalang, lalu turun ke garis datar di kanan, yaitu produk,
+> tajam ke satu maksimum yang mulus, berlabel puncak penghalang, kemudian turun ke garis datar di kanan, yaitu produk,
 > yang letaknya sedikit lebih tinggi daripada setengah tinggi gambar. Panah berkepala dua di kiri membentang dari garis
 > reaktan ke puncak, yaitu energi aktivasi reaksi maju. Panah kedua di kanan membentang dari garis produk ke puncak,
 > yaitu energi aktivasi reaksi balik. Panah ketiga di paling kanan membentang dari garis reaktan, yang diperpanjang

@@ -112,7 +112,7 @@ NAMES = {
     "A look back": "Sekilas Sejarah",           # provisional [native]
     "Math": "Matematika",                       # provisional [native]; mixed case as the English "Math" (ID-F 2026-11-26)
     "Key idea": "Gagasan Kunci",                # provisional [native]
-    "Why it matters": "Mengapa Ini Penting",    # provisional [native]
+    "Why it matters": "Pendahuluan",            # glossary 0.3 §1b, style_id §9 (was Mengapa Ini Penting); provisional [native]
     "Before you start": "Pengetahuan Prasyarat",  # provisional [native]
     "Sections": "Subbab",                       # provisional [native]
     "Chapter summary": "Rangkuman Bab",         # approved

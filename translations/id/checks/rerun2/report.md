@@ -84,6 +84,25 @@ The should-fix items:
 
 All are applied.
 
+## ChatGPT's reading of pass 2
+
+OS had ChatGPT read the pass 2 PDF for language only (not fidelity). It rated the language 8.5 of 10, said a student
+would probably not see a translation at once, and would start the full book from this pilot. Its remaining point: English
+collocations and sentence shapes inside otherwise good Indonesian. Six of its examples were applied, in single sentences:
+
+| Was | Now |
+| --- | --- |
+| *Dari titik yang lebih dingin* | *Dari titik data pada suhu yang lebih rendah* |
+| *bergantung baik pada energi aktivasi maupun pada suhu* | *bergantung pada energi aktivasi dan suhu* (ChatGPT's form dropped *baik* but kept *maupun*) |
+| *Kimia dasar sering merangkumnya …* | *Dalam kimia dasar, hubungan ini sering dirangkum …* |
+| *yang tepat memiliki nilai ini* | *yang memiliki nilai persis seperti ini* |
+| *keadaan di kedua ujung reaksi itu* | *keadaan awal dan akhir reaksi* |
+| *pembaca bab membaca* (preface, instructors) | *penelaah bab membaca* |
+
+Protected markup is unchanged (`macro_diff.py`). Not applied: *praeksponensial* (OS's spelling decision stands),
+*regresi* for the least-squares fit (left to the native reader, term base row), and *grafik* against *plot* (already
+consistent: *grafik* is the graph, *plot Y terhadap X* the course frame).
+
 ## Open for OS
 
 1. *suhu* against *temperatur*: the local course texts favor *temperatur* 54 to 5, but 47 of those hits are from one

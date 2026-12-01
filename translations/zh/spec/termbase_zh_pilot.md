@@ -72,7 +72,7 @@ Columns (the external review of the Spanish rules, point 1, applied from the sta
 | 17 | 标准压力 / 标准压强 | p°, CNTERM chem 2016 and GB 8-21 标准压力; 压强 is the school-physics word for pressure | 标准压力; pressure in general 压力 |
 | 18 | 活化能 / 能垒高度 (势垒高度) / 阈能 | 活化能 = the Arrhenius E_a, defined by the temperature dependence of k (RT² d ln k/dT, the English Eq. 10.x `eq-ch10-arr-ea`), which may vary with T and may be negative; 能垒高度 = the height of a barrier on an energy profile, never negative; 阈能 = the minimum collision energy of collision theory | 10.4 relates E_a to a barrier only with qualifiers ("roughly the height", "cannot be the height of a barrier" for a negative E_a): keep them (style R44.5). Never write 活化能 as 能垒高度 or 阈能, or the reverse; 势垒高度 only in quantum mechanics (trap 11) |
 | 19 | 慢步骤 / 速控步 | 慢步骤 = a step the English calls slow; 速控步 = the rate-determining step, a defined term (Section 10.5) | 慢步骤 wherever the English says "slow step" (10.4); 速控步 only where the English names a rate-determining or rate-controlling step |
-| 20 | 测量值 / 拟合值 / 经评估的 / 推荐的 | measured (a datum); fitted (from a least-squares fit or a fitted expression); evaluated (by a data-evaluation panel); recommended (the panel's advice on where to use an expression) | four provenances, kept apart in text, figures and CSV heads; "recommended only between a and b" = 仅在 a～b 之间推荐使用; an evaluated expression is never 推荐表达式 |
+| 20 | 测量值 / 拟合值 / 推荐的 / 推荐使用 | measured (a datum); fitted (from a least-squares fit or a fitted expression); evaluated (by a data-evaluation panel); recommended (the panel's advice on where to use an expression) | kept apart in text, figures and CSV heads; evaluated = 推荐的 (推荐值, 推荐表达式; first use 经数据评估推荐的; 0.3.1, R2b, was 经评估的); "recommended only between a and b" = 仅在 a～b 之间推荐使用 |
 
 ## A. Kinetics vocabulary (Chapter 10 as 10.4 uses it)
 
@@ -175,9 +175,9 @@ Columns (the external review of the Spanish rules, point 1, applied from the sta
 | scatter (of the points about the line) | 10.4, long description | 相对拟合值的偏差 (换算为 k 值时，各测量值相对拟合值的偏差约为 #n%; style R46) | – | a distance on the ln k axis, which the English does not mean | 离散 (also "discrete"); 各点偏离直线约为 k 的 #n% (ambiguous) | RT §4 | approved; not verified |
 | extrapolation | 10.4 | 外推 | – | "extended" (a line drawn beyond its range) 延长 | – | RT §4: CNTERM phys 2019 | approved; verified |
 | measured value | 10.4, figures | 测量值 | 实验值 [once: no] | – | – | RT §4: courses 实验值 29 (4 inst.); 测量值 no count | approved; not verified |
-| evaluated (data, expression, rate constant) | 10.4 | 经评估的 (经评估的阿伦尼乌斯表达式) | – | recommended (only between …) 推荐 (……之间推荐使用) | 推荐的 for "evaluated" (another word of the English) | RT §4: 0 hits | provisional (native); not verified |
-| fitted (value, line, expression "fitted to measurements") | 10.4, Figs. 1, 2 | 拟合值; 拟合得到的 (由……拟合得到) | – | evaluated 经评估的; measured 测量值 (trap 20) | – | plain phrase (拟合 verified above); added in 0.2 | approved; not verified |
-| recommended ("is recommended only between a and b") | 10.4 | 推荐 (仅在 a～b 之间推荐使用) | – | evaluated 经评估的 (trap 20) | 推荐表达式 for "evaluated expression" | plain phrase; CODATA 推荐值 (§D) is the same word; added in 0.2 | approved; not verified |
+| evaluated (data, expression, rate constant) | 10.4 | 推荐的 (推荐的阿伦尼乌斯表达式, 推荐值); first use 经数据评估推荐的 | – | – | 经评估的 (a native chemist did not know it; 0.3.1, R2b, 2026-12-01) | RT §4: 0 hits; CODATA 推荐值 | provisional (native); not verified |
+| fitted (value, line, expression "fitted to measurements") | 10.4, Figs. 1, 2 | 拟合值; 拟合得到的 (由……拟合得到) | – | evaluated 推荐的; measured 测量值 (trap 20) | – | plain phrase (拟合 verified above); added in 0.2 | approved; not verified |
+| recommended ("is recommended only between a and b") | 10.4 | 推荐 (仅在 a～b 之间推荐使用) | – | evaluated 推荐的 (trap 20; the verb 推荐使用 marks the range advice) | – | plain phrase; CODATA 推荐值 (§D) is the same word; added in 0.2, row revised in 0.3.1 | approved; not verified |
 | three-parameter expression | 10.4, Fig. 2 | 三参数表达式 | – | 修正的阿伦尼乌斯公式 is an attested name of this form; the English deliberately says "three-parameter expression" | do not substitute | RT §4: WHXB-2017 改进Arrhenius 5 | approved; not verified |
 | inverse temperature (axis) | Figs. 1, 2 | 温度倒数 | – | – | – | RT §4: 0 hits; courses write "1/T" (32, 9 inst.) | provisional (native); not verified |
 | thermodynamic (absolute) temperature | 10.4 ("the absolute temperature rose by only …") | 热力学温度 | – | – | 绝对温度 (SCNU 9; GB says 热力学温度) | RT §4: GB 3102.4 4-1; CNTERM | approved; verified |
@@ -409,7 +409,7 @@ their evidence in parentheses).
 
 | English | Preferred | Evidence | Status |
 | --- | --- | --- | --- |
-| Why it matters | 为何重要 | style_zh.md §9 (RN §11) | provisional (native); not verified |
+| Why it matters | 本章导读 (was 为何重要, 2026-12-01) | style_zh.md §9 (RN §11) | provisional (native); not verified |
 | Before you start | 预备知识 | style_zh.md §9 (RN §11) | provisional (native); not verified |
 | Sections (opener) | 本章各节 | style_zh.md §9 (RN §11) | provisional (native); not verified |
 | Key idea | 要点 | style_zh.md §9 (RN §11) | provisional (native); not verified |

@@ -1,6 +1,7 @@
 # Style and format rules for the simplified-Chinese pilot (style_zh.md)
 
-Version 0.3 (2026-12-01, ZH-R, rerun 2); 0.2 of 2026-11-26 before it. For the pilot: cover, front matter, Chapter 10
+Version 0.3.1 (2026-12-01, main session, after a native chemist's reading of pilot 2: R2a, R39a item on
+atmospheric-science words, §9 opener label); 0.3 (2026-12-01, ZH-R, rerun 2) and 0.2 of 2026-11-26 before it. For the pilot: cover, front matter, Chapter 10
 opener and Section 10.4. Written by ZH-D, the decider (Claude Opus 5.5), revised by ZH-R (Claude Opus 5.5), in English
 so that OS can read it without reading Chinese; Chinese appears only for the Chinese forms. Models: the Spanish rule
 file `translations/es/spec/estilo_es.md` 0.4 and the external review that revised it
@@ -104,6 +105,15 @@ outdated and this table supersedes them. GB 3100 is cited without a status claim
   English types literally (dates, "630 pages", "four days" in the preface) are copied, not recomputed; their order
   may change (2026 年 11 月 10 日), their digits never.
 - **R2. Symbols** follow `spec/notation.md` unchanged, including the upright Latin subscripts (R50).
+- **R2a. Radical dot** (0.3.1, OS, 2026-12-01). A native chemist reading pilot 2 asked why OH is not written as a
+  radical; Chinese course texts mark radicals with a dot after the formula (scnu_k5: Cl·, O·, ClO·). The Chinese
+  edition writes OH· and CH₃· with the macro `\zhrad` (`macros/common.tex`, a centered dot as an ordinary symbol):
+  `$\mathrm{OH}\zhrad+\mathrm{CH_4}$`. This is a notation localization, the one exception to R2; the English
+  writes no dot. NO, NO₂ and NO₃ keep their plain formulas (named as molecules in Chinese teaching too).
+- **R2b. Words of other fields** (0.3.1). Terms of atmospheric science that a chemist does not know are replaced by
+  the chemist's word: 模型, not 模式 (climate and air-quality models); no 气块 (air parcel): say where the air is
+  (模型中各处空气); "evaluated" data and expressions are defined once as 经数据评估推荐的 and then called 推荐的
+  (推荐值, 推荐的阿伦尼乌斯表达式), not 经评估的.
 - **R3. Structure** (anatomy, boxes, numbering, equations, tables, figures, accessibility) follows `spec/formatting.md`
   and `spec/figures_and_accessibility.md`. Every equation is the English equation.
 - **R4. Voice** follows `spec/voice_textbook.md` in sense (§5 below): picture before equation, numbers carry the
@@ -463,9 +473,10 @@ different condition, direction or relation is a translation error, however well 
        or rate-controlling step. 10.4 says only "slow".
      - **反应进度** (extent of reaction ξ, a quantity) against **反应进程** (the progress axis of an energy profile)
        against 反应历程 (not used; trap 1).
-     - **measured** 测量值 / 测得, **fitted** 拟合得到的 / 拟合值, **evaluated** 经评估的, **recommended** 推荐的: four
-       provenances, never interchanged; "recommended only between a and b" is 仅在 a～b 之间推荐使用, and an
-       evaluated expression is not called 推荐表达式.
+     - **measured** 测量值 / 测得, **fitted** 拟合得到的 / 拟合值, **evaluated** 推荐的 (0.3.1, R2b: defined at first
+       use as 经数据评估推荐的; was 经评估的, which a native chemist did not know), **recommended** as a verb: 仅在
+       a～b 之间推荐使用. Measured, fitted and evaluated are never interchanged; evaluated (推荐的, 推荐值, 推荐表达式)
+       and "recommended only between" (推荐使用) now share the word 推荐, as Chinese data tables do (CODATA 推荐值).
   6. **Number and definiteness the English marks and Chinese does not**: where singular or plural carries the
      argument ("a single step", "two paths side by side", "several steps", "each point", "every reaction"), the
      Chinese makes it explicit (单一基元反应, 两条反应路径, 多个步骤, 每个数据点, 每个反应); where "was" reports one
@@ -643,7 +654,7 @@ words 思路 and 解 and the item labels （概念题）, （数学技能） are
 
 | What it does | English | Chinese | Literal back-translation | Change of emphasis, evidence |
 | --- | --- | --- | --- | --- |
-| Opener: why the chapter is worth learning | Why it matters | 为何重要 | Why (it is) important | none; written register of 为什么重要. Kept in 0.3: ChatGPT's 本章导读 ("reading guide to this chapter") names another function, and the course texts have neither (导读 0) |
+| Opener: why the chapter is worth learning | Why it matters | 本章导读 | Chapter guide | 0.3.1 (OS, 2026-12-01): a native chemist found the opener box odd; 本章导读 is the Chinese textbook form for this place (ChatGPT proposed it too), and the paragraph is written as a plain introduction, not as an English hook. Was 为何重要 (0.2, kept in 0.3) |
 | Opener: list of prerequisite sections | Before you start | 预备知识 | Preparatory knowledge | names the list's content, not the moment (like Spanish "Conocimientos previos"); 预备知识 is the usual word (search summary) |
 | Opener: the chapter's sections | Sections | 本章各节 | The sections of this chapter | none |
 | One sentence under each section heading | Key idea | 要点 | Main point | none. Kept in 0.3: the course texts use 要点 for the main points of a theory (7 / 1 inst) and 重点 for syllabus focus (CO L); 要点 fits a one-sentence statement of what the section establishes |

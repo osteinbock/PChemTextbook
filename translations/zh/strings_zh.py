@@ -127,7 +127,7 @@ NAMES = {
     "A look back": "历史回顾",
     "Math": "数学",                    # run-in label of a Math note
     "Key idea": "要点",
-    "Why it matters": "为何重要",
+    "Why it matters": "本章导读",
     "Before you start": "预备知识",
     "Sections": "本章各节",            # opener field
     "Chapter summary": "本章小结",

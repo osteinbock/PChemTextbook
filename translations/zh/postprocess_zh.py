@@ -141,7 +141,7 @@ def binding_words(h):
     h = h.replace('<span class="ltx_text keyidea-label">Key idea</span>',
                   '<span class="ltx_text keyidea-label">%s</span>' % k if k else
                   '<span class="ltx_text keyidea-label" lang="en">Key idea</span>')
-    # opener labels (binding and book/postprocess_html.py): "Why it matters." -> 为何重要： (glossary 1e,
+    # opener labels (binding and book/postprocess_html.py): "Why it matters." -> 本章导读： (glossary 1e,
     # R35: a full-width colon for the English period)
     for en in ("Why it matters", "Sections", "Before you start"):
         if S.NAMES[en]:

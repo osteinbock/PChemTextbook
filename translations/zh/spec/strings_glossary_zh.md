@@ -55,7 +55,7 @@ not checked against a source; **[native]** = on the native reader's list. Nothin
 | A look back | 历史回顾 | Historical review | provisional [native] |
 | Math (run-in label) | 数学 | Mathematics | provisional [native] |
 | Key idea | 要点 | Main point | provisional [native] |
-| Why it matters | 为何重要 | Why (it is) important | provisional [native] |
+| Why it matters | 本章导读 | Chapter guide (was 为何重要; changed 2026-12-01 after a native chemist's reading of pilot 2) | provisional [native] |
 | Before you start | 预备知识 | Preparatory knowledge | provisional [native] |
 | Sections (opener field) | 本章各节 | The sections of this chapter | provisional [native] |
 | Chapter summary | 本章小结 | Brief summary of this chapter | provisional [native] |
@@ -125,7 +125,7 @@ ZH-P's proposals are confirmed except where a change is given.
 | title="Solution of P10.4" | **title="解答：P10.4"** (Chinese puts the item after the word; a prefix replacement cannot reorder) | provisional |
 | , wide figure (scrolls sideways on a narrow screen) | ，宽图（在窄屏上可横向滚动） | approved |
 | see also / see (index) | 另见 / 见 | approved |
-| opener labels "Why it matters." "Sections." "Before you start." | 为何重要： / 本章各节： / 预备知识： (full-width colon for the English period, R35) | provisional |
+| opener labels "Why it matters." "Sections." "Before you start." | 本章导读： / 本章各节： / 预备知识： (full-width colon for the English period, R35) | provisional |
 | keyidea-label "Key idea" | 要点 | provisional |
 | ">Derivation&nbsp;", ">Example&nbsp;" (box titles) | ">推导&nbsp;", ">例题&nbsp;" | provisional |
 | title="In Derivation 10.1 …", title="In Example …", title="In …" (LaTeXML tooltips) | title="位于推导 10.1 …", title="位于例题 …", title="位于 …" | provisional |

@@ -89,6 +89,36 @@ pilot 1 (`macro_diff.py`, all seven .tex files).
 3. **钢瓶 and 阿伦尼乌斯图** rest partly on memory. 钢瓶 is "moderately sure". For 阿伦尼乌斯图 (kept, defined at
    first use) ZH-R was about 60% sure.
 
+## A native chemist's reading of pilot 2, and the fixes (2026-12-01, later the same day)
+
+A Chinese chemistry faculty member read pilot 2 (via OS). Her verdict: the main text looks OK; the opening box is
+odd. She also raised three questions:
+
+1. Why is OH not written as a radical?
+2. She did not know the circled words 气候模式, 空气质量模式, 这类经评估的表达式 and 气块.
+3. Had she ever seen "molecule" in Chinese units?
+
+On the main text, her reading and the blind test point different ways. The blind test measures what Claude models
+take to be translation; she is the reader the book is for.
+
+Fixes applied (OS, "apply all"; rules 0.3.1):
+
+- **Opener:** the label 为何重要 → 本章导读 (`strings_zh.py`, glossary, term base, preface). The paragraph is
+  rewritten as a plain introduction: rates of different processes differ widely; the three examples; what the
+  chapter covers. Numbers unchanged.
+- **Radical dot (R2a):** OH· and CH₃· in all 15 formulas of 10.4 and its practice items, with the macro `\zhrad`.
+  This is the second notation localization of the pilot; the English writes no dot.
+- **Words of other fields (R2b):**
+  - 模式 → 模型;
+  - 气块 → 模型中各处空气;
+  - 经评估的 → 推荐的, defined at first use as 经数据评估推荐的 (preface and 10.4), in the sources and two figure
+    texts.
+- **Unchanged:** "molecule" in cm³·molecule⁻¹·s⁻¹ (R19). Chinese physical chemistry courses use molar units, but
+  this is the international unit for gas-phase rate data; the full book introduces it in Section 10.1.
+- **Unchanged:** the preface's PILOT sentence (not read by a native-speaking reader). Her reading was informal.
+
+Fidelity check of these edits: `fidelity_check_2.md`.
+
 ## Records
 
 - **Working repository:** one commit holding everything above. The gitignored files are those that quote

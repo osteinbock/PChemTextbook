@@ -103,10 +103,24 @@ Protected markup is unchanged (`macro_diff.py`). Not applied: *praeksponensial* 
 *regresi* for the least-squares fit (left to the native reader, term base row), and *grafik* against *plot* (already
 consistent: *grafik* is the graph, *plot Y terhadap X* the course frame).
 
+## A native reader: *temperatur* (2026-12-02)
+
+An Indonesian postdoc, a chemist trained in Singapore, said the pilot reads like a textbook but is a bit stiff, that
+*suhu* is more casual, and that he expected *temperatur*. Checked before the switch:
+
+- The research-university course texts write *temperatur*: UI 47 : 1, ITB 6 : 4 (its *suhu* only in exercises).
+- The wider count for *suhu* (849 : 277) comes mostly from teacher-training and open-university material (UNIMED, UAD,
+  UHAMKA, UT). KBBI and PASTI prefer *suhu*; both words are standard.
+- The compounds follow the *temperatur* texts: *temperatur absolut* (UI; *temperatur mutlak* has 0 hits anywhere) and
+  *temperatur ruang* (UI 5; *temperatur kamar* 3).
+
+All 88 uses were switched in 10.4, the opener, practice, solutions and figure strings; rules 0.3.1, term base and
+glossary follow. Protected markup unchanged (`macro_diff.py`). "A bit stiff" named no sentence; examples from him
+would help more than another rewrite.
+
 ## Open for OS
 
-1. *suhu* against *temperatur*: the local course texts favor *temperatur* 54 to 5, but 47 of those hits are from one
-   UI course, and an earlier, wider count favored *suhu* 849 to 277.
+1. ~~*suhu* against *temperatur*~~: settled 2026-12-02 as *temperatur* (section above).
 2. The English opener says "2.8 times faster" for what is a ratio of rate constants (R48, source wording). The
    Chinese and Indonesian both follow the English.
 3. One reading by the native chemist, if possible. This pass is unverified until then.

@@ -22,7 +22,7 @@ FIG = {
     "Inverse temperature, #0 K/$T$": "#0 K/$T$",   # the symbol alone (style_id R58a, 0.3)
     "Rate constant,\nln[$k$/(cm$^3$ molecule$^{-1}$ s$^{-1}$)]":
         "Tetapan laju,\nln[$k$/(cm$^3$ molekul$^{-1}$ s$^{-1}$)]",
-    "Temperature, $T$/K": "Suhu, $T$/K",
+    "Temperature, $T$/K": "Temperatur, $T$/K",
     # ch10_04_curved.pdf, ch10_04_curved.svg
     #   as received: "measured, 1234 K"
     "measured, #0 K": "terukur, #0 K",
@@ -35,7 +35,7 @@ FIG = {
 # as they are). Unicode, no mathtext. ----
 CSV = {
     # ch10_04_curved.csv, ch10_04_plot.csv
-    "Temperature/K": "Suhu/K",
+    "Temperature/K": "Temperatur/K",
     # ch10_04_curved.csv
     "ln[k/(cm³ molecule⁻¹ s⁻¹)], three-parameter expression (#0–#1 K), extended":
         "ln[k/(cm³ molekul⁻¹ s⁻¹)], persamaan tiga parameter (#0–#1 K), diperpanjang",
@@ -62,7 +62,7 @@ CSV = {
 # and word values: key -> Indonesian template; #n = the n-th number of the English text, each
 # used exactly once; no other number. ----
 VALUES = {
-    # s104-b-nT: "tujuh suhu nominal" (no plural after a numeral, style_id R24)
+    # s104-b-nT: "tujuh temperatur nominal" (no plural after a numeral, style_id R24)
     "s104-b-nT": "tujuh",
     # s104-e4-ratio: "sekitar empat kali kenaikan relatif ..." (R46: n kali B)
     "s104-e4-ratio": "empat",
@@ -75,11 +75,11 @@ VALUES = {
     # #8=340.7, #9=−32.95, #10=−31.95, #11=−1.721, #12=−1721, #13=2
     "s104-fig1-long": (
         "Sumbu horizontal adalah #0 kelvin dibagi T, dari #1 sampai #2; skala di bagian atas "
-        "menunjukkan suhunya, dari #3 sampai #4 kelvin. Sumbu vertikal adalah logaritma alami "
+        "menunjukkan temperaturnya, dari #3 sampai #4 kelvin. Sumbu vertikal adalah logaritma alami "
         "tetapan laju k reaksi OH + CH4 dalam sentimeter kubik per molekul per detik, dari #5 "
         "sampai #6. Empat belas titik hasil pengukuran, tujuh dengan metana dari tabung gas A "
         "(lingkaran kosong besar) dan tujuh dari tabung gas B (persegi kosong kecil), terletak pada "
-        "tujuh suhu nominal antara #7 dan #8 kelvin, masing-masing dengan batang galat vertikal "
+        "tujuh temperatur nominal antara #7 dan #8 kelvin, masing-masing dengan batang galat vertikal "
         "yang pendek. Titik-titik itu mengikuti garis lurus kuadrat terkecil yang naik dari #9 pada "
         "titik terdingin (kanan) ke #10 pada titik terpanas (kiri), dengan kemiringan #11 per "
         "satuan sumbu, yaitu #12 kelvin. Titik-titik tersebar di sekitar garis dengan simpangan "
@@ -103,7 +103,7 @@ VALUES = {
         "direkomendasikan. Garis lurus persamaan itu (putus-putus) berjalan dari #11 pada #12 "
         "kelvin ke #13 pada #14 kelvin. Persamaan tiga parameter (kurva utuh) dicocokkan dengan "
         "data pengukuran antara #15 dan #16 kelvin dan digambar melampaui rentang itu. Kurva ini "
-        "mengikuti garis di dalam pita, melengkung di atas garis pada suhu yang lebih tinggi, dan "
+        "mengikuti garis di dalam pita, melengkung di atas garis pada temperatur yang lebih tinggi, dan "
         "mencapai #17 pada #18 kelvin. Satu titik hasil pengukuran pada #19 kelvin (persegi "
         "kosong, dengan batang galat) terletak pada #20, pada kurva itu, dengan nilai k sekitar "
         "#21 kali nilai k menurut garis."),

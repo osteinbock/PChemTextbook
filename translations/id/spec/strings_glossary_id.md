@@ -5,6 +5,8 @@ the external review (`checks/review_rules_gpt_disposition.md`; changes listed at
 protected value keys (§1a), the constants label for a tenfold change (§4), the alt-text lengths and the "no typed
 digit" wording (§3c, §3d).
 
+**0.3.1 (2026-12-02):** *Temperatur* replaces *Suhu* in the axis titles and descriptions (term base 0.3.1).
+
 **0.3 (rerun 2):** the strings follow style_id 0.3 and term base 0.3.
 - **Opener label:** *Pendahuluan* (§1b, §1d; style_id §9).
 - **Inverse-temperature axis:** the symbol alone (§3a; R58a).
@@ -148,8 +150,8 @@ Pattern for axis titles: quantity name, comma, symbol/unit, as in English, sente
 
 | English (as matplotlib receives it) | Indonesian | Status |
 | --- | --- | --- |
-| Temperature, $T$/K | Suhu, $T$/K | approved |
-| Temperature, $T$/K (logarithmic scale) | Suhu, $T$/K (skala logaritmik) | provisional |
+| Temperature, $T$/K | Temperatur, $T$/K | approved |
+| Temperature, $T$/K (logarithmic scale) | Temperatur, $T$/K (skala logaritmik) | provisional |
 | Pressure, $p$/bar | Tekanan, $p$/bar | approved |
 | Volume, $V$/L | Volume, $V$/L | approved |
 | Molar volume, $V_\mathrm{m}$/(L mol$^{-1}$) | Volume molar, $V_\mathrm{m}$/(L mol$^{-1}$) | approved |
@@ -159,7 +161,7 @@ Pattern for axis titles: quantity name, comma, symbol/unit, as in English, sente
 
 | CSV head (Unicode) | Indonesian | Status |
 | --- | --- | --- |
-| Temperature/K | Suhu/K | approved |
+| Temperature/K | Temperatur/K | approved |
 | Pressure/bar | Tekanan/bar | approved |
 | Volume/L | Volume/L | approved |
 | Time/s; Time/h | Waktu/s; Waktu/h | approved |
@@ -178,7 +180,7 @@ confirmed.
 | circles: canister A\nsquares: canister B | lingkaran: tabung gas A\npersegi: tabung gas B | provisional [native] (*tabung gas*) |
 | Inverse temperature, #0 K/$T$ | #0 K/$T$ (0.3; was *Kebalikan suhu, #0 K/$T$*: the symbol alone, style_id R58a) | provisional [native] |
 | Rate constant,\nln[$k$/(cm$^3$ molecule$^{-1}$ s$^{-1}$)] | Tetapan laju,\nln[$k$/(cm$^3$ molekul$^{-1}$ s$^{-1}$)] | provisional [native] (*tetapan*, *molekul*) |
-| Temperature, $T$/K | Suhu, $T$/K (common.py) | approved |
+| Temperature, $T$/K | Temperatur, $T$/K (common.py) | approved |
 | measured, #0 K | terukur, #0 K | approved |
 | three-parameter\nexpression | persamaan\ntiga parameter (0.3) | provisional [native] |
 | Arrhenius line,\nextended | garis Arrhenius,\ndiperpanjang | approved |
@@ -188,7 +190,7 @@ confirmed.
 
 | English | Indonesian | Status |
 | --- | --- | --- |
-| Temperature/K | Suhu/K (common.py) | approved |
+| Temperature/K | Temperatur/K (common.py) | approved |
 | ln[k/(cm³ molecule⁻¹ s⁻¹)], three-parameter expression (#0–#1 K), extended | ln[k/(cm³ molekul⁻¹ s⁻¹)], persamaan tiga parameter (#0–#1 K), diperpanjang (0.3) | provisional [native] |
 | ln[k/(cm³ molecule⁻¹ s⁻¹)], Arrhenius line (#0–#1 K), extended | ln[k/(cm³ molekul⁻¹ s⁻¹)], garis Arrhenius (#0–#1 K), diperpanjang | approved |
 | ln[k/(cm³ molecule⁻¹ s⁻¹)], measured | ln[k/(cm³ molekul⁻¹ s⁻¹)], terukur | approved |
@@ -207,7 +209,7 @@ The "Canister" column's cells (A, B) need no translation.
 
 | Key | Indonesian | Note | Status |
 | --- | --- | --- | --- |
-| s104-b-nT ("seven", 10.4 line 74) | tujuh | *tujuh suhu nominal* (no plural after the numeral, R24) | approved |
+| s104-b-nT ("seven", 10.4 line 74) | tujuh | *tujuh temperatur nominal* (no plural after the numeral, R24) | approved |
 | s104-e4-ratio ("four", solutions lines 74–75) | empat | "responds about four times as steeply … about four times the activation energy": write *kemiringannya sekitar empat kali kemiringan tetapan laju ini* and *sekitar empat kali energi aktivasinya* (R46: *n kali B*, never *n kali lebih curam*) | approved |
 | s104-fig1-alt | `Plot ln k terhadap 1/T untuk OH + CH4: empat belas titik pengukuran terletak dekat garis lurus; dari kemiringannya diperoleh energi aktivasi.` (0.3) | 141 characters; back-translation: "Plot of ln k against 1/T for OH + CH4: fourteen measurement points lie near a straight line; from its slope the activation energy is obtained." Was *… yang kemiringannya memberikan …* (R39a) | provisional |
 | s104-fig2-alt | `Plot ln k terhadap 1/T untuk OH + CH4 dari #0 sampai #1 K: kurva yang direkomendasikan melengkung ke atas, jauh di atas perpanjangan garis lurus.` (0.3) | 148 characters filled (#0 = 200, #1 = 1234; under the 150 limit, above the 145 target); back-translation: "… from #0 to #1 K: the recommended curve bends upward, far above the extension of the straight line." Was *kurva hasil evaluasi melengkung naik* | provisional |
@@ -217,10 +219,10 @@ The "Canister" column's cells (A, B) need no translation.
 
 **s104-fig1-long** (#0–#13):
 
-> Sumbu horizontal adalah #0 kelvin dibagi T, dari #1 sampai #2; skala di bagian atas menunjukkan suhunya, dari #3
+> Sumbu horizontal adalah #0 kelvin dibagi T, dari #1 sampai #2; skala di bagian atas menunjukkan temperaturnya, dari #3
 > sampai #4 kelvin. Sumbu vertikal adalah logaritma alami tetapan laju k reaksi OH + CH4 dalam sentimeter kubik per
 > molekul per detik, dari #5 sampai #6. Empat belas titik hasil pengukuran, tujuh dengan metana dari tabung gas A
-> (lingkaran kosong besar) dan tujuh dari tabung gas B (persegi kosong kecil), terletak pada tujuh suhu nominal antara
+> (lingkaran kosong besar) dan tujuh dari tabung gas B (persegi kosong kecil), terletak pada tujuh temperatur nominal antara
 > #7 dan #8 kelvin, masing-masing dengan batang galat vertikal yang pendek. Titik-titik itu mengikuti garis lurus
 > kuadrat terkecil yang naik dari #9 pada titik terdingin (kanan) ke #10 pada titik terpanas (kiri), dengan
 > kemiringan #11 per satuan sumbu, yaitu #12 kelvin. Titik-titik tersebar di sekitar garis kira-kira #13 persen
@@ -236,7 +238,7 @@ for *titik terukur* in prose; *dengan kemiringan* for *kemiringannya* (R39a). Ev
 > detik, dari #7 sampai #8. Sebuah pita berarsir menandai #9 sampai #10 kelvin, rentang berlakunya persamaan Arrhenius
 > yang direkomendasikan. Garis lurusnya (putus-putus) berjalan dari #11 pada #12 kelvin ke #13 pada #14 kelvin.
 > Persamaan tiga parameter (kurva utuh), yang dicocokkan dengan data pengukuran antara #15 dan #16 kelvin dan
-> digambar melampaui rentang itu, mengikuti garis di dalam pita dan melengkung di atas garis pada suhu yang lebih
+> digambar melampaui rentang itu, mengikuti garis di dalam pita dan melengkung di atas garis pada temperatur yang lebih
 > tinggi, dan mencapai #17 pada #18 kelvin. Satu titik hasil pengukuran pada #19 kelvin (persegi kosong, dengan batang
 > galat) terletak pada #20, pada kurva itu, dengan k sekitar #21 kali nilai k menurut garis.
 

@@ -114,4 +114,4 @@ consistent: *grafik* is the graph, *plot Y terhadap X* the course frame).
 ## Records
 
 Working repository: one commit. Public snapshot: the same `translations/id/` changes as one commit. Paper repository:
-`pilot_translations/OpenPChem_id_pilot2_10.4_2026-12-01.pdf`. Nothing is pushed without OS's word.
+`pilot_translations/Indonesian_pilot_2.pdf`. Nothing is pushed without OS's word.

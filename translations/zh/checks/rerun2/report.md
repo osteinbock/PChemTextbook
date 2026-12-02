@@ -124,6 +124,6 @@ Fidelity check of these edits: `fidelity_check_2.md`.
 - **Working repository:** one commit holding everything above. The gitignored files are those that quote
   third-party course passages.
 - **Public snapshot:** the same `translations/zh/` changes as one commit after `v2.1.1`.
-- **Paper repository:** `pilot_translations/OpenPChem_zh_pilot2_*_2026-12-01.pdf`.
+- **Paper repository:** `pilot_translations/Chinese_pilot_2.pdf`.
 
 Nothing is pushed without OS's word.
